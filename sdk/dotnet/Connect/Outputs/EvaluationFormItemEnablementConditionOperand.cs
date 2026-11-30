@@ -16,14 +16,19 @@ namespace Pulumi.AwsNative.Connect.Outputs
     [OutputType]
     public sealed class EvaluationFormItemEnablementConditionOperand
     {
+        public readonly Outputs.EvaluationFormItemEnablementCondition? Condition;
         /// <summary>
         /// An expression of the enablement condition.
         /// </summary>
         public readonly Outputs.EvaluationFormItemEnablementExpression? Expression;
 
         [OutputConstructor]
-        private EvaluationFormItemEnablementConditionOperand(Outputs.EvaluationFormItemEnablementExpression? expression)
+        private EvaluationFormItemEnablementConditionOperand(
+            Outputs.EvaluationFormItemEnablementCondition? condition,
+
+            Outputs.EvaluationFormItemEnablementExpression? expression)
         {
+            Condition = condition;
             Expression = expression;
         }
     }

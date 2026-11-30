@@ -44,6 +44,55 @@ export const SiteToSiteVpnAttachmentNatGatewaySupport = {
  */
 export type SiteToSiteVpnAttachmentNatGatewaySupport = (typeof SiteToSiteVpnAttachmentNatGatewaySupport)[keyof typeof SiteToSiteVpnAttachmentNatGatewaySupport];
 
+export const SseConnectPartnerLinkStatus = {
+    Pending: "PENDING",
+    Linked: "LINKED",
+    NotLinked: "NOT_LINKED",
+} as const;
+
+export type SseConnectPartnerLinkStatus = (typeof SseConnectPartnerLinkStatus)[keyof typeof SseConnectPartnerLinkStatus];
+
+export const SseConnectSseLicenseModel = {
+    BringYourOwnLicense: "BRING_YOUR_OWN_LICENSE",
+    AwsMarketplace: "AWS_MARKETPLACE",
+} as const;
+
+export type SseConnectSseLicenseModel = (typeof SseConnectSseLicenseModel)[keyof typeof SseConnectSseLicenseModel];
+
+export const SseConnectSseVendor = {
+    Cisco: "CISCO",
+    PaloAlto: "PALO_ALTO",
+    Netskope: "NETSKOPE",
+    Versa: "VERSA",
+    Mock: "MOCK",
+} as const;
+
+export type SseConnectSseVendor = (typeof SseConnectSseVendor)[keyof typeof SseConnectSseVendor];
+
+export const SseConnectState = {
+    Creating: "CREATING",
+    Available: "AVAILABLE",
+    Updating: "UPDATING",
+    Failed: "FAILED",
+    Deleting: "DELETING",
+    Deleted: "DELETED",
+} as const;
+
+export type SseConnectState = (typeof SseConnectState)[keyof typeof SseConnectState];
+
+export const SseConnectTransitGatewayAttachmentState = {
+    Creating: "CREATING",
+    PendingAttachmentAcceptance: "PENDING_ATTACHMENT_ACCEPTANCE",
+    Available: "AVAILABLE",
+    Updating: "UPDATING",
+    Failed: "FAILED",
+    Rejected: "REJECTED",
+    Deleting: "DELETING",
+    Deleted: "DELETED",
+} as const;
+
+export type SseConnectTransitGatewayAttachmentState = (typeof SseConnectTransitGatewayAttachmentState)[keyof typeof SseConnectTransitGatewayAttachmentState];
+
 export const VpcAttachmentNatGatewaySupport = {
     Enable: "ENABLE",
     Disable: "DISABLE",

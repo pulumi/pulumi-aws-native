@@ -52,6 +52,10 @@ export class NetworkMigrationDefinition extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
+     * A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
+     */
+    declare public readonly cidrMappings: pulumi.Output<outputs.mgn.NetworkMigrationDefinitionCidrMapping[] | undefined>;
+    /**
      * The timestamp when the network migration definition was created.
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
@@ -95,6 +99,10 @@ export class NetworkMigrationDefinition extends pulumi.CustomResource {
      * The timestamp when the network migration definition was last updated.
      */
     declare public /*out*/ readonly updatedAt: pulumi.Output<string>;
+    /**
+     * Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+     */
+    declare public readonly vpcProvisioningStrategy: pulumi.Output<enums.mgn.NetworkMigrationDefinitionVpcProvisioningStrategy | undefined>;
 
     /**
      * Create a NetworkMigrationDefinition resource with the given unique name, arguments, and options.
@@ -116,6 +124,7 @@ export class NetworkMigrationDefinition extends pulumi.CustomResource {
             if (args?.targetS3Configuration === undefined && !opts.urn) {
                 throw new Error("Missing required property 'targetS3Configuration'");
             }
+            resourceInputs["cidrMappings"] = args?.cidrMappings;
             resourceInputs["description"] = args?.description;
             resourceInputs["name"] = args?.name;
             resourceInputs["scopeTags"] = args?.scopeTags;
@@ -124,12 +133,14 @@ export class NetworkMigrationDefinition extends pulumi.CustomResource {
             resourceInputs["targetDeployment"] = args?.targetDeployment;
             resourceInputs["targetNetwork"] = args?.targetNetwork;
             resourceInputs["targetS3Configuration"] = args?.targetS3Configuration;
+            resourceInputs["vpcProvisioningStrategy"] = args?.vpcProvisioningStrategy;
             resourceInputs["arn"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["networkMigrationDefinitionId"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
         } else {
             resourceInputs["arn"] = undefined /*out*/;
+            resourceInputs["cidrMappings"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["description"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
@@ -141,6 +152,7 @@ export class NetworkMigrationDefinition extends pulumi.CustomResource {
             resourceInputs["targetNetwork"] = undefined /*out*/;
             resourceInputs["targetS3Configuration"] = undefined /*out*/;
             resourceInputs["updatedAt"] = undefined /*out*/;
+            resourceInputs["vpcProvisioningStrategy"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(NetworkMigrationDefinition.__pulumiType, name, resourceInputs, opts);
@@ -151,6 +163,10 @@ export class NetworkMigrationDefinition extends pulumi.CustomResource {
  * The set of arguments for constructing a NetworkMigrationDefinition resource.
  */
 export interface NetworkMigrationDefinitionArgs {
+    /**
+     * A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
+     */
+    cidrMappings?: pulumi.Input<pulumi.Input<inputs.mgn.NetworkMigrationDefinitionCidrMappingArgs>[] | undefined>;
     /**
      * A description of the network migration definition.
      */
@@ -183,4 +199,8 @@ export interface NetworkMigrationDefinitionArgs {
      * The S3 configuration for storing the target network artifacts.
      */
     targetS3Configuration: pulumi.Input<inputs.mgn.NetworkMigrationDefinitionTargetS3ConfigurationArgs>;
+    /**
+     * Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+     */
+    vpcProvisioningStrategy?: pulumi.Input<enums.mgn.NetworkMigrationDefinitionVpcProvisioningStrategy | undefined>;
 }

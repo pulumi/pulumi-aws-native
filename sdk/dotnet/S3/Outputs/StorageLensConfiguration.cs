@@ -24,6 +24,7 @@ namespace Pulumi.AwsNative.S3.Outputs
         /// This property contains the details of the AWS Organization for the S3 Storage Lens configuration.
         /// </summary>
         public readonly Outputs.StorageLensAwsOrg? AwsOrg;
+        public readonly Outputs.StorageLensCostAndUsageReportsPublish? CostAndUsageReportsPublish;
         /// <summary>
         /// This property contains the details of this S3 Storage Lens configuration's metrics export.
         /// </summary>
@@ -44,6 +45,7 @@ namespace Pulumi.AwsNative.S3.Outputs
         /// This property contains the details of the bucket and or Regions included for Amazon S3 Storage Lens configuration.
         /// </summary>
         public readonly Outputs.StorageLensBucketsAndRegions? Include;
+        public readonly Outputs.StorageLensIntAccessTiers? IntAccessTiers;
         /// <summary>
         /// Specifies whether the Amazon S3 Storage Lens configuration is enabled or disabled.
         /// </summary>
@@ -63,6 +65,8 @@ namespace Pulumi.AwsNative.S3.Outputs
 
             Outputs.StorageLensAwsOrg? awsOrg,
 
+            Outputs.StorageLensCostAndUsageReportsPublish? costAndUsageReportsPublish,
+
             Outputs.StorageLensDataExport? dataExport,
 
             Outputs.StorageLensBucketsAndRegions? exclude,
@@ -73,6 +77,8 @@ namespace Pulumi.AwsNative.S3.Outputs
 
             Outputs.StorageLensBucketsAndRegions? include,
 
+            Outputs.StorageLensIntAccessTiers? intAccessTiers,
+
             bool isEnabled,
 
             string? prefixDelimiter,
@@ -81,11 +87,13 @@ namespace Pulumi.AwsNative.S3.Outputs
         {
             AccountLevel = accountLevel;
             AwsOrg = awsOrg;
+            CostAndUsageReportsPublish = costAndUsageReportsPublish;
             DataExport = dataExport;
             Exclude = exclude;
             ExpandedPrefixesDataExport = expandedPrefixesDataExport;
             Id = id;
             Include = include;
+            IntAccessTiers = intAccessTiers;
             IsEnabled = isEnabled;
             PrefixDelimiter = prefixDelimiter;
             StorageLensArn = storageLensArn;

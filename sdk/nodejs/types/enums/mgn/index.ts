@@ -77,6 +77,8 @@ export const NetworkMigrationDefinitionSourceConfigurationSourceEnvironment = {
     CiscoAci: "CISCO_ACI",
     LogicalModel: "LOGICAL_MODEL",
     ModelizeIt: "MODELIZE_IT",
+    AwsDiscoveryCollector: "AWS_DISCOVERY_COLLECTOR",
+    MigrationPlanningArtifacts: "MIGRATION_PLANNING_ARTIFACTS",
 } as const;
 
 /**
@@ -103,6 +105,16 @@ export const NetworkMigrationDefinitionTargetNetworkTopology = {
  * The network topology type for the target environment.
  */
 export type NetworkMigrationDefinitionTargetNetworkTopology = (typeof NetworkMigrationDefinitionTargetNetworkTopology)[keyof typeof NetworkMigrationDefinitionTargetNetworkTopology];
+
+export const NetworkMigrationDefinitionVpcProvisioningStrategy = {
+    CreateNew: "CREATE_NEW",
+    UseExisting: "USE_EXISTING",
+} as const;
+
+/**
+ * Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+ */
+export type NetworkMigrationDefinitionVpcProvisioningStrategy = (typeof NetworkMigrationDefinitionVpcProvisioningStrategy)[keyof typeof NetworkMigrationDefinitionVpcProvisioningStrategy];
 
 export const ReplicationConfigurationTemplateDataPlaneRouting = {
     PrivateIp: "PRIVATE_IP",

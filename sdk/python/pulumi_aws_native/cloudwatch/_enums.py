@@ -159,11 +159,12 @@ class AlertQueryLanguage(_builtins.str, Enum):
 @pulumi.type_token("aws-native:cloudwatch:AlertTargetType")
 class AlertTargetType(_builtins.str, Enum):
     """
-    The target type. Valid values: sns, slack, pagerduty.
+    The target type. Valid values: sns, slack, pagerduty, investigation.
     """
     SNS = "sns"
     SLACK = "slack"
     PAGERDUTY = "pagerduty"
+    INVESTIGATION = "investigation"
 
 
 @pulumi.type_token("aws-native:cloudwatch:AlertTriggerStateValuesItem")

@@ -1023,6 +1023,115 @@ type LaunchConfigurationTemplateTag struct {
 	Value string `pulumi:"value"`
 }
 
+// Maps a source CIDR range to the corresponding target CIDR range to use in the target network.
+type NetworkMigrationDefinitionCidrMapping struct {
+	// The original CIDR range in the source network.
+	OriginalCidr string `pulumi:"originalCidr"`
+	// The updated CIDR range to use in the target network.
+	UpdatedCidr string `pulumi:"updatedCidr"`
+}
+
+// NetworkMigrationDefinitionCidrMappingInput is an input type that accepts NetworkMigrationDefinitionCidrMappingArgs and NetworkMigrationDefinitionCidrMappingOutput values.
+// You can construct a concrete instance of `NetworkMigrationDefinitionCidrMappingInput` via:
+//
+//	NetworkMigrationDefinitionCidrMappingArgs{...}
+type NetworkMigrationDefinitionCidrMappingInput interface {
+	pulumi.Input
+
+	ToNetworkMigrationDefinitionCidrMappingOutput() NetworkMigrationDefinitionCidrMappingOutput
+	ToNetworkMigrationDefinitionCidrMappingOutputWithContext(context.Context) NetworkMigrationDefinitionCidrMappingOutput
+}
+
+// Maps a source CIDR range to the corresponding target CIDR range to use in the target network.
+type NetworkMigrationDefinitionCidrMappingArgs struct {
+	// The original CIDR range in the source network.
+	OriginalCidr pulumi.StringInput `pulumi:"originalCidr"`
+	// The updated CIDR range to use in the target network.
+	UpdatedCidr pulumi.StringInput `pulumi:"updatedCidr"`
+}
+
+func (NetworkMigrationDefinitionCidrMappingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NetworkMigrationDefinitionCidrMapping)(nil)).Elem()
+}
+
+func (i NetworkMigrationDefinitionCidrMappingArgs) ToNetworkMigrationDefinitionCidrMappingOutput() NetworkMigrationDefinitionCidrMappingOutput {
+	return i.ToNetworkMigrationDefinitionCidrMappingOutputWithContext(context.Background())
+}
+
+func (i NetworkMigrationDefinitionCidrMappingArgs) ToNetworkMigrationDefinitionCidrMappingOutputWithContext(ctx context.Context) NetworkMigrationDefinitionCidrMappingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkMigrationDefinitionCidrMappingOutput)
+}
+
+// NetworkMigrationDefinitionCidrMappingArrayInput is an input type that accepts NetworkMigrationDefinitionCidrMappingArray and NetworkMigrationDefinitionCidrMappingArrayOutput values.
+// You can construct a concrete instance of `NetworkMigrationDefinitionCidrMappingArrayInput` via:
+//
+//	NetworkMigrationDefinitionCidrMappingArray{ NetworkMigrationDefinitionCidrMappingArgs{...} }
+type NetworkMigrationDefinitionCidrMappingArrayInput interface {
+	pulumi.Input
+
+	ToNetworkMigrationDefinitionCidrMappingArrayOutput() NetworkMigrationDefinitionCidrMappingArrayOutput
+	ToNetworkMigrationDefinitionCidrMappingArrayOutputWithContext(context.Context) NetworkMigrationDefinitionCidrMappingArrayOutput
+}
+
+type NetworkMigrationDefinitionCidrMappingArray []NetworkMigrationDefinitionCidrMappingInput
+
+func (NetworkMigrationDefinitionCidrMappingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NetworkMigrationDefinitionCidrMapping)(nil)).Elem()
+}
+
+func (i NetworkMigrationDefinitionCidrMappingArray) ToNetworkMigrationDefinitionCidrMappingArrayOutput() NetworkMigrationDefinitionCidrMappingArrayOutput {
+	return i.ToNetworkMigrationDefinitionCidrMappingArrayOutputWithContext(context.Background())
+}
+
+func (i NetworkMigrationDefinitionCidrMappingArray) ToNetworkMigrationDefinitionCidrMappingArrayOutputWithContext(ctx context.Context) NetworkMigrationDefinitionCidrMappingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NetworkMigrationDefinitionCidrMappingArrayOutput)
+}
+
+// Maps a source CIDR range to the corresponding target CIDR range to use in the target network.
+type NetworkMigrationDefinitionCidrMappingOutput struct{ *pulumi.OutputState }
+
+func (NetworkMigrationDefinitionCidrMappingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NetworkMigrationDefinitionCidrMapping)(nil)).Elem()
+}
+
+func (o NetworkMigrationDefinitionCidrMappingOutput) ToNetworkMigrationDefinitionCidrMappingOutput() NetworkMigrationDefinitionCidrMappingOutput {
+	return o
+}
+
+func (o NetworkMigrationDefinitionCidrMappingOutput) ToNetworkMigrationDefinitionCidrMappingOutputWithContext(ctx context.Context) NetworkMigrationDefinitionCidrMappingOutput {
+	return o
+}
+
+// The original CIDR range in the source network.
+func (o NetworkMigrationDefinitionCidrMappingOutput) OriginalCidr() pulumi.StringOutput {
+	return o.ApplyT(func(v NetworkMigrationDefinitionCidrMapping) string { return v.OriginalCidr }).(pulumi.StringOutput)
+}
+
+// The updated CIDR range to use in the target network.
+func (o NetworkMigrationDefinitionCidrMappingOutput) UpdatedCidr() pulumi.StringOutput {
+	return o.ApplyT(func(v NetworkMigrationDefinitionCidrMapping) string { return v.UpdatedCidr }).(pulumi.StringOutput)
+}
+
+type NetworkMigrationDefinitionCidrMappingArrayOutput struct{ *pulumi.OutputState }
+
+func (NetworkMigrationDefinitionCidrMappingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]NetworkMigrationDefinitionCidrMapping)(nil)).Elem()
+}
+
+func (o NetworkMigrationDefinitionCidrMappingArrayOutput) ToNetworkMigrationDefinitionCidrMappingArrayOutput() NetworkMigrationDefinitionCidrMappingArrayOutput {
+	return o
+}
+
+func (o NetworkMigrationDefinitionCidrMappingArrayOutput) ToNetworkMigrationDefinitionCidrMappingArrayOutputWithContext(ctx context.Context) NetworkMigrationDefinitionCidrMappingArrayOutput {
+	return o
+}
+
+func (o NetworkMigrationDefinitionCidrMappingArrayOutput) Index(i pulumi.IntInput) NetworkMigrationDefinitionCidrMappingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) NetworkMigrationDefinitionCidrMapping {
+		return vs[0].([]NetworkMigrationDefinitionCidrMapping)[vs[1].(int)]
+	}).(NetworkMigrationDefinitionCidrMappingOutput)
+}
+
 // Configuration for a migration source environment.
 type NetworkMigrationDefinitionSourceConfiguration struct {
 	// The source environment type.
@@ -1593,6 +1702,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchConfigurationTemplateSsmDocumentArrayInput)(nil)).Elem(), LaunchConfigurationTemplateSsmDocumentArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchConfigurationTemplateSsmExternalParameterInput)(nil)).Elem(), LaunchConfigurationTemplateSsmExternalParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchConfigurationTemplateSsmExternalParameterMapInput)(nil)).Elem(), LaunchConfigurationTemplateSsmExternalParameterMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NetworkMigrationDefinitionCidrMappingInput)(nil)).Elem(), NetworkMigrationDefinitionCidrMappingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NetworkMigrationDefinitionCidrMappingArrayInput)(nil)).Elem(), NetworkMigrationDefinitionCidrMappingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkMigrationDefinitionSourceConfigurationInput)(nil)).Elem(), NetworkMigrationDefinitionSourceConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkMigrationDefinitionSourceConfigurationArrayInput)(nil)).Elem(), NetworkMigrationDefinitionSourceConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkMigrationDefinitionSourceS3ConfigurationInput)(nil)).Elem(), NetworkMigrationDefinitionSourceS3ConfigurationArgs{})
@@ -1610,6 +1721,8 @@ func init() {
 	pulumi.RegisterOutputType(LaunchConfigurationTemplateSsmDocumentArrayOutput{})
 	pulumi.RegisterOutputType(LaunchConfigurationTemplateSsmExternalParameterOutput{})
 	pulumi.RegisterOutputType(LaunchConfigurationTemplateSsmExternalParameterMapOutput{})
+	pulumi.RegisterOutputType(NetworkMigrationDefinitionCidrMappingOutput{})
+	pulumi.RegisterOutputType(NetworkMigrationDefinitionCidrMappingArrayOutput{})
 	pulumi.RegisterOutputType(NetworkMigrationDefinitionSourceConfigurationOutput{})
 	pulumi.RegisterOutputType(NetworkMigrationDefinitionSourceConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(NetworkMigrationDefinitionSourceS3ConfigurationOutput{})

@@ -9,6 +9,7 @@ import * as amplify from "./amplify";
 import * as amplifyuibuilder from "./amplifyuibuilder";
 import * as apigateway from "./apigateway";
 import * as apigatewayv2 from "./apigatewayv2";
+import * as apiportal from "./apiportal";
 import * as appconfig from "./appconfig";
 import * as appflow from "./appflow";
 import * as appintegrations from "./appintegrations";
@@ -61,6 +62,7 @@ import * as configuration from "./configuration";
 import * as connect from "./connect";
 import * as connectcampaignsv2 from "./connectcampaignsv2";
 import * as controltower from "./controltower";
+import * as credentialbroker from "./credentialbroker";
 import * as customerprofiles from "./customerprofiles";
 import * as databrew from "./databrew";
 import * as dataexchange from "./dataexchange";
@@ -85,6 +87,7 @@ import * as efs from "./efs";
 import * as eks from "./eks";
 import * as elasticache from "./elasticache";
 import * as elasticbeanstalk from "./elasticbeanstalk";
+import * as elasticloadbalancingproxy from "./elasticloadbalancingproxy";
 import * as elementalinference from "./elementalinference";
 import * as emr from "./emr";
 import * as emrcontainers from "./emrcontainers";
@@ -166,6 +169,7 @@ import * as observabilityadmin from "./observabilityadmin";
 import * as odb from "./odb";
 import * as omics from "./omics";
 import * as opensearch from "./opensearch";
+import * as opensearchmemory from "./opensearchmemory";
 import * as opensearchserverless from "./opensearchserverless";
 import * as opensearchservice from "./opensearchservice";
 import * as organizations from "./organizations";
@@ -257,6 +261,7 @@ export {
     amplifyuibuilder,
     apigateway,
     apigatewayv2,
+    apiportal,
     appconfig,
     appflow,
     appintegrations,
@@ -309,6 +314,7 @@ export {
     connect,
     connectcampaignsv2,
     controltower,
+    credentialbroker,
     customerprofiles,
     databrew,
     dataexchange,
@@ -333,6 +339,7 @@ export {
     eks,
     elasticache,
     elasticbeanstalk,
+    elasticloadbalancingproxy,
     elementalinference,
     emr,
     emrcontainers,
@@ -414,6 +421,7 @@ export {
     odb,
     omics,
     opensearch,
+    opensearchmemory,
     opensearchserverless,
     opensearchservice,
     organizations,

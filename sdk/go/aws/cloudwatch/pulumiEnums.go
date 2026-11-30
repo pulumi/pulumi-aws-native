@@ -1769,13 +1769,14 @@ func (in *alertQueryLanguagePtr) ToAlertQueryLanguagePtrOutputWithContext(ctx co
 	return pulumi.ToOutputWithContext(ctx, in).(AlertQueryLanguagePtrOutput)
 }
 
-// The target type. Valid values: sns, slack, pagerduty.
+// The target type. Valid values: sns, slack, pagerduty, investigation.
 type AlertTargetType string
 
 const (
-	AlertTargetTypeSns       = AlertTargetType("sns")
-	AlertTargetTypeSlack     = AlertTargetType("slack")
-	AlertTargetTypePagerduty = AlertTargetType("pagerduty")
+	AlertTargetTypeSns           = AlertTargetType("sns")
+	AlertTargetTypeSlack         = AlertTargetType("slack")
+	AlertTargetTypePagerduty     = AlertTargetType("pagerduty")
+	AlertTargetTypeInvestigation = AlertTargetType("investigation")
 )
 
 func (AlertTargetType) ElementType() reflect.Type {
@@ -1903,6 +1904,7 @@ func (o AlertTargetTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Conte
 //	AlertTargetTypeSns
 //	AlertTargetTypeSlack
 //	AlertTargetTypePagerduty
+//	AlertTargetTypeInvestigation
 type AlertTargetTypeInput interface {
 	pulumi.Input
 

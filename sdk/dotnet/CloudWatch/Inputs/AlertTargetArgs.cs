@@ -16,7 +16,7 @@ namespace Pulumi.AwsNative.CloudWatch.Inputs
     public sealed class AlertTargetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration.
+        /// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
         /// </summary>
         [Input("arn", required: true)]
         public Input<string> Arn { get; set; } = null!;
@@ -30,7 +30,7 @@ namespace Pulumi.AwsNative.CloudWatch.Inputs
         }
 
         /// <summary>
-        /// The target type. Valid values: sns, slack, pagerduty.
+        /// The target type. Valid values: sns, slack, pagerduty, investigation.
         /// </summary>
         [Input("type", required: true)]
         public Input<Pulumi.AwsNative.CloudWatch.AlertTargetType> Type { get; set; } = null!;

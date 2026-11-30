@@ -389,7 +389,7 @@ namespace Pulumi.AwsNative.CloudWatch
     }
 
     /// <summary>
-    /// The target type. Valid values: sns, slack, pagerduty.
+    /// The target type. Valid values: sns, slack, pagerduty, investigation.
     /// </summary>
     [EnumType]
     public readonly struct AlertTargetType : IEquatable<AlertTargetType>
@@ -404,6 +404,7 @@ namespace Pulumi.AwsNative.CloudWatch
         public static AlertTargetType Sns { get; } = new AlertTargetType("sns");
         public static AlertTargetType Slack { get; } = new AlertTargetType("slack");
         public static AlertTargetType Pagerduty { get; } = new AlertTargetType("pagerduty");
+        public static AlertTargetType Investigation { get; } = new AlertTargetType("investigation");
 
         public static bool operator ==(AlertTargetType left, AlertTargetType right) => left.Equals(right);
         public static bool operator !=(AlertTargetType left, AlertTargetType right) => !left.Equals(right);

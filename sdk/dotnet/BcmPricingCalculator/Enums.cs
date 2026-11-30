@@ -8,6 +8,64 @@ using Pulumi;
 namespace Pulumi.AwsNative.BcmPricingCalculator
 {
     [EnumType]
+    public readonly struct BillEstimateGroupSharingPreference : IEquatable<BillEstimateGroupSharingPreference>
+    {
+        private readonly string _value;
+
+        private BillEstimateGroupSharingPreference(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static BillEstimateGroupSharingPreference Open { get; } = new BillEstimateGroupSharingPreference("OPEN");
+        public static BillEstimateGroupSharingPreference Prioritized { get; } = new BillEstimateGroupSharingPreference("PRIORITIZED");
+        public static BillEstimateGroupSharingPreference Restricted { get; } = new BillEstimateGroupSharingPreference("RESTRICTED");
+
+        public static bool operator ==(BillEstimateGroupSharingPreference left, BillEstimateGroupSharingPreference right) => left.Equals(right);
+        public static bool operator !=(BillEstimateGroupSharingPreference left, BillEstimateGroupSharingPreference right) => !left.Equals(right);
+
+        public static explicit operator string(BillEstimateGroupSharingPreference value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is BillEstimateGroupSharingPreference other && Equals(other);
+        public bool Equals(BillEstimateGroupSharingPreference other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct BillEstimateStatus : IEquatable<BillEstimateStatus>
+    {
+        private readonly string _value;
+
+        private BillEstimateStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static BillEstimateStatus InProgress { get; } = new BillEstimateStatus("IN_PROGRESS");
+        public static BillEstimateStatus Complete { get; } = new BillEstimateStatus("COMPLETE");
+        public static BillEstimateStatus Failed { get; } = new BillEstimateStatus("FAILED");
+
+        public static bool operator ==(BillEstimateStatus left, BillEstimateStatus right) => left.Equals(right);
+        public static bool operator !=(BillEstimateStatus left, BillEstimateStatus right) => !left.Equals(right);
+
+        public static explicit operator string(BillEstimateStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is BillEstimateStatus other && Equals(other);
+        public bool Equals(BillEstimateStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
     public readonly struct BillScenarioGroupSharingPreference : IEquatable<BillScenarioGroupSharingPreference>
     {
         private readonly string _value;
@@ -58,6 +116,92 @@ namespace Pulumi.AwsNative.BcmPricingCalculator
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is BillScenarioStatus other && Equals(other);
         public bool Equals(BillScenarioStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct WorkloadEstimateCurrencyCode : IEquatable<WorkloadEstimateCurrencyCode>
+    {
+        private readonly string _value;
+
+        private WorkloadEstimateCurrencyCode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static WorkloadEstimateCurrencyCode Usd { get; } = new WorkloadEstimateCurrencyCode("USD");
+
+        public static bool operator ==(WorkloadEstimateCurrencyCode left, WorkloadEstimateCurrencyCode right) => left.Equals(right);
+        public static bool operator !=(WorkloadEstimateCurrencyCode left, WorkloadEstimateCurrencyCode right) => !left.Equals(right);
+
+        public static explicit operator string(WorkloadEstimateCurrencyCode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is WorkloadEstimateCurrencyCode other && Equals(other);
+        public bool Equals(WorkloadEstimateCurrencyCode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct WorkloadEstimateRateType : IEquatable<WorkloadEstimateRateType>
+    {
+        private readonly string _value;
+
+        private WorkloadEstimateRateType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static WorkloadEstimateRateType BeforeDiscounts { get; } = new WorkloadEstimateRateType("BEFORE_DISCOUNTS");
+        public static WorkloadEstimateRateType AfterDiscounts { get; } = new WorkloadEstimateRateType("AFTER_DISCOUNTS");
+        public static WorkloadEstimateRateType AfterDiscountsAndCommitments { get; } = new WorkloadEstimateRateType("AFTER_DISCOUNTS_AND_COMMITMENTS");
+
+        public static bool operator ==(WorkloadEstimateRateType left, WorkloadEstimateRateType right) => left.Equals(right);
+        public static bool operator !=(WorkloadEstimateRateType left, WorkloadEstimateRateType right) => !left.Equals(right);
+
+        public static explicit operator string(WorkloadEstimateRateType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is WorkloadEstimateRateType other && Equals(other);
+        public bool Equals(WorkloadEstimateRateType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct WorkloadEstimateStatus : IEquatable<WorkloadEstimateStatus>
+    {
+        private readonly string _value;
+
+        private WorkloadEstimateStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static WorkloadEstimateStatus Updating { get; } = new WorkloadEstimateStatus("UPDATING");
+        public static WorkloadEstimateStatus Valid { get; } = new WorkloadEstimateStatus("VALID");
+        public static WorkloadEstimateStatus Invalid { get; } = new WorkloadEstimateStatus("INVALID");
+        public static WorkloadEstimateStatus ActionNeeded { get; } = new WorkloadEstimateStatus("ACTION_NEEDED");
+
+        public static bool operator ==(WorkloadEstimateStatus left, WorkloadEstimateStatus right) => left.Equals(right);
+        public static bool operator !=(WorkloadEstimateStatus left, WorkloadEstimateStatus right) => !left.Equals(right);
+
+        public static explicit operator string(WorkloadEstimateStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is WorkloadEstimateStatus other && Equals(other);
+        public bool Equals(WorkloadEstimateStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

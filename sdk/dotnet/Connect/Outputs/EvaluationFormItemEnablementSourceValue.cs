@@ -16,10 +16,13 @@ namespace Pulumi.AwsNative.Connect.Outputs
     [OutputType]
     public sealed class EvaluationFormItemEnablementSourceValue
     {
+        public readonly bool? BooleanValue;
+        public readonly double? NumericValue;
         /// <summary>
         /// A referenceId of the source value.
         /// </summary>
         public readonly string? RefId;
+        public readonly string? StringValue;
         /// <summary>
         /// A type of source item value.
         /// </summary>
@@ -27,11 +30,20 @@ namespace Pulumi.AwsNative.Connect.Outputs
 
         [OutputConstructor]
         private EvaluationFormItemEnablementSourceValue(
+            bool? booleanValue,
+
+            double? numericValue,
+
             string? refId,
+
+            string? stringValue,
 
             Pulumi.AwsNative.Connect.EvaluationFormItemEnablementSourceValueType? type)
         {
+            BooleanValue = booleanValue;
+            NumericValue = numericValue;
             RefId = refId;
+            StringValue = stringValue;
             Type = type;
         }
     }

@@ -30,6 +30,10 @@ export interface GetNetworkMigrationDefinitionResult {
      */
     readonly arn?: string;
     /**
+     * A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
+     */
+    readonly cidrMappings?: outputs.mgn.NetworkMigrationDefinitionCidrMapping[];
+    /**
      * The timestamp when the network migration definition was created.
      */
     readonly createdAt?: string;
@@ -73,6 +77,10 @@ export interface GetNetworkMigrationDefinitionResult {
      * The timestamp when the network migration definition was last updated.
      */
     readonly updatedAt?: string;
+    /**
+     * Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+     */
+    readonly vpcProvisioningStrategy?: enums.mgn.NetworkMigrationDefinitionVpcProvisioningStrategy;
 }
 /**
  * Resource schema for AWS::MGN::NetworkMigrationDefinition

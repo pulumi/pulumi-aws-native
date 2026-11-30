@@ -2460,6 +2460,47 @@ func (i AlertConditionArgs) ToAlertConditionOutputWithContext(ctx context.Contex
 	return pulumi.ToOutputWithContext(ctx, i).(AlertConditionOutput)
 }
 
+func (i AlertConditionArgs) ToAlertConditionPtrOutput() AlertConditionPtrOutput {
+	return i.ToAlertConditionPtrOutputWithContext(context.Background())
+}
+
+func (i AlertConditionArgs) ToAlertConditionPtrOutputWithContext(ctx context.Context) AlertConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertConditionOutput).ToAlertConditionPtrOutputWithContext(ctx)
+}
+
+// AlertConditionPtrInput is an input type that accepts AlertConditionArgs, AlertConditionPtr and AlertConditionPtrOutput values.
+// You can construct a concrete instance of `AlertConditionPtrInput` via:
+//
+//	        AlertConditionArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertConditionPtrInput interface {
+	pulumi.Input
+
+	ToAlertConditionPtrOutput() AlertConditionPtrOutput
+	ToAlertConditionPtrOutputWithContext(context.Context) AlertConditionPtrOutput
+}
+
+type alertConditionPtrType AlertConditionArgs
+
+func AlertConditionPtr(v *AlertConditionArgs) AlertConditionPtrInput {
+	return (*alertConditionPtrType)(v)
+}
+
+func (*alertConditionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertCondition)(nil)).Elem()
+}
+
+func (i *alertConditionPtrType) ToAlertConditionPtrOutput() AlertConditionPtrOutput {
+	return i.ToAlertConditionPtrOutputWithContext(context.Background())
+}
+
+func (i *alertConditionPtrType) ToAlertConditionPtrOutputWithContext(ctx context.Context) AlertConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertConditionPtrOutput)
+}
+
 // The thresholds that set the alert's state. Specify at least one of WarningThreshold and CriticalThreshold.
 type AlertConditionOutput struct{ *pulumi.OutputState }
 
@@ -2473,6 +2514,16 @@ func (o AlertConditionOutput) ToAlertConditionOutput() AlertConditionOutput {
 
 func (o AlertConditionOutput) ToAlertConditionOutputWithContext(ctx context.Context) AlertConditionOutput {
 	return o
+}
+
+func (o AlertConditionOutput) ToAlertConditionPtrOutput() AlertConditionPtrOutput {
+	return o.ToAlertConditionPtrOutputWithContext(context.Background())
+}
+
+func (o AlertConditionOutput) ToAlertConditionPtrOutputWithContext(ctx context.Context) AlertConditionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertCondition) *AlertCondition {
+		return &v
+	}).(AlertConditionPtrOutput)
 }
 
 // The comparison operator. Valid values: GT, GTE, LT, LTE (greater than, greater than or equal to, less than, less than or equal to).
@@ -2617,6 +2668,47 @@ func (i AlertEvaluationArgs) ToAlertEvaluationOutputWithContext(ctx context.Cont
 	return pulumi.ToOutputWithContext(ctx, i).(AlertEvaluationOutput)
 }
 
+func (i AlertEvaluationArgs) ToAlertEvaluationPtrOutput() AlertEvaluationPtrOutput {
+	return i.ToAlertEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (i AlertEvaluationArgs) ToAlertEvaluationPtrOutputWithContext(ctx context.Context) AlertEvaluationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertEvaluationOutput).ToAlertEvaluationPtrOutputWithContext(ctx)
+}
+
+// AlertEvaluationPtrInput is an input type that accepts AlertEvaluationArgs, AlertEvaluationPtr and AlertEvaluationPtrOutput values.
+// You can construct a concrete instance of `AlertEvaluationPtrInput` via:
+//
+//	        AlertEvaluationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertEvaluationPtrInput interface {
+	pulumi.Input
+
+	ToAlertEvaluationPtrOutput() AlertEvaluationPtrOutput
+	ToAlertEvaluationPtrOutputWithContext(context.Context) AlertEvaluationPtrOutput
+}
+
+type alertEvaluationPtrType AlertEvaluationArgs
+
+func AlertEvaluationPtr(v *AlertEvaluationArgs) AlertEvaluationPtrInput {
+	return (*alertEvaluationPtrType)(v)
+}
+
+func (*alertEvaluationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertEvaluation)(nil)).Elem()
+}
+
+func (i *alertEvaluationPtrType) ToAlertEvaluationPtrOutput() AlertEvaluationPtrOutput {
+	return i.ToAlertEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (i *alertEvaluationPtrType) ToAlertEvaluationPtrOutputWithContext(ctx context.Context) AlertEvaluationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertEvaluationPtrOutput)
+}
+
 // How often the alert is evaluated, and how long a change must last before the state changes.
 type AlertEvaluationOutput struct{ *pulumi.OutputState }
 
@@ -2630,6 +2722,16 @@ func (o AlertEvaluationOutput) ToAlertEvaluationOutput() AlertEvaluationOutput {
 
 func (o AlertEvaluationOutput) ToAlertEvaluationOutputWithContext(ctx context.Context) AlertEvaluationOutput {
 	return o
+}
+
+func (o AlertEvaluationOutput) ToAlertEvaluationPtrOutput() AlertEvaluationPtrOutput {
+	return o.ToAlertEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (o AlertEvaluationOutput) ToAlertEvaluationPtrOutputWithContext(ctx context.Context) AlertEvaluationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertEvaluation) *AlertEvaluation {
+		return &v
+	}).(AlertEvaluationPtrOutput)
 }
 
 // The time between evaluations, in seconds. Valid values: 30, 60, 120, 300, 600, 900, 1800, 3600.
@@ -2983,6 +3085,47 @@ func (i AlertQueryArgs) ToAlertQueryOutputWithContext(ctx context.Context) Alert
 	return pulumi.ToOutputWithContext(ctx, i).(AlertQueryOutput)
 }
 
+func (i AlertQueryArgs) ToAlertQueryPtrOutput() AlertQueryPtrOutput {
+	return i.ToAlertQueryPtrOutputWithContext(context.Background())
+}
+
+func (i AlertQueryArgs) ToAlertQueryPtrOutputWithContext(ctx context.Context) AlertQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertQueryOutput).ToAlertQueryPtrOutputWithContext(ctx)
+}
+
+// AlertQueryPtrInput is an input type that accepts AlertQueryArgs, AlertQueryPtr and AlertQueryPtrOutput values.
+// You can construct a concrete instance of `AlertQueryPtrInput` via:
+//
+//	        AlertQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertQueryPtrInput interface {
+	pulumi.Input
+
+	ToAlertQueryPtrOutput() AlertQueryPtrOutput
+	ToAlertQueryPtrOutputWithContext(context.Context) AlertQueryPtrOutput
+}
+
+type alertQueryPtrType AlertQueryArgs
+
+func AlertQueryPtr(v *AlertQueryArgs) AlertQueryPtrInput {
+	return (*alertQueryPtrType)(v)
+}
+
+func (*alertQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertQuery)(nil)).Elem()
+}
+
+func (i *alertQueryPtrType) ToAlertQueryPtrOutput() AlertQueryPtrOutput {
+	return i.ToAlertQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *alertQueryPtrType) ToAlertQueryPtrOutputWithContext(ctx context.Context) AlertQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertQueryPtrOutput)
+}
+
 // The query the alert runs, and the language it is written in.
 type AlertQueryOutput struct{ *pulumi.OutputState }
 
@@ -2996,6 +3139,16 @@ func (o AlertQueryOutput) ToAlertQueryOutput() AlertQueryOutput {
 
 func (o AlertQueryOutput) ToAlertQueryOutputWithContext(ctx context.Context) AlertQueryOutput {
 	return o
+}
+
+func (o AlertQueryOutput) ToAlertQueryPtrOutput() AlertQueryPtrOutput {
+	return o.ToAlertQueryPtrOutputWithContext(context.Background())
+}
+
+func (o AlertQueryOutput) ToAlertQueryPtrOutputWithContext(ctx context.Context) AlertQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertQuery) *AlertQuery {
+		return &v
+	}).(AlertQueryPtrOutput)
 }
 
 // The query expression. For PromQL, the series value is returned in a field named value.
@@ -3052,9 +3205,10 @@ func (o AlertQueryPtrOutput) Language() AlertQueryLanguagePtrOutput {
 	}).(AlertQueryLanguagePtrOutput)
 }
 
-// The rule that defines how the alert is evaluated.
+// The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
 type AlertRule struct {
-	TelemetryRule AlertTelemetryRule `pulumi:"telemetryRule"`
+	SloRule       *AlertSloRule       `pulumi:"sloRule"`
+	TelemetryRule *AlertTelemetryRule `pulumi:"telemetryRule"`
 }
 
 // AlertRuleInput is an input type that accepts AlertRuleArgs and AlertRuleOutput values.
@@ -3068,9 +3222,10 @@ type AlertRuleInput interface {
 	ToAlertRuleOutputWithContext(context.Context) AlertRuleOutput
 }
 
-// The rule that defines how the alert is evaluated.
+// The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
 type AlertRuleArgs struct {
-	TelemetryRule AlertTelemetryRuleInput `pulumi:"telemetryRule"`
+	SloRule       AlertSloRulePtrInput       `pulumi:"sloRule"`
+	TelemetryRule AlertTelemetryRulePtrInput `pulumi:"telemetryRule"`
 }
 
 func (AlertRuleArgs) ElementType() reflect.Type {
@@ -3085,7 +3240,7 @@ func (i AlertRuleArgs) ToAlertRuleOutputWithContext(ctx context.Context) AlertRu
 	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleOutput)
 }
 
-// The rule that defines how the alert is evaluated.
+// The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
 type AlertRuleOutput struct{ *pulumi.OutputState }
 
 func (AlertRuleOutput) ElementType() reflect.Type {
@@ -3100,8 +3255,12 @@ func (o AlertRuleOutput) ToAlertRuleOutputWithContext(ctx context.Context) Alert
 	return o
 }
 
-func (o AlertRuleOutput) TelemetryRule() AlertTelemetryRuleOutput {
-	return o.ApplyT(func(v AlertRule) AlertTelemetryRule { return v.TelemetryRule }).(AlertTelemetryRuleOutput)
+func (o AlertRuleOutput) SloRule() AlertSloRulePtrOutput {
+	return o.ApplyT(func(v AlertRule) *AlertSloRule { return v.SloRule }).(AlertSloRulePtrOutput)
+}
+
+func (o AlertRuleOutput) TelemetryRule() AlertTelemetryRulePtrOutput {
+	return o.ApplyT(func(v AlertRule) *AlertTelemetryRule { return v.TelemetryRule }).(AlertTelemetryRulePtrOutput)
 }
 
 type AlertRulePtrOutput struct{ *pulumi.OutputState }
@@ -3128,13 +3287,892 @@ func (o AlertRulePtrOutput) Elem() AlertRuleOutput {
 	}).(AlertRuleOutput)
 }
 
+func (o AlertRulePtrOutput) SloRule() AlertSloRulePtrOutput {
+	return o.ApplyT(func(v *AlertRule) *AlertSloRule {
+		if v == nil {
+			return nil
+		}
+		return v.SloRule
+	}).(AlertSloRulePtrOutput)
+}
+
 func (o AlertRulePtrOutput) TelemetryRule() AlertTelemetryRulePtrOutput {
 	return o.ApplyT(func(v *AlertRule) *AlertTelemetryRule {
 		if v == nil {
 			return nil
 		}
-		return &v.TelemetryRule
+		return v.TelemetryRule
 	}).(AlertTelemetryRulePtrOutput)
+}
+
+// What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+type AlertSloAlertCondition struct {
+	BurnRate    *AlertSloBurnRateCondition    `pulumi:"burnRate"`
+	ErrorBudget *AlertSloErrorBudgetCondition `pulumi:"errorBudget"`
+}
+
+// AlertSloAlertConditionInput is an input type that accepts AlertSloAlertConditionArgs and AlertSloAlertConditionOutput values.
+// You can construct a concrete instance of `AlertSloAlertConditionInput` via:
+//
+//	AlertSloAlertConditionArgs{...}
+type AlertSloAlertConditionInput interface {
+	pulumi.Input
+
+	ToAlertSloAlertConditionOutput() AlertSloAlertConditionOutput
+	ToAlertSloAlertConditionOutputWithContext(context.Context) AlertSloAlertConditionOutput
+}
+
+// What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+type AlertSloAlertConditionArgs struct {
+	BurnRate    AlertSloBurnRateConditionPtrInput    `pulumi:"burnRate"`
+	ErrorBudget AlertSloErrorBudgetConditionPtrInput `pulumi:"errorBudget"`
+}
+
+func (AlertSloAlertConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloAlertCondition)(nil)).Elem()
+}
+
+func (i AlertSloAlertConditionArgs) ToAlertSloAlertConditionOutput() AlertSloAlertConditionOutput {
+	return i.ToAlertSloAlertConditionOutputWithContext(context.Background())
+}
+
+func (i AlertSloAlertConditionArgs) ToAlertSloAlertConditionOutputWithContext(ctx context.Context) AlertSloAlertConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloAlertConditionOutput)
+}
+
+func (i AlertSloAlertConditionArgs) ToAlertSloAlertConditionPtrOutput() AlertSloAlertConditionPtrOutput {
+	return i.ToAlertSloAlertConditionPtrOutputWithContext(context.Background())
+}
+
+func (i AlertSloAlertConditionArgs) ToAlertSloAlertConditionPtrOutputWithContext(ctx context.Context) AlertSloAlertConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloAlertConditionOutput).ToAlertSloAlertConditionPtrOutputWithContext(ctx)
+}
+
+// AlertSloAlertConditionPtrInput is an input type that accepts AlertSloAlertConditionArgs, AlertSloAlertConditionPtr and AlertSloAlertConditionPtrOutput values.
+// You can construct a concrete instance of `AlertSloAlertConditionPtrInput` via:
+//
+//	        AlertSloAlertConditionArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertSloAlertConditionPtrInput interface {
+	pulumi.Input
+
+	ToAlertSloAlertConditionPtrOutput() AlertSloAlertConditionPtrOutput
+	ToAlertSloAlertConditionPtrOutputWithContext(context.Context) AlertSloAlertConditionPtrOutput
+}
+
+type alertSloAlertConditionPtrType AlertSloAlertConditionArgs
+
+func AlertSloAlertConditionPtr(v *AlertSloAlertConditionArgs) AlertSloAlertConditionPtrInput {
+	return (*alertSloAlertConditionPtrType)(v)
+}
+
+func (*alertSloAlertConditionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloAlertCondition)(nil)).Elem()
+}
+
+func (i *alertSloAlertConditionPtrType) ToAlertSloAlertConditionPtrOutput() AlertSloAlertConditionPtrOutput {
+	return i.ToAlertSloAlertConditionPtrOutputWithContext(context.Background())
+}
+
+func (i *alertSloAlertConditionPtrType) ToAlertSloAlertConditionPtrOutputWithContext(ctx context.Context) AlertSloAlertConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloAlertConditionPtrOutput)
+}
+
+// What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+type AlertSloAlertConditionOutput struct{ *pulumi.OutputState }
+
+func (AlertSloAlertConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloAlertCondition)(nil)).Elem()
+}
+
+func (o AlertSloAlertConditionOutput) ToAlertSloAlertConditionOutput() AlertSloAlertConditionOutput {
+	return o
+}
+
+func (o AlertSloAlertConditionOutput) ToAlertSloAlertConditionOutputWithContext(ctx context.Context) AlertSloAlertConditionOutput {
+	return o
+}
+
+func (o AlertSloAlertConditionOutput) ToAlertSloAlertConditionPtrOutput() AlertSloAlertConditionPtrOutput {
+	return o.ToAlertSloAlertConditionPtrOutputWithContext(context.Background())
+}
+
+func (o AlertSloAlertConditionOutput) ToAlertSloAlertConditionPtrOutputWithContext(ctx context.Context) AlertSloAlertConditionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertSloAlertCondition) *AlertSloAlertCondition {
+		return &v
+	}).(AlertSloAlertConditionPtrOutput)
+}
+
+func (o AlertSloAlertConditionOutput) BurnRate() AlertSloBurnRateConditionPtrOutput {
+	return o.ApplyT(func(v AlertSloAlertCondition) *AlertSloBurnRateCondition { return v.BurnRate }).(AlertSloBurnRateConditionPtrOutput)
+}
+
+func (o AlertSloAlertConditionOutput) ErrorBudget() AlertSloErrorBudgetConditionPtrOutput {
+	return o.ApplyT(func(v AlertSloAlertCondition) *AlertSloErrorBudgetCondition { return v.ErrorBudget }).(AlertSloErrorBudgetConditionPtrOutput)
+}
+
+type AlertSloAlertConditionPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertSloAlertConditionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloAlertCondition)(nil)).Elem()
+}
+
+func (o AlertSloAlertConditionPtrOutput) ToAlertSloAlertConditionPtrOutput() AlertSloAlertConditionPtrOutput {
+	return o
+}
+
+func (o AlertSloAlertConditionPtrOutput) ToAlertSloAlertConditionPtrOutputWithContext(ctx context.Context) AlertSloAlertConditionPtrOutput {
+	return o
+}
+
+func (o AlertSloAlertConditionPtrOutput) Elem() AlertSloAlertConditionOutput {
+	return o.ApplyT(func(v *AlertSloAlertCondition) AlertSloAlertCondition {
+		if v != nil {
+			return *v
+		}
+		var ret AlertSloAlertCondition
+		return ret
+	}).(AlertSloAlertConditionOutput)
+}
+
+func (o AlertSloAlertConditionPtrOutput) BurnRate() AlertSloBurnRateConditionPtrOutput {
+	return o.ApplyT(func(v *AlertSloAlertCondition) *AlertSloBurnRateCondition {
+		if v == nil {
+			return nil
+		}
+		return v.BurnRate
+	}).(AlertSloBurnRateConditionPtrOutput)
+}
+
+func (o AlertSloAlertConditionPtrOutput) ErrorBudget() AlertSloErrorBudgetConditionPtrOutput {
+	return o.ApplyT(func(v *AlertSloAlertCondition) *AlertSloErrorBudgetCondition {
+		if v == nil {
+			return nil
+		}
+		return v.ErrorBudget
+	}).(AlertSloErrorBudgetConditionPtrOutput)
+}
+
+// A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+type AlertSloBurnRateCondition struct {
+	// The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+	CriticalThreshold *float64 `pulumi:"criticalThreshold"`
+	// The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+	ShortWindowMinutes *int `pulumi:"shortWindowMinutes"`
+	// The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+	WarningThreshold *float64 `pulumi:"warningThreshold"`
+	// The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+	WindowMinutes int `pulumi:"windowMinutes"`
+}
+
+// AlertSloBurnRateConditionInput is an input type that accepts AlertSloBurnRateConditionArgs and AlertSloBurnRateConditionOutput values.
+// You can construct a concrete instance of `AlertSloBurnRateConditionInput` via:
+//
+//	AlertSloBurnRateConditionArgs{...}
+type AlertSloBurnRateConditionInput interface {
+	pulumi.Input
+
+	ToAlertSloBurnRateConditionOutput() AlertSloBurnRateConditionOutput
+	ToAlertSloBurnRateConditionOutputWithContext(context.Context) AlertSloBurnRateConditionOutput
+}
+
+// A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+type AlertSloBurnRateConditionArgs struct {
+	// The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+	CriticalThreshold pulumi.Float64PtrInput `pulumi:"criticalThreshold"`
+	// The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+	ShortWindowMinutes pulumi.IntPtrInput `pulumi:"shortWindowMinutes"`
+	// The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+	WarningThreshold pulumi.Float64PtrInput `pulumi:"warningThreshold"`
+	// The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+	WindowMinutes pulumi.IntInput `pulumi:"windowMinutes"`
+}
+
+func (AlertSloBurnRateConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloBurnRateCondition)(nil)).Elem()
+}
+
+func (i AlertSloBurnRateConditionArgs) ToAlertSloBurnRateConditionOutput() AlertSloBurnRateConditionOutput {
+	return i.ToAlertSloBurnRateConditionOutputWithContext(context.Background())
+}
+
+func (i AlertSloBurnRateConditionArgs) ToAlertSloBurnRateConditionOutputWithContext(ctx context.Context) AlertSloBurnRateConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloBurnRateConditionOutput)
+}
+
+func (i AlertSloBurnRateConditionArgs) ToAlertSloBurnRateConditionPtrOutput() AlertSloBurnRateConditionPtrOutput {
+	return i.ToAlertSloBurnRateConditionPtrOutputWithContext(context.Background())
+}
+
+func (i AlertSloBurnRateConditionArgs) ToAlertSloBurnRateConditionPtrOutputWithContext(ctx context.Context) AlertSloBurnRateConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloBurnRateConditionOutput).ToAlertSloBurnRateConditionPtrOutputWithContext(ctx)
+}
+
+// AlertSloBurnRateConditionPtrInput is an input type that accepts AlertSloBurnRateConditionArgs, AlertSloBurnRateConditionPtr and AlertSloBurnRateConditionPtrOutput values.
+// You can construct a concrete instance of `AlertSloBurnRateConditionPtrInput` via:
+//
+//	        AlertSloBurnRateConditionArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertSloBurnRateConditionPtrInput interface {
+	pulumi.Input
+
+	ToAlertSloBurnRateConditionPtrOutput() AlertSloBurnRateConditionPtrOutput
+	ToAlertSloBurnRateConditionPtrOutputWithContext(context.Context) AlertSloBurnRateConditionPtrOutput
+}
+
+type alertSloBurnRateConditionPtrType AlertSloBurnRateConditionArgs
+
+func AlertSloBurnRateConditionPtr(v *AlertSloBurnRateConditionArgs) AlertSloBurnRateConditionPtrInput {
+	return (*alertSloBurnRateConditionPtrType)(v)
+}
+
+func (*alertSloBurnRateConditionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloBurnRateCondition)(nil)).Elem()
+}
+
+func (i *alertSloBurnRateConditionPtrType) ToAlertSloBurnRateConditionPtrOutput() AlertSloBurnRateConditionPtrOutput {
+	return i.ToAlertSloBurnRateConditionPtrOutputWithContext(context.Background())
+}
+
+func (i *alertSloBurnRateConditionPtrType) ToAlertSloBurnRateConditionPtrOutputWithContext(ctx context.Context) AlertSloBurnRateConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloBurnRateConditionPtrOutput)
+}
+
+// A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+type AlertSloBurnRateConditionOutput struct{ *pulumi.OutputState }
+
+func (AlertSloBurnRateConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloBurnRateCondition)(nil)).Elem()
+}
+
+func (o AlertSloBurnRateConditionOutput) ToAlertSloBurnRateConditionOutput() AlertSloBurnRateConditionOutput {
+	return o
+}
+
+func (o AlertSloBurnRateConditionOutput) ToAlertSloBurnRateConditionOutputWithContext(ctx context.Context) AlertSloBurnRateConditionOutput {
+	return o
+}
+
+func (o AlertSloBurnRateConditionOutput) ToAlertSloBurnRateConditionPtrOutput() AlertSloBurnRateConditionPtrOutput {
+	return o.ToAlertSloBurnRateConditionPtrOutputWithContext(context.Background())
+}
+
+func (o AlertSloBurnRateConditionOutput) ToAlertSloBurnRateConditionPtrOutputWithContext(ctx context.Context) AlertSloBurnRateConditionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertSloBurnRateCondition) *AlertSloBurnRateCondition {
+		return &v
+	}).(AlertSloBurnRateConditionPtrOutput)
+}
+
+// The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+func (o AlertSloBurnRateConditionOutput) CriticalThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertSloBurnRateCondition) *float64 { return v.CriticalThreshold }).(pulumi.Float64PtrOutput)
+}
+
+// The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+func (o AlertSloBurnRateConditionOutput) ShortWindowMinutes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertSloBurnRateCondition) *int { return v.ShortWindowMinutes }).(pulumi.IntPtrOutput)
+}
+
+// The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+func (o AlertSloBurnRateConditionOutput) WarningThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertSloBurnRateCondition) *float64 { return v.WarningThreshold }).(pulumi.Float64PtrOutput)
+}
+
+// The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+func (o AlertSloBurnRateConditionOutput) WindowMinutes() pulumi.IntOutput {
+	return o.ApplyT(func(v AlertSloBurnRateCondition) int { return v.WindowMinutes }).(pulumi.IntOutput)
+}
+
+type AlertSloBurnRateConditionPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertSloBurnRateConditionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloBurnRateCondition)(nil)).Elem()
+}
+
+func (o AlertSloBurnRateConditionPtrOutput) ToAlertSloBurnRateConditionPtrOutput() AlertSloBurnRateConditionPtrOutput {
+	return o
+}
+
+func (o AlertSloBurnRateConditionPtrOutput) ToAlertSloBurnRateConditionPtrOutputWithContext(ctx context.Context) AlertSloBurnRateConditionPtrOutput {
+	return o
+}
+
+func (o AlertSloBurnRateConditionPtrOutput) Elem() AlertSloBurnRateConditionOutput {
+	return o.ApplyT(func(v *AlertSloBurnRateCondition) AlertSloBurnRateCondition {
+		if v != nil {
+			return *v
+		}
+		var ret AlertSloBurnRateCondition
+		return ret
+	}).(AlertSloBurnRateConditionOutput)
+}
+
+// The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+func (o AlertSloBurnRateConditionPtrOutput) CriticalThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertSloBurnRateCondition) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.CriticalThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+// The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+func (o AlertSloBurnRateConditionPtrOutput) ShortWindowMinutes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertSloBurnRateCondition) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ShortWindowMinutes
+	}).(pulumi.IntPtrOutput)
+}
+
+// The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+func (o AlertSloBurnRateConditionPtrOutput) WarningThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertSloBurnRateCondition) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.WarningThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+// The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+func (o AlertSloBurnRateConditionPtrOutput) WindowMinutes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertSloBurnRateCondition) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.WindowMinutes
+	}).(pulumi.IntPtrOutput)
+}
+
+// An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+type AlertSloErrorBudgetCondition struct {
+	// The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+	CriticalThreshold *float64 `pulumi:"criticalThreshold"`
+	// The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+	WarningThreshold *float64 `pulumi:"warningThreshold"`
+}
+
+// AlertSloErrorBudgetConditionInput is an input type that accepts AlertSloErrorBudgetConditionArgs and AlertSloErrorBudgetConditionOutput values.
+// You can construct a concrete instance of `AlertSloErrorBudgetConditionInput` via:
+//
+//	AlertSloErrorBudgetConditionArgs{...}
+type AlertSloErrorBudgetConditionInput interface {
+	pulumi.Input
+
+	ToAlertSloErrorBudgetConditionOutput() AlertSloErrorBudgetConditionOutput
+	ToAlertSloErrorBudgetConditionOutputWithContext(context.Context) AlertSloErrorBudgetConditionOutput
+}
+
+// An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+type AlertSloErrorBudgetConditionArgs struct {
+	// The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+	CriticalThreshold pulumi.Float64PtrInput `pulumi:"criticalThreshold"`
+	// The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+	WarningThreshold pulumi.Float64PtrInput `pulumi:"warningThreshold"`
+}
+
+func (AlertSloErrorBudgetConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloErrorBudgetCondition)(nil)).Elem()
+}
+
+func (i AlertSloErrorBudgetConditionArgs) ToAlertSloErrorBudgetConditionOutput() AlertSloErrorBudgetConditionOutput {
+	return i.ToAlertSloErrorBudgetConditionOutputWithContext(context.Background())
+}
+
+func (i AlertSloErrorBudgetConditionArgs) ToAlertSloErrorBudgetConditionOutputWithContext(ctx context.Context) AlertSloErrorBudgetConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloErrorBudgetConditionOutput)
+}
+
+func (i AlertSloErrorBudgetConditionArgs) ToAlertSloErrorBudgetConditionPtrOutput() AlertSloErrorBudgetConditionPtrOutput {
+	return i.ToAlertSloErrorBudgetConditionPtrOutputWithContext(context.Background())
+}
+
+func (i AlertSloErrorBudgetConditionArgs) ToAlertSloErrorBudgetConditionPtrOutputWithContext(ctx context.Context) AlertSloErrorBudgetConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloErrorBudgetConditionOutput).ToAlertSloErrorBudgetConditionPtrOutputWithContext(ctx)
+}
+
+// AlertSloErrorBudgetConditionPtrInput is an input type that accepts AlertSloErrorBudgetConditionArgs, AlertSloErrorBudgetConditionPtr and AlertSloErrorBudgetConditionPtrOutput values.
+// You can construct a concrete instance of `AlertSloErrorBudgetConditionPtrInput` via:
+//
+//	        AlertSloErrorBudgetConditionArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertSloErrorBudgetConditionPtrInput interface {
+	pulumi.Input
+
+	ToAlertSloErrorBudgetConditionPtrOutput() AlertSloErrorBudgetConditionPtrOutput
+	ToAlertSloErrorBudgetConditionPtrOutputWithContext(context.Context) AlertSloErrorBudgetConditionPtrOutput
+}
+
+type alertSloErrorBudgetConditionPtrType AlertSloErrorBudgetConditionArgs
+
+func AlertSloErrorBudgetConditionPtr(v *AlertSloErrorBudgetConditionArgs) AlertSloErrorBudgetConditionPtrInput {
+	return (*alertSloErrorBudgetConditionPtrType)(v)
+}
+
+func (*alertSloErrorBudgetConditionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloErrorBudgetCondition)(nil)).Elem()
+}
+
+func (i *alertSloErrorBudgetConditionPtrType) ToAlertSloErrorBudgetConditionPtrOutput() AlertSloErrorBudgetConditionPtrOutput {
+	return i.ToAlertSloErrorBudgetConditionPtrOutputWithContext(context.Background())
+}
+
+func (i *alertSloErrorBudgetConditionPtrType) ToAlertSloErrorBudgetConditionPtrOutputWithContext(ctx context.Context) AlertSloErrorBudgetConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloErrorBudgetConditionPtrOutput)
+}
+
+// An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+type AlertSloErrorBudgetConditionOutput struct{ *pulumi.OutputState }
+
+func (AlertSloErrorBudgetConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloErrorBudgetCondition)(nil)).Elem()
+}
+
+func (o AlertSloErrorBudgetConditionOutput) ToAlertSloErrorBudgetConditionOutput() AlertSloErrorBudgetConditionOutput {
+	return o
+}
+
+func (o AlertSloErrorBudgetConditionOutput) ToAlertSloErrorBudgetConditionOutputWithContext(ctx context.Context) AlertSloErrorBudgetConditionOutput {
+	return o
+}
+
+func (o AlertSloErrorBudgetConditionOutput) ToAlertSloErrorBudgetConditionPtrOutput() AlertSloErrorBudgetConditionPtrOutput {
+	return o.ToAlertSloErrorBudgetConditionPtrOutputWithContext(context.Background())
+}
+
+func (o AlertSloErrorBudgetConditionOutput) ToAlertSloErrorBudgetConditionPtrOutputWithContext(ctx context.Context) AlertSloErrorBudgetConditionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertSloErrorBudgetCondition) *AlertSloErrorBudgetCondition {
+		return &v
+	}).(AlertSloErrorBudgetConditionPtrOutput)
+}
+
+// The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+func (o AlertSloErrorBudgetConditionOutput) CriticalThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertSloErrorBudgetCondition) *float64 { return v.CriticalThreshold }).(pulumi.Float64PtrOutput)
+}
+
+// The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+func (o AlertSloErrorBudgetConditionOutput) WarningThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertSloErrorBudgetCondition) *float64 { return v.WarningThreshold }).(pulumi.Float64PtrOutput)
+}
+
+type AlertSloErrorBudgetConditionPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertSloErrorBudgetConditionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloErrorBudgetCondition)(nil)).Elem()
+}
+
+func (o AlertSloErrorBudgetConditionPtrOutput) ToAlertSloErrorBudgetConditionPtrOutput() AlertSloErrorBudgetConditionPtrOutput {
+	return o
+}
+
+func (o AlertSloErrorBudgetConditionPtrOutput) ToAlertSloErrorBudgetConditionPtrOutputWithContext(ctx context.Context) AlertSloErrorBudgetConditionPtrOutput {
+	return o
+}
+
+func (o AlertSloErrorBudgetConditionPtrOutput) Elem() AlertSloErrorBudgetConditionOutput {
+	return o.ApplyT(func(v *AlertSloErrorBudgetCondition) AlertSloErrorBudgetCondition {
+		if v != nil {
+			return *v
+		}
+		var ret AlertSloErrorBudgetCondition
+		return ret
+	}).(AlertSloErrorBudgetConditionOutput)
+}
+
+// The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+func (o AlertSloErrorBudgetConditionPtrOutput) CriticalThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertSloErrorBudgetCondition) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.CriticalThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+// The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+func (o AlertSloErrorBudgetConditionPtrOutput) WarningThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertSloErrorBudgetCondition) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.WarningThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+// How often the alert is evaluated, and how long a change must last before the state changes.
+type AlertSloEvaluation struct {
+	// The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+	IntervalSeconds int `pulumi:"intervalSeconds"`
+	// How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+	PendingDurationSeconds *int `pulumi:"pendingDurationSeconds"`
+	// How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+	RecoveryDurationSeconds *int `pulumi:"recoveryDurationSeconds"`
+}
+
+// AlertSloEvaluationInput is an input type that accepts AlertSloEvaluationArgs and AlertSloEvaluationOutput values.
+// You can construct a concrete instance of `AlertSloEvaluationInput` via:
+//
+//	AlertSloEvaluationArgs{...}
+type AlertSloEvaluationInput interface {
+	pulumi.Input
+
+	ToAlertSloEvaluationOutput() AlertSloEvaluationOutput
+	ToAlertSloEvaluationOutputWithContext(context.Context) AlertSloEvaluationOutput
+}
+
+// How often the alert is evaluated, and how long a change must last before the state changes.
+type AlertSloEvaluationArgs struct {
+	// The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+	IntervalSeconds pulumi.IntInput `pulumi:"intervalSeconds"`
+	// How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+	PendingDurationSeconds pulumi.IntPtrInput `pulumi:"pendingDurationSeconds"`
+	// How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+	RecoveryDurationSeconds pulumi.IntPtrInput `pulumi:"recoveryDurationSeconds"`
+}
+
+func (AlertSloEvaluationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloEvaluation)(nil)).Elem()
+}
+
+func (i AlertSloEvaluationArgs) ToAlertSloEvaluationOutput() AlertSloEvaluationOutput {
+	return i.ToAlertSloEvaluationOutputWithContext(context.Background())
+}
+
+func (i AlertSloEvaluationArgs) ToAlertSloEvaluationOutputWithContext(ctx context.Context) AlertSloEvaluationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloEvaluationOutput)
+}
+
+func (i AlertSloEvaluationArgs) ToAlertSloEvaluationPtrOutput() AlertSloEvaluationPtrOutput {
+	return i.ToAlertSloEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (i AlertSloEvaluationArgs) ToAlertSloEvaluationPtrOutputWithContext(ctx context.Context) AlertSloEvaluationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloEvaluationOutput).ToAlertSloEvaluationPtrOutputWithContext(ctx)
+}
+
+// AlertSloEvaluationPtrInput is an input type that accepts AlertSloEvaluationArgs, AlertSloEvaluationPtr and AlertSloEvaluationPtrOutput values.
+// You can construct a concrete instance of `AlertSloEvaluationPtrInput` via:
+//
+//	        AlertSloEvaluationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertSloEvaluationPtrInput interface {
+	pulumi.Input
+
+	ToAlertSloEvaluationPtrOutput() AlertSloEvaluationPtrOutput
+	ToAlertSloEvaluationPtrOutputWithContext(context.Context) AlertSloEvaluationPtrOutput
+}
+
+type alertSloEvaluationPtrType AlertSloEvaluationArgs
+
+func AlertSloEvaluationPtr(v *AlertSloEvaluationArgs) AlertSloEvaluationPtrInput {
+	return (*alertSloEvaluationPtrType)(v)
+}
+
+func (*alertSloEvaluationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloEvaluation)(nil)).Elem()
+}
+
+func (i *alertSloEvaluationPtrType) ToAlertSloEvaluationPtrOutput() AlertSloEvaluationPtrOutput {
+	return i.ToAlertSloEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (i *alertSloEvaluationPtrType) ToAlertSloEvaluationPtrOutputWithContext(ctx context.Context) AlertSloEvaluationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloEvaluationPtrOutput)
+}
+
+// How often the alert is evaluated, and how long a change must last before the state changes.
+type AlertSloEvaluationOutput struct{ *pulumi.OutputState }
+
+func (AlertSloEvaluationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloEvaluation)(nil)).Elem()
+}
+
+func (o AlertSloEvaluationOutput) ToAlertSloEvaluationOutput() AlertSloEvaluationOutput {
+	return o
+}
+
+func (o AlertSloEvaluationOutput) ToAlertSloEvaluationOutputWithContext(ctx context.Context) AlertSloEvaluationOutput {
+	return o
+}
+
+func (o AlertSloEvaluationOutput) ToAlertSloEvaluationPtrOutput() AlertSloEvaluationPtrOutput {
+	return o.ToAlertSloEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (o AlertSloEvaluationOutput) ToAlertSloEvaluationPtrOutputWithContext(ctx context.Context) AlertSloEvaluationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertSloEvaluation) *AlertSloEvaluation {
+		return &v
+	}).(AlertSloEvaluationPtrOutput)
+}
+
+// The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+func (o AlertSloEvaluationOutput) IntervalSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v AlertSloEvaluation) int { return v.IntervalSeconds }).(pulumi.IntOutput)
+}
+
+// How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+func (o AlertSloEvaluationOutput) PendingDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertSloEvaluation) *int { return v.PendingDurationSeconds }).(pulumi.IntPtrOutput)
+}
+
+// How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+func (o AlertSloEvaluationOutput) RecoveryDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertSloEvaluation) *int { return v.RecoveryDurationSeconds }).(pulumi.IntPtrOutput)
+}
+
+type AlertSloEvaluationPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertSloEvaluationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloEvaluation)(nil)).Elem()
+}
+
+func (o AlertSloEvaluationPtrOutput) ToAlertSloEvaluationPtrOutput() AlertSloEvaluationPtrOutput {
+	return o
+}
+
+func (o AlertSloEvaluationPtrOutput) ToAlertSloEvaluationPtrOutputWithContext(ctx context.Context) AlertSloEvaluationPtrOutput {
+	return o
+}
+
+func (o AlertSloEvaluationPtrOutput) Elem() AlertSloEvaluationOutput {
+	return o.ApplyT(func(v *AlertSloEvaluation) AlertSloEvaluation {
+		if v != nil {
+			return *v
+		}
+		var ret AlertSloEvaluation
+		return ret
+	}).(AlertSloEvaluationOutput)
+}
+
+// The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+func (o AlertSloEvaluationPtrOutput) IntervalSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertSloEvaluation) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.IntervalSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+func (o AlertSloEvaluationPtrOutput) PendingDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertSloEvaluation) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PendingDurationSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+func (o AlertSloEvaluationPtrOutput) RecoveryDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertSloEvaluation) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RecoveryDurationSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+type AlertSloRule struct {
+	Condition  AlertSloAlertCondition `pulumi:"condition"`
+	Evaluation AlertSloEvaluation     `pulumi:"evaluation"`
+	NoData     *AlertNoData           `pulumi:"noData"`
+	// The ID of the SLO. It must be in the same space as the alert.
+	SloId string `pulumi:"sloId"`
+}
+
+// AlertSloRuleInput is an input type that accepts AlertSloRuleArgs and AlertSloRuleOutput values.
+// You can construct a concrete instance of `AlertSloRuleInput` via:
+//
+//	AlertSloRuleArgs{...}
+type AlertSloRuleInput interface {
+	pulumi.Input
+
+	ToAlertSloRuleOutput() AlertSloRuleOutput
+	ToAlertSloRuleOutputWithContext(context.Context) AlertSloRuleOutput
+}
+
+// A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+type AlertSloRuleArgs struct {
+	Condition  AlertSloAlertConditionInput `pulumi:"condition"`
+	Evaluation AlertSloEvaluationInput     `pulumi:"evaluation"`
+	NoData     AlertNoDataPtrInput         `pulumi:"noData"`
+	// The ID of the SLO. It must be in the same space as the alert.
+	SloId pulumi.StringInput `pulumi:"sloId"`
+}
+
+func (AlertSloRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloRule)(nil)).Elem()
+}
+
+func (i AlertSloRuleArgs) ToAlertSloRuleOutput() AlertSloRuleOutput {
+	return i.ToAlertSloRuleOutputWithContext(context.Background())
+}
+
+func (i AlertSloRuleArgs) ToAlertSloRuleOutputWithContext(ctx context.Context) AlertSloRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloRuleOutput)
+}
+
+func (i AlertSloRuleArgs) ToAlertSloRulePtrOutput() AlertSloRulePtrOutput {
+	return i.ToAlertSloRulePtrOutputWithContext(context.Background())
+}
+
+func (i AlertSloRuleArgs) ToAlertSloRulePtrOutputWithContext(ctx context.Context) AlertSloRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloRuleOutput).ToAlertSloRulePtrOutputWithContext(ctx)
+}
+
+// AlertSloRulePtrInput is an input type that accepts AlertSloRuleArgs, AlertSloRulePtr and AlertSloRulePtrOutput values.
+// You can construct a concrete instance of `AlertSloRulePtrInput` via:
+//
+//	        AlertSloRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertSloRulePtrInput interface {
+	pulumi.Input
+
+	ToAlertSloRulePtrOutput() AlertSloRulePtrOutput
+	ToAlertSloRulePtrOutputWithContext(context.Context) AlertSloRulePtrOutput
+}
+
+type alertSloRulePtrType AlertSloRuleArgs
+
+func AlertSloRulePtr(v *AlertSloRuleArgs) AlertSloRulePtrInput {
+	return (*alertSloRulePtrType)(v)
+}
+
+func (*alertSloRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloRule)(nil)).Elem()
+}
+
+func (i *alertSloRulePtrType) ToAlertSloRulePtrOutput() AlertSloRulePtrOutput {
+	return i.ToAlertSloRulePtrOutputWithContext(context.Background())
+}
+
+func (i *alertSloRulePtrType) ToAlertSloRulePtrOutputWithContext(ctx context.Context) AlertSloRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloRulePtrOutput)
+}
+
+// A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+type AlertSloRuleOutput struct{ *pulumi.OutputState }
+
+func (AlertSloRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloRule)(nil)).Elem()
+}
+
+func (o AlertSloRuleOutput) ToAlertSloRuleOutput() AlertSloRuleOutput {
+	return o
+}
+
+func (o AlertSloRuleOutput) ToAlertSloRuleOutputWithContext(ctx context.Context) AlertSloRuleOutput {
+	return o
+}
+
+func (o AlertSloRuleOutput) ToAlertSloRulePtrOutput() AlertSloRulePtrOutput {
+	return o.ToAlertSloRulePtrOutputWithContext(context.Background())
+}
+
+func (o AlertSloRuleOutput) ToAlertSloRulePtrOutputWithContext(ctx context.Context) AlertSloRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertSloRule) *AlertSloRule {
+		return &v
+	}).(AlertSloRulePtrOutput)
+}
+
+func (o AlertSloRuleOutput) Condition() AlertSloAlertConditionOutput {
+	return o.ApplyT(func(v AlertSloRule) AlertSloAlertCondition { return v.Condition }).(AlertSloAlertConditionOutput)
+}
+
+func (o AlertSloRuleOutput) Evaluation() AlertSloEvaluationOutput {
+	return o.ApplyT(func(v AlertSloRule) AlertSloEvaluation { return v.Evaluation }).(AlertSloEvaluationOutput)
+}
+
+func (o AlertSloRuleOutput) NoData() AlertNoDataPtrOutput {
+	return o.ApplyT(func(v AlertSloRule) *AlertNoData { return v.NoData }).(AlertNoDataPtrOutput)
+}
+
+// The ID of the SLO. It must be in the same space as the alert.
+func (o AlertSloRuleOutput) SloId() pulumi.StringOutput {
+	return o.ApplyT(func(v AlertSloRule) string { return v.SloId }).(pulumi.StringOutput)
+}
+
+type AlertSloRulePtrOutput struct{ *pulumi.OutputState }
+
+func (AlertSloRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloRule)(nil)).Elem()
+}
+
+func (o AlertSloRulePtrOutput) ToAlertSloRulePtrOutput() AlertSloRulePtrOutput {
+	return o
+}
+
+func (o AlertSloRulePtrOutput) ToAlertSloRulePtrOutputWithContext(ctx context.Context) AlertSloRulePtrOutput {
+	return o
+}
+
+func (o AlertSloRulePtrOutput) Elem() AlertSloRuleOutput {
+	return o.ApplyT(func(v *AlertSloRule) AlertSloRule {
+		if v != nil {
+			return *v
+		}
+		var ret AlertSloRule
+		return ret
+	}).(AlertSloRuleOutput)
+}
+
+func (o AlertSloRulePtrOutput) Condition() AlertSloAlertConditionPtrOutput {
+	return o.ApplyT(func(v *AlertSloRule) *AlertSloAlertCondition {
+		if v == nil {
+			return nil
+		}
+		return &v.Condition
+	}).(AlertSloAlertConditionPtrOutput)
+}
+
+func (o AlertSloRulePtrOutput) Evaluation() AlertSloEvaluationPtrOutput {
+	return o.ApplyT(func(v *AlertSloRule) *AlertSloEvaluation {
+		if v == nil {
+			return nil
+		}
+		return &v.Evaluation
+	}).(AlertSloEvaluationPtrOutput)
+}
+
+func (o AlertSloRulePtrOutput) NoData() AlertNoDataPtrOutput {
+	return o.ApplyT(func(v *AlertSloRule) *AlertNoData {
+		if v == nil {
+			return nil
+		}
+		return v.NoData
+	}).(AlertNoDataPtrOutput)
+}
+
+// The ID of the SLO. It must be in the same space as the alert.
+func (o AlertSloRulePtrOutput) SloId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertSloRule) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SloId
+	}).(pulumi.StringPtrOutput)
 }
 
 // A key-value pair to associate with a resource.
@@ -3147,10 +4185,10 @@ type AlertTag struct {
 
 // Where the notification is sent.
 type AlertTarget struct {
-	// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration.
+	// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
 	Arn      string            `pulumi:"arn"`
 	Metadata map[string]string `pulumi:"metadata"`
-	// The target type. Valid values: sns, slack, pagerduty.
+	// The target type. Valid values: sns, slack, pagerduty, investigation.
 	Type AlertTargetType `pulumi:"type"`
 }
 
@@ -3167,10 +4205,10 @@ type AlertTargetInput interface {
 
 // Where the notification is sent.
 type AlertTargetArgs struct {
-	// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration.
+	// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
 	Arn      pulumi.StringInput    `pulumi:"arn"`
 	Metadata pulumi.StringMapInput `pulumi:"metadata"`
-	// The target type. Valid values: sns, slack, pagerduty.
+	// The target type. Valid values: sns, slack, pagerduty, investigation.
 	Type AlertTargetTypeInput `pulumi:"type"`
 }
 
@@ -3201,7 +4239,7 @@ func (o AlertTargetOutput) ToAlertTargetOutputWithContext(ctx context.Context) A
 	return o
 }
 
-// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration.
+// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
 func (o AlertTargetOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertTarget) string { return v.Arn }).(pulumi.StringOutput)
 }
@@ -3210,7 +4248,7 @@ func (o AlertTargetOutput) Metadata() pulumi.StringMapOutput {
 	return o.ApplyT(func(v AlertTarget) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
 }
 
-// The target type. Valid values: sns, slack, pagerduty.
+// The target type. Valid values: sns, slack, pagerduty, investigation.
 func (o AlertTargetOutput) Type() AlertTargetTypeOutput {
 	return o.ApplyT(func(v AlertTarget) AlertTargetType { return v.Type }).(AlertTargetTypeOutput)
 }
@@ -3254,6 +4292,47 @@ func (i AlertTelemetryRuleArgs) ToAlertTelemetryRuleOutputWithContext(ctx contex
 	return pulumi.ToOutputWithContext(ctx, i).(AlertTelemetryRuleOutput)
 }
 
+func (i AlertTelemetryRuleArgs) ToAlertTelemetryRulePtrOutput() AlertTelemetryRulePtrOutput {
+	return i.ToAlertTelemetryRulePtrOutputWithContext(context.Background())
+}
+
+func (i AlertTelemetryRuleArgs) ToAlertTelemetryRulePtrOutputWithContext(ctx context.Context) AlertTelemetryRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertTelemetryRuleOutput).ToAlertTelemetryRulePtrOutputWithContext(ctx)
+}
+
+// AlertTelemetryRulePtrInput is an input type that accepts AlertTelemetryRuleArgs, AlertTelemetryRulePtr and AlertTelemetryRulePtrOutput values.
+// You can construct a concrete instance of `AlertTelemetryRulePtrInput` via:
+//
+//	        AlertTelemetryRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertTelemetryRulePtrInput interface {
+	pulumi.Input
+
+	ToAlertTelemetryRulePtrOutput() AlertTelemetryRulePtrOutput
+	ToAlertTelemetryRulePtrOutputWithContext(context.Context) AlertTelemetryRulePtrOutput
+}
+
+type alertTelemetryRulePtrType AlertTelemetryRuleArgs
+
+func AlertTelemetryRulePtr(v *AlertTelemetryRuleArgs) AlertTelemetryRulePtrInput {
+	return (*alertTelemetryRulePtrType)(v)
+}
+
+func (*alertTelemetryRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertTelemetryRule)(nil)).Elem()
+}
+
+func (i *alertTelemetryRulePtrType) ToAlertTelemetryRulePtrOutput() AlertTelemetryRulePtrOutput {
+	return i.ToAlertTelemetryRulePtrOutputWithContext(context.Background())
+}
+
+func (i *alertTelemetryRulePtrType) ToAlertTelemetryRulePtrOutputWithContext(ctx context.Context) AlertTelemetryRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertTelemetryRulePtrOutput)
+}
+
 // A rule that queries telemetry, evaluates the result against a condition, and sets how missing data is handled.
 type AlertTelemetryRuleOutput struct{ *pulumi.OutputState }
 
@@ -3267,6 +4346,16 @@ func (o AlertTelemetryRuleOutput) ToAlertTelemetryRuleOutput() AlertTelemetryRul
 
 func (o AlertTelemetryRuleOutput) ToAlertTelemetryRuleOutputWithContext(ctx context.Context) AlertTelemetryRuleOutput {
 	return o
+}
+
+func (o AlertTelemetryRuleOutput) ToAlertTelemetryRulePtrOutput() AlertTelemetryRulePtrOutput {
+	return o.ToAlertTelemetryRulePtrOutputWithContext(context.Background())
+}
+
+func (o AlertTelemetryRuleOutput) ToAlertTelemetryRulePtrOutputWithContext(ctx context.Context) AlertTelemetryRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertTelemetryRule) *AlertTelemetryRule {
+		return &v
+	}).(AlertTelemetryRulePtrOutput)
 }
 
 func (o AlertTelemetryRuleOutput) Condition() AlertConditionOutput {
@@ -6860,15 +7949,29 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlarmWarmUpConfigurationInput)(nil)).Elem(), AlarmWarmUpConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlarmWarmUpConfigurationPtrInput)(nil)).Elem(), AlarmWarmUpConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertConditionInput)(nil)).Elem(), AlertConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertConditionPtrInput)(nil)).Elem(), AlertConditionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertEvaluationInput)(nil)).Elem(), AlertEvaluationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertEvaluationPtrInput)(nil)).Elem(), AlertEvaluationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertNoDataInput)(nil)).Elem(), AlertNoDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertNoDataPtrInput)(nil)).Elem(), AlertNoDataArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertNotificationRuleInput)(nil)).Elem(), AlertNotificationRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertNotificationRuleArrayInput)(nil)).Elem(), AlertNotificationRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertQueryInput)(nil)).Elem(), AlertQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertQueryPtrInput)(nil)).Elem(), AlertQueryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleInput)(nil)).Elem(), AlertRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloAlertConditionInput)(nil)).Elem(), AlertSloAlertConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloAlertConditionPtrInput)(nil)).Elem(), AlertSloAlertConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloBurnRateConditionInput)(nil)).Elem(), AlertSloBurnRateConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloBurnRateConditionPtrInput)(nil)).Elem(), AlertSloBurnRateConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloErrorBudgetConditionInput)(nil)).Elem(), AlertSloErrorBudgetConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloErrorBudgetConditionPtrInput)(nil)).Elem(), AlertSloErrorBudgetConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloEvaluationInput)(nil)).Elem(), AlertSloEvaluationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloEvaluationPtrInput)(nil)).Elem(), AlertSloEvaluationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloRuleInput)(nil)).Elem(), AlertSloRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloRulePtrInput)(nil)).Elem(), AlertSloRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertTargetInput)(nil)).Elem(), AlertTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertTelemetryRuleInput)(nil)).Elem(), AlertTelemetryRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertTelemetryRulePtrInput)(nil)).Elem(), AlertTelemetryRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertTriggerInput)(nil)).Elem(), AlertTriggerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CompositeAlarmActionConfigurationInput)(nil)).Elem(), CompositeAlarmActionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CompositeAlarmActionConfigurationPtrInput)(nil)).Elem(), CompositeAlarmActionConfigurationArgs{})
@@ -6959,6 +8062,16 @@ func init() {
 	pulumi.RegisterOutputType(AlertQueryPtrOutput{})
 	pulumi.RegisterOutputType(AlertRuleOutput{})
 	pulumi.RegisterOutputType(AlertRulePtrOutput{})
+	pulumi.RegisterOutputType(AlertSloAlertConditionOutput{})
+	pulumi.RegisterOutputType(AlertSloAlertConditionPtrOutput{})
+	pulumi.RegisterOutputType(AlertSloBurnRateConditionOutput{})
+	pulumi.RegisterOutputType(AlertSloBurnRateConditionPtrOutput{})
+	pulumi.RegisterOutputType(AlertSloErrorBudgetConditionOutput{})
+	pulumi.RegisterOutputType(AlertSloErrorBudgetConditionPtrOutput{})
+	pulumi.RegisterOutputType(AlertSloEvaluationOutput{})
+	pulumi.RegisterOutputType(AlertSloEvaluationPtrOutput{})
+	pulumi.RegisterOutputType(AlertSloRuleOutput{})
+	pulumi.RegisterOutputType(AlertSloRulePtrOutput{})
 	pulumi.RegisterOutputType(AlertTargetOutput{})
 	pulumi.RegisterOutputType(AlertTelemetryRuleOutput{})
 	pulumi.RegisterOutputType(AlertTelemetryRulePtrOutput{})

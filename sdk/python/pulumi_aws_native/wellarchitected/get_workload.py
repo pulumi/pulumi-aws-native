@@ -26,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetWorkloadResult:
-    def __init__(__self__, account_ids=None, architectural_design=None, aws_regions=None, description=None, discovery_config=None, environment=None, improvement_status=None, industry=None, industry_type=None, non_aws_regions=None, notes=None, review_owner=None, tags=None, workload_arn=None, workload_id=None, workload_name=None):
+    def __init__(__self__, account_ids=None, architectural_design=None, aws_regions=None, description=None, discovery_config=None, environment=None, improvement_status=None, industry=None, industry_type=None, non_aws_regions=None, notes=None, pillar_priorities=None, review_owner=None, tags=None, workload_arn=None, workload_id=None, workload_name=None):
         if account_ids and not isinstance(account_ids, list):
             raise TypeError("Expected argument 'account_ids' to be a list")
         pulumi.set(__self__, "account_ids", account_ids)
@@ -60,6 +60,9 @@ class GetWorkloadResult:
         if notes and not isinstance(notes, str):
             raise TypeError("Expected argument 'notes' to be a str")
         pulumi.set(__self__, "notes", notes)
+        if pillar_priorities and not isinstance(pillar_priorities, list):
+            raise TypeError("Expected argument 'pillar_priorities' to be a list")
+        pulumi.set(__self__, "pillar_priorities", pillar_priorities)
         if review_owner and not isinstance(review_owner, str):
             raise TypeError("Expected argument 'review_owner' to be a str")
         pulumi.set(__self__, "review_owner", review_owner)
@@ -165,6 +168,14 @@ class GetWorkloadResult:
         return pulumi.get(self, "notes")
 
     @_builtins.property
+    @pulumi.getter(name="pillarPriorities")
+    def pillar_priorities(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+        """
+        return pulumi.get(self, "pillar_priorities")
+
+    @_builtins.property
     @pulumi.getter(name="reviewOwner")
     def review_owner(self) -> Optional[_builtins.str]:
         """
@@ -222,6 +233,7 @@ class AwaitableGetWorkloadResult(GetWorkloadResult):
             industry_type=self.industry_type,
             non_aws_regions=self.non_aws_regions,
             notes=self.notes,
+            pillar_priorities=self.pillar_priorities,
             review_owner=self.review_owner,
             tags=self.tags,
             workload_arn=self.workload_arn,
@@ -253,6 +265,7 @@ def get_workload(workload_arn: Optional[_builtins.str] = None,
         industry_type=pulumi.get(__ret__, 'industry_type'),
         non_aws_regions=pulumi.get(__ret__, 'non_aws_regions'),
         notes=pulumi.get(__ret__, 'notes'),
+        pillar_priorities=pulumi.get(__ret__, 'pillar_priorities'),
         review_owner=pulumi.get(__ret__, 'review_owner'),
         tags=pulumi.get(__ret__, 'tags'),
         workload_arn=pulumi.get(__ret__, 'workload_arn'),
@@ -281,6 +294,7 @@ def get_workload_output(workload_arn: pulumi.Input[Optional[_builtins.str]] = No
         industry_type=pulumi.get(__response__, 'industry_type'),
         non_aws_regions=pulumi.get(__response__, 'non_aws_regions'),
         notes=pulumi.get(__response__, 'notes'),
+        pillar_priorities=pulumi.get(__response__, 'pillar_priorities'),
         review_owner=pulumi.get(__response__, 'review_owner'),
         tags=pulumi.get(__response__, 'tags'),
         workload_arn=pulumi.get(__response__, 'workload_arn'),

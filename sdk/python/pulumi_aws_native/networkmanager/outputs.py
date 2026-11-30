@@ -41,6 +41,7 @@ __all__ = [
     'SiteToSiteVpnAttachmentProposedNetworkFunctionGroupChange',
     'SiteToSiteVpnAttachmentProposedSegmentChange',
     'SiteToSiteVpnAttachmentTag',
+    'SseConnectSseRegion',
     'TransitGatewayRouteTableAttachmentProposedNetworkFunctionGroupChange',
     'TransitGatewayRouteTableAttachmentProposedSegmentChange',
     'TransitGatewayRouteTableAttachmentTag',
@@ -1423,6 +1424,41 @@ class SiteToSiteVpnAttachmentTag(dict):
         The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class SseConnectSseRegion(dict):
+    """
+    A region participating in an SSE connect and its per-region peer health status.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "regionName":
+            suggest = "region_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SseConnectSseRegion. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SseConnectSseRegion.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SseConnectSseRegion.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 region_name: _builtins.str):
+        """
+        A region participating in an SSE connect and its per-region peer health status.
+        """
+        pulumi.set(__self__, "region_name", region_name)
+
+    @_builtins.property
+    @pulumi.getter(name="regionName")
+    def region_name(self) -> _builtins.str:
+        return pulumi.get(self, "region_name")
 
 
 @pulumi.output_type

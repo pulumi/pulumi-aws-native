@@ -88,6 +88,18 @@ namespace Pulumi.AwsNative.WellArchitected
         public Output<string?> Notes { get; private set; } = null!;
 
         /// <summary>
+        /// The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+        /// </summary>
+        [Output("pillarPriorities")]
+        public Output<ImmutableArray<string>> PillarPriorities { get; private set; } = null!;
+
+        /// <summary>
+        /// The list of profile ARNs associated with the workload.
+        /// </summary>
+        [Output("profileArns")]
+        public Output<ImmutableArray<string>> ProfileArns { get; private set; } = null!;
+
+        /// <summary>
         /// The review owner of the workload.
         /// </summary>
         [Output("reviewOwner")]
@@ -143,6 +155,7 @@ namespace Pulumi.AwsNative.WellArchitected
                 ReplaceOnChanges =
                 {
                     "lenses[*]",
+                    "profileArns[*]",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -255,6 +268,30 @@ namespace Pulumi.AwsNative.WellArchitected
         /// </summary>
         [Input("notes")]
         public Input<string>? Notes { get; set; }
+
+        [Input("pillarPriorities")]
+        private InputList<string>? _pillarPriorities;
+
+        /// <summary>
+        /// The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+        /// </summary>
+        public InputList<string> PillarPriorities
+        {
+            get => _pillarPriorities ?? (_pillarPriorities = new InputList<string>());
+            set => _pillarPriorities = value;
+        }
+
+        [Input("profileArns")]
+        private InputList<string>? _profileArns;
+
+        /// <summary>
+        /// The list of profile ARNs associated with the workload.
+        /// </summary>
+        public InputList<string> ProfileArns
+        {
+            get => _profileArns ?? (_profileArns = new InputList<string>());
+            set => _profileArns = value;
+        }
 
         /// <summary>
         /// The review owner of the workload.

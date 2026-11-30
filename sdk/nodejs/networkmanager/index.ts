@@ -115,6 +115,16 @@ export const getSiteToSiteVpnAttachment: typeof import("./getSiteToSiteVpnAttach
 export const getSiteToSiteVpnAttachmentOutput: typeof import("./getSiteToSiteVpnAttachment").getSiteToSiteVpnAttachmentOutput = null as any;
 utilities.lazyLoad(exports, ["getSiteToSiteVpnAttachment","getSiteToSiteVpnAttachmentOutput"], () => require("./getSiteToSiteVpnAttachment"));
 
+export { GetSseConnectArgs, GetSseConnectResult, GetSseConnectOutputArgs } from "./getSseConnect";
+export const getSseConnect: typeof import("./getSseConnect").getSseConnect = null as any;
+export const getSseConnectOutput: typeof import("./getSseConnect").getSseConnectOutput = null as any;
+utilities.lazyLoad(exports, ["getSseConnect","getSseConnectOutput"], () => require("./getSseConnect"));
+
+export { GetSseConnectTransitGatewayAttachmentArgs, GetSseConnectTransitGatewayAttachmentResult, GetSseConnectTransitGatewayAttachmentOutputArgs } from "./getSseConnectTransitGatewayAttachment";
+export const getSseConnectTransitGatewayAttachment: typeof import("./getSseConnectTransitGatewayAttachment").getSseConnectTransitGatewayAttachment = null as any;
+export const getSseConnectTransitGatewayAttachmentOutput: typeof import("./getSseConnectTransitGatewayAttachment").getSseConnectTransitGatewayAttachmentOutput = null as any;
+utilities.lazyLoad(exports, ["getSseConnectTransitGatewayAttachment","getSseConnectTransitGatewayAttachmentOutput"], () => require("./getSseConnectTransitGatewayAttachment"));
+
 export { GetTransitGatewayPeeringArgs, GetTransitGatewayPeeringResult, GetTransitGatewayPeeringOutputArgs } from "./getTransitGatewayPeering";
 export const getTransitGatewayPeering: typeof import("./getTransitGatewayPeering").getTransitGatewayPeering = null as any;
 export const getTransitGatewayPeeringOutput: typeof import("./getTransitGatewayPeering").getTransitGatewayPeeringOutput = null as any;
@@ -154,6 +164,16 @@ export { SiteToSiteVpnAttachmentArgs } from "./siteToSiteVpnAttachment";
 export type SiteToSiteVpnAttachment = import("./siteToSiteVpnAttachment").SiteToSiteVpnAttachment;
 export const SiteToSiteVpnAttachment: typeof import("./siteToSiteVpnAttachment").SiteToSiteVpnAttachment = null as any;
 utilities.lazyLoad(exports, ["SiteToSiteVpnAttachment"], () => require("./siteToSiteVpnAttachment"));
+
+export { SseConnectArgs } from "./sseConnect";
+export type SseConnect = import("./sseConnect").SseConnect;
+export const SseConnect: typeof import("./sseConnect").SseConnect = null as any;
+utilities.lazyLoad(exports, ["SseConnect"], () => require("./sseConnect"));
+
+export { SseConnectTransitGatewayAttachmentArgs } from "./sseConnectTransitGatewayAttachment";
+export type SseConnectTransitGatewayAttachment = import("./sseConnectTransitGatewayAttachment").SseConnectTransitGatewayAttachment;
+export const SseConnectTransitGatewayAttachment: typeof import("./sseConnectTransitGatewayAttachment").SseConnectTransitGatewayAttachment = null as any;
+utilities.lazyLoad(exports, ["SseConnectTransitGatewayAttachment"], () => require("./sseConnectTransitGatewayAttachment"));
 
 export { TransitGatewayPeeringArgs } from "./transitGatewayPeering";
 export type TransitGatewayPeering = import("./transitGatewayPeering").TransitGatewayPeering;
@@ -213,6 +233,10 @@ const _module = {
                 return new Site(name, <any>undefined, { urn })
             case "aws-native:networkmanager:SiteToSiteVpnAttachment":
                 return new SiteToSiteVpnAttachment(name, <any>undefined, { urn })
+            case "aws-native:networkmanager:SseConnect":
+                return new SseConnect(name, <any>undefined, { urn })
+            case "aws-native:networkmanager:SseConnectTransitGatewayAttachment":
+                return new SseConnectTransitGatewayAttachment(name, <any>undefined, { urn })
             case "aws-native:networkmanager:TransitGatewayPeering":
                 return new TransitGatewayPeering(name, <any>undefined, { urn })
             case "aws-native:networkmanager:TransitGatewayRegistration":

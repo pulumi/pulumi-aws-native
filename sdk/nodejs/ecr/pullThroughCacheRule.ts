@@ -94,6 +94,7 @@ export class PullThroughCacheRule extends pulumi.CustomResource {
      * The upstream repository prefix associated with the pull through cache rule.
      */
     declare public readonly upstreamRepositoryPrefix: pulumi.Output<string | undefined>;
+    declare public readonly upstreamRoleArn: pulumi.Output<string | undefined>;
 
     /**
      * Create a PullThroughCacheRule resource with the given unique name, arguments, and options.
@@ -112,6 +113,7 @@ export class PullThroughCacheRule extends pulumi.CustomResource {
             resourceInputs["upstreamRegistry"] = args?.upstreamRegistry;
             resourceInputs["upstreamRegistryUrl"] = args?.upstreamRegistryUrl;
             resourceInputs["upstreamRepositoryPrefix"] = args?.upstreamRepositoryPrefix;
+            resourceInputs["upstreamRoleArn"] = args?.upstreamRoleArn;
         } else {
             resourceInputs["credentialArn"] = undefined /*out*/;
             resourceInputs["customRoleArn"] = undefined /*out*/;
@@ -119,9 +121,10 @@ export class PullThroughCacheRule extends pulumi.CustomResource {
             resourceInputs["upstreamRegistry"] = undefined /*out*/;
             resourceInputs["upstreamRegistryUrl"] = undefined /*out*/;
             resourceInputs["upstreamRepositoryPrefix"] = undefined /*out*/;
+            resourceInputs["upstreamRoleArn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["credentialArn", "customRoleArn", "ecrRepositoryPrefix", "upstreamRegistry", "upstreamRegistryUrl", "upstreamRepositoryPrefix"] };
+        const replaceOnChanges = { replaceOnChanges: ["credentialArn", "customRoleArn", "ecrRepositoryPrefix", "upstreamRegistry", "upstreamRegistryUrl", "upstreamRepositoryPrefix", "upstreamRoleArn"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(PullThroughCacheRule.__pulumiType, name, resourceInputs, opts);
     }
@@ -155,4 +158,5 @@ export interface PullThroughCacheRuleArgs {
      * The upstream repository prefix associated with the pull through cache rule.
      */
     upstreamRepositoryPrefix?: pulumi.Input<string | undefined>;
+    upstreamRoleArn?: pulumi.Input<string | undefined>;
 }

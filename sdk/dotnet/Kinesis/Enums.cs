@@ -231,6 +231,102 @@ namespace Pulumi.AwsNative.Kinesis
     }
 
     /// <summary>
+    /// The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+    /// </summary>
+    [EnumType]
+    public readonly struct QueueDeadLetterConfigurationTargetType : IEquatable<QueueDeadLetterConfigurationTargetType>
+    {
+        private readonly string _value;
+
+        private QueueDeadLetterConfigurationTargetType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static QueueDeadLetterConfigurationTargetType BuiltIn { get; } = new QueueDeadLetterConfigurationTargetType("BUILT_IN");
+        public static QueueDeadLetterConfigurationTargetType None { get; } = new QueueDeadLetterConfigurationTargetType("NONE");
+
+        public static bool operator ==(QueueDeadLetterConfigurationTargetType left, QueueDeadLetterConfigurationTargetType right) => left.Equals(right);
+        public static bool operator !=(QueueDeadLetterConfigurationTargetType left, QueueDeadLetterConfigurationTargetType right) => !left.Equals(right);
+
+        public static explicit operator string(QueueDeadLetterConfigurationTargetType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is QueueDeadLetterConfigurationTargetType other && Equals(other);
+        public bool Equals(QueueDeadLetterConfigurationTargetType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The starting position type.
+    /// </summary>
+    [EnumType]
+    public readonly struct QueueStartingPositionType : IEquatable<QueueStartingPositionType>
+    {
+        private readonly string _value;
+
+        private QueueStartingPositionType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static QueueStartingPositionType TrimHorizon { get; } = new QueueStartingPositionType("TRIM_HORIZON");
+        public static QueueStartingPositionType Latest { get; } = new QueueStartingPositionType("LATEST");
+        public static QueueStartingPositionType AtTimestamp { get; } = new QueueStartingPositionType("AT_TIMESTAMP");
+
+        public static bool operator ==(QueueStartingPositionType left, QueueStartingPositionType right) => left.Equals(right);
+        public static bool operator !=(QueueStartingPositionType left, QueueStartingPositionType right) => !left.Equals(right);
+
+        public static explicit operator string(QueueStartingPositionType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is QueueStartingPositionType other && Equals(other);
+        public bool Equals(QueueStartingPositionType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The status of the queue.
+    /// </summary>
+    [EnumType]
+    public readonly struct QueueStatus : IEquatable<QueueStatus>
+    {
+        private readonly string _value;
+
+        private QueueStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static QueueStatus Creating { get; } = new QueueStatus("CREATING");
+        public static QueueStatus Active { get; } = new QueueStatus("ACTIVE");
+        public static QueueStatus Updating { get; } = new QueueStatus("UPDATING");
+        public static QueueStatus Deleting { get; } = new QueueStatus("DELETING");
+
+        public static bool operator ==(QueueStatus left, QueueStatus right) => left.Equals(right);
+        public static bool operator !=(QueueStatus left, QueueStatus right) => !left.Equals(right);
+
+        public static explicit operator string(QueueStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is QueueStatus other && Equals(other);
+        public bool Equals(QueueStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The encryption type to use. The only valid value is KMS.
     /// </summary>
     [EnumType]

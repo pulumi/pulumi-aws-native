@@ -51,6 +51,8 @@ type LookupWorkloadResult struct {
 	NonAwsRegions []string `pulumi:"nonAwsRegions"`
 	// The notes associated with the workload.
 	Notes *string `pulumi:"notes"`
+	// The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+	PillarPriorities []string `pulumi:"pillarPriorities"`
 	// The review owner of the workload.
 	ReviewOwner *string `pulumi:"reviewOwner"`
 	// The tags associated with the workload.
@@ -144,6 +146,11 @@ func (o LookupWorkloadResultOutput) NonAwsRegions() pulumi.StringArrayOutput {
 // The notes associated with the workload.
 func (o LookupWorkloadResultOutput) Notes() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupWorkloadResult) *string { return v.Notes }).(pulumi.StringPtrOutput)
+}
+
+// The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+func (o LookupWorkloadResultOutput) PillarPriorities() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LookupWorkloadResult) []string { return v.PillarPriorities }).(pulumi.StringArrayOutput)
 }
 
 // The review owner of the workload.

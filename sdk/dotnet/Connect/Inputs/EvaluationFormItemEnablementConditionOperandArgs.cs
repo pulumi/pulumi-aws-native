@@ -15,6 +15,9 @@ namespace Pulumi.AwsNative.Connect.Inputs
     /// </summary>
     public sealed class EvaluationFormItemEnablementConditionOperandArgs : global::Pulumi.ResourceArgs
     {
+        [Input("condition")]
+        public Input<Inputs.EvaluationFormItemEnablementConditionArgs>? Condition { get; set; }
+
         /// <summary>
         /// An expression of the enablement condition.
         /// </summary>

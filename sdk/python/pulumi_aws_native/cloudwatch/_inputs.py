@@ -60,6 +60,16 @@ __all__ = [
     'AlertQueryArgsDict',
     'AlertRuleArgs',
     'AlertRuleArgsDict',
+    'AlertSloAlertConditionArgs',
+    'AlertSloAlertConditionArgsDict',
+    'AlertSloBurnRateConditionArgs',
+    'AlertSloBurnRateConditionArgsDict',
+    'AlertSloErrorBudgetConditionArgs',
+    'AlertSloErrorBudgetConditionArgsDict',
+    'AlertSloEvaluationArgs',
+    'AlertSloEvaluationArgsDict',
+    'AlertSloRuleArgs',
+    'AlertSloRuleArgsDict',
     'AlertTargetArgs',
     'AlertTargetArgsDict',
     'AlertTelemetryRuleArgs',
@@ -1573,27 +1583,370 @@ class AlertQueryArgs:
 
 class AlertRuleArgsDict(TypedDict):
     """
-    The rule that defines how the alert is evaluated.
+    The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
     """
-    telemetry_rule: pulumi.Input['AlertTelemetryRuleArgsDict']
+    slo_rule: NotRequired[pulumi.Input[Optional['AlertSloRuleArgsDict']]]
+    telemetry_rule: NotRequired[pulumi.Input[Optional['AlertTelemetryRuleArgsDict']]]
 
 @pulumi.input_type
 class AlertRuleArgs:
     def __init__(__self__, *,
-                 telemetry_rule: pulumi.Input['AlertTelemetryRuleArgs']):
+                 slo_rule: pulumi.Input[Optional['AlertSloRuleArgs']] = None,
+                 telemetry_rule: pulumi.Input[Optional['AlertTelemetryRuleArgs']] = None):
         """
-        The rule that defines how the alert is evaluated.
+        The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
         """
-        pulumi.set(__self__, "telemetry_rule", telemetry_rule)
+        if slo_rule is not None:
+            pulumi.set(__self__, "slo_rule", slo_rule)
+        if telemetry_rule is not None:
+            pulumi.set(__self__, "telemetry_rule", telemetry_rule)
+
+    @_builtins.property
+    @pulumi.getter(name="sloRule")
+    def slo_rule(self) -> pulumi.Input[Optional['AlertSloRuleArgs']]:
+        return pulumi.get(self, "slo_rule")
+
+    @slo_rule.setter
+    def slo_rule(self, value: pulumi.Input[Optional['AlertSloRuleArgs']]):
+        pulumi.set(self, "slo_rule", value)
 
     @_builtins.property
     @pulumi.getter(name="telemetryRule")
-    def telemetry_rule(self) -> pulumi.Input['AlertTelemetryRuleArgs']:
+    def telemetry_rule(self) -> pulumi.Input[Optional['AlertTelemetryRuleArgs']]:
         return pulumi.get(self, "telemetry_rule")
 
     @telemetry_rule.setter
-    def telemetry_rule(self, value: pulumi.Input['AlertTelemetryRuleArgs']):
+    def telemetry_rule(self, value: pulumi.Input[Optional['AlertTelemetryRuleArgs']]):
         pulumi.set(self, "telemetry_rule", value)
+
+
+class AlertSloAlertConditionArgsDict(TypedDict):
+    """
+    What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+    """
+    burn_rate: NotRequired[pulumi.Input[Optional['AlertSloBurnRateConditionArgsDict']]]
+    error_budget: NotRequired[pulumi.Input[Optional['AlertSloErrorBudgetConditionArgsDict']]]
+
+@pulumi.input_type
+class AlertSloAlertConditionArgs:
+    def __init__(__self__, *,
+                 burn_rate: pulumi.Input[Optional['AlertSloBurnRateConditionArgs']] = None,
+                 error_budget: pulumi.Input[Optional['AlertSloErrorBudgetConditionArgs']] = None):
+        """
+        What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+        """
+        if burn_rate is not None:
+            pulumi.set(__self__, "burn_rate", burn_rate)
+        if error_budget is not None:
+            pulumi.set(__self__, "error_budget", error_budget)
+
+    @_builtins.property
+    @pulumi.getter(name="burnRate")
+    def burn_rate(self) -> pulumi.Input[Optional['AlertSloBurnRateConditionArgs']]:
+        return pulumi.get(self, "burn_rate")
+
+    @burn_rate.setter
+    def burn_rate(self, value: pulumi.Input[Optional['AlertSloBurnRateConditionArgs']]):
+        pulumi.set(self, "burn_rate", value)
+
+    @_builtins.property
+    @pulumi.getter(name="errorBudget")
+    def error_budget(self) -> pulumi.Input[Optional['AlertSloErrorBudgetConditionArgs']]:
+        return pulumi.get(self, "error_budget")
+
+    @error_budget.setter
+    def error_budget(self, value: pulumi.Input[Optional['AlertSloErrorBudgetConditionArgs']]):
+        pulumi.set(self, "error_budget", value)
+
+
+class AlertSloBurnRateConditionArgsDict(TypedDict):
+    """
+    A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+    """
+    window_minutes: pulumi.Input[_builtins.int]
+    """
+    The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+    """
+    critical_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+    """
+    short_window_minutes: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+    """
+    warning_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+    """
+
+@pulumi.input_type
+class AlertSloBurnRateConditionArgs:
+    def __init__(__self__, *,
+                 window_minutes: pulumi.Input[_builtins.int],
+                 critical_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+                 short_window_minutes: pulumi.Input[Optional[_builtins.int]] = None,
+                 warning_threshold: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+
+        :param pulumi.Input[_builtins.int] window_minutes: The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+        :param pulumi.Input[_builtins.float] critical_threshold: The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+        :param pulumi.Input[_builtins.int] short_window_minutes: The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+        :param pulumi.Input[_builtins.float] warning_threshold: The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+        """
+        pulumi.set(__self__, "window_minutes", window_minutes)
+        if critical_threshold is not None:
+            pulumi.set(__self__, "critical_threshold", critical_threshold)
+        if short_window_minutes is not None:
+            pulumi.set(__self__, "short_window_minutes", short_window_minutes)
+        if warning_threshold is not None:
+            pulumi.set(__self__, "warning_threshold", warning_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="windowMinutes")
+    def window_minutes(self) -> pulumi.Input[_builtins.int]:
+        """
+        The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+        """
+        return pulumi.get(self, "window_minutes")
+
+    @window_minutes.setter
+    def window_minutes(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "window_minutes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="criticalThreshold")
+    def critical_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+        """
+        return pulumi.get(self, "critical_threshold")
+
+    @critical_threshold.setter
+    def critical_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "critical_threshold", value)
+
+    @_builtins.property
+    @pulumi.getter(name="shortWindowMinutes")
+    def short_window_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+        """
+        return pulumi.get(self, "short_window_minutes")
+
+    @short_window_minutes.setter
+    def short_window_minutes(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "short_window_minutes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="warningThreshold")
+    def warning_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+        """
+        return pulumi.get(self, "warning_threshold")
+
+    @warning_threshold.setter
+    def warning_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "warning_threshold", value)
+
+
+class AlertSloErrorBudgetConditionArgsDict(TypedDict):
+    """
+    An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+    """
+    critical_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+    """
+    warning_threshold: NotRequired[pulumi.Input[Optional[_builtins.float]]]
+    """
+    The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+    """
+
+@pulumi.input_type
+class AlertSloErrorBudgetConditionArgs:
+    def __init__(__self__, *,
+                 critical_threshold: pulumi.Input[Optional[_builtins.float]] = None,
+                 warning_threshold: pulumi.Input[Optional[_builtins.float]] = None):
+        """
+        An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+
+        :param pulumi.Input[_builtins.float] critical_threshold: The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+        :param pulumi.Input[_builtins.float] warning_threshold: The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+        """
+        if critical_threshold is not None:
+            pulumi.set(__self__, "critical_threshold", critical_threshold)
+        if warning_threshold is not None:
+            pulumi.set(__self__, "warning_threshold", warning_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="criticalThreshold")
+    def critical_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+        """
+        return pulumi.get(self, "critical_threshold")
+
+    @critical_threshold.setter
+    def critical_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "critical_threshold", value)
+
+    @_builtins.property
+    @pulumi.getter(name="warningThreshold")
+    def warning_threshold(self) -> pulumi.Input[Optional[_builtins.float]]:
+        """
+        The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+        """
+        return pulumi.get(self, "warning_threshold")
+
+    @warning_threshold.setter
+    def warning_threshold(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "warning_threshold", value)
+
+
+class AlertSloEvaluationArgsDict(TypedDict):
+    """
+    How often the alert is evaluated, and how long a change must last before the state changes.
+    """
+    interval_seconds: pulumi.Input[_builtins.int]
+    """
+    The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+    """
+    pending_duration_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+    """
+    recovery_duration_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+    """
+
+@pulumi.input_type
+class AlertSloEvaluationArgs:
+    def __init__(__self__, *,
+                 interval_seconds: pulumi.Input[_builtins.int],
+                 pending_duration_seconds: pulumi.Input[Optional[_builtins.int]] = None,
+                 recovery_duration_seconds: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        How often the alert is evaluated, and how long a change must last before the state changes.
+
+        :param pulumi.Input[_builtins.int] interval_seconds: The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+        :param pulumi.Input[_builtins.int] pending_duration_seconds: How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+        :param pulumi.Input[_builtins.int] recovery_duration_seconds: How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+        """
+        pulumi.set(__self__, "interval_seconds", interval_seconds)
+        if pending_duration_seconds is not None:
+            pulumi.set(__self__, "pending_duration_seconds", pending_duration_seconds)
+        if recovery_duration_seconds is not None:
+            pulumi.set(__self__, "recovery_duration_seconds", recovery_duration_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="intervalSeconds")
+    def interval_seconds(self) -> pulumi.Input[_builtins.int]:
+        """
+        The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+        """
+        return pulumi.get(self, "interval_seconds")
+
+    @interval_seconds.setter
+    def interval_seconds(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "interval_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="pendingDurationSeconds")
+    def pending_duration_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+        """
+        return pulumi.get(self, "pending_duration_seconds")
+
+    @pending_duration_seconds.setter
+    def pending_duration_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "pending_duration_seconds", value)
+
+    @_builtins.property
+    @pulumi.getter(name="recoveryDurationSeconds")
+    def recovery_duration_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+        """
+        return pulumi.get(self, "recovery_duration_seconds")
+
+    @recovery_duration_seconds.setter
+    def recovery_duration_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "recovery_duration_seconds", value)
+
+
+class AlertSloRuleArgsDict(TypedDict):
+    """
+    A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+    """
+    condition: pulumi.Input['AlertSloAlertConditionArgsDict']
+    evaluation: pulumi.Input['AlertSloEvaluationArgsDict']
+    slo_id: pulumi.Input[_builtins.str]
+    """
+    The ID of the SLO. It must be in the same space as the alert.
+    """
+    no_data: NotRequired[pulumi.Input[Optional['AlertNoDataArgsDict']]]
+
+@pulumi.input_type
+class AlertSloRuleArgs:
+    def __init__(__self__, *,
+                 condition: pulumi.Input['AlertSloAlertConditionArgs'],
+                 evaluation: pulumi.Input['AlertSloEvaluationArgs'],
+                 slo_id: pulumi.Input[_builtins.str],
+                 no_data: pulumi.Input[Optional['AlertNoDataArgs']] = None):
+        """
+        A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+
+        :param pulumi.Input[_builtins.str] slo_id: The ID of the SLO. It must be in the same space as the alert.
+        """
+        pulumi.set(__self__, "condition", condition)
+        pulumi.set(__self__, "evaluation", evaluation)
+        pulumi.set(__self__, "slo_id", slo_id)
+        if no_data is not None:
+            pulumi.set(__self__, "no_data", no_data)
+
+    @_builtins.property
+    @pulumi.getter
+    def condition(self) -> pulumi.Input['AlertSloAlertConditionArgs']:
+        return pulumi.get(self, "condition")
+
+    @condition.setter
+    def condition(self, value: pulumi.Input['AlertSloAlertConditionArgs']):
+        pulumi.set(self, "condition", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def evaluation(self) -> pulumi.Input['AlertSloEvaluationArgs']:
+        return pulumi.get(self, "evaluation")
+
+    @evaluation.setter
+    def evaluation(self, value: pulumi.Input['AlertSloEvaluationArgs']):
+        pulumi.set(self, "evaluation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sloId")
+    def slo_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ID of the SLO. It must be in the same space as the alert.
+        """
+        return pulumi.get(self, "slo_id")
+
+    @slo_id.setter
+    def slo_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "slo_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="noData")
+    def no_data(self) -> pulumi.Input[Optional['AlertNoDataArgs']]:
+        return pulumi.get(self, "no_data")
+
+    @no_data.setter
+    def no_data(self, value: pulumi.Input[Optional['AlertNoDataArgs']]):
+        pulumi.set(self, "no_data", value)
 
 
 class AlertTargetArgsDict(TypedDict):
@@ -1602,11 +1955,11 @@ class AlertTargetArgsDict(TypedDict):
     """
     arn: pulumi.Input[_builtins.str]
     """
-    The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration.
+    The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
     """
     type: pulumi.Input['AlertTargetType']
     """
-    The target type. Valid values: sns, slack, pagerduty.
+    The target type. Valid values: sns, slack, pagerduty, investigation.
     """
     metadata: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
 
@@ -1619,8 +1972,8 @@ class AlertTargetArgs:
         """
         Where the notification is sent.
 
-        :param pulumi.Input[_builtins.str] arn: The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration.
-        :param pulumi.Input['AlertTargetType'] type: The target type. Valid values: sns, slack, pagerduty.
+        :param pulumi.Input[_builtins.str] arn: The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
+        :param pulumi.Input['AlertTargetType'] type: The target type. Valid values: sns, slack, pagerduty, investigation.
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "type", type)
@@ -1631,7 +1984,7 @@ class AlertTargetArgs:
     @pulumi.getter
     def arn(self) -> pulumi.Input[_builtins.str]:
         """
-        The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration.
+        The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
         """
         return pulumi.get(self, "arn")
 
@@ -1643,7 +1996,7 @@ class AlertTargetArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input['AlertTargetType']:
         """
-        The target type. Valid values: sns, slack, pagerduty.
+        The target type. Valid values: sns, slack, pagerduty, investigation.
         """
         return pulumi.get(self, "type")
 

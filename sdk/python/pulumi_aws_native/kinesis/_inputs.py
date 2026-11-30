@@ -40,6 +40,14 @@ __all__ = [
     'ChannelS3TablesDestinationConfigurationArgsDict',
     'ChannelStreamConfigurationArgs',
     'ChannelStreamConfigurationArgsDict',
+    'QueueAttributesArgs',
+    'QueueAttributesArgsDict',
+    'QueueDeadLetterConfigurationArgs',
+    'QueueDeadLetterConfigurationArgsDict',
+    'QueueStartingPositionArgs',
+    'QueueStartingPositionArgsDict',
+    'QueueStreamConfigurationArgs',
+    'QueueStreamConfigurationArgsDict',
     'StreamEncryptionArgs',
     'StreamEncryptionArgsDict',
     'StreamModeDetailsArgs',
@@ -830,6 +838,219 @@ class ChannelStreamConfigurationArgs:
     @stream_arn.setter
     def stream_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "stream_arn", value)
+
+
+class QueueAttributesArgsDict(TypedDict):
+    """
+    Mutable attributes that control queue consumption behavior.
+    """
+    dead_letter_configuration: NotRequired[pulumi.Input[Optional['QueueDeadLetterConfigurationArgsDict']]]
+    """
+    The dead-letter configuration applied to records that exceed the maximum receive count.
+    """
+    visibility_timeout_seconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The duration, in seconds, that a received record is hidden from subsequent receive calls after being handed out to a consumer. Defaults to 30 seconds.
+    """
+
+@pulumi.input_type
+class QueueAttributesArgs:
+    def __init__(__self__, *,
+                 dead_letter_configuration: pulumi.Input[Optional['QueueDeadLetterConfigurationArgs']] = None,
+                 visibility_timeout_seconds: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        Mutable attributes that control queue consumption behavior.
+
+        :param pulumi.Input['QueueDeadLetterConfigurationArgs'] dead_letter_configuration: The dead-letter configuration applied to records that exceed the maximum receive count.
+        :param pulumi.Input[_builtins.int] visibility_timeout_seconds: The duration, in seconds, that a received record is hidden from subsequent receive calls after being handed out to a consumer. Defaults to 30 seconds.
+        """
+        if dead_letter_configuration is not None:
+            pulumi.set(__self__, "dead_letter_configuration", dead_letter_configuration)
+        if visibility_timeout_seconds is not None:
+            pulumi.set(__self__, "visibility_timeout_seconds", visibility_timeout_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="deadLetterConfiguration")
+    def dead_letter_configuration(self) -> pulumi.Input[Optional['QueueDeadLetterConfigurationArgs']]:
+        """
+        The dead-letter configuration applied to records that exceed the maximum receive count.
+        """
+        return pulumi.get(self, "dead_letter_configuration")
+
+    @dead_letter_configuration.setter
+    def dead_letter_configuration(self, value: pulumi.Input[Optional['QueueDeadLetterConfigurationArgs']]):
+        pulumi.set(self, "dead_letter_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="visibilityTimeoutSeconds")
+    def visibility_timeout_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The duration, in seconds, that a received record is hidden from subsequent receive calls after being handed out to a consumer. Defaults to 30 seconds.
+        """
+        return pulumi.get(self, "visibility_timeout_seconds")
+
+    @visibility_timeout_seconds.setter
+    def visibility_timeout_seconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "visibility_timeout_seconds", value)
+
+
+class QueueDeadLetterConfigurationArgsDict(TypedDict):
+    """
+    Configuration controlling where records are sent after exceeding the maximum receive count.
+    """
+    target_type: pulumi.Input['QueueDeadLetterConfigurationTargetType']
+    """
+    The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+    """
+    max_receive_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum number of times a record can be received before it is moved to the dead-letter target. Required when TargetType is BUILT_IN.
+    """
+
+@pulumi.input_type
+class QueueDeadLetterConfigurationArgs:
+    def __init__(__self__, *,
+                 target_type: pulumi.Input['QueueDeadLetterConfigurationTargetType'],
+                 max_receive_count: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        Configuration controlling where records are sent after exceeding the maximum receive count.
+
+        :param pulumi.Input['QueueDeadLetterConfigurationTargetType'] target_type: The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+        :param pulumi.Input[_builtins.int] max_receive_count: The maximum number of times a record can be received before it is moved to the dead-letter target. Required when TargetType is BUILT_IN.
+        """
+        pulumi.set(__self__, "target_type", target_type)
+        if max_receive_count is not None:
+            pulumi.set(__self__, "max_receive_count", max_receive_count)
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> pulumi.Input['QueueDeadLetterConfigurationTargetType']:
+        """
+        The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+        """
+        return pulumi.get(self, "target_type")
+
+    @target_type.setter
+    def target_type(self, value: pulumi.Input['QueueDeadLetterConfigurationTargetType']):
+        pulumi.set(self, "target_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxReceiveCount")
+    def max_receive_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum number of times a record can be received before it is moved to the dead-letter target. Required when TargetType is BUILT_IN.
+        """
+        return pulumi.get(self, "max_receive_count")
+
+    @max_receive_count.setter
+    def max_receive_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_receive_count", value)
+
+
+class QueueStartingPositionArgsDict(TypedDict):
+    """
+    The starting position in the source stream from which the queue reads records.
+    """
+    type: pulumi.Input['QueueStartingPositionType']
+    """
+    The starting position type.
+    """
+    timestamp: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The timestamp to start reading from. Required when Type is AT_TIMESTAMP; the timestamp must not be in the future.
+    """
+
+@pulumi.input_type
+class QueueStartingPositionArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input['QueueStartingPositionType'],
+                 timestamp: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        The starting position in the source stream from which the queue reads records.
+
+        :param pulumi.Input['QueueStartingPositionType'] type: The starting position type.
+        :param pulumi.Input[_builtins.str] timestamp: The timestamp to start reading from. Required when Type is AT_TIMESTAMP; the timestamp must not be in the future.
+        """
+        pulumi.set(__self__, "type", type)
+        if timestamp is not None:
+            pulumi.set(__self__, "timestamp", timestamp)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input['QueueStartingPositionType']:
+        """
+        The starting position type.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input['QueueStartingPositionType']):
+        pulumi.set(self, "type", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def timestamp(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The timestamp to start reading from. Required when Type is AT_TIMESTAMP; the timestamp must not be in the future.
+        """
+        return pulumi.get(self, "timestamp")
+
+    @timestamp.setter
+    def timestamp(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "timestamp", value)
+
+
+class QueueStreamConfigurationArgsDict(TypedDict):
+    """
+    The configuration of the Kinesis stream that the queue reads from.
+    """
+    stream_arn: pulumi.Input[_builtins.str]
+    """
+    The Amazon resource name (ARN) of the Kinesis data stream that the queue reads from.
+    """
+    starting_position: NotRequired[pulumi.Input[Optional['QueueStartingPositionArgsDict']]]
+    """
+    The position in the stream from which the queue starts reading records.
+    """
+
+@pulumi.input_type
+class QueueStreamConfigurationArgs:
+    def __init__(__self__, *,
+                 stream_arn: pulumi.Input[_builtins.str],
+                 starting_position: pulumi.Input[Optional['QueueStartingPositionArgs']] = None):
+        """
+        The configuration of the Kinesis stream that the queue reads from.
+
+        :param pulumi.Input[_builtins.str] stream_arn: The Amazon resource name (ARN) of the Kinesis data stream that the queue reads from.
+        :param pulumi.Input['QueueStartingPositionArgs'] starting_position: The position in the stream from which the queue starts reading records.
+        """
+        pulumi.set(__self__, "stream_arn", stream_arn)
+        if starting_position is not None:
+            pulumi.set(__self__, "starting_position", starting_position)
+
+    @_builtins.property
+    @pulumi.getter(name="streamArn")
+    def stream_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Amazon resource name (ARN) of the Kinesis data stream that the queue reads from.
+        """
+        return pulumi.get(self, "stream_arn")
+
+    @stream_arn.setter
+    def stream_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "stream_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="startingPosition")
+    def starting_position(self) -> pulumi.Input[Optional['QueueStartingPositionArgs']]:
+        """
+        The position in the stream from which the queue starts reading records.
+        """
+        return pulumi.get(self, "starting_position")
+
+    @starting_position.setter
+    def starting_position(self, value: pulumi.Input[Optional['QueueStartingPositionArgs']]):
+        pulumi.set(self, "starting_position", value)
 
 
 class StreamEncryptionArgsDict(TypedDict):

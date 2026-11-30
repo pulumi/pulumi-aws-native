@@ -7,9 +7,28 @@ import pulumi
 from enum import Enum
 
 __all__ = [
+    'BillEstimateGroupSharingPreference',
+    'BillEstimateStatus',
     'BillScenarioGroupSharingPreference',
     'BillScenarioStatus',
+    'WorkloadEstimateCurrencyCode',
+    'WorkloadEstimateRateType',
+    'WorkloadEstimateStatus',
 ]
+
+
+@pulumi.type_token("aws-native:bcmpricingcalculator:BillEstimateGroupSharingPreference")
+class BillEstimateGroupSharingPreference(_builtins.str, Enum):
+    OPEN = "OPEN"
+    PRIORITIZED = "PRIORITIZED"
+    RESTRICTED = "RESTRICTED"
+
+
+@pulumi.type_token("aws-native:bcmpricingcalculator:BillEstimateStatus")
+class BillEstimateStatus(_builtins.str, Enum):
+    IN_PROGRESS = "IN_PROGRESS"
+    COMPLETE = "COMPLETE"
+    FAILED = "FAILED"
 
 
 @pulumi.type_token("aws-native:bcmpricingcalculator:BillScenarioGroupSharingPreference")
@@ -24,3 +43,23 @@ class BillScenarioStatus(_builtins.str, Enum):
     READY = "READY"
     LOCKED = "LOCKED"
     FAILED = "FAILED"
+
+
+@pulumi.type_token("aws-native:bcmpricingcalculator:WorkloadEstimateCurrencyCode")
+class WorkloadEstimateCurrencyCode(_builtins.str, Enum):
+    USD = "USD"
+
+
+@pulumi.type_token("aws-native:bcmpricingcalculator:WorkloadEstimateRateType")
+class WorkloadEstimateRateType(_builtins.str, Enum):
+    BEFORE_DISCOUNTS = "BEFORE_DISCOUNTS"
+    AFTER_DISCOUNTS = "AFTER_DISCOUNTS"
+    AFTER_DISCOUNTS_AND_COMMITMENTS = "AFTER_DISCOUNTS_AND_COMMITMENTS"
+
+
+@pulumi.type_token("aws-native:bcmpricingcalculator:WorkloadEstimateStatus")
+class WorkloadEstimateStatus(_builtins.str, Enum):
+    UPDATING = "UPDATING"
+    VALID = "VALID"
+    INVALID = "INVALID"
+    ACTION_NEEDED = "ACTION_NEEDED"
