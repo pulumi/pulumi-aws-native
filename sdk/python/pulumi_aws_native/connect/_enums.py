@@ -14,6 +14,9 @@ __all__ = [
     'DataTableAttributeValueType',
     'DataTableStatus',
     'DataTableValueLockLevel',
+    'EvaluationFormAiMetricsField',
+    'EvaluationFormContactField',
+    'EvaluationFormEvaluationMetadataField',
     'EvaluationFormEvaluationReviewNotificationRecipientType',
     'EvaluationFormItemEnablementConditionOperator',
     'EvaluationFormItemEnablementConfigurationAction',
@@ -171,6 +174,59 @@ class DataTableValueLockLevel(_builtins.str, Enum):
     VALUE = "VALUE"
 
 
+@pulumi.type_token("aws-native:connect:EvaluationFormAiMetricsField")
+class EvaluationFormAiMetricsField(_builtins.str, Enum):
+    """
+    The AI metrics field used by an AI_METRICS enablement source.
+    """
+    AI_SESSION_IS_HANDED_OFF = "AI_SESSION_IS_HANDED_OFF"
+    AI_SESSION_SELF_SERVICE_DURATION = "AI_SESSION_SELF_SERVICE_DURATION"
+    AI_SESSION_GOAL_SUCCESS_RATE = "AI_SESSION_GOAL_SUCCESS_RATE"
+    AI_SESSION_COMPLETENESS_SCORE = "AI_SESSION_COMPLETENESS_SCORE"
+    AI_SESSION_FAITHFULNESS_SCORE = "AI_SESSION_FAITHFULNESS_SCORE"
+    AI_AGENT_MAX_PROMPT_LATENCY = "AI_AGENT_MAX_PROMPT_LATENCY"
+    AI_TOOL_MAX_LATENCY = "AI_TOOL_MAX_LATENCY"
+    AI_TOOL_SELECTION_ACCURACY = "AI_TOOL_SELECTION_ACCURACY"
+    AI_TOOL_PARAMETER_ACCURACY = "AI_TOOL_PARAMETER_ACCURACY"
+    AI_TOOL_UTILIZATION_ACCURACY = "AI_TOOL_UTILIZATION_ACCURACY"
+
+
+@pulumi.type_token("aws-native:connect:EvaluationFormContactField")
+class EvaluationFormContactField(_builtins.str, Enum):
+    """
+    The contact field used by a CONTACT enablement source.
+    """
+    CATEGORIES = "CATEGORIES"
+    AGENT_ARN = "AGENT_ARN"
+    QUEUE_ARN = "QUEUE_ARN"
+    ROUTING_PROFILE_ARN = "ROUTING_PROFILE_ARN"
+    CHANNEL = "CHANNEL"
+    INITIATION_METHOD = "INITIATION_METHOD"
+    IS_QUEUED = "IS_QUEUED"
+    OVERALL_CUSTOMER_SENTIMENT_SCORE = "OVERALL_CUSTOMER_SENTIMENT_SCORE"
+    OVERALL_AGENT_SENTIMENT_SCORE = "OVERALL_AGENT_SENTIMENT_SCORE"
+    CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT = "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT"
+    CUSTOMER_SENTIMENT_SCORE_WITH_AGENT = "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT"
+    NON_TALK_TIME = "NON_TALK_TIME"
+    NON_TALK_TIME_PERCENTAGE = "NON_TALK_TIME_PERCENTAGE"
+    NUMBER_OF_INTERRUPTIONS = "NUMBER_OF_INTERRUPTIONS"
+    CONTACT_DURATION = "CONTACT_DURATION"
+    AGENT_INTERACTION_DURATION = "AGENT_INTERACTION_DURATION"
+    CUSTOMER_HOLD_TIME = "CUSTOMER_HOLD_TIME"
+    LONGEST_HOLD_DURATION = "LONGEST_HOLD_DURATION"
+    NUMBER_OF_HOLDS = "NUMBER_OF_HOLDS"
+    AGENT_INTERACTION_AND_HOLD_DURATION = "AGENT_INTERACTION_AND_HOLD_DURATION"
+    RECORDING_MEDIA_STREAM_TYPES = "RECORDING_MEDIA_STREAM_TYPES"
+
+
+@pulumi.type_token("aws-native:connect:EvaluationFormEvaluationMetadataField")
+class EvaluationFormEvaluationMetadataField(_builtins.str, Enum):
+    """
+    The evaluation metadata field used by an EVALUATION_METADATA enablement source.
+    """
+    EVALUATION_TYPE = "EVALUATION_TYPE"
+
+
 @pulumi.type_token("aws-native:connect:EvaluationFormEvaluationReviewNotificationRecipientType")
 class EvaluationFormEvaluationReviewNotificationRecipientType(_builtins.str, Enum):
     """
@@ -215,6 +271,12 @@ class EvaluationFormItemEnablementExpressionComparator(_builtins.str, Enum):
     NOT_IN = "NOT_IN"
     ALL_IN = "ALL_IN"
     EXACT = "EXACT"
+    GREATER_THAN = "GREATER_THAN"
+    LESS_THAN = "LESS_THAN"
+    GREATER_THAN_OR_EQUAL_TO = "GREATER_THAN_OR_EQUAL_TO"
+    LESS_THAN_OR_EQUAL_TO = "LESS_THAN_OR_EQUAL_TO"
+    EQUAL_TO = "EQUAL_TO"
+    NOT_EQUAL_TO = "NOT_EQUAL_TO"
 
 
 @pulumi.type_token("aws-native:connect:EvaluationFormItemEnablementSourceType")
@@ -223,6 +285,9 @@ class EvaluationFormItemEnablementSourceType(_builtins.str, Enum):
     A type of source item.
     """
     QUESTION_REF_ID = "QUESTION_REF_ID"
+    CONTACT = "CONTACT"
+    EVALUATION_METADATA = "EVALUATION_METADATA"
+    AI_METRICS = "AI_METRICS"
 
 
 @pulumi.type_token("aws-native:connect:EvaluationFormItemEnablementSourceValueType")
@@ -231,6 +296,9 @@ class EvaluationFormItemEnablementSourceValueType(_builtins.str, Enum):
     A type of source item value.
     """
     OPTION_REF_ID = "OPTION_REF_ID"
+    STRING_VALUE = "STRING_VALUE"
+    NUMERIC_VALUE = "NUMERIC_VALUE"
+    BOOLEAN_VALUE = "BOOLEAN_VALUE"
 
 
 @pulumi.type_token("aws-native:connect:EvaluationFormLanguageConfigurationFormLanguage")
@@ -390,6 +458,15 @@ class EvaluationFormNumericQuestionPropertyValueAutomationLabel(_builtins.str, E
     AGENT_INTERACTION_AND_HOLD_DURATION = "AGENT_INTERACTION_AND_HOLD_DURATION"
     CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT = "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT"
     CUSTOMER_SENTIMENT_SCORE_WITH_AGENT = "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT"
+    AI_SESSION_SELF_SERVICE_DURATION = "AI_SESSION_SELF_SERVICE_DURATION"
+    AI_SESSION_GOAL_SUCCESS_RATE = "AI_SESSION_GOAL_SUCCESS_RATE"
+    AI_SESSION_COMPLETENESS_SCORE = "AI_SESSION_COMPLETENESS_SCORE"
+    AI_SESSION_FAITHFULNESS_SCORE = "AI_SESSION_FAITHFULNESS_SCORE"
+    AI_AGENT_MAX_PROMPT_LATENCY = "AI_AGENT_MAX_PROMPT_LATENCY"
+    AI_TOOL_MAX_LATENCY = "AI_TOOL_MAX_LATENCY"
+    AI_TOOL_SELECTION_ACCURACY = "AI_TOOL_SELECTION_ACCURACY"
+    AI_TOOL_PARAMETER_ACCURACY = "AI_TOOL_PARAMETER_ACCURACY"
+    AI_TOOL_UTILIZATION_ACCURACY = "AI_TOOL_UTILIZATION_ACCURACY"
 
 
 @pulumi.type_token("aws-native:connect:EvaluationFormQuestionAutomationAnswerSourceSourceType")

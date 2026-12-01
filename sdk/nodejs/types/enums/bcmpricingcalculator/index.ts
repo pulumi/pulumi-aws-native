@@ -2,6 +2,22 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const BillEstimateGroupSharingPreference = {
+    Open: "OPEN",
+    Prioritized: "PRIORITIZED",
+    Restricted: "RESTRICTED",
+} as const;
+
+export type BillEstimateGroupSharingPreference = (typeof BillEstimateGroupSharingPreference)[keyof typeof BillEstimateGroupSharingPreference];
+
+export const BillEstimateStatus = {
+    InProgress: "IN_PROGRESS",
+    Complete: "COMPLETE",
+    Failed: "FAILED",
+} as const;
+
+export type BillEstimateStatus = (typeof BillEstimateStatus)[keyof typeof BillEstimateStatus];
+
 export const BillScenarioGroupSharingPreference = {
     Open: "OPEN",
     Prioritized: "PRIORITIZED",
@@ -17,3 +33,26 @@ export const BillScenarioStatus = {
 } as const;
 
 export type BillScenarioStatus = (typeof BillScenarioStatus)[keyof typeof BillScenarioStatus];
+
+export const WorkloadEstimateCurrencyCode = {
+    Usd: "USD",
+} as const;
+
+export type WorkloadEstimateCurrencyCode = (typeof WorkloadEstimateCurrencyCode)[keyof typeof WorkloadEstimateCurrencyCode];
+
+export const WorkloadEstimateRateType = {
+    BeforeDiscounts: "BEFORE_DISCOUNTS",
+    AfterDiscounts: "AFTER_DISCOUNTS",
+    AfterDiscountsAndCommitments: "AFTER_DISCOUNTS_AND_COMMITMENTS",
+} as const;
+
+export type WorkloadEstimateRateType = (typeof WorkloadEstimateRateType)[keyof typeof WorkloadEstimateRateType];
+
+export const WorkloadEstimateStatus = {
+    Updating: "UPDATING",
+    Valid: "VALID",
+    Invalid: "INVALID",
+    ActionNeeded: "ACTION_NEEDED",
+} as const;
+
+export type WorkloadEstimateStatus = (typeof WorkloadEstimateStatus)[keyof typeof WorkloadEstimateStatus];

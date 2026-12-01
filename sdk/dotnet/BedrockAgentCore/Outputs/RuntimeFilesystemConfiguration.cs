@@ -18,6 +18,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Outputs
     {
         public readonly Outputs.RuntimeCapacityProviderVolumeConfiguration? CapacityProviderVolume;
         public readonly Outputs.RuntimeEfsAccessPointConfiguration? EfsAccessPoint;
+        public readonly Outputs.RuntimeS3BucketMountConfiguration? S3BucketMount;
         public readonly Outputs.RuntimeS3FilesAccessPointConfiguration? S3FilesAccessPoint;
         public readonly Outputs.RuntimeSessionStorageConfiguration? SessionStorage;
 
@@ -27,12 +28,15 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Outputs
 
             Outputs.RuntimeEfsAccessPointConfiguration? efsAccessPoint,
 
+            Outputs.RuntimeS3BucketMountConfiguration? s3BucketMount,
+
             Outputs.RuntimeS3FilesAccessPointConfiguration? s3FilesAccessPoint,
 
             Outputs.RuntimeSessionStorageConfiguration? sessionStorage)
         {
             CapacityProviderVolume = capacityProviderVolume;
             EfsAccessPoint = efsAccessPoint;
+            S3BucketMount = s3BucketMount;
             S3FilesAccessPoint = s3FilesAccessPoint;
             SessionStorage = sessionStorage;
         }

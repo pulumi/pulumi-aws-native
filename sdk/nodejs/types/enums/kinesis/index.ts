@@ -78,6 +78,39 @@ export const ChannelStatus = {
  */
 export type ChannelStatus = (typeof ChannelStatus)[keyof typeof ChannelStatus];
 
+export const QueueDeadLetterConfigurationTargetType = {
+    BuiltIn: "BUILT_IN",
+    None: "NONE",
+} as const;
+
+/**
+ * The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+ */
+export type QueueDeadLetterConfigurationTargetType = (typeof QueueDeadLetterConfigurationTargetType)[keyof typeof QueueDeadLetterConfigurationTargetType];
+
+export const QueueStartingPositionType = {
+    TrimHorizon: "TRIM_HORIZON",
+    Latest: "LATEST",
+    AtTimestamp: "AT_TIMESTAMP",
+} as const;
+
+/**
+ * The starting position type.
+ */
+export type QueueStartingPositionType = (typeof QueueStartingPositionType)[keyof typeof QueueStartingPositionType];
+
+export const QueueStatus = {
+    Creating: "CREATING",
+    Active: "ACTIVE",
+    Updating: "UPDATING",
+    Deleting: "DELETING",
+} as const;
+
+/**
+ * The status of the queue.
+ */
+export type QueueStatus = (typeof QueueStatus)[keyof typeof QueueStatus];
+
 export const StreamEncryptionEncryptionType = {
     Kms: "KMS",
 } as const;

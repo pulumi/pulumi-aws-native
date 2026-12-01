@@ -919,6 +919,7 @@ class EvaluationFormItemEnablementConditionOperandArgsDict(TypedDict):
     """
     An operand of the enablement condition.
     """
+    condition: NotRequired[pulumi.Input[Optional['EvaluationFormItemEnablementConditionArgsDict']]]
     expression: NotRequired[pulumi.Input[Optional['EvaluationFormItemEnablementExpressionArgsDict']]]
     """
     An expression of the enablement condition.
@@ -927,14 +928,26 @@ class EvaluationFormItemEnablementConditionOperandArgsDict(TypedDict):
 @pulumi.input_type
 class EvaluationFormItemEnablementConditionOperandArgs:
     def __init__(__self__, *,
+                 condition: pulumi.Input[Optional['EvaluationFormItemEnablementConditionArgs']] = None,
                  expression: pulumi.Input[Optional['EvaluationFormItemEnablementExpressionArgs']] = None):
         """
         An operand of the enablement condition.
 
         :param pulumi.Input['EvaluationFormItemEnablementExpressionArgs'] expression: An expression of the enablement condition.
         """
+        if condition is not None:
+            pulumi.set(__self__, "condition", condition)
         if expression is not None:
             pulumi.set(__self__, "expression", expression)
+
+    @_builtins.property
+    @pulumi.getter
+    def condition(self) -> pulumi.Input[Optional['EvaluationFormItemEnablementConditionArgs']]:
+        return pulumi.get(self, "condition")
+
+    @condition.setter
+    def condition(self, value: pulumi.Input[Optional['EvaluationFormItemEnablementConditionArgs']]):
+        pulumi.set(self, "condition", value)
 
     @_builtins.property
     @pulumi.getter
@@ -1100,16 +1113,26 @@ class EvaluationFormItemEnablementSourceArgsDict(TypedDict):
     """
     A type of source item.
     """
+    ai_metrics_field: NotRequired[pulumi.Input[Optional['EvaluationFormAiMetricsField']]]
+    contact_attribute_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    contact_field: NotRequired[pulumi.Input[Optional['EvaluationFormContactField']]]
+    evaluation_metadata_field: NotRequired[pulumi.Input[Optional['EvaluationFormEvaluationMetadataField']]]
     ref_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A referenceId of the source item.
     """
+    segment_attribute_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class EvaluationFormItemEnablementSourceArgs:
     def __init__(__self__, *,
                  type: pulumi.Input['EvaluationFormItemEnablementSourceType'],
-                 ref_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 ai_metrics_field: pulumi.Input[Optional['EvaluationFormAiMetricsField']] = None,
+                 contact_attribute_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 contact_field: pulumi.Input[Optional['EvaluationFormContactField']] = None,
+                 evaluation_metadata_field: pulumi.Input[Optional['EvaluationFormEvaluationMetadataField']] = None,
+                 ref_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 segment_attribute_key: pulumi.Input[Optional[_builtins.str]] = None):
         """
         An enablement expression source item.
 
@@ -1117,8 +1140,18 @@ class EvaluationFormItemEnablementSourceArgs:
         :param pulumi.Input[_builtins.str] ref_id: A referenceId of the source item.
         """
         pulumi.set(__self__, "type", type)
+        if ai_metrics_field is not None:
+            pulumi.set(__self__, "ai_metrics_field", ai_metrics_field)
+        if contact_attribute_key is not None:
+            pulumi.set(__self__, "contact_attribute_key", contact_attribute_key)
+        if contact_field is not None:
+            pulumi.set(__self__, "contact_field", contact_field)
+        if evaluation_metadata_field is not None:
+            pulumi.set(__self__, "evaluation_metadata_field", evaluation_metadata_field)
         if ref_id is not None:
             pulumi.set(__self__, "ref_id", ref_id)
+        if segment_attribute_key is not None:
+            pulumi.set(__self__, "segment_attribute_key", segment_attribute_key)
 
     @_builtins.property
     @pulumi.getter
@@ -1133,6 +1166,42 @@ class EvaluationFormItemEnablementSourceArgs:
         pulumi.set(self, "type", value)
 
     @_builtins.property
+    @pulumi.getter(name="aiMetricsField")
+    def ai_metrics_field(self) -> pulumi.Input[Optional['EvaluationFormAiMetricsField']]:
+        return pulumi.get(self, "ai_metrics_field")
+
+    @ai_metrics_field.setter
+    def ai_metrics_field(self, value: pulumi.Input[Optional['EvaluationFormAiMetricsField']]):
+        pulumi.set(self, "ai_metrics_field", value)
+
+    @_builtins.property
+    @pulumi.getter(name="contactAttributeKey")
+    def contact_attribute_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "contact_attribute_key")
+
+    @contact_attribute_key.setter
+    def contact_attribute_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "contact_attribute_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="contactField")
+    def contact_field(self) -> pulumi.Input[Optional['EvaluationFormContactField']]:
+        return pulumi.get(self, "contact_field")
+
+    @contact_field.setter
+    def contact_field(self, value: pulumi.Input[Optional['EvaluationFormContactField']]):
+        pulumi.set(self, "contact_field", value)
+
+    @_builtins.property
+    @pulumi.getter(name="evaluationMetadataField")
+    def evaluation_metadata_field(self) -> pulumi.Input[Optional['EvaluationFormEvaluationMetadataField']]:
+        return pulumi.get(self, "evaluation_metadata_field")
+
+    @evaluation_metadata_field.setter
+    def evaluation_metadata_field(self, value: pulumi.Input[Optional['EvaluationFormEvaluationMetadataField']]):
+        pulumi.set(self, "evaluation_metadata_field", value)
+
+    @_builtins.property
     @pulumi.getter(name="refId")
     def ref_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1144,15 +1213,27 @@ class EvaluationFormItemEnablementSourceArgs:
     def ref_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ref_id", value)
 
+    @_builtins.property
+    @pulumi.getter(name="segmentAttributeKey")
+    def segment_attribute_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "segment_attribute_key")
+
+    @segment_attribute_key.setter
+    def segment_attribute_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "segment_attribute_key", value)
+
 
 class EvaluationFormItemEnablementSourceValueArgsDict(TypedDict):
     """
     An enablement expression source value.
     """
+    boolean_value: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    numeric_value: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     ref_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A referenceId of the source value.
     """
+    string_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     type: NotRequired[pulumi.Input[Optional['EvaluationFormItemEnablementSourceValueType']]]
     """
     A type of source item value.
@@ -1161,7 +1242,10 @@ class EvaluationFormItemEnablementSourceValueArgsDict(TypedDict):
 @pulumi.input_type
 class EvaluationFormItemEnablementSourceValueArgs:
     def __init__(__self__, *,
+                 boolean_value: pulumi.Input[Optional[_builtins.bool]] = None,
+                 numeric_value: pulumi.Input[Optional[_builtins.float]] = None,
                  ref_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 string_value: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional['EvaluationFormItemEnablementSourceValueType']] = None):
         """
         An enablement expression source value.
@@ -1169,10 +1253,34 @@ class EvaluationFormItemEnablementSourceValueArgs:
         :param pulumi.Input[_builtins.str] ref_id: A referenceId of the source value.
         :param pulumi.Input['EvaluationFormItemEnablementSourceValueType'] type: A type of source item value.
         """
+        if boolean_value is not None:
+            pulumi.set(__self__, "boolean_value", boolean_value)
+        if numeric_value is not None:
+            pulumi.set(__self__, "numeric_value", numeric_value)
         if ref_id is not None:
             pulumi.set(__self__, "ref_id", ref_id)
+        if string_value is not None:
+            pulumi.set(__self__, "string_value", string_value)
         if type is not None:
             pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="booleanValue")
+    def boolean_value(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "boolean_value")
+
+    @boolean_value.setter
+    def boolean_value(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "boolean_value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="numericValue")
+    def numeric_value(self) -> pulumi.Input[Optional[_builtins.float]]:
+        return pulumi.get(self, "numeric_value")
+
+    @numeric_value.setter
+    def numeric_value(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "numeric_value", value)
 
     @_builtins.property
     @pulumi.getter(name="refId")
@@ -1185,6 +1293,15 @@ class EvaluationFormItemEnablementSourceValueArgs:
     @ref_id.setter
     def ref_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ref_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="stringValue")
+    def string_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "string_value")
+
+    @string_value.setter
+    def string_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "string_value", value)
 
     @_builtins.property
     @pulumi.getter

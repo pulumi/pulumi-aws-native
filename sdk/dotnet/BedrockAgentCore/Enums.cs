@@ -201,6 +201,37 @@ namespace Pulumi.AwsNative.BedrockAgentCore
     }
 
     /// <summary>
+    /// Indicates whether nested virtualization is enabled on the instances, which exposes hardware virtualization (KVM) to agents. Default: DISABLED.
+    /// </summary>
+    [EnumType]
+    public readonly struct CapacityProviderCpuOptionsNestedVirtualization : IEquatable<CapacityProviderCpuOptionsNestedVirtualization>
+    {
+        private readonly string _value;
+
+        private CapacityProviderCpuOptionsNestedVirtualization(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static CapacityProviderCpuOptionsNestedVirtualization Enabled { get; } = new CapacityProviderCpuOptionsNestedVirtualization("ENABLED");
+        public static CapacityProviderCpuOptionsNestedVirtualization Disabled { get; } = new CapacityProviderCpuOptionsNestedVirtualization("DISABLED");
+
+        public static bool operator ==(CapacityProviderCpuOptionsNestedVirtualization left, CapacityProviderCpuOptionsNestedVirtualization right) => left.Equals(right);
+        public static bool operator !=(CapacityProviderCpuOptionsNestedVirtualization left, CapacityProviderCpuOptionsNestedVirtualization right) => !left.Equals(right);
+
+        public static explicit operator string(CapacityProviderCpuOptionsNestedVirtualization value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is CapacityProviderCpuOptionsNestedVirtualization other && Equals(other);
+        public bool Equals(CapacityProviderCpuOptionsNestedVirtualization other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The EBS volume type. Defaults to gp3 if not specified.
     /// </summary>
     [EnumType]
@@ -532,7 +563,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
     }
 
     /// <summary>
-    /// Versioned schema type governing the structure of examples. Immutable after creation.
+    /// Deprecated. This property is ignored by the service; whether an example is predefined or simulated is inferred from its fields. Versioned schema type governing the structure of examples.
     /// </summary>
     [EnumType]
     public readonly struct DatasetSchemaType : IEquatable<DatasetSchemaType>
@@ -1010,6 +1041,34 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is GatewayRateLimitStatus other && Equals(other);
         public bool Equals(GatewayRateLimitStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GatewayResponseInterceptionMode : IEquatable<GatewayResponseInterceptionMode>
+    {
+        private readonly string _value;
+
+        private GatewayResponseInterceptionMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GatewayResponseInterceptionMode Buffered { get; } = new GatewayResponseInterceptionMode("BUFFERED");
+        public static GatewayResponseInterceptionMode Stream { get; } = new GatewayResponseInterceptionMode("STREAM");
+
+        public static bool operator ==(GatewayResponseInterceptionMode left, GatewayResponseInterceptionMode right) => left.Equals(right);
+        public static bool operator !=(GatewayResponseInterceptionMode left, GatewayResponseInterceptionMode right) => !left.Equals(right);
+
+        public static explicit operator string(GatewayResponseInterceptionMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GatewayResponseInterceptionMode other && Equals(other);
+        public bool Equals(GatewayResponseInterceptionMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -3151,6 +3210,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
         public static PaymentConnectorType CoinbaseCdp { get; } = new PaymentConnectorType("CoinbaseCDP");
         public static PaymentConnectorType StripePrivy { get; } = new PaymentConnectorType("StripePrivy");
+        public static PaymentConnectorType AwsBilling { get; } = new PaymentConnectorType("AwsBilling");
 
         public static bool operator ==(PaymentConnectorType left, PaymentConnectorType right) => left.Equals(right);
         public static bool operator !=(PaymentConnectorType left, PaymentConnectorType right) => !left.Equals(right);

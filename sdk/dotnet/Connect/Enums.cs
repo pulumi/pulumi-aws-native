@@ -239,6 +239,125 @@ namespace Pulumi.AwsNative.Connect
     }
 
     /// <summary>
+    /// The AI metrics field used by an AI_METRICS enablement source.
+    /// </summary>
+    [EnumType]
+    public readonly struct EvaluationFormAiMetricsField : IEquatable<EvaluationFormAiMetricsField>
+    {
+        private readonly string _value;
+
+        private EvaluationFormAiMetricsField(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static EvaluationFormAiMetricsField AiSessionIsHandedOff { get; } = new EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF");
+        public static EvaluationFormAiMetricsField AiSessionSelfServiceDuration { get; } = new EvaluationFormAiMetricsField("AI_SESSION_SELF_SERVICE_DURATION");
+        public static EvaluationFormAiMetricsField AiSessionGoalSuccessRate { get; } = new EvaluationFormAiMetricsField("AI_SESSION_GOAL_SUCCESS_RATE");
+        public static EvaluationFormAiMetricsField AiSessionCompletenessScore { get; } = new EvaluationFormAiMetricsField("AI_SESSION_COMPLETENESS_SCORE");
+        public static EvaluationFormAiMetricsField AiSessionFaithfulnessScore { get; } = new EvaluationFormAiMetricsField("AI_SESSION_FAITHFULNESS_SCORE");
+        public static EvaluationFormAiMetricsField AiAgentMaxPromptLatency { get; } = new EvaluationFormAiMetricsField("AI_AGENT_MAX_PROMPT_LATENCY");
+        public static EvaluationFormAiMetricsField AiToolMaxLatency { get; } = new EvaluationFormAiMetricsField("AI_TOOL_MAX_LATENCY");
+        public static EvaluationFormAiMetricsField AiToolSelectionAccuracy { get; } = new EvaluationFormAiMetricsField("AI_TOOL_SELECTION_ACCURACY");
+        public static EvaluationFormAiMetricsField AiToolParameterAccuracy { get; } = new EvaluationFormAiMetricsField("AI_TOOL_PARAMETER_ACCURACY");
+        public static EvaluationFormAiMetricsField AiToolUtilizationAccuracy { get; } = new EvaluationFormAiMetricsField("AI_TOOL_UTILIZATION_ACCURACY");
+
+        public static bool operator ==(EvaluationFormAiMetricsField left, EvaluationFormAiMetricsField right) => left.Equals(right);
+        public static bool operator !=(EvaluationFormAiMetricsField left, EvaluationFormAiMetricsField right) => !left.Equals(right);
+
+        public static explicit operator string(EvaluationFormAiMetricsField value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is EvaluationFormAiMetricsField other && Equals(other);
+        public bool Equals(EvaluationFormAiMetricsField other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The contact field used by a CONTACT enablement source.
+    /// </summary>
+    [EnumType]
+    public readonly struct EvaluationFormContactField : IEquatable<EvaluationFormContactField>
+    {
+        private readonly string _value;
+
+        private EvaluationFormContactField(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static EvaluationFormContactField Categories { get; } = new EvaluationFormContactField("CATEGORIES");
+        public static EvaluationFormContactField AgentArn { get; } = new EvaluationFormContactField("AGENT_ARN");
+        public static EvaluationFormContactField QueueArn { get; } = new EvaluationFormContactField("QUEUE_ARN");
+        public static EvaluationFormContactField RoutingProfileArn { get; } = new EvaluationFormContactField("ROUTING_PROFILE_ARN");
+        public static EvaluationFormContactField Channel { get; } = new EvaluationFormContactField("CHANNEL");
+        public static EvaluationFormContactField InitiationMethod { get; } = new EvaluationFormContactField("INITIATION_METHOD");
+        public static EvaluationFormContactField IsQueued { get; } = new EvaluationFormContactField("IS_QUEUED");
+        public static EvaluationFormContactField OverallCustomerSentimentScore { get; } = new EvaluationFormContactField("OVERALL_CUSTOMER_SENTIMENT_SCORE");
+        public static EvaluationFormContactField OverallAgentSentimentScore { get; } = new EvaluationFormContactField("OVERALL_AGENT_SENTIMENT_SCORE");
+        public static EvaluationFormContactField CustomerSentimentScoreWithoutAgent { get; } = new EvaluationFormContactField("CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT");
+        public static EvaluationFormContactField CustomerSentimentScoreWithAgent { get; } = new EvaluationFormContactField("CUSTOMER_SENTIMENT_SCORE_WITH_AGENT");
+        public static EvaluationFormContactField NonTalkTime { get; } = new EvaluationFormContactField("NON_TALK_TIME");
+        public static EvaluationFormContactField NonTalkTimePercentage { get; } = new EvaluationFormContactField("NON_TALK_TIME_PERCENTAGE");
+        public static EvaluationFormContactField NumberOfInterruptions { get; } = new EvaluationFormContactField("NUMBER_OF_INTERRUPTIONS");
+        public static EvaluationFormContactField ContactDuration { get; } = new EvaluationFormContactField("CONTACT_DURATION");
+        public static EvaluationFormContactField AgentInteractionDuration { get; } = new EvaluationFormContactField("AGENT_INTERACTION_DURATION");
+        public static EvaluationFormContactField CustomerHoldTime { get; } = new EvaluationFormContactField("CUSTOMER_HOLD_TIME");
+        public static EvaluationFormContactField LongestHoldDuration { get; } = new EvaluationFormContactField("LONGEST_HOLD_DURATION");
+        public static EvaluationFormContactField NumberOfHolds { get; } = new EvaluationFormContactField("NUMBER_OF_HOLDS");
+        public static EvaluationFormContactField AgentInteractionAndHoldDuration { get; } = new EvaluationFormContactField("AGENT_INTERACTION_AND_HOLD_DURATION");
+        public static EvaluationFormContactField RecordingMediaStreamTypes { get; } = new EvaluationFormContactField("RECORDING_MEDIA_STREAM_TYPES");
+
+        public static bool operator ==(EvaluationFormContactField left, EvaluationFormContactField right) => left.Equals(right);
+        public static bool operator !=(EvaluationFormContactField left, EvaluationFormContactField right) => !left.Equals(right);
+
+        public static explicit operator string(EvaluationFormContactField value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is EvaluationFormContactField other && Equals(other);
+        public bool Equals(EvaluationFormContactField other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The evaluation metadata field used by an EVALUATION_METADATA enablement source.
+    /// </summary>
+    [EnumType]
+    public readonly struct EvaluationFormEvaluationMetadataField : IEquatable<EvaluationFormEvaluationMetadataField>
+    {
+        private readonly string _value;
+
+        private EvaluationFormEvaluationMetadataField(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static EvaluationFormEvaluationMetadataField EvaluationType { get; } = new EvaluationFormEvaluationMetadataField("EVALUATION_TYPE");
+
+        public static bool operator ==(EvaluationFormEvaluationMetadataField left, EvaluationFormEvaluationMetadataField right) => left.Equals(right);
+        public static bool operator !=(EvaluationFormEvaluationMetadataField left, EvaluationFormEvaluationMetadataField right) => !left.Equals(right);
+
+        public static explicit operator string(EvaluationFormEvaluationMetadataField value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is EvaluationFormEvaluationMetadataField other && Equals(other);
+        public bool Equals(EvaluationFormEvaluationMetadataField other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The type of notification recipient.
     /// </summary>
     [EnumType]
@@ -378,6 +497,12 @@ namespace Pulumi.AwsNative.Connect
         public static EvaluationFormItemEnablementExpressionComparator NotIn { get; } = new EvaluationFormItemEnablementExpressionComparator("NOT_IN");
         public static EvaluationFormItemEnablementExpressionComparator AllIn { get; } = new EvaluationFormItemEnablementExpressionComparator("ALL_IN");
         public static EvaluationFormItemEnablementExpressionComparator Exact { get; } = new EvaluationFormItemEnablementExpressionComparator("EXACT");
+        public static EvaluationFormItemEnablementExpressionComparator GreaterThan { get; } = new EvaluationFormItemEnablementExpressionComparator("GREATER_THAN");
+        public static EvaluationFormItemEnablementExpressionComparator LessThan { get; } = new EvaluationFormItemEnablementExpressionComparator("LESS_THAN");
+        public static EvaluationFormItemEnablementExpressionComparator GreaterThanOrEqualTo { get; } = new EvaluationFormItemEnablementExpressionComparator("GREATER_THAN_OR_EQUAL_TO");
+        public static EvaluationFormItemEnablementExpressionComparator LessThanOrEqualTo { get; } = new EvaluationFormItemEnablementExpressionComparator("LESS_THAN_OR_EQUAL_TO");
+        public static EvaluationFormItemEnablementExpressionComparator EqualTo { get; } = new EvaluationFormItemEnablementExpressionComparator("EQUAL_TO");
+        public static EvaluationFormItemEnablementExpressionComparator NotEqualTo { get; } = new EvaluationFormItemEnablementExpressionComparator("NOT_EQUAL_TO");
 
         public static bool operator ==(EvaluationFormItemEnablementExpressionComparator left, EvaluationFormItemEnablementExpressionComparator right) => left.Equals(right);
         public static bool operator !=(EvaluationFormItemEnablementExpressionComparator left, EvaluationFormItemEnablementExpressionComparator right) => !left.Equals(right);
@@ -408,6 +533,9 @@ namespace Pulumi.AwsNative.Connect
         }
 
         public static EvaluationFormItemEnablementSourceType QuestionRefId { get; } = new EvaluationFormItemEnablementSourceType("QUESTION_REF_ID");
+        public static EvaluationFormItemEnablementSourceType Contact { get; } = new EvaluationFormItemEnablementSourceType("CONTACT");
+        public static EvaluationFormItemEnablementSourceType EvaluationMetadata { get; } = new EvaluationFormItemEnablementSourceType("EVALUATION_METADATA");
+        public static EvaluationFormItemEnablementSourceType AiMetrics { get; } = new EvaluationFormItemEnablementSourceType("AI_METRICS");
 
         public static bool operator ==(EvaluationFormItemEnablementSourceType left, EvaluationFormItemEnablementSourceType right) => left.Equals(right);
         public static bool operator !=(EvaluationFormItemEnablementSourceType left, EvaluationFormItemEnablementSourceType right) => !left.Equals(right);
@@ -438,6 +566,9 @@ namespace Pulumi.AwsNative.Connect
         }
 
         public static EvaluationFormItemEnablementSourceValueType OptionRefId { get; } = new EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID");
+        public static EvaluationFormItemEnablementSourceValueType StringValue { get; } = new EvaluationFormItemEnablementSourceValueType("STRING_VALUE");
+        public static EvaluationFormItemEnablementSourceValueType NumericValue { get; } = new EvaluationFormItemEnablementSourceValueType("NUMERIC_VALUE");
+        public static EvaluationFormItemEnablementSourceValueType BooleanValue { get; } = new EvaluationFormItemEnablementSourceValueType("BOOLEAN_VALUE");
 
         public static bool operator ==(EvaluationFormItemEnablementSourceValueType left, EvaluationFormItemEnablementSourceValueType right) => left.Equals(right);
         public static bool operator !=(EvaluationFormItemEnablementSourceValueType left, EvaluationFormItemEnablementSourceValueType right) => !left.Equals(right);
@@ -707,6 +838,15 @@ namespace Pulumi.AwsNative.Connect
         public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AgentInteractionAndHoldDuration { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AGENT_INTERACTION_AND_HOLD_DURATION");
         public static EvaluationFormNumericQuestionPropertyValueAutomationLabel CustomerSentimentScoreWithoutAgent { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT");
         public static EvaluationFormNumericQuestionPropertyValueAutomationLabel CustomerSentimentScoreWithAgent { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("CUSTOMER_SENTIMENT_SCORE_WITH_AGENT");
+        public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiSessionSelfServiceDuration { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_SESSION_SELF_SERVICE_DURATION");
+        public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiSessionGoalSuccessRate { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_SESSION_GOAL_SUCCESS_RATE");
+        public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiSessionCompletenessScore { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_SESSION_COMPLETENESS_SCORE");
+        public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiSessionFaithfulnessScore { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_SESSION_FAITHFULNESS_SCORE");
+        public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiAgentMaxPromptLatency { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_AGENT_MAX_PROMPT_LATENCY");
+        public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiToolMaxLatency { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_MAX_LATENCY");
+        public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiToolSelectionAccuracy { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_SELECTION_ACCURACY");
+        public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiToolParameterAccuracy { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_PARAMETER_ACCURACY");
+        public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiToolUtilizationAccuracy { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_UTILIZATION_ACCURACY");
 
         public static bool operator ==(EvaluationFormNumericQuestionPropertyValueAutomationLabel left, EvaluationFormNumericQuestionPropertyValueAutomationLabel right) => left.Equals(right);
         public static bool operator !=(EvaluationFormNumericQuestionPropertyValueAutomationLabel left, EvaluationFormNumericQuestionPropertyValueAutomationLabel right) => !left.Equals(right);

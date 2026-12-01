@@ -186,6 +186,12 @@ __all__ = [
     'StorageLensCloudWatchMetricsArgsDict',
     'StorageLensConfigurationArgs',
     'StorageLensConfigurationArgsDict',
+    'StorageLensCostAndUsageReportsPrefixLevelArgs',
+    'StorageLensCostAndUsageReportsPrefixLevelArgsDict',
+    'StorageLensCostAndUsageReportsPublishArgs',
+    'StorageLensCostAndUsageReportsPublishArgsDict',
+    'StorageLensCostAndUsageReportsSelectionCriteriaArgs',
+    'StorageLensCostAndUsageReportsSelectionCriteriaArgsDict',
     'StorageLensDataExportArgs',
     'StorageLensDataExportArgsDict',
     'StorageLensDetailedStatusCodesMetricsArgs',
@@ -210,6 +216,8 @@ __all__ = [
     'StorageLensGroupSelectionCriteriaArgsDict',
     'StorageLensGroupTagArgs',
     'StorageLensGroupTagArgsDict',
+    'StorageLensIntAccessTiersArgs',
+    'StorageLensIntAccessTiersArgsDict',
     'StorageLensPrefixLevelArgs',
     'StorageLensPrefixLevelArgsDict',
     'StorageLensPrefixLevelStorageMetricsArgs',
@@ -6119,6 +6127,7 @@ class StorageLensConfigurationArgsDict(TypedDict):
     """
     This property contains the details of the AWS Organization for the S3 Storage Lens configuration.
     """
+    cost_and_usage_reports_publish: NotRequired[pulumi.Input[Optional['StorageLensCostAndUsageReportsPublishArgsDict']]]
     data_export: NotRequired[pulumi.Input[Optional['StorageLensDataExportArgsDict']]]
     """
     This property contains the details of this S3 Storage Lens configuration's metrics export.
@@ -6135,6 +6144,7 @@ class StorageLensConfigurationArgsDict(TypedDict):
     """
     This property contains the details of the bucket and or Regions included for Amazon S3 Storage Lens configuration.
     """
+    int_access_tiers: NotRequired[pulumi.Input[Optional['StorageLensIntAccessTiersArgsDict']]]
     prefix_delimiter: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The delimiter to divide S3 key into hierarchy of prefixes.
@@ -6151,10 +6161,12 @@ class StorageLensConfigurationArgs:
                  id: pulumi.Input[_builtins.str],
                  is_enabled: pulumi.Input[_builtins.bool],
                  aws_org: pulumi.Input[Optional['StorageLensAwsOrgArgs']] = None,
+                 cost_and_usage_reports_publish: pulumi.Input[Optional['StorageLensCostAndUsageReportsPublishArgs']] = None,
                  data_export: pulumi.Input[Optional['StorageLensDataExportArgs']] = None,
                  exclude: pulumi.Input[Optional['StorageLensBucketsAndRegionsArgs']] = None,
                  expanded_prefixes_data_export: pulumi.Input[Optional['StorageLensExpandedPrefixesDataExportArgs']] = None,
                  include: pulumi.Input[Optional['StorageLensBucketsAndRegionsArgs']] = None,
+                 int_access_tiers: pulumi.Input[Optional['StorageLensIntAccessTiersArgs']] = None,
                  prefix_delimiter: pulumi.Input[Optional[_builtins.str]] = None,
                  storage_lens_arn: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -6176,6 +6188,8 @@ class StorageLensConfigurationArgs:
         pulumi.set(__self__, "is_enabled", is_enabled)
         if aws_org is not None:
             pulumi.set(__self__, "aws_org", aws_org)
+        if cost_and_usage_reports_publish is not None:
+            pulumi.set(__self__, "cost_and_usage_reports_publish", cost_and_usage_reports_publish)
         if data_export is not None:
             pulumi.set(__self__, "data_export", data_export)
         if exclude is not None:
@@ -6184,6 +6198,8 @@ class StorageLensConfigurationArgs:
             pulumi.set(__self__, "expanded_prefixes_data_export", expanded_prefixes_data_export)
         if include is not None:
             pulumi.set(__self__, "include", include)
+        if int_access_tiers is not None:
+            pulumi.set(__self__, "int_access_tiers", int_access_tiers)
         if prefix_delimiter is not None:
             pulumi.set(__self__, "prefix_delimiter", prefix_delimiter)
         if storage_lens_arn is not None:
@@ -6238,6 +6254,15 @@ class StorageLensConfigurationArgs:
         pulumi.set(self, "aws_org", value)
 
     @_builtins.property
+    @pulumi.getter(name="costAndUsageReportsPublish")
+    def cost_and_usage_reports_publish(self) -> pulumi.Input[Optional['StorageLensCostAndUsageReportsPublishArgs']]:
+        return pulumi.get(self, "cost_and_usage_reports_publish")
+
+    @cost_and_usage_reports_publish.setter
+    def cost_and_usage_reports_publish(self, value: pulumi.Input[Optional['StorageLensCostAndUsageReportsPublishArgs']]):
+        pulumi.set(self, "cost_and_usage_reports_publish", value)
+
+    @_builtins.property
     @pulumi.getter(name="dataExport")
     def data_export(self) -> pulumi.Input[Optional['StorageLensDataExportArgs']]:
         """
@@ -6286,6 +6311,15 @@ class StorageLensConfigurationArgs:
         pulumi.set(self, "include", value)
 
     @_builtins.property
+    @pulumi.getter(name="intAccessTiers")
+    def int_access_tiers(self) -> pulumi.Input[Optional['StorageLensIntAccessTiersArgs']]:
+        return pulumi.get(self, "int_access_tiers")
+
+    @int_access_tiers.setter
+    def int_access_tiers(self, value: pulumi.Input[Optional['StorageLensIntAccessTiersArgs']]):
+        pulumi.set(self, "int_access_tiers", value)
+
+    @_builtins.property
     @pulumi.getter(name="prefixDelimiter")
     def prefix_delimiter(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -6308,6 +6342,132 @@ class StorageLensConfigurationArgs:
     @storage_lens_arn.setter
     def storage_lens_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "storage_lens_arn", value)
+
+
+class StorageLensCostAndUsageReportsPrefixLevelArgsDict(TypedDict):
+    """
+    Prefix-level settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+    """
+    is_enabled: pulumi.Input[_builtins.bool]
+    """
+    Specifies whether publishing prefix-level metrics to AWS Cost and Usage Reports is enabled or disabled.
+    """
+    selection_criteria: NotRequired[pulumi.Input[Optional['StorageLensCostAndUsageReportsSelectionCriteriaArgsDict']]]
+
+@pulumi.input_type
+class StorageLensCostAndUsageReportsPrefixLevelArgs:
+    def __init__(__self__, *,
+                 is_enabled: pulumi.Input[_builtins.bool],
+                 selection_criteria: pulumi.Input[Optional['StorageLensCostAndUsageReportsSelectionCriteriaArgs']] = None):
+        """
+        Prefix-level settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+
+        :param pulumi.Input[_builtins.bool] is_enabled: Specifies whether publishing prefix-level metrics to AWS Cost and Usage Reports is enabled or disabled.
+        """
+        pulumi.set(__self__, "is_enabled", is_enabled)
+        if selection_criteria is not None:
+            pulumi.set(__self__, "selection_criteria", selection_criteria)
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Specifies whether publishing prefix-level metrics to AWS Cost and Usage Reports is enabled or disabled.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @is_enabled.setter
+    def is_enabled(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "is_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="selectionCriteria")
+    def selection_criteria(self) -> pulumi.Input[Optional['StorageLensCostAndUsageReportsSelectionCriteriaArgs']]:
+        return pulumi.get(self, "selection_criteria")
+
+    @selection_criteria.setter
+    def selection_criteria(self, value: pulumi.Input[Optional['StorageLensCostAndUsageReportsSelectionCriteriaArgs']]):
+        pulumi.set(self, "selection_criteria", value)
+
+
+class StorageLensCostAndUsageReportsPublishArgsDict(TypedDict):
+    """
+    Settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+    """
+    prefix_level: NotRequired[pulumi.Input[Optional['StorageLensCostAndUsageReportsPrefixLevelArgsDict']]]
+
+@pulumi.input_type
+class StorageLensCostAndUsageReportsPublishArgs:
+    def __init__(__self__, *,
+                 prefix_level: pulumi.Input[Optional['StorageLensCostAndUsageReportsPrefixLevelArgs']] = None):
+        """
+        Settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+        """
+        if prefix_level is not None:
+            pulumi.set(__self__, "prefix_level", prefix_level)
+
+    @_builtins.property
+    @pulumi.getter(name="prefixLevel")
+    def prefix_level(self) -> pulumi.Input[Optional['StorageLensCostAndUsageReportsPrefixLevelArgs']]:
+        return pulumi.get(self, "prefix_level")
+
+    @prefix_level.setter
+    def prefix_level(self, value: pulumi.Input[Optional['StorageLensCostAndUsageReportsPrefixLevelArgs']]):
+        pulumi.set(self, "prefix_level", value)
+
+
+class StorageLensCostAndUsageReportsSelectionCriteriaArgsDict(TypedDict):
+    """
+    Selection criteria for the data that Amazon S3 Storage Lens publishes to AWS Cost and Usage Reports.
+    """
+    max_depth: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MaxDepth defaults to 3.
+    """
+    min_depth: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The minimum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MinDepth defaults to 1.
+    """
+
+@pulumi.input_type
+class StorageLensCostAndUsageReportsSelectionCriteriaArgs:
+    def __init__(__self__, *,
+                 max_depth: pulumi.Input[Optional[_builtins.int]] = None,
+                 min_depth: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        Selection criteria for the data that Amazon S3 Storage Lens publishes to AWS Cost and Usage Reports.
+
+        :param pulumi.Input[_builtins.int] max_depth: The maximum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MaxDepth defaults to 3.
+        :param pulumi.Input[_builtins.int] min_depth: The minimum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MinDepth defaults to 1.
+        """
+        if max_depth is not None:
+            pulumi.set(__self__, "max_depth", max_depth)
+        if min_depth is not None:
+            pulumi.set(__self__, "min_depth", min_depth)
+
+    @_builtins.property
+    @pulumi.getter(name="maxDepth")
+    def max_depth(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MaxDepth defaults to 3.
+        """
+        return pulumi.get(self, "max_depth")
+
+    @max_depth.setter
+    def max_depth(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_depth", value)
+
+    @_builtins.property
+    @pulumi.getter(name="minDepth")
+    def min_depth(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The minimum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MinDepth defaults to 1.
+        """
+        return pulumi.get(self, "min_depth")
+
+    @min_depth.setter
+    def min_depth(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "min_depth", value)
 
 
 class StorageLensDataExportArgsDict(TypedDict):
@@ -7126,6 +7286,40 @@ class StorageLensGroupTagArgs:
     @value.setter
     def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
+
+
+class StorageLensIntAccessTiersArgsDict(TypedDict):
+    """
+    Metric breakdown per Intelligent-Tiering access tiers.
+    """
+    is_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether metric breakdown per Intelligent-Tiering access tiers is enabled or disabled.
+    """
+
+@pulumi.input_type
+class StorageLensIntAccessTiersArgs:
+    def __init__(__self__, *,
+                 is_enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        Metric breakdown per Intelligent-Tiering access tiers.
+
+        :param pulumi.Input[_builtins.bool] is_enabled: Specifies whether metric breakdown per Intelligent-Tiering access tiers is enabled or disabled.
+        """
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether metric breakdown per Intelligent-Tiering access tiers is enabled or disabled.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @is_enabled.setter
+    def is_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "is_enabled", value)
 
 
 class StorageLensPrefixLevelArgsDict(TypedDict):

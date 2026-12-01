@@ -3,6 +3,18 @@ AWS::ACMPCA::CertificateAuthority
 AWS::ACMPCA::CertificateAuthorityActivation
 AWS::ACMPCA::Permission
 AWS::AIOps::InvestigationGroup
+AWS::APIPortal::DiscoveryConfiguration
+AWS::APIPortal::DiscoveryEnablement
+AWS::APIPortal::ManagedApi
+AWS::APIPortal::OrganizationDiscoveryConfiguration
+AWS::APIPortal::Portal
+AWS::APIPortal::PortalPublication
+AWS::APIPortal::Product
+AWS::APIPortal::ProductApiPage
+AWS::APIPortal::ProductDisplayOrder
+AWS::APIPortal::ProductManagedApiAssociation
+AWS::APIPortal::ProductPage
+AWS::APIPortal::ProductSharingPolicy
 AWS::APS::AnomalyDetector
 AWS::APS::ResourcePolicy
 AWS::APS::RuleGroupsNamespace
@@ -16,6 +28,7 @@ AWS::AccessAnalyzer::Analyzer
 AWS::AccessAnalyzer::ArchiveRule
 AWS::AccountAccess::Application
 AWS::AccountAccess::Entitlement
+AWS::AgentRegistry::Publisher
 AWS::AgentRegistry::Registry
 AWS::AgentRegistry::RegistryRecord
 AWS::AmazonMQ::Broker
@@ -157,7 +170,9 @@ AWS::Batch::JobQueue
 AWS::Batch::QuotaShare
 AWS::Batch::SchedulingPolicy
 AWS::Batch::ServiceEnvironment
+AWS::BcmPricingCalculator::BillEstimate
 AWS::BcmPricingCalculator::BillScenario
+AWS::BcmPricingCalculator::WorkloadEstimate
 AWS::Bedrock::Agent
 AWS::Bedrock::AgentAlias
 AWS::Bedrock::ApplicationInferenceProfile
@@ -272,6 +287,8 @@ AWS::CloudFront::ConnectionGroup
 AWS::CloudFront::ContinuousDeploymentPolicy
 AWS::CloudFront::Distribution
 AWS::CloudFront::DistributionTenant
+AWS::CloudFront::FieldLevelEncryptionConfig
+AWS::CloudFront::FieldLevelEncryptionProfile
 AWS::CloudFront::Function
 AWS::CloudFront::KeyGroup
 AWS::CloudFront::KeyValueStore
@@ -331,6 +348,7 @@ AWS::CodeStarConnections::Connection
 AWS::CodeStarConnections::RepositoryLink
 AWS::CodeStarConnections::SyncConfiguration
 AWS::CodeStarNotifications::NotificationRule
+AWS::Cognito::CIMDPolicy
 AWS::Cognito::IdentityPool
 AWS::Cognito::IdentityPoolPrincipalTag
 AWS::Cognito::IdentityPoolRoleAttachment
@@ -412,6 +430,8 @@ AWS::ConnectCampaignsV2::Campaign
 AWS::ControlTower::EnabledBaseline
 AWS::ControlTower::EnabledControl
 AWS::ControlTower::LandingZone
+AWS::CredentialBroker::CredentialProvider
+AWS::CredentialBroker::CredentialProviderPool
 AWS::CustomerProfiles::CalculatedAttributeDefinition
 AWS::CustomerProfiles::Domain
 AWS::CustomerProfiles::DomainObjectType
@@ -722,6 +742,8 @@ AWS::ElasticBeanstalk::ApplicationVersion
 AWS::ElasticBeanstalk::ConfigurationTemplate
 AWS::ElasticBeanstalk::Environment
 AWS::ElasticLoadBalancing::LoadBalancer
+AWS::ElasticLoadBalancingProxy::CertificateAssociation
+AWS::ElasticLoadBalancingProxy::Proxy
 AWS::ElasticLoadBalancingV2::Listener
 AWS::ElasticLoadBalancingV2::ListenerRule
 AWS::ElasticLoadBalancingV2::LoadBalancer
@@ -764,11 +786,16 @@ AWS::FMS::Policy
 AWS::FMS::ProtocolsList
 AWS::FMS::ResourceSet
 AWS::FSx::Backup
+AWS::FSx::ClusterPeer
 AWS::FSx::DataRepositoryAssociation
 AWS::FSx::FileCache
 AWS::FSx::S3AccessPointAttachment
+AWS::FSx::SnapmirrorPolicy
+AWS::FSx::SnapmirrorRelationship
 AWS::FSx::Snapshot
+AWS::FSx::SnapshotPolicy
 AWS::FSx::StorageVirtualMachine
+AWS::FSx::StorageVirtualMachinePeer
 AWS::FSx::Volume
 AWS::FinSpace::Environment
 AWS::Forecast::Dataset
@@ -977,6 +1004,7 @@ AWS::Kendra::QuerySuggestionsBlockList
 AWS::Kendra::Thesaurus
 AWS::KendraRanking::ExecutionPlan
 AWS::Kinesis::Channel
+AWS::Kinesis::Queue
 AWS::Kinesis::ResourcePolicy
 AWS::Kinesis::Stream
 AWS::Kinesis::StreamConsumer
@@ -986,6 +1014,7 @@ AWS::KinesisFirehose::DeliveryStream
 AWS::KinesisVideo::SignalingChannel
 AWS::KinesisVideo::Stream
 AWS::LakeFormation::DataCellsFilter
+AWS::LakeFormation::DataLakeSettings
 AWS::LakeFormation::PrincipalPermissions
 AWS::LakeFormation::Resource
 AWS::LakeFormation::Tag
@@ -1020,6 +1049,7 @@ AWS::LicenseManager::License
 AWS::LicenseManager::LicenseAssetGroup
 AWS::LicenseManager::LicenseAssetRuleSet
 AWS::LicenseManager::LicenseConfiguration
+AWS::LicenseManager::ReportGenerator
 AWS::LicenseManagerLinuxSubscriptions::SubscriptionProvider
 AWS::LicenseManagerUserSubscriptions::LicenseServerEndpoint
 AWS::Lightsail::Alarm
@@ -1182,6 +1212,8 @@ AWS::NetworkManager::Link
 AWS::NetworkManager::LinkAssociation
 AWS::NetworkManager::Site
 AWS::NetworkManager::SiteToSiteVpnAttachment
+AWS::NetworkManager::SseConnect
+AWS::NetworkManager::SseConnectTransitGatewayAttachment
 AWS::NetworkManager::TransitGatewayPeering
 AWS::NetworkManager::TransitGatewayRegistration
 AWS::NetworkManager::TransitGatewayRouteTableAttachment
@@ -1223,6 +1255,7 @@ AWS::Omics::VariantStore
 AWS::Omics::Workflow
 AWS::Omics::WorkflowVersion
 AWS::OpenSearch::DataSource
+AWS::OpenSearchMemory::Space
 AWS::OpenSearchServerless::AccessPolicy
 AWS::OpenSearchServerless::Collection
 AWS::OpenSearchServerless::CollectionGroup
@@ -1234,6 +1267,7 @@ AWS::OpenSearchServerless::SecurityPolicy
 AWS::OpenSearchServerless::VpcEndpoint
 AWS::OpenSearchService::Application
 AWS::OpenSearchService::Domain
+AWS::OpenSearchService::ReplicationPeer
 AWS::OpsWorksCM::Server
 AWS::Organizations::Account
 AWS::Organizations::Organization
@@ -1391,6 +1425,7 @@ AWS::Route53::QueryLoggingConfig
 AWS::Route53::RecordSet
 AWS::Route53::RecordSetProtection
 AWS::Route53::TrafficPolicy
+AWS::Route53::TrafficPolicyInstance
 AWS::Route53GlobalResolver::AccessSource
 AWS::Route53GlobalResolver::AccessToken
 AWS::Route53GlobalResolver::CoreNetworkEndpoint
@@ -1539,6 +1574,7 @@ AWS::SageMaker::DeviceFleet
 AWS::SageMaker::Domain
 AWS::SageMaker::Endpoint
 AWS::SageMaker::EndpointConfig
+AWS::SageMaker::EndpointPolicy
 AWS::SageMaker::Experiment
 AWS::SageMaker::ExperimentTrialComponent
 AWS::SageMaker::Extension
@@ -1549,6 +1585,7 @@ AWS::SageMaker::Image
 AWS::SageMaker::ImageVersion
 AWS::SageMaker::InferenceComponent
 AWS::SageMaker::InferenceExperiment
+AWS::SageMaker::InferenceRouter
 AWS::SageMaker::MlflowApp
 AWS::SageMaker::MlflowTrackingServer
 AWS::SageMaker::Model

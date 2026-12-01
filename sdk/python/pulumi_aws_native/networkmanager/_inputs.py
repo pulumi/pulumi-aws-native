@@ -34,6 +34,8 @@ __all__ = [
     'SiteLocationArgsDict',
     'SiteToSiteVpnAttachmentNatRuleArgs',
     'SiteToSiteVpnAttachmentNatRuleArgsDict',
+    'SseConnectSseRegionArgs',
+    'SseConnectSseRegionArgsDict',
     'VpcAttachmentNatRuleArgs',
     'VpcAttachmentNatRuleArgsDict',
     'VpcAttachmentVpcOptionsArgs',
@@ -575,6 +577,31 @@ class SiteToSiteVpnAttachmentNatRuleArgs:
     @rule_number.setter
     def rule_number(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "rule_number", value)
+
+
+class SseConnectSseRegionArgsDict(TypedDict):
+    """
+    A region participating in an SSE connect and its per-region peer health status.
+    """
+    region_name: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class SseConnectSseRegionArgs:
+    def __init__(__self__, *,
+                 region_name: pulumi.Input[_builtins.str]):
+        """
+        A region participating in an SSE connect and its per-region peer health status.
+        """
+        pulumi.set(__self__, "region_name", region_name)
+
+    @_builtins.property
+    @pulumi.getter(name="regionName")
+    def region_name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "region_name")
+
+    @region_name.setter
+    def region_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region_name", value)
 
 
 class VpcAttachmentNatRuleArgsDict(TypedDict):

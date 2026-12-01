@@ -31,6 +31,8 @@ type LookupNetworkMigrationDefinitionArgs struct {
 type LookupNetworkMigrationDefinitionResult struct {
 	// The Amazon Resource Name (ARN) of the network migration definition.
 	Arn *string `pulumi:"arn"`
+	// A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
+	CidrMappings []NetworkMigrationDefinitionCidrMapping `pulumi:"cidrMappings"`
 	// The timestamp when the network migration definition was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// A description of the network migration definition.
@@ -53,6 +55,8 @@ type LookupNetworkMigrationDefinitionResult struct {
 	TargetS3Configuration *NetworkMigrationDefinitionTargetS3Configuration `pulumi:"targetS3Configuration"`
 	// The timestamp when the network migration definition was last updated.
 	UpdatedAt *string `pulumi:"updatedAt"`
+	// Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+	VpcProvisioningStrategy *NetworkMigrationDefinitionVpcProvisioningStrategy `pulumi:"vpcProvisioningStrategy"`
 }
 
 func LookupNetworkMigrationDefinitionOutput(ctx *pulumi.Context, args LookupNetworkMigrationDefinitionOutputArgs, opts ...pulumi.InvokeOption) LookupNetworkMigrationDefinitionResultOutput {
@@ -86,6 +90,13 @@ func (o LookupNetworkMigrationDefinitionResultOutput) ToLookupNetworkMigrationDe
 // The Amazon Resource Name (ARN) of the network migration definition.
 func (o LookupNetworkMigrationDefinitionResultOutput) Arn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupNetworkMigrationDefinitionResult) *string { return v.Arn }).(pulumi.StringPtrOutput)
+}
+
+// A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
+func (o LookupNetworkMigrationDefinitionResultOutput) CidrMappings() NetworkMigrationDefinitionCidrMappingArrayOutput {
+	return o.ApplyT(func(v LookupNetworkMigrationDefinitionResult) []NetworkMigrationDefinitionCidrMapping {
+		return v.CidrMappings
+	}).(NetworkMigrationDefinitionCidrMappingArrayOutput)
 }
 
 // The timestamp when the network migration definition was created.
@@ -149,6 +160,13 @@ func (o LookupNetworkMigrationDefinitionResultOutput) TargetS3Configuration() Ne
 // The timestamp when the network migration definition was last updated.
 func (o LookupNetworkMigrationDefinitionResultOutput) UpdatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupNetworkMigrationDefinitionResult) *string { return v.UpdatedAt }).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+func (o LookupNetworkMigrationDefinitionResultOutput) VpcProvisioningStrategy() NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput {
+	return o.ApplyT(func(v LookupNetworkMigrationDefinitionResult) *NetworkMigrationDefinitionVpcProvisioningStrategy {
+		return v.VpcProvisioningStrategy
+	}).(NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput)
 }
 
 func init() {

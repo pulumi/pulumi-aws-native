@@ -1200,6 +1200,556 @@ func (in *dataTableValueLockLevelPtr) ToDataTableValueLockLevelPtrOutputWithCont
 	return pulumi.ToOutputWithContext(ctx, in).(DataTableValueLockLevelPtrOutput)
 }
 
+// The AI metrics field used by an AI_METRICS enablement source.
+type EvaluationFormAiMetricsField string
+
+const (
+	EvaluationFormAiMetricsFieldAiSessionIsHandedOff         = EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF")
+	EvaluationFormAiMetricsFieldAiSessionSelfServiceDuration = EvaluationFormAiMetricsField("AI_SESSION_SELF_SERVICE_DURATION")
+	EvaluationFormAiMetricsFieldAiSessionGoalSuccessRate     = EvaluationFormAiMetricsField("AI_SESSION_GOAL_SUCCESS_RATE")
+	EvaluationFormAiMetricsFieldAiSessionCompletenessScore   = EvaluationFormAiMetricsField("AI_SESSION_COMPLETENESS_SCORE")
+	EvaluationFormAiMetricsFieldAiSessionFaithfulnessScore   = EvaluationFormAiMetricsField("AI_SESSION_FAITHFULNESS_SCORE")
+	EvaluationFormAiMetricsFieldAiAgentMaxPromptLatency      = EvaluationFormAiMetricsField("AI_AGENT_MAX_PROMPT_LATENCY")
+	EvaluationFormAiMetricsFieldAiToolMaxLatency             = EvaluationFormAiMetricsField("AI_TOOL_MAX_LATENCY")
+	EvaluationFormAiMetricsFieldAiToolSelectionAccuracy      = EvaluationFormAiMetricsField("AI_TOOL_SELECTION_ACCURACY")
+	EvaluationFormAiMetricsFieldAiToolParameterAccuracy      = EvaluationFormAiMetricsField("AI_TOOL_PARAMETER_ACCURACY")
+	EvaluationFormAiMetricsFieldAiToolUtilizationAccuracy    = EvaluationFormAiMetricsField("AI_TOOL_UTILIZATION_ACCURACY")
+)
+
+func (EvaluationFormAiMetricsField) ElementType() reflect.Type {
+	return reflect.TypeOf((*EvaluationFormAiMetricsField)(nil)).Elem()
+}
+
+func (e EvaluationFormAiMetricsField) ToEvaluationFormAiMetricsFieldOutput() EvaluationFormAiMetricsFieldOutput {
+	return pulumi.ToOutput(e).(EvaluationFormAiMetricsFieldOutput)
+}
+
+func (e EvaluationFormAiMetricsField) ToEvaluationFormAiMetricsFieldOutputWithContext(ctx context.Context) EvaluationFormAiMetricsFieldOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(EvaluationFormAiMetricsFieldOutput)
+}
+
+func (e EvaluationFormAiMetricsField) ToEvaluationFormAiMetricsFieldPtrOutput() EvaluationFormAiMetricsFieldPtrOutput {
+	return e.ToEvaluationFormAiMetricsFieldPtrOutputWithContext(context.Background())
+}
+
+func (e EvaluationFormAiMetricsField) ToEvaluationFormAiMetricsFieldPtrOutputWithContext(ctx context.Context) EvaluationFormAiMetricsFieldPtrOutput {
+	return EvaluationFormAiMetricsField(e).ToEvaluationFormAiMetricsFieldOutputWithContext(ctx).ToEvaluationFormAiMetricsFieldPtrOutputWithContext(ctx)
+}
+
+func (e EvaluationFormAiMetricsField) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e EvaluationFormAiMetricsField) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e EvaluationFormAiMetricsField) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e EvaluationFormAiMetricsField) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type EvaluationFormAiMetricsFieldOutput struct{ *pulumi.OutputState }
+
+func (EvaluationFormAiMetricsFieldOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EvaluationFormAiMetricsField)(nil)).Elem()
+}
+
+func (o EvaluationFormAiMetricsFieldOutput) ToEvaluationFormAiMetricsFieldOutput() EvaluationFormAiMetricsFieldOutput {
+	return o
+}
+
+func (o EvaluationFormAiMetricsFieldOutput) ToEvaluationFormAiMetricsFieldOutputWithContext(ctx context.Context) EvaluationFormAiMetricsFieldOutput {
+	return o
+}
+
+func (o EvaluationFormAiMetricsFieldOutput) ToEvaluationFormAiMetricsFieldPtrOutput() EvaluationFormAiMetricsFieldPtrOutput {
+	return o.ToEvaluationFormAiMetricsFieldPtrOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormAiMetricsFieldOutput) ToEvaluationFormAiMetricsFieldPtrOutputWithContext(ctx context.Context) EvaluationFormAiMetricsFieldPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EvaluationFormAiMetricsField) *EvaluationFormAiMetricsField {
+		return &v
+	}).(EvaluationFormAiMetricsFieldPtrOutput)
+}
+
+func (o EvaluationFormAiMetricsFieldOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormAiMetricsFieldOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e EvaluationFormAiMetricsField) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o EvaluationFormAiMetricsFieldOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormAiMetricsFieldOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e EvaluationFormAiMetricsField) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type EvaluationFormAiMetricsFieldPtrOutput struct{ *pulumi.OutputState }
+
+func (EvaluationFormAiMetricsFieldPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EvaluationFormAiMetricsField)(nil)).Elem()
+}
+
+func (o EvaluationFormAiMetricsFieldPtrOutput) ToEvaluationFormAiMetricsFieldPtrOutput() EvaluationFormAiMetricsFieldPtrOutput {
+	return o
+}
+
+func (o EvaluationFormAiMetricsFieldPtrOutput) ToEvaluationFormAiMetricsFieldPtrOutputWithContext(ctx context.Context) EvaluationFormAiMetricsFieldPtrOutput {
+	return o
+}
+
+func (o EvaluationFormAiMetricsFieldPtrOutput) Elem() EvaluationFormAiMetricsFieldOutput {
+	return o.ApplyT(func(v *EvaluationFormAiMetricsField) EvaluationFormAiMetricsField {
+		if v != nil {
+			return *v
+		}
+		var ret EvaluationFormAiMetricsField
+		return ret
+	}).(EvaluationFormAiMetricsFieldOutput)
+}
+
+func (o EvaluationFormAiMetricsFieldPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormAiMetricsFieldPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *EvaluationFormAiMetricsField) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// EvaluationFormAiMetricsFieldInput is an input type that accepts values of the EvaluationFormAiMetricsField enum
+// A concrete instance of `EvaluationFormAiMetricsFieldInput` can be one of the following:
+//
+//	EvaluationFormAiMetricsFieldAiSessionIsHandedOff
+//	EvaluationFormAiMetricsFieldAiSessionSelfServiceDuration
+//	EvaluationFormAiMetricsFieldAiSessionGoalSuccessRate
+//	EvaluationFormAiMetricsFieldAiSessionCompletenessScore
+//	EvaluationFormAiMetricsFieldAiSessionFaithfulnessScore
+//	EvaluationFormAiMetricsFieldAiAgentMaxPromptLatency
+//	EvaluationFormAiMetricsFieldAiToolMaxLatency
+//	EvaluationFormAiMetricsFieldAiToolSelectionAccuracy
+//	EvaluationFormAiMetricsFieldAiToolParameterAccuracy
+//	EvaluationFormAiMetricsFieldAiToolUtilizationAccuracy
+type EvaluationFormAiMetricsFieldInput interface {
+	pulumi.Input
+
+	ToEvaluationFormAiMetricsFieldOutput() EvaluationFormAiMetricsFieldOutput
+	ToEvaluationFormAiMetricsFieldOutputWithContext(context.Context) EvaluationFormAiMetricsFieldOutput
+}
+
+var evaluationFormAiMetricsFieldPtrType = reflect.TypeOf((**EvaluationFormAiMetricsField)(nil)).Elem()
+
+type EvaluationFormAiMetricsFieldPtrInput interface {
+	pulumi.Input
+
+	ToEvaluationFormAiMetricsFieldPtrOutput() EvaluationFormAiMetricsFieldPtrOutput
+	ToEvaluationFormAiMetricsFieldPtrOutputWithContext(context.Context) EvaluationFormAiMetricsFieldPtrOutput
+}
+
+type evaluationFormAiMetricsFieldPtr string
+
+func EvaluationFormAiMetricsFieldPtr(v string) EvaluationFormAiMetricsFieldPtrInput {
+	return (*evaluationFormAiMetricsFieldPtr)(&v)
+}
+
+func (*evaluationFormAiMetricsFieldPtr) ElementType() reflect.Type {
+	return evaluationFormAiMetricsFieldPtrType
+}
+
+func (in *evaluationFormAiMetricsFieldPtr) ToEvaluationFormAiMetricsFieldPtrOutput() EvaluationFormAiMetricsFieldPtrOutput {
+	return pulumi.ToOutput(in).(EvaluationFormAiMetricsFieldPtrOutput)
+}
+
+func (in *evaluationFormAiMetricsFieldPtr) ToEvaluationFormAiMetricsFieldPtrOutputWithContext(ctx context.Context) EvaluationFormAiMetricsFieldPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(EvaluationFormAiMetricsFieldPtrOutput)
+}
+
+// The contact field used by a CONTACT enablement source.
+type EvaluationFormContactField string
+
+const (
+	EvaluationFormContactFieldCategories                         = EvaluationFormContactField("CATEGORIES")
+	EvaluationFormContactFieldAgentArn                           = EvaluationFormContactField("AGENT_ARN")
+	EvaluationFormContactFieldQueueArn                           = EvaluationFormContactField("QUEUE_ARN")
+	EvaluationFormContactFieldRoutingProfileArn                  = EvaluationFormContactField("ROUTING_PROFILE_ARN")
+	EvaluationFormContactFieldChannel                            = EvaluationFormContactField("CHANNEL")
+	EvaluationFormContactFieldInitiationMethod                   = EvaluationFormContactField("INITIATION_METHOD")
+	EvaluationFormContactFieldIsQueued                           = EvaluationFormContactField("IS_QUEUED")
+	EvaluationFormContactFieldOverallCustomerSentimentScore      = EvaluationFormContactField("OVERALL_CUSTOMER_SENTIMENT_SCORE")
+	EvaluationFormContactFieldOverallAgentSentimentScore         = EvaluationFormContactField("OVERALL_AGENT_SENTIMENT_SCORE")
+	EvaluationFormContactFieldCustomerSentimentScoreWithoutAgent = EvaluationFormContactField("CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT")
+	EvaluationFormContactFieldCustomerSentimentScoreWithAgent    = EvaluationFormContactField("CUSTOMER_SENTIMENT_SCORE_WITH_AGENT")
+	EvaluationFormContactFieldNonTalkTime                        = EvaluationFormContactField("NON_TALK_TIME")
+	EvaluationFormContactFieldNonTalkTimePercentage              = EvaluationFormContactField("NON_TALK_TIME_PERCENTAGE")
+	EvaluationFormContactFieldNumberOfInterruptions              = EvaluationFormContactField("NUMBER_OF_INTERRUPTIONS")
+	EvaluationFormContactFieldContactDuration                    = EvaluationFormContactField("CONTACT_DURATION")
+	EvaluationFormContactFieldAgentInteractionDuration           = EvaluationFormContactField("AGENT_INTERACTION_DURATION")
+	EvaluationFormContactFieldCustomerHoldTime                   = EvaluationFormContactField("CUSTOMER_HOLD_TIME")
+	EvaluationFormContactFieldLongestHoldDuration                = EvaluationFormContactField("LONGEST_HOLD_DURATION")
+	EvaluationFormContactFieldNumberOfHolds                      = EvaluationFormContactField("NUMBER_OF_HOLDS")
+	EvaluationFormContactFieldAgentInteractionAndHoldDuration    = EvaluationFormContactField("AGENT_INTERACTION_AND_HOLD_DURATION")
+	EvaluationFormContactFieldRecordingMediaStreamTypes          = EvaluationFormContactField("RECORDING_MEDIA_STREAM_TYPES")
+)
+
+func (EvaluationFormContactField) ElementType() reflect.Type {
+	return reflect.TypeOf((*EvaluationFormContactField)(nil)).Elem()
+}
+
+func (e EvaluationFormContactField) ToEvaluationFormContactFieldOutput() EvaluationFormContactFieldOutput {
+	return pulumi.ToOutput(e).(EvaluationFormContactFieldOutput)
+}
+
+func (e EvaluationFormContactField) ToEvaluationFormContactFieldOutputWithContext(ctx context.Context) EvaluationFormContactFieldOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(EvaluationFormContactFieldOutput)
+}
+
+func (e EvaluationFormContactField) ToEvaluationFormContactFieldPtrOutput() EvaluationFormContactFieldPtrOutput {
+	return e.ToEvaluationFormContactFieldPtrOutputWithContext(context.Background())
+}
+
+func (e EvaluationFormContactField) ToEvaluationFormContactFieldPtrOutputWithContext(ctx context.Context) EvaluationFormContactFieldPtrOutput {
+	return EvaluationFormContactField(e).ToEvaluationFormContactFieldOutputWithContext(ctx).ToEvaluationFormContactFieldPtrOutputWithContext(ctx)
+}
+
+func (e EvaluationFormContactField) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e EvaluationFormContactField) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e EvaluationFormContactField) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e EvaluationFormContactField) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type EvaluationFormContactFieldOutput struct{ *pulumi.OutputState }
+
+func (EvaluationFormContactFieldOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EvaluationFormContactField)(nil)).Elem()
+}
+
+func (o EvaluationFormContactFieldOutput) ToEvaluationFormContactFieldOutput() EvaluationFormContactFieldOutput {
+	return o
+}
+
+func (o EvaluationFormContactFieldOutput) ToEvaluationFormContactFieldOutputWithContext(ctx context.Context) EvaluationFormContactFieldOutput {
+	return o
+}
+
+func (o EvaluationFormContactFieldOutput) ToEvaluationFormContactFieldPtrOutput() EvaluationFormContactFieldPtrOutput {
+	return o.ToEvaluationFormContactFieldPtrOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormContactFieldOutput) ToEvaluationFormContactFieldPtrOutputWithContext(ctx context.Context) EvaluationFormContactFieldPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EvaluationFormContactField) *EvaluationFormContactField {
+		return &v
+	}).(EvaluationFormContactFieldPtrOutput)
+}
+
+func (o EvaluationFormContactFieldOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormContactFieldOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e EvaluationFormContactField) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o EvaluationFormContactFieldOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormContactFieldOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e EvaluationFormContactField) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type EvaluationFormContactFieldPtrOutput struct{ *pulumi.OutputState }
+
+func (EvaluationFormContactFieldPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EvaluationFormContactField)(nil)).Elem()
+}
+
+func (o EvaluationFormContactFieldPtrOutput) ToEvaluationFormContactFieldPtrOutput() EvaluationFormContactFieldPtrOutput {
+	return o
+}
+
+func (o EvaluationFormContactFieldPtrOutput) ToEvaluationFormContactFieldPtrOutputWithContext(ctx context.Context) EvaluationFormContactFieldPtrOutput {
+	return o
+}
+
+func (o EvaluationFormContactFieldPtrOutput) Elem() EvaluationFormContactFieldOutput {
+	return o.ApplyT(func(v *EvaluationFormContactField) EvaluationFormContactField {
+		if v != nil {
+			return *v
+		}
+		var ret EvaluationFormContactField
+		return ret
+	}).(EvaluationFormContactFieldOutput)
+}
+
+func (o EvaluationFormContactFieldPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormContactFieldPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *EvaluationFormContactField) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// EvaluationFormContactFieldInput is an input type that accepts values of the EvaluationFormContactField enum
+// A concrete instance of `EvaluationFormContactFieldInput` can be one of the following:
+//
+//	EvaluationFormContactFieldCategories
+//	EvaluationFormContactFieldAgentArn
+//	EvaluationFormContactFieldQueueArn
+//	EvaluationFormContactFieldRoutingProfileArn
+//	EvaluationFormContactFieldChannel
+//	EvaluationFormContactFieldInitiationMethod
+//	EvaluationFormContactFieldIsQueued
+//	EvaluationFormContactFieldOverallCustomerSentimentScore
+//	EvaluationFormContactFieldOverallAgentSentimentScore
+//	EvaluationFormContactFieldCustomerSentimentScoreWithoutAgent
+//	EvaluationFormContactFieldCustomerSentimentScoreWithAgent
+//	EvaluationFormContactFieldNonTalkTime
+//	EvaluationFormContactFieldNonTalkTimePercentage
+//	EvaluationFormContactFieldNumberOfInterruptions
+//	EvaluationFormContactFieldContactDuration
+//	EvaluationFormContactFieldAgentInteractionDuration
+//	EvaluationFormContactFieldCustomerHoldTime
+//	EvaluationFormContactFieldLongestHoldDuration
+//	EvaluationFormContactFieldNumberOfHolds
+//	EvaluationFormContactFieldAgentInteractionAndHoldDuration
+//	EvaluationFormContactFieldRecordingMediaStreamTypes
+type EvaluationFormContactFieldInput interface {
+	pulumi.Input
+
+	ToEvaluationFormContactFieldOutput() EvaluationFormContactFieldOutput
+	ToEvaluationFormContactFieldOutputWithContext(context.Context) EvaluationFormContactFieldOutput
+}
+
+var evaluationFormContactFieldPtrType = reflect.TypeOf((**EvaluationFormContactField)(nil)).Elem()
+
+type EvaluationFormContactFieldPtrInput interface {
+	pulumi.Input
+
+	ToEvaluationFormContactFieldPtrOutput() EvaluationFormContactFieldPtrOutput
+	ToEvaluationFormContactFieldPtrOutputWithContext(context.Context) EvaluationFormContactFieldPtrOutput
+}
+
+type evaluationFormContactFieldPtr string
+
+func EvaluationFormContactFieldPtr(v string) EvaluationFormContactFieldPtrInput {
+	return (*evaluationFormContactFieldPtr)(&v)
+}
+
+func (*evaluationFormContactFieldPtr) ElementType() reflect.Type {
+	return evaluationFormContactFieldPtrType
+}
+
+func (in *evaluationFormContactFieldPtr) ToEvaluationFormContactFieldPtrOutput() EvaluationFormContactFieldPtrOutput {
+	return pulumi.ToOutput(in).(EvaluationFormContactFieldPtrOutput)
+}
+
+func (in *evaluationFormContactFieldPtr) ToEvaluationFormContactFieldPtrOutputWithContext(ctx context.Context) EvaluationFormContactFieldPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(EvaluationFormContactFieldPtrOutput)
+}
+
+// The evaluation metadata field used by an EVALUATION_METADATA enablement source.
+type EvaluationFormEvaluationMetadataField string
+
+const (
+	EvaluationFormEvaluationMetadataFieldEvaluationType = EvaluationFormEvaluationMetadataField("EVALUATION_TYPE")
+)
+
+func (EvaluationFormEvaluationMetadataField) ElementType() reflect.Type {
+	return reflect.TypeOf((*EvaluationFormEvaluationMetadataField)(nil)).Elem()
+}
+
+func (e EvaluationFormEvaluationMetadataField) ToEvaluationFormEvaluationMetadataFieldOutput() EvaluationFormEvaluationMetadataFieldOutput {
+	return pulumi.ToOutput(e).(EvaluationFormEvaluationMetadataFieldOutput)
+}
+
+func (e EvaluationFormEvaluationMetadataField) ToEvaluationFormEvaluationMetadataFieldOutputWithContext(ctx context.Context) EvaluationFormEvaluationMetadataFieldOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(EvaluationFormEvaluationMetadataFieldOutput)
+}
+
+func (e EvaluationFormEvaluationMetadataField) ToEvaluationFormEvaluationMetadataFieldPtrOutput() EvaluationFormEvaluationMetadataFieldPtrOutput {
+	return e.ToEvaluationFormEvaluationMetadataFieldPtrOutputWithContext(context.Background())
+}
+
+func (e EvaluationFormEvaluationMetadataField) ToEvaluationFormEvaluationMetadataFieldPtrOutputWithContext(ctx context.Context) EvaluationFormEvaluationMetadataFieldPtrOutput {
+	return EvaluationFormEvaluationMetadataField(e).ToEvaluationFormEvaluationMetadataFieldOutputWithContext(ctx).ToEvaluationFormEvaluationMetadataFieldPtrOutputWithContext(ctx)
+}
+
+func (e EvaluationFormEvaluationMetadataField) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e EvaluationFormEvaluationMetadataField) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e EvaluationFormEvaluationMetadataField) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e EvaluationFormEvaluationMetadataField) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type EvaluationFormEvaluationMetadataFieldOutput struct{ *pulumi.OutputState }
+
+func (EvaluationFormEvaluationMetadataFieldOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EvaluationFormEvaluationMetadataField)(nil)).Elem()
+}
+
+func (o EvaluationFormEvaluationMetadataFieldOutput) ToEvaluationFormEvaluationMetadataFieldOutput() EvaluationFormEvaluationMetadataFieldOutput {
+	return o
+}
+
+func (o EvaluationFormEvaluationMetadataFieldOutput) ToEvaluationFormEvaluationMetadataFieldOutputWithContext(ctx context.Context) EvaluationFormEvaluationMetadataFieldOutput {
+	return o
+}
+
+func (o EvaluationFormEvaluationMetadataFieldOutput) ToEvaluationFormEvaluationMetadataFieldPtrOutput() EvaluationFormEvaluationMetadataFieldPtrOutput {
+	return o.ToEvaluationFormEvaluationMetadataFieldPtrOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormEvaluationMetadataFieldOutput) ToEvaluationFormEvaluationMetadataFieldPtrOutputWithContext(ctx context.Context) EvaluationFormEvaluationMetadataFieldPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EvaluationFormEvaluationMetadataField) *EvaluationFormEvaluationMetadataField {
+		return &v
+	}).(EvaluationFormEvaluationMetadataFieldPtrOutput)
+}
+
+func (o EvaluationFormEvaluationMetadataFieldOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormEvaluationMetadataFieldOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e EvaluationFormEvaluationMetadataField) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o EvaluationFormEvaluationMetadataFieldOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormEvaluationMetadataFieldOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e EvaluationFormEvaluationMetadataField) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type EvaluationFormEvaluationMetadataFieldPtrOutput struct{ *pulumi.OutputState }
+
+func (EvaluationFormEvaluationMetadataFieldPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EvaluationFormEvaluationMetadataField)(nil)).Elem()
+}
+
+func (o EvaluationFormEvaluationMetadataFieldPtrOutput) ToEvaluationFormEvaluationMetadataFieldPtrOutput() EvaluationFormEvaluationMetadataFieldPtrOutput {
+	return o
+}
+
+func (o EvaluationFormEvaluationMetadataFieldPtrOutput) ToEvaluationFormEvaluationMetadataFieldPtrOutputWithContext(ctx context.Context) EvaluationFormEvaluationMetadataFieldPtrOutput {
+	return o
+}
+
+func (o EvaluationFormEvaluationMetadataFieldPtrOutput) Elem() EvaluationFormEvaluationMetadataFieldOutput {
+	return o.ApplyT(func(v *EvaluationFormEvaluationMetadataField) EvaluationFormEvaluationMetadataField {
+		if v != nil {
+			return *v
+		}
+		var ret EvaluationFormEvaluationMetadataField
+		return ret
+	}).(EvaluationFormEvaluationMetadataFieldOutput)
+}
+
+func (o EvaluationFormEvaluationMetadataFieldPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormEvaluationMetadataFieldPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *EvaluationFormEvaluationMetadataField) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// EvaluationFormEvaluationMetadataFieldInput is an input type that accepts values of the EvaluationFormEvaluationMetadataField enum
+// A concrete instance of `EvaluationFormEvaluationMetadataFieldInput` can be one of the following:
+//
+//	EvaluationFormEvaluationMetadataFieldEvaluationType
+type EvaluationFormEvaluationMetadataFieldInput interface {
+	pulumi.Input
+
+	ToEvaluationFormEvaluationMetadataFieldOutput() EvaluationFormEvaluationMetadataFieldOutput
+	ToEvaluationFormEvaluationMetadataFieldOutputWithContext(context.Context) EvaluationFormEvaluationMetadataFieldOutput
+}
+
+var evaluationFormEvaluationMetadataFieldPtrType = reflect.TypeOf((**EvaluationFormEvaluationMetadataField)(nil)).Elem()
+
+type EvaluationFormEvaluationMetadataFieldPtrInput interface {
+	pulumi.Input
+
+	ToEvaluationFormEvaluationMetadataFieldPtrOutput() EvaluationFormEvaluationMetadataFieldPtrOutput
+	ToEvaluationFormEvaluationMetadataFieldPtrOutputWithContext(context.Context) EvaluationFormEvaluationMetadataFieldPtrOutput
+}
+
+type evaluationFormEvaluationMetadataFieldPtr string
+
+func EvaluationFormEvaluationMetadataFieldPtr(v string) EvaluationFormEvaluationMetadataFieldPtrInput {
+	return (*evaluationFormEvaluationMetadataFieldPtr)(&v)
+}
+
+func (*evaluationFormEvaluationMetadataFieldPtr) ElementType() reflect.Type {
+	return evaluationFormEvaluationMetadataFieldPtrType
+}
+
+func (in *evaluationFormEvaluationMetadataFieldPtr) ToEvaluationFormEvaluationMetadataFieldPtrOutput() EvaluationFormEvaluationMetadataFieldPtrOutput {
+	return pulumi.ToOutput(in).(EvaluationFormEvaluationMetadataFieldPtrOutput)
+}
+
+func (in *evaluationFormEvaluationMetadataFieldPtr) ToEvaluationFormEvaluationMetadataFieldPtrOutputWithContext(ctx context.Context) EvaluationFormEvaluationMetadataFieldPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(EvaluationFormEvaluationMetadataFieldPtrOutput)
+}
+
 // The type of notification recipient.
 type EvaluationFormEvaluationReviewNotificationRecipientType string
 
@@ -1866,10 +2416,16 @@ func (in *evaluationFormItemEnablementConfigurationDefaultActionPtr) ToEvaluatio
 type EvaluationFormItemEnablementExpressionComparator string
 
 const (
-	EvaluationFormItemEnablementExpressionComparatorIn    = EvaluationFormItemEnablementExpressionComparator("IN")
-	EvaluationFormItemEnablementExpressionComparatorNotIn = EvaluationFormItemEnablementExpressionComparator("NOT_IN")
-	EvaluationFormItemEnablementExpressionComparatorAllIn = EvaluationFormItemEnablementExpressionComparator("ALL_IN")
-	EvaluationFormItemEnablementExpressionComparatorExact = EvaluationFormItemEnablementExpressionComparator("EXACT")
+	EvaluationFormItemEnablementExpressionComparatorIn                   = EvaluationFormItemEnablementExpressionComparator("IN")
+	EvaluationFormItemEnablementExpressionComparatorNotIn                = EvaluationFormItemEnablementExpressionComparator("NOT_IN")
+	EvaluationFormItemEnablementExpressionComparatorAllIn                = EvaluationFormItemEnablementExpressionComparator("ALL_IN")
+	EvaluationFormItemEnablementExpressionComparatorExact                = EvaluationFormItemEnablementExpressionComparator("EXACT")
+	EvaluationFormItemEnablementExpressionComparatorGreaterThan          = EvaluationFormItemEnablementExpressionComparator("GREATER_THAN")
+	EvaluationFormItemEnablementExpressionComparatorLessThan             = EvaluationFormItemEnablementExpressionComparator("LESS_THAN")
+	EvaluationFormItemEnablementExpressionComparatorGreaterThanOrEqualTo = EvaluationFormItemEnablementExpressionComparator("GREATER_THAN_OR_EQUAL_TO")
+	EvaluationFormItemEnablementExpressionComparatorLessThanOrEqualTo    = EvaluationFormItemEnablementExpressionComparator("LESS_THAN_OR_EQUAL_TO")
+	EvaluationFormItemEnablementExpressionComparatorEqualTo              = EvaluationFormItemEnablementExpressionComparator("EQUAL_TO")
+	EvaluationFormItemEnablementExpressionComparatorNotEqualTo           = EvaluationFormItemEnablementExpressionComparator("NOT_EQUAL_TO")
 )
 
 func (EvaluationFormItemEnablementExpressionComparator) ElementType() reflect.Type {
@@ -1998,6 +2554,12 @@ func (o EvaluationFormItemEnablementExpressionComparatorPtrOutput) ToStringPtrOu
 //	EvaluationFormItemEnablementExpressionComparatorNotIn
 //	EvaluationFormItemEnablementExpressionComparatorAllIn
 //	EvaluationFormItemEnablementExpressionComparatorExact
+//	EvaluationFormItemEnablementExpressionComparatorGreaterThan
+//	EvaluationFormItemEnablementExpressionComparatorLessThan
+//	EvaluationFormItemEnablementExpressionComparatorGreaterThanOrEqualTo
+//	EvaluationFormItemEnablementExpressionComparatorLessThanOrEqualTo
+//	EvaluationFormItemEnablementExpressionComparatorEqualTo
+//	EvaluationFormItemEnablementExpressionComparatorNotEqualTo
 type EvaluationFormItemEnablementExpressionComparatorInput interface {
 	pulumi.Input
 
@@ -2036,7 +2598,10 @@ func (in *evaluationFormItemEnablementExpressionComparatorPtr) ToEvaluationFormI
 type EvaluationFormItemEnablementSourceType string
 
 const (
-	EvaluationFormItemEnablementSourceTypeQuestionRefId = EvaluationFormItemEnablementSourceType("QUESTION_REF_ID")
+	EvaluationFormItemEnablementSourceTypeQuestionRefId      = EvaluationFormItemEnablementSourceType("QUESTION_REF_ID")
+	EvaluationFormItemEnablementSourceTypeContact            = EvaluationFormItemEnablementSourceType("CONTACT")
+	EvaluationFormItemEnablementSourceTypeEvaluationMetadata = EvaluationFormItemEnablementSourceType("EVALUATION_METADATA")
+	EvaluationFormItemEnablementSourceTypeAiMetrics          = EvaluationFormItemEnablementSourceType("AI_METRICS")
 )
 
 func (EvaluationFormItemEnablementSourceType) ElementType() reflect.Type {
@@ -2162,6 +2727,9 @@ func (o EvaluationFormItemEnablementSourceTypePtrOutput) ToStringPtrOutputWithCo
 // A concrete instance of `EvaluationFormItemEnablementSourceTypeInput` can be one of the following:
 //
 //	EvaluationFormItemEnablementSourceTypeQuestionRefId
+//	EvaluationFormItemEnablementSourceTypeContact
+//	EvaluationFormItemEnablementSourceTypeEvaluationMetadata
+//	EvaluationFormItemEnablementSourceTypeAiMetrics
 type EvaluationFormItemEnablementSourceTypeInput interface {
 	pulumi.Input
 
@@ -2200,7 +2768,10 @@ func (in *evaluationFormItemEnablementSourceTypePtr) ToEvaluationFormItemEnablem
 type EvaluationFormItemEnablementSourceValueType string
 
 const (
-	EvaluationFormItemEnablementSourceValueTypeOptionRefId = EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID")
+	EvaluationFormItemEnablementSourceValueTypeOptionRefId  = EvaluationFormItemEnablementSourceValueType("OPTION_REF_ID")
+	EvaluationFormItemEnablementSourceValueTypeStringValue  = EvaluationFormItemEnablementSourceValueType("STRING_VALUE")
+	EvaluationFormItemEnablementSourceValueTypeNumericValue = EvaluationFormItemEnablementSourceValueType("NUMERIC_VALUE")
+	EvaluationFormItemEnablementSourceValueTypeBooleanValue = EvaluationFormItemEnablementSourceValueType("BOOLEAN_VALUE")
 )
 
 func (EvaluationFormItemEnablementSourceValueType) ElementType() reflect.Type {
@@ -2326,6 +2897,9 @@ func (o EvaluationFormItemEnablementSourceValueTypePtrOutput) ToStringPtrOutputW
 // A concrete instance of `EvaluationFormItemEnablementSourceValueTypeInput` can be one of the following:
 //
 //	EvaluationFormItemEnablementSourceValueTypeOptionRefId
+//	EvaluationFormItemEnablementSourceValueTypeStringValue
+//	EvaluationFormItemEnablementSourceValueTypeNumericValue
+//	EvaluationFormItemEnablementSourceValueTypeBooleanValue
 type EvaluationFormItemEnablementSourceValueTypeInput interface {
 	pulumi.Input
 
@@ -3247,6 +3821,15 @@ const (
 	EvaluationFormNumericQuestionPropertyValueAutomationLabelAgentInteractionAndHoldDuration    = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AGENT_INTERACTION_AND_HOLD_DURATION")
 	EvaluationFormNumericQuestionPropertyValueAutomationLabelCustomerSentimentScoreWithoutAgent = EvaluationFormNumericQuestionPropertyValueAutomationLabel("CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT")
 	EvaluationFormNumericQuestionPropertyValueAutomationLabelCustomerSentimentScoreWithAgent    = EvaluationFormNumericQuestionPropertyValueAutomationLabel("CUSTOMER_SENTIMENT_SCORE_WITH_AGENT")
+	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiSessionSelfServiceDuration       = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_SESSION_SELF_SERVICE_DURATION")
+	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiSessionGoalSuccessRate           = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_SESSION_GOAL_SUCCESS_RATE")
+	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiSessionCompletenessScore         = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_SESSION_COMPLETENESS_SCORE")
+	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiSessionFaithfulnessScore         = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_SESSION_FAITHFULNESS_SCORE")
+	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiAgentMaxPromptLatency            = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_AGENT_MAX_PROMPT_LATENCY")
+	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolMaxLatency                   = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_MAX_LATENCY")
+	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolSelectionAccuracy            = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_SELECTION_ACCURACY")
+	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolParameterAccuracy            = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_PARAMETER_ACCURACY")
+	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolUtilizationAccuracy          = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_UTILIZATION_ACCURACY")
 )
 
 func (EvaluationFormNumericQuestionPropertyValueAutomationLabel) ElementType() reflect.Type {
@@ -3384,6 +3967,15 @@ func (o EvaluationFormNumericQuestionPropertyValueAutomationLabelPtrOutput) ToSt
 //	EvaluationFormNumericQuestionPropertyValueAutomationLabelAgentInteractionAndHoldDuration
 //	EvaluationFormNumericQuestionPropertyValueAutomationLabelCustomerSentimentScoreWithoutAgent
 //	EvaluationFormNumericQuestionPropertyValueAutomationLabelCustomerSentimentScoreWithAgent
+//	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiSessionSelfServiceDuration
+//	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiSessionGoalSuccessRate
+//	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiSessionCompletenessScore
+//	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiSessionFaithfulnessScore
+//	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiAgentMaxPromptLatency
+//	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolMaxLatency
+//	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolSelectionAccuracy
+//	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolParameterAccuracy
+//	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolUtilizationAccuracy
 type EvaluationFormNumericQuestionPropertyValueAutomationLabelInput interface {
 	pulumi.Input
 
@@ -13893,6 +14485,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DataTableStatusPtrInput)(nil)).Elem(), DataTableStatus("PUBLISHED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DataTableValueLockLevelInput)(nil)).Elem(), DataTableValueLockLevel("NONE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DataTableValueLockLevelPtrInput)(nil)).Elem(), DataTableValueLockLevel("NONE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormAiMetricsFieldInput)(nil)).Elem(), EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"))
+	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormAiMetricsFieldPtrInput)(nil)).Elem(), EvaluationFormAiMetricsField("AI_SESSION_IS_HANDED_OFF"))
+	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormContactFieldInput)(nil)).Elem(), EvaluationFormContactField("CATEGORIES"))
+	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormContactFieldPtrInput)(nil)).Elem(), EvaluationFormContactField("CATEGORIES"))
+	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormEvaluationMetadataFieldInput)(nil)).Elem(), EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormEvaluationMetadataFieldPtrInput)(nil)).Elem(), EvaluationFormEvaluationMetadataField("EVALUATION_TYPE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormEvaluationReviewNotificationRecipientTypeInput)(nil)).Elem(), EvaluationFormEvaluationReviewNotificationRecipientType("USER_ID"))
 	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormEvaluationReviewNotificationRecipientTypePtrInput)(nil)).Elem(), EvaluationFormEvaluationReviewNotificationRecipientType("USER_ID"))
 	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormItemEnablementConditionOperatorInput)(nil)).Elem(), EvaluationFormItemEnablementConditionOperator("OR"))
@@ -14045,6 +14643,12 @@ func init() {
 	pulumi.RegisterOutputType(DataTableStatusPtrOutput{})
 	pulumi.RegisterOutputType(DataTableValueLockLevelOutput{})
 	pulumi.RegisterOutputType(DataTableValueLockLevelPtrOutput{})
+	pulumi.RegisterOutputType(EvaluationFormAiMetricsFieldOutput{})
+	pulumi.RegisterOutputType(EvaluationFormAiMetricsFieldPtrOutput{})
+	pulumi.RegisterOutputType(EvaluationFormContactFieldOutput{})
+	pulumi.RegisterOutputType(EvaluationFormContactFieldPtrOutput{})
+	pulumi.RegisterOutputType(EvaluationFormEvaluationMetadataFieldOutput{})
+	pulumi.RegisterOutputType(EvaluationFormEvaluationMetadataFieldPtrOutput{})
 	pulumi.RegisterOutputType(EvaluationFormEvaluationReviewNotificationRecipientTypeOutput{})
 	pulumi.RegisterOutputType(EvaluationFormEvaluationReviewNotificationRecipientTypePtrOutput{})
 	pulumi.RegisterOutputType(EvaluationFormItemEnablementConditionOperatorOutput{})

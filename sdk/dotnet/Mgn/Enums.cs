@@ -220,6 +220,8 @@ namespace Pulumi.AwsNative.Mgn
         public static NetworkMigrationDefinitionSourceConfigurationSourceEnvironment CiscoAci { get; } = new NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("CISCO_ACI");
         public static NetworkMigrationDefinitionSourceConfigurationSourceEnvironment LogicalModel { get; } = new NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("LOGICAL_MODEL");
         public static NetworkMigrationDefinitionSourceConfigurationSourceEnvironment ModelizeIt { get; } = new NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("MODELIZE_IT");
+        public static NetworkMigrationDefinitionSourceConfigurationSourceEnvironment AwsDiscoveryCollector { get; } = new NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("AWS_DISCOVERY_COLLECTOR");
+        public static NetworkMigrationDefinitionSourceConfigurationSourceEnvironment MigrationPlanningArtifacts { get; } = new NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("MIGRATION_PLANNING_ARTIFACTS");
 
         public static bool operator ==(NetworkMigrationDefinitionSourceConfigurationSourceEnvironment left, NetworkMigrationDefinitionSourceConfigurationSourceEnvironment right) => left.Equals(right);
         public static bool operator !=(NetworkMigrationDefinitionSourceConfigurationSourceEnvironment left, NetworkMigrationDefinitionSourceConfigurationSourceEnvironment right) => !left.Equals(right);
@@ -291,6 +293,37 @@ namespace Pulumi.AwsNative.Mgn
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is NetworkMigrationDefinitionTargetNetworkTopology other && Equals(other);
         public bool Equals(NetworkMigrationDefinitionTargetNetworkTopology other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+    /// </summary>
+    [EnumType]
+    public readonly struct NetworkMigrationDefinitionVpcProvisioningStrategy : IEquatable<NetworkMigrationDefinitionVpcProvisioningStrategy>
+    {
+        private readonly string _value;
+
+        private NetworkMigrationDefinitionVpcProvisioningStrategy(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static NetworkMigrationDefinitionVpcProvisioningStrategy CreateNew { get; } = new NetworkMigrationDefinitionVpcProvisioningStrategy("CREATE_NEW");
+        public static NetworkMigrationDefinitionVpcProvisioningStrategy UseExisting { get; } = new NetworkMigrationDefinitionVpcProvisioningStrategy("USE_EXISTING");
+
+        public static bool operator ==(NetworkMigrationDefinitionVpcProvisioningStrategy left, NetworkMigrationDefinitionVpcProvisioningStrategy right) => left.Equals(right);
+        public static bool operator !=(NetworkMigrationDefinitionVpcProvisioningStrategy left, NetworkMigrationDefinitionVpcProvisioningStrategy right) => !left.Equals(right);
+
+        public static explicit operator string(NetworkMigrationDefinitionVpcProvisioningStrategy value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is NetworkMigrationDefinitionVpcProvisioningStrategy other && Equals(other);
+        public bool Equals(NetworkMigrationDefinitionVpcProvisioningStrategy other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

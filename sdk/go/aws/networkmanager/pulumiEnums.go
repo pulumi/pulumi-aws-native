@@ -601,6 +601,623 @@ func (in *siteToSiteVpnAttachmentNatGatewaySupportPtr) ToSiteToSiteVpnAttachment
 	return pulumi.ToOutputWithContext(ctx, in).(SiteToSiteVpnAttachmentNatGatewaySupportPtrOutput)
 }
 
+type SseConnectPartnerLinkStatus string
+
+const (
+	SseConnectPartnerLinkStatusPending   = SseConnectPartnerLinkStatus("PENDING")
+	SseConnectPartnerLinkStatusLinked    = SseConnectPartnerLinkStatus("LINKED")
+	SseConnectPartnerLinkStatusNotLinked = SseConnectPartnerLinkStatus("NOT_LINKED")
+)
+
+type SseConnectPartnerLinkStatusOutput struct{ *pulumi.OutputState }
+
+func (SseConnectPartnerLinkStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SseConnectPartnerLinkStatus)(nil)).Elem()
+}
+
+func (o SseConnectPartnerLinkStatusOutput) ToSseConnectPartnerLinkStatusOutput() SseConnectPartnerLinkStatusOutput {
+	return o
+}
+
+func (o SseConnectPartnerLinkStatusOutput) ToSseConnectPartnerLinkStatusOutputWithContext(ctx context.Context) SseConnectPartnerLinkStatusOutput {
+	return o
+}
+
+func (o SseConnectPartnerLinkStatusOutput) ToSseConnectPartnerLinkStatusPtrOutput() SseConnectPartnerLinkStatusPtrOutput {
+	return o.ToSseConnectPartnerLinkStatusPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectPartnerLinkStatusOutput) ToSseConnectPartnerLinkStatusPtrOutputWithContext(ctx context.Context) SseConnectPartnerLinkStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SseConnectPartnerLinkStatus) *SseConnectPartnerLinkStatus {
+		return &v
+	}).(SseConnectPartnerLinkStatusPtrOutput)
+}
+
+func (o SseConnectPartnerLinkStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o SseConnectPartnerLinkStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e SseConnectPartnerLinkStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o SseConnectPartnerLinkStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectPartnerLinkStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e SseConnectPartnerLinkStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type SseConnectPartnerLinkStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (SseConnectPartnerLinkStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SseConnectPartnerLinkStatus)(nil)).Elem()
+}
+
+func (o SseConnectPartnerLinkStatusPtrOutput) ToSseConnectPartnerLinkStatusPtrOutput() SseConnectPartnerLinkStatusPtrOutput {
+	return o
+}
+
+func (o SseConnectPartnerLinkStatusPtrOutput) ToSseConnectPartnerLinkStatusPtrOutputWithContext(ctx context.Context) SseConnectPartnerLinkStatusPtrOutput {
+	return o
+}
+
+func (o SseConnectPartnerLinkStatusPtrOutput) Elem() SseConnectPartnerLinkStatusOutput {
+	return o.ApplyT(func(v *SseConnectPartnerLinkStatus) SseConnectPartnerLinkStatus {
+		if v != nil {
+			return *v
+		}
+		var ret SseConnectPartnerLinkStatus
+		return ret
+	}).(SseConnectPartnerLinkStatusOutput)
+}
+
+func (o SseConnectPartnerLinkStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectPartnerLinkStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *SseConnectPartnerLinkStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type SseConnectSseLicenseModel string
+
+const (
+	SseConnectSseLicenseModelBringYourOwnLicense = SseConnectSseLicenseModel("BRING_YOUR_OWN_LICENSE")
+	SseConnectSseLicenseModelAwsMarketplace      = SseConnectSseLicenseModel("AWS_MARKETPLACE")
+)
+
+func (SseConnectSseLicenseModel) ElementType() reflect.Type {
+	return reflect.TypeOf((*SseConnectSseLicenseModel)(nil)).Elem()
+}
+
+func (e SseConnectSseLicenseModel) ToSseConnectSseLicenseModelOutput() SseConnectSseLicenseModelOutput {
+	return pulumi.ToOutput(e).(SseConnectSseLicenseModelOutput)
+}
+
+func (e SseConnectSseLicenseModel) ToSseConnectSseLicenseModelOutputWithContext(ctx context.Context) SseConnectSseLicenseModelOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(SseConnectSseLicenseModelOutput)
+}
+
+func (e SseConnectSseLicenseModel) ToSseConnectSseLicenseModelPtrOutput() SseConnectSseLicenseModelPtrOutput {
+	return e.ToSseConnectSseLicenseModelPtrOutputWithContext(context.Background())
+}
+
+func (e SseConnectSseLicenseModel) ToSseConnectSseLicenseModelPtrOutputWithContext(ctx context.Context) SseConnectSseLicenseModelPtrOutput {
+	return SseConnectSseLicenseModel(e).ToSseConnectSseLicenseModelOutputWithContext(ctx).ToSseConnectSseLicenseModelPtrOutputWithContext(ctx)
+}
+
+func (e SseConnectSseLicenseModel) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e SseConnectSseLicenseModel) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e SseConnectSseLicenseModel) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e SseConnectSseLicenseModel) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type SseConnectSseLicenseModelOutput struct{ *pulumi.OutputState }
+
+func (SseConnectSseLicenseModelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SseConnectSseLicenseModel)(nil)).Elem()
+}
+
+func (o SseConnectSseLicenseModelOutput) ToSseConnectSseLicenseModelOutput() SseConnectSseLicenseModelOutput {
+	return o
+}
+
+func (o SseConnectSseLicenseModelOutput) ToSseConnectSseLicenseModelOutputWithContext(ctx context.Context) SseConnectSseLicenseModelOutput {
+	return o
+}
+
+func (o SseConnectSseLicenseModelOutput) ToSseConnectSseLicenseModelPtrOutput() SseConnectSseLicenseModelPtrOutput {
+	return o.ToSseConnectSseLicenseModelPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectSseLicenseModelOutput) ToSseConnectSseLicenseModelPtrOutputWithContext(ctx context.Context) SseConnectSseLicenseModelPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SseConnectSseLicenseModel) *SseConnectSseLicenseModel {
+		return &v
+	}).(SseConnectSseLicenseModelPtrOutput)
+}
+
+func (o SseConnectSseLicenseModelOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o SseConnectSseLicenseModelOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e SseConnectSseLicenseModel) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o SseConnectSseLicenseModelOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectSseLicenseModelOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e SseConnectSseLicenseModel) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type SseConnectSseLicenseModelPtrOutput struct{ *pulumi.OutputState }
+
+func (SseConnectSseLicenseModelPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SseConnectSseLicenseModel)(nil)).Elem()
+}
+
+func (o SseConnectSseLicenseModelPtrOutput) ToSseConnectSseLicenseModelPtrOutput() SseConnectSseLicenseModelPtrOutput {
+	return o
+}
+
+func (o SseConnectSseLicenseModelPtrOutput) ToSseConnectSseLicenseModelPtrOutputWithContext(ctx context.Context) SseConnectSseLicenseModelPtrOutput {
+	return o
+}
+
+func (o SseConnectSseLicenseModelPtrOutput) Elem() SseConnectSseLicenseModelOutput {
+	return o.ApplyT(func(v *SseConnectSseLicenseModel) SseConnectSseLicenseModel {
+		if v != nil {
+			return *v
+		}
+		var ret SseConnectSseLicenseModel
+		return ret
+	}).(SseConnectSseLicenseModelOutput)
+}
+
+func (o SseConnectSseLicenseModelPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectSseLicenseModelPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *SseConnectSseLicenseModel) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// SseConnectSseLicenseModelInput is an input type that accepts values of the SseConnectSseLicenseModel enum
+// A concrete instance of `SseConnectSseLicenseModelInput` can be one of the following:
+//
+//	SseConnectSseLicenseModelBringYourOwnLicense
+//	SseConnectSseLicenseModelAwsMarketplace
+type SseConnectSseLicenseModelInput interface {
+	pulumi.Input
+
+	ToSseConnectSseLicenseModelOutput() SseConnectSseLicenseModelOutput
+	ToSseConnectSseLicenseModelOutputWithContext(context.Context) SseConnectSseLicenseModelOutput
+}
+
+var sseConnectSseLicenseModelPtrType = reflect.TypeOf((**SseConnectSseLicenseModel)(nil)).Elem()
+
+type SseConnectSseLicenseModelPtrInput interface {
+	pulumi.Input
+
+	ToSseConnectSseLicenseModelPtrOutput() SseConnectSseLicenseModelPtrOutput
+	ToSseConnectSseLicenseModelPtrOutputWithContext(context.Context) SseConnectSseLicenseModelPtrOutput
+}
+
+type sseConnectSseLicenseModelPtr string
+
+func SseConnectSseLicenseModelPtr(v string) SseConnectSseLicenseModelPtrInput {
+	return (*sseConnectSseLicenseModelPtr)(&v)
+}
+
+func (*sseConnectSseLicenseModelPtr) ElementType() reflect.Type {
+	return sseConnectSseLicenseModelPtrType
+}
+
+func (in *sseConnectSseLicenseModelPtr) ToSseConnectSseLicenseModelPtrOutput() SseConnectSseLicenseModelPtrOutput {
+	return pulumi.ToOutput(in).(SseConnectSseLicenseModelPtrOutput)
+}
+
+func (in *sseConnectSseLicenseModelPtr) ToSseConnectSseLicenseModelPtrOutputWithContext(ctx context.Context) SseConnectSseLicenseModelPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(SseConnectSseLicenseModelPtrOutput)
+}
+
+type SseConnectSseVendor string
+
+const (
+	SseConnectSseVendorCisco    = SseConnectSseVendor("CISCO")
+	SseConnectSseVendorPaloAlto = SseConnectSseVendor("PALO_ALTO")
+	SseConnectSseVendorNetskope = SseConnectSseVendor("NETSKOPE")
+	SseConnectSseVendorVersa    = SseConnectSseVendor("VERSA")
+	SseConnectSseVendorMock     = SseConnectSseVendor("MOCK")
+)
+
+func (SseConnectSseVendor) ElementType() reflect.Type {
+	return reflect.TypeOf((*SseConnectSseVendor)(nil)).Elem()
+}
+
+func (e SseConnectSseVendor) ToSseConnectSseVendorOutput() SseConnectSseVendorOutput {
+	return pulumi.ToOutput(e).(SseConnectSseVendorOutput)
+}
+
+func (e SseConnectSseVendor) ToSseConnectSseVendorOutputWithContext(ctx context.Context) SseConnectSseVendorOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(SseConnectSseVendorOutput)
+}
+
+func (e SseConnectSseVendor) ToSseConnectSseVendorPtrOutput() SseConnectSseVendorPtrOutput {
+	return e.ToSseConnectSseVendorPtrOutputWithContext(context.Background())
+}
+
+func (e SseConnectSseVendor) ToSseConnectSseVendorPtrOutputWithContext(ctx context.Context) SseConnectSseVendorPtrOutput {
+	return SseConnectSseVendor(e).ToSseConnectSseVendorOutputWithContext(ctx).ToSseConnectSseVendorPtrOutputWithContext(ctx)
+}
+
+func (e SseConnectSseVendor) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e SseConnectSseVendor) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e SseConnectSseVendor) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e SseConnectSseVendor) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type SseConnectSseVendorOutput struct{ *pulumi.OutputState }
+
+func (SseConnectSseVendorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SseConnectSseVendor)(nil)).Elem()
+}
+
+func (o SseConnectSseVendorOutput) ToSseConnectSseVendorOutput() SseConnectSseVendorOutput {
+	return o
+}
+
+func (o SseConnectSseVendorOutput) ToSseConnectSseVendorOutputWithContext(ctx context.Context) SseConnectSseVendorOutput {
+	return o
+}
+
+func (o SseConnectSseVendorOutput) ToSseConnectSseVendorPtrOutput() SseConnectSseVendorPtrOutput {
+	return o.ToSseConnectSseVendorPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectSseVendorOutput) ToSseConnectSseVendorPtrOutputWithContext(ctx context.Context) SseConnectSseVendorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SseConnectSseVendor) *SseConnectSseVendor {
+		return &v
+	}).(SseConnectSseVendorPtrOutput)
+}
+
+func (o SseConnectSseVendorOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o SseConnectSseVendorOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e SseConnectSseVendor) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o SseConnectSseVendorOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectSseVendorOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e SseConnectSseVendor) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type SseConnectSseVendorPtrOutput struct{ *pulumi.OutputState }
+
+func (SseConnectSseVendorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SseConnectSseVendor)(nil)).Elem()
+}
+
+func (o SseConnectSseVendorPtrOutput) ToSseConnectSseVendorPtrOutput() SseConnectSseVendorPtrOutput {
+	return o
+}
+
+func (o SseConnectSseVendorPtrOutput) ToSseConnectSseVendorPtrOutputWithContext(ctx context.Context) SseConnectSseVendorPtrOutput {
+	return o
+}
+
+func (o SseConnectSseVendorPtrOutput) Elem() SseConnectSseVendorOutput {
+	return o.ApplyT(func(v *SseConnectSseVendor) SseConnectSseVendor {
+		if v != nil {
+			return *v
+		}
+		var ret SseConnectSseVendor
+		return ret
+	}).(SseConnectSseVendorOutput)
+}
+
+func (o SseConnectSseVendorPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectSseVendorPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *SseConnectSseVendor) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// SseConnectSseVendorInput is an input type that accepts values of the SseConnectSseVendor enum
+// A concrete instance of `SseConnectSseVendorInput` can be one of the following:
+//
+//	SseConnectSseVendorCisco
+//	SseConnectSseVendorPaloAlto
+//	SseConnectSseVendorNetskope
+//	SseConnectSseVendorVersa
+//	SseConnectSseVendorMock
+type SseConnectSseVendorInput interface {
+	pulumi.Input
+
+	ToSseConnectSseVendorOutput() SseConnectSseVendorOutput
+	ToSseConnectSseVendorOutputWithContext(context.Context) SseConnectSseVendorOutput
+}
+
+var sseConnectSseVendorPtrType = reflect.TypeOf((**SseConnectSseVendor)(nil)).Elem()
+
+type SseConnectSseVendorPtrInput interface {
+	pulumi.Input
+
+	ToSseConnectSseVendorPtrOutput() SseConnectSseVendorPtrOutput
+	ToSseConnectSseVendorPtrOutputWithContext(context.Context) SseConnectSseVendorPtrOutput
+}
+
+type sseConnectSseVendorPtr string
+
+func SseConnectSseVendorPtr(v string) SseConnectSseVendorPtrInput {
+	return (*sseConnectSseVendorPtr)(&v)
+}
+
+func (*sseConnectSseVendorPtr) ElementType() reflect.Type {
+	return sseConnectSseVendorPtrType
+}
+
+func (in *sseConnectSseVendorPtr) ToSseConnectSseVendorPtrOutput() SseConnectSseVendorPtrOutput {
+	return pulumi.ToOutput(in).(SseConnectSseVendorPtrOutput)
+}
+
+func (in *sseConnectSseVendorPtr) ToSseConnectSseVendorPtrOutputWithContext(ctx context.Context) SseConnectSseVendorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(SseConnectSseVendorPtrOutput)
+}
+
+type SseConnectStateEnum string
+
+const (
+	SseConnectStateEnumCreating  = SseConnectStateEnum("CREATING")
+	SseConnectStateEnumAvailable = SseConnectStateEnum("AVAILABLE")
+	SseConnectStateEnumUpdating  = SseConnectStateEnum("UPDATING")
+	SseConnectStateEnumFailed    = SseConnectStateEnum("FAILED")
+	SseConnectStateEnumDeleting  = SseConnectStateEnum("DELETING")
+	SseConnectStateEnumDeleted   = SseConnectStateEnum("DELETED")
+)
+
+type SseConnectStateEnumOutput struct{ *pulumi.OutputState }
+
+func (SseConnectStateEnumOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SseConnectStateEnum)(nil)).Elem()
+}
+
+func (o SseConnectStateEnumOutput) ToSseConnectStateEnumOutput() SseConnectStateEnumOutput {
+	return o
+}
+
+func (o SseConnectStateEnumOutput) ToSseConnectStateEnumOutputWithContext(ctx context.Context) SseConnectStateEnumOutput {
+	return o
+}
+
+func (o SseConnectStateEnumOutput) ToSseConnectStateEnumPtrOutput() SseConnectStateEnumPtrOutput {
+	return o.ToSseConnectStateEnumPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectStateEnumOutput) ToSseConnectStateEnumPtrOutputWithContext(ctx context.Context) SseConnectStateEnumPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SseConnectStateEnum) *SseConnectStateEnum {
+		return &v
+	}).(SseConnectStateEnumPtrOutput)
+}
+
+func (o SseConnectStateEnumOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o SseConnectStateEnumOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e SseConnectStateEnum) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o SseConnectStateEnumOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectStateEnumOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e SseConnectStateEnum) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type SseConnectStateEnumPtrOutput struct{ *pulumi.OutputState }
+
+func (SseConnectStateEnumPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SseConnectStateEnum)(nil)).Elem()
+}
+
+func (o SseConnectStateEnumPtrOutput) ToSseConnectStateEnumPtrOutput() SseConnectStateEnumPtrOutput {
+	return o
+}
+
+func (o SseConnectStateEnumPtrOutput) ToSseConnectStateEnumPtrOutputWithContext(ctx context.Context) SseConnectStateEnumPtrOutput {
+	return o
+}
+
+func (o SseConnectStateEnumPtrOutput) Elem() SseConnectStateEnumOutput {
+	return o.ApplyT(func(v *SseConnectStateEnum) SseConnectStateEnum {
+		if v != nil {
+			return *v
+		}
+		var ret SseConnectStateEnum
+		return ret
+	}).(SseConnectStateEnumOutput)
+}
+
+func (o SseConnectStateEnumPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectStateEnumPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *SseConnectStateEnum) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type SseConnectTransitGatewayAttachmentStateEnum string
+
+const (
+	SseConnectTransitGatewayAttachmentStateEnumCreating                    = SseConnectTransitGatewayAttachmentStateEnum("CREATING")
+	SseConnectTransitGatewayAttachmentStateEnumPendingAttachmentAcceptance = SseConnectTransitGatewayAttachmentStateEnum("PENDING_ATTACHMENT_ACCEPTANCE")
+	SseConnectTransitGatewayAttachmentStateEnumAvailable                   = SseConnectTransitGatewayAttachmentStateEnum("AVAILABLE")
+	SseConnectTransitGatewayAttachmentStateEnumUpdating                    = SseConnectTransitGatewayAttachmentStateEnum("UPDATING")
+	SseConnectTransitGatewayAttachmentStateEnumFailed                      = SseConnectTransitGatewayAttachmentStateEnum("FAILED")
+	SseConnectTransitGatewayAttachmentStateEnumRejected                    = SseConnectTransitGatewayAttachmentStateEnum("REJECTED")
+	SseConnectTransitGatewayAttachmentStateEnumDeleting                    = SseConnectTransitGatewayAttachmentStateEnum("DELETING")
+	SseConnectTransitGatewayAttachmentStateEnumDeleted                     = SseConnectTransitGatewayAttachmentStateEnum("DELETED")
+)
+
+type SseConnectTransitGatewayAttachmentStateEnumOutput struct{ *pulumi.OutputState }
+
+func (SseConnectTransitGatewayAttachmentStateEnumOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SseConnectTransitGatewayAttachmentStateEnum)(nil)).Elem()
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumOutput) ToSseConnectTransitGatewayAttachmentStateEnumOutput() SseConnectTransitGatewayAttachmentStateEnumOutput {
+	return o
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumOutput) ToSseConnectTransitGatewayAttachmentStateEnumOutputWithContext(ctx context.Context) SseConnectTransitGatewayAttachmentStateEnumOutput {
+	return o
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumOutput) ToSseConnectTransitGatewayAttachmentStateEnumPtrOutput() SseConnectTransitGatewayAttachmentStateEnumPtrOutput {
+	return o.ToSseConnectTransitGatewayAttachmentStateEnumPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumOutput) ToSseConnectTransitGatewayAttachmentStateEnumPtrOutputWithContext(ctx context.Context) SseConnectTransitGatewayAttachmentStateEnumPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SseConnectTransitGatewayAttachmentStateEnum) *SseConnectTransitGatewayAttachmentStateEnum {
+		return &v
+	}).(SseConnectTransitGatewayAttachmentStateEnumPtrOutput)
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e SseConnectTransitGatewayAttachmentStateEnum) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e SseConnectTransitGatewayAttachmentStateEnum) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type SseConnectTransitGatewayAttachmentStateEnumPtrOutput struct{ *pulumi.OutputState }
+
+func (SseConnectTransitGatewayAttachmentStateEnumPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SseConnectTransitGatewayAttachmentStateEnum)(nil)).Elem()
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumPtrOutput) ToSseConnectTransitGatewayAttachmentStateEnumPtrOutput() SseConnectTransitGatewayAttachmentStateEnumPtrOutput {
+	return o
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumPtrOutput) ToSseConnectTransitGatewayAttachmentStateEnumPtrOutputWithContext(ctx context.Context) SseConnectTransitGatewayAttachmentStateEnumPtrOutput {
+	return o
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumPtrOutput) Elem() SseConnectTransitGatewayAttachmentStateEnumOutput {
+	return o.ApplyT(func(v *SseConnectTransitGatewayAttachmentStateEnum) SseConnectTransitGatewayAttachmentStateEnum {
+		if v != nil {
+			return *v
+		}
+		var ret SseConnectTransitGatewayAttachmentStateEnum
+		return ret
+	}).(SseConnectTransitGatewayAttachmentStateEnumOutput)
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o SseConnectTransitGatewayAttachmentStateEnumPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *SseConnectTransitGatewayAttachmentStateEnum) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 // Whether NAT gateway support is enabled on the attachment. Required when NatGatewayRules lists rules. Set to DISABLE with NatGatewayRules to keep the rules on the attachment without translating traffic, and set it to ENABLE to activate them again. An attachment that is pending acceptance applies this setting once it is accepted. Only the core network owner can configure or read NAT gateway settings. Not available in AWS GovCloud (US).
 type VpcAttachmentNatGatewaySupport string
 
@@ -774,6 +1391,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DirectConnectGatewayAttachmentNatGatewaySupportPtrInput)(nil)).Elem(), DirectConnectGatewayAttachmentNatGatewaySupport("ENABLE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*SiteToSiteVpnAttachmentNatGatewaySupportInput)(nil)).Elem(), SiteToSiteVpnAttachmentNatGatewaySupport("ENABLE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*SiteToSiteVpnAttachmentNatGatewaySupportPtrInput)(nil)).Elem(), SiteToSiteVpnAttachmentNatGatewaySupport("ENABLE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*SseConnectSseLicenseModelInput)(nil)).Elem(), SseConnectSseLicenseModel("BRING_YOUR_OWN_LICENSE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*SseConnectSseLicenseModelPtrInput)(nil)).Elem(), SseConnectSseLicenseModel("BRING_YOUR_OWN_LICENSE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*SseConnectSseVendorInput)(nil)).Elem(), SseConnectSseVendor("CISCO"))
+	pulumi.RegisterInputType(reflect.TypeOf((*SseConnectSseVendorPtrInput)(nil)).Elem(), SseConnectSseVendor("CISCO"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcAttachmentNatGatewaySupportInput)(nil)).Elem(), VpcAttachmentNatGatewaySupport("ENABLE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcAttachmentNatGatewaySupportPtrInput)(nil)).Elem(), VpcAttachmentNatGatewaySupport("ENABLE"))
 	pulumi.RegisterOutputType(ConnectAttachmentNatGatewaySupportOutput{})
@@ -784,6 +1405,16 @@ func init() {
 	pulumi.RegisterOutputType(DirectConnectGatewayAttachmentNatGatewaySupportPtrOutput{})
 	pulumi.RegisterOutputType(SiteToSiteVpnAttachmentNatGatewaySupportOutput{})
 	pulumi.RegisterOutputType(SiteToSiteVpnAttachmentNatGatewaySupportPtrOutput{})
+	pulumi.RegisterOutputType(SseConnectPartnerLinkStatusOutput{})
+	pulumi.RegisterOutputType(SseConnectPartnerLinkStatusPtrOutput{})
+	pulumi.RegisterOutputType(SseConnectSseLicenseModelOutput{})
+	pulumi.RegisterOutputType(SseConnectSseLicenseModelPtrOutput{})
+	pulumi.RegisterOutputType(SseConnectSseVendorOutput{})
+	pulumi.RegisterOutputType(SseConnectSseVendorPtrOutput{})
+	pulumi.RegisterOutputType(SseConnectStateEnumOutput{})
+	pulumi.RegisterOutputType(SseConnectStateEnumPtrOutput{})
+	pulumi.RegisterOutputType(SseConnectTransitGatewayAttachmentStateEnumOutput{})
+	pulumi.RegisterOutputType(SseConnectTransitGatewayAttachmentStateEnumPtrOutput{})
 	pulumi.RegisterOutputType(VpcAttachmentNatGatewaySupportOutput{})
 	pulumi.RegisterOutputType(VpcAttachmentNatGatewaySupportPtrOutput{})
 }

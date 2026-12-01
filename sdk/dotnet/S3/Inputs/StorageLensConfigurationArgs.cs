@@ -27,6 +27,9 @@ namespace Pulumi.AwsNative.S3.Inputs
         [Input("awsOrg")]
         public Input<Inputs.StorageLensAwsOrgArgs>? AwsOrg { get; set; }
 
+        [Input("costAndUsageReportsPublish")]
+        public Input<Inputs.StorageLensCostAndUsageReportsPublishArgs>? CostAndUsageReportsPublish { get; set; }
+
         /// <summary>
         /// This property contains the details of this S3 Storage Lens configuration's metrics export.
         /// </summary>
@@ -56,6 +59,9 @@ namespace Pulumi.AwsNative.S3.Inputs
         /// </summary>
         [Input("include")]
         public Input<Inputs.StorageLensBucketsAndRegionsArgs>? Include { get; set; }
+
+        [Input("intAccessTiers")]
+        public Input<Inputs.StorageLensIntAccessTiersArgs>? IntAccessTiers { get; set; }
 
         /// <summary>
         /// Specifies whether the Amazon S3 Storage Lens configuration is enabled or disabled.

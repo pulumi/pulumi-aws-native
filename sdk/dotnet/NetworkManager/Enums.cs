@@ -133,6 +133,160 @@ namespace Pulumi.AwsNative.NetworkManager
         public override string ToString() => _value;
     }
 
+    [EnumType]
+    public readonly struct SseConnectPartnerLinkStatus : IEquatable<SseConnectPartnerLinkStatus>
+    {
+        private readonly string _value;
+
+        private SseConnectPartnerLinkStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static SseConnectPartnerLinkStatus Pending { get; } = new SseConnectPartnerLinkStatus("PENDING");
+        public static SseConnectPartnerLinkStatus Linked { get; } = new SseConnectPartnerLinkStatus("LINKED");
+        public static SseConnectPartnerLinkStatus NotLinked { get; } = new SseConnectPartnerLinkStatus("NOT_LINKED");
+
+        public static bool operator ==(SseConnectPartnerLinkStatus left, SseConnectPartnerLinkStatus right) => left.Equals(right);
+        public static bool operator !=(SseConnectPartnerLinkStatus left, SseConnectPartnerLinkStatus right) => !left.Equals(right);
+
+        public static explicit operator string(SseConnectPartnerLinkStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is SseConnectPartnerLinkStatus other && Equals(other);
+        public bool Equals(SseConnectPartnerLinkStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct SseConnectSseLicenseModel : IEquatable<SseConnectSseLicenseModel>
+    {
+        private readonly string _value;
+
+        private SseConnectSseLicenseModel(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static SseConnectSseLicenseModel BringYourOwnLicense { get; } = new SseConnectSseLicenseModel("BRING_YOUR_OWN_LICENSE");
+        public static SseConnectSseLicenseModel AwsMarketplace { get; } = new SseConnectSseLicenseModel("AWS_MARKETPLACE");
+
+        public static bool operator ==(SseConnectSseLicenseModel left, SseConnectSseLicenseModel right) => left.Equals(right);
+        public static bool operator !=(SseConnectSseLicenseModel left, SseConnectSseLicenseModel right) => !left.Equals(right);
+
+        public static explicit operator string(SseConnectSseLicenseModel value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is SseConnectSseLicenseModel other && Equals(other);
+        public bool Equals(SseConnectSseLicenseModel other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct SseConnectSseVendor : IEquatable<SseConnectSseVendor>
+    {
+        private readonly string _value;
+
+        private SseConnectSseVendor(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static SseConnectSseVendor Cisco { get; } = new SseConnectSseVendor("CISCO");
+        public static SseConnectSseVendor PaloAlto { get; } = new SseConnectSseVendor("PALO_ALTO");
+        public static SseConnectSseVendor Netskope { get; } = new SseConnectSseVendor("NETSKOPE");
+        public static SseConnectSseVendor Versa { get; } = new SseConnectSseVendor("VERSA");
+        public static SseConnectSseVendor Mock { get; } = new SseConnectSseVendor("MOCK");
+
+        public static bool operator ==(SseConnectSseVendor left, SseConnectSseVendor right) => left.Equals(right);
+        public static bool operator !=(SseConnectSseVendor left, SseConnectSseVendor right) => !left.Equals(right);
+
+        public static explicit operator string(SseConnectSseVendor value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is SseConnectSseVendor other && Equals(other);
+        public bool Equals(SseConnectSseVendor other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct SseConnectState : IEquatable<SseConnectState>
+    {
+        private readonly string _value;
+
+        private SseConnectState(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static SseConnectState Creating { get; } = new SseConnectState("CREATING");
+        public static SseConnectState Available { get; } = new SseConnectState("AVAILABLE");
+        public static SseConnectState Updating { get; } = new SseConnectState("UPDATING");
+        public static SseConnectState Failed { get; } = new SseConnectState("FAILED");
+        public static SseConnectState Deleting { get; } = new SseConnectState("DELETING");
+        public static SseConnectState Deleted { get; } = new SseConnectState("DELETED");
+
+        public static bool operator ==(SseConnectState left, SseConnectState right) => left.Equals(right);
+        public static bool operator !=(SseConnectState left, SseConnectState right) => !left.Equals(right);
+
+        public static explicit operator string(SseConnectState value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is SseConnectState other && Equals(other);
+        public bool Equals(SseConnectState other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct SseConnectTransitGatewayAttachmentState : IEquatable<SseConnectTransitGatewayAttachmentState>
+    {
+        private readonly string _value;
+
+        private SseConnectTransitGatewayAttachmentState(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static SseConnectTransitGatewayAttachmentState Creating { get; } = new SseConnectTransitGatewayAttachmentState("CREATING");
+        public static SseConnectTransitGatewayAttachmentState PendingAttachmentAcceptance { get; } = new SseConnectTransitGatewayAttachmentState("PENDING_ATTACHMENT_ACCEPTANCE");
+        public static SseConnectTransitGatewayAttachmentState Available { get; } = new SseConnectTransitGatewayAttachmentState("AVAILABLE");
+        public static SseConnectTransitGatewayAttachmentState Updating { get; } = new SseConnectTransitGatewayAttachmentState("UPDATING");
+        public static SseConnectTransitGatewayAttachmentState Failed { get; } = new SseConnectTransitGatewayAttachmentState("FAILED");
+        public static SseConnectTransitGatewayAttachmentState Rejected { get; } = new SseConnectTransitGatewayAttachmentState("REJECTED");
+        public static SseConnectTransitGatewayAttachmentState Deleting { get; } = new SseConnectTransitGatewayAttachmentState("DELETING");
+        public static SseConnectTransitGatewayAttachmentState Deleted { get; } = new SseConnectTransitGatewayAttachmentState("DELETED");
+
+        public static bool operator ==(SseConnectTransitGatewayAttachmentState left, SseConnectTransitGatewayAttachmentState right) => left.Equals(right);
+        public static bool operator !=(SseConnectTransitGatewayAttachmentState left, SseConnectTransitGatewayAttachmentState right) => !left.Equals(right);
+
+        public static explicit operator string(SseConnectTransitGatewayAttachmentState value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is SseConnectTransitGatewayAttachmentState other && Equals(other);
+        public bool Equals(SseConnectTransitGatewayAttachmentState other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     /// <summary>
     /// Whether NAT gateway support is enabled on the attachment. Required when NatGatewayRules lists rules. Set to DISABLE with NatGatewayRules to keep the rules on the attachment without translating traffic, and set it to ENABLE to activate them again. An attachment that is pending acceptance applies this setting once it is accepted. Only the core network owner can configure or read NAT gateway settings. Not available in AWS GovCloud (US).
     /// </summary>

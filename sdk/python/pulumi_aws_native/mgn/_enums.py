@@ -16,6 +16,7 @@ __all__ = [
     'NetworkMigrationDefinitionSourceConfigurationSourceEnvironment',
     'NetworkMigrationDefinitionTargetDeployment',
     'NetworkMigrationDefinitionTargetNetworkTopology',
+    'NetworkMigrationDefinitionVpcProvisioningStrategy',
     'ReplicationConfigurationTemplateDataPlaneRouting',
     'ReplicationConfigurationTemplateDefaultLargeStagingDiskType',
     'ReplicationConfigurationTemplateEbsEncryption',
@@ -98,6 +99,8 @@ class NetworkMigrationDefinitionSourceConfigurationSourceEnvironment(_builtins.s
     CISCO_ACI = "CISCO_ACI"
     LOGICAL_MODEL = "LOGICAL_MODEL"
     MODELIZE_IT = "MODELIZE_IT"
+    AWS_DISCOVERY_COLLECTOR = "AWS_DISCOVERY_COLLECTOR"
+    MIGRATION_PLANNING_ARTIFACTS = "MIGRATION_PLANNING_ARTIFACTS"
 
 
 @pulumi.type_token("aws-native:mgn:NetworkMigrationDefinitionTargetDeployment")
@@ -116,6 +119,15 @@ class NetworkMigrationDefinitionTargetNetworkTopology(_builtins.str, Enum):
     """
     ISOLATED_VPC = "ISOLATED_VPC"
     HUB_AND_SPOKE = "HUB_AND_SPOKE"
+
+
+@pulumi.type_token("aws-native:mgn:NetworkMigrationDefinitionVpcProvisioningStrategy")
+class NetworkMigrationDefinitionVpcProvisioningStrategy(_builtins.str, Enum):
+    """
+    Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+    """
+    CREATE_NEW = "CREATE_NEW"
+    USE_EXISTING = "USE_EXISTING"
 
 
 @pulumi.type_token("aws-native:mgn:ReplicationConfigurationTemplateDataPlaneRouting")

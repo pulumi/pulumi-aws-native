@@ -17,12 +17,12 @@ namespace Pulumi.AwsNative.CloudWatch.Outputs
     public sealed class AlertTarget
     {
         /// <summary>
-        /// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration.
+        /// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
         /// </summary>
         public readonly string Arn;
         public readonly ImmutableDictionary<string, string>? Metadata;
         /// <summary>
-        /// The target type. Valid values: sns, slack, pagerduty.
+        /// The target type. Valid values: sns, slack, pagerduty, investigation.
         /// </summary>
         public readonly Pulumi.AwsNative.CloudWatch.AlertTargetType Type;
 

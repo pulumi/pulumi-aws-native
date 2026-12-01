@@ -30,6 +30,7 @@ __all__ = [
     'CapacityProviderCapacityReservationSpecification',
     'CapacityProviderCapacityReservationTarget',
     'CapacityProviderComputeConfiguration',
+    'CapacityProviderCpuOptions',
     'CapacityProviderEbsVolumeConfiguration',
     'CapacityProviderEc2Configuration',
     'CapacityProviderEphemeralBlockDeviceMapping',
@@ -72,10 +73,13 @@ __all__ = [
     'EvaluatorReasoningConfiguration',
     'GatewayAuthorizerConfigurationProperties',
     'GatewayAuthorizingClaimMatchValueType',
+    'GatewayCertificateConfiguration0Properties',
+    'GatewayCertificateConfiguration1Properties',
     'GatewayClaimMatchValueType0Properties',
     'GatewayClaimMatchValueType1Properties',
     'GatewayCustomClaimValidationType',
     'GatewayCustomJwtAuthorizerConfiguration',
+    'GatewayDomainOverride',
     'GatewayInterceptorConfiguration',
     'GatewayInterceptorInputConfiguration',
     'GatewayInterceptorPayloadExclusionSelectorProperties',
@@ -89,6 +93,7 @@ __all__ = [
     'GatewayProtocolConfigurationProperties',
     'GatewayRateLimitLimitEntry',
     'GatewayRateLimitRateConfig',
+    'GatewayResponseStreamingConfiguration',
     'GatewayRuleAction0Properties',
     'GatewayRuleAction1Properties',
     'GatewayRuleCircuitBreakerConfiguration',
@@ -116,6 +121,8 @@ __all__ = [
     'GatewayRuleTrafficSplitEntry',
     'GatewayRuleWeightedOverride',
     'GatewayRuleWeightedRoute',
+    'GatewayS3CertificateConfiguration',
+    'GatewaySecretsManagerCertificateConfiguration',
     'GatewaySelfManagedLatticeResourceProperties',
     'GatewaySessionConfiguration',
     'GatewayStreamingConfiguration',
@@ -352,6 +359,7 @@ __all__ = [
     'RuntimeAllowedWorkloadConfiguration',
     'RuntimeAuthorizerConfiguration',
     'RuntimeAuthorizingClaimMatchValueType',
+    'RuntimeBuildLifecycleHooks',
     'RuntimeCapacityProviderConfiguration',
     'RuntimeCapacityProviderVolumeConfiguration',
     'RuntimeClaimMatchValueType',
@@ -362,13 +370,19 @@ __all__ = [
     'RuntimeCustomJwtAuthorizerConfiguration',
     'RuntimeEfsAccessPointConfiguration',
     'RuntimeFilesystemConfiguration',
+    'RuntimeHooksConfiguration',
     'RuntimeHostingEnvironment',
+    'RuntimeHttpPostLifecycleHookAction',
     'RuntimeLifecycleConfiguration',
+    'RuntimeLifecycleHook',
+    'RuntimeLifecycleHookAction',
     'RuntimeManagedVpcResource',
     'RuntimeNetworkConfiguration',
     'RuntimePrivateEndpoint',
     'RuntimePrivateEndpointOverride',
     'RuntimeRequestHeaderConfiguration',
+    'RuntimeResourceConfiguration',
+    'RuntimeS3BucketMountConfiguration',
     'RuntimeS3FilesAccessPointConfiguration',
     'RuntimeS3Location',
     'RuntimeSelfManagedLatticeResource',
@@ -915,6 +929,47 @@ class CapacityProviderComputeConfiguration(dict):
 
 
 @pulumi.output_type
+class CapacityProviderCpuOptions(dict):
+    """
+    The CPU options for the instances.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nestedVirtualization":
+            suggest = "nested_virtualization"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CapacityProviderCpuOptions. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CapacityProviderCpuOptions.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CapacityProviderCpuOptions.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 nested_virtualization: Optional['CapacityProviderCpuOptionsNestedVirtualization'] = None):
+        """
+        The CPU options for the instances.
+
+        :param 'CapacityProviderCpuOptionsNestedVirtualization' nested_virtualization: Indicates whether nested virtualization is enabled on the instances, which exposes hardware virtualization (KVM) to agents. Default: DISABLED.
+        """
+        if nested_virtualization is not None:
+            pulumi.set(__self__, "nested_virtualization", nested_virtualization)
+
+    @_builtins.property
+    @pulumi.getter(name="nestedVirtualization")
+    def nested_virtualization(self) -> Optional['CapacityProviderCpuOptionsNestedVirtualization']:
+        """
+        Indicates whether nested virtualization is enabled on the instances, which exposes hardware virtualization (KVM) to agents. Default: DISABLED.
+        """
+        return pulumi.get(self, "nested_virtualization")
+
+
+@pulumi.output_type
 class CapacityProviderEbsVolumeConfiguration(dict):
     """
     Configuration for an EBS-backed persistent volume.
@@ -1439,6 +1494,8 @@ class CapacityProviderLaunchParameters(dict):
             suggest = "operating_system"
         elif key == "capacityReservationSpecification":
             suggest = "capacity_reservation_specification"
+        elif key == "cpuOptions":
+            suggest = "cpu_options"
         elif key == "ephemeralVolumes":
             suggest = "ephemeral_volumes"
         elif key == "instanceProfileArn":
@@ -1465,6 +1522,7 @@ class CapacityProviderLaunchParameters(dict):
                  instance_requirements: 'outputs.CapacityProviderInstanceRequirements',
                  operating_system: 'CapacityProviderLaunchParametersOperatingSystem',
                  capacity_reservation_specification: Optional['outputs.CapacityProviderCapacityReservationSpecification'] = None,
+                 cpu_options: Optional['outputs.CapacityProviderCpuOptions'] = None,
                  ephemeral_volumes: Optional[Sequence['outputs.CapacityProviderEphemeralBlockDeviceMapping']] = None,
                  instance_profile_arn: Optional[_builtins.str] = None,
                  license_specifications: Optional[Sequence['outputs.CapacityProviderLicenseSpecification']] = None,
@@ -1486,6 +1544,8 @@ class CapacityProviderLaunchParameters(dict):
         pulumi.set(__self__, "operating_system", operating_system)
         if capacity_reservation_specification is not None:
             pulumi.set(__self__, "capacity_reservation_specification", capacity_reservation_specification)
+        if cpu_options is not None:
+            pulumi.set(__self__, "cpu_options", cpu_options)
         if ephemeral_volumes is not None:
             pulumi.set(__self__, "ephemeral_volumes", ephemeral_volumes)
         if instance_profile_arn is not None:
@@ -1516,6 +1576,11 @@ class CapacityProviderLaunchParameters(dict):
     @pulumi.getter(name="capacityReservationSpecification")
     def capacity_reservation_specification(self) -> Optional['outputs.CapacityProviderCapacityReservationSpecification']:
         return pulumi.get(self, "capacity_reservation_specification")
+
+    @_builtins.property
+    @pulumi.getter(name="cpuOptions")
+    def cpu_options(self) -> Optional['outputs.CapacityProviderCpuOptions']:
+        return pulumi.get(self, "cpu_options")
 
     @_builtins.property
     @pulumi.getter(name="ephemeralVolumes")
@@ -2306,7 +2371,7 @@ class DatasetInlineExamplesSource(dict):
         """
         Inline examples provided directly in the request body.
 
-        :param Sequence[Any] examples: Examples to add. Each example is a free-form JSON document validated against the declared schemaType.
+        :param Sequence[Any] examples: Examples to add. Each example is a free-form JSON document validated against the scenario rules.
         """
         pulumi.set(__self__, "examples", examples)
 
@@ -2314,7 +2379,7 @@ class DatasetInlineExamplesSource(dict):
     @pulumi.getter
     def examples(self) -> Sequence[Any]:
         """
-        Examples to add. Each example is a free-form JSON document validated against the declared schemaType.
+        Examples to add. Each example is a free-form JSON document validated against the scenario rules.
         """
         return pulumi.get(self, "examples")
 
@@ -3212,6 +3277,47 @@ class GatewayAuthorizingClaimMatchValueType(dict):
 
 
 @pulumi.output_type
+class GatewayCertificateConfiguration0Properties(dict):
+    def __init__(__self__, *,
+                 s3: 'outputs.GatewayS3CertificateConfiguration'):
+        pulumi.set(__self__, "s3", s3)
+
+    @_builtins.property
+    @pulumi.getter
+    def s3(self) -> 'outputs.GatewayS3CertificateConfiguration':
+        return pulumi.get(self, "s3")
+
+
+@pulumi.output_type
+class GatewayCertificateConfiguration1Properties(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "secretsManager":
+            suggest = "secrets_manager"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewayCertificateConfiguration1Properties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewayCertificateConfiguration1Properties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewayCertificateConfiguration1Properties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 secrets_manager: 'outputs.GatewaySecretsManagerCertificateConfiguration'):
+        pulumi.set(__self__, "secrets_manager", secrets_manager)
+
+    @_builtins.property
+    @pulumi.getter(name="secretsManager")
+    def secrets_manager(self) -> 'outputs.GatewaySecretsManagerCertificateConfiguration':
+        return pulumi.get(self, "secrets_manager")
+
+
+@pulumi.output_type
 class GatewayClaimMatchValueType0Properties(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -3331,6 +3437,8 @@ class GatewayCustomJwtAuthorizerConfiguration(dict):
             suggest = "allowed_clients"
         elif key == "allowedScopes":
             suggest = "allowed_scopes"
+        elif key == "certificateConfigurations":
+            suggest = "certificate_configurations"
         elif key == "customClaims":
             suggest = "custom_claims"
         elif key == "privateEndpoint":
@@ -3353,6 +3461,7 @@ class GatewayCustomJwtAuthorizerConfiguration(dict):
                  allowed_audience: Optional[Sequence[_builtins.str]] = None,
                  allowed_clients: Optional[Sequence[_builtins.str]] = None,
                  allowed_scopes: Optional[Sequence[_builtins.str]] = None,
+                 certificate_configurations: Optional[Sequence[Union['outputs.GatewayCertificateConfiguration0Properties', 'outputs.GatewayCertificateConfiguration1Properties']]] = None,
                  custom_claims: Optional[Sequence['outputs.GatewayCustomClaimValidationType']] = None,
                  private_endpoint: Optional[Union['outputs.GatewayPrivateEndpoint0Properties', 'outputs.GatewayPrivateEndpoint1Properties']] = None):
         pulumi.set(__self__, "discovery_url", discovery_url)
@@ -3364,6 +3473,8 @@ class GatewayCustomJwtAuthorizerConfiguration(dict):
             pulumi.set(__self__, "allowed_clients", allowed_clients)
         if allowed_scopes is not None:
             pulumi.set(__self__, "allowed_scopes", allowed_scopes)
+        if certificate_configurations is not None:
+            pulumi.set(__self__, "certificate_configurations", certificate_configurations)
         if custom_claims is not None:
             pulumi.set(__self__, "custom_claims", custom_claims)
         if private_endpoint is not None:
@@ -3395,6 +3506,11 @@ class GatewayCustomJwtAuthorizerConfiguration(dict):
         return pulumi.get(self, "allowed_scopes")
 
     @_builtins.property
+    @pulumi.getter(name="certificateConfigurations")
+    def certificate_configurations(self) -> Optional[Sequence[Union['outputs.GatewayCertificateConfiguration0Properties', 'outputs.GatewayCertificateConfiguration1Properties']]]:
+        return pulumi.get(self, "certificate_configurations")
+
+    @_builtins.property
     @pulumi.getter(name="customClaims")
     def custom_claims(self) -> Optional[Sequence['outputs.GatewayCustomClaimValidationType']]:
         return pulumi.get(self, "custom_claims")
@@ -3406,6 +3522,45 @@ class GatewayCustomJwtAuthorizerConfiguration(dict):
 
 
 @pulumi.output_type
+class GatewayDomainOverride(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "defaultDomain":
+            suggest = "default_domain"
+        elif key == "alternateDomains":
+            suggest = "alternate_domains"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewayDomainOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewayDomainOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewayDomainOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 default_domain: _builtins.str,
+                 alternate_domains: Optional[Sequence[_builtins.str]] = None):
+        pulumi.set(__self__, "default_domain", default_domain)
+        if alternate_domains is not None:
+            pulumi.set(__self__, "alternate_domains", alternate_domains)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultDomain")
+    def default_domain(self) -> _builtins.str:
+        return pulumi.get(self, "default_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="alternateDomains")
+    def alternate_domains(self) -> Optional[Sequence[_builtins.str]]:
+        return pulumi.get(self, "alternate_domains")
+
+
+@pulumi.output_type
 class GatewayInterceptorConfiguration(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -3414,6 +3569,10 @@ class GatewayInterceptorConfiguration(dict):
             suggest = "interception_points"
         elif key == "inputConfiguration":
             suggest = "input_configuration"
+        elif key == "responseInterceptionMode":
+            suggest = "response_interception_mode"
+        elif key == "responseStreamingConfiguration":
+            suggest = "response_streaming_configuration"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in GatewayInterceptorConfiguration. Access the value via the '{suggest}' property getter instead.")
@@ -3429,11 +3588,17 @@ class GatewayInterceptorConfiguration(dict):
     def __init__(__self__, *,
                  interception_points: Sequence['GatewayInterceptionPoint'],
                  interceptor: 'outputs.InterceptorConfigurationProperties',
-                 input_configuration: Optional['outputs.GatewayInterceptorInputConfiguration'] = None):
+                 input_configuration: Optional['outputs.GatewayInterceptorInputConfiguration'] = None,
+                 response_interception_mode: Optional['GatewayResponseInterceptionMode'] = None,
+                 response_streaming_configuration: Optional['outputs.GatewayResponseStreamingConfiguration'] = None):
         pulumi.set(__self__, "interception_points", interception_points)
         pulumi.set(__self__, "interceptor", interceptor)
         if input_configuration is not None:
             pulumi.set(__self__, "input_configuration", input_configuration)
+        if response_interception_mode is not None:
+            pulumi.set(__self__, "response_interception_mode", response_interception_mode)
+        if response_streaming_configuration is not None:
+            pulumi.set(__self__, "response_streaming_configuration", response_streaming_configuration)
 
     @_builtins.property
     @pulumi.getter(name="interceptionPoints")
@@ -3449,6 +3614,16 @@ class GatewayInterceptorConfiguration(dict):
     @pulumi.getter(name="inputConfiguration")
     def input_configuration(self) -> Optional['outputs.GatewayInterceptorInputConfiguration']:
         return pulumi.get(self, "input_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="responseInterceptionMode")
+    def response_interception_mode(self) -> Optional['GatewayResponseInterceptionMode']:
+        return pulumi.get(self, "response_interception_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="responseStreamingConfiguration")
+    def response_streaming_configuration(self) -> Optional['outputs.GatewayResponseStreamingConfiguration']:
+        return pulumi.get(self, "response_streaming_configuration")
 
 
 @pulumi.output_type
@@ -3846,6 +4021,36 @@ class GatewayRateLimitRateConfig(dict):
     @pulumi.getter
     def rate(self) -> _builtins.float:
         return pulumi.get(self, "rate")
+
+
+@pulumi.output_type
+class GatewayResponseStreamingConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maxEventsPerInvocation":
+            suggest = "max_events_per_invocation"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewayResponseStreamingConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewayResponseStreamingConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewayResponseStreamingConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 max_events_per_invocation: Optional[_builtins.int] = None):
+        if max_events_per_invocation is not None:
+            pulumi.set(__self__, "max_events_per_invocation", max_events_per_invocation)
+
+    @_builtins.property
+    @pulumi.getter(name="maxEventsPerInvocation")
+    def max_events_per_invocation(self) -> Optional[_builtins.int]:
+        return pulumi.get(self, "max_events_per_invocation")
 
 
 @pulumi.output_type
@@ -4772,6 +4977,72 @@ class GatewayRuleWeightedRoute(dict):
     @pulumi.getter(name="trafficSplit")
     def traffic_split(self) -> Sequence['outputs.GatewayRuleTargetTrafficSplitEntry']:
         return pulumi.get(self, "traffic_split")
+
+
+@pulumi.output_type
+class GatewayS3CertificateConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bucketOwnerAccountId":
+            suggest = "bucket_owner_account_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewayS3CertificateConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewayS3CertificateConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewayS3CertificateConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 uri: _builtins.str,
+                 bucket_owner_account_id: Optional[_builtins.str] = None):
+        pulumi.set(__self__, "uri", uri)
+        if bucket_owner_account_id is not None:
+            pulumi.set(__self__, "bucket_owner_account_id", bucket_owner_account_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> _builtins.str:
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter(name="bucketOwnerAccountId")
+    def bucket_owner_account_id(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "bucket_owner_account_id")
+
+
+@pulumi.output_type
+class GatewaySecretsManagerCertificateConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "secretArn":
+            suggest = "secret_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewaySecretsManagerCertificateConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewaySecretsManagerCertificateConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewaySecretsManagerCertificateConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 secret_arn: _builtins.str):
+        pulumi.set(__self__, "secret_arn", secret_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="secretArn")
+    def secret_arn(self) -> _builtins.str:
+        return pulumi.get(self, "secret_arn")
 
 
 @pulumi.output_type
@@ -15517,6 +15788,25 @@ class RuntimeAuthorizingClaimMatchValueType(dict):
 
 
 @pulumi.output_type
+class RuntimeBuildLifecycleHooks(dict):
+    """
+    Hooks that run while the platform builds a runtime version, before any session exists
+    """
+    def __init__(__self__, *,
+                 warmup: Optional['outputs.RuntimeLifecycleHook'] = None):
+        """
+        Hooks that run while the platform builds a runtime version, before any session exists
+        """
+        if warmup is not None:
+            pulumi.set(__self__, "warmup", warmup)
+
+    @_builtins.property
+    @pulumi.getter
+    def warmup(self) -> Optional['outputs.RuntimeLifecycleHook']:
+        return pulumi.get(self, "warmup")
+
+
+@pulumi.output_type
 class RuntimeCapacityProviderConfiguration(dict):
     """
     Configuration for a capacity provider
@@ -15971,6 +16261,8 @@ class RuntimeFilesystemConfiguration(dict):
             suggest = "capacity_provider_volume"
         elif key == "efsAccessPoint":
             suggest = "efs_access_point"
+        elif key == "s3BucketMount":
+            suggest = "s3_bucket_mount"
         elif key == "s3FilesAccessPoint":
             suggest = "s3_files_access_point"
         elif key == "sessionStorage":
@@ -15990,6 +16282,7 @@ class RuntimeFilesystemConfiguration(dict):
     def __init__(__self__, *,
                  capacity_provider_volume: Optional['outputs.RuntimeCapacityProviderVolumeConfiguration'] = None,
                  efs_access_point: Optional['outputs.RuntimeEfsAccessPointConfiguration'] = None,
+                 s3_bucket_mount: Optional['outputs.RuntimeS3BucketMountConfiguration'] = None,
                  s3_files_access_point: Optional['outputs.RuntimeS3FilesAccessPointConfiguration'] = None,
                  session_storage: Optional['outputs.RuntimeSessionStorageConfiguration'] = None):
         """
@@ -15999,6 +16292,8 @@ class RuntimeFilesystemConfiguration(dict):
             pulumi.set(__self__, "capacity_provider_volume", capacity_provider_volume)
         if efs_access_point is not None:
             pulumi.set(__self__, "efs_access_point", efs_access_point)
+        if s3_bucket_mount is not None:
+            pulumi.set(__self__, "s3_bucket_mount", s3_bucket_mount)
         if s3_files_access_point is not None:
             pulumi.set(__self__, "s3_files_access_point", s3_files_access_point)
         if session_storage is not None:
@@ -16015,6 +16310,11 @@ class RuntimeFilesystemConfiguration(dict):
         return pulumi.get(self, "efs_access_point")
 
     @_builtins.property
+    @pulumi.getter(name="s3BucketMount")
+    def s3_bucket_mount(self) -> Optional['outputs.RuntimeS3BucketMountConfiguration']:
+        return pulumi.get(self, "s3_bucket_mount")
+
+    @_builtins.property
     @pulumi.getter(name="s3FilesAccessPoint")
     def s3_files_access_point(self) -> Optional['outputs.RuntimeS3FilesAccessPointConfiguration']:
         return pulumi.get(self, "s3_files_access_point")
@@ -16023,6 +16323,25 @@ class RuntimeFilesystemConfiguration(dict):
     @pulumi.getter(name="sessionStorage")
     def session_storage(self) -> Optional['outputs.RuntimeSessionStorageConfiguration']:
         return pulumi.get(self, "session_storage")
+
+
+@pulumi.output_type
+class RuntimeHooksConfiguration(dict):
+    """
+    Lifecycle hooks that the platform runs at fixed points in the runtime's lifecycle
+    """
+    def __init__(__self__, *,
+                 build: Optional['outputs.RuntimeBuildLifecycleHooks'] = None):
+        """
+        Lifecycle hooks that the platform runs at fixed points in the runtime's lifecycle
+        """
+        if build is not None:
+            pulumi.set(__self__, "build", build)
+
+    @_builtins.property
+    @pulumi.getter
+    def build(self) -> Optional['outputs.RuntimeBuildLifecycleHooks']:
+        return pulumi.get(self, "build")
 
 
 @pulumi.output_type
@@ -16046,6 +16365,37 @@ class RuntimeHostingEnvironment(dict):
         The ARN of the bedrock-agentcore hosting environment
         """
         return pulumi.get(self, "arn")
+
+
+@pulumi.output_type
+class RuntimeHttpPostLifecycleHookAction(dict):
+    """
+    Sends an HTTP POST to the agent's container. Any 2xx response ends the hook; anything else fails it. The path and port must not be a route the platform already calls on the container, such as the protocol's invocation path or the default health check.
+    """
+    def __init__(__self__, *,
+                 path: _builtins.str,
+                 port: Optional[_builtins.int] = None):
+        """
+        Sends an HTTP POST to the agent's container. Any 2xx response ends the hook; anything else fails it. The path and port must not be a route the platform already calls on the container, such as the protocol's invocation path or the default health check.
+
+        :param _builtins.int port: Port in the agent's container the platform sends the POST to. Defaults to the runtime's server port.
+        """
+        pulumi.set(__self__, "path", path)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> _builtins.str:
+        return pulumi.get(self, "path")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        Port in the agent's container the platform sends the POST to. Defaults to the runtime's server port.
+        """
+        return pulumi.get(self, "port")
 
 
 @pulumi.output_type
@@ -16101,6 +16451,59 @@ class RuntimeLifecycleConfiguration(dict):
         Maximum lifetime in seconds for runtime sessions
         """
         return pulumi.get(self, "max_lifetime")
+
+
+@pulumi.output_type
+class RuntimeLifecycleHook(dict):
+    """
+    A lifecycle hook and the action it runs
+    """
+    def __init__(__self__, *,
+                 action: 'outputs.RuntimeLifecycleHookAction'):
+        """
+        A lifecycle hook and the action it runs
+        """
+        pulumi.set(__self__, "action", action)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> 'outputs.RuntimeLifecycleHookAction':
+        return pulumi.get(self, "action")
+
+
+@pulumi.output_type
+class RuntimeLifecycleHookAction(dict):
+    """
+    The action a lifecycle hook runs. HttpPost is the only action.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "httpPost":
+            suggest = "http_post"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuntimeLifecycleHookAction. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuntimeLifecycleHookAction.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuntimeLifecycleHookAction.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 http_post: 'outputs.RuntimeHttpPostLifecycleHookAction'):
+        """
+        The action a lifecycle hook runs. HttpPost is the only action.
+        """
+        pulumi.set(__self__, "http_post", http_post)
+
+    @_builtins.property
+    @pulumi.getter(name="httpPost")
+    def http_post(self) -> 'outputs.RuntimeHttpPostLifecycleHookAction':
+        return pulumi.get(self, "http_post")
 
 
 @pulumi.output_type
@@ -16381,6 +16784,133 @@ class RuntimeRequestHeaderConfiguration(dict):
     @pulumi.getter(name="requestHeaderAllowlist")
     def request_header_allowlist(self) -> Optional[Sequence[_builtins.str]]:
         return pulumi.get(self, "request_header_allowlist")
+
+
+@pulumi.output_type
+class RuntimeResourceConfiguration(dict):
+    """
+    Resource configuration for an agent runtime
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "minimumMemoryInMiB":
+            suggest = "minimum_memory_in_mi_b"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuntimeResourceConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuntimeResourceConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuntimeResourceConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 minimum_memory_in_mi_b: _builtins.int):
+        """
+        Resource configuration for an agent runtime
+
+        :param _builtins.int minimum_memory_in_mi_b: The minimum amount of memory in MiB to allocate to the agent runtime
+        """
+        pulumi.set(__self__, "minimum_memory_in_mi_b", minimum_memory_in_mi_b)
+
+    @_builtins.property
+    @pulumi.getter(name="minimumMemoryInMiB")
+    def minimum_memory_in_mi_b(self) -> _builtins.int:
+        """
+        The minimum amount of memory in MiB to allocate to the agent runtime
+        """
+        return pulumi.get(self, "minimum_memory_in_mi_b")
+
+
+@pulumi.output_type
+class RuntimeS3BucketMountConfiguration(dict):
+    """
+    Configuration for mounting an S3 bucket into the session with Mountpoint for Amazon S3
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "mountPath":
+            suggest = "mount_path"
+        elif key == "s3BucketOwner":
+            suggest = "s3_bucket_owner"
+        elif key == "s3BucketRegion":
+            suggest = "s3_bucket_region"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuntimeS3BucketMountConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuntimeS3BucketMountConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuntimeS3BucketMountConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 bucket: _builtins.str,
+                 mount_path: _builtins.str,
+                 prefix: Optional[_builtins.str] = None,
+                 s3_bucket_owner: Optional[_builtins.str] = None,
+                 s3_bucket_region: Optional[_builtins.str] = None):
+        """
+        Configuration for mounting an S3 bucket into the session with Mountpoint for Amazon S3
+
+        :param _builtins.str bucket: Name of the S3 bucket to mount
+        :param _builtins.str prefix: S3 key prefix to mount. A trailing / is added if missing. May contain the {runtimeSessionId} placeholder, which is replaced with the session ID; that session ID must be 33-256 letters, digits, - or _, starting with a letter or digit. If omitted, the whole bucket is mounted
+        :param _builtins.str s3_bucket_owner: AWS account ID of the expected bucket owner. Defaults to the runtime's account
+        :param _builtins.str s3_bucket_region: Region of the S3 bucket. Defaults to the runtime's region
+        """
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "mount_path", mount_path)
+        if prefix is not None:
+            pulumi.set(__self__, "prefix", prefix)
+        if s3_bucket_owner is not None:
+            pulumi.set(__self__, "s3_bucket_owner", s3_bucket_owner)
+        if s3_bucket_region is not None:
+            pulumi.set(__self__, "s3_bucket_region", s3_bucket_region)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> _builtins.str:
+        """
+        Name of the S3 bucket to mount
+        """
+        return pulumi.get(self, "bucket")
+
+    @_builtins.property
+    @pulumi.getter(name="mountPath")
+    def mount_path(self) -> _builtins.str:
+        return pulumi.get(self, "mount_path")
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> Optional[_builtins.str]:
+        """
+        S3 key prefix to mount. A trailing / is added if missing. May contain the {runtimeSessionId} placeholder, which is replaced with the session ID; that session ID must be 33-256 letters, digits, - or _, starting with a letter or digit. If omitted, the whole bucket is mounted
+        """
+        return pulumi.get(self, "prefix")
+
+    @_builtins.property
+    @pulumi.getter(name="s3BucketOwner")
+    def s3_bucket_owner(self) -> Optional[_builtins.str]:
+        """
+        AWS account ID of the expected bucket owner. Defaults to the runtime's account
+        """
+        return pulumi.get(self, "s3_bucket_owner")
+
+    @_builtins.property
+    @pulumi.getter(name="s3BucketRegion")
+    def s3_bucket_region(self) -> Optional[_builtins.str]:
+        """
+        Region of the S3 bucket. Defaults to the runtime's region
+        """
+        return pulumi.get(self, "s3_bucket_region")
 
 
 @pulumi.output_type

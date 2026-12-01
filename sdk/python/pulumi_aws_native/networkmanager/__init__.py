@@ -29,6 +29,8 @@ from .get_global_network import *
 from .get_link import *
 from .get_site import *
 from .get_site_to_site_vpn_attachment import *
+from .get_sse_connect import *
+from .get_sse_connect_transit_gateway_attachment import *
 from .get_transit_gateway_peering import *
 from .get_transit_gateway_route_table_attachment import *
 from .get_vpc_attachment import *
@@ -37,6 +39,8 @@ from .link import *
 from .link_association import *
 from .site import *
 from .site_to_site_vpn_attachment import *
+from .sse_connect import *
+from .sse_connect_transit_gateway_attachment import *
 from .transit_gateway_peering import *
 from .transit_gateway_registration import *
 from .transit_gateway_route_table_attachment import *
