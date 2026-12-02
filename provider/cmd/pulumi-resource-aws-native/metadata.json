@@ -2510,6 +2510,683 @@
             },
             "hasListHandler": true
         },
+        "aws-native:amplifygen3:App": {
+            "cf": "AWS::AmplifyGen3::App",
+            "inputs": {
+                "appName": {
+                    "type": "string",
+                    "description": "The name of the app."
+                },
+                "backend": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppBackend",
+                    "description": "The app's backend. An empty object adds a backend with default settings. Removing it deletes the backend and its data."
+                },
+                "previewEnvironment": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppPrescribedEnvironment",
+                    "description": "Configuration of the app's preview environment."
+                },
+                "productionEnvironment": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppPrescribedEnvironment",
+                    "description": "Configuration of the app's production environment."
+                },
+                "sourceConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppSourceConfig",
+                    "description": "The Git repository the app builds from. Specify exactly one source."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "Tags to apply to the resource."
+                },
+                "web": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppWeb",
+                    "description": "Web hosting settings for the app."
+                }
+            },
+            "outputs": {
+                "appArn": {
+                    "type": "string",
+                    "description": "The ARN of the app."
+                },
+                "appName": {
+                    "type": "string",
+                    "description": "The name of the app.",
+                    "replaceOnChanges": true
+                },
+                "backend": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppBackend",
+                    "description": "The app's backend. An empty object adds a backend with default settings. Removing it deletes the backend and its data."
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "When the app was created."
+                },
+                "previewEnvironment": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppPrescribedEnvironment",
+                    "description": "Configuration of the app's preview environment."
+                },
+                "productionEnvironment": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppPrescribedEnvironment",
+                    "description": "Configuration of the app's production environment."
+                },
+                "sourceConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppSourceConfig",
+                    "description": "The Git repository the app builds from. Specify exactly one source."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "Tags to apply to the resource."
+                },
+                "web": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppWeb",
+                    "description": "Web hosting settings for the app."
+                }
+            },
+            "autoNamingSpec": {
+                "sdkName": "appName",
+                "minLength": 1,
+                "maxLength": 40
+            },
+            "required": [
+                "previewEnvironment",
+                "productionEnvironment"
+            ],
+            "createOnly": [
+                "appName",
+                "sourceConfig/gitHubSource/productionBranch",
+                "sourceConfig/gitLabSource/productionBranch"
+            ],
+            "readOnly": [
+                "appArn",
+                "createdAt",
+                "previewEnvironment/backend/databaseLogConfig/cloudWatchLogsConfig/logGroupArn",
+                "previewEnvironment/createdAt",
+                "previewEnvironment/environmentArn",
+                "previewEnvironment/environmentName",
+                "previewEnvironment/wafLogConfigs/*/cloudWatchLogsConfig/logGroupArn",
+                "previewEnvironment/web/accessLogConfig/cloudWatchLogsConfig/logGroupArn",
+                "productionEnvironment/backend/databaseLogConfig/cloudWatchLogsConfig/logGroupArn",
+                "productionEnvironment/createdAt",
+                "productionEnvironment/environmentArn",
+                "productionEnvironment/environmentName",
+                "productionEnvironment/wafLogConfigs/*/cloudWatchLogsConfig/logGroupArn",
+                "productionEnvironment/web/accessLogConfig/cloudWatchLogsConfig/logGroupArn"
+            ],
+            "writeOnly": [
+                "previewEnvironment/environmentVariables/*/value",
+                "productionEnvironment/environmentVariables/*/value",
+                "sourceConfig/gitHubSource/productionBranch",
+                "sourceConfig/gitLabSource/productionBranch"
+            ],
+            "unorderedCollections": [
+                "previewEnvironment/environmentVariables",
+                "previewEnvironment/sourceConfig/gitSource/deploymentTriggerEvents",
+                "previewEnvironment/wafLogConfigs",
+                "productionEnvironment/environmentVariables",
+                "productionEnvironment/sourceConfig/gitSource/deploymentTriggerEvents",
+                "productionEnvironment/wafLogConfigs",
+                "tags"
+            ],
+            "tagsProperty": "tags",
+            "tagsStyle": "keyValueArray",
+            "primaryIdentifier": [
+                "appArn"
+            ],
+            "listInputs": {
+                "type": "object"
+            },
+            "hasListHandler": true
+        },
+        "aws-native:amplifygen3:DomainAssociation": {
+            "cf": "AWS::AmplifyGen3::DomainAssociation",
+            "inputs": {
+                "appName": {
+                    "type": "string",
+                    "description": "The name of the app."
+                },
+                "dnsManagementType": {
+                    "$ref": "#/types/aws-native:amplifygen3:DomainAssociationDnsManagementType",
+                    "description": "Who manages the domain's DNS records. ROUTE_53: the service creates them in a Route 53 hosted zone of the account. MANUAL: the customer creates the records. NS_DELEGATION: the service creates a hosted zone and the customer delegates the domain to its name servers."
+                },
+                "domainName": {
+                    "type": "string",
+                    "description": "The custom domain name."
+                },
+                "routing": {
+                    "$ref": "#/types/aws-native:amplifygen3:DomainAssociationRouting",
+                    "description": "Where requests for the domain go. Specify exactly one of Alias and Redirect."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "Tags to apply to the resource."
+                }
+            },
+            "outputs": {
+                "appName": {
+                    "type": "string",
+                    "description": "The name of the app.",
+                    "replaceOnChanges": true
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "When the domain association was created."
+                },
+                "dnsManagementType": {
+                    "$ref": "#/types/aws-native:amplifygen3:DomainAssociationDnsManagementType",
+                    "description": "Who manages the domain's DNS records. ROUTE_53: the service creates them in a Route 53 hosted zone of the account. MANUAL: the customer creates the records. NS_DELEGATION: the service creates a hosted zone and the customer delegates the domain to its name servers.",
+                    "replaceOnChanges": true
+                },
+                "domainAssociationArn": {
+                    "type": "string",
+                    "description": "The ARN of the domain association."
+                },
+                "domainName": {
+                    "type": "string",
+                    "description": "The custom domain name.",
+                    "replaceOnChanges": true
+                },
+                "routing": {
+                    "$ref": "#/types/aws-native:amplifygen3:DomainAssociationRouting",
+                    "description": "Where requests for the domain go. Specify exactly one of Alias and Redirect."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "Tags to apply to the resource."
+                }
+            },
+            "required": [
+                "appName",
+                "dnsManagementType",
+                "domainName",
+                "routing"
+            ],
+            "createOnly": [
+                "appName",
+                "dnsManagementType",
+                "domainName"
+            ],
+            "readOnly": [
+                "createdAt",
+                "domainAssociationArn"
+            ],
+            "unorderedCollections": [
+                "tags"
+            ],
+            "tagsProperty": "tags",
+            "tagsStyle": "keyValueArray",
+            "primaryIdentifier": [
+                "domainAssociationArn"
+            ],
+            "listInputs": {
+                "type": "object"
+            },
+            "hasListHandler": true
+        },
+        "aws-native:amplifygen3:Environment": {
+            "cf": "AWS::AmplifyGen3::Environment",
+            "inputs": {
+                "appName": {
+                    "type": "string",
+                    "description": "The name of the app the environment belongs to."
+                },
+                "backend": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentBackend",
+                    "description": "Backend settings for the environment."
+                },
+                "environmentName": {
+                    "type": "string",
+                    "description": "The name of the environment."
+                },
+                "environmentRoleArn": {
+                    "type": "string",
+                    "description": "The ARN of the IAM role that the environment's compute assumes."
+                },
+                "environmentRolePermissionMode": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentRolePermissionMode",
+                    "description": "SCOPED limits the role with session policies; FULL assumes it with its full permissions."
+                },
+                "environmentVariables": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:amplifygen3:EnvironmentVariable"
+                    },
+                    "description": "Environment variables for the environment. Changes take effect on the next deployment."
+                },
+                "gradualRolloutConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentGradualRolloutConfig",
+                    "description": "How deployments roll out to the environment."
+                },
+                "networkConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentNetworkConfig",
+                    "description": "The network connectors that the environment's build and runtime compute use."
+                },
+                "sourceConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentSourceConfig",
+                    "description": "The source configuration of the environment."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "Tags to apply to the resource."
+                },
+                "wafLogConfigs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:amplifygen3:EnvironmentWafLogConfig"
+                    },
+                    "description": "WAF log delivery settings."
+                },
+                "web": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentWeb",
+                    "description": "Web hosting settings for the environment."
+                }
+            },
+            "outputs": {
+                "appName": {
+                    "type": "string",
+                    "description": "The name of the app the environment belongs to.",
+                    "replaceOnChanges": true
+                },
+                "backend": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentBackend",
+                    "description": "Backend settings for the environment."
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "When the environment was created."
+                },
+                "environmentArn": {
+                    "type": "string",
+                    "description": "The ARN of the environment."
+                },
+                "environmentName": {
+                    "type": "string",
+                    "description": "The name of the environment.",
+                    "replaceOnChanges": true
+                },
+                "environmentRoleArn": {
+                    "type": "string",
+                    "description": "The ARN of the IAM role that the environment's compute assumes."
+                },
+                "environmentRolePermissionMode": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentRolePermissionMode",
+                    "description": "SCOPED limits the role with session policies; FULL assumes it with its full permissions."
+                },
+                "environmentVariables": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:amplifygen3:EnvironmentVariable"
+                    },
+                    "description": "Environment variables for the environment. Changes take effect on the next deployment."
+                },
+                "gradualRolloutConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentGradualRolloutConfig",
+                    "description": "How deployments roll out to the environment."
+                },
+                "networkConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentNetworkConfig",
+                    "description": "The network connectors that the environment's build and runtime compute use."
+                },
+                "sourceConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentSourceConfig",
+                    "description": "The source configuration of the environment."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "Tags to apply to the resource."
+                },
+                "type": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentType",
+                    "description": "The type of the environment. Always CUSTOM for this resource."
+                },
+                "wafLogConfigs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:amplifygen3:EnvironmentWafLogConfig"
+                    },
+                    "description": "WAF log delivery settings."
+                },
+                "web": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentWeb",
+                    "description": "Web hosting settings for the environment."
+                }
+            },
+            "autoNamingSpec": {
+                "sdkName": "environmentName",
+                "minLength": 1,
+                "maxLength": 40
+            },
+            "required": [
+                "appName",
+                "environmentRoleArn"
+            ],
+            "createOnly": [
+                "appName",
+                "environmentName"
+            ],
+            "readOnly": [
+                "backend/databaseLogConfig/cloudWatchLogsConfig/logGroupArn",
+                "createdAt",
+                "environmentArn",
+                "type",
+                "wafLogConfigs/*/cloudWatchLogsConfig/logGroupArn",
+                "web/accessLogConfig/cloudWatchLogsConfig/logGroupArn"
+            ],
+            "writeOnly": [
+                "environmentVariables/*/value"
+            ],
+            "unorderedCollections": [
+                "environmentVariables",
+                "sourceConfig/gitSource/deploymentTriggerEvents",
+                "tags",
+                "wafLogConfigs"
+            ],
+            "tagsProperty": "tags",
+            "tagsStyle": "keyValueArray",
+            "primaryIdentifier": [
+                "environmentArn"
+            ],
+            "listHandlerSchema": {
+                "properties": {
+                    "AppName": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "AppName"
+                ]
+            },
+            "listInputs": {
+                "properties": {
+                    "appName": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "appName"
+                ]
+            },
+            "hasListHandler": true
+        },
+        "aws-native:amplifygen3:IntegrationConfiguration": {
+            "cf": "AWS::AmplifyGen3::IntegrationConfiguration",
+            "inputs": {
+                "environmentVariables": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:amplifygen3:IntegrationConfigurationEnvironmentVariable"
+                    },
+                    "description": "The environment variables the integration provides to connected apps."
+                },
+                "integrationName": {
+                    "type": "string",
+                    "description": "The name of the integration configuration. The name must be unique within the account and Region."
+                },
+                "integrationTypeId": {
+                    "type": "string",
+                    "description": "The integration type, from the catalog that ListIntegrationTypes returns: aws:s3:bucket, aws:dsql:cluster, aws:bedrock:model or custom."
+                },
+                "resourceConfiguration": {
+                    "$ref": "#/types/aws-native:amplifygen3:IntegrationConfigurationResourceConfiguration",
+                    "description": "The resource the integration targets. The Amazon S3, Aurora DSQL and custom targets cannot be changed after creation; the Amazon Bedrock target can."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "The tags to apply to the integration configuration."
+                }
+            },
+            "outputs": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "The time the integration configuration was created."
+                },
+                "environmentVariables": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:amplifygen3:IntegrationConfigurationEnvironmentVariable"
+                    },
+                    "description": "The environment variables the integration provides to connected apps."
+                },
+                "integrationArn": {
+                    "type": "string",
+                    "description": "The Amazon Resource Name (ARN) of the integration configuration."
+                },
+                "integrationName": {
+                    "type": "string",
+                    "description": "The name of the integration configuration. The name must be unique within the account and Region.",
+                    "replaceOnChanges": true
+                },
+                "integrationTypeId": {
+                    "type": "string",
+                    "description": "The integration type, from the catalog that ListIntegrationTypes returns: aws:s3:bucket, aws:dsql:cluster, aws:bedrock:model or custom.",
+                    "replaceOnChanges": true
+                },
+                "resourceConfiguration": {
+                    "$ref": "#/types/aws-native:amplifygen3:IntegrationConfigurationResourceConfiguration",
+                    "description": "The resource the integration targets. The Amazon S3, Aurora DSQL and custom targets cannot be changed after creation; the Amazon Bedrock target can."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "The tags to apply to the integration configuration."
+                }
+            },
+            "required": [
+                "integrationName",
+                "integrationTypeId"
+            ],
+            "createOnly": [
+                "integrationName",
+                "integrationTypeId",
+                "resourceConfiguration/custom",
+                "resourceConfiguration/dsql",
+                "resourceConfiguration/s3"
+            ],
+            "readOnly": [
+                "createdAt",
+                "integrationArn"
+            ],
+            "writeOnly": [
+                "environmentVariables/*/value"
+            ],
+            "unorderedCollections": [
+                "environmentVariables",
+                "tags"
+            ],
+            "tagsProperty": "tags",
+            "tagsStyle": "keyValueArray",
+            "primaryIdentifier": [
+                "integrationArn"
+            ],
+            "listInputs": {
+                "type": "object"
+            },
+            "hasListHandler": true
+        },
+        "aws-native:amplifygen3:IntegrationConnection": {
+            "cf": "AWS::AmplifyGen3::IntegrationConnection",
+            "inputs": {
+                "environmentArn": {
+                    "type": "string",
+                    "description": "The ARN of the environment to connect the integration configuration to."
+                },
+                "integrationArn": {
+                    "type": "string",
+                    "description": "The ARN of the integration configuration to connect."
+                }
+            },
+            "outputs": {
+                "connectionId": {
+                    "type": "string",
+                    "description": "The ID of the integration connection."
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "The time the integration connection was created."
+                },
+                "environmentArn": {
+                    "type": "string",
+                    "description": "The ARN of the environment to connect the integration configuration to.",
+                    "replaceOnChanges": true
+                },
+                "integrationArn": {
+                    "type": "string",
+                    "description": "The ARN of the integration configuration to connect.",
+                    "replaceOnChanges": true
+                },
+                "integrationName": {
+                    "type": "string",
+                    "description": "The name of the connected integration configuration."
+                }
+            },
+            "required": [
+                "environmentArn",
+                "integrationArn"
+            ],
+            "createOnly": [
+                "environmentArn",
+                "integrationArn"
+            ],
+            "readOnly": [
+                "connectionId",
+                "createdAt",
+                "integrationName"
+            ],
+            "primaryIdentifier": [
+                "connectionId"
+            ],
+            "listInputs": {
+                "type": "object"
+            },
+            "hasListHandler": true
+        },
+        "aws-native:amplifygen3:NetworkConnector": {
+            "cf": "AWS::AmplifyGen3::NetworkConnector",
+            "inputs": {
+                "networkConnectorName": {
+                    "type": "string",
+                    "description": "The name of the network connector. The name must be unique within the account and Region."
+                },
+                "networkConnectorRoleArn": {
+                    "type": "string",
+                    "description": "The ARN of the IAM role in your account that grants the service access to your VPC."
+                },
+                "securityGroupIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The IDs of the security groups attached to the connector's network interfaces. They must belong to the connector's VPC."
+                },
+                "subnetIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The IDs of the subnets to place the connector in. The connector uses the VPC that the subnets belong to. Subnets given in an update must belong to that same VPC; to move the connector to another VPC, replace it."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "The tags to apply to the network connector."
+                }
+            },
+            "outputs": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "The time the network connector was created."
+                },
+                "networkConnectorArn": {
+                    "type": "string",
+                    "description": "The Amazon Resource Name (ARN) of the network connector."
+                },
+                "networkConnectorName": {
+                    "type": "string",
+                    "description": "The name of the network connector. The name must be unique within the account and Region.",
+                    "replaceOnChanges": true
+                },
+                "networkConnectorRoleArn": {
+                    "type": "string",
+                    "description": "The ARN of the IAM role in your account that grants the service access to your VPC."
+                },
+                "securityGroupIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The IDs of the security groups attached to the connector's network interfaces. They must belong to the connector's VPC."
+                },
+                "subnetIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The IDs of the subnets to place the connector in. The connector uses the VPC that the subnets belong to. Subnets given in an update must belong to that same VPC; to move the connector to another VPC, replace it."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "The tags to apply to the network connector."
+                }
+            },
+            "autoNamingSpec": {
+                "sdkName": "networkConnectorName",
+                "minLength": 1,
+                "maxLength": 64
+            },
+            "required": [
+                "networkConnectorRoleArn",
+                "securityGroupIds",
+                "subnetIds"
+            ],
+            "createOnly": [
+                "networkConnectorName"
+            ],
+            "readOnly": [
+                "createdAt",
+                "networkConnectorArn"
+            ],
+            "unorderedCollections": [
+                "securityGroupIds",
+                "subnetIds",
+                "tags"
+            ],
+            "tagsProperty": "tags",
+            "tagsStyle": "keyValueArray",
+            "primaryIdentifier": [
+                "networkConnectorArn"
+            ],
+            "listInputs": {
+                "type": "object"
+            },
+            "hasListHandler": true
+        },
         "aws-native:amplifyuibuilder:Component": {
             "cf": "AWS::AmplifyUIBuilder::Component",
             "inputs": {
@@ -15517,6 +16194,168 @@
             },
             "hasListHandler": true
         },
+        "aws-native:assurance:Environment": {
+            "cf": "AWS::Assurance::Environment",
+            "inputs": {
+                "description": {
+                    "type": "string",
+                    "description": "Human-readable description of the environment."
+                },
+                "domainPrefix": {
+                    "type": "string",
+                    "description": "Domain prefix for the environment portal URL. Must start with a lowercase letter, contain only lowercase letters, digits, and hyphens, and end with a lowercase letter or digit."
+                },
+                "environmentName": {
+                    "type": "string",
+                    "description": "The name of the environment. Constrained to alphanumeric characters, dots, underscores, and hyphens."
+                },
+                "environmentScope": {
+                    "$ref": "#/types/aws-native:assurance:EnvironmentScope",
+                    "description": "The set of AWS accounts the environment evaluates. ORGANIZATION evaluates the member accounts of the caller's AWS Organization and is created in the organization's management account; SINGLE_ACCOUNT evaluates only the caller's account. Defaults to SINGLE_ACCOUNT."
+                },
+                "identityStore": {
+                    "$ref": "#/types/aws-native:assurance:EnvironmentIdentityStore"
+                },
+                "kmsKeyArn": {
+                    "type": "string",
+                    "description": "ARN of a customer-managed KMS key for evidence encryption."
+                },
+                "operatorRole": {
+                    "type": "string",
+                    "description": "ARN of the IAM operator role used by AWS Assurance."
+                },
+                "organizationalUnitIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Organizational units that narrow an organization environment's scope. Omit to evaluate the entire organization."
+                },
+                "regions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of AWS regions in scope for evaluation."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "The tags associated with the environment."
+                }
+            },
+            "outputs": {
+                "createdAt": {
+                    "type": "string",
+                    "description": "The timestamp when the environment was created."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "Human-readable description of the environment."
+                },
+                "domainPrefix": {
+                    "type": "string",
+                    "description": "Domain prefix for the environment portal URL. Must start with a lowercase letter, contain only lowercase letters, digits, and hyphens, and end with a lowercase letter or digit.",
+                    "replaceOnChanges": true
+                },
+                "environmentArn": {
+                    "type": "string",
+                    "description": "The Amazon Resource Name (ARN) of the environment."
+                },
+                "environmentId": {
+                    "type": "string",
+                    "description": "The unique identifier of the environment."
+                },
+                "environmentName": {
+                    "type": "string",
+                    "description": "The name of the environment. Constrained to alphanumeric characters, dots, underscores, and hyphens.",
+                    "replaceOnChanges": true
+                },
+                "environmentScope": {
+                    "$ref": "#/types/aws-native:assurance:EnvironmentScope",
+                    "description": "The set of AWS accounts the environment evaluates. ORGANIZATION evaluates the member accounts of the caller's AWS Organization and is created in the organization's management account; SINGLE_ACCOUNT evaluates only the caller's account. Defaults to SINGLE_ACCOUNT."
+                },
+                "identityStore": {
+                    "$ref": "#/types/aws-native:assurance:EnvironmentIdentityStore"
+                },
+                "kmsKeyArn": {
+                    "type": "string",
+                    "description": "ARN of a customer-managed KMS key for evidence encryption."
+                },
+                "operatorRole": {
+                    "type": "string",
+                    "description": "ARN of the IAM operator role used by AWS Assurance."
+                },
+                "organizationalUnitIds": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Organizational units that narrow an organization environment's scope. Omit to evaluate the entire organization."
+                },
+                "regions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "List of AWS regions in scope for evaluation."
+                },
+                "serviceRole": {
+                    "type": "string",
+                    "description": "ARN of the IAM role AWS Assurance assumes to discover and evaluate the account's resources. Defaults to the AWS Assurance service-linked role."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:assurance:EnvironmentStatus",
+                    "description": "The status of the environment."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "The tags associated with the environment."
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "The timestamp when the environment was last updated."
+                }
+            },
+            "autoNamingSpec": {
+                "sdkName": "environmentName",
+                "minLength": 1,
+                "maxLength": 128
+            },
+            "createOnly": [
+                "domainPrefix",
+                "environmentName"
+            ],
+            "readOnly": [
+                "createdAt",
+                "environmentArn",
+                "environmentId",
+                "identityStore/applicationArn",
+                "identityStore/region",
+                "serviceRole",
+                "status",
+                "updatedAt"
+            ],
+            "unorderedCollections": [
+                "organizationalUnitIds",
+                "regions",
+                "tags"
+            ],
+            "tagsProperty": "tags",
+            "tagsStyle": "keyValueArray",
+            "primaryIdentifier": [
+                "environmentArn"
+            ],
+            "listInputs": {
+                "type": "object"
+            },
+            "hasListHandler": true
+        },
         "aws-native:athena:CapacityReservation": {
             "cf": "AWS::Athena::CapacityReservation",
             "inputs": {
@@ -26333,7 +27172,10 @@
             ],
             "createOnly": [
                 "credentialProviderVendor",
-                "name"
+                "name",
+                "providerConfigurationInput/amazonPayConfiguration/amazonPayRegion",
+                "providerConfigurationInput/amazonPayConfiguration/authorizationTokenSource",
+                "providerConfigurationInput/amazonPayConfiguration/merchantId"
             ],
             "readOnly": [
                 "createdTime",
@@ -32217,6 +33059,303 @@
             },
             "hasListHandler": true
         },
+        "aws-native:cloudextensions:Profile": {
+            "cf": "AWS::CloudExtensions::Profile",
+            "inputs": {
+                "description": {
+                    "type": "string",
+                    "description": "A human-readable description of the profile's purpose or target environment."
+                },
+                "extensionDefaults": {
+                    "$ref": "#/types/aws-native:cloudextensions:ExtensionDefaultsProperties",
+                    "description": "Defaults for the entries in this profile. An entry inherits each default it does not set."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The profile name, unique in the account and Region."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "Tags to assign to the profile."
+                }
+            },
+            "outputs": {
+                "arn": {
+                    "type": "string",
+                    "description": "The Amazon Resource Name (ARN) of the profile."
+                },
+                "awsId": {
+                    "type": "string",
+                    "description": "The service-generated profile identifier."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "A human-readable description of the profile's purpose or target environment."
+                },
+                "entryCount": {
+                    "type": "integer",
+                    "description": "The number of entries in the profile."
+                },
+                "extensionDefaults": {
+                    "$ref": "#/types/aws-native:cloudextensions:ExtensionDefaultsProperties",
+                    "description": "Defaults for the entries in this profile. An entry inherits each default it does not set."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The profile name, unique in the account and Region."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "Tags to assign to the profile."
+                }
+            },
+            "autoNamingSpec": {
+                "sdkName": "name",
+                "minLength": 2,
+                "maxLength": 32
+            },
+            "readOnly": [
+                "arn",
+                "entryCount",
+                "extensionDefaults/interfaceDefaults/http/authentication/extensionKey/accessKeyId",
+                "id"
+            ],
+            "writeOnly": [
+                "extensionDefaults/interfaceDefaults/http/authentication/extensionKey/secretKey/literal"
+            ],
+            "unorderedCollections": [
+                "tags"
+            ],
+            "irreversibleNames": {
+                "awsId": "Id"
+            },
+            "tagsProperty": "tags",
+            "tagsStyle": "keyValueArray",
+            "primaryIdentifier": [
+                "arn"
+            ],
+            "listInputs": {
+                "type": "object"
+            },
+            "hasListHandler": true
+        },
+        "aws-native:cloudextensions:ProfileEntry": {
+            "cf": "AWS::CloudExtensions::ProfileEntry",
+            "inputs": {
+                "approve": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The capability paths to approve. Each must name a capability the extension declares, and every required capability must be approved. The list replaces any earlier approvals."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "A description of the entry."
+                },
+                "executionRole": {
+                    "type": "string",
+                    "description": "The IAM role the extension assumes when calling AWS services. When omitted, the entry uses the profile default."
+                },
+                "extensionId": {
+                    "type": "string",
+                    "description": "The identifier of the extension this entry references, in the form namespace:name, such as aws:parameterstore."
+                },
+                "interfaces": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:cloudextensions:ProfileEntryInterface"
+                    },
+                    "description": "Options for the interfaces the extension declares, one item per interface id."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the entry, unique within its profile. Defaults to the name of the extension."
+                },
+                "profileId": {
+                    "type": "string",
+                    "description": "The identifier of the profile this entry belongs to."
+                },
+                "settings": {
+                    "$ref": "pulumi.json#/Any",
+                    "description": "The setting values to use for this extension, as free-form JSON. Keys are the extension's setting ids and the values are validated against the extension's settings definitions. Not returned by the service; see EffectiveSettings.\n\nSearch the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::CloudExtensions::ProfileEntry` for more information about the expected schema for this property."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "Tags to assign to the profile entry."
+                },
+                "versionPolicy": {
+                    "$ref": "#/types/aws-native:cloudextensions:VersionPolicyProperties",
+                    "description": "Controls which extension version this entry tracks and how it adopts new releases."
+                }
+            },
+            "outputs": {
+                "approve": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The capability paths to approve. Each must name a capability the extension declares, and every required capability must be approved. The list replaces any earlier approvals."
+                },
+                "approved": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/types/aws-native:cloudextensions:ProfileEntryCapabilityDefinition"
+                    },
+                    "description": "A map of capability paths to their approved specifications."
+                },
+                "arn": {
+                    "type": "string",
+                    "description": "The Amazon Resource Name (ARN) of the profile entry."
+                },
+                "awsId": {
+                    "type": "string",
+                    "description": "The service-generated profile entry identifier."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "A description of the entry."
+                },
+                "effectiveSettings": {
+                    "$ref": "pulumi.json#/Any",
+                    "description": "The setting values in effect for this extension, including any default values applied by the service.\n\nSearch the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::CloudExtensions::ProfileEntry` for more information about the expected schema for this property."
+                },
+                "executionRole": {
+                    "type": "string",
+                    "description": "The IAM role the extension assumes when calling AWS services. When omitted, the entry uses the profile default."
+                },
+                "extensionDisplayName": {
+                    "type": "string",
+                    "description": "The display name of the extension this entry references."
+                },
+                "extensionId": {
+                    "type": "string",
+                    "description": "The identifier of the extension this entry references, in the form namespace:name, such as aws:parameterstore.",
+                    "replaceOnChanges": true
+                },
+                "inherited": {
+                    "$ref": "#/types/aws-native:cloudextensions:InheritedProperties",
+                    "description": "The defaults the entry inherits from its profile."
+                },
+                "interfaces": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:cloudextensions:ProfileEntryInterface"
+                    },
+                    "description": "Options for the interfaces the extension declares, one item per interface id."
+                },
+                "latestVersion": {
+                    "type": "string",
+                    "description": "The latest released version of the extension."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the entry, unique within its profile. Defaults to the name of the extension."
+                },
+                "profileId": {
+                    "type": "string",
+                    "description": "The identifier of the profile this entry belongs to.",
+                    "replaceOnChanges": true
+                },
+                "profileName": {
+                    "type": "string",
+                    "description": "The name of the profile this entry belongs to."
+                },
+                "resolvedVersion": {
+                    "type": "string",
+                    "description": "The extension version the version policy selects."
+                },
+                "settings": {
+                    "$ref": "pulumi.json#/Any",
+                    "description": "The setting values to use for this extension, as free-form JSON. Keys are the extension's setting ids and the values are validated against the extension's settings definitions. Not returned by the service; see EffectiveSettings.\n\nSearch the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::CloudExtensions::ProfileEntry` for more information about the expected schema for this property."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "Tags to assign to the profile entry."
+                },
+                "versionPolicy": {
+                    "$ref": "#/types/aws-native:cloudextensions:VersionPolicyProperties",
+                    "description": "Controls which extension version this entry tracks and how it adopts new releases."
+                }
+            },
+            "autoNamingSpec": {
+                "sdkName": "name",
+                "minLength": 2,
+                "maxLength": 32
+            },
+            "required": [
+                "extensionId",
+                "profileId"
+            ],
+            "createOnly": [
+                "extensionId",
+                "profileId"
+            ],
+            "readOnly": [
+                "approved",
+                "arn",
+                "effectiveSettings",
+                "extensionDisplayName",
+                "id",
+                "inherited",
+                "interfaces/*/http/authentication/extensionKey/accessKeyId",
+                "interfaces/*/http/basePath",
+                "latestVersion",
+                "profileName",
+                "resolvedVersion"
+            ],
+            "writeOnly": [
+                "interfaces/*/http/authentication/extensionKey/secretKey/literal",
+                "settings"
+            ],
+            "unorderedCollections": [
+                "approve",
+                "interfaces",
+                "tags"
+            ],
+            "irreversibleNames": {
+                "awsId": "Id"
+            },
+            "tagsProperty": "tags",
+            "tagsStyle": "keyValueArray",
+            "primaryIdentifier": [
+                "arn"
+            ],
+            "listHandlerSchema": {
+                "properties": {
+                    "ProfileId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "ProfileId"
+                ]
+            },
+            "listInputs": {
+                "properties": {
+                    "profileId": {
+                        "type": "string"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "profileId"
+                ]
+            },
+            "hasListHandler": true
+        },
         "aws-native:cloudformation:ChangeSet": {
             "cf": "AWS::CloudFormation::ChangeSet",
             "inputs": {
@@ -37764,6 +38903,118 @@
                 "updatedAt"
             ],
             "unorderedCollections": [
+                "tags"
+            ],
+            "tagsProperty": "tags",
+            "tagsStyle": "keyValueArray",
+            "primaryIdentifier": [
+                "arn"
+            ],
+            "listInputs": {
+                "type": "object"
+            },
+            "hasListHandler": true
+        },
+        "aws-native:cloudwatch:Experiment": {
+            "cf": "AWS::CloudWatch::Experiment",
+            "inputs": {
+                "description": {
+                    "type": "string",
+                    "description": "A description of the experiment. Up to 1,024 characters, with no control characters."
+                },
+                "experimentConfig": {
+                    "$ref": "#/types/aws-native:cloudwatch:ExperimentConfig",
+                    "description": "The configuration for the experiment's type. Its member must match ExperimentType: a DATASET experiment takes ExperimentConfig.Dataset."
+                },
+                "experimentType": {
+                    "$ref": "#/types/aws-native:cloudwatch:ExperimentType",
+                    "description": "The type of the experiment, which determines what its runs test the target against. Cannot be changed after the experiment is created."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the experiment, 1 to 256 characters with no control characters."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "An array of key-value pairs to apply to this resource."
+                },
+                "target": {
+                    "$ref": "#/types/aws-native:cloudwatch:ExperimentTarget",
+                    "description": "The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created."
+                }
+            },
+            "outputs": {
+                "arn": {
+                    "type": "string",
+                    "description": "The Amazon Resource Name (ARN) of the experiment."
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "The time the experiment was created, in ISO 8601 format (UTC)."
+                },
+                "description": {
+                    "type": "string",
+                    "description": "A description of the experiment. Up to 1,024 characters, with no control characters."
+                },
+                "experimentConfig": {
+                    "$ref": "#/types/aws-native:cloudwatch:ExperimentConfig",
+                    "description": "The configuration for the experiment's type. Its member must match ExperimentType: a DATASET experiment takes ExperimentConfig.Dataset."
+                },
+                "experimentId": {
+                    "type": "string",
+                    "description": "The ID of the experiment, generated by the service when the experiment is created: \"exp-\" followed by 26 characters."
+                },
+                "experimentType": {
+                    "$ref": "#/types/aws-native:cloudwatch:ExperimentType",
+                    "description": "The type of the experiment, which determines what its runs test the target against. Cannot be changed after the experiment is created.",
+                    "replaceOnChanges": true
+                },
+                "name": {
+                    "type": "string",
+                    "description": "The name of the experiment, 1 to 256 characters with no control characters."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "An array of key-value pairs to apply to this resource."
+                },
+                "target": {
+                    "$ref": "#/types/aws-native:cloudwatch:ExperimentTarget",
+                    "description": "The target that the experiment tests, including its service name, environment, and definition. Cannot be changed after the experiment is created.",
+                    "replaceOnChanges": true
+                },
+                "updatedAt": {
+                    "type": "string",
+                    "description": "The time the experiment was last updated, in ISO 8601 format (UTC)."
+                }
+            },
+            "autoNamingSpec": {
+                "sdkName": "name",
+                "minLength": 1,
+                "maxLength": 256
+            },
+            "required": [
+                "experimentConfig",
+                "experimentType",
+                "target"
+            ],
+            "createOnly": [
+                "experimentType",
+                "target"
+            ],
+            "readOnly": [
+                "arn",
+                "createdAt",
+                "experimentId",
+                "updatedAt"
+            ],
+            "unorderedCollections": [
+                "experimentConfig/dataset/traceLogGroups",
                 "tags"
             ],
             "tagsProperty": "tags",
@@ -166624,6 +167875,86 @@
             },
             "hasListHandler": true
         },
+        "aws-native:redshiftserverless:ExpressConfiguration": {
+            "cf": "AWS::RedshiftServerless::ExpressConfiguration",
+            "inputs": {
+                "configParameters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:redshiftserverless:ExpressConfigurationConfigParameter"
+                    },
+                    "description": "An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, use_fips_ssl, and the query monitoring metrics max_io_skew, max_join_row_count, max_nested_loop_join_row_count, max_query_blocks_read, max_query_execution_time, max_query_queue_time, max_query_temp_blocks_to_disk, max_return_row_count, and max_scan_row_count. Parameters you haven't set are returned with their default values."
+                },
+                "loggingConfiguration": {
+                    "$ref": "#/types/aws-native:redshiftserverless:LoggingConfigurationProperties",
+                    "description": "The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing."
+                },
+                "maxCapacity": {
+                    "type": "integer",
+                    "description": "The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries, in Redshift Processing Units (RPUs). To remove a previously set maximum capacity, specify -1. Not returned when no maximum capacity is set."
+                }
+            },
+            "outputs": {
+                "configParameters": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:redshiftserverless:ExpressConfigurationConfigParameter"
+                    },
+                    "description": "An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, use_fips_ssl, and the query monitoring metrics max_io_skew, max_join_row_count, max_nested_loop_join_row_count, max_query_blocks_read, max_query_execution_time, max_query_queue_time, max_query_temp_blocks_to_disk, max_return_row_count, and max_scan_row_count. Parameters you haven't set are returned with their default values."
+                },
+                "dbName": {
+                    "type": "string",
+                    "description": "The name of the database. The value is always dev."
+                },
+                "endpoint": {
+                    "$ref": "#/types/aws-native:redshiftserverless:EndpointProperties",
+                    "description": "The endpoint used to connect to Amazon Redshift Serverless with express configuration. The port is always 5439. Not returned in AWS Regions where the endpoint is not yet available."
+                },
+                "loggingConfiguration": {
+                    "$ref": "#/types/aws-native:redshiftserverless:LoggingConfigurationProperties",
+                    "description": "The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing."
+                },
+                "maxCapacity": {
+                    "type": "integer",
+                    "description": "The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries, in Redshift Processing Units (RPUs). To remove a previously set maximum capacity, specify -1. Not returned when no maximum capacity is set."
+                },
+                "workgroupArn": {
+                    "type": "string",
+                    "description": "The Amazon Resource Name (ARN) of Amazon Redshift Serverless with express configuration."
+                },
+                "workgroupName": {
+                    "type": "string",
+                    "description": "The name of Amazon Redshift Serverless with express configuration. The value is always express-default."
+                }
+            },
+            "readOnly": [
+                "dbName",
+                "endpoint",
+                "loggingConfiguration/s3TablePublishStatus",
+                "workgroupArn",
+                "workgroupName"
+            ],
+            "writeOnly": [
+                "loggingConfiguration/logDestinationType",
+                "loggingConfiguration/s3TableAction",
+                "loggingConfiguration/s3TableGranularity",
+                "loggingConfiguration/s3TableKmsKeyId",
+                "loggingConfiguration/s3TableNames"
+            ],
+            "unorderedCollections": [
+                "configParameters",
+                "loggingConfiguration/logExports",
+                "loggingConfiguration/s3TableNames",
+                "loggingConfiguration/s3TablePublishStatus/s3Tables"
+            ],
+            "primaryIdentifier": [
+                "workgroupName"
+            ],
+            "listInputs": {
+                "type": "object"
+            },
+            "hasListHandler": true
+        },
         "aws-native:redshiftserverless:Namespace": {
             "cf": "AWS::RedshiftServerless::Namespace",
             "inputs": {
@@ -177407,6 +178738,114 @@
             },
             "listIrreversibleNames": {
                 "tableBucketArn": "TableBucketARN"
+            },
+            "hasListHandler": true
+        },
+        "aws-native:s3tables:StorageLens": {
+            "cf": "AWS::S3Tables::StorageLens",
+            "inputs": {
+                "advancedMetricsCategories": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:s3tables:StorageLensAdvancedMetricsCategoriesItem"
+                    },
+                    "description": "The advanced metrics categories enabled for the Storage Lens configuration. An empty list enables free metrics only."
+                },
+                "awsOrg": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensAwsOrg"
+                },
+                "dataExport": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensDataExport"
+                },
+                "exclude": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensScope"
+                },
+                "include": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensScope"
+                },
+                "isEnabled": {
+                    "type": "boolean",
+                    "description": "Indicates whether the Storage Lens configuration is enabled."
+                },
+                "storageLensConfigurationId": {
+                    "type": "string",
+                    "description": "The customer-provided identifier of the Storage Lens configuration. Unique within the account and region."
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "User tags (key-value pairs) to associate with the Storage Lens configuration."
+                }
+            },
+            "outputs": {
+                "advancedMetricsCategories": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:s3tables:StorageLensAdvancedMetricsCategoriesItem"
+                    },
+                    "description": "The advanced metrics categories enabled for the Storage Lens configuration. An empty list enables free metrics only."
+                },
+                "awsOrg": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensAwsOrg"
+                },
+                "dataExport": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensDataExport"
+                },
+                "exclude": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensScope"
+                },
+                "include": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensScope"
+                },
+                "isEnabled": {
+                    "type": "boolean",
+                    "description": "Indicates whether the Storage Lens configuration is enabled."
+                },
+                "storageLensArn": {
+                    "type": "string",
+                    "description": "The Amazon Resource Name (ARN) of the Storage Lens configuration."
+                },
+                "storageLensConfigurationId": {
+                    "type": "string",
+                    "description": "The customer-provided identifier of the Storage Lens configuration. Unique within the account and region.",
+                    "replaceOnChanges": true
+                },
+                "tags": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:index:Tag"
+                    },
+                    "description": "User tags (key-value pairs) to associate with the Storage Lens configuration."
+                }
+            },
+            "required": [
+                "advancedMetricsCategories",
+                "isEnabled",
+                "storageLensConfigurationId"
+            ],
+            "createOnly": [
+                "storageLensConfigurationId"
+            ],
+            "readOnly": [
+                "storageLensArn"
+            ],
+            "unorderedCollections": [
+                "advancedMetricsCategories",
+                "exclude/regions",
+                "exclude/tableBuckets",
+                "include/regions",
+                "include/tableBuckets",
+                "tags"
+            ],
+            "tagsProperty": "tags",
+            "tagsStyle": "keyValueArray",
+            "primaryIdentifier": [
+                "storageLensArn"
+            ],
+            "listInputs": {
+                "type": "object"
             },
             "hasListHandler": true
         },
@@ -213397,6 +214836,1190 @@
                 "value"
             ]
         },
+        "aws-native:amplifygen3:AppAccessLogCloudWatchLogsConfig": {
+            "type": "object",
+            "properties": {
+                "logGroupArn": {
+                    "type": "string",
+                    "description": "The ARN of the log group that receives the logs."
+                },
+                "samplingRate": {
+                    "type": "integer",
+                    "description": "The percentage of requests to log, from 0 to 100."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppAccessLogCloudWatchLogsConfigStatus",
+                    "description": "Whether delivery is enabled."
+                }
+            },
+            "required": [
+                "status"
+            ]
+        },
+        "aws-native:amplifygen3:AppAccessLogCloudWatchLogsConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppAccessLogConfig": {
+            "type": "object",
+            "properties": {
+                "cloudWatchLogsConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppAccessLogCloudWatchLogsConfig",
+                    "description": "Delivery of access logs to CloudWatch Logs."
+                },
+                "s3Config": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppAccessLogS3Config",
+                    "description": "Delivery of access logs to Amazon S3."
+                }
+            },
+            "irreversibleNames": {
+                "s3Config": "S3Config"
+            }
+        },
+        "aws-native:amplifygen3:AppAccessLogS3Config": {
+            "type": "object",
+            "properties": {
+                "bucketArn": {
+                    "type": "string",
+                    "description": "The ARN of the bucket that receives the logs."
+                },
+                "samplingRate": {
+                    "type": "integer",
+                    "description": "The percentage of requests to log, from 0 to 100."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppAccessLogS3ConfigStatus",
+                    "description": "Whether delivery is enabled."
+                }
+            },
+            "required": [
+                "status"
+            ]
+        },
+        "aws-native:amplifygen3:AppAccessLogS3ConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppBackend": {
+            "type": "object",
+            "properties": {
+                "migrationsDirectory": {
+                    "type": "string",
+                    "description": "Where the migration files are, as a path from the root of the source."
+                }
+            }
+        },
+        "aws-native:amplifygen3:AppBuildConfig": {
+            "type": "object",
+            "properties": {
+                "buildCommand": {
+                    "type": "string",
+                    "description": "The command that builds the app."
+                },
+                "installCommand": {
+                    "type": "string",
+                    "description": "The command that installs dependencies."
+                },
+                "outputDirectory": {
+                    "type": "string",
+                    "description": "The directory that the build writes its output to."
+                },
+                "rootDirectory": {
+                    "type": "string",
+                    "description": "The directory, relative to the repository root, that the build runs in."
+                }
+            },
+            "required": [
+                "buildCommand",
+                "installCommand",
+                "outputDirectory"
+            ]
+        },
+        "aws-native:amplifygen3:AppDatabaseCloudWatchLogsConfig": {
+            "type": "object",
+            "properties": {
+                "logGroupArn": {
+                    "type": "string",
+                    "description": "The ARN of the log group that receives the logs."
+                },
+                "samplingRate": {
+                    "type": "integer",
+                    "description": "The percentage of requests to log, from 0 to 100."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppDatabaseCloudWatchLogsConfigStatus",
+                    "description": "Whether delivery is enabled."
+                }
+            },
+            "required": [
+                "status"
+            ]
+        },
+        "aws-native:amplifygen3:AppDatabaseCloudWatchLogsConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppDatabaseConfig": {
+            "type": "object",
+            "properties": {
+                "backupRetentionDays": {
+                    "type": "integer",
+                    "description": "The number of days to keep database backups."
+                },
+                "maxBackendCapacityUnits": {
+                    "type": "integer",
+                    "description": "The maximum backend capacity units."
+                }
+            }
+        },
+        "aws-native:amplifygen3:AppDatabaseLogConfig": {
+            "type": "object",
+            "properties": {
+                "cloudWatchLogsConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppDatabaseCloudWatchLogsConfig",
+                    "description": "Delivery of database logs to CloudWatch Logs."
+                },
+                "s3Config": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppDatabaseS3Config",
+                    "description": "Delivery of database logs to Amazon S3."
+                }
+            },
+            "irreversibleNames": {
+                "s3Config": "S3Config"
+            }
+        },
+        "aws-native:amplifygen3:AppDatabaseS3Config": {
+            "type": "object",
+            "properties": {
+                "bucketArn": {
+                    "type": "string",
+                    "description": "The ARN of the bucket that receives the logs."
+                },
+                "samplingRate": {
+                    "type": "integer",
+                    "description": "The percentage of requests to log, from 0 to 100."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppDatabaseS3ConfigStatus",
+                    "description": "Whether delivery is enabled."
+                }
+            },
+            "required": [
+                "status"
+            ]
+        },
+        "aws-native:amplifygen3:AppDatabaseS3ConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppEnvironmentAliasConfig": {
+            "type": "object",
+            "properties": {
+                "routingMode": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppEnvironmentAliasConfigRoutingMode",
+                    "description": "The routing mode."
+                }
+            }
+        },
+        "aws-native:amplifygen3:AppEnvironmentAliasConfigRoutingMode": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppEnvironmentBackend": {
+            "type": "object",
+            "properties": {
+                "auth": {
+                    "$ref": "pulumi.json#/Any",
+                    "description": "The authentication configuration document."
+                },
+                "database": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppDatabaseConfig",
+                    "description": "Database settings for the environment's backend."
+                },
+                "databaseLogConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppDatabaseLogConfig",
+                    "description": "Database log delivery settings."
+                }
+            }
+        },
+        "aws-native:amplifygen3:AppEnvironmentSourceConfig": {
+            "type": "object",
+            "properties": {
+                "gitSource": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppGitSource",
+                    "description": "The Git branches the environment deploys from."
+                }
+            },
+            "required": [
+                "gitSource"
+            ]
+        },
+        "aws-native:amplifygen3:AppEnvironmentVariable": {
+            "type": "object",
+            "properties": {
+                "comment": {
+                    "type": "string",
+                    "description": "A comment about the environment variable."
+                },
+                "key": {
+                    "type": "string",
+                    "description": "The name of the environment variable."
+                },
+                "scope": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppEnvironmentVariableScope",
+                    "description": "Where the environment variable is available."
+                },
+                "type": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppEnvironmentVariableType",
+                    "description": "Whether the value is plaintext or sensitive."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The write-only value of the environment variable."
+                }
+            },
+            "required": [
+                "key",
+                "type"
+            ]
+        },
+        "aws-native:amplifygen3:AppEnvironmentVariableScope": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppEnvironmentVariableType": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppEnvironmentWeb": {
+            "type": "object",
+            "properties": {
+                "accessLogConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppAccessLogConfig",
+                    "description": "Access log delivery settings."
+                },
+                "environmentAliasConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppEnvironmentAliasConfig",
+                    "description": "How the environment alias routes traffic."
+                },
+                "skewProtectionConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppSkewProtectionConfig",
+                    "description": "Skew protection settings."
+                }
+            }
+        },
+        "aws-native:amplifygen3:AppGitHubSource": {
+            "type": "object",
+            "properties": {
+                "productionBranch": {
+                    "type": "string",
+                    "description": "The branch that the production environment deploys. CreateApp uses it only to set the branch patterns of the production and preview environments; the app does not keep it.",
+                    "replaceOnChanges": true
+                },
+                "repositoryUrl": {
+                    "type": "string",
+                    "description": "The URL of the repository."
+                }
+            },
+            "required": [
+                "productionBranch",
+                "repositoryUrl"
+            ]
+        },
+        "aws-native:amplifygen3:AppGitLabSource": {
+            "type": "object",
+            "properties": {
+                "owner": {
+                    "type": "string",
+                    "description": "The owner of the repository."
+                },
+                "productionBranch": {
+                    "type": "string",
+                    "description": "The branch that the production environment deploys. CreateApp uses it only to set the branch patterns of the production and preview environments; the app does not keep it.",
+                    "replaceOnChanges": true
+                },
+                "repositoryUrl": {
+                    "type": "string",
+                    "description": "The URL of the repository."
+                }
+            },
+            "required": [
+                "owner",
+                "productionBranch",
+                "repositoryUrl"
+            ]
+        },
+        "aws-native:amplifygen3:AppGitSource": {
+            "type": "object",
+            "properties": {
+                "branchMatchPatterns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Patterns of the branches that the environment deploys."
+                },
+                "deploymentTriggerEvents": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:amplifygen3:AppGitSourceDeploymentTriggerEventsItem"
+                    },
+                    "description": "The Git events that start a deployment."
+                }
+            },
+            "required": [
+                "branchMatchPatterns"
+            ]
+        },
+        "aws-native:amplifygen3:AppGitSourceDeploymentTriggerEventsItem": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppGradualRolloutConfig": {
+            "type": "object",
+            "properties": {
+                "presetConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppPresetConfig",
+                    "description": "A preset gradual rollout strategy."
+                }
+            },
+            "required": [
+                "presetConfig"
+            ]
+        },
+        "aws-native:amplifygen3:AppNetworkConfig": {
+            "type": "object",
+            "properties": {
+                "buildNetworkConnectorArn": {
+                    "type": "string",
+                    "description": "The ARN of the network connector that builds use."
+                },
+                "computeNetworkConnectorArn": {
+                    "type": "string",
+                    "description": "The ARN of the network connector that runtime compute uses."
+                }
+            }
+        },
+        "aws-native:amplifygen3:AppPrescribedEnvironment": {
+            "type": "object",
+            "properties": {
+                "backend": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppEnvironmentBackend",
+                    "description": "Backend settings for the environment."
+                },
+                "createdAt": {
+                    "type": "string",
+                    "description": "When the environment was created."
+                },
+                "environmentArn": {
+                    "type": "string",
+                    "description": "The ARN of the environment."
+                },
+                "environmentName": {
+                    "type": "string",
+                    "description": "The name of the environment."
+                },
+                "environmentRoleArn": {
+                    "type": "string",
+                    "description": "The ARN of the IAM role that the environment's compute assumes."
+                },
+                "environmentRolePermissionMode": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppPrescribedEnvironmentEnvironmentRolePermissionMode",
+                    "description": "SCOPED limits the role with session policies; FULL assumes it with its full permissions."
+                },
+                "environmentVariables": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:amplifygen3:AppEnvironmentVariable"
+                    },
+                    "description": "Environment variables for the environment. Changes take effect on the next deployment."
+                },
+                "gradualRolloutConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppGradualRolloutConfig",
+                    "description": "How deployments roll out to the environment."
+                },
+                "networkConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppNetworkConfig",
+                    "description": "The network connectors that the environment's build and runtime compute use."
+                },
+                "sourceConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppEnvironmentSourceConfig",
+                    "description": "The source configuration of the environment."
+                },
+                "wafLogConfigs": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:amplifygen3:AppWafLogConfig"
+                    },
+                    "description": "WAF log delivery settings."
+                },
+                "web": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppEnvironmentWeb",
+                    "description": "Web hosting settings for the environment."
+                }
+            },
+            "required": [
+                "environmentRoleArn"
+            ]
+        },
+        "aws-native:amplifygen3:AppPrescribedEnvironmentEnvironmentRolePermissionMode": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppPresetConfig": {
+            "type": "object",
+            "properties": {
+                "preset": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppPresetConfigPreset",
+                    "description": "The rollout preset."
+                }
+            },
+            "required": [
+                "preset"
+            ]
+        },
+        "aws-native:amplifygen3:AppPresetConfigPreset": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppSkewProtectionConfig": {
+            "type": "object",
+            "properties": {
+                "cookieMaxAgeSeconds": {
+                    "type": "integer",
+                    "description": "The maximum age of the skew protection cookie, in seconds."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppSkewProtectionConfigStatus",
+                    "description": "Whether skew protection is enabled."
+                }
+            }
+        },
+        "aws-native:amplifygen3:AppSkewProtectionConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppSourceConfig": {
+            "type": "object",
+            "properties": {
+                "gitHubSource": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppGitHubSource",
+                    "description": "A GitHub repository source."
+                },
+                "gitLabSource": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppGitLabSource",
+                    "description": "A GitLab repository source."
+                }
+            }
+        },
+        "aws-native:amplifygen3:AppTag": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The tag key."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The tag value."
+                }
+            },
+            "required": [
+                "key",
+                "value"
+            ]
+        },
+        "aws-native:amplifygen3:AppWafCloudWatchLogsConfig": {
+            "type": "object",
+            "properties": {
+                "logGroupArn": {
+                    "type": "string",
+                    "description": "The ARN of the log group that receives the logs."
+                },
+                "samplingRate": {
+                    "type": "integer",
+                    "description": "The percentage of requests to log, from 0 to 100."
+                },
+                "scope": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppWafCloudWatchLogsConfigScope",
+                    "description": "Which requests to log."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppWafCloudWatchLogsConfigStatus",
+                    "description": "Whether delivery is enabled."
+                }
+            },
+            "required": [
+                "status"
+            ]
+        },
+        "aws-native:amplifygen3:AppWafCloudWatchLogsConfigScope": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppWafCloudWatchLogsConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppWafLogConfig": {
+            "type": "object",
+            "properties": {
+                "cloudWatchLogsConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppWafCloudWatchLogsConfig",
+                    "description": "Delivery of WAF logs to CloudWatch Logs."
+                },
+                "s3Config": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppWafS3Config",
+                    "description": "Delivery of WAF logs to Amazon S3."
+                }
+            },
+            "irreversibleNames": {
+                "s3Config": "S3Config"
+            }
+        },
+        "aws-native:amplifygen3:AppWafS3Config": {
+            "type": "object",
+            "properties": {
+                "bucketArn": {
+                    "type": "string",
+                    "description": "The ARN of the bucket that receives the logs."
+                },
+                "samplingRate": {
+                    "type": "integer",
+                    "description": "The percentage of requests to log, from 0 to 100."
+                },
+                "scope": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppWafS3ConfigScope",
+                    "description": "Which requests to log."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppWafS3ConfigStatus",
+                    "description": "Whether delivery is enabled."
+                }
+            },
+            "required": [
+                "status"
+            ]
+        },
+        "aws-native:amplifygen3:AppWafS3ConfigScope": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppWafS3ConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:AppWeb": {
+            "type": "object",
+            "properties": {
+                "buildConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:AppBuildConfig",
+                    "description": "How the app's frontend is built."
+                }
+            }
+        },
+        "aws-native:amplifygen3:DomainAssociationAliasRouting": {
+            "type": "object",
+            "properties": {
+                "aliasArn": {
+                    "type": "string",
+                    "description": "The ARN of the alias."
+                }
+            },
+            "required": [
+                "aliasArn"
+            ]
+        },
+        "aws-native:amplifygen3:DomainAssociationDnsManagementType": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:DomainAssociationRedirectRouting": {
+            "type": "object",
+            "properties": {
+                "statusCode": {
+                    "$ref": "#/types/aws-native:amplifygen3:DomainAssociationRedirectRoutingStatusCode",
+                    "description": "The HTTP status code of the redirect."
+                },
+                "targetUrl": {
+                    "type": "string",
+                    "description": "The URL to redirect to."
+                }
+            },
+            "required": [
+                "statusCode",
+                "targetUrl"
+            ]
+        },
+        "aws-native:amplifygen3:DomainAssociationRedirectRoutingStatusCode": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:DomainAssociationRouting": {
+            "type": "object",
+            "properties": {
+                "alias": {
+                    "$ref": "#/types/aws-native:amplifygen3:DomainAssociationAliasRouting",
+                    "description": "Routes the domain to an alias of an environment."
+                },
+                "redirect": {
+                    "$ref": "#/types/aws-native:amplifygen3:DomainAssociationRedirectRouting",
+                    "description": "Redirects requests for the domain to a URL."
+                }
+            }
+        },
+        "aws-native:amplifygen3:DomainAssociationTag": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The tag key."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The tag value."
+                }
+            },
+            "required": [
+                "key",
+                "value"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentAccessLogCloudWatchLogsConfig": {
+            "type": "object",
+            "properties": {
+                "logGroupArn": {
+                    "type": "string",
+                    "description": "The ARN of the log group that receives the logs."
+                },
+                "samplingRate": {
+                    "type": "integer",
+                    "description": "The percentage of requests to log, from 0 to 100."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentAccessLogCloudWatchLogsConfigStatus",
+                    "description": "Whether delivery is enabled."
+                }
+            },
+            "required": [
+                "status"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentAccessLogCloudWatchLogsConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentAccessLogConfig": {
+            "type": "object",
+            "properties": {
+                "cloudWatchLogsConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentAccessLogCloudWatchLogsConfig",
+                    "description": "Delivery of access logs to CloudWatch Logs."
+                },
+                "s3Config": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentAccessLogS3Config",
+                    "description": "Delivery of access logs to Amazon S3."
+                }
+            },
+            "irreversibleNames": {
+                "s3Config": "S3Config"
+            }
+        },
+        "aws-native:amplifygen3:EnvironmentAccessLogS3Config": {
+            "type": "object",
+            "properties": {
+                "bucketArn": {
+                    "type": "string",
+                    "description": "The ARN of the bucket that receives the logs."
+                },
+                "samplingRate": {
+                    "type": "integer",
+                    "description": "The percentage of requests to log, from 0 to 100."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentAccessLogS3ConfigStatus",
+                    "description": "Whether delivery is enabled."
+                }
+            },
+            "required": [
+                "status"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentAccessLogS3ConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentAliasConfig": {
+            "type": "object",
+            "properties": {
+                "routingMode": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentAliasConfigRoutingMode",
+                    "description": "The routing mode."
+                }
+            }
+        },
+        "aws-native:amplifygen3:EnvironmentAliasConfigRoutingMode": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentBackend": {
+            "type": "object",
+            "properties": {
+                "auth": {
+                    "$ref": "pulumi.json#/Any",
+                    "description": "The authentication configuration document."
+                },
+                "database": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentDatabaseConfig",
+                    "description": "Database settings for the environment's backend."
+                },
+                "databaseLogConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentDatabaseLogConfig",
+                    "description": "Database log delivery settings."
+                }
+            }
+        },
+        "aws-native:amplifygen3:EnvironmentDatabaseCloudWatchLogsConfig": {
+            "type": "object",
+            "properties": {
+                "logGroupArn": {
+                    "type": "string",
+                    "description": "The ARN of the log group that receives the logs."
+                },
+                "samplingRate": {
+                    "type": "integer",
+                    "description": "The percentage of requests to log, from 0 to 100."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentDatabaseCloudWatchLogsConfigStatus",
+                    "description": "Whether delivery is enabled."
+                }
+            },
+            "required": [
+                "status"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentDatabaseCloudWatchLogsConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentDatabaseConfig": {
+            "type": "object",
+            "properties": {
+                "backupRetentionDays": {
+                    "type": "integer",
+                    "description": "The number of days to keep database backups."
+                },
+                "maxBackendCapacityUnits": {
+                    "type": "integer",
+                    "description": "The maximum backend capacity units."
+                }
+            }
+        },
+        "aws-native:amplifygen3:EnvironmentDatabaseLogConfig": {
+            "type": "object",
+            "properties": {
+                "cloudWatchLogsConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentDatabaseCloudWatchLogsConfig",
+                    "description": "Delivery of database logs to CloudWatch Logs."
+                },
+                "s3Config": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentDatabaseS3Config",
+                    "description": "Delivery of database logs to Amazon S3."
+                }
+            },
+            "irreversibleNames": {
+                "s3Config": "S3Config"
+            }
+        },
+        "aws-native:amplifygen3:EnvironmentDatabaseS3Config": {
+            "type": "object",
+            "properties": {
+                "bucketArn": {
+                    "type": "string",
+                    "description": "The ARN of the bucket that receives the logs."
+                },
+                "samplingRate": {
+                    "type": "integer",
+                    "description": "The percentage of requests to log, from 0 to 100."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentDatabaseS3ConfigStatus",
+                    "description": "Whether delivery is enabled."
+                }
+            },
+            "required": [
+                "status"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentDatabaseS3ConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentGitSource": {
+            "type": "object",
+            "properties": {
+                "branchMatchPatterns": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Patterns of the branches that the environment deploys."
+                },
+                "deploymentTriggerEvents": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:amplifygen3:EnvironmentGitSourceDeploymentTriggerEventsItem"
+                    },
+                    "description": "The Git events that start a deployment."
+                }
+            },
+            "required": [
+                "branchMatchPatterns"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentGitSourceDeploymentTriggerEventsItem": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentGradualRolloutConfig": {
+            "type": "object",
+            "properties": {
+                "presetConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentPresetConfig",
+                    "description": "A preset gradual rollout strategy."
+                }
+            },
+            "required": [
+                "presetConfig"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentNetworkConfig": {
+            "type": "object",
+            "properties": {
+                "buildNetworkConnectorArn": {
+                    "type": "string",
+                    "description": "The ARN of the network connector that builds use."
+                },
+                "computeNetworkConnectorArn": {
+                    "type": "string",
+                    "description": "The ARN of the network connector that runtime compute uses."
+                }
+            }
+        },
+        "aws-native:amplifygen3:EnvironmentPresetConfig": {
+            "type": "object",
+            "properties": {
+                "preset": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentPresetConfigPreset",
+                    "description": "The rollout preset."
+                }
+            },
+            "required": [
+                "preset"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentPresetConfigPreset": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentRolePermissionMode": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentSkewProtectionConfig": {
+            "type": "object",
+            "properties": {
+                "cookieMaxAgeSeconds": {
+                    "type": "integer",
+                    "description": "The maximum age of the skew protection cookie, in seconds."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentSkewProtectionConfigStatus",
+                    "description": "Whether skew protection is enabled."
+                }
+            }
+        },
+        "aws-native:amplifygen3:EnvironmentSkewProtectionConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentSourceConfig": {
+            "type": "object",
+            "properties": {
+                "gitSource": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentGitSource",
+                    "description": "The Git branches the environment deploys from."
+                }
+            },
+            "required": [
+                "gitSource"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentTag": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The tag key."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The tag value."
+                }
+            },
+            "required": [
+                "key",
+                "value"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentType": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentVariable": {
+            "type": "object",
+            "properties": {
+                "comment": {
+                    "type": "string",
+                    "description": "A comment about the environment variable."
+                },
+                "key": {
+                    "type": "string",
+                    "description": "The name of the environment variable."
+                },
+                "scope": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentVariableScope",
+                    "description": "Where the environment variable is available."
+                },
+                "type": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentVariableType",
+                    "description": "Whether the value is plaintext or sensitive."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The write-only value of the environment variable."
+                }
+            },
+            "required": [
+                "key",
+                "type"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentVariableScope": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentVariableType": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentWafCloudWatchLogsConfig": {
+            "type": "object",
+            "properties": {
+                "logGroupArn": {
+                    "type": "string",
+                    "description": "The ARN of the log group that receives the logs."
+                },
+                "samplingRate": {
+                    "type": "integer",
+                    "description": "The percentage of requests to log, from 0 to 100."
+                },
+                "scope": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentWafCloudWatchLogsConfigScope",
+                    "description": "Which requests to log."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentWafCloudWatchLogsConfigStatus",
+                    "description": "Whether delivery is enabled."
+                }
+            },
+            "required": [
+                "status"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentWafCloudWatchLogsConfigScope": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentWafCloudWatchLogsConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentWafLogConfig": {
+            "type": "object",
+            "properties": {
+                "cloudWatchLogsConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentWafCloudWatchLogsConfig",
+                    "description": "Delivery of WAF logs to CloudWatch Logs."
+                },
+                "s3Config": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentWafS3Config",
+                    "description": "Delivery of WAF logs to Amazon S3."
+                }
+            },
+            "irreversibleNames": {
+                "s3Config": "S3Config"
+            }
+        },
+        "aws-native:amplifygen3:EnvironmentWafS3Config": {
+            "type": "object",
+            "properties": {
+                "bucketArn": {
+                    "type": "string",
+                    "description": "The ARN of the bucket that receives the logs."
+                },
+                "samplingRate": {
+                    "type": "integer",
+                    "description": "The percentage of requests to log, from 0 to 100."
+                },
+                "scope": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentWafS3ConfigScope",
+                    "description": "Which requests to log."
+                },
+                "status": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentWafS3ConfigStatus",
+                    "description": "Whether delivery is enabled."
+                }
+            },
+            "required": [
+                "status"
+            ]
+        },
+        "aws-native:amplifygen3:EnvironmentWafS3ConfigScope": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentWafS3ConfigStatus": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:EnvironmentWeb": {
+            "type": "object",
+            "properties": {
+                "accessLogConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentAccessLogConfig",
+                    "description": "Access log delivery settings."
+                },
+                "environmentAliasConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentAliasConfig",
+                    "description": "How the environment alias routes traffic."
+                },
+                "skewProtectionConfig": {
+                    "$ref": "#/types/aws-native:amplifygen3:EnvironmentSkewProtectionConfig",
+                    "description": "Skew protection settings."
+                }
+            }
+        },
+        "aws-native:amplifygen3:IntegrationConfigurationBedrockConfiguration": {
+            "type": "object",
+            "properties": {
+                "modelId": {
+                    "type": "string",
+                    "description": "The ID of the foundation model or system-defined inference profile."
+                },
+                "regionName": {
+                    "type": "string",
+                    "description": "The Region that apps invoke Amazon Bedrock in."
+                }
+            },
+            "required": [
+                "regionName"
+            ]
+        },
+        "aws-native:amplifygen3:IntegrationConfigurationCustomConfiguration": {
+            "type": "object",
+            "properties": {
+                "resourceArn": {
+                    "type": "string",
+                    "description": "The ARN of the custom resource, when the target is ARN-addressable."
+                }
+            }
+        },
+        "aws-native:amplifygen3:IntegrationConfigurationDsqlConfiguration": {
+            "type": "object",
+            "properties": {
+                "clusterArn": {
+                    "type": "string",
+                    "description": "The ARN of the Aurora DSQL cluster."
+                },
+                "databaseUser": {
+                    "type": "string",
+                    "description": "The database user that apps connect as."
+                }
+            },
+            "required": [
+                "clusterArn",
+                "databaseUser"
+            ]
+        },
+        "aws-native:amplifygen3:IntegrationConfigurationEnvironmentVariable": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The name of a variable the integration type provides."
+                },
+                "keyOverride": {
+                    "type": "string",
+                    "description": "The name that connected apps see the variable as, in place of Key. Must differ from Key. Required for integration types other than custom."
+                },
+                "type": {
+                    "$ref": "#/types/aws-native:amplifygen3:IntegrationConfigurationEnvironmentVariableType",
+                    "description": "Whether a custom integration's variable value is plaintext or sensitive. Required for custom integrations and can't be changed for an existing Key. Not allowed for other integration types."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The value of a custom integration's variable. Write-only. CloudFormation can't detect drift on it. Not allowed for other integration types."
+                }
+            },
+            "required": [
+                "key"
+            ]
+        },
+        "aws-native:amplifygen3:IntegrationConfigurationEnvironmentVariableType": {
+            "type": "string"
+        },
+        "aws-native:amplifygen3:IntegrationConfigurationResourceConfiguration": {
+            "type": "object",
+            "properties": {
+                "bedrock": {
+                    "$ref": "#/types/aws-native:amplifygen3:IntegrationConfigurationBedrockConfiguration",
+                    "description": "An Amazon Bedrock model. Use with integration type aws:bedrock:model."
+                },
+                "custom": {
+                    "$ref": "#/types/aws-native:amplifygen3:IntegrationConfigurationCustomConfiguration",
+                    "description": "A custom resource. Use with integration type custom.",
+                    "replaceOnChanges": true
+                },
+                "dsql": {
+                    "$ref": "#/types/aws-native:amplifygen3:IntegrationConfigurationDsqlConfiguration",
+                    "description": "An Aurora DSQL cluster. Use with integration type aws:dsql:cluster.",
+                    "replaceOnChanges": true
+                },
+                "s3": {
+                    "$ref": "#/types/aws-native:amplifygen3:IntegrationConfigurationS3Configuration",
+                    "description": "An Amazon S3 bucket. Use with integration type aws:s3:bucket.",
+                    "replaceOnChanges": true
+                }
+            },
+            "irreversibleNames": {
+                "s3": "S3"
+            }
+        },
+        "aws-native:amplifygen3:IntegrationConfigurationS3Configuration": {
+            "type": "object",
+            "properties": {
+                "bucketArn": {
+                    "type": "string",
+                    "description": "The ARN of the Amazon S3 bucket."
+                }
+            },
+            "required": [
+                "bucketArn"
+            ]
+        },
+        "aws-native:amplifygen3:IntegrationConfigurationTag": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The key name of the tag."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The value for the tag."
+                }
+            },
+            "required": [
+                "key",
+                "value"
+            ]
+        },
+        "aws-native:amplifygen3:NetworkConnectorTag": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The key name of the tag."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The value for the tag."
+                }
+            },
+            "required": [
+                "key",
+                "value"
+            ]
+        },
         "aws-native:amplifyuibuilder:ComponentActionParameters": {
             "type": "object",
             "properties": {
@@ -224375,6 +226998,54 @@
         },
         "aws-native:arczonalshift:ZonalAutoshiftConfigurationZonalAutoshiftStatus": {
             "type": "string"
+        },
+        "aws-native:assurance:EnvironmentIdentityStore": {
+            "type": "object",
+            "properties": {
+                "applicationArn": {
+                    "type": "string",
+                    "description": "ARN of the IAM Identity Center application created and managed by AWS Assurance."
+                },
+                "identityCenterRole": {
+                    "type": "string",
+                    "description": "IAM role assumed via Trusted Identity Propagation to vend credentials for Identity Center users."
+                },
+                "instanceArn": {
+                    "type": "string",
+                    "description": "ARN of the customer's IAM Identity Center instance."
+                },
+                "region": {
+                    "type": "string",
+                    "description": "Region of the IAM Identity Center instance."
+                }
+            },
+            "required": [
+                "identityCenterRole",
+                "instanceArn"
+            ]
+        },
+        "aws-native:assurance:EnvironmentScope": {
+            "type": "string"
+        },
+        "aws-native:assurance:EnvironmentStatus": {
+            "type": "string"
+        },
+        "aws-native:assurance:EnvironmentTag": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The tag key."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The tag value."
+                }
+            },
+            "required": [
+                "key",
+                "value"
+            ]
         },
         "aws-native:athena:CapacityReservationCapacityAssignment": {
             "type": "object",
@@ -243682,7 +246353,16 @@
         "aws-native:bedrockagentcore:PaymentConnectorCredentialsProviderConfiguration": {
             "type": "object",
             "properties": {
+                "amazonPay": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentConnectorPaymentCredentialProviderConfiguration"
+                },
                 "coinbaseCdp": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentConnectorPaymentCredentialProviderConfiguration"
+                },
+                "payPal": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentConnectorPaymentCredentialProviderConfiguration"
+                },
+                "stripe": {
                     "$ref": "#/types/aws-native:bedrockagentcore:PaymentConnectorPaymentCredentialProviderConfiguration"
                 },
                 "stripePrivy": {
@@ -243712,6 +246392,85 @@
             "type": "string"
         },
         "aws-native:bedrockagentcore:PaymentConnectorType": {
+            "type": "string"
+        },
+        "aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayConfigurationInput": {
+            "type": "object",
+            "properties": {
+                "amazonPayRegion": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayRegionType",
+                    "replaceOnChanges": true
+                },
+                "authorizationToken": {
+                    "type": "string",
+                    "description": "The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig."
+                },
+                "authorizationTokenConfig": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderSecretReference"
+                },
+                "authorizationTokenSource": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderSecretSourceType",
+                    "replaceOnChanges": true
+                },
+                "environment": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayEnvironmentType"
+                },
+                "merchantId": {
+                    "type": "string",
+                    "description": "The Amazon Pay merchant (seller) ID",
+                    "replaceOnChanges": true
+                },
+                "storeId": {
+                    "type": "string",
+                    "description": "The Amazon Pay store (client) ID"
+                }
+            },
+            "required": [
+                "amazonPayRegion",
+                "environment",
+                "merchantId",
+                "storeId"
+            ]
+        },
+        "aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayConfigurationOutput": {
+            "type": "object",
+            "properties": {
+                "amazonPayRegion": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayRegionType"
+                },
+                "authorizationTokenArn": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderSecretInfo"
+                },
+                "authorizationTokenJsonKey": {
+                    "type": "string",
+                    "description": "The JSON key within the secret that contains the authorization token value"
+                },
+                "authorizationTokenSource": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderSecretSourceType"
+                },
+                "environment": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayEnvironmentType"
+                },
+                "merchantId": {
+                    "type": "string",
+                    "description": "The Amazon Pay merchant (seller) ID"
+                },
+                "storeId": {
+                    "type": "string",
+                    "description": "The Amazon Pay store (client) ID"
+                }
+            },
+            "required": [
+                "authorizationTokenArn",
+                "environment",
+                "merchantId",
+                "storeId"
+            ]
+        },
+        "aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayEnvironmentType": {
+            "type": "string"
+        },
+        "aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayRegionType": {
             "type": "string"
         },
         "aws-native:bedrockagentcore:PaymentCredentialProviderCoinbaseCdpConfigurationInput": {
@@ -243779,11 +246538,76 @@
                 "apiKeySecretArn"
             ]
         },
+        "aws-native:bedrockagentcore:PaymentCredentialProviderPayPalConfigurationInput": {
+            "type": "object",
+            "properties": {
+                "clientId": {
+                    "type": "string",
+                    "description": "The PayPal REST app client ID"
+                },
+                "clientSecret": {
+                    "type": "string",
+                    "description": "The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig."
+                },
+                "clientSecretConfig": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderSecretReference"
+                },
+                "clientSecretSource": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderSecretSourceType"
+                },
+                "environment": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderPayPalEnvironmentType"
+                }
+            },
+            "required": [
+                "clientId",
+                "environment"
+            ]
+        },
+        "aws-native:bedrockagentcore:PaymentCredentialProviderPayPalConfigurationOutput": {
+            "type": "object",
+            "properties": {
+                "clientId": {
+                    "type": "string",
+                    "description": "The PayPal REST app client ID"
+                },
+                "clientSecretArn": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderSecretInfo"
+                },
+                "clientSecretJsonKey": {
+                    "type": "string",
+                    "description": "The JSON key within the secret that contains the client secret value"
+                },
+                "clientSecretSource": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderSecretSourceType"
+                },
+                "environment": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderPayPalEnvironmentType"
+                }
+            },
+            "required": [
+                "clientId",
+                "clientSecretArn",
+                "environment"
+            ]
+        },
+        "aws-native:bedrockagentcore:PaymentCredentialProviderPayPalEnvironmentType": {
+            "type": "string"
+        },
         "aws-native:bedrockagentcore:PaymentCredentialProviderPaymentProviderConfigurationInput": {
             "type": "object",
             "properties": {
+                "amazonPayConfiguration": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayConfigurationInput"
+                },
                 "coinbaseCdpConfiguration": {
                     "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderCoinbaseCdpConfigurationInput"
+                },
+                "payPalConfiguration": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderPayPalConfigurationInput"
+                },
+                "stripeConfiguration": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderStripeConfigurationInput"
                 },
                 "stripePrivyConfiguration": {
                     "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderStripePrivyConfigurationInput"
@@ -243793,8 +246617,17 @@
         "aws-native:bedrockagentcore:PaymentCredentialProviderPaymentProviderConfigurationOutput": {
             "type": "object",
             "properties": {
+                "amazonPayConfiguration": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayConfigurationOutput"
+                },
                 "coinbaseCdpConfiguration": {
                     "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderCoinbaseCdpConfigurationOutput"
+                },
+                "payPalConfiguration": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderPayPalConfigurationOutput"
+                },
+                "stripeConfiguration": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderStripeConfigurationOutput"
                 },
                 "stripePrivyConfiguration": {
                     "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderStripePrivyConfigurationOutput"
@@ -243832,6 +246665,47 @@
         },
         "aws-native:bedrockagentcore:PaymentCredentialProviderSecretSourceType": {
             "type": "string"
+        },
+        "aws-native:bedrockagentcore:PaymentCredentialProviderStripeConfigurationInput": {
+            "type": "object",
+            "properties": {
+                "publishableKey": {
+                    "type": "string",
+                    "description": "The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's."
+                },
+                "restrictedKey": {
+                    "type": "string",
+                    "description": "The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig."
+                },
+                "restrictedKeyConfig": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderSecretReference"
+                },
+                "restrictedKeySource": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderSecretSourceType"
+                }
+            }
+        },
+        "aws-native:bedrockagentcore:PaymentCredentialProviderStripeConfigurationOutput": {
+            "type": "object",
+            "properties": {
+                "publishableKey": {
+                    "type": "string",
+                    "description": "The Stripe publishable key stored on the provider. Only present when one was supplied."
+                },
+                "restrictedKeyArn": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderSecretInfo"
+                },
+                "restrictedKeyJsonKey": {
+                    "type": "string",
+                    "description": "The JSON key within the secret that contains the restricted key value"
+                },
+                "restrictedKeySource": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PaymentCredentialProviderSecretSourceType"
+                }
+            },
+            "required": [
+                "restrictedKeyArn"
+            ]
         },
         "aws-native:bedrockagentcore:PaymentCredentialProviderStripePrivyConfigurationInput": {
             "type": "object",
@@ -249351,6 +252225,351 @@
                 "value"
             ]
         },
+        "aws-native:cloudextensions:ExtensionDefaultsProperties": {
+            "type": "object",
+            "properties": {
+                "executionRole": {
+                    "type": "string",
+                    "description": "The IAM role an extension assumes when calling AWS services."
+                },
+                "interfaceDefaults": {
+                    "$ref": "#/types/aws-native:cloudextensions:ExtensionDefaultsPropertiesInterfaceDefaultsProperties",
+                    "description": "Defaults for the interfaces of the profile's entries, by interface type."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ExtensionDefaultsPropertiesInterfaceDefaultsProperties": {
+            "type": "object",
+            "properties": {
+                "http": {
+                    "$ref": "#/types/aws-native:cloudextensions:ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesHttpProperties",
+                    "description": "Defaults for HTTP interfaces."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesHttpProperties": {
+            "type": "object",
+            "properties": {
+                "authentication": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileAuthentication",
+                    "description": "How clients authenticate to HTTP interfaces. When omitted, clients sign with the runtime's AWS credentials (RuntimeCredentials)."
+                }
+            }
+        },
+        "aws-native:cloudextensions:InheritedProperties": {
+            "type": "object",
+            "properties": {
+                "executionRole": {
+                    "type": "string",
+                    "description": "The execution role inherited from the profile."
+                },
+                "interfaceDefaults": {
+                    "$ref": "#/types/aws-native:cloudextensions:InheritedPropertiesInterfaceDefaultsProperties",
+                    "description": "The interface defaults inherited from the profile."
+                }
+            }
+        },
+        "aws-native:cloudextensions:InheritedPropertiesInterfaceDefaultsProperties": {
+            "type": "object",
+            "properties": {
+                "http": {
+                    "$ref": "#/types/aws-native:cloudextensions:InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties",
+                    "description": "The defaults for HTTP interfaces."
+                }
+            }
+        },
+        "aws-native:cloudextensions:InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties": {
+            "type": "object",
+            "properties": {
+                "authentication": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryInheritedAuthentication",
+                    "description": "The authentication inherited for HTTP interfaces."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ProfileAuthentication": {
+            "type": "object",
+            "properties": {
+                "extensionKey": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileAuthenticationExtensionKeyProperties",
+                    "description": "Clients sign their requests with SigV4 using a key the service issues for the interface."
+                },
+                "none": {
+                    "type": "boolean",
+                    "description": "Whether clients may interact with the extension interface without authenticating."
+                },
+                "runtimeCredentials": {
+                    "$ref": "pulumi.json#/Any",
+                    "description": "Clients sign their requests with SigV4 using the AWS credentials the runtime holds."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ProfileAuthenticationExtensionKeyProperties": {
+            "type": "object",
+            "properties": {
+                "accessKeyId": {
+                    "type": "string",
+                    "description": "The service-generated access key id."
+                },
+                "secretKey": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileAuthenticationExtensionKeyPropertiesSecretKeyProperties",
+                    "description": "The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ProfileAuthenticationExtensionKeyPropertiesSecretKeyProperties": {
+            "type": "object",
+            "properties": {
+                "literal": {
+                    "type": "string",
+                    "description": "The secret key value supplied inline."
+                },
+                "reference": {
+                    "type": "string",
+                    "description": "The ARN of a Secrets Manager secret holding the secret key."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ProfileEntryAuthentication": {
+            "type": "object",
+            "properties": {
+                "extensionKey": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryAuthenticationExtensionKeyProperties",
+                    "description": "Clients sign their requests with SigV4 using a key the service issues for the interface."
+                },
+                "none": {
+                    "type": "boolean",
+                    "description": "Whether clients may interact with the extension interface without authenticating."
+                },
+                "runtimeCredentials": {
+                    "$ref": "pulumi.json#/Any",
+                    "description": "Clients sign their requests with SigV4 using the AWS credentials the runtime holds."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ProfileEntryAuthenticationExtensionKeyProperties": {
+            "type": "object",
+            "properties": {
+                "accessKeyId": {
+                    "type": "string",
+                    "description": "The service-generated access key id."
+                },
+                "secretKey": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryAuthenticationExtensionKeyPropertiesSecretKeyProperties",
+                    "description": "The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ProfileEntryAuthenticationExtensionKeyPropertiesSecretKeyProperties": {
+            "type": "object",
+            "properties": {
+                "literal": {
+                    "type": "string",
+                    "description": "The secret key value supplied inline."
+                },
+                "reference": {
+                    "type": "string",
+                    "description": "The ARN of a Secrets Manager secret holding the secret key."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ProfileEntryCapabilityDefinition": {
+            "type": "object",
+            "properties": {
+                "aws": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryCapabilityDefinitionAwsProperties",
+                    "description": "Permission to call AWS service APIs."
+                },
+                "exec": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryCapabilityDefinitionExecProperties",
+                    "description": "Permission to execute a host command."
+                },
+                "filesystem": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryCapabilityDefinitionFilesystemProperties",
+                    "description": "Access to the host filesystem."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ProfileEntryCapabilityDefinitionAwsProperties": {
+            "type": "object",
+            "properties": {
+                "services": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "description": "A map of AWS service names to the list of API operations the extension is allowed to invoke."
+                }
+            },
+            "required": [
+                "services"
+            ]
+        },
+        "aws-native:cloudextensions:ProfileEntryCapabilityDefinitionExecProperties": {
+            "type": "object",
+            "properties": {
+                "args": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Arguments passed to the command."
+                },
+                "command": {
+                    "type": "string",
+                    "description": "The command to execute."
+                },
+                "timeoutInSeconds": {
+                    "type": "number",
+                    "description": "Maximum time in seconds the command is allowed to run before being terminated."
+                }
+            },
+            "required": [
+                "command"
+            ]
+        },
+        "aws-native:cloudextensions:ProfileEntryCapabilityDefinitionFilesystemProperties": {
+            "type": "object",
+            "properties": {
+                "accessMode": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryCapabilityDefinitionFilesystemPropertiesAccessMode",
+                    "description": "The level of filesystem access requested."
+                },
+                "createMode": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryCapabilityDefinitionFilesystemPropertiesCreateMode",
+                    "description": "Controls the visibility of files created by the extension. Required when AccessMode is READ_WRITE."
+                },
+                "directory": {
+                    "type": "string",
+                    "description": "A base directory path. If provided, grants access to this directory and its contents."
+                },
+                "paths": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Specific file paths to grant access to."
+                }
+            },
+            "required": [
+                "accessMode"
+            ]
+        },
+        "aws-native:cloudextensions:ProfileEntryCapabilityDefinitionFilesystemPropertiesAccessMode": {
+            "type": "string"
+        },
+        "aws-native:cloudextensions:ProfileEntryCapabilityDefinitionFilesystemPropertiesCreateMode": {
+            "type": "string"
+        },
+        "aws-native:cloudextensions:ProfileEntryInheritedAuthentication": {
+            "type": "object",
+            "properties": {
+                "extensionKey": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryInheritedAuthenticationExtensionKeyProperties",
+                    "description": "Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned."
+                },
+                "none": {
+                    "type": "boolean",
+                    "description": "Whether clients may interact with the extension interface without authenticating."
+                },
+                "runtimeCredentials": {
+                    "$ref": "pulumi.json#/Any",
+                    "description": "Clients sign their requests with SigV4 using the AWS credentials the runtime holds."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ProfileEntryInheritedAuthenticationExtensionKeyProperties": {
+            "type": "object",
+            "properties": {
+                "accessKeyId": {
+                    "type": "string",
+                    "description": "The service-generated access key id."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ProfileEntryInterface": {
+            "type": "object",
+            "properties": {
+                "http": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryInterfaceHttpProperties",
+                    "description": "Options for an HTTP interface."
+                },
+                "interfaceId": {
+                    "type": "string",
+                    "description": "The id of an interface the extension declares."
+                }
+            },
+            "required": [
+                "http",
+                "interfaceId"
+            ]
+        },
+        "aws-native:cloudextensions:ProfileEntryInterfaceHttpProperties": {
+            "type": "object",
+            "properties": {
+                "authentication": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryAuthentication",
+                    "description": "How clients authenticate to the interface. When omitted, the interface uses the profile default."
+                },
+                "basePath": {
+                    "type": "string",
+                    "description": "The base path the service serves the interface under, one path segment without a slash."
+                }
+            }
+        },
+        "aws-native:cloudextensions:ProfileEntryTag": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The key of the tag."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The value of the tag."
+                }
+            },
+            "required": [
+                "key",
+                "value"
+            ]
+        },
+        "aws-native:cloudextensions:ProfileEntryVersionPolicyPropertiesUpdateStrategy": {
+            "type": "string"
+        },
+        "aws-native:cloudextensions:ProfileTag": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The key of the tag."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The value of the tag."
+                }
+            },
+            "required": [
+                "key",
+                "value"
+            ]
+        },
+        "aws-native:cloudextensions:VersionPolicyProperties": {
+            "type": "object",
+            "properties": {
+                "updateStrategy": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryVersionPolicyPropertiesUpdateStrategy",
+                    "description": "The update strategy to use when a new extension version is available."
+                },
+                "versionSelector": {
+                    "type": "string",
+                    "description": "An optional version selector that constrains which extension versions are eligible."
+                }
+            }
+        },
         "aws-native:cloudformation:ChangeSetCapabilitiesItem": {
             "type": "string"
         },
@@ -253903,6 +257122,132 @@
                 "key",
                 "value"
             ]
+        },
+        "aws-native:cloudwatch:ExperimentAgentCoreRuntimeDefinition": {
+            "type": "object",
+            "properties": {
+                "runtimeArn": {
+                    "type": "string",
+                    "description": "The ARN of the AgentCore Runtime."
+                }
+            },
+            "required": [
+                "runtimeArn"
+            ]
+        },
+        "aws-native:cloudwatch:ExperimentConfig": {
+            "type": "object",
+            "properties": {
+                "dataset": {
+                    "$ref": "#/types/aws-native:cloudwatch:ExperimentDatasetExperimentConfig"
+                }
+            },
+            "required": [
+                "dataset"
+            ]
+        },
+        "aws-native:cloudwatch:ExperimentCustomDefinition": {
+            "type": "object"
+        },
+        "aws-native:cloudwatch:ExperimentDatasetExperimentConfig": {
+            "type": "object",
+            "properties": {
+                "collectTraceStats": {
+                    "type": "boolean",
+                    "description": "Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account."
+                },
+                "executionRoleArn": {
+                    "type": "string",
+                    "description": "The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn)."
+                },
+                "resultsLogGroup": {
+                    "type": "string",
+                    "description": "The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it."
+                },
+                "traceLogGroups": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The log groups that contain the target's spans, if they are not in aws/spans."
+                }
+            },
+            "required": [
+                "executionRoleArn",
+                "resultsLogGroup"
+            ]
+        },
+        "aws-native:cloudwatch:ExperimentHttpsEndpointDefinition": {
+            "type": "object",
+            "properties": {
+                "baseUrl": {
+                    "type": "string",
+                    "description": "The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment."
+                }
+            },
+            "required": [
+                "baseUrl"
+            ]
+        },
+        "aws-native:cloudwatch:ExperimentTag": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "The key name of the tag."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "The value for the tag."
+                }
+            },
+            "required": [
+                "key",
+                "value"
+            ]
+        },
+        "aws-native:cloudwatch:ExperimentTarget": {
+            "type": "object",
+            "properties": {
+                "definition": {
+                    "$ref": "#/types/aws-native:cloudwatch:ExperimentTargetDefinition",
+                    "description": "The kind of target and its identity. Cannot be changed after the experiment is created."
+                },
+                "environment": {
+                    "type": "string",
+                    "description": "The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record."
+                },
+                "name": {
+                    "type": "string",
+                    "description": "A display name for the target."
+                },
+                "serviceName": {
+                    "type": "string",
+                    "description": "The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed."
+                }
+            },
+            "required": [
+                "definition",
+                "environment",
+                "serviceName"
+            ]
+        },
+        "aws-native:cloudwatch:ExperimentTargetDefinition": {
+            "type": "object",
+            "properties": {
+                "agentCoreRuntime": {
+                    "$ref": "#/types/aws-native:cloudwatch:ExperimentAgentCoreRuntimeDefinition"
+                },
+                "custom": {
+                    "$ref": "#/types/aws-native:cloudwatch:ExperimentCustomDefinition"
+                },
+                "httpsEndpoint": {
+                    "$ref": "#/types/aws-native:cloudwatch:ExperimentHttpsEndpointDefinition"
+                }
+            }
+        },
+        "aws-native:cloudwatch:ExperimentType": {
+            "type": "string"
         },
         "aws-native:cloudwatch:InsightRuleRuleState": {
             "type": "string"
@@ -400006,6 +403351,119 @@
                 }
             }
         },
+        "aws-native:redshiftserverless:EndpointProperties": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string",
+                    "description": "The DNS address of the endpoint."
+                },
+                "port": {
+                    "type": "integer",
+                    "description": "The port that Amazon Redshift Serverless listens on. The value is always 5439."
+                }
+            }
+        },
+        "aws-native:redshiftserverless:ExpressConfigurationConfigParameter": {
+            "type": "object",
+            "properties": {
+                "parameterKey": {
+                    "type": "string"
+                },
+                "parameterValue": {
+                    "type": "string"
+                }
+            }
+        },
+        "aws-native:redshiftserverless:ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType": {
+            "type": "string"
+        },
+        "aws-native:redshiftserverless:ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem": {
+            "type": "string"
+        },
+        "aws-native:redshiftserverless:ExpressConfigurationLoggingConfigurationPropertiesS3TableAction": {
+            "type": "string"
+        },
+        "aws-native:redshiftserverless:ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity": {
+            "type": "string"
+        },
+        "aws-native:redshiftserverless:LoggingConfigurationProperties": {
+            "type": "object",
+            "properties": {
+                "logDestinationType": {
+                    "$ref": "#/types/aws-native:redshiftserverless:ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType",
+                    "description": "The destination type for log publishing."
+                },
+                "logExports": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:redshiftserverless:ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem"
+                    },
+                    "description": "The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported."
+                },
+                "s3TableAction": {
+                    "$ref": "#/types/aws-native:redshiftserverless:ExpressConfigurationLoggingConfigurationPropertiesS3TableAction",
+                    "description": "Whether to enable or disable S3 Tables log publishing."
+                },
+                "s3TableGranularity": {
+                    "$ref": "#/types/aws-native:redshiftserverless:ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity",
+                    "description": "The scope for S3 Tables publishing."
+                },
+                "s3TableKmsKeyId": {
+                    "type": "string",
+                    "description": "The KMS key used to encrypt the published S3 Tables."
+                },
+                "s3TableNames": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The system tables (or \"all\") to publish to S3 Tables."
+                },
+                "s3TablePublishStatus": {
+                    "$ref": "#/types/aws-native:redshiftserverless:LoggingConfigurationPropertiesS3TablePublishStatusProperties",
+                    "description": "The current state of S3 Tables log publishing."
+                }
+            },
+            "irreversibleNames": {
+                "s3TableAction": "S3TableAction",
+                "s3TableGranularity": "S3TableGranularity",
+                "s3TableKmsKeyId": "S3TableKmsKeyId",
+                "s3TableNames": "S3TableNames",
+                "s3TablePublishStatus": "S3TablePublishStatus"
+            }
+        },
+        "aws-native:redshiftserverless:LoggingConfigurationPropertiesS3TablePublishStatusProperties": {
+            "type": "object",
+            "properties": {
+                "enabledAll": {
+                    "type": "boolean",
+                    "description": "True when enrolled in every current and future system table rather than an explicit list."
+                },
+                "lastIngestionTimes": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    },
+                    "description": "Map of system table name to the last ingestion time (ISO-8601)."
+                },
+                "s3TableNamespace": {
+                    "type": "string",
+                    "description": "The identifier of the namespace in the S3 table bucket that holds the published tables."
+                },
+                "s3Tables": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The system tables currently being published."
+                }
+            },
+            "irreversibleNames": {
+                "s3TableNamespace": "S3TableNamespace",
+                "s3Tables": "S3Tables"
+            }
+        },
         "aws-native:redshiftserverless:Namespace": {
             "type": "object",
             "properties": {
@@ -404018,11 +407476,11 @@
             "properties": {
                 "granteeIdentifier": {
                     "type": "string",
-                    "description": "The unique identifier of the Grantee"
+                    "description": "The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance."
                 },
                 "granteeType": {
                     "$ref": "#/types/aws-native:s3:AccessGrantGranteeGranteeType",
-                    "description": "Configures the transfer acceleration state for an Amazon S3 bucket."
+                    "description": "The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider."
                 }
             },
             "required": [
@@ -407090,6 +410548,164 @@
         },
         "aws-native:s3outposts:EndpointStatus": {
             "type": "string"
+        },
+        "aws-native:s3tables:StorageLensAdvancedMetricsCategoriesItem": {
+            "type": "string"
+        },
+        "aws-native:s3tables:StorageLensAwsOrg": {
+            "type": "object",
+            "properties": {
+                "arn": {
+                    "type": "string",
+                    "description": "The ARN of the AWS Organization."
+                }
+            },
+            "required": [
+                "arn"
+            ]
+        },
+        "aws-native:s3tables:StorageLensCloudWatchMetrics": {
+            "type": "object",
+            "properties": {
+                "isEnabled": {
+                    "type": "boolean",
+                    "description": "Indicates whether CloudWatch publishing is enabled."
+                }
+            },
+            "required": [
+                "isEnabled"
+            ]
+        },
+        "aws-native:s3tables:StorageLensDataExport": {
+            "type": "object",
+            "properties": {
+                "cloudWatchMetrics": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensCloudWatchMetrics"
+                },
+                "s3BucketDestination": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensS3BucketDestination"
+                },
+                "storageLensTableDestination": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensTableDestination"
+                }
+            },
+            "irreversibleNames": {
+                "s3BucketDestination": "S3BucketDestination"
+            }
+        },
+        "aws-native:s3tables:StorageLensEncryptionConfiguration": {
+            "type": "object",
+            "properties": {
+                "kmsKeyArn": {
+                    "type": "string",
+                    "description": "ARN of the KMS key to use for encryption"
+                },
+                "sseAlgorithm": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensEncryptionConfigurationSseAlgorithm",
+                    "description": "Server-side encryption algorithm"
+                }
+            },
+            "required": [
+                "sseAlgorithm"
+            ],
+            "irreversibleNames": {
+                "kmsKeyArn": "KMSKeyArn",
+                "sseAlgorithm": "SSEAlgorithm"
+            }
+        },
+        "aws-native:s3tables:StorageLensEncryptionConfigurationSseAlgorithm": {
+            "type": "string"
+        },
+        "aws-native:s3tables:StorageLensS3BucketDestination": {
+            "type": "object",
+            "properties": {
+                "accountId": {
+                    "type": "string",
+                    "description": "The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration."
+                },
+                "arn": {
+                    "type": "string",
+                    "description": "The ARN of the destination bucket."
+                },
+                "encryption": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensEncryptionConfiguration"
+                },
+                "format": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensS3BucketDestinationFormat",
+                    "description": "The export format."
+                },
+                "outputSchemaVersion": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensS3BucketDestinationOutputSchemaVersion",
+                    "description": "The schema version of the export file."
+                },
+                "prefix": {
+                    "type": "string",
+                    "description": "The prefix under which the export is written."
+                }
+            },
+            "required": [
+                "accountId",
+                "arn",
+                "format",
+                "outputSchemaVersion"
+            ]
+        },
+        "aws-native:s3tables:StorageLensS3BucketDestinationFormat": {
+            "type": "string"
+        },
+        "aws-native:s3tables:StorageLensS3BucketDestinationOutputSchemaVersion": {
+            "type": "string"
+        },
+        "aws-native:s3tables:StorageLensScope": {
+            "type": "object",
+            "properties": {
+                "regions": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The list of AWS Regions."
+                },
+                "tableBuckets": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "The list of table bucket ARNs."
+                }
+            }
+        },
+        "aws-native:s3tables:StorageLensTableDestination": {
+            "type": "object",
+            "properties": {
+                "encryption": {
+                    "$ref": "#/types/aws-native:s3tables:StorageLensEncryptionConfiguration"
+                },
+                "isEnabled": {
+                    "type": "boolean",
+                    "description": "Indicates whether the S3 Tables export is enabled."
+                }
+            },
+            "required": [
+                "isEnabled"
+            ]
+        },
+        "aws-native:s3tables:StorageLensTag": {
+            "type": "object",
+            "properties": {
+                "key": {
+                    "type": "string",
+                    "description": "Tag key must be between 1 to 128 characters in length. Tag key cannot start with 'aws:' and can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @."
+                },
+                "value": {
+                    "type": "string",
+                    "description": "Tag value must be between 0 to 256 characters in length. Tag value can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @."
+                }
+            },
+            "required": [
+                "key",
+                "value"
+            ]
         },
         "aws-native:s3tables:TableBucketEncryptionConfiguration": {
             "type": "object",
@@ -439095,6 +442711,42 @@
                 "arn"
             ]
         },
+        "aws-native:amplifygen3:getApp": {
+            "cf": "AWS::AmplifyGen3::App",
+            "ids": [
+                "appArn"
+            ]
+        },
+        "aws-native:amplifygen3:getDomainAssociation": {
+            "cf": "AWS::AmplifyGen3::DomainAssociation",
+            "ids": [
+                "domainAssociationArn"
+            ]
+        },
+        "aws-native:amplifygen3:getEnvironment": {
+            "cf": "AWS::AmplifyGen3::Environment",
+            "ids": [
+                "environmentArn"
+            ]
+        },
+        "aws-native:amplifygen3:getIntegrationConfiguration": {
+            "cf": "AWS::AmplifyGen3::IntegrationConfiguration",
+            "ids": [
+                "integrationArn"
+            ]
+        },
+        "aws-native:amplifygen3:getIntegrationConnection": {
+            "cf": "AWS::AmplifyGen3::IntegrationConnection",
+            "ids": [
+                "connectionId"
+            ]
+        },
+        "aws-native:amplifygen3:getNetworkConnector": {
+            "cf": "AWS::AmplifyGen3::NetworkConnector",
+            "ids": [
+                "networkConnectorArn"
+            ]
+        },
         "aws-native:amplifyuibuilder:getComponent": {
             "cf": "AWS::AmplifyUIBuilder::Component",
             "ids": [
@@ -439790,6 +443442,12 @@
             "cf": "AWS::ARCZonalShift::ZonalAutoshiftConfiguration",
             "ids": [
                 "resourceIdentifier"
+            ]
+        },
+        "aws-native:assurance:getEnvironment": {
+            "cf": "AWS::Assurance::Environment",
+            "ids": [
+                "environmentArn"
             ]
         },
         "aws-native:athena:getCapacityReservation": {
@@ -440619,6 +444277,18 @@
                 "environmentId"
             ]
         },
+        "aws-native:cloudextensions:getProfile": {
+            "cf": "AWS::CloudExtensions::Profile",
+            "ids": [
+                "arn"
+            ]
+        },
+        "aws-native:cloudextensions:getProfileEntry": {
+            "cf": "AWS::CloudExtensions::ProfileEntry",
+            "ids": [
+                "arn"
+            ]
+        },
         "aws-native:cloudformation:getChangeSet": {
             "cf": "AWS::CloudFormation::ChangeSet",
             "ids": [
@@ -440923,6 +444593,12 @@
         },
         "aws-native:cloudwatch:getDomainForOrganization": {
             "cf": "AWS::CloudWatch::DomainForOrganization",
+            "ids": [
+                "arn"
+            ]
+        },
+        "aws-native:cloudwatch:getExperiment": {
+            "cf": "AWS::CloudWatch::Experiment",
             "ids": [
                 "arn"
             ]
@@ -447258,6 +450934,12 @@
                 "arn"
             ]
         },
+        "aws-native:redshiftserverless:getExpressConfiguration": {
+            "cf": "AWS::RedshiftServerless::ExpressConfiguration",
+            "ids": [
+                "workgroupName"
+            ]
+        },
         "aws-native:redshiftserverless:getNamespace": {
             "cf": "AWS::RedshiftServerless::Namespace",
             "ids": [
@@ -447879,6 +451561,12 @@
             "cf": "AWS::S3Outposts::Endpoint",
             "ids": [
                 "arn"
+            ]
+        },
+        "aws-native:s3tables:getStorageLens": {
+            "cf": "AWS::S3Tables::StorageLens",
+            "ids": [
+                "storageLensArn"
             ]
         },
         "aws-native:s3tables:getTable": {

@@ -7,6 +7,8 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .express_configuration import *
+from .get_express_configuration import *
 from .get_namespace import *
 from .get_snapshot import *
 from .get_workgroup import *

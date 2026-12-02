@@ -1654,6 +1654,913 @@ export namespace amplify {
 
 }
 
+export namespace amplifygen3 {
+    /**
+     * Delivery of access logs to CloudWatch Logs.
+     */
+    export interface AppAccessLogCloudWatchLogsConfigArgs {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.AppAccessLogCloudWatchLogsConfigStatus>;
+    }
+
+    /**
+     * Access log delivery settings.
+     */
+    export interface AppAccessLogConfigArgs {
+        /**
+         * Delivery of access logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: pulumi.Input<inputs.amplifygen3.AppAccessLogCloudWatchLogsConfigArgs | undefined>;
+        /**
+         * Delivery of access logs to Amazon S3.
+         */
+        s3Config?: pulumi.Input<inputs.amplifygen3.AppAccessLogS3ConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of access logs to Amazon S3.
+     */
+    export interface AppAccessLogS3ConfigArgs {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.AppAccessLogS3ConfigStatus>;
+    }
+
+    /**
+     * The app's backend. An empty object adds a backend with default settings. Removing it deletes the backend and its data.
+     */
+    export interface AppBackendArgs {
+        /**
+         * Where the migration files are, as a path from the root of the source.
+         */
+        migrationsDirectory?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * How the app's frontend is built.
+     */
+    export interface AppBuildConfigArgs {
+        /**
+         * The command that builds the app.
+         */
+        buildCommand: pulumi.Input<string>;
+        /**
+         * The command that installs dependencies.
+         */
+        installCommand: pulumi.Input<string>;
+        /**
+         * The directory that the build writes its output to.
+         */
+        outputDirectory: pulumi.Input<string>;
+        /**
+         * The directory, relative to the repository root, that the build runs in.
+         */
+        rootDirectory?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Delivery of database logs to CloudWatch Logs.
+     */
+    export interface AppDatabaseCloudWatchLogsConfigArgs {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.AppDatabaseCloudWatchLogsConfigStatus>;
+    }
+
+    /**
+     * Database settings for the environment's backend.
+     */
+    export interface AppDatabaseConfigArgs {
+        /**
+         * The number of days to keep database backups.
+         */
+        backupRetentionDays?: pulumi.Input<number | undefined>;
+        /**
+         * The maximum backend capacity units.
+         */
+        maxBackendCapacityUnits?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Database log delivery settings.
+     */
+    export interface AppDatabaseLogConfigArgs {
+        /**
+         * Delivery of database logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: pulumi.Input<inputs.amplifygen3.AppDatabaseCloudWatchLogsConfigArgs | undefined>;
+        /**
+         * Delivery of database logs to Amazon S3.
+         */
+        s3Config?: pulumi.Input<inputs.amplifygen3.AppDatabaseS3ConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of database logs to Amazon S3.
+     */
+    export interface AppDatabaseS3ConfigArgs {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.AppDatabaseS3ConfigStatus>;
+    }
+
+    /**
+     * How the environment alias routes traffic.
+     */
+    export interface AppEnvironmentAliasConfigArgs {
+        /**
+         * The routing mode.
+         */
+        routingMode?: pulumi.Input<enums.amplifygen3.AppEnvironmentAliasConfigRoutingMode | undefined>;
+    }
+
+    /**
+     * Backend settings for the environment.
+     */
+    export interface AppEnvironmentBackendArgs {
+        /**
+         * The authentication configuration document.
+         */
+        auth?: any | undefined;
+        /**
+         * Database settings for the environment's backend.
+         */
+        database?: pulumi.Input<inputs.amplifygen3.AppDatabaseConfigArgs | undefined>;
+        /**
+         * Database log delivery settings.
+         */
+        databaseLogConfig?: pulumi.Input<inputs.amplifygen3.AppDatabaseLogConfigArgs | undefined>;
+    }
+
+    /**
+     * The source configuration of the environment.
+     */
+    export interface AppEnvironmentSourceConfigArgs {
+        /**
+         * The Git branches the environment deploys from.
+         */
+        gitSource: pulumi.Input<inputs.amplifygen3.AppGitSourceArgs>;
+    }
+
+    /**
+     * An environment variable for one of the app's prescribed environments.
+     */
+    export interface AppEnvironmentVariableArgs {
+        /**
+         * A comment about the environment variable.
+         */
+        comment?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the environment variable.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * Where the environment variable is available.
+         */
+        scope?: pulumi.Input<enums.amplifygen3.AppEnvironmentVariableScope | undefined>;
+        /**
+         * Whether the value is plaintext or sensitive.
+         */
+        type: pulumi.Input<enums.amplifygen3.AppEnvironmentVariableType>;
+        /**
+         * The write-only value of the environment variable.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Web hosting settings for the environment.
+     */
+    export interface AppEnvironmentWebArgs {
+        /**
+         * Access log delivery settings.
+         */
+        accessLogConfig?: pulumi.Input<inputs.amplifygen3.AppAccessLogConfigArgs | undefined>;
+        /**
+         * How the environment alias routes traffic.
+         */
+        environmentAliasConfig?: pulumi.Input<inputs.amplifygen3.AppEnvironmentAliasConfigArgs | undefined>;
+        /**
+         * Skew protection settings.
+         */
+        skewProtectionConfig?: pulumi.Input<inputs.amplifygen3.AppSkewProtectionConfigArgs | undefined>;
+    }
+
+    /**
+     * A GitHub repository source.
+     */
+    export interface AppGitHubSourceArgs {
+        /**
+         * The branch that the production environment deploys. CreateApp uses it only to set the branch patterns of the production and preview environments; the app does not keep it.
+         */
+        productionBranch: pulumi.Input<string>;
+        /**
+         * The URL of the repository.
+         */
+        repositoryUrl: pulumi.Input<string>;
+    }
+
+    /**
+     * A GitLab repository source.
+     */
+    export interface AppGitLabSourceArgs {
+        /**
+         * The owner of the repository.
+         */
+        owner: pulumi.Input<string>;
+        /**
+         * The branch that the production environment deploys. CreateApp uses it only to set the branch patterns of the production and preview environments; the app does not keep it.
+         */
+        productionBranch: pulumi.Input<string>;
+        /**
+         * The URL of the repository.
+         */
+        repositoryUrl: pulumi.Input<string>;
+    }
+
+    /**
+     * The Git branches the environment deploys from.
+     */
+    export interface AppGitSourceArgs {
+        /**
+         * Patterns of the branches that the environment deploys.
+         */
+        branchMatchPatterns: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * The Git events that start a deployment.
+         */
+        deploymentTriggerEvents?: pulumi.Input<pulumi.Input<enums.amplifygen3.AppGitSourceDeploymentTriggerEventsItem>[] | undefined>;
+    }
+
+    /**
+     * How deployments roll out to the environment.
+     */
+    export interface AppGradualRolloutConfigArgs {
+        /**
+         * A preset gradual rollout strategy.
+         */
+        presetConfig: pulumi.Input<inputs.amplifygen3.AppPresetConfigArgs>;
+    }
+
+    /**
+     * The network connectors that the environment's build and runtime compute use.
+     */
+    export interface AppNetworkConfigArgs {
+        /**
+         * The ARN of the network connector that builds use.
+         */
+        buildNetworkConnectorArn?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the network connector that runtime compute uses.
+         */
+        computeNetworkConnectorArn?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Configuration of one of the two environments that every app has.
+     */
+    export interface AppPrescribedEnvironmentArgs {
+        /**
+         * Backend settings for the environment.
+         */
+        backend?: pulumi.Input<inputs.amplifygen3.AppEnvironmentBackendArgs | undefined>;
+        /**
+         * When the environment was created.
+         */
+        createdAt?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the environment.
+         */
+        environmentArn?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the environment.
+         */
+        environmentName?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the IAM role that the environment's compute assumes.
+         */
+        environmentRoleArn: pulumi.Input<string>;
+        /**
+         * SCOPED limits the role with session policies; FULL assumes it with its full permissions.
+         */
+        environmentRolePermissionMode?: pulumi.Input<enums.amplifygen3.AppPrescribedEnvironmentEnvironmentRolePermissionMode | undefined>;
+        /**
+         * Environment variables for the environment. Changes take effect on the next deployment.
+         */
+        environmentVariables?: pulumi.Input<pulumi.Input<inputs.amplifygen3.AppEnvironmentVariableArgs>[] | undefined>;
+        /**
+         * How deployments roll out to the environment.
+         */
+        gradualRolloutConfig?: pulumi.Input<inputs.amplifygen3.AppGradualRolloutConfigArgs | undefined>;
+        /**
+         * The network connectors that the environment's build and runtime compute use.
+         */
+        networkConfig?: pulumi.Input<inputs.amplifygen3.AppNetworkConfigArgs | undefined>;
+        /**
+         * The source configuration of the environment.
+         */
+        sourceConfig?: pulumi.Input<inputs.amplifygen3.AppEnvironmentSourceConfigArgs | undefined>;
+        /**
+         * WAF log delivery settings.
+         */
+        wafLogConfigs?: pulumi.Input<pulumi.Input<inputs.amplifygen3.AppWafLogConfigArgs>[] | undefined>;
+        /**
+         * Web hosting settings for the environment.
+         */
+        web?: pulumi.Input<inputs.amplifygen3.AppEnvironmentWebArgs | undefined>;
+    }
+
+    /**
+     * A preset gradual rollout strategy.
+     */
+    export interface AppPresetConfigArgs {
+        /**
+         * The rollout preset.
+         */
+        preset: pulumi.Input<enums.amplifygen3.AppPresetConfigPreset>;
+    }
+
+    /**
+     * Skew protection settings.
+     */
+    export interface AppSkewProtectionConfigArgs {
+        /**
+         * The maximum age of the skew protection cookie, in seconds.
+         */
+        cookieMaxAgeSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * Whether skew protection is enabled.
+         */
+        status?: pulumi.Input<enums.amplifygen3.AppSkewProtectionConfigStatus | undefined>;
+    }
+
+    /**
+     * The Git repository the app builds from. Specify exactly one source.
+     */
+    export interface AppSourceConfigArgs {
+        /**
+         * A GitHub repository source.
+         */
+        gitHubSource?: pulumi.Input<inputs.amplifygen3.AppGitHubSourceArgs | undefined>;
+        /**
+         * A GitLab repository source.
+         */
+        gitLabSource?: pulumi.Input<inputs.amplifygen3.AppGitLabSourceArgs | undefined>;
+    }
+
+    /**
+     * Delivery of WAF logs to CloudWatch Logs.
+     */
+    export interface AppWafCloudWatchLogsConfigArgs {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Which requests to log.
+         */
+        scope?: pulumi.Input<enums.amplifygen3.AppWafCloudWatchLogsConfigScope | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.AppWafCloudWatchLogsConfigStatus>;
+    }
+
+    /**
+     * WAF log delivery settings.
+     */
+    export interface AppWafLogConfigArgs {
+        /**
+         * Delivery of WAF logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: pulumi.Input<inputs.amplifygen3.AppWafCloudWatchLogsConfigArgs | undefined>;
+        /**
+         * Delivery of WAF logs to Amazon S3.
+         */
+        s3Config?: pulumi.Input<inputs.amplifygen3.AppWafS3ConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of WAF logs to Amazon S3.
+     */
+    export interface AppWafS3ConfigArgs {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Which requests to log.
+         */
+        scope?: pulumi.Input<enums.amplifygen3.AppWafS3ConfigScope | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.AppWafS3ConfigStatus>;
+    }
+
+    /**
+     * Web hosting settings for the app.
+     */
+    export interface AppWebArgs {
+        /**
+         * How the app's frontend is built.
+         */
+        buildConfig?: pulumi.Input<inputs.amplifygen3.AppBuildConfigArgs | undefined>;
+    }
+
+    /**
+     * Routes the domain to an alias of an environment.
+     */
+    export interface DomainAssociationAliasRoutingArgs {
+        /**
+         * The ARN of the alias.
+         */
+        aliasArn: pulumi.Input<string>;
+    }
+
+    /**
+     * Redirects requests for the domain to a URL.
+     */
+    export interface DomainAssociationRedirectRoutingArgs {
+        /**
+         * The HTTP status code of the redirect.
+         */
+        statusCode: pulumi.Input<enums.amplifygen3.DomainAssociationRedirectRoutingStatusCode>;
+        /**
+         * The URL to redirect to.
+         */
+        targetUrl: pulumi.Input<string>;
+    }
+
+    /**
+     * Where requests for the domain go. Specify exactly one of Alias and Redirect.
+     */
+    export interface DomainAssociationRoutingArgs {
+        /**
+         * Routes the domain to an alias of an environment.
+         */
+        alias?: pulumi.Input<inputs.amplifygen3.DomainAssociationAliasRoutingArgs | undefined>;
+        /**
+         * Redirects requests for the domain to a URL.
+         */
+        redirect?: pulumi.Input<inputs.amplifygen3.DomainAssociationRedirectRoutingArgs | undefined>;
+    }
+
+    /**
+     * Delivery of access logs to CloudWatch Logs.
+     */
+    export interface EnvironmentAccessLogCloudWatchLogsConfigArgs {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.EnvironmentAccessLogCloudWatchLogsConfigStatus>;
+    }
+
+    /**
+     * Access log delivery settings.
+     */
+    export interface EnvironmentAccessLogConfigArgs {
+        /**
+         * Delivery of access logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentAccessLogCloudWatchLogsConfigArgs | undefined>;
+        /**
+         * Delivery of access logs to Amazon S3.
+         */
+        s3Config?: pulumi.Input<inputs.amplifygen3.EnvironmentAccessLogS3ConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of access logs to Amazon S3.
+     */
+    export interface EnvironmentAccessLogS3ConfigArgs {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.EnvironmentAccessLogS3ConfigStatus>;
+    }
+
+    /**
+     * How the environment alias routes traffic.
+     */
+    export interface EnvironmentAliasConfigArgs {
+        /**
+         * The routing mode.
+         */
+        routingMode?: pulumi.Input<enums.amplifygen3.EnvironmentAliasConfigRoutingMode | undefined>;
+    }
+
+    /**
+     * Backend settings for the environment.
+     */
+    export interface EnvironmentBackendArgs {
+        /**
+         * The authentication configuration document.
+         */
+        auth?: any | undefined;
+        /**
+         * Database settings for the environment's backend.
+         */
+        database?: pulumi.Input<inputs.amplifygen3.EnvironmentDatabaseConfigArgs | undefined>;
+        /**
+         * Database log delivery settings.
+         */
+        databaseLogConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentDatabaseLogConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of database logs to CloudWatch Logs.
+     */
+    export interface EnvironmentDatabaseCloudWatchLogsConfigArgs {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.EnvironmentDatabaseCloudWatchLogsConfigStatus>;
+    }
+
+    /**
+     * Database settings for the environment's backend.
+     */
+    export interface EnvironmentDatabaseConfigArgs {
+        /**
+         * The number of days to keep database backups.
+         */
+        backupRetentionDays?: pulumi.Input<number | undefined>;
+        /**
+         * The maximum backend capacity units.
+         */
+        maxBackendCapacityUnits?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Database log delivery settings.
+     */
+    export interface EnvironmentDatabaseLogConfigArgs {
+        /**
+         * Delivery of database logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentDatabaseCloudWatchLogsConfigArgs | undefined>;
+        /**
+         * Delivery of database logs to Amazon S3.
+         */
+        s3Config?: pulumi.Input<inputs.amplifygen3.EnvironmentDatabaseS3ConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of database logs to Amazon S3.
+     */
+    export interface EnvironmentDatabaseS3ConfigArgs {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.EnvironmentDatabaseS3ConfigStatus>;
+    }
+
+    /**
+     * The Git branches the environment deploys from.
+     */
+    export interface EnvironmentGitSourceArgs {
+        /**
+         * Patterns of the branches that the environment deploys.
+         */
+        branchMatchPatterns: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * The Git events that start a deployment.
+         */
+        deploymentTriggerEvents?: pulumi.Input<pulumi.Input<enums.amplifygen3.EnvironmentGitSourceDeploymentTriggerEventsItem>[] | undefined>;
+    }
+
+    /**
+     * How deployments roll out to the environment.
+     */
+    export interface EnvironmentGradualRolloutConfigArgs {
+        /**
+         * A preset gradual rollout strategy.
+         */
+        presetConfig: pulumi.Input<inputs.amplifygen3.EnvironmentPresetConfigArgs>;
+    }
+
+    /**
+     * The network connectors that the environment's build and runtime compute use.
+     */
+    export interface EnvironmentNetworkConfigArgs {
+        /**
+         * The ARN of the network connector that builds use.
+         */
+        buildNetworkConnectorArn?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the network connector that runtime compute uses.
+         */
+        computeNetworkConnectorArn?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * A preset gradual rollout strategy.
+     */
+    export interface EnvironmentPresetConfigArgs {
+        /**
+         * The rollout preset.
+         */
+        preset: pulumi.Input<enums.amplifygen3.EnvironmentPresetConfigPreset>;
+    }
+
+    /**
+     * Skew protection settings.
+     */
+    export interface EnvironmentSkewProtectionConfigArgs {
+        /**
+         * The maximum age of the skew protection cookie, in seconds.
+         */
+        cookieMaxAgeSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * Whether skew protection is enabled.
+         */
+        status?: pulumi.Input<enums.amplifygen3.EnvironmentSkewProtectionConfigStatus | undefined>;
+    }
+
+    /**
+     * The source configuration of the environment.
+     */
+    export interface EnvironmentSourceConfigArgs {
+        /**
+         * The Git branches the environment deploys from.
+         */
+        gitSource: pulumi.Input<inputs.amplifygen3.EnvironmentGitSourceArgs>;
+    }
+
+    /**
+     * An environment variable for the environment.
+     */
+    export interface EnvironmentVariableArgs {
+        /**
+         * A comment about the environment variable.
+         */
+        comment?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the environment variable.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * Where the environment variable is available.
+         */
+        scope?: pulumi.Input<enums.amplifygen3.EnvironmentVariableScope | undefined>;
+        /**
+         * Whether the value is plaintext or sensitive.
+         */
+        type: pulumi.Input<enums.amplifygen3.EnvironmentVariableType>;
+        /**
+         * The write-only value of the environment variable.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Delivery of WAF logs to CloudWatch Logs.
+     */
+    export interface EnvironmentWafCloudWatchLogsConfigArgs {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Which requests to log.
+         */
+        scope?: pulumi.Input<enums.amplifygen3.EnvironmentWafCloudWatchLogsConfigScope | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.EnvironmentWafCloudWatchLogsConfigStatus>;
+    }
+
+    /**
+     * WAF log delivery settings.
+     */
+    export interface EnvironmentWafLogConfigArgs {
+        /**
+         * Delivery of WAF logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentWafCloudWatchLogsConfigArgs | undefined>;
+        /**
+         * Delivery of WAF logs to Amazon S3.
+         */
+        s3Config?: pulumi.Input<inputs.amplifygen3.EnvironmentWafS3ConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of WAF logs to Amazon S3.
+     */
+    export interface EnvironmentWafS3ConfigArgs {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Which requests to log.
+         */
+        scope?: pulumi.Input<enums.amplifygen3.EnvironmentWafS3ConfigScope | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.EnvironmentWafS3ConfigStatus>;
+    }
+
+    /**
+     * Web hosting settings for the environment.
+     */
+    export interface EnvironmentWebArgs {
+        /**
+         * Access log delivery settings.
+         */
+        accessLogConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentAccessLogConfigArgs | undefined>;
+        /**
+         * How the environment alias routes traffic.
+         */
+        environmentAliasConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentAliasConfigArgs | undefined>;
+        /**
+         * Skew protection settings.
+         */
+        skewProtectionConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentSkewProtectionConfigArgs | undefined>;
+    }
+
+    /**
+     * An Amazon Bedrock model integration.
+     */
+    export interface IntegrationConfigurationBedrockConfigurationArgs {
+        /**
+         * The ID of the foundation model or system-defined inference profile.
+         */
+        modelId?: pulumi.Input<string | undefined>;
+        /**
+         * The Region that apps invoke Amazon Bedrock in.
+         */
+        regionName: pulumi.Input<string>;
+    }
+
+    /**
+     * A custom resource integration.
+     */
+    export interface IntegrationConfigurationCustomConfigurationArgs {
+        /**
+         * The ARN of the custom resource, when the target is ARN-addressable.
+         */
+        resourceArn?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * An Amazon Aurora DSQL cluster integration.
+     */
+    export interface IntegrationConfigurationDsqlConfigurationArgs {
+        /**
+         * The ARN of the Aurora DSQL cluster.
+         */
+        clusterArn: pulumi.Input<string>;
+        /**
+         * The database user that apps connect as.
+         */
+        databaseUser: pulumi.Input<string>;
+    }
+
+    /**
+     * An environment variable the integration provides to connected apps. For a custom integration, the customer defines each variable with Value and Type. For other integration types, the type provides the variables, and an entry can only rename one with KeyOverride.
+     */
+    export interface IntegrationConfigurationEnvironmentVariableArgs {
+        /**
+         * The name of a variable the integration type provides.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * The name that connected apps see the variable as, in place of Key. Must differ from Key. Required for integration types other than custom.
+         */
+        keyOverride?: pulumi.Input<string | undefined>;
+        /**
+         * Whether a custom integration's variable value is plaintext or sensitive. Required for custom integrations and can't be changed for an existing Key. Not allowed for other integration types.
+         */
+        type?: pulumi.Input<enums.amplifygen3.IntegrationConfigurationEnvironmentVariableType | undefined>;
+        /**
+         * The value of a custom integration's variable. Write-only. CloudFormation can't detect drift on it. Not allowed for other integration types.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The resource the integration targets. Specify exactly one member, matching IntegrationTypeId.
+     */
+    export interface IntegrationConfigurationResourceConfigurationArgs {
+        /**
+         * An Amazon Bedrock model. Use with integration type aws:bedrock:model.
+         */
+        bedrock?: pulumi.Input<inputs.amplifygen3.IntegrationConfigurationBedrockConfigurationArgs | undefined>;
+        /**
+         * A custom resource. Use with integration type custom.
+         */
+        custom?: pulumi.Input<inputs.amplifygen3.IntegrationConfigurationCustomConfigurationArgs | undefined>;
+        /**
+         * An Aurora DSQL cluster. Use with integration type aws:dsql:cluster.
+         */
+        dsql?: pulumi.Input<inputs.amplifygen3.IntegrationConfigurationDsqlConfigurationArgs | undefined>;
+        /**
+         * An Amazon S3 bucket. Use with integration type aws:s3:bucket.
+         */
+        s3?: pulumi.Input<inputs.amplifygen3.IntegrationConfigurationS3ConfigurationArgs | undefined>;
+    }
+
+    /**
+     * An Amazon S3 bucket integration.
+     */
+    export interface IntegrationConfigurationS3ConfigurationArgs {
+        /**
+         * The ARN of the Amazon S3 bucket.
+         */
+        bucketArn: pulumi.Input<string>;
+    }
+
+}
+
 export namespace amplifyuibuilder {
     export interface ComponentActionParametersArgs {
         /**
@@ -8864,6 +9771,31 @@ export namespace arczonalshift {
          */
         outcomeAlarms: pulumi.Input<pulumi.Input<inputs.arczonalshift.ZonalAutoshiftConfigurationControlConditionArgs>[]>;
     }
+}
+
+export namespace assurance {
+    /**
+     * Identity store configuration for the environment. AWS Assurance creates and manages the IAM Identity Center application on the customer's behalf.
+     */
+    export interface EnvironmentIdentityStoreArgs {
+        /**
+         * ARN of the IAM Identity Center application created and managed by AWS Assurance.
+         */
+        applicationArn?: pulumi.Input<string | undefined>;
+        /**
+         * IAM role assumed via Trusted Identity Propagation to vend credentials for Identity Center users.
+         */
+        identityCenterRole: pulumi.Input<string>;
+        /**
+         * ARN of the customer's IAM Identity Center instance.
+         */
+        instanceArn: pulumi.Input<string>;
+        /**
+         * Region of the IAM Identity Center instance.
+         */
+        region?: pulumi.Input<string | undefined>;
+    }
+
 }
 
 export namespace athena {
@@ -20041,7 +20973,10 @@ export namespace bedrockagentcore {
     }
 
     export interface PaymentConnectorCredentialsProviderConfigurationArgs {
+        amazonPay?: pulumi.Input<inputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfigurationArgs | undefined>;
         coinbaseCdp?: pulumi.Input<inputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfigurationArgs | undefined>;
+        payPal?: pulumi.Input<inputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfigurationArgs | undefined>;
+        stripe?: pulumi.Input<inputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfigurationArgs | undefined>;
         stripePrivy?: pulumi.Input<inputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfigurationArgs | undefined>;
     }
 
@@ -20050,6 +20985,28 @@ export namespace bedrockagentcore {
          * The ARN of the payment credential provider
          */
         credentialProviderArn: pulumi.Input<string>;
+    }
+
+    /**
+     * Amazon Pay configuration with merchant identifiers and a delegated authorization token
+     */
+    export interface PaymentCredentialProviderAmazonPayConfigurationInputArgs {
+        amazonPayRegion: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderAmazonPayRegionType>;
+        /**
+         * The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+         */
+        authorizationToken?: pulumi.Input<string | undefined>;
+        authorizationTokenConfig?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderSecretReferenceArgs | undefined>;
+        authorizationTokenSource?: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType | undefined>;
+        environment: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderAmazonPayEnvironmentType>;
+        /**
+         * The Amazon Pay merchant (seller) ID
+         */
+        merchantId: pulumi.Input<string>;
+        /**
+         * The Amazon Pay store (client) ID
+         */
+        storeId: pulumi.Input<string>;
     }
 
     /**
@@ -20075,10 +21032,30 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * PayPal configuration with REST app credentials
+     */
+    export interface PaymentCredentialProviderPayPalConfigurationInputArgs {
+        /**
+         * The PayPal REST app client ID
+         */
+        clientId: pulumi.Input<string>;
+        /**
+         * The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+         */
+        clientSecret?: pulumi.Input<string | undefined>;
+        clientSecretConfig?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderSecretReferenceArgs | undefined>;
+        clientSecretSource?: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType | undefined>;
+        environment: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderPayPalEnvironmentType>;
+    }
+
+    /**
      * Provider configuration input containing secrets for creation/update
      */
     export interface PaymentCredentialProviderPaymentProviderConfigurationInputArgs {
+        amazonPayConfiguration?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderAmazonPayConfigurationInputArgs | undefined>;
         coinbaseCdpConfiguration?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderCoinbaseCdpConfigurationInputArgs | undefined>;
+        payPalConfiguration?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderPayPalConfigurationInputArgs | undefined>;
+        stripeConfiguration?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderStripeConfigurationInputArgs | undefined>;
         stripePrivyConfiguration?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderStripePrivyConfigurationInputArgs | undefined>;
     }
 
@@ -20094,6 +21071,22 @@ export namespace bedrockagentcore {
          * The ID or ARN of the secret in AWS Secrets Manager
          */
         secretId: pulumi.Input<string>;
+    }
+
+    /**
+     * Stripe configuration with a restricted key, supplied inline (MANAGED) or as a Secrets Manager reference (EXTERNAL)
+     */
+    export interface PaymentCredentialProviderStripeConfigurationInputArgs {
+        /**
+         * The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+         */
+        publishableKey?: pulumi.Input<string | undefined>;
+        /**
+         * The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+         */
+        restrictedKey?: pulumi.Input<string | undefined>;
+        restrictedKeyConfig?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderSecretReferenceArgs | undefined>;
+        restrictedKeySource?: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType | undefined>;
     }
 
     /**
@@ -22775,6 +23768,176 @@ export namespace cloud9 {
         repositoryUrl: pulumi.Input<string>;
     }
 
+}
+
+export namespace cloudextensions {
+    /**
+     * Defaults for the entries in this profile. An entry inherits each default it does not set.
+     */
+    export interface ExtensionDefaultsPropertiesArgs {
+        /**
+         * The IAM role an extension assumes when calling AWS services.
+         */
+        executionRole?: pulumi.Input<string | undefined>;
+        /**
+         * Defaults for the interfaces of the profile's entries, by interface type.
+         */
+        interfaceDefaults?: pulumi.Input<inputs.cloudextensions.ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesArgs | undefined>;
+    }
+
+    /**
+     * Defaults for the interfaces of the profile's entries, by interface type.
+     */
+    export interface ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesArgs {
+        /**
+         * Defaults for HTTP interfaces.
+         */
+        http?: pulumi.Input<inputs.cloudextensions.ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesHttpPropertiesArgs | undefined>;
+    }
+
+    /**
+     * Defaults for HTTP interfaces.
+     */
+    export interface ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesHttpPropertiesArgs {
+        /**
+         * How clients authenticate to HTTP interfaces. When omitted, clients sign with the runtime's AWS credentials (RuntimeCredentials).
+         */
+        authentication?: pulumi.Input<inputs.cloudextensions.ProfileAuthenticationArgs | undefined>;
+    }
+
+    /**
+     * Controls how clients identify themselves when interacting with an extension interface. Exactly one member is set.
+     */
+    export interface ProfileAuthenticationArgs {
+        /**
+         * Clients sign their requests with SigV4 using a key the service issues for the interface.
+         */
+        extensionKey?: pulumi.Input<inputs.cloudextensions.ProfileAuthenticationExtensionKeyPropertiesArgs | undefined>;
+        /**
+         * Whether clients may interact with the extension interface without authenticating.
+         */
+        none?: pulumi.Input<boolean | undefined>;
+        /**
+         * Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
+         */
+        runtimeCredentials?: any | undefined;
+    }
+
+    /**
+     * Clients sign their requests with SigV4 using a key the service issues for the interface.
+     */
+    export interface ProfileAuthenticationExtensionKeyPropertiesArgs {
+        /**
+         * The service-generated access key id.
+         */
+        accessKeyId?: pulumi.Input<string | undefined>;
+        /**
+         * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+         */
+        secretKey?: pulumi.Input<inputs.cloudextensions.ProfileAuthenticationExtensionKeyPropertiesSecretKeyPropertiesArgs | undefined>;
+    }
+
+    /**
+     * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+     */
+    export interface ProfileAuthenticationExtensionKeyPropertiesSecretKeyPropertiesArgs {
+        /**
+         * The secret key value supplied inline.
+         */
+        literal?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of a Secrets Manager secret holding the secret key.
+         */
+        reference?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Controls how clients identify themselves when interacting with an extension interface. Exactly one member is set.
+     */
+    export interface ProfileEntryAuthenticationArgs {
+        /**
+         * Clients sign their requests with SigV4 using a key the service issues for the interface.
+         */
+        extensionKey?: pulumi.Input<inputs.cloudextensions.ProfileEntryAuthenticationExtensionKeyPropertiesArgs | undefined>;
+        /**
+         * Whether clients may interact with the extension interface without authenticating.
+         */
+        none?: pulumi.Input<boolean | undefined>;
+        /**
+         * Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
+         */
+        runtimeCredentials?: any | undefined;
+    }
+
+    /**
+     * Clients sign their requests with SigV4 using a key the service issues for the interface.
+     */
+    export interface ProfileEntryAuthenticationExtensionKeyPropertiesArgs {
+        /**
+         * The service-generated access key id.
+         */
+        accessKeyId?: pulumi.Input<string | undefined>;
+        /**
+         * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+         */
+        secretKey?: pulumi.Input<inputs.cloudextensions.ProfileEntryAuthenticationExtensionKeyPropertiesSecretKeyPropertiesArgs | undefined>;
+    }
+
+    /**
+     * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+     */
+    export interface ProfileEntryAuthenticationExtensionKeyPropertiesSecretKeyPropertiesArgs {
+        /**
+         * The secret key value supplied inline.
+         */
+        literal?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of a Secrets Manager secret holding the secret key.
+         */
+        reference?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Options for one interface the extension declares.
+     */
+    export interface ProfileEntryInterfaceArgs {
+        /**
+         * Options for an HTTP interface.
+         */
+        http: pulumi.Input<inputs.cloudextensions.ProfileEntryInterfaceHttpPropertiesArgs>;
+        /**
+         * The id of an interface the extension declares.
+         */
+        interfaceId: pulumi.Input<string>;
+    }
+
+    /**
+     * Options for an HTTP interface.
+     */
+    export interface ProfileEntryInterfaceHttpPropertiesArgs {
+        /**
+         * How clients authenticate to the interface. When omitted, the interface uses the profile default.
+         */
+        authentication?: pulumi.Input<inputs.cloudextensions.ProfileEntryAuthenticationArgs | undefined>;
+        /**
+         * The base path the service serves the interface under, one path segment without a slash.
+         */
+        basePath?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Controls which extension version this entry tracks and how it adopts new releases.
+     */
+    export interface VersionPolicyPropertiesArgs {
+        /**
+         * The update strategy to use when a new extension version is available.
+         */
+        updateStrategy?: pulumi.Input<enums.cloudextensions.ProfileEntryVersionPolicyPropertiesUpdateStrategy | undefined>;
+        /**
+         * An optional version selector that constrains which extension versions are eligible.
+         */
+        versionSelector?: pulumi.Input<string | undefined>;
+    }
 }
 
 export namespace cloudformation {
@@ -26175,6 +27338,92 @@ export namespace cloudwatch {
      */
     export interface DomainIdentityProviderConfigurationArgs {
         identityCenterConfiguration?: pulumi.Input<inputs.cloudwatch.DomainIdentityCenterConfigurationArgs | undefined>;
+    }
+
+    /**
+     * An AgentCore Runtime target. Each run specifies one of its endpoints.
+     */
+    export interface ExperimentAgentCoreRuntimeDefinitionArgs {
+        /**
+         * The ARN of the AgentCore Runtime.
+         */
+        runtimeArn: pulumi.Input<string>;
+    }
+
+    /**
+     * The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+     */
+    export interface ExperimentConfigArgs {
+        dataset: pulumi.Input<inputs.cloudwatch.ExperimentDatasetExperimentConfigArgs>;
+    }
+
+    /**
+     * Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+     */
+    export interface ExperimentCustomDefinitionArgs {
+    }
+
+    /**
+     * Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+     */
+    export interface ExperimentDatasetExperimentConfigArgs {
+        /**
+         * Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+         */
+        collectTraceStats?: pulumi.Input<boolean | undefined>;
+        /**
+         * The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+         */
+        executionRoleArn: pulumi.Input<string>;
+        /**
+         * The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+         */
+        resultsLogGroup: pulumi.Input<string>;
+        /**
+         * The log groups that contain the target's spans, if they are not in aws/spans.
+         */
+        traceLogGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * A service target reached over HTTPS.
+     */
+    export interface ExperimentHttpsEndpointDefinitionArgs {
+        /**
+         * The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+         */
+        baseUrl: pulumi.Input<string>;
+    }
+
+    /**
+     * The target that an experiment tests. Each run specifies the version of the target it tests.
+     */
+    export interface ExperimentTargetArgs {
+        /**
+         * The kind of target and its identity. Cannot be changed after the experiment is created.
+         */
+        definition: pulumi.Input<inputs.cloudwatch.ExperimentTargetDefinitionArgs>;
+        /**
+         * The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+         */
+        environment: pulumi.Input<string>;
+        /**
+         * A display name for the target.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+         */
+        serviceName: pulumi.Input<string>;
+    }
+
+    /**
+     * The kind of target, with its identity. Set exactly one member.
+     */
+    export interface ExperimentTargetDefinitionArgs {
+        agentCoreRuntime?: pulumi.Input<inputs.cloudwatch.ExperimentAgentCoreRuntimeDefinitionArgs | undefined>;
+        custom?: pulumi.Input<inputs.cloudwatch.ExperimentCustomDefinitionArgs | undefined>;
+        httpsEndpoint?: pulumi.Input<inputs.cloudwatch.ExperimentHttpsEndpointDefinitionArgs | undefined>;
     }
 
     /**
@@ -123751,6 +125000,67 @@ export namespace redshift {
 }
 
 export namespace redshiftserverless {
+    export interface ExpressConfigurationConfigParameterArgs {
+        parameterKey?: pulumi.Input<string | undefined>;
+        parameterValue?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
+     */
+    export interface LoggingConfigurationPropertiesArgs {
+        /**
+         * The destination type for log publishing.
+         */
+        logDestinationType?: pulumi.Input<enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType | undefined>;
+        /**
+         * The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+         */
+        logExports?: pulumi.Input<pulumi.Input<enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem>[] | undefined>;
+        /**
+         * Whether to enable or disable S3 Tables log publishing.
+         */
+        s3TableAction?: pulumi.Input<enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesS3TableAction | undefined>;
+        /**
+         * The scope for S3 Tables publishing.
+         */
+        s3TableGranularity?: pulumi.Input<enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity | undefined>;
+        /**
+         * The KMS key used to encrypt the published S3 Tables.
+         */
+        s3TableKmsKeyId?: pulumi.Input<string | undefined>;
+        /**
+         * The system tables (or "all") to publish to S3 Tables.
+         */
+        s3TableNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The current state of S3 Tables log publishing.
+         */
+        s3TablePublishStatus?: pulumi.Input<inputs.redshiftserverless.LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs | undefined>;
+    }
+
+    /**
+     * The current state of S3 Tables log publishing.
+     */
+    export interface LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs {
+        /**
+         * True when enrolled in every current and future system table rather than an explicit list.
+         */
+        enabledAll?: pulumi.Input<boolean | undefined>;
+        /**
+         * Map of system table name to the last ingestion time (ISO-8601).
+         */
+        lastIngestionTimes?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * The identifier of the namespace in the S3 table bucket that holds the published tables.
+         */
+        s3TableNamespace?: pulumi.Input<string | undefined>;
+        /**
+         * The system tables currently being published.
+         */
+        s3Tables?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
     export interface NamespaceSnapshotCopyConfigurationArgs {
         /**
          * The ID of the KMS key to use to encrypt your snapshots in the destination AWS Region .
@@ -125855,11 +127165,11 @@ export namespace rum {
 export namespace s3 {
     export interface AccessGrantGranteeArgs {
         /**
-         * The unique identifier of the Grantee
+         * The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
          */
         granteeIdentifier: pulumi.Input<string>;
         /**
-         * Configures the transfer acceleration state for an Amazon S3 bucket.
+         * The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
          */
         granteeType: pulumi.Input<enums.s3.AccessGrantGranteeGranteeType>;
     }
@@ -128162,6 +129472,101 @@ export namespace s3outposts {
 }
 
 export namespace s3tables {
+    /**
+     * Specifies the AWS Organization for an organization-level Storage Lens configuration.
+     */
+    export interface StorageLensAwsOrgArgs {
+        /**
+         * The ARN of the AWS Organization.
+         */
+        arn: pulumi.Input<string>;
+    }
+
+    /**
+     * Specifies whether Storage Lens metrics are published to CloudWatch.
+     */
+    export interface StorageLensCloudWatchMetricsArgs {
+        /**
+         * Indicates whether CloudWatch publishing is enabled.
+         */
+        isEnabled: pulumi.Input<boolean>;
+    }
+
+    /**
+     * Specifies where Storage Lens metrics are exported.
+     */
+    export interface StorageLensDataExportArgs {
+        cloudWatchMetrics?: pulumi.Input<inputs.s3tables.StorageLensCloudWatchMetricsArgs | undefined>;
+        s3BucketDestination?: pulumi.Input<inputs.s3tables.StorageLensS3BucketDestinationArgs | undefined>;
+        storageLensTableDestination?: pulumi.Input<inputs.s3tables.StorageLensTableDestinationArgs | undefined>;
+    }
+
+    /**
+     * Specifies encryption settings for an export destination
+     */
+    export interface StorageLensEncryptionConfigurationArgs {
+        /**
+         * ARN of the KMS key to use for encryption
+         */
+        kmsKeyArn?: pulumi.Input<string | undefined>;
+        /**
+         * Server-side encryption algorithm
+         */
+        sseAlgorithm: pulumi.Input<enums.s3tables.StorageLensEncryptionConfigurationSseAlgorithm>;
+    }
+
+    /**
+     * Specifies the general purpose S3 bucket destination for the Storage Lens metrics export.
+     */
+    export interface StorageLensS3BucketDestinationArgs {
+        /**
+         * The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration.
+         */
+        accountId: pulumi.Input<string>;
+        /**
+         * The ARN of the destination bucket.
+         */
+        arn: pulumi.Input<string>;
+        encryption?: pulumi.Input<inputs.s3tables.StorageLensEncryptionConfigurationArgs | undefined>;
+        /**
+         * The export format.
+         */
+        format: pulumi.Input<enums.s3tables.StorageLensS3BucketDestinationFormat>;
+        /**
+         * The schema version of the export file.
+         */
+        outputSchemaVersion: pulumi.Input<enums.s3tables.StorageLensS3BucketDestinationOutputSchemaVersion>;
+        /**
+         * The prefix under which the export is written.
+         */
+        prefix?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Specifies a set of table buckets and regions that scope the Storage Lens configuration. Include and Exclude cannot both be set.
+     */
+    export interface StorageLensScopeArgs {
+        /**
+         * The list of AWS Regions.
+         */
+        regions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The list of table bucket ARNs.
+         */
+        tableBuckets?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * Specifies whether Storage Lens metrics are exported to S3 Tables in the account.
+     */
+    export interface StorageLensTableDestinationArgs {
+        encryption?: pulumi.Input<inputs.s3tables.StorageLensEncryptionConfigurationArgs | undefined>;
+        /**
+         * Indicates whether the S3 Tables export is enabled.
+         */
+        isEnabled: pulumi.Input<boolean>;
+    }
+
     /**
      * Specifies encryption settings for the table bucket
      */

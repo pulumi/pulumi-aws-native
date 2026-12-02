@@ -5591,6 +5591,792 @@ type DomainTag struct {
 	Value string `pulumi:"value"`
 }
 
+// An AgentCore Runtime target. Each run specifies one of its endpoints.
+type ExperimentAgentCoreRuntimeDefinition struct {
+	// The ARN of the AgentCore Runtime.
+	RuntimeArn string `pulumi:"runtimeArn"`
+}
+
+// ExperimentAgentCoreRuntimeDefinitionInput is an input type that accepts ExperimentAgentCoreRuntimeDefinitionArgs and ExperimentAgentCoreRuntimeDefinitionOutput values.
+// You can construct a concrete instance of `ExperimentAgentCoreRuntimeDefinitionInput` via:
+//
+//	ExperimentAgentCoreRuntimeDefinitionArgs{...}
+type ExperimentAgentCoreRuntimeDefinitionInput interface {
+	pulumi.Input
+
+	ToExperimentAgentCoreRuntimeDefinitionOutput() ExperimentAgentCoreRuntimeDefinitionOutput
+	ToExperimentAgentCoreRuntimeDefinitionOutputWithContext(context.Context) ExperimentAgentCoreRuntimeDefinitionOutput
+}
+
+// An AgentCore Runtime target. Each run specifies one of its endpoints.
+type ExperimentAgentCoreRuntimeDefinitionArgs struct {
+	// The ARN of the AgentCore Runtime.
+	RuntimeArn pulumi.StringInput `pulumi:"runtimeArn"`
+}
+
+func (ExperimentAgentCoreRuntimeDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentAgentCoreRuntimeDefinition)(nil)).Elem()
+}
+
+func (i ExperimentAgentCoreRuntimeDefinitionArgs) ToExperimentAgentCoreRuntimeDefinitionOutput() ExperimentAgentCoreRuntimeDefinitionOutput {
+	return i.ToExperimentAgentCoreRuntimeDefinitionOutputWithContext(context.Background())
+}
+
+func (i ExperimentAgentCoreRuntimeDefinitionArgs) ToExperimentAgentCoreRuntimeDefinitionOutputWithContext(ctx context.Context) ExperimentAgentCoreRuntimeDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentAgentCoreRuntimeDefinitionOutput)
+}
+
+func (i ExperimentAgentCoreRuntimeDefinitionArgs) ToExperimentAgentCoreRuntimeDefinitionPtrOutput() ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return i.ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i ExperimentAgentCoreRuntimeDefinitionArgs) ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(ctx context.Context) ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentAgentCoreRuntimeDefinitionOutput).ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(ctx)
+}
+
+// ExperimentAgentCoreRuntimeDefinitionPtrInput is an input type that accepts ExperimentAgentCoreRuntimeDefinitionArgs, ExperimentAgentCoreRuntimeDefinitionPtr and ExperimentAgentCoreRuntimeDefinitionPtrOutput values.
+// You can construct a concrete instance of `ExperimentAgentCoreRuntimeDefinitionPtrInput` via:
+//
+//	        ExperimentAgentCoreRuntimeDefinitionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExperimentAgentCoreRuntimeDefinitionPtrInput interface {
+	pulumi.Input
+
+	ToExperimentAgentCoreRuntimeDefinitionPtrOutput() ExperimentAgentCoreRuntimeDefinitionPtrOutput
+	ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(context.Context) ExperimentAgentCoreRuntimeDefinitionPtrOutput
+}
+
+type experimentAgentCoreRuntimeDefinitionPtrType ExperimentAgentCoreRuntimeDefinitionArgs
+
+func ExperimentAgentCoreRuntimeDefinitionPtr(v *ExperimentAgentCoreRuntimeDefinitionArgs) ExperimentAgentCoreRuntimeDefinitionPtrInput {
+	return (*experimentAgentCoreRuntimeDefinitionPtrType)(v)
+}
+
+func (*experimentAgentCoreRuntimeDefinitionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentAgentCoreRuntimeDefinition)(nil)).Elem()
+}
+
+func (i *experimentAgentCoreRuntimeDefinitionPtrType) ToExperimentAgentCoreRuntimeDefinitionPtrOutput() ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return i.ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i *experimentAgentCoreRuntimeDefinitionPtrType) ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(ctx context.Context) ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentAgentCoreRuntimeDefinitionPtrOutput)
+}
+
+// An AgentCore Runtime target. Each run specifies one of its endpoints.
+type ExperimentAgentCoreRuntimeDefinitionOutput struct{ *pulumi.OutputState }
+
+func (ExperimentAgentCoreRuntimeDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentAgentCoreRuntimeDefinition)(nil)).Elem()
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionOutput) ToExperimentAgentCoreRuntimeDefinitionOutput() ExperimentAgentCoreRuntimeDefinitionOutput {
+	return o
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionOutput) ToExperimentAgentCoreRuntimeDefinitionOutputWithContext(ctx context.Context) ExperimentAgentCoreRuntimeDefinitionOutput {
+	return o
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionOutput) ToExperimentAgentCoreRuntimeDefinitionPtrOutput() ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return o.ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionOutput) ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(ctx context.Context) ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExperimentAgentCoreRuntimeDefinition) *ExperimentAgentCoreRuntimeDefinition {
+		return &v
+	}).(ExperimentAgentCoreRuntimeDefinitionPtrOutput)
+}
+
+// The ARN of the AgentCore Runtime.
+func (o ExperimentAgentCoreRuntimeDefinitionOutput) RuntimeArn() pulumi.StringOutput {
+	return o.ApplyT(func(v ExperimentAgentCoreRuntimeDefinition) string { return v.RuntimeArn }).(pulumi.StringOutput)
+}
+
+type ExperimentAgentCoreRuntimeDefinitionPtrOutput struct{ *pulumi.OutputState }
+
+func (ExperimentAgentCoreRuntimeDefinitionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentAgentCoreRuntimeDefinition)(nil)).Elem()
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionPtrOutput) ToExperimentAgentCoreRuntimeDefinitionPtrOutput() ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return o
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionPtrOutput) ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(ctx context.Context) ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return o
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionPtrOutput) Elem() ExperimentAgentCoreRuntimeDefinitionOutput {
+	return o.ApplyT(func(v *ExperimentAgentCoreRuntimeDefinition) ExperimentAgentCoreRuntimeDefinition {
+		if v != nil {
+			return *v
+		}
+		var ret ExperimentAgentCoreRuntimeDefinition
+		return ret
+	}).(ExperimentAgentCoreRuntimeDefinitionOutput)
+}
+
+// The ARN of the AgentCore Runtime.
+func (o ExperimentAgentCoreRuntimeDefinitionPtrOutput) RuntimeArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ExperimentAgentCoreRuntimeDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.RuntimeArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+type ExperimentConfig struct {
+	Dataset ExperimentDatasetExperimentConfig `pulumi:"dataset"`
+}
+
+// ExperimentConfigInput is an input type that accepts ExperimentConfigArgs and ExperimentConfigOutput values.
+// You can construct a concrete instance of `ExperimentConfigInput` via:
+//
+//	ExperimentConfigArgs{...}
+type ExperimentConfigInput interface {
+	pulumi.Input
+
+	ToExperimentConfigOutput() ExperimentConfigOutput
+	ToExperimentConfigOutputWithContext(context.Context) ExperimentConfigOutput
+}
+
+// The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+type ExperimentConfigArgs struct {
+	Dataset ExperimentDatasetExperimentConfigInput `pulumi:"dataset"`
+}
+
+func (ExperimentConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentConfig)(nil)).Elem()
+}
+
+func (i ExperimentConfigArgs) ToExperimentConfigOutput() ExperimentConfigOutput {
+	return i.ToExperimentConfigOutputWithContext(context.Background())
+}
+
+func (i ExperimentConfigArgs) ToExperimentConfigOutputWithContext(ctx context.Context) ExperimentConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentConfigOutput)
+}
+
+// The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+type ExperimentConfigOutput struct{ *pulumi.OutputState }
+
+func (ExperimentConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentConfig)(nil)).Elem()
+}
+
+func (o ExperimentConfigOutput) ToExperimentConfigOutput() ExperimentConfigOutput {
+	return o
+}
+
+func (o ExperimentConfigOutput) ToExperimentConfigOutputWithContext(ctx context.Context) ExperimentConfigOutput {
+	return o
+}
+
+func (o ExperimentConfigOutput) Dataset() ExperimentDatasetExperimentConfigOutput {
+	return o.ApplyT(func(v ExperimentConfig) ExperimentDatasetExperimentConfig { return v.Dataset }).(ExperimentDatasetExperimentConfigOutput)
+}
+
+type ExperimentConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (ExperimentConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentConfig)(nil)).Elem()
+}
+
+func (o ExperimentConfigPtrOutput) ToExperimentConfigPtrOutput() ExperimentConfigPtrOutput {
+	return o
+}
+
+func (o ExperimentConfigPtrOutput) ToExperimentConfigPtrOutputWithContext(ctx context.Context) ExperimentConfigPtrOutput {
+	return o
+}
+
+func (o ExperimentConfigPtrOutput) Elem() ExperimentConfigOutput {
+	return o.ApplyT(func(v *ExperimentConfig) ExperimentConfig {
+		if v != nil {
+			return *v
+		}
+		var ret ExperimentConfig
+		return ret
+	}).(ExperimentConfigOutput)
+}
+
+func (o ExperimentConfigPtrOutput) Dataset() ExperimentDatasetExperimentConfigPtrOutput {
+	return o.ApplyT(func(v *ExperimentConfig) *ExperimentDatasetExperimentConfig {
+		if v == nil {
+			return nil
+		}
+		return &v.Dataset
+	}).(ExperimentDatasetExperimentConfigPtrOutput)
+}
+
+// Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+type ExperimentCustomDefinition struct {
+}
+
+// ExperimentCustomDefinitionInput is an input type that accepts ExperimentCustomDefinitionArgs and ExperimentCustomDefinitionOutput values.
+// You can construct a concrete instance of `ExperimentCustomDefinitionInput` via:
+//
+//	ExperimentCustomDefinitionArgs{...}
+type ExperimentCustomDefinitionInput interface {
+	pulumi.Input
+
+	ToExperimentCustomDefinitionOutput() ExperimentCustomDefinitionOutput
+	ToExperimentCustomDefinitionOutputWithContext(context.Context) ExperimentCustomDefinitionOutput
+}
+
+// Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+type ExperimentCustomDefinitionArgs struct {
+}
+
+func (ExperimentCustomDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentCustomDefinition)(nil)).Elem()
+}
+
+func (i ExperimentCustomDefinitionArgs) ToExperimentCustomDefinitionOutput() ExperimentCustomDefinitionOutput {
+	return i.ToExperimentCustomDefinitionOutputWithContext(context.Background())
+}
+
+func (i ExperimentCustomDefinitionArgs) ToExperimentCustomDefinitionOutputWithContext(ctx context.Context) ExperimentCustomDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentCustomDefinitionOutput)
+}
+
+func (i ExperimentCustomDefinitionArgs) ToExperimentCustomDefinitionPtrOutput() ExperimentCustomDefinitionPtrOutput {
+	return i.ToExperimentCustomDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i ExperimentCustomDefinitionArgs) ToExperimentCustomDefinitionPtrOutputWithContext(ctx context.Context) ExperimentCustomDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentCustomDefinitionOutput).ToExperimentCustomDefinitionPtrOutputWithContext(ctx)
+}
+
+// ExperimentCustomDefinitionPtrInput is an input type that accepts ExperimentCustomDefinitionArgs, ExperimentCustomDefinitionPtr and ExperimentCustomDefinitionPtrOutput values.
+// You can construct a concrete instance of `ExperimentCustomDefinitionPtrInput` via:
+//
+//	        ExperimentCustomDefinitionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExperimentCustomDefinitionPtrInput interface {
+	pulumi.Input
+
+	ToExperimentCustomDefinitionPtrOutput() ExperimentCustomDefinitionPtrOutput
+	ToExperimentCustomDefinitionPtrOutputWithContext(context.Context) ExperimentCustomDefinitionPtrOutput
+}
+
+type experimentCustomDefinitionPtrType ExperimentCustomDefinitionArgs
+
+func ExperimentCustomDefinitionPtr(v *ExperimentCustomDefinitionArgs) ExperimentCustomDefinitionPtrInput {
+	return (*experimentCustomDefinitionPtrType)(v)
+}
+
+func (*experimentCustomDefinitionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentCustomDefinition)(nil)).Elem()
+}
+
+func (i *experimentCustomDefinitionPtrType) ToExperimentCustomDefinitionPtrOutput() ExperimentCustomDefinitionPtrOutput {
+	return i.ToExperimentCustomDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i *experimentCustomDefinitionPtrType) ToExperimentCustomDefinitionPtrOutputWithContext(ctx context.Context) ExperimentCustomDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentCustomDefinitionPtrOutput)
+}
+
+// Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+type ExperimentCustomDefinitionOutput struct{ *pulumi.OutputState }
+
+func (ExperimentCustomDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentCustomDefinition)(nil)).Elem()
+}
+
+func (o ExperimentCustomDefinitionOutput) ToExperimentCustomDefinitionOutput() ExperimentCustomDefinitionOutput {
+	return o
+}
+
+func (o ExperimentCustomDefinitionOutput) ToExperimentCustomDefinitionOutputWithContext(ctx context.Context) ExperimentCustomDefinitionOutput {
+	return o
+}
+
+func (o ExperimentCustomDefinitionOutput) ToExperimentCustomDefinitionPtrOutput() ExperimentCustomDefinitionPtrOutput {
+	return o.ToExperimentCustomDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (o ExperimentCustomDefinitionOutput) ToExperimentCustomDefinitionPtrOutputWithContext(ctx context.Context) ExperimentCustomDefinitionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExperimentCustomDefinition) *ExperimentCustomDefinition {
+		return &v
+	}).(ExperimentCustomDefinitionPtrOutput)
+}
+
+type ExperimentCustomDefinitionPtrOutput struct{ *pulumi.OutputState }
+
+func (ExperimentCustomDefinitionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentCustomDefinition)(nil)).Elem()
+}
+
+func (o ExperimentCustomDefinitionPtrOutput) ToExperimentCustomDefinitionPtrOutput() ExperimentCustomDefinitionPtrOutput {
+	return o
+}
+
+func (o ExperimentCustomDefinitionPtrOutput) ToExperimentCustomDefinitionPtrOutputWithContext(ctx context.Context) ExperimentCustomDefinitionPtrOutput {
+	return o
+}
+
+func (o ExperimentCustomDefinitionPtrOutput) Elem() ExperimentCustomDefinitionOutput {
+	return o.ApplyT(func(v *ExperimentCustomDefinition) ExperimentCustomDefinition {
+		if v != nil {
+			return *v
+		}
+		var ret ExperimentCustomDefinition
+		return ret
+	}).(ExperimentCustomDefinitionOutput)
+}
+
+// Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+type ExperimentDatasetExperimentConfig struct {
+	// Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+	CollectTraceStats *bool `pulumi:"collectTraceStats"`
+	// The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+	ExecutionRoleArn string `pulumi:"executionRoleArn"`
+	// The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+	ResultsLogGroup string `pulumi:"resultsLogGroup"`
+	// The log groups that contain the target's spans, if they are not in aws/spans.
+	TraceLogGroups []string `pulumi:"traceLogGroups"`
+}
+
+// ExperimentDatasetExperimentConfigInput is an input type that accepts ExperimentDatasetExperimentConfigArgs and ExperimentDatasetExperimentConfigOutput values.
+// You can construct a concrete instance of `ExperimentDatasetExperimentConfigInput` via:
+//
+//	ExperimentDatasetExperimentConfigArgs{...}
+type ExperimentDatasetExperimentConfigInput interface {
+	pulumi.Input
+
+	ToExperimentDatasetExperimentConfigOutput() ExperimentDatasetExperimentConfigOutput
+	ToExperimentDatasetExperimentConfigOutputWithContext(context.Context) ExperimentDatasetExperimentConfigOutput
+}
+
+// Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+type ExperimentDatasetExperimentConfigArgs struct {
+	// Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+	CollectTraceStats pulumi.BoolPtrInput `pulumi:"collectTraceStats"`
+	// The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+	ExecutionRoleArn pulumi.StringInput `pulumi:"executionRoleArn"`
+	// The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+	ResultsLogGroup pulumi.StringInput `pulumi:"resultsLogGroup"`
+	// The log groups that contain the target's spans, if they are not in aws/spans.
+	TraceLogGroups pulumi.StringArrayInput `pulumi:"traceLogGroups"`
+}
+
+func (ExperimentDatasetExperimentConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentDatasetExperimentConfig)(nil)).Elem()
+}
+
+func (i ExperimentDatasetExperimentConfigArgs) ToExperimentDatasetExperimentConfigOutput() ExperimentDatasetExperimentConfigOutput {
+	return i.ToExperimentDatasetExperimentConfigOutputWithContext(context.Background())
+}
+
+func (i ExperimentDatasetExperimentConfigArgs) ToExperimentDatasetExperimentConfigOutputWithContext(ctx context.Context) ExperimentDatasetExperimentConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentDatasetExperimentConfigOutput)
+}
+
+// Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+type ExperimentDatasetExperimentConfigOutput struct{ *pulumi.OutputState }
+
+func (ExperimentDatasetExperimentConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentDatasetExperimentConfig)(nil)).Elem()
+}
+
+func (o ExperimentDatasetExperimentConfigOutput) ToExperimentDatasetExperimentConfigOutput() ExperimentDatasetExperimentConfigOutput {
+	return o
+}
+
+func (o ExperimentDatasetExperimentConfigOutput) ToExperimentDatasetExperimentConfigOutputWithContext(ctx context.Context) ExperimentDatasetExperimentConfigOutput {
+	return o
+}
+
+// Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+func (o ExperimentDatasetExperimentConfigOutput) CollectTraceStats() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ExperimentDatasetExperimentConfig) *bool { return v.CollectTraceStats }).(pulumi.BoolPtrOutput)
+}
+
+// The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+func (o ExperimentDatasetExperimentConfigOutput) ExecutionRoleArn() pulumi.StringOutput {
+	return o.ApplyT(func(v ExperimentDatasetExperimentConfig) string { return v.ExecutionRoleArn }).(pulumi.StringOutput)
+}
+
+// The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+func (o ExperimentDatasetExperimentConfigOutput) ResultsLogGroup() pulumi.StringOutput {
+	return o.ApplyT(func(v ExperimentDatasetExperimentConfig) string { return v.ResultsLogGroup }).(pulumi.StringOutput)
+}
+
+// The log groups that contain the target's spans, if they are not in aws/spans.
+func (o ExperimentDatasetExperimentConfigOutput) TraceLogGroups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ExperimentDatasetExperimentConfig) []string { return v.TraceLogGroups }).(pulumi.StringArrayOutput)
+}
+
+type ExperimentDatasetExperimentConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (ExperimentDatasetExperimentConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentDatasetExperimentConfig)(nil)).Elem()
+}
+
+func (o ExperimentDatasetExperimentConfigPtrOutput) ToExperimentDatasetExperimentConfigPtrOutput() ExperimentDatasetExperimentConfigPtrOutput {
+	return o
+}
+
+func (o ExperimentDatasetExperimentConfigPtrOutput) ToExperimentDatasetExperimentConfigPtrOutputWithContext(ctx context.Context) ExperimentDatasetExperimentConfigPtrOutput {
+	return o
+}
+
+func (o ExperimentDatasetExperimentConfigPtrOutput) Elem() ExperimentDatasetExperimentConfigOutput {
+	return o.ApplyT(func(v *ExperimentDatasetExperimentConfig) ExperimentDatasetExperimentConfig {
+		if v != nil {
+			return *v
+		}
+		var ret ExperimentDatasetExperimentConfig
+		return ret
+	}).(ExperimentDatasetExperimentConfigOutput)
+}
+
+// Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+func (o ExperimentDatasetExperimentConfigPtrOutput) CollectTraceStats() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ExperimentDatasetExperimentConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CollectTraceStats
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+func (o ExperimentDatasetExperimentConfigPtrOutput) ExecutionRoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ExperimentDatasetExperimentConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ExecutionRoleArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+func (o ExperimentDatasetExperimentConfigPtrOutput) ResultsLogGroup() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ExperimentDatasetExperimentConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ResultsLogGroup
+	}).(pulumi.StringPtrOutput)
+}
+
+// The log groups that contain the target's spans, if they are not in aws/spans.
+func (o ExperimentDatasetExperimentConfigPtrOutput) TraceLogGroups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ExperimentDatasetExperimentConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.TraceLogGroups
+	}).(pulumi.StringArrayOutput)
+}
+
+// A service target reached over HTTPS.
+type ExperimentHttpsEndpointDefinition struct {
+	// The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+	BaseUrl string `pulumi:"baseUrl"`
+}
+
+// ExperimentHttpsEndpointDefinitionInput is an input type that accepts ExperimentHttpsEndpointDefinitionArgs and ExperimentHttpsEndpointDefinitionOutput values.
+// You can construct a concrete instance of `ExperimentHttpsEndpointDefinitionInput` via:
+//
+//	ExperimentHttpsEndpointDefinitionArgs{...}
+type ExperimentHttpsEndpointDefinitionInput interface {
+	pulumi.Input
+
+	ToExperimentHttpsEndpointDefinitionOutput() ExperimentHttpsEndpointDefinitionOutput
+	ToExperimentHttpsEndpointDefinitionOutputWithContext(context.Context) ExperimentHttpsEndpointDefinitionOutput
+}
+
+// A service target reached over HTTPS.
+type ExperimentHttpsEndpointDefinitionArgs struct {
+	// The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+	BaseUrl pulumi.StringInput `pulumi:"baseUrl"`
+}
+
+func (ExperimentHttpsEndpointDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentHttpsEndpointDefinition)(nil)).Elem()
+}
+
+func (i ExperimentHttpsEndpointDefinitionArgs) ToExperimentHttpsEndpointDefinitionOutput() ExperimentHttpsEndpointDefinitionOutput {
+	return i.ToExperimentHttpsEndpointDefinitionOutputWithContext(context.Background())
+}
+
+func (i ExperimentHttpsEndpointDefinitionArgs) ToExperimentHttpsEndpointDefinitionOutputWithContext(ctx context.Context) ExperimentHttpsEndpointDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentHttpsEndpointDefinitionOutput)
+}
+
+func (i ExperimentHttpsEndpointDefinitionArgs) ToExperimentHttpsEndpointDefinitionPtrOutput() ExperimentHttpsEndpointDefinitionPtrOutput {
+	return i.ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i ExperimentHttpsEndpointDefinitionArgs) ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(ctx context.Context) ExperimentHttpsEndpointDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentHttpsEndpointDefinitionOutput).ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(ctx)
+}
+
+// ExperimentHttpsEndpointDefinitionPtrInput is an input type that accepts ExperimentHttpsEndpointDefinitionArgs, ExperimentHttpsEndpointDefinitionPtr and ExperimentHttpsEndpointDefinitionPtrOutput values.
+// You can construct a concrete instance of `ExperimentHttpsEndpointDefinitionPtrInput` via:
+//
+//	        ExperimentHttpsEndpointDefinitionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExperimentHttpsEndpointDefinitionPtrInput interface {
+	pulumi.Input
+
+	ToExperimentHttpsEndpointDefinitionPtrOutput() ExperimentHttpsEndpointDefinitionPtrOutput
+	ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(context.Context) ExperimentHttpsEndpointDefinitionPtrOutput
+}
+
+type experimentHttpsEndpointDefinitionPtrType ExperimentHttpsEndpointDefinitionArgs
+
+func ExperimentHttpsEndpointDefinitionPtr(v *ExperimentHttpsEndpointDefinitionArgs) ExperimentHttpsEndpointDefinitionPtrInput {
+	return (*experimentHttpsEndpointDefinitionPtrType)(v)
+}
+
+func (*experimentHttpsEndpointDefinitionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentHttpsEndpointDefinition)(nil)).Elem()
+}
+
+func (i *experimentHttpsEndpointDefinitionPtrType) ToExperimentHttpsEndpointDefinitionPtrOutput() ExperimentHttpsEndpointDefinitionPtrOutput {
+	return i.ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i *experimentHttpsEndpointDefinitionPtrType) ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(ctx context.Context) ExperimentHttpsEndpointDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentHttpsEndpointDefinitionPtrOutput)
+}
+
+// A service target reached over HTTPS.
+type ExperimentHttpsEndpointDefinitionOutput struct{ *pulumi.OutputState }
+
+func (ExperimentHttpsEndpointDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentHttpsEndpointDefinition)(nil)).Elem()
+}
+
+func (o ExperimentHttpsEndpointDefinitionOutput) ToExperimentHttpsEndpointDefinitionOutput() ExperimentHttpsEndpointDefinitionOutput {
+	return o
+}
+
+func (o ExperimentHttpsEndpointDefinitionOutput) ToExperimentHttpsEndpointDefinitionOutputWithContext(ctx context.Context) ExperimentHttpsEndpointDefinitionOutput {
+	return o
+}
+
+func (o ExperimentHttpsEndpointDefinitionOutput) ToExperimentHttpsEndpointDefinitionPtrOutput() ExperimentHttpsEndpointDefinitionPtrOutput {
+	return o.ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (o ExperimentHttpsEndpointDefinitionOutput) ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(ctx context.Context) ExperimentHttpsEndpointDefinitionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExperimentHttpsEndpointDefinition) *ExperimentHttpsEndpointDefinition {
+		return &v
+	}).(ExperimentHttpsEndpointDefinitionPtrOutput)
+}
+
+// The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+func (o ExperimentHttpsEndpointDefinitionOutput) BaseUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v ExperimentHttpsEndpointDefinition) string { return v.BaseUrl }).(pulumi.StringOutput)
+}
+
+type ExperimentHttpsEndpointDefinitionPtrOutput struct{ *pulumi.OutputState }
+
+func (ExperimentHttpsEndpointDefinitionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentHttpsEndpointDefinition)(nil)).Elem()
+}
+
+func (o ExperimentHttpsEndpointDefinitionPtrOutput) ToExperimentHttpsEndpointDefinitionPtrOutput() ExperimentHttpsEndpointDefinitionPtrOutput {
+	return o
+}
+
+func (o ExperimentHttpsEndpointDefinitionPtrOutput) ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(ctx context.Context) ExperimentHttpsEndpointDefinitionPtrOutput {
+	return o
+}
+
+func (o ExperimentHttpsEndpointDefinitionPtrOutput) Elem() ExperimentHttpsEndpointDefinitionOutput {
+	return o.ApplyT(func(v *ExperimentHttpsEndpointDefinition) ExperimentHttpsEndpointDefinition {
+		if v != nil {
+			return *v
+		}
+		var ret ExperimentHttpsEndpointDefinition
+		return ret
+	}).(ExperimentHttpsEndpointDefinitionOutput)
+}
+
+// The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+func (o ExperimentHttpsEndpointDefinitionPtrOutput) BaseUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ExperimentHttpsEndpointDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.BaseUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// A key-value pair to associate with a resource.
+type ExperimentTag struct {
+	// The key name of the tag.
+	Key string `pulumi:"key"`
+	// The value for the tag.
+	Value string `pulumi:"value"`
+}
+
+// The target that an experiment tests. Each run specifies the version of the target it tests.
+type ExperimentTarget struct {
+	// The kind of target and its identity. Cannot be changed after the experiment is created.
+	Definition ExperimentTargetDefinition `pulumi:"definition"`
+	// The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+	Environment string `pulumi:"environment"`
+	// A display name for the target.
+	Name *string `pulumi:"name"`
+	// The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+	ServiceName string `pulumi:"serviceName"`
+}
+
+// ExperimentTargetInput is an input type that accepts ExperimentTargetArgs and ExperimentTargetOutput values.
+// You can construct a concrete instance of `ExperimentTargetInput` via:
+//
+//	ExperimentTargetArgs{...}
+type ExperimentTargetInput interface {
+	pulumi.Input
+
+	ToExperimentTargetOutput() ExperimentTargetOutput
+	ToExperimentTargetOutputWithContext(context.Context) ExperimentTargetOutput
+}
+
+// The target that an experiment tests. Each run specifies the version of the target it tests.
+type ExperimentTargetArgs struct {
+	// The kind of target and its identity. Cannot be changed after the experiment is created.
+	Definition ExperimentTargetDefinitionInput `pulumi:"definition"`
+	// The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+	Environment pulumi.StringInput `pulumi:"environment"`
+	// A display name for the target.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+	ServiceName pulumi.StringInput `pulumi:"serviceName"`
+}
+
+func (ExperimentTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentTarget)(nil)).Elem()
+}
+
+func (i ExperimentTargetArgs) ToExperimentTargetOutput() ExperimentTargetOutput {
+	return i.ToExperimentTargetOutputWithContext(context.Background())
+}
+
+func (i ExperimentTargetArgs) ToExperimentTargetOutputWithContext(ctx context.Context) ExperimentTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentTargetOutput)
+}
+
+// The target that an experiment tests. Each run specifies the version of the target it tests.
+type ExperimentTargetOutput struct{ *pulumi.OutputState }
+
+func (ExperimentTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentTarget)(nil)).Elem()
+}
+
+func (o ExperimentTargetOutput) ToExperimentTargetOutput() ExperimentTargetOutput {
+	return o
+}
+
+func (o ExperimentTargetOutput) ToExperimentTargetOutputWithContext(ctx context.Context) ExperimentTargetOutput {
+	return o
+}
+
+// The kind of target and its identity. Cannot be changed after the experiment is created.
+func (o ExperimentTargetOutput) Definition() ExperimentTargetDefinitionOutput {
+	return o.ApplyT(func(v ExperimentTarget) ExperimentTargetDefinition { return v.Definition }).(ExperimentTargetDefinitionOutput)
+}
+
+// The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+func (o ExperimentTargetOutput) Environment() pulumi.StringOutput {
+	return o.ApplyT(func(v ExperimentTarget) string { return v.Environment }).(pulumi.StringOutput)
+}
+
+// A display name for the target.
+func (o ExperimentTargetOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ExperimentTarget) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+func (o ExperimentTargetOutput) ServiceName() pulumi.StringOutput {
+	return o.ApplyT(func(v ExperimentTarget) string { return v.ServiceName }).(pulumi.StringOutput)
+}
+
+// The kind of target, with its identity. Set exactly one member.
+type ExperimentTargetDefinition struct {
+	AgentCoreRuntime *ExperimentAgentCoreRuntimeDefinition `pulumi:"agentCoreRuntime"`
+	Custom           *ExperimentCustomDefinition           `pulumi:"custom"`
+	HttpsEndpoint    *ExperimentHttpsEndpointDefinition    `pulumi:"httpsEndpoint"`
+}
+
+// ExperimentTargetDefinitionInput is an input type that accepts ExperimentTargetDefinitionArgs and ExperimentTargetDefinitionOutput values.
+// You can construct a concrete instance of `ExperimentTargetDefinitionInput` via:
+//
+//	ExperimentTargetDefinitionArgs{...}
+type ExperimentTargetDefinitionInput interface {
+	pulumi.Input
+
+	ToExperimentTargetDefinitionOutput() ExperimentTargetDefinitionOutput
+	ToExperimentTargetDefinitionOutputWithContext(context.Context) ExperimentTargetDefinitionOutput
+}
+
+// The kind of target, with its identity. Set exactly one member.
+type ExperimentTargetDefinitionArgs struct {
+	AgentCoreRuntime ExperimentAgentCoreRuntimeDefinitionPtrInput `pulumi:"agentCoreRuntime"`
+	Custom           ExperimentCustomDefinitionPtrInput           `pulumi:"custom"`
+	HttpsEndpoint    ExperimentHttpsEndpointDefinitionPtrInput    `pulumi:"httpsEndpoint"`
+}
+
+func (ExperimentTargetDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentTargetDefinition)(nil)).Elem()
+}
+
+func (i ExperimentTargetDefinitionArgs) ToExperimentTargetDefinitionOutput() ExperimentTargetDefinitionOutput {
+	return i.ToExperimentTargetDefinitionOutputWithContext(context.Background())
+}
+
+func (i ExperimentTargetDefinitionArgs) ToExperimentTargetDefinitionOutputWithContext(ctx context.Context) ExperimentTargetDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentTargetDefinitionOutput)
+}
+
+// The kind of target, with its identity. Set exactly one member.
+type ExperimentTargetDefinitionOutput struct{ *pulumi.OutputState }
+
+func (ExperimentTargetDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentTargetDefinition)(nil)).Elem()
+}
+
+func (o ExperimentTargetDefinitionOutput) ToExperimentTargetDefinitionOutput() ExperimentTargetDefinitionOutput {
+	return o
+}
+
+func (o ExperimentTargetDefinitionOutput) ToExperimentTargetDefinitionOutputWithContext(ctx context.Context) ExperimentTargetDefinitionOutput {
+	return o
+}
+
+func (o ExperimentTargetDefinitionOutput) AgentCoreRuntime() ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return o.ApplyT(func(v ExperimentTargetDefinition) *ExperimentAgentCoreRuntimeDefinition { return v.AgentCoreRuntime }).(ExperimentAgentCoreRuntimeDefinitionPtrOutput)
+}
+
+func (o ExperimentTargetDefinitionOutput) Custom() ExperimentCustomDefinitionPtrOutput {
+	return o.ApplyT(func(v ExperimentTargetDefinition) *ExperimentCustomDefinition { return v.Custom }).(ExperimentCustomDefinitionPtrOutput)
+}
+
+func (o ExperimentTargetDefinitionOutput) HttpsEndpoint() ExperimentHttpsEndpointDefinitionPtrOutput {
+	return o.ApplyT(func(v ExperimentTargetDefinition) *ExperimentHttpsEndpointDefinition { return v.HttpsEndpoint }).(ExperimentHttpsEndpointDefinitionPtrOutput)
+}
+
 type InsightRuleTag struct {
 	Key   string `pulumi:"key"`
 	Value string `pulumi:"value"`
@@ -7988,6 +8774,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityCenterConfigurationPtrInput)(nil)).Elem(), DomainIdentityCenterConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityProviderConfigurationInput)(nil)).Elem(), DomainIdentityProviderConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityProviderConfigurationPtrInput)(nil)).Elem(), DomainIdentityProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentAgentCoreRuntimeDefinitionInput)(nil)).Elem(), ExperimentAgentCoreRuntimeDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentAgentCoreRuntimeDefinitionPtrInput)(nil)).Elem(), ExperimentAgentCoreRuntimeDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentConfigInput)(nil)).Elem(), ExperimentConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentCustomDefinitionInput)(nil)).Elem(), ExperimentCustomDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentCustomDefinitionPtrInput)(nil)).Elem(), ExperimentCustomDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentDatasetExperimentConfigInput)(nil)).Elem(), ExperimentDatasetExperimentConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentHttpsEndpointDefinitionInput)(nil)).Elem(), ExperimentHttpsEndpointDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentHttpsEndpointDefinitionPtrInput)(nil)).Elem(), ExperimentHttpsEndpointDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentTargetInput)(nil)).Elem(), ExperimentTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentTargetDefinitionInput)(nil)).Elem(), ExperimentTargetDefinitionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCredentialInput)(nil)).Elem(), IntegrationCredentialArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCredentialPtrInput)(nil)).Elem(), IntegrationCredentialArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCredentialApiKeyCredentialPropertiesInput)(nil)).Elem(), IntegrationCredentialApiKeyCredentialPropertiesArgs{})
@@ -8091,6 +8887,18 @@ func init() {
 	pulumi.RegisterOutputType(DomainIdentityCenterConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(DomainIdentityProviderConfigurationOutput{})
 	pulumi.RegisterOutputType(DomainIdentityProviderConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentAgentCoreRuntimeDefinitionOutput{})
+	pulumi.RegisterOutputType(ExperimentAgentCoreRuntimeDefinitionPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentConfigOutput{})
+	pulumi.RegisterOutputType(ExperimentConfigPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentCustomDefinitionOutput{})
+	pulumi.RegisterOutputType(ExperimentCustomDefinitionPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentDatasetExperimentConfigOutput{})
+	pulumi.RegisterOutputType(ExperimentDatasetExperimentConfigPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentHttpsEndpointDefinitionOutput{})
+	pulumi.RegisterOutputType(ExperimentHttpsEndpointDefinitionPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentTargetOutput{})
+	pulumi.RegisterOutputType(ExperimentTargetDefinitionOutput{})
 	pulumi.RegisterOutputType(IntegrationCredentialOutput{})
 	pulumi.RegisterOutputType(IntegrationCredentialPtrOutput{})
 	pulumi.RegisterOutputType(IntegrationCredentialApiKeyCredentialPropertiesOutput{})

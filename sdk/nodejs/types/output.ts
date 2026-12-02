@@ -1588,6 +1588,913 @@ export namespace amplify {
 
 }
 
+export namespace amplifygen3 {
+    /**
+     * Delivery of access logs to CloudWatch Logs.
+     */
+    export interface AppAccessLogCloudWatchLogsConfig {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.AppAccessLogCloudWatchLogsConfigStatus;
+    }
+
+    /**
+     * Access log delivery settings.
+     */
+    export interface AppAccessLogConfig {
+        /**
+         * Delivery of access logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: outputs.amplifygen3.AppAccessLogCloudWatchLogsConfig;
+        /**
+         * Delivery of access logs to Amazon S3.
+         */
+        s3Config?: outputs.amplifygen3.AppAccessLogS3Config;
+    }
+
+    /**
+     * Delivery of access logs to Amazon S3.
+     */
+    export interface AppAccessLogS3Config {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.AppAccessLogS3ConfigStatus;
+    }
+
+    /**
+     * The app's backend. An empty object adds a backend with default settings. Removing it deletes the backend and its data.
+     */
+    export interface AppBackend {
+        /**
+         * Where the migration files are, as a path from the root of the source.
+         */
+        migrationsDirectory?: string;
+    }
+
+    /**
+     * How the app's frontend is built.
+     */
+    export interface AppBuildConfig {
+        /**
+         * The command that builds the app.
+         */
+        buildCommand: string;
+        /**
+         * The command that installs dependencies.
+         */
+        installCommand: string;
+        /**
+         * The directory that the build writes its output to.
+         */
+        outputDirectory: string;
+        /**
+         * The directory, relative to the repository root, that the build runs in.
+         */
+        rootDirectory?: string;
+    }
+
+    /**
+     * Delivery of database logs to CloudWatch Logs.
+     */
+    export interface AppDatabaseCloudWatchLogsConfig {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.AppDatabaseCloudWatchLogsConfigStatus;
+    }
+
+    /**
+     * Database settings for the environment's backend.
+     */
+    export interface AppDatabaseConfig {
+        /**
+         * The number of days to keep database backups.
+         */
+        backupRetentionDays?: number;
+        /**
+         * The maximum backend capacity units.
+         */
+        maxBackendCapacityUnits?: number;
+    }
+
+    /**
+     * Database log delivery settings.
+     */
+    export interface AppDatabaseLogConfig {
+        /**
+         * Delivery of database logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: outputs.amplifygen3.AppDatabaseCloudWatchLogsConfig;
+        /**
+         * Delivery of database logs to Amazon S3.
+         */
+        s3Config?: outputs.amplifygen3.AppDatabaseS3Config;
+    }
+
+    /**
+     * Delivery of database logs to Amazon S3.
+     */
+    export interface AppDatabaseS3Config {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.AppDatabaseS3ConfigStatus;
+    }
+
+    /**
+     * How the environment alias routes traffic.
+     */
+    export interface AppEnvironmentAliasConfig {
+        /**
+         * The routing mode.
+         */
+        routingMode?: enums.amplifygen3.AppEnvironmentAliasConfigRoutingMode;
+    }
+
+    /**
+     * Backend settings for the environment.
+     */
+    export interface AppEnvironmentBackend {
+        /**
+         * The authentication configuration document.
+         */
+        auth?: any;
+        /**
+         * Database settings for the environment's backend.
+         */
+        database?: outputs.amplifygen3.AppDatabaseConfig;
+        /**
+         * Database log delivery settings.
+         */
+        databaseLogConfig?: outputs.amplifygen3.AppDatabaseLogConfig;
+    }
+
+    /**
+     * The source configuration of the environment.
+     */
+    export interface AppEnvironmentSourceConfig {
+        /**
+         * The Git branches the environment deploys from.
+         */
+        gitSource: outputs.amplifygen3.AppGitSource;
+    }
+
+    /**
+     * An environment variable for one of the app's prescribed environments.
+     */
+    export interface AppEnvironmentVariable {
+        /**
+         * A comment about the environment variable.
+         */
+        comment?: string;
+        /**
+         * The name of the environment variable.
+         */
+        key: string;
+        /**
+         * Where the environment variable is available.
+         */
+        scope?: enums.amplifygen3.AppEnvironmentVariableScope;
+        /**
+         * Whether the value is plaintext or sensitive.
+         */
+        type: enums.amplifygen3.AppEnvironmentVariableType;
+        /**
+         * The write-only value of the environment variable.
+         */
+        value?: string;
+    }
+
+    /**
+     * Web hosting settings for the environment.
+     */
+    export interface AppEnvironmentWeb {
+        /**
+         * Access log delivery settings.
+         */
+        accessLogConfig?: outputs.amplifygen3.AppAccessLogConfig;
+        /**
+         * How the environment alias routes traffic.
+         */
+        environmentAliasConfig?: outputs.amplifygen3.AppEnvironmentAliasConfig;
+        /**
+         * Skew protection settings.
+         */
+        skewProtectionConfig?: outputs.amplifygen3.AppSkewProtectionConfig;
+    }
+
+    /**
+     * A GitHub repository source.
+     */
+    export interface AppGitHubSource {
+        /**
+         * The branch that the production environment deploys. CreateApp uses it only to set the branch patterns of the production and preview environments; the app does not keep it.
+         */
+        productionBranch: string;
+        /**
+         * The URL of the repository.
+         */
+        repositoryUrl: string;
+    }
+
+    /**
+     * A GitLab repository source.
+     */
+    export interface AppGitLabSource {
+        /**
+         * The owner of the repository.
+         */
+        owner: string;
+        /**
+         * The branch that the production environment deploys. CreateApp uses it only to set the branch patterns of the production and preview environments; the app does not keep it.
+         */
+        productionBranch: string;
+        /**
+         * The URL of the repository.
+         */
+        repositoryUrl: string;
+    }
+
+    /**
+     * The Git branches the environment deploys from.
+     */
+    export interface AppGitSource {
+        /**
+         * Patterns of the branches that the environment deploys.
+         */
+        branchMatchPatterns: string[];
+        /**
+         * The Git events that start a deployment.
+         */
+        deploymentTriggerEvents?: enums.amplifygen3.AppGitSourceDeploymentTriggerEventsItem[];
+    }
+
+    /**
+     * How deployments roll out to the environment.
+     */
+    export interface AppGradualRolloutConfig {
+        /**
+         * A preset gradual rollout strategy.
+         */
+        presetConfig: outputs.amplifygen3.AppPresetConfig;
+    }
+
+    /**
+     * The network connectors that the environment's build and runtime compute use.
+     */
+    export interface AppNetworkConfig {
+        /**
+         * The ARN of the network connector that builds use.
+         */
+        buildNetworkConnectorArn?: string;
+        /**
+         * The ARN of the network connector that runtime compute uses.
+         */
+        computeNetworkConnectorArn?: string;
+    }
+
+    /**
+     * Configuration of one of the two environments that every app has.
+     */
+    export interface AppPrescribedEnvironment {
+        /**
+         * Backend settings for the environment.
+         */
+        backend?: outputs.amplifygen3.AppEnvironmentBackend;
+        /**
+         * When the environment was created.
+         */
+        createdAt?: string;
+        /**
+         * The ARN of the environment.
+         */
+        environmentArn?: string;
+        /**
+         * The name of the environment.
+         */
+        environmentName?: string;
+        /**
+         * The ARN of the IAM role that the environment's compute assumes.
+         */
+        environmentRoleArn: string;
+        /**
+         * SCOPED limits the role with session policies; FULL assumes it with its full permissions.
+         */
+        environmentRolePermissionMode?: enums.amplifygen3.AppPrescribedEnvironmentEnvironmentRolePermissionMode;
+        /**
+         * Environment variables for the environment. Changes take effect on the next deployment.
+         */
+        environmentVariables?: outputs.amplifygen3.AppEnvironmentVariable[];
+        /**
+         * How deployments roll out to the environment.
+         */
+        gradualRolloutConfig?: outputs.amplifygen3.AppGradualRolloutConfig;
+        /**
+         * The network connectors that the environment's build and runtime compute use.
+         */
+        networkConfig?: outputs.amplifygen3.AppNetworkConfig;
+        /**
+         * The source configuration of the environment.
+         */
+        sourceConfig?: outputs.amplifygen3.AppEnvironmentSourceConfig;
+        /**
+         * WAF log delivery settings.
+         */
+        wafLogConfigs?: outputs.amplifygen3.AppWafLogConfig[];
+        /**
+         * Web hosting settings for the environment.
+         */
+        web?: outputs.amplifygen3.AppEnvironmentWeb;
+    }
+
+    /**
+     * A preset gradual rollout strategy.
+     */
+    export interface AppPresetConfig {
+        /**
+         * The rollout preset.
+         */
+        preset: enums.amplifygen3.AppPresetConfigPreset;
+    }
+
+    /**
+     * Skew protection settings.
+     */
+    export interface AppSkewProtectionConfig {
+        /**
+         * The maximum age of the skew protection cookie, in seconds.
+         */
+        cookieMaxAgeSeconds?: number;
+        /**
+         * Whether skew protection is enabled.
+         */
+        status?: enums.amplifygen3.AppSkewProtectionConfigStatus;
+    }
+
+    /**
+     * The Git repository the app builds from. Specify exactly one source.
+     */
+    export interface AppSourceConfig {
+        /**
+         * A GitHub repository source.
+         */
+        gitHubSource?: outputs.amplifygen3.AppGitHubSource;
+        /**
+         * A GitLab repository source.
+         */
+        gitLabSource?: outputs.amplifygen3.AppGitLabSource;
+    }
+
+    /**
+     * Delivery of WAF logs to CloudWatch Logs.
+     */
+    export interface AppWafCloudWatchLogsConfig {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Which requests to log.
+         */
+        scope?: enums.amplifygen3.AppWafCloudWatchLogsConfigScope;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.AppWafCloudWatchLogsConfigStatus;
+    }
+
+    /**
+     * WAF log delivery settings.
+     */
+    export interface AppWafLogConfig {
+        /**
+         * Delivery of WAF logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: outputs.amplifygen3.AppWafCloudWatchLogsConfig;
+        /**
+         * Delivery of WAF logs to Amazon S3.
+         */
+        s3Config?: outputs.amplifygen3.AppWafS3Config;
+    }
+
+    /**
+     * Delivery of WAF logs to Amazon S3.
+     */
+    export interface AppWafS3Config {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Which requests to log.
+         */
+        scope?: enums.amplifygen3.AppWafS3ConfigScope;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.AppWafS3ConfigStatus;
+    }
+
+    /**
+     * Web hosting settings for the app.
+     */
+    export interface AppWeb {
+        /**
+         * How the app's frontend is built.
+         */
+        buildConfig?: outputs.amplifygen3.AppBuildConfig;
+    }
+
+    /**
+     * Routes the domain to an alias of an environment.
+     */
+    export interface DomainAssociationAliasRouting {
+        /**
+         * The ARN of the alias.
+         */
+        aliasArn: string;
+    }
+
+    /**
+     * Redirects requests for the domain to a URL.
+     */
+    export interface DomainAssociationRedirectRouting {
+        /**
+         * The HTTP status code of the redirect.
+         */
+        statusCode: enums.amplifygen3.DomainAssociationRedirectRoutingStatusCode;
+        /**
+         * The URL to redirect to.
+         */
+        targetUrl: string;
+    }
+
+    /**
+     * Where requests for the domain go. Specify exactly one of Alias and Redirect.
+     */
+    export interface DomainAssociationRouting {
+        /**
+         * Routes the domain to an alias of an environment.
+         */
+        alias?: outputs.amplifygen3.DomainAssociationAliasRouting;
+        /**
+         * Redirects requests for the domain to a URL.
+         */
+        redirect?: outputs.amplifygen3.DomainAssociationRedirectRouting;
+    }
+
+    /**
+     * Delivery of access logs to CloudWatch Logs.
+     */
+    export interface EnvironmentAccessLogCloudWatchLogsConfig {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.EnvironmentAccessLogCloudWatchLogsConfigStatus;
+    }
+
+    /**
+     * Access log delivery settings.
+     */
+    export interface EnvironmentAccessLogConfig {
+        /**
+         * Delivery of access logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: outputs.amplifygen3.EnvironmentAccessLogCloudWatchLogsConfig;
+        /**
+         * Delivery of access logs to Amazon S3.
+         */
+        s3Config?: outputs.amplifygen3.EnvironmentAccessLogS3Config;
+    }
+
+    /**
+     * Delivery of access logs to Amazon S3.
+     */
+    export interface EnvironmentAccessLogS3Config {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.EnvironmentAccessLogS3ConfigStatus;
+    }
+
+    /**
+     * How the environment alias routes traffic.
+     */
+    export interface EnvironmentAliasConfig {
+        /**
+         * The routing mode.
+         */
+        routingMode?: enums.amplifygen3.EnvironmentAliasConfigRoutingMode;
+    }
+
+    /**
+     * Backend settings for the environment.
+     */
+    export interface EnvironmentBackend {
+        /**
+         * The authentication configuration document.
+         */
+        auth?: any;
+        /**
+         * Database settings for the environment's backend.
+         */
+        database?: outputs.amplifygen3.EnvironmentDatabaseConfig;
+        /**
+         * Database log delivery settings.
+         */
+        databaseLogConfig?: outputs.amplifygen3.EnvironmentDatabaseLogConfig;
+    }
+
+    /**
+     * Delivery of database logs to CloudWatch Logs.
+     */
+    export interface EnvironmentDatabaseCloudWatchLogsConfig {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.EnvironmentDatabaseCloudWatchLogsConfigStatus;
+    }
+
+    /**
+     * Database settings for the environment's backend.
+     */
+    export interface EnvironmentDatabaseConfig {
+        /**
+         * The number of days to keep database backups.
+         */
+        backupRetentionDays?: number;
+        /**
+         * The maximum backend capacity units.
+         */
+        maxBackendCapacityUnits?: number;
+    }
+
+    /**
+     * Database log delivery settings.
+     */
+    export interface EnvironmentDatabaseLogConfig {
+        /**
+         * Delivery of database logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: outputs.amplifygen3.EnvironmentDatabaseCloudWatchLogsConfig;
+        /**
+         * Delivery of database logs to Amazon S3.
+         */
+        s3Config?: outputs.amplifygen3.EnvironmentDatabaseS3Config;
+    }
+
+    /**
+     * Delivery of database logs to Amazon S3.
+     */
+    export interface EnvironmentDatabaseS3Config {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.EnvironmentDatabaseS3ConfigStatus;
+    }
+
+    /**
+     * The Git branches the environment deploys from.
+     */
+    export interface EnvironmentGitSource {
+        /**
+         * Patterns of the branches that the environment deploys.
+         */
+        branchMatchPatterns: string[];
+        /**
+         * The Git events that start a deployment.
+         */
+        deploymentTriggerEvents?: enums.amplifygen3.EnvironmentGitSourceDeploymentTriggerEventsItem[];
+    }
+
+    /**
+     * How deployments roll out to the environment.
+     */
+    export interface EnvironmentGradualRolloutConfig {
+        /**
+         * A preset gradual rollout strategy.
+         */
+        presetConfig: outputs.amplifygen3.EnvironmentPresetConfig;
+    }
+
+    /**
+     * The network connectors that the environment's build and runtime compute use.
+     */
+    export interface EnvironmentNetworkConfig {
+        /**
+         * The ARN of the network connector that builds use.
+         */
+        buildNetworkConnectorArn?: string;
+        /**
+         * The ARN of the network connector that runtime compute uses.
+         */
+        computeNetworkConnectorArn?: string;
+    }
+
+    /**
+     * A preset gradual rollout strategy.
+     */
+    export interface EnvironmentPresetConfig {
+        /**
+         * The rollout preset.
+         */
+        preset: enums.amplifygen3.EnvironmentPresetConfigPreset;
+    }
+
+    /**
+     * Skew protection settings.
+     */
+    export interface EnvironmentSkewProtectionConfig {
+        /**
+         * The maximum age of the skew protection cookie, in seconds.
+         */
+        cookieMaxAgeSeconds?: number;
+        /**
+         * Whether skew protection is enabled.
+         */
+        status?: enums.amplifygen3.EnvironmentSkewProtectionConfigStatus;
+    }
+
+    /**
+     * The source configuration of the environment.
+     */
+    export interface EnvironmentSourceConfig {
+        /**
+         * The Git branches the environment deploys from.
+         */
+        gitSource: outputs.amplifygen3.EnvironmentGitSource;
+    }
+
+    /**
+     * An environment variable for the environment.
+     */
+    export interface EnvironmentVariable {
+        /**
+         * A comment about the environment variable.
+         */
+        comment?: string;
+        /**
+         * The name of the environment variable.
+         */
+        key: string;
+        /**
+         * Where the environment variable is available.
+         */
+        scope?: enums.amplifygen3.EnvironmentVariableScope;
+        /**
+         * Whether the value is plaintext or sensitive.
+         */
+        type: enums.amplifygen3.EnvironmentVariableType;
+        /**
+         * The write-only value of the environment variable.
+         */
+        value?: string;
+    }
+
+    /**
+     * Delivery of WAF logs to CloudWatch Logs.
+     */
+    export interface EnvironmentWafCloudWatchLogsConfig {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Which requests to log.
+         */
+        scope?: enums.amplifygen3.EnvironmentWafCloudWatchLogsConfigScope;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.EnvironmentWafCloudWatchLogsConfigStatus;
+    }
+
+    /**
+     * WAF log delivery settings.
+     */
+    export interface EnvironmentWafLogConfig {
+        /**
+         * Delivery of WAF logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: outputs.amplifygen3.EnvironmentWafCloudWatchLogsConfig;
+        /**
+         * Delivery of WAF logs to Amazon S3.
+         */
+        s3Config?: outputs.amplifygen3.EnvironmentWafS3Config;
+    }
+
+    /**
+     * Delivery of WAF logs to Amazon S3.
+     */
+    export interface EnvironmentWafS3Config {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Which requests to log.
+         */
+        scope?: enums.amplifygen3.EnvironmentWafS3ConfigScope;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.EnvironmentWafS3ConfigStatus;
+    }
+
+    /**
+     * Web hosting settings for the environment.
+     */
+    export interface EnvironmentWeb {
+        /**
+         * Access log delivery settings.
+         */
+        accessLogConfig?: outputs.amplifygen3.EnvironmentAccessLogConfig;
+        /**
+         * How the environment alias routes traffic.
+         */
+        environmentAliasConfig?: outputs.amplifygen3.EnvironmentAliasConfig;
+        /**
+         * Skew protection settings.
+         */
+        skewProtectionConfig?: outputs.amplifygen3.EnvironmentSkewProtectionConfig;
+    }
+
+    /**
+     * An Amazon Bedrock model integration.
+     */
+    export interface IntegrationConfigurationBedrockConfiguration {
+        /**
+         * The ID of the foundation model or system-defined inference profile.
+         */
+        modelId?: string;
+        /**
+         * The Region that apps invoke Amazon Bedrock in.
+         */
+        regionName: string;
+    }
+
+    /**
+     * A custom resource integration.
+     */
+    export interface IntegrationConfigurationCustomConfiguration {
+        /**
+         * The ARN of the custom resource, when the target is ARN-addressable.
+         */
+        resourceArn?: string;
+    }
+
+    /**
+     * An Amazon Aurora DSQL cluster integration.
+     */
+    export interface IntegrationConfigurationDsqlConfiguration {
+        /**
+         * The ARN of the Aurora DSQL cluster.
+         */
+        clusterArn: string;
+        /**
+         * The database user that apps connect as.
+         */
+        databaseUser: string;
+    }
+
+    /**
+     * An environment variable the integration provides to connected apps. For a custom integration, the customer defines each variable with Value and Type. For other integration types, the type provides the variables, and an entry can only rename one with KeyOverride.
+     */
+    export interface IntegrationConfigurationEnvironmentVariable {
+        /**
+         * The name of a variable the integration type provides.
+         */
+        key: string;
+        /**
+         * The name that connected apps see the variable as, in place of Key. Must differ from Key. Required for integration types other than custom.
+         */
+        keyOverride?: string;
+        /**
+         * Whether a custom integration's variable value is plaintext or sensitive. Required for custom integrations and can't be changed for an existing Key. Not allowed for other integration types.
+         */
+        type?: enums.amplifygen3.IntegrationConfigurationEnvironmentVariableType;
+        /**
+         * The value of a custom integration's variable. Write-only. CloudFormation can't detect drift on it. Not allowed for other integration types.
+         */
+        value?: string;
+    }
+
+    /**
+     * The resource the integration targets. Specify exactly one member, matching IntegrationTypeId.
+     */
+    export interface IntegrationConfigurationResourceConfiguration {
+        /**
+         * An Amazon Bedrock model. Use with integration type aws:bedrock:model.
+         */
+        bedrock?: outputs.amplifygen3.IntegrationConfigurationBedrockConfiguration;
+        /**
+         * A custom resource. Use with integration type custom.
+         */
+        custom?: outputs.amplifygen3.IntegrationConfigurationCustomConfiguration;
+        /**
+         * An Aurora DSQL cluster. Use with integration type aws:dsql:cluster.
+         */
+        dsql?: outputs.amplifygen3.IntegrationConfigurationDsqlConfiguration;
+        /**
+         * An Amazon S3 bucket. Use with integration type aws:s3:bucket.
+         */
+        s3?: outputs.amplifygen3.IntegrationConfigurationS3Configuration;
+    }
+
+    /**
+     * An Amazon S3 bucket integration.
+     */
+    export interface IntegrationConfigurationS3Configuration {
+        /**
+         * The ARN of the Amazon S3 bucket.
+         */
+        bucketArn: string;
+    }
+
+}
+
 export namespace amplifyuibuilder {
     export interface ComponentActionParameters {
         /**
@@ -8872,6 +9779,31 @@ export namespace arczonalshift {
          * The alarm that you specify to monitor the health of your application during practice runs. When the outcome alarm goes into an `ALARM` state, the practice run is ended and the outcome is set to `FAILED` .
          */
         outcomeAlarms: outputs.arczonalshift.ZonalAutoshiftConfigurationControlCondition[];
+    }
+
+}
+
+export namespace assurance {
+    /**
+     * Identity store configuration for the environment. AWS Assurance creates and manages the IAM Identity Center application on the customer's behalf.
+     */
+    export interface EnvironmentIdentityStore {
+        /**
+         * ARN of the IAM Identity Center application created and managed by AWS Assurance.
+         */
+        applicationArn?: string;
+        /**
+         * IAM role assumed via Trusted Identity Propagation to vend credentials for Identity Center users.
+         */
+        identityCenterRole: string;
+        /**
+         * ARN of the customer's IAM Identity Center instance.
+         */
+        instanceArn: string;
+        /**
+         * Region of the IAM Identity Center instance.
+         */
+        region?: string;
     }
 
 }
@@ -21149,7 +22081,10 @@ export namespace bedrockagentcore {
     }
 
     export interface PaymentConnectorCredentialsProviderConfiguration {
+        amazonPay?: outputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfiguration;
         coinbaseCdp?: outputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfiguration;
+        payPal?: outputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfiguration;
+        stripe?: outputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfiguration;
         stripePrivy?: outputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfiguration;
     }
 
@@ -21158,6 +22093,50 @@ export namespace bedrockagentcore {
          * The ARN of the payment credential provider
          */
         credentialProviderArn: string;
+    }
+
+    /**
+     * Amazon Pay configuration with merchant identifiers and a delegated authorization token
+     */
+    export interface PaymentCredentialProviderAmazonPayConfigurationInput {
+        amazonPayRegion: enums.bedrockagentcore.PaymentCredentialProviderAmazonPayRegionType;
+        /**
+         * The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+         */
+        authorizationToken?: string;
+        authorizationTokenConfig?: outputs.bedrockagentcore.PaymentCredentialProviderSecretReference;
+        authorizationTokenSource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
+        environment: enums.bedrockagentcore.PaymentCredentialProviderAmazonPayEnvironmentType;
+        /**
+         * The Amazon Pay merchant (seller) ID
+         */
+        merchantId: string;
+        /**
+         * The Amazon Pay store (client) ID
+         */
+        storeId: string;
+    }
+
+    /**
+     * Amazon Pay configuration output with the authorization token secret ARN
+     */
+    export interface PaymentCredentialProviderAmazonPayConfigurationOutput {
+        amazonPayRegion?: enums.bedrockagentcore.PaymentCredentialProviderAmazonPayRegionType;
+        authorizationTokenArn: outputs.bedrockagentcore.PaymentCredentialProviderSecretInfo;
+        /**
+         * The JSON key within the secret that contains the authorization token value
+         */
+        authorizationTokenJsonKey?: string;
+        authorizationTokenSource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
+        environment: enums.bedrockagentcore.PaymentCredentialProviderAmazonPayEnvironmentType;
+        /**
+         * The Amazon Pay merchant (seller) ID
+         */
+        merchantId: string;
+        /**
+         * The Amazon Pay store (client) ID
+         */
+        storeId: string;
     }
 
     /**
@@ -21205,10 +22184,47 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * PayPal configuration with REST app credentials
+     */
+    export interface PaymentCredentialProviderPayPalConfigurationInput {
+        /**
+         * The PayPal REST app client ID
+         */
+        clientId: string;
+        /**
+         * The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+         */
+        clientSecret?: string;
+        clientSecretConfig?: outputs.bedrockagentcore.PaymentCredentialProviderSecretReference;
+        clientSecretSource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
+        environment: enums.bedrockagentcore.PaymentCredentialProviderPayPalEnvironmentType;
+    }
+
+    /**
+     * PayPal configuration output with the client secret ARN
+     */
+    export interface PaymentCredentialProviderPayPalConfigurationOutput {
+        /**
+         * The PayPal REST app client ID
+         */
+        clientId: string;
+        clientSecretArn: outputs.bedrockagentcore.PaymentCredentialProviderSecretInfo;
+        /**
+         * The JSON key within the secret that contains the client secret value
+         */
+        clientSecretJsonKey?: string;
+        clientSecretSource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
+        environment: enums.bedrockagentcore.PaymentCredentialProviderPayPalEnvironmentType;
+    }
+
+    /**
      * Provider configuration input containing secrets for creation/update
      */
     export interface PaymentCredentialProviderPaymentProviderConfigurationInput {
+        amazonPayConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderAmazonPayConfigurationInput;
         coinbaseCdpConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderCoinbaseCdpConfigurationInput;
+        payPalConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderPayPalConfigurationInput;
+        stripeConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderStripeConfigurationInput;
         stripePrivyConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderStripePrivyConfigurationInput;
     }
 
@@ -21216,7 +22232,10 @@ export namespace bedrockagentcore {
      * Provider configuration output containing secret ARNs (no raw secrets)
      */
     export interface PaymentCredentialProviderPaymentProviderConfigurationOutput {
+        amazonPayConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderAmazonPayConfigurationOutput;
         coinbaseCdpConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderCoinbaseCdpConfigurationOutput;
+        payPalConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderPayPalConfigurationOutput;
+        stripeConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderStripeConfigurationOutput;
         stripePrivyConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderStripePrivyConfigurationOutput;
     }
 
@@ -21242,6 +22261,38 @@ export namespace bedrockagentcore {
          * The ID or ARN of the secret in AWS Secrets Manager
          */
         secretId: string;
+    }
+
+    /**
+     * Stripe configuration with a restricted key, supplied inline (MANAGED) or as a Secrets Manager reference (EXTERNAL)
+     */
+    export interface PaymentCredentialProviderStripeConfigurationInput {
+        /**
+         * The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+         */
+        publishableKey?: string;
+        /**
+         * The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+         */
+        restrictedKey?: string;
+        restrictedKeyConfig?: outputs.bedrockagentcore.PaymentCredentialProviderSecretReference;
+        restrictedKeySource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
+    }
+
+    /**
+     * Stripe configuration output with the restricted key secret ARN
+     */
+    export interface PaymentCredentialProviderStripeConfigurationOutput {
+        /**
+         * The Stripe publishable key stored on the provider. Only present when one was supplied.
+         */
+        publishableKey?: string;
+        restrictedKeyArn: outputs.bedrockagentcore.PaymentCredentialProviderSecretInfo;
+        /**
+         * The JSON key within the secret that contains the restricted key value
+         */
+        restrictedKeyJsonKey?: string;
+        restrictedKeySource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
     }
 
     /**
@@ -23997,6 +25048,307 @@ export namespace cloud9 {
          * The clone URL of the AWS CodeCommit repository to be cloned.
          */
         repositoryUrl: string;
+    }
+
+}
+
+export namespace cloudextensions {
+    /**
+     * Defaults for the entries in this profile. An entry inherits each default it does not set.
+     */
+    export interface ExtensionDefaultsProperties {
+        /**
+         * The IAM role an extension assumes when calling AWS services.
+         */
+        executionRole?: string;
+        /**
+         * Defaults for the interfaces of the profile's entries, by interface type.
+         */
+        interfaceDefaults?: outputs.cloudextensions.ExtensionDefaultsPropertiesInterfaceDefaultsProperties;
+    }
+
+    /**
+     * Defaults for the interfaces of the profile's entries, by interface type.
+     */
+    export interface ExtensionDefaultsPropertiesInterfaceDefaultsProperties {
+        /**
+         * Defaults for HTTP interfaces.
+         */
+        http?: outputs.cloudextensions.ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesHttpProperties;
+    }
+
+    /**
+     * Defaults for HTTP interfaces.
+     */
+    export interface ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesHttpProperties {
+        /**
+         * How clients authenticate to HTTP interfaces. When omitted, clients sign with the runtime's AWS credentials (RuntimeCredentials).
+         */
+        authentication?: outputs.cloudextensions.ProfileAuthentication;
+    }
+
+    /**
+     * The defaults the entry inherits from its profile.
+     */
+    export interface InheritedProperties {
+        /**
+         * The execution role inherited from the profile.
+         */
+        executionRole?: string;
+        /**
+         * The interface defaults inherited from the profile.
+         */
+        interfaceDefaults?: outputs.cloudextensions.InheritedPropertiesInterfaceDefaultsProperties;
+    }
+
+    /**
+     * The interface defaults inherited from the profile.
+     */
+    export interface InheritedPropertiesInterfaceDefaultsProperties {
+        /**
+         * The defaults for HTTP interfaces.
+         */
+        http?: outputs.cloudextensions.InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties;
+    }
+
+    /**
+     * The defaults for HTTP interfaces.
+     */
+    export interface InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties {
+        /**
+         * The authentication inherited for HTTP interfaces.
+         */
+        authentication?: outputs.cloudextensions.ProfileEntryInheritedAuthentication;
+    }
+
+    /**
+     * Controls how clients identify themselves when interacting with an extension interface. Exactly one member is set.
+     */
+    export interface ProfileAuthentication {
+        /**
+         * Clients sign their requests with SigV4 using a key the service issues for the interface.
+         */
+        extensionKey?: outputs.cloudextensions.ProfileAuthenticationExtensionKeyProperties;
+        /**
+         * Whether clients may interact with the extension interface without authenticating.
+         */
+        none?: boolean;
+        /**
+         * Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
+         */
+        runtimeCredentials?: any;
+    }
+
+    /**
+     * Clients sign their requests with SigV4 using a key the service issues for the interface.
+     */
+    export interface ProfileAuthenticationExtensionKeyProperties {
+        /**
+         * The service-generated access key id.
+         */
+        accessKeyId?: string;
+        /**
+         * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+         */
+        secretKey?: outputs.cloudextensions.ProfileAuthenticationExtensionKeyPropertiesSecretKeyProperties;
+    }
+
+    /**
+     * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+     */
+    export interface ProfileAuthenticationExtensionKeyPropertiesSecretKeyProperties {
+        /**
+         * The secret key value supplied inline.
+         */
+        literal?: string;
+        /**
+         * The ARN of a Secrets Manager secret holding the secret key.
+         */
+        reference?: string;
+    }
+
+    /**
+     * Controls how clients identify themselves when interacting with an extension interface. Exactly one member is set.
+     */
+    export interface ProfileEntryAuthentication {
+        /**
+         * Clients sign their requests with SigV4 using a key the service issues for the interface.
+         */
+        extensionKey?: outputs.cloudextensions.ProfileEntryAuthenticationExtensionKeyProperties;
+        /**
+         * Whether clients may interact with the extension interface without authenticating.
+         */
+        none?: boolean;
+        /**
+         * Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
+         */
+        runtimeCredentials?: any;
+    }
+
+    /**
+     * Clients sign their requests with SigV4 using a key the service issues for the interface.
+     */
+    export interface ProfileEntryAuthenticationExtensionKeyProperties {
+        /**
+         * The service-generated access key id.
+         */
+        accessKeyId?: string;
+        /**
+         * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+         */
+        secretKey?: outputs.cloudextensions.ProfileEntryAuthenticationExtensionKeyPropertiesSecretKeyProperties;
+    }
+
+    /**
+     * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+     */
+    export interface ProfileEntryAuthenticationExtensionKeyPropertiesSecretKeyProperties {
+        /**
+         * The secret key value supplied inline.
+         */
+        literal?: string;
+        /**
+         * The ARN of a Secrets Manager secret holding the secret key.
+         */
+        reference?: string;
+    }
+
+    /**
+     * The definition for a requested capability. Exactly one member is set, indicating the capability type.
+     */
+    export interface ProfileEntryCapabilityDefinition {
+        /**
+         * Permission to call AWS service APIs.
+         */
+        aws?: outputs.cloudextensions.ProfileEntryCapabilityDefinitionAwsProperties;
+        /**
+         * Permission to execute a host command.
+         */
+        exec?: outputs.cloudextensions.ProfileEntryCapabilityDefinitionExecProperties;
+        /**
+         * Access to the host filesystem.
+         */
+        filesystem?: outputs.cloudextensions.ProfileEntryCapabilityDefinitionFilesystemProperties;
+    }
+
+    /**
+     * Permission to call AWS service APIs.
+     */
+    export interface ProfileEntryCapabilityDefinitionAwsProperties {
+        /**
+         * A map of AWS service names to the list of API operations the extension is allowed to invoke.
+         */
+        services: {[key: string]: string[]};
+    }
+
+    /**
+     * Permission to execute a host command.
+     */
+    export interface ProfileEntryCapabilityDefinitionExecProperties {
+        /**
+         * Arguments passed to the command.
+         */
+        args?: string[];
+        /**
+         * The command to execute.
+         */
+        command: string;
+        /**
+         * Maximum time in seconds the command is allowed to run before being terminated.
+         */
+        timeoutInSeconds?: number;
+    }
+
+    /**
+     * Access to the host filesystem.
+     */
+    export interface ProfileEntryCapabilityDefinitionFilesystemProperties {
+        /**
+         * The level of filesystem access requested.
+         */
+        accessMode: enums.cloudextensions.ProfileEntryCapabilityDefinitionFilesystemPropertiesAccessMode;
+        /**
+         * Controls the visibility of files created by the extension. Required when AccessMode is READ_WRITE.
+         */
+        createMode?: enums.cloudextensions.ProfileEntryCapabilityDefinitionFilesystemPropertiesCreateMode;
+        /**
+         * A base directory path. If provided, grants access to this directory and its contents.
+         */
+        directory?: string;
+        /**
+         * Specific file paths to grant access to.
+         */
+        paths?: string[];
+    }
+
+    /**
+     * The authentication an entry inherits. Exactly one member is set.
+     */
+    export interface ProfileEntryInheritedAuthentication {
+        /**
+         * Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
+         */
+        extensionKey?: outputs.cloudextensions.ProfileEntryInheritedAuthenticationExtensionKeyProperties;
+        /**
+         * Whether clients may interact with the extension interface without authenticating.
+         */
+        none?: boolean;
+        /**
+         * Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
+         */
+        runtimeCredentials?: any;
+    }
+
+    /**
+     * Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
+     */
+    export interface ProfileEntryInheritedAuthenticationExtensionKeyProperties {
+        /**
+         * The service-generated access key id.
+         */
+        accessKeyId?: string;
+    }
+
+    /**
+     * Options for one interface the extension declares.
+     */
+    export interface ProfileEntryInterface {
+        /**
+         * Options for an HTTP interface.
+         */
+        http: outputs.cloudextensions.ProfileEntryInterfaceHttpProperties;
+        /**
+         * The id of an interface the extension declares.
+         */
+        interfaceId: string;
+    }
+
+    /**
+     * Options for an HTTP interface.
+     */
+    export interface ProfileEntryInterfaceHttpProperties {
+        /**
+         * How clients authenticate to the interface. When omitted, the interface uses the profile default.
+         */
+        authentication?: outputs.cloudextensions.ProfileEntryAuthentication;
+        /**
+         * The base path the service serves the interface under, one path segment without a slash.
+         */
+        basePath?: string;
+    }
+
+    /**
+     * Controls which extension version this entry tracks and how it adopts new releases.
+     */
+    export interface VersionPolicyProperties {
+        /**
+         * The update strategy to use when a new extension version is available.
+         */
+        updateStrategy?: enums.cloudextensions.ProfileEntryVersionPolicyPropertiesUpdateStrategy;
+        /**
+         * An optional version selector that constrains which extension versions are eligible.
+         */
+        versionSelector?: string;
     }
 
 }
@@ -27458,6 +28810,92 @@ export namespace cloudwatch {
      */
     export interface DomainIdentityProviderConfiguration {
         identityCenterConfiguration?: outputs.cloudwatch.DomainIdentityCenterConfiguration;
+    }
+
+    /**
+     * An AgentCore Runtime target. Each run specifies one of its endpoints.
+     */
+    export interface ExperimentAgentCoreRuntimeDefinition {
+        /**
+         * The ARN of the AgentCore Runtime.
+         */
+        runtimeArn: string;
+    }
+
+    /**
+     * The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+     */
+    export interface ExperimentConfig {
+        dataset: outputs.cloudwatch.ExperimentDatasetExperimentConfig;
+    }
+
+    /**
+     * Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+     */
+    export interface ExperimentCustomDefinition {
+    }
+
+    /**
+     * Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+     */
+    export interface ExperimentDatasetExperimentConfig {
+        /**
+         * Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+         */
+        collectTraceStats?: boolean;
+        /**
+         * The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+         */
+        executionRoleArn: string;
+        /**
+         * The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+         */
+        resultsLogGroup: string;
+        /**
+         * The log groups that contain the target's spans, if they are not in aws/spans.
+         */
+        traceLogGroups?: string[];
+    }
+
+    /**
+     * A service target reached over HTTPS.
+     */
+    export interface ExperimentHttpsEndpointDefinition {
+        /**
+         * The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+         */
+        baseUrl: string;
+    }
+
+    /**
+     * The target that an experiment tests. Each run specifies the version of the target it tests.
+     */
+    export interface ExperimentTarget {
+        /**
+         * The kind of target and its identity. Cannot be changed after the experiment is created.
+         */
+        definition: outputs.cloudwatch.ExperimentTargetDefinition;
+        /**
+         * The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+         */
+        environment: string;
+        /**
+         * A display name for the target.
+         */
+        name?: string;
+        /**
+         * The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+         */
+        serviceName: string;
+    }
+
+    /**
+     * The kind of target, with its identity. Set exactly one member.
+     */
+    export interface ExperimentTargetDefinition {
+        agentCoreRuntime?: outputs.cloudwatch.ExperimentAgentCoreRuntimeDefinition;
+        custom?: outputs.cloudwatch.ExperimentCustomDefinition;
+        httpsEndpoint?: outputs.cloudwatch.ExperimentHttpsEndpointDefinition;
     }
 
     /**
@@ -129038,6 +130476,81 @@ export namespace redshift {
 }
 
 export namespace redshiftserverless {
+    /**
+     * The endpoint used to connect to Amazon Redshift Serverless with express configuration. The port is always 5439. Not returned in AWS Regions where the endpoint is not yet available.
+     */
+    export interface EndpointProperties {
+        /**
+         * The DNS address of the endpoint.
+         */
+        address?: string;
+        /**
+         * The port that Amazon Redshift Serverless listens on. The value is always 5439.
+         */
+        port?: number;
+    }
+
+    export interface ExpressConfigurationConfigParameter {
+        parameterKey?: string;
+        parameterValue?: string;
+    }
+
+    /**
+     * The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
+     */
+    export interface LoggingConfigurationProperties {
+        /**
+         * The destination type for log publishing.
+         */
+        logDestinationType?: enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType;
+        /**
+         * The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+         */
+        logExports?: enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem[];
+        /**
+         * Whether to enable or disable S3 Tables log publishing.
+         */
+        s3TableAction?: enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesS3TableAction;
+        /**
+         * The scope for S3 Tables publishing.
+         */
+        s3TableGranularity?: enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity;
+        /**
+         * The KMS key used to encrypt the published S3 Tables.
+         */
+        s3TableKmsKeyId?: string;
+        /**
+         * The system tables (or "all") to publish to S3 Tables.
+         */
+        s3TableNames?: string[];
+        /**
+         * The current state of S3 Tables log publishing.
+         */
+        s3TablePublishStatus?: outputs.redshiftserverless.LoggingConfigurationPropertiesS3TablePublishStatusProperties;
+    }
+
+    /**
+     * The current state of S3 Tables log publishing.
+     */
+    export interface LoggingConfigurationPropertiesS3TablePublishStatusProperties {
+        /**
+         * True when enrolled in every current and future system table rather than an explicit list.
+         */
+        enabledAll?: boolean;
+        /**
+         * Map of system table name to the last ingestion time (ISO-8601).
+         */
+        lastIngestionTimes?: {[key: string]: string};
+        /**
+         * The identifier of the namespace in the S3 table bucket that holds the published tables.
+         */
+        s3TableNamespace?: string;
+        /**
+         * The system tables currently being published.
+         */
+        s3Tables?: string[];
+    }
+
     export interface Namespace {
         /**
          * The Amazon Resource Name (ARN) for the namespace's admin user credentials secret.
@@ -131286,11 +132799,11 @@ export namespace rum {
 export namespace s3 {
     export interface AccessGrantGrantee {
         /**
-         * The unique identifier of the Grantee
+         * The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
          */
         granteeIdentifier: string;
         /**
-         * Configures the transfer acceleration state for an Amazon S3 bucket.
+         * The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
          */
         granteeType: enums.s3.AccessGrantGranteeGranteeType;
     }
@@ -133659,6 +135172,101 @@ export namespace s3outposts {
 }
 
 export namespace s3tables {
+    /**
+     * Specifies the AWS Organization for an organization-level Storage Lens configuration.
+     */
+    export interface StorageLensAwsOrg {
+        /**
+         * The ARN of the AWS Organization.
+         */
+        arn: string;
+    }
+
+    /**
+     * Specifies whether Storage Lens metrics are published to CloudWatch.
+     */
+    export interface StorageLensCloudWatchMetrics {
+        /**
+         * Indicates whether CloudWatch publishing is enabled.
+         */
+        isEnabled: boolean;
+    }
+
+    /**
+     * Specifies where Storage Lens metrics are exported.
+     */
+    export interface StorageLensDataExport {
+        cloudWatchMetrics?: outputs.s3tables.StorageLensCloudWatchMetrics;
+        s3BucketDestination?: outputs.s3tables.StorageLensS3BucketDestination;
+        storageLensTableDestination?: outputs.s3tables.StorageLensTableDestination;
+    }
+
+    /**
+     * Specifies encryption settings for an export destination
+     */
+    export interface StorageLensEncryptionConfiguration {
+        /**
+         * ARN of the KMS key to use for encryption
+         */
+        kmsKeyArn?: string;
+        /**
+         * Server-side encryption algorithm
+         */
+        sseAlgorithm: enums.s3tables.StorageLensEncryptionConfigurationSseAlgorithm;
+    }
+
+    /**
+     * Specifies the general purpose S3 bucket destination for the Storage Lens metrics export.
+     */
+    export interface StorageLensS3BucketDestination {
+        /**
+         * The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration.
+         */
+        accountId: string;
+        /**
+         * The ARN of the destination bucket.
+         */
+        arn: string;
+        encryption?: outputs.s3tables.StorageLensEncryptionConfiguration;
+        /**
+         * The export format.
+         */
+        format: enums.s3tables.StorageLensS3BucketDestinationFormat;
+        /**
+         * The schema version of the export file.
+         */
+        outputSchemaVersion: enums.s3tables.StorageLensS3BucketDestinationOutputSchemaVersion;
+        /**
+         * The prefix under which the export is written.
+         */
+        prefix?: string;
+    }
+
+    /**
+     * Specifies a set of table buckets and regions that scope the Storage Lens configuration. Include and Exclude cannot both be set.
+     */
+    export interface StorageLensScope {
+        /**
+         * The list of AWS Regions.
+         */
+        regions?: string[];
+        /**
+         * The list of table bucket ARNs.
+         */
+        tableBuckets?: string[];
+    }
+
+    /**
+     * Specifies whether Storage Lens metrics are exported to S3 Tables in the account.
+     */
+    export interface StorageLensTableDestination {
+        encryption?: outputs.s3tables.StorageLensEncryptionConfiguration;
+        /**
+         * Indicates whether the S3 Tables export is enabled.
+         */
+        isEnabled: boolean;
+    }
+
     /**
      * Specifies encryption settings for the table bucket
      */

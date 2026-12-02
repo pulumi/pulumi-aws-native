@@ -337,12 +337,18 @@ __all__ = [
     'OnlineEvaluationConfigSessionConfig',
     'PaymentConnectorCredentialsProviderConfiguration',
     'PaymentConnectorPaymentCredentialProviderConfiguration',
+    'PaymentCredentialProviderAmazonPayConfigurationInput',
+    'PaymentCredentialProviderAmazonPayConfigurationOutput',
     'PaymentCredentialProviderCoinbaseCdpConfigurationInput',
     'PaymentCredentialProviderCoinbaseCdpConfigurationOutput',
+    'PaymentCredentialProviderPayPalConfigurationInput',
+    'PaymentCredentialProviderPayPalConfigurationOutput',
     'PaymentCredentialProviderPaymentProviderConfigurationInput',
     'PaymentCredentialProviderPaymentProviderConfigurationOutput',
     'PaymentCredentialProviderSecretInfo',
     'PaymentCredentialProviderSecretReference',
+    'PaymentCredentialProviderStripeConfigurationInput',
+    'PaymentCredentialProviderStripeConfigurationOutput',
     'PaymentCredentialProviderStripePrivyConfigurationInput',
     'PaymentCredentialProviderStripePrivyConfigurationOutput',
     'PaymentManagerAuthorizerConfigurationProperties',
@@ -14556,8 +14562,12 @@ class PaymentConnectorCredentialsProviderConfiguration(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "coinbaseCdp":
+        if key == "amazonPay":
+            suggest = "amazon_pay"
+        elif key == "coinbaseCdp":
             suggest = "coinbase_cdp"
+        elif key == "payPal":
+            suggest = "pay_pal"
         elif key == "stripePrivy":
             suggest = "stripe_privy"
 
@@ -14573,17 +14583,41 @@ class PaymentConnectorCredentialsProviderConfiguration(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 amazon_pay: Optional['outputs.PaymentConnectorPaymentCredentialProviderConfiguration'] = None,
                  coinbase_cdp: Optional['outputs.PaymentConnectorPaymentCredentialProviderConfiguration'] = None,
+                 pay_pal: Optional['outputs.PaymentConnectorPaymentCredentialProviderConfiguration'] = None,
+                 stripe: Optional['outputs.PaymentConnectorPaymentCredentialProviderConfiguration'] = None,
                  stripe_privy: Optional['outputs.PaymentConnectorPaymentCredentialProviderConfiguration'] = None):
+        if amazon_pay is not None:
+            pulumi.set(__self__, "amazon_pay", amazon_pay)
         if coinbase_cdp is not None:
             pulumi.set(__self__, "coinbase_cdp", coinbase_cdp)
+        if pay_pal is not None:
+            pulumi.set(__self__, "pay_pal", pay_pal)
+        if stripe is not None:
+            pulumi.set(__self__, "stripe", stripe)
         if stripe_privy is not None:
             pulumi.set(__self__, "stripe_privy", stripe_privy)
+
+    @_builtins.property
+    @pulumi.getter(name="amazonPay")
+    def amazon_pay(self) -> Optional['outputs.PaymentConnectorPaymentCredentialProviderConfiguration']:
+        return pulumi.get(self, "amazon_pay")
 
     @_builtins.property
     @pulumi.getter(name="coinbaseCdp")
     def coinbase_cdp(self) -> Optional['outputs.PaymentConnectorPaymentCredentialProviderConfiguration']:
         return pulumi.get(self, "coinbase_cdp")
+
+    @_builtins.property
+    @pulumi.getter(name="payPal")
+    def pay_pal(self) -> Optional['outputs.PaymentConnectorPaymentCredentialProviderConfiguration']:
+        return pulumi.get(self, "pay_pal")
+
+    @_builtins.property
+    @pulumi.getter
+    def stripe(self) -> Optional['outputs.PaymentConnectorPaymentCredentialProviderConfiguration']:
+        return pulumi.get(self, "stripe")
 
     @_builtins.property
     @pulumi.getter(name="stripePrivy")
@@ -14624,6 +14658,212 @@ class PaymentConnectorPaymentCredentialProviderConfiguration(dict):
         The ARN of the payment credential provider
         """
         return pulumi.get(self, "credential_provider_arn")
+
+
+@pulumi.output_type
+class PaymentCredentialProviderAmazonPayConfigurationInput(dict):
+    """
+    Amazon Pay configuration with merchant identifiers and a delegated authorization token
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "amazonPayRegion":
+            suggest = "amazon_pay_region"
+        elif key == "merchantId":
+            suggest = "merchant_id"
+        elif key == "storeId":
+            suggest = "store_id"
+        elif key == "authorizationToken":
+            suggest = "authorization_token"
+        elif key == "authorizationTokenConfig":
+            suggest = "authorization_token_config"
+        elif key == "authorizationTokenSource":
+            suggest = "authorization_token_source"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PaymentCredentialProviderAmazonPayConfigurationInput. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PaymentCredentialProviderAmazonPayConfigurationInput.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PaymentCredentialProviderAmazonPayConfigurationInput.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 amazon_pay_region: 'PaymentCredentialProviderAmazonPayRegionType',
+                 environment: 'PaymentCredentialProviderAmazonPayEnvironmentType',
+                 merchant_id: _builtins.str,
+                 store_id: _builtins.str,
+                 authorization_token: Optional[_builtins.str] = None,
+                 authorization_token_config: Optional['outputs.PaymentCredentialProviderSecretReference'] = None,
+                 authorization_token_source: Optional['PaymentCredentialProviderSecretSourceType'] = None):
+        """
+        Amazon Pay configuration with merchant identifiers and a delegated authorization token
+
+        :param _builtins.str merchant_id: The Amazon Pay merchant (seller) ID
+        :param _builtins.str store_id: The Amazon Pay store (client) ID
+        :param _builtins.str authorization_token: The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+        """
+        pulumi.set(__self__, "amazon_pay_region", amazon_pay_region)
+        pulumi.set(__self__, "environment", environment)
+        pulumi.set(__self__, "merchant_id", merchant_id)
+        pulumi.set(__self__, "store_id", store_id)
+        if authorization_token is not None:
+            pulumi.set(__self__, "authorization_token", authorization_token)
+        if authorization_token_config is not None:
+            pulumi.set(__self__, "authorization_token_config", authorization_token_config)
+        if authorization_token_source is not None:
+            pulumi.set(__self__, "authorization_token_source", authorization_token_source)
+
+    @_builtins.property
+    @pulumi.getter(name="amazonPayRegion")
+    def amazon_pay_region(self) -> 'PaymentCredentialProviderAmazonPayRegionType':
+        return pulumi.get(self, "amazon_pay_region")
+
+    @_builtins.property
+    @pulumi.getter
+    def environment(self) -> 'PaymentCredentialProviderAmazonPayEnvironmentType':
+        return pulumi.get(self, "environment")
+
+    @_builtins.property
+    @pulumi.getter(name="merchantId")
+    def merchant_id(self) -> _builtins.str:
+        """
+        The Amazon Pay merchant (seller) ID
+        """
+        return pulumi.get(self, "merchant_id")
+
+    @_builtins.property
+    @pulumi.getter(name="storeId")
+    def store_id(self) -> _builtins.str:
+        """
+        The Amazon Pay store (client) ID
+        """
+        return pulumi.get(self, "store_id")
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationToken")
+    def authorization_token(self) -> Optional[_builtins.str]:
+        """
+        The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+        """
+        return pulumi.get(self, "authorization_token")
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationTokenConfig")
+    def authorization_token_config(self) -> Optional['outputs.PaymentCredentialProviderSecretReference']:
+        return pulumi.get(self, "authorization_token_config")
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationTokenSource")
+    def authorization_token_source(self) -> Optional['PaymentCredentialProviderSecretSourceType']:
+        return pulumi.get(self, "authorization_token_source")
+
+
+@pulumi.output_type
+class PaymentCredentialProviderAmazonPayConfigurationOutput(dict):
+    """
+    Amazon Pay configuration output with the authorization token secret ARN
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "authorizationTokenArn":
+            suggest = "authorization_token_arn"
+        elif key == "merchantId":
+            suggest = "merchant_id"
+        elif key == "storeId":
+            suggest = "store_id"
+        elif key == "amazonPayRegion":
+            suggest = "amazon_pay_region"
+        elif key == "authorizationTokenJsonKey":
+            suggest = "authorization_token_json_key"
+        elif key == "authorizationTokenSource":
+            suggest = "authorization_token_source"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PaymentCredentialProviderAmazonPayConfigurationOutput. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PaymentCredentialProviderAmazonPayConfigurationOutput.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PaymentCredentialProviderAmazonPayConfigurationOutput.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 authorization_token_arn: 'outputs.PaymentCredentialProviderSecretInfo',
+                 environment: 'PaymentCredentialProviderAmazonPayEnvironmentType',
+                 merchant_id: _builtins.str,
+                 store_id: _builtins.str,
+                 amazon_pay_region: Optional['PaymentCredentialProviderAmazonPayRegionType'] = None,
+                 authorization_token_json_key: Optional[_builtins.str] = None,
+                 authorization_token_source: Optional['PaymentCredentialProviderSecretSourceType'] = None):
+        """
+        Amazon Pay configuration output with the authorization token secret ARN
+
+        :param _builtins.str merchant_id: The Amazon Pay merchant (seller) ID
+        :param _builtins.str store_id: The Amazon Pay store (client) ID
+        :param _builtins.str authorization_token_json_key: The JSON key within the secret that contains the authorization token value
+        """
+        pulumi.set(__self__, "authorization_token_arn", authorization_token_arn)
+        pulumi.set(__self__, "environment", environment)
+        pulumi.set(__self__, "merchant_id", merchant_id)
+        pulumi.set(__self__, "store_id", store_id)
+        if amazon_pay_region is not None:
+            pulumi.set(__self__, "amazon_pay_region", amazon_pay_region)
+        if authorization_token_json_key is not None:
+            pulumi.set(__self__, "authorization_token_json_key", authorization_token_json_key)
+        if authorization_token_source is not None:
+            pulumi.set(__self__, "authorization_token_source", authorization_token_source)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationTokenArn")
+    def authorization_token_arn(self) -> 'outputs.PaymentCredentialProviderSecretInfo':
+        return pulumi.get(self, "authorization_token_arn")
+
+    @_builtins.property
+    @pulumi.getter
+    def environment(self) -> 'PaymentCredentialProviderAmazonPayEnvironmentType':
+        return pulumi.get(self, "environment")
+
+    @_builtins.property
+    @pulumi.getter(name="merchantId")
+    def merchant_id(self) -> _builtins.str:
+        """
+        The Amazon Pay merchant (seller) ID
+        """
+        return pulumi.get(self, "merchant_id")
+
+    @_builtins.property
+    @pulumi.getter(name="storeId")
+    def store_id(self) -> _builtins.str:
+        """
+        The Amazon Pay store (client) ID
+        """
+        return pulumi.get(self, "store_id")
+
+    @_builtins.property
+    @pulumi.getter(name="amazonPayRegion")
+    def amazon_pay_region(self) -> Optional['PaymentCredentialProviderAmazonPayRegionType']:
+        return pulumi.get(self, "amazon_pay_region")
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationTokenJsonKey")
+    def authorization_token_json_key(self) -> Optional[_builtins.str]:
+        """
+        The JSON key within the secret that contains the authorization token value
+        """
+        return pulumi.get(self, "authorization_token_json_key")
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationTokenSource")
+    def authorization_token_source(self) -> Optional['PaymentCredentialProviderSecretSourceType']:
+        return pulumi.get(self, "authorization_token_source")
 
 
 @pulumi.output_type
@@ -14842,6 +15082,167 @@ class PaymentCredentialProviderCoinbaseCdpConfigurationOutput(dict):
 
 
 @pulumi.output_type
+class PaymentCredentialProviderPayPalConfigurationInput(dict):
+    """
+    PayPal configuration with REST app credentials
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientId":
+            suggest = "client_id"
+        elif key == "clientSecret":
+            suggest = "client_secret"
+        elif key == "clientSecretConfig":
+            suggest = "client_secret_config"
+        elif key == "clientSecretSource":
+            suggest = "client_secret_source"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PaymentCredentialProviderPayPalConfigurationInput. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PaymentCredentialProviderPayPalConfigurationInput.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PaymentCredentialProviderPayPalConfigurationInput.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_id: _builtins.str,
+                 environment: 'PaymentCredentialProviderPayPalEnvironmentType',
+                 client_secret: Optional[_builtins.str] = None,
+                 client_secret_config: Optional['outputs.PaymentCredentialProviderSecretReference'] = None,
+                 client_secret_source: Optional['PaymentCredentialProviderSecretSourceType'] = None):
+        """
+        PayPal configuration with REST app credentials
+
+        :param _builtins.str client_id: The PayPal REST app client ID
+        :param _builtins.str client_secret: The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "environment", environment)
+        if client_secret is not None:
+            pulumi.set(__self__, "client_secret", client_secret)
+        if client_secret_config is not None:
+            pulumi.set(__self__, "client_secret_config", client_secret_config)
+        if client_secret_source is not None:
+            pulumi.set(__self__, "client_secret_source", client_secret_source)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        The PayPal REST app client ID
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def environment(self) -> 'PaymentCredentialProviderPayPalEnvironmentType':
+        return pulumi.get(self, "environment")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecret")
+    def client_secret(self) -> Optional[_builtins.str]:
+        """
+        The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+        """
+        return pulumi.get(self, "client_secret")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretConfig")
+    def client_secret_config(self) -> Optional['outputs.PaymentCredentialProviderSecretReference']:
+        return pulumi.get(self, "client_secret_config")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretSource")
+    def client_secret_source(self) -> Optional['PaymentCredentialProviderSecretSourceType']:
+        return pulumi.get(self, "client_secret_source")
+
+
+@pulumi.output_type
+class PaymentCredentialProviderPayPalConfigurationOutput(dict):
+    """
+    PayPal configuration output with the client secret ARN
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientId":
+            suggest = "client_id"
+        elif key == "clientSecretArn":
+            suggest = "client_secret_arn"
+        elif key == "clientSecretJsonKey":
+            suggest = "client_secret_json_key"
+        elif key == "clientSecretSource":
+            suggest = "client_secret_source"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PaymentCredentialProviderPayPalConfigurationOutput. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PaymentCredentialProviderPayPalConfigurationOutput.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PaymentCredentialProviderPayPalConfigurationOutput.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_id: _builtins.str,
+                 client_secret_arn: 'outputs.PaymentCredentialProviderSecretInfo',
+                 environment: 'PaymentCredentialProviderPayPalEnvironmentType',
+                 client_secret_json_key: Optional[_builtins.str] = None,
+                 client_secret_source: Optional['PaymentCredentialProviderSecretSourceType'] = None):
+        """
+        PayPal configuration output with the client secret ARN
+
+        :param _builtins.str client_id: The PayPal REST app client ID
+        :param _builtins.str client_secret_json_key: The JSON key within the secret that contains the client secret value
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "client_secret_arn", client_secret_arn)
+        pulumi.set(__self__, "environment", environment)
+        if client_secret_json_key is not None:
+            pulumi.set(__self__, "client_secret_json_key", client_secret_json_key)
+        if client_secret_source is not None:
+            pulumi.set(__self__, "client_secret_source", client_secret_source)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> _builtins.str:
+        """
+        The PayPal REST app client ID
+        """
+        return pulumi.get(self, "client_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretArn")
+    def client_secret_arn(self) -> 'outputs.PaymentCredentialProviderSecretInfo':
+        return pulumi.get(self, "client_secret_arn")
+
+    @_builtins.property
+    @pulumi.getter
+    def environment(self) -> 'PaymentCredentialProviderPayPalEnvironmentType':
+        return pulumi.get(self, "environment")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretJsonKey")
+    def client_secret_json_key(self) -> Optional[_builtins.str]:
+        """
+        The JSON key within the secret that contains the client secret value
+        """
+        return pulumi.get(self, "client_secret_json_key")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretSource")
+    def client_secret_source(self) -> Optional['PaymentCredentialProviderSecretSourceType']:
+        return pulumi.get(self, "client_secret_source")
+
+
+@pulumi.output_type
 class PaymentCredentialProviderPaymentProviderConfigurationInput(dict):
     """
     Provider configuration input containing secrets for creation/update
@@ -14849,8 +15250,14 @@ class PaymentCredentialProviderPaymentProviderConfigurationInput(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "coinbaseCdpConfiguration":
+        if key == "amazonPayConfiguration":
+            suggest = "amazon_pay_configuration"
+        elif key == "coinbaseCdpConfiguration":
             suggest = "coinbase_cdp_configuration"
+        elif key == "payPalConfiguration":
+            suggest = "pay_pal_configuration"
+        elif key == "stripeConfiguration":
+            suggest = "stripe_configuration"
         elif key == "stripePrivyConfiguration":
             suggest = "stripe_privy_configuration"
 
@@ -14866,20 +15273,44 @@ class PaymentCredentialProviderPaymentProviderConfigurationInput(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 amazon_pay_configuration: Optional['outputs.PaymentCredentialProviderAmazonPayConfigurationInput'] = None,
                  coinbase_cdp_configuration: Optional['outputs.PaymentCredentialProviderCoinbaseCdpConfigurationInput'] = None,
+                 pay_pal_configuration: Optional['outputs.PaymentCredentialProviderPayPalConfigurationInput'] = None,
+                 stripe_configuration: Optional['outputs.PaymentCredentialProviderStripeConfigurationInput'] = None,
                  stripe_privy_configuration: Optional['outputs.PaymentCredentialProviderStripePrivyConfigurationInput'] = None):
         """
         Provider configuration input containing secrets for creation/update
         """
+        if amazon_pay_configuration is not None:
+            pulumi.set(__self__, "amazon_pay_configuration", amazon_pay_configuration)
         if coinbase_cdp_configuration is not None:
             pulumi.set(__self__, "coinbase_cdp_configuration", coinbase_cdp_configuration)
+        if pay_pal_configuration is not None:
+            pulumi.set(__self__, "pay_pal_configuration", pay_pal_configuration)
+        if stripe_configuration is not None:
+            pulumi.set(__self__, "stripe_configuration", stripe_configuration)
         if stripe_privy_configuration is not None:
             pulumi.set(__self__, "stripe_privy_configuration", stripe_privy_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="amazonPayConfiguration")
+    def amazon_pay_configuration(self) -> Optional['outputs.PaymentCredentialProviderAmazonPayConfigurationInput']:
+        return pulumi.get(self, "amazon_pay_configuration")
 
     @_builtins.property
     @pulumi.getter(name="coinbaseCdpConfiguration")
     def coinbase_cdp_configuration(self) -> Optional['outputs.PaymentCredentialProviderCoinbaseCdpConfigurationInput']:
         return pulumi.get(self, "coinbase_cdp_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="payPalConfiguration")
+    def pay_pal_configuration(self) -> Optional['outputs.PaymentCredentialProviderPayPalConfigurationInput']:
+        return pulumi.get(self, "pay_pal_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="stripeConfiguration")
+    def stripe_configuration(self) -> Optional['outputs.PaymentCredentialProviderStripeConfigurationInput']:
+        return pulumi.get(self, "stripe_configuration")
 
     @_builtins.property
     @pulumi.getter(name="stripePrivyConfiguration")
@@ -14895,8 +15326,14 @@ class PaymentCredentialProviderPaymentProviderConfigurationOutput(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "coinbaseCdpConfiguration":
+        if key == "amazonPayConfiguration":
+            suggest = "amazon_pay_configuration"
+        elif key == "coinbaseCdpConfiguration":
             suggest = "coinbase_cdp_configuration"
+        elif key == "payPalConfiguration":
+            suggest = "pay_pal_configuration"
+        elif key == "stripeConfiguration":
+            suggest = "stripe_configuration"
         elif key == "stripePrivyConfiguration":
             suggest = "stripe_privy_configuration"
 
@@ -14912,20 +15349,44 @@ class PaymentCredentialProviderPaymentProviderConfigurationOutput(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 amazon_pay_configuration: Optional['outputs.PaymentCredentialProviderAmazonPayConfigurationOutput'] = None,
                  coinbase_cdp_configuration: Optional['outputs.PaymentCredentialProviderCoinbaseCdpConfigurationOutput'] = None,
+                 pay_pal_configuration: Optional['outputs.PaymentCredentialProviderPayPalConfigurationOutput'] = None,
+                 stripe_configuration: Optional['outputs.PaymentCredentialProviderStripeConfigurationOutput'] = None,
                  stripe_privy_configuration: Optional['outputs.PaymentCredentialProviderStripePrivyConfigurationOutput'] = None):
         """
         Provider configuration output containing secret ARNs (no raw secrets)
         """
+        if amazon_pay_configuration is not None:
+            pulumi.set(__self__, "amazon_pay_configuration", amazon_pay_configuration)
         if coinbase_cdp_configuration is not None:
             pulumi.set(__self__, "coinbase_cdp_configuration", coinbase_cdp_configuration)
+        if pay_pal_configuration is not None:
+            pulumi.set(__self__, "pay_pal_configuration", pay_pal_configuration)
+        if stripe_configuration is not None:
+            pulumi.set(__self__, "stripe_configuration", stripe_configuration)
         if stripe_privy_configuration is not None:
             pulumi.set(__self__, "stripe_privy_configuration", stripe_privy_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="amazonPayConfiguration")
+    def amazon_pay_configuration(self) -> Optional['outputs.PaymentCredentialProviderAmazonPayConfigurationOutput']:
+        return pulumi.get(self, "amazon_pay_configuration")
 
     @_builtins.property
     @pulumi.getter(name="coinbaseCdpConfiguration")
     def coinbase_cdp_configuration(self) -> Optional['outputs.PaymentCredentialProviderCoinbaseCdpConfigurationOutput']:
         return pulumi.get(self, "coinbase_cdp_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="payPalConfiguration")
+    def pay_pal_configuration(self) -> Optional['outputs.PaymentCredentialProviderPayPalConfigurationOutput']:
+        return pulumi.get(self, "pay_pal_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="stripeConfiguration")
+    def stripe_configuration(self) -> Optional['outputs.PaymentCredentialProviderStripeConfigurationOutput']:
+        return pulumi.get(self, "stripe_configuration")
 
     @_builtins.property
     @pulumi.getter(name="stripePrivyConfiguration")
@@ -15024,6 +15485,155 @@ class PaymentCredentialProviderSecretReference(dict):
         The ID or ARN of the secret in AWS Secrets Manager
         """
         return pulumi.get(self, "secret_id")
+
+
+@pulumi.output_type
+class PaymentCredentialProviderStripeConfigurationInput(dict):
+    """
+    Stripe configuration with a restricted key, supplied inline (MANAGED) or as a Secrets Manager reference (EXTERNAL)
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "publishableKey":
+            suggest = "publishable_key"
+        elif key == "restrictedKey":
+            suggest = "restricted_key"
+        elif key == "restrictedKeyConfig":
+            suggest = "restricted_key_config"
+        elif key == "restrictedKeySource":
+            suggest = "restricted_key_source"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PaymentCredentialProviderStripeConfigurationInput. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PaymentCredentialProviderStripeConfigurationInput.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PaymentCredentialProviderStripeConfigurationInput.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 publishable_key: Optional[_builtins.str] = None,
+                 restricted_key: Optional[_builtins.str] = None,
+                 restricted_key_config: Optional['outputs.PaymentCredentialProviderSecretReference'] = None,
+                 restricted_key_source: Optional['PaymentCredentialProviderSecretSourceType'] = None):
+        """
+        Stripe configuration with a restricted key, supplied inline (MANAGED) or as a Secrets Manager reference (EXTERNAL)
+
+        :param _builtins.str publishable_key: The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+        :param _builtins.str restricted_key: The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+        """
+        if publishable_key is not None:
+            pulumi.set(__self__, "publishable_key", publishable_key)
+        if restricted_key is not None:
+            pulumi.set(__self__, "restricted_key", restricted_key)
+        if restricted_key_config is not None:
+            pulumi.set(__self__, "restricted_key_config", restricted_key_config)
+        if restricted_key_source is not None:
+            pulumi.set(__self__, "restricted_key_source", restricted_key_source)
+
+    @_builtins.property
+    @pulumi.getter(name="publishableKey")
+    def publishable_key(self) -> Optional[_builtins.str]:
+        """
+        The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+        """
+        return pulumi.get(self, "publishable_key")
+
+    @_builtins.property
+    @pulumi.getter(name="restrictedKey")
+    def restricted_key(self) -> Optional[_builtins.str]:
+        """
+        The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+        """
+        return pulumi.get(self, "restricted_key")
+
+    @_builtins.property
+    @pulumi.getter(name="restrictedKeyConfig")
+    def restricted_key_config(self) -> Optional['outputs.PaymentCredentialProviderSecretReference']:
+        return pulumi.get(self, "restricted_key_config")
+
+    @_builtins.property
+    @pulumi.getter(name="restrictedKeySource")
+    def restricted_key_source(self) -> Optional['PaymentCredentialProviderSecretSourceType']:
+        return pulumi.get(self, "restricted_key_source")
+
+
+@pulumi.output_type
+class PaymentCredentialProviderStripeConfigurationOutput(dict):
+    """
+    Stripe configuration output with the restricted key secret ARN
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "restrictedKeyArn":
+            suggest = "restricted_key_arn"
+        elif key == "publishableKey":
+            suggest = "publishable_key"
+        elif key == "restrictedKeyJsonKey":
+            suggest = "restricted_key_json_key"
+        elif key == "restrictedKeySource":
+            suggest = "restricted_key_source"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PaymentCredentialProviderStripeConfigurationOutput. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PaymentCredentialProviderStripeConfigurationOutput.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PaymentCredentialProviderStripeConfigurationOutput.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 restricted_key_arn: 'outputs.PaymentCredentialProviderSecretInfo',
+                 publishable_key: Optional[_builtins.str] = None,
+                 restricted_key_json_key: Optional[_builtins.str] = None,
+                 restricted_key_source: Optional['PaymentCredentialProviderSecretSourceType'] = None):
+        """
+        Stripe configuration output with the restricted key secret ARN
+
+        :param _builtins.str publishable_key: The Stripe publishable key stored on the provider. Only present when one was supplied.
+        :param _builtins.str restricted_key_json_key: The JSON key within the secret that contains the restricted key value
+        """
+        pulumi.set(__self__, "restricted_key_arn", restricted_key_arn)
+        if publishable_key is not None:
+            pulumi.set(__self__, "publishable_key", publishable_key)
+        if restricted_key_json_key is not None:
+            pulumi.set(__self__, "restricted_key_json_key", restricted_key_json_key)
+        if restricted_key_source is not None:
+            pulumi.set(__self__, "restricted_key_source", restricted_key_source)
+
+    @_builtins.property
+    @pulumi.getter(name="restrictedKeyArn")
+    def restricted_key_arn(self) -> 'outputs.PaymentCredentialProviderSecretInfo':
+        return pulumi.get(self, "restricted_key_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="publishableKey")
+    def publishable_key(self) -> Optional[_builtins.str]:
+        """
+        The Stripe publishable key stored on the provider. Only present when one was supplied.
+        """
+        return pulumi.get(self, "publishable_key")
+
+    @_builtins.property
+    @pulumi.getter(name="restrictedKeyJsonKey")
+    def restricted_key_json_key(self) -> Optional[_builtins.str]:
+        """
+        The JSON key within the secret that contains the restricted key value
+        """
+        return pulumi.get(self, "restricted_key_json_key")
+
+    @_builtins.property
+    @pulumi.getter(name="restrictedKeySource")
+    def restricted_key_source(self) -> Optional['PaymentCredentialProviderSecretSourceType']:
+        return pulumi.get(self, "restricted_key_source")
 
 
 @pulumi.output_type

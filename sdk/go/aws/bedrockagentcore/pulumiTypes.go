@@ -41661,7 +41661,10 @@ type OnlineEvaluationConfigTag struct {
 }
 
 type PaymentConnectorCredentialsProviderConfiguration struct {
+	AmazonPay   *PaymentConnectorPaymentCredentialProviderConfiguration `pulumi:"amazonPay"`
 	CoinbaseCdp *PaymentConnectorPaymentCredentialProviderConfiguration `pulumi:"coinbaseCdp"`
+	PayPal      *PaymentConnectorPaymentCredentialProviderConfiguration `pulumi:"payPal"`
+	Stripe      *PaymentConnectorPaymentCredentialProviderConfiguration `pulumi:"stripe"`
 	StripePrivy *PaymentConnectorPaymentCredentialProviderConfiguration `pulumi:"stripePrivy"`
 }
 
@@ -41677,7 +41680,10 @@ type PaymentConnectorCredentialsProviderConfigurationInput interface {
 }
 
 type PaymentConnectorCredentialsProviderConfigurationArgs struct {
+	AmazonPay   PaymentConnectorPaymentCredentialProviderConfigurationPtrInput `pulumi:"amazonPay"`
 	CoinbaseCdp PaymentConnectorPaymentCredentialProviderConfigurationPtrInput `pulumi:"coinbaseCdp"`
+	PayPal      PaymentConnectorPaymentCredentialProviderConfigurationPtrInput `pulumi:"payPal"`
+	Stripe      PaymentConnectorPaymentCredentialProviderConfigurationPtrInput `pulumi:"stripe"`
 	StripePrivy PaymentConnectorPaymentCredentialProviderConfigurationPtrInput `pulumi:"stripePrivy"`
 }
 
@@ -41732,9 +41738,27 @@ func (o PaymentConnectorCredentialsProviderConfigurationOutput) ToPaymentConnect
 	return o
 }
 
+func (o PaymentConnectorCredentialsProviderConfigurationOutput) AmazonPay() PaymentConnectorPaymentCredentialProviderConfigurationPtrOutput {
+	return o.ApplyT(func(v PaymentConnectorCredentialsProviderConfiguration) *PaymentConnectorPaymentCredentialProviderConfiguration {
+		return v.AmazonPay
+	}).(PaymentConnectorPaymentCredentialProviderConfigurationPtrOutput)
+}
+
 func (o PaymentConnectorCredentialsProviderConfigurationOutput) CoinbaseCdp() PaymentConnectorPaymentCredentialProviderConfigurationPtrOutput {
 	return o.ApplyT(func(v PaymentConnectorCredentialsProviderConfiguration) *PaymentConnectorPaymentCredentialProviderConfiguration {
 		return v.CoinbaseCdp
+	}).(PaymentConnectorPaymentCredentialProviderConfigurationPtrOutput)
+}
+
+func (o PaymentConnectorCredentialsProviderConfigurationOutput) PayPal() PaymentConnectorPaymentCredentialProviderConfigurationPtrOutput {
+	return o.ApplyT(func(v PaymentConnectorCredentialsProviderConfiguration) *PaymentConnectorPaymentCredentialProviderConfiguration {
+		return v.PayPal
+	}).(PaymentConnectorPaymentCredentialProviderConfigurationPtrOutput)
+}
+
+func (o PaymentConnectorCredentialsProviderConfigurationOutput) Stripe() PaymentConnectorPaymentCredentialProviderConfigurationPtrOutput {
+	return o.ApplyT(func(v PaymentConnectorCredentialsProviderConfiguration) *PaymentConnectorPaymentCredentialProviderConfiguration {
+		return v.Stripe
 	}).(PaymentConnectorPaymentCredentialProviderConfigurationPtrOutput)
 }
 
@@ -41898,6 +41922,412 @@ func (o PaymentConnectorPaymentCredentialProviderConfigurationPtrOutput) Credent
 			return nil
 		}
 		return &v.CredentialProviderArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// Amazon Pay configuration with merchant identifiers and a delegated authorization token
+type PaymentCredentialProviderAmazonPayConfigurationInput struct {
+	AmazonPayRegion PaymentCredentialProviderAmazonPayRegionType `pulumi:"amazonPayRegion"`
+	// The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+	AuthorizationToken       *string                                           `pulumi:"authorizationToken"`
+	AuthorizationTokenConfig *PaymentCredentialProviderSecretReference         `pulumi:"authorizationTokenConfig"`
+	AuthorizationTokenSource *PaymentCredentialProviderSecretSourceType        `pulumi:"authorizationTokenSource"`
+	Environment              PaymentCredentialProviderAmazonPayEnvironmentType `pulumi:"environment"`
+	// The Amazon Pay merchant (seller) ID
+	MerchantId string `pulumi:"merchantId"`
+	// The Amazon Pay store (client) ID
+	StoreId string `pulumi:"storeId"`
+}
+
+// PaymentCredentialProviderAmazonPayConfigurationInputInput is an input type that accepts PaymentCredentialProviderAmazonPayConfigurationInputArgs and PaymentCredentialProviderAmazonPayConfigurationInputOutput values.
+// You can construct a concrete instance of `PaymentCredentialProviderAmazonPayConfigurationInputInput` via:
+//
+//	PaymentCredentialProviderAmazonPayConfigurationInputArgs{...}
+type PaymentCredentialProviderAmazonPayConfigurationInputInput interface {
+	pulumi.Input
+
+	ToPaymentCredentialProviderAmazonPayConfigurationInputOutput() PaymentCredentialProviderAmazonPayConfigurationInputOutput
+	ToPaymentCredentialProviderAmazonPayConfigurationInputOutputWithContext(context.Context) PaymentCredentialProviderAmazonPayConfigurationInputOutput
+}
+
+// Amazon Pay configuration with merchant identifiers and a delegated authorization token
+type PaymentCredentialProviderAmazonPayConfigurationInputArgs struct {
+	AmazonPayRegion PaymentCredentialProviderAmazonPayRegionTypeInput `pulumi:"amazonPayRegion"`
+	// The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+	AuthorizationToken       pulumi.StringPtrInput                                  `pulumi:"authorizationToken"`
+	AuthorizationTokenConfig PaymentCredentialProviderSecretReferencePtrInput       `pulumi:"authorizationTokenConfig"`
+	AuthorizationTokenSource PaymentCredentialProviderSecretSourceTypePtrInput      `pulumi:"authorizationTokenSource"`
+	Environment              PaymentCredentialProviderAmazonPayEnvironmentTypeInput `pulumi:"environment"`
+	// The Amazon Pay merchant (seller) ID
+	MerchantId pulumi.StringInput `pulumi:"merchantId"`
+	// The Amazon Pay store (client) ID
+	StoreId pulumi.StringInput `pulumi:"storeId"`
+}
+
+func (PaymentCredentialProviderAmazonPayConfigurationInputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PaymentCredentialProviderAmazonPayConfigurationInput)(nil)).Elem()
+}
+
+func (i PaymentCredentialProviderAmazonPayConfigurationInputArgs) ToPaymentCredentialProviderAmazonPayConfigurationInputOutput() PaymentCredentialProviderAmazonPayConfigurationInputOutput {
+	return i.ToPaymentCredentialProviderAmazonPayConfigurationInputOutputWithContext(context.Background())
+}
+
+func (i PaymentCredentialProviderAmazonPayConfigurationInputArgs) ToPaymentCredentialProviderAmazonPayConfigurationInputOutputWithContext(ctx context.Context) PaymentCredentialProviderAmazonPayConfigurationInputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PaymentCredentialProviderAmazonPayConfigurationInputOutput)
+}
+
+func (i PaymentCredentialProviderAmazonPayConfigurationInputArgs) ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutput() PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput {
+	return i.ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutputWithContext(context.Background())
+}
+
+func (i PaymentCredentialProviderAmazonPayConfigurationInputArgs) ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PaymentCredentialProviderAmazonPayConfigurationInputOutput).ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutputWithContext(ctx)
+}
+
+// PaymentCredentialProviderAmazonPayConfigurationInputPtrInput is an input type that accepts PaymentCredentialProviderAmazonPayConfigurationInputArgs, PaymentCredentialProviderAmazonPayConfigurationInputPtr and PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput values.
+// You can construct a concrete instance of `PaymentCredentialProviderAmazonPayConfigurationInputPtrInput` via:
+//
+//	        PaymentCredentialProviderAmazonPayConfigurationInputArgs{...}
+//
+//	or:
+//
+//	        nil
+type PaymentCredentialProviderAmazonPayConfigurationInputPtrInput interface {
+	pulumi.Input
+
+	ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutput() PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput
+	ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutputWithContext(context.Context) PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput
+}
+
+type paymentCredentialProviderAmazonPayConfigurationInputPtrType PaymentCredentialProviderAmazonPayConfigurationInputArgs
+
+func PaymentCredentialProviderAmazonPayConfigurationInputPtr(v *PaymentCredentialProviderAmazonPayConfigurationInputArgs) PaymentCredentialProviderAmazonPayConfigurationInputPtrInput {
+	return (*paymentCredentialProviderAmazonPayConfigurationInputPtrType)(v)
+}
+
+func (*paymentCredentialProviderAmazonPayConfigurationInputPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PaymentCredentialProviderAmazonPayConfigurationInput)(nil)).Elem()
+}
+
+func (i *paymentCredentialProviderAmazonPayConfigurationInputPtrType) ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutput() PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput {
+	return i.ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutputWithContext(context.Background())
+}
+
+func (i *paymentCredentialProviderAmazonPayConfigurationInputPtrType) ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput)
+}
+
+// Amazon Pay configuration with merchant identifiers and a delegated authorization token
+type PaymentCredentialProviderAmazonPayConfigurationInputOutput struct{ *pulumi.OutputState }
+
+func (PaymentCredentialProviderAmazonPayConfigurationInputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PaymentCredentialProviderAmazonPayConfigurationInput)(nil)).Elem()
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputOutput) ToPaymentCredentialProviderAmazonPayConfigurationInputOutput() PaymentCredentialProviderAmazonPayConfigurationInputOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputOutput) ToPaymentCredentialProviderAmazonPayConfigurationInputOutputWithContext(ctx context.Context) PaymentCredentialProviderAmazonPayConfigurationInputOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputOutput) ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutput() PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput {
+	return o.ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutputWithContext(context.Background())
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputOutput) ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PaymentCredentialProviderAmazonPayConfigurationInput) *PaymentCredentialProviderAmazonPayConfigurationInput {
+		return &v
+	}).(PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputOutput) AmazonPayRegion() PaymentCredentialProviderAmazonPayRegionTypeOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationInput) PaymentCredentialProviderAmazonPayRegionType {
+		return v.AmazonPayRegion
+	}).(PaymentCredentialProviderAmazonPayRegionTypeOutput)
+}
+
+// The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+func (o PaymentCredentialProviderAmazonPayConfigurationInputOutput) AuthorizationToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationInput) *string { return v.AuthorizationToken }).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputOutput) AuthorizationTokenConfig() PaymentCredentialProviderSecretReferencePtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationInput) *PaymentCredentialProviderSecretReference {
+		return v.AuthorizationTokenConfig
+	}).(PaymentCredentialProviderSecretReferencePtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputOutput) AuthorizationTokenSource() PaymentCredentialProviderSecretSourceTypePtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationInput) *PaymentCredentialProviderSecretSourceType {
+		return v.AuthorizationTokenSource
+	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputOutput) Environment() PaymentCredentialProviderAmazonPayEnvironmentTypeOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationInput) PaymentCredentialProviderAmazonPayEnvironmentType {
+		return v.Environment
+	}).(PaymentCredentialProviderAmazonPayEnvironmentTypeOutput)
+}
+
+// The Amazon Pay merchant (seller) ID
+func (o PaymentCredentialProviderAmazonPayConfigurationInputOutput) MerchantId() pulumi.StringOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationInput) string { return v.MerchantId }).(pulumi.StringOutput)
+}
+
+// The Amazon Pay store (client) ID
+func (o PaymentCredentialProviderAmazonPayConfigurationInputOutput) StoreId() pulumi.StringOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationInput) string { return v.StoreId }).(pulumi.StringOutput)
+}
+
+type PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput struct{ *pulumi.OutputState }
+
+func (PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PaymentCredentialProviderAmazonPayConfigurationInput)(nil)).Elem()
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput) ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutput() PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput) ToPaymentCredentialProviderAmazonPayConfigurationInputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput) Elem() PaymentCredentialProviderAmazonPayConfigurationInputOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationInput) PaymentCredentialProviderAmazonPayConfigurationInput {
+		if v != nil {
+			return *v
+		}
+		var ret PaymentCredentialProviderAmazonPayConfigurationInput
+		return ret
+	}).(PaymentCredentialProviderAmazonPayConfigurationInputOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput) AmazonPayRegion() PaymentCredentialProviderAmazonPayRegionTypePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationInput) *PaymentCredentialProviderAmazonPayRegionType {
+		if v == nil {
+			return nil
+		}
+		return &v.AmazonPayRegion
+	}).(PaymentCredentialProviderAmazonPayRegionTypePtrOutput)
+}
+
+// The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+func (o PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput) AuthorizationToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationInput) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthorizationToken
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput) AuthorizationTokenConfig() PaymentCredentialProviderSecretReferencePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationInput) *PaymentCredentialProviderSecretReference {
+		if v == nil {
+			return nil
+		}
+		return v.AuthorizationTokenConfig
+	}).(PaymentCredentialProviderSecretReferencePtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput) AuthorizationTokenSource() PaymentCredentialProviderSecretSourceTypePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationInput) *PaymentCredentialProviderSecretSourceType {
+		if v == nil {
+			return nil
+		}
+		return v.AuthorizationTokenSource
+	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput) Environment() PaymentCredentialProviderAmazonPayEnvironmentTypePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationInput) *PaymentCredentialProviderAmazonPayEnvironmentType {
+		if v == nil {
+			return nil
+		}
+		return &v.Environment
+	}).(PaymentCredentialProviderAmazonPayEnvironmentTypePtrOutput)
+}
+
+// The Amazon Pay merchant (seller) ID
+func (o PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput) MerchantId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationInput) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.MerchantId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Amazon Pay store (client) ID
+func (o PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput) StoreId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationInput) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.StoreId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Amazon Pay configuration output with the authorization token secret ARN
+type PaymentCredentialProviderAmazonPayConfigurationOutput struct {
+	AmazonPayRegion       *PaymentCredentialProviderAmazonPayRegionType `pulumi:"amazonPayRegion"`
+	AuthorizationTokenArn PaymentCredentialProviderSecretInfo           `pulumi:"authorizationTokenArn"`
+	// The JSON key within the secret that contains the authorization token value
+	AuthorizationTokenJsonKey *string                                           `pulumi:"authorizationTokenJsonKey"`
+	AuthorizationTokenSource  *PaymentCredentialProviderSecretSourceType        `pulumi:"authorizationTokenSource"`
+	Environment               PaymentCredentialProviderAmazonPayEnvironmentType `pulumi:"environment"`
+	// The Amazon Pay merchant (seller) ID
+	MerchantId string `pulumi:"merchantId"`
+	// The Amazon Pay store (client) ID
+	StoreId string `pulumi:"storeId"`
+}
+
+// Amazon Pay configuration output with the authorization token secret ARN
+type PaymentCredentialProviderAmazonPayConfigurationOutputOutput struct{ *pulumi.OutputState }
+
+func (PaymentCredentialProviderAmazonPayConfigurationOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PaymentCredentialProviderAmazonPayConfigurationOutput)(nil)).Elem()
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputOutput) ToPaymentCredentialProviderAmazonPayConfigurationOutputOutput() PaymentCredentialProviderAmazonPayConfigurationOutputOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputOutput) ToPaymentCredentialProviderAmazonPayConfigurationOutputOutputWithContext(ctx context.Context) PaymentCredentialProviderAmazonPayConfigurationOutputOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputOutput) AmazonPayRegion() PaymentCredentialProviderAmazonPayRegionTypePtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationOutput) *PaymentCredentialProviderAmazonPayRegionType {
+		return v.AmazonPayRegion
+	}).(PaymentCredentialProviderAmazonPayRegionTypePtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputOutput) AuthorizationTokenArn() PaymentCredentialProviderSecretInfoOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationOutput) PaymentCredentialProviderSecretInfo {
+		return v.AuthorizationTokenArn
+	}).(PaymentCredentialProviderSecretInfoOutput)
+}
+
+// The JSON key within the secret that contains the authorization token value
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputOutput) AuthorizationTokenJsonKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationOutput) *string {
+		return v.AuthorizationTokenJsonKey
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputOutput) AuthorizationTokenSource() PaymentCredentialProviderSecretSourceTypePtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationOutput) *PaymentCredentialProviderSecretSourceType {
+		return v.AuthorizationTokenSource
+	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputOutput) Environment() PaymentCredentialProviderAmazonPayEnvironmentTypeOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationOutput) PaymentCredentialProviderAmazonPayEnvironmentType {
+		return v.Environment
+	}).(PaymentCredentialProviderAmazonPayEnvironmentTypeOutput)
+}
+
+// The Amazon Pay merchant (seller) ID
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputOutput) MerchantId() pulumi.StringOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationOutput) string { return v.MerchantId }).(pulumi.StringOutput)
+}
+
+// The Amazon Pay store (client) ID
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputOutput) StoreId() pulumi.StringOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderAmazonPayConfigurationOutput) string { return v.StoreId }).(pulumi.StringOutput)
+}
+
+type PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput struct{ *pulumi.OutputState }
+
+func (PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PaymentCredentialProviderAmazonPayConfigurationOutput)(nil)).Elem()
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput) ToPaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput() PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput) ToPaymentCredentialProviderAmazonPayConfigurationOutputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput) Elem() PaymentCredentialProviderAmazonPayConfigurationOutputOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationOutput) PaymentCredentialProviderAmazonPayConfigurationOutput {
+		if v != nil {
+			return *v
+		}
+		var ret PaymentCredentialProviderAmazonPayConfigurationOutput
+		return ret
+	}).(PaymentCredentialProviderAmazonPayConfigurationOutputOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput) AmazonPayRegion() PaymentCredentialProviderAmazonPayRegionTypePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationOutput) *PaymentCredentialProviderAmazonPayRegionType {
+		if v == nil {
+			return nil
+		}
+		return v.AmazonPayRegion
+	}).(PaymentCredentialProviderAmazonPayRegionTypePtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput) AuthorizationTokenArn() PaymentCredentialProviderSecretInfoPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationOutput) *PaymentCredentialProviderSecretInfo {
+		if v == nil {
+			return nil
+		}
+		return &v.AuthorizationTokenArn
+	}).(PaymentCredentialProviderSecretInfoPtrOutput)
+}
+
+// The JSON key within the secret that contains the authorization token value
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput) AuthorizationTokenJsonKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationOutput) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AuthorizationTokenJsonKey
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput) AuthorizationTokenSource() PaymentCredentialProviderSecretSourceTypePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationOutput) *PaymentCredentialProviderSecretSourceType {
+		if v == nil {
+			return nil
+		}
+		return v.AuthorizationTokenSource
+	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
+}
+
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput) Environment() PaymentCredentialProviderAmazonPayEnvironmentTypePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationOutput) *PaymentCredentialProviderAmazonPayEnvironmentType {
+		if v == nil {
+			return nil
+		}
+		return &v.Environment
+	}).(PaymentCredentialProviderAmazonPayEnvironmentTypePtrOutput)
+}
+
+// The Amazon Pay merchant (seller) ID
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput) MerchantId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationOutput) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.MerchantId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Amazon Pay store (client) ID
+func (o PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput) StoreId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderAmazonPayConfigurationOutput) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.StoreId
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -42305,9 +42735,347 @@ func (o PaymentCredentialProviderCoinbaseCdpConfigurationOutputPtrOutput) Wallet
 	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
 }
 
+// PayPal configuration with REST app credentials
+type PaymentCredentialProviderPayPalConfigurationInput struct {
+	// The PayPal REST app client ID
+	ClientId string `pulumi:"clientId"`
+	// The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+	ClientSecret       *string                                        `pulumi:"clientSecret"`
+	ClientSecretConfig *PaymentCredentialProviderSecretReference      `pulumi:"clientSecretConfig"`
+	ClientSecretSource *PaymentCredentialProviderSecretSourceType     `pulumi:"clientSecretSource"`
+	Environment        PaymentCredentialProviderPayPalEnvironmentType `pulumi:"environment"`
+}
+
+// PaymentCredentialProviderPayPalConfigurationInputInput is an input type that accepts PaymentCredentialProviderPayPalConfigurationInputArgs and PaymentCredentialProviderPayPalConfigurationInputOutput values.
+// You can construct a concrete instance of `PaymentCredentialProviderPayPalConfigurationInputInput` via:
+//
+//	PaymentCredentialProviderPayPalConfigurationInputArgs{...}
+type PaymentCredentialProviderPayPalConfigurationInputInput interface {
+	pulumi.Input
+
+	ToPaymentCredentialProviderPayPalConfigurationInputOutput() PaymentCredentialProviderPayPalConfigurationInputOutput
+	ToPaymentCredentialProviderPayPalConfigurationInputOutputWithContext(context.Context) PaymentCredentialProviderPayPalConfigurationInputOutput
+}
+
+// PayPal configuration with REST app credentials
+type PaymentCredentialProviderPayPalConfigurationInputArgs struct {
+	// The PayPal REST app client ID
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+	ClientSecret       pulumi.StringPtrInput                               `pulumi:"clientSecret"`
+	ClientSecretConfig PaymentCredentialProviderSecretReferencePtrInput    `pulumi:"clientSecretConfig"`
+	ClientSecretSource PaymentCredentialProviderSecretSourceTypePtrInput   `pulumi:"clientSecretSource"`
+	Environment        PaymentCredentialProviderPayPalEnvironmentTypeInput `pulumi:"environment"`
+}
+
+func (PaymentCredentialProviderPayPalConfigurationInputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PaymentCredentialProviderPayPalConfigurationInput)(nil)).Elem()
+}
+
+func (i PaymentCredentialProviderPayPalConfigurationInputArgs) ToPaymentCredentialProviderPayPalConfigurationInputOutput() PaymentCredentialProviderPayPalConfigurationInputOutput {
+	return i.ToPaymentCredentialProviderPayPalConfigurationInputOutputWithContext(context.Background())
+}
+
+func (i PaymentCredentialProviderPayPalConfigurationInputArgs) ToPaymentCredentialProviderPayPalConfigurationInputOutputWithContext(ctx context.Context) PaymentCredentialProviderPayPalConfigurationInputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PaymentCredentialProviderPayPalConfigurationInputOutput)
+}
+
+func (i PaymentCredentialProviderPayPalConfigurationInputArgs) ToPaymentCredentialProviderPayPalConfigurationInputPtrOutput() PaymentCredentialProviderPayPalConfigurationInputPtrOutput {
+	return i.ToPaymentCredentialProviderPayPalConfigurationInputPtrOutputWithContext(context.Background())
+}
+
+func (i PaymentCredentialProviderPayPalConfigurationInputArgs) ToPaymentCredentialProviderPayPalConfigurationInputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderPayPalConfigurationInputPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PaymentCredentialProviderPayPalConfigurationInputOutput).ToPaymentCredentialProviderPayPalConfigurationInputPtrOutputWithContext(ctx)
+}
+
+// PaymentCredentialProviderPayPalConfigurationInputPtrInput is an input type that accepts PaymentCredentialProviderPayPalConfigurationInputArgs, PaymentCredentialProviderPayPalConfigurationInputPtr and PaymentCredentialProviderPayPalConfigurationInputPtrOutput values.
+// You can construct a concrete instance of `PaymentCredentialProviderPayPalConfigurationInputPtrInput` via:
+//
+//	        PaymentCredentialProviderPayPalConfigurationInputArgs{...}
+//
+//	or:
+//
+//	        nil
+type PaymentCredentialProviderPayPalConfigurationInputPtrInput interface {
+	pulumi.Input
+
+	ToPaymentCredentialProviderPayPalConfigurationInputPtrOutput() PaymentCredentialProviderPayPalConfigurationInputPtrOutput
+	ToPaymentCredentialProviderPayPalConfigurationInputPtrOutputWithContext(context.Context) PaymentCredentialProviderPayPalConfigurationInputPtrOutput
+}
+
+type paymentCredentialProviderPayPalConfigurationInputPtrType PaymentCredentialProviderPayPalConfigurationInputArgs
+
+func PaymentCredentialProviderPayPalConfigurationInputPtr(v *PaymentCredentialProviderPayPalConfigurationInputArgs) PaymentCredentialProviderPayPalConfigurationInputPtrInput {
+	return (*paymentCredentialProviderPayPalConfigurationInputPtrType)(v)
+}
+
+func (*paymentCredentialProviderPayPalConfigurationInputPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PaymentCredentialProviderPayPalConfigurationInput)(nil)).Elem()
+}
+
+func (i *paymentCredentialProviderPayPalConfigurationInputPtrType) ToPaymentCredentialProviderPayPalConfigurationInputPtrOutput() PaymentCredentialProviderPayPalConfigurationInputPtrOutput {
+	return i.ToPaymentCredentialProviderPayPalConfigurationInputPtrOutputWithContext(context.Background())
+}
+
+func (i *paymentCredentialProviderPayPalConfigurationInputPtrType) ToPaymentCredentialProviderPayPalConfigurationInputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderPayPalConfigurationInputPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PaymentCredentialProviderPayPalConfigurationInputPtrOutput)
+}
+
+// PayPal configuration with REST app credentials
+type PaymentCredentialProviderPayPalConfigurationInputOutput struct{ *pulumi.OutputState }
+
+func (PaymentCredentialProviderPayPalConfigurationInputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PaymentCredentialProviderPayPalConfigurationInput)(nil)).Elem()
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputOutput) ToPaymentCredentialProviderPayPalConfigurationInputOutput() PaymentCredentialProviderPayPalConfigurationInputOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputOutput) ToPaymentCredentialProviderPayPalConfigurationInputOutputWithContext(ctx context.Context) PaymentCredentialProviderPayPalConfigurationInputOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputOutput) ToPaymentCredentialProviderPayPalConfigurationInputPtrOutput() PaymentCredentialProviderPayPalConfigurationInputPtrOutput {
+	return o.ToPaymentCredentialProviderPayPalConfigurationInputPtrOutputWithContext(context.Background())
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputOutput) ToPaymentCredentialProviderPayPalConfigurationInputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderPayPalConfigurationInputPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PaymentCredentialProviderPayPalConfigurationInput) *PaymentCredentialProviderPayPalConfigurationInput {
+		return &v
+	}).(PaymentCredentialProviderPayPalConfigurationInputPtrOutput)
+}
+
+// The PayPal REST app client ID
+func (o PaymentCredentialProviderPayPalConfigurationInputOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPayPalConfigurationInput) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+func (o PaymentCredentialProviderPayPalConfigurationInputOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPayPalConfigurationInput) *string { return v.ClientSecret }).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputOutput) ClientSecretConfig() PaymentCredentialProviderSecretReferencePtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPayPalConfigurationInput) *PaymentCredentialProviderSecretReference {
+		return v.ClientSecretConfig
+	}).(PaymentCredentialProviderSecretReferencePtrOutput)
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputOutput) ClientSecretSource() PaymentCredentialProviderSecretSourceTypePtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPayPalConfigurationInput) *PaymentCredentialProviderSecretSourceType {
+		return v.ClientSecretSource
+	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputOutput) Environment() PaymentCredentialProviderPayPalEnvironmentTypeOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPayPalConfigurationInput) PaymentCredentialProviderPayPalEnvironmentType {
+		return v.Environment
+	}).(PaymentCredentialProviderPayPalEnvironmentTypeOutput)
+}
+
+type PaymentCredentialProviderPayPalConfigurationInputPtrOutput struct{ *pulumi.OutputState }
+
+func (PaymentCredentialProviderPayPalConfigurationInputPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PaymentCredentialProviderPayPalConfigurationInput)(nil)).Elem()
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputPtrOutput) ToPaymentCredentialProviderPayPalConfigurationInputPtrOutput() PaymentCredentialProviderPayPalConfigurationInputPtrOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputPtrOutput) ToPaymentCredentialProviderPayPalConfigurationInputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderPayPalConfigurationInputPtrOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputPtrOutput) Elem() PaymentCredentialProviderPayPalConfigurationInputOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPayPalConfigurationInput) PaymentCredentialProviderPayPalConfigurationInput {
+		if v != nil {
+			return *v
+		}
+		var ret PaymentCredentialProviderPayPalConfigurationInput
+		return ret
+	}).(PaymentCredentialProviderPayPalConfigurationInputOutput)
+}
+
+// The PayPal REST app client ID
+func (o PaymentCredentialProviderPayPalConfigurationInputPtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPayPalConfigurationInput) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+func (o PaymentCredentialProviderPayPalConfigurationInputPtrOutput) ClientSecret() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPayPalConfigurationInput) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientSecret
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputPtrOutput) ClientSecretConfig() PaymentCredentialProviderSecretReferencePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPayPalConfigurationInput) *PaymentCredentialProviderSecretReference {
+		if v == nil {
+			return nil
+		}
+		return v.ClientSecretConfig
+	}).(PaymentCredentialProviderSecretReferencePtrOutput)
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputPtrOutput) ClientSecretSource() PaymentCredentialProviderSecretSourceTypePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPayPalConfigurationInput) *PaymentCredentialProviderSecretSourceType {
+		if v == nil {
+			return nil
+		}
+		return v.ClientSecretSource
+	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationInputPtrOutput) Environment() PaymentCredentialProviderPayPalEnvironmentTypePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPayPalConfigurationInput) *PaymentCredentialProviderPayPalEnvironmentType {
+		if v == nil {
+			return nil
+		}
+		return &v.Environment
+	}).(PaymentCredentialProviderPayPalEnvironmentTypePtrOutput)
+}
+
+// PayPal configuration output with the client secret ARN
+type PaymentCredentialProviderPayPalConfigurationOutput struct {
+	// The PayPal REST app client ID
+	ClientId        string                              `pulumi:"clientId"`
+	ClientSecretArn PaymentCredentialProviderSecretInfo `pulumi:"clientSecretArn"`
+	// The JSON key within the secret that contains the client secret value
+	ClientSecretJsonKey *string                                        `pulumi:"clientSecretJsonKey"`
+	ClientSecretSource  *PaymentCredentialProviderSecretSourceType     `pulumi:"clientSecretSource"`
+	Environment         PaymentCredentialProviderPayPalEnvironmentType `pulumi:"environment"`
+}
+
+// PayPal configuration output with the client secret ARN
+type PaymentCredentialProviderPayPalConfigurationOutputOutput struct{ *pulumi.OutputState }
+
+func (PaymentCredentialProviderPayPalConfigurationOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PaymentCredentialProviderPayPalConfigurationOutput)(nil)).Elem()
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationOutputOutput) ToPaymentCredentialProviderPayPalConfigurationOutputOutput() PaymentCredentialProviderPayPalConfigurationOutputOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationOutputOutput) ToPaymentCredentialProviderPayPalConfigurationOutputOutputWithContext(ctx context.Context) PaymentCredentialProviderPayPalConfigurationOutputOutput {
+	return o
+}
+
+// The PayPal REST app client ID
+func (o PaymentCredentialProviderPayPalConfigurationOutputOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPayPalConfigurationOutput) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationOutputOutput) ClientSecretArn() PaymentCredentialProviderSecretInfoOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPayPalConfigurationOutput) PaymentCredentialProviderSecretInfo {
+		return v.ClientSecretArn
+	}).(PaymentCredentialProviderSecretInfoOutput)
+}
+
+// The JSON key within the secret that contains the client secret value
+func (o PaymentCredentialProviderPayPalConfigurationOutputOutput) ClientSecretJsonKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPayPalConfigurationOutput) *string { return v.ClientSecretJsonKey }).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationOutputOutput) ClientSecretSource() PaymentCredentialProviderSecretSourceTypePtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPayPalConfigurationOutput) *PaymentCredentialProviderSecretSourceType {
+		return v.ClientSecretSource
+	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationOutputOutput) Environment() PaymentCredentialProviderPayPalEnvironmentTypeOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPayPalConfigurationOutput) PaymentCredentialProviderPayPalEnvironmentType {
+		return v.Environment
+	}).(PaymentCredentialProviderPayPalEnvironmentTypeOutput)
+}
+
+type PaymentCredentialProviderPayPalConfigurationOutputPtrOutput struct{ *pulumi.OutputState }
+
+func (PaymentCredentialProviderPayPalConfigurationOutputPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PaymentCredentialProviderPayPalConfigurationOutput)(nil)).Elem()
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationOutputPtrOutput) ToPaymentCredentialProviderPayPalConfigurationOutputPtrOutput() PaymentCredentialProviderPayPalConfigurationOutputPtrOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationOutputPtrOutput) ToPaymentCredentialProviderPayPalConfigurationOutputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderPayPalConfigurationOutputPtrOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationOutputPtrOutput) Elem() PaymentCredentialProviderPayPalConfigurationOutputOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPayPalConfigurationOutput) PaymentCredentialProviderPayPalConfigurationOutput {
+		if v != nil {
+			return *v
+		}
+		var ret PaymentCredentialProviderPayPalConfigurationOutput
+		return ret
+	}).(PaymentCredentialProviderPayPalConfigurationOutputOutput)
+}
+
+// The PayPal REST app client ID
+func (o PaymentCredentialProviderPayPalConfigurationOutputPtrOutput) ClientId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPayPalConfigurationOutput) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientId
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationOutputPtrOutput) ClientSecretArn() PaymentCredentialProviderSecretInfoPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPayPalConfigurationOutput) *PaymentCredentialProviderSecretInfo {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientSecretArn
+	}).(PaymentCredentialProviderSecretInfoPtrOutput)
+}
+
+// The JSON key within the secret that contains the client secret value
+func (o PaymentCredentialProviderPayPalConfigurationOutputPtrOutput) ClientSecretJsonKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPayPalConfigurationOutput) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ClientSecretJsonKey
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationOutputPtrOutput) ClientSecretSource() PaymentCredentialProviderSecretSourceTypePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPayPalConfigurationOutput) *PaymentCredentialProviderSecretSourceType {
+		if v == nil {
+			return nil
+		}
+		return v.ClientSecretSource
+	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
+}
+
+func (o PaymentCredentialProviderPayPalConfigurationOutputPtrOutput) Environment() PaymentCredentialProviderPayPalEnvironmentTypePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPayPalConfigurationOutput) *PaymentCredentialProviderPayPalEnvironmentType {
+		if v == nil {
+			return nil
+		}
+		return &v.Environment
+	}).(PaymentCredentialProviderPayPalEnvironmentTypePtrOutput)
+}
+
 // Provider configuration input containing secrets for creation/update
 type PaymentCredentialProviderPaymentProviderConfigurationInput struct {
+	AmazonPayConfiguration   *PaymentCredentialProviderAmazonPayConfigurationInput   `pulumi:"amazonPayConfiguration"`
 	CoinbaseCdpConfiguration *PaymentCredentialProviderCoinbaseCdpConfigurationInput `pulumi:"coinbaseCdpConfiguration"`
+	PayPalConfiguration      *PaymentCredentialProviderPayPalConfigurationInput      `pulumi:"payPalConfiguration"`
+	StripeConfiguration      *PaymentCredentialProviderStripeConfigurationInput      `pulumi:"stripeConfiguration"`
 	StripePrivyConfiguration *PaymentCredentialProviderStripePrivyConfigurationInput `pulumi:"stripePrivyConfiguration"`
 }
 
@@ -42324,7 +43092,10 @@ type PaymentCredentialProviderPaymentProviderConfigurationInputInput interface {
 
 // Provider configuration input containing secrets for creation/update
 type PaymentCredentialProviderPaymentProviderConfigurationInputArgs struct {
+	AmazonPayConfiguration   PaymentCredentialProviderAmazonPayConfigurationInputPtrInput   `pulumi:"amazonPayConfiguration"`
 	CoinbaseCdpConfiguration PaymentCredentialProviderCoinbaseCdpConfigurationInputPtrInput `pulumi:"coinbaseCdpConfiguration"`
+	PayPalConfiguration      PaymentCredentialProviderPayPalConfigurationInputPtrInput      `pulumi:"payPalConfiguration"`
+	StripeConfiguration      PaymentCredentialProviderStripeConfigurationInputPtrInput      `pulumi:"stripeConfiguration"`
 	StripePrivyConfiguration PaymentCredentialProviderStripePrivyConfigurationInputPtrInput `pulumi:"stripePrivyConfiguration"`
 }
 
@@ -42406,10 +43177,28 @@ func (o PaymentCredentialProviderPaymentProviderConfigurationInputOutput) ToPaym
 	}).(PaymentCredentialProviderPaymentProviderConfigurationInputPtrOutput)
 }
 
+func (o PaymentCredentialProviderPaymentProviderConfigurationInputOutput) AmazonPayConfiguration() PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPaymentProviderConfigurationInput) *PaymentCredentialProviderAmazonPayConfigurationInput {
+		return v.AmazonPayConfiguration
+	}).(PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput)
+}
+
 func (o PaymentCredentialProviderPaymentProviderConfigurationInputOutput) CoinbaseCdpConfiguration() PaymentCredentialProviderCoinbaseCdpConfigurationInputPtrOutput {
 	return o.ApplyT(func(v PaymentCredentialProviderPaymentProviderConfigurationInput) *PaymentCredentialProviderCoinbaseCdpConfigurationInput {
 		return v.CoinbaseCdpConfiguration
 	}).(PaymentCredentialProviderCoinbaseCdpConfigurationInputPtrOutput)
+}
+
+func (o PaymentCredentialProviderPaymentProviderConfigurationInputOutput) PayPalConfiguration() PaymentCredentialProviderPayPalConfigurationInputPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPaymentProviderConfigurationInput) *PaymentCredentialProviderPayPalConfigurationInput {
+		return v.PayPalConfiguration
+	}).(PaymentCredentialProviderPayPalConfigurationInputPtrOutput)
+}
+
+func (o PaymentCredentialProviderPaymentProviderConfigurationInputOutput) StripeConfiguration() PaymentCredentialProviderStripeConfigurationInputPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPaymentProviderConfigurationInput) *PaymentCredentialProviderStripeConfigurationInput {
+		return v.StripeConfiguration
+	}).(PaymentCredentialProviderStripeConfigurationInputPtrOutput)
 }
 
 func (o PaymentCredentialProviderPaymentProviderConfigurationInputOutput) StripePrivyConfiguration() PaymentCredentialProviderStripePrivyConfigurationInputPtrOutput {
@@ -42442,6 +43231,15 @@ func (o PaymentCredentialProviderPaymentProviderConfigurationInputPtrOutput) Ele
 	}).(PaymentCredentialProviderPaymentProviderConfigurationInputOutput)
 }
 
+func (o PaymentCredentialProviderPaymentProviderConfigurationInputPtrOutput) AmazonPayConfiguration() PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPaymentProviderConfigurationInput) *PaymentCredentialProviderAmazonPayConfigurationInput {
+		if v == nil {
+			return nil
+		}
+		return v.AmazonPayConfiguration
+	}).(PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput)
+}
+
 func (o PaymentCredentialProviderPaymentProviderConfigurationInputPtrOutput) CoinbaseCdpConfiguration() PaymentCredentialProviderCoinbaseCdpConfigurationInputPtrOutput {
 	return o.ApplyT(func(v *PaymentCredentialProviderPaymentProviderConfigurationInput) *PaymentCredentialProviderCoinbaseCdpConfigurationInput {
 		if v == nil {
@@ -42449,6 +43247,24 @@ func (o PaymentCredentialProviderPaymentProviderConfigurationInputPtrOutput) Coi
 		}
 		return v.CoinbaseCdpConfiguration
 	}).(PaymentCredentialProviderCoinbaseCdpConfigurationInputPtrOutput)
+}
+
+func (o PaymentCredentialProviderPaymentProviderConfigurationInputPtrOutput) PayPalConfiguration() PaymentCredentialProviderPayPalConfigurationInputPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPaymentProviderConfigurationInput) *PaymentCredentialProviderPayPalConfigurationInput {
+		if v == nil {
+			return nil
+		}
+		return v.PayPalConfiguration
+	}).(PaymentCredentialProviderPayPalConfigurationInputPtrOutput)
+}
+
+func (o PaymentCredentialProviderPaymentProviderConfigurationInputPtrOutput) StripeConfiguration() PaymentCredentialProviderStripeConfigurationInputPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPaymentProviderConfigurationInput) *PaymentCredentialProviderStripeConfigurationInput {
+		if v == nil {
+			return nil
+		}
+		return v.StripeConfiguration
+	}).(PaymentCredentialProviderStripeConfigurationInputPtrOutput)
 }
 
 func (o PaymentCredentialProviderPaymentProviderConfigurationInputPtrOutput) StripePrivyConfiguration() PaymentCredentialProviderStripePrivyConfigurationInputPtrOutput {
@@ -42462,7 +43278,10 @@ func (o PaymentCredentialProviderPaymentProviderConfigurationInputPtrOutput) Str
 
 // Provider configuration output containing secret ARNs (no raw secrets)
 type PaymentCredentialProviderPaymentProviderConfigurationOutput struct {
+	AmazonPayConfiguration   *PaymentCredentialProviderAmazonPayConfigurationOutput   `pulumi:"amazonPayConfiguration"`
 	CoinbaseCdpConfiguration *PaymentCredentialProviderCoinbaseCdpConfigurationOutput `pulumi:"coinbaseCdpConfiguration"`
+	PayPalConfiguration      *PaymentCredentialProviderPayPalConfigurationOutput      `pulumi:"payPalConfiguration"`
+	StripeConfiguration      *PaymentCredentialProviderStripeConfigurationOutput      `pulumi:"stripeConfiguration"`
 	StripePrivyConfiguration *PaymentCredentialProviderStripePrivyConfigurationOutput `pulumi:"stripePrivyConfiguration"`
 }
 
@@ -42481,10 +43300,28 @@ func (o PaymentCredentialProviderPaymentProviderConfigurationOutputOutput) ToPay
 	return o
 }
 
+func (o PaymentCredentialProviderPaymentProviderConfigurationOutputOutput) AmazonPayConfiguration() PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPaymentProviderConfigurationOutput) *PaymentCredentialProviderAmazonPayConfigurationOutput {
+		return v.AmazonPayConfiguration
+	}).(PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput)
+}
+
 func (o PaymentCredentialProviderPaymentProviderConfigurationOutputOutput) CoinbaseCdpConfiguration() PaymentCredentialProviderCoinbaseCdpConfigurationOutputPtrOutput {
 	return o.ApplyT(func(v PaymentCredentialProviderPaymentProviderConfigurationOutput) *PaymentCredentialProviderCoinbaseCdpConfigurationOutput {
 		return v.CoinbaseCdpConfiguration
 	}).(PaymentCredentialProviderCoinbaseCdpConfigurationOutputPtrOutput)
+}
+
+func (o PaymentCredentialProviderPaymentProviderConfigurationOutputOutput) PayPalConfiguration() PaymentCredentialProviderPayPalConfigurationOutputPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPaymentProviderConfigurationOutput) *PaymentCredentialProviderPayPalConfigurationOutput {
+		return v.PayPalConfiguration
+	}).(PaymentCredentialProviderPayPalConfigurationOutputPtrOutput)
+}
+
+func (o PaymentCredentialProviderPaymentProviderConfigurationOutputOutput) StripeConfiguration() PaymentCredentialProviderStripeConfigurationOutputPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderPaymentProviderConfigurationOutput) *PaymentCredentialProviderStripeConfigurationOutput {
+		return v.StripeConfiguration
+	}).(PaymentCredentialProviderStripeConfigurationOutputPtrOutput)
 }
 
 func (o PaymentCredentialProviderPaymentProviderConfigurationOutputOutput) StripePrivyConfiguration() PaymentCredentialProviderStripePrivyConfigurationOutputPtrOutput {
@@ -42517,6 +43354,15 @@ func (o PaymentCredentialProviderPaymentProviderConfigurationOutputPtrOutput) El
 	}).(PaymentCredentialProviderPaymentProviderConfigurationOutputOutput)
 }
 
+func (o PaymentCredentialProviderPaymentProviderConfigurationOutputPtrOutput) AmazonPayConfiguration() PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPaymentProviderConfigurationOutput) *PaymentCredentialProviderAmazonPayConfigurationOutput {
+		if v == nil {
+			return nil
+		}
+		return v.AmazonPayConfiguration
+	}).(PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput)
+}
+
 func (o PaymentCredentialProviderPaymentProviderConfigurationOutputPtrOutput) CoinbaseCdpConfiguration() PaymentCredentialProviderCoinbaseCdpConfigurationOutputPtrOutput {
 	return o.ApplyT(func(v *PaymentCredentialProviderPaymentProviderConfigurationOutput) *PaymentCredentialProviderCoinbaseCdpConfigurationOutput {
 		if v == nil {
@@ -42524,6 +43370,24 @@ func (o PaymentCredentialProviderPaymentProviderConfigurationOutputPtrOutput) Co
 		}
 		return v.CoinbaseCdpConfiguration
 	}).(PaymentCredentialProviderCoinbaseCdpConfigurationOutputPtrOutput)
+}
+
+func (o PaymentCredentialProviderPaymentProviderConfigurationOutputPtrOutput) PayPalConfiguration() PaymentCredentialProviderPayPalConfigurationOutputPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPaymentProviderConfigurationOutput) *PaymentCredentialProviderPayPalConfigurationOutput {
+		if v == nil {
+			return nil
+		}
+		return v.PayPalConfiguration
+	}).(PaymentCredentialProviderPayPalConfigurationOutputPtrOutput)
+}
+
+func (o PaymentCredentialProviderPaymentProviderConfigurationOutputPtrOutput) StripeConfiguration() PaymentCredentialProviderStripeConfigurationOutputPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderPaymentProviderConfigurationOutput) *PaymentCredentialProviderStripeConfigurationOutput {
+		if v == nil {
+			return nil
+		}
+		return v.StripeConfiguration
+	}).(PaymentCredentialProviderStripeConfigurationOutputPtrOutput)
 }
 
 func (o PaymentCredentialProviderPaymentProviderConfigurationOutputPtrOutput) StripePrivyConfiguration() PaymentCredentialProviderStripePrivyConfigurationOutputPtrOutput {
@@ -42752,6 +43616,308 @@ func (o PaymentCredentialProviderSecretReferencePtrOutput) SecretId() pulumi.Str
 		}
 		return &v.SecretId
 	}).(pulumi.StringPtrOutput)
+}
+
+// Stripe configuration with a restricted key, supplied inline (MANAGED) or as a Secrets Manager reference (EXTERNAL)
+type PaymentCredentialProviderStripeConfigurationInput struct {
+	// The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+	PublishableKey *string `pulumi:"publishableKey"`
+	// The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+	RestrictedKey       *string                                    `pulumi:"restrictedKey"`
+	RestrictedKeyConfig *PaymentCredentialProviderSecretReference  `pulumi:"restrictedKeyConfig"`
+	RestrictedKeySource *PaymentCredentialProviderSecretSourceType `pulumi:"restrictedKeySource"`
+}
+
+// PaymentCredentialProviderStripeConfigurationInputInput is an input type that accepts PaymentCredentialProviderStripeConfigurationInputArgs and PaymentCredentialProviderStripeConfigurationInputOutput values.
+// You can construct a concrete instance of `PaymentCredentialProviderStripeConfigurationInputInput` via:
+//
+//	PaymentCredentialProviderStripeConfigurationInputArgs{...}
+type PaymentCredentialProviderStripeConfigurationInputInput interface {
+	pulumi.Input
+
+	ToPaymentCredentialProviderStripeConfigurationInputOutput() PaymentCredentialProviderStripeConfigurationInputOutput
+	ToPaymentCredentialProviderStripeConfigurationInputOutputWithContext(context.Context) PaymentCredentialProviderStripeConfigurationInputOutput
+}
+
+// Stripe configuration with a restricted key, supplied inline (MANAGED) or as a Secrets Manager reference (EXTERNAL)
+type PaymentCredentialProviderStripeConfigurationInputArgs struct {
+	// The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+	PublishableKey pulumi.StringPtrInput `pulumi:"publishableKey"`
+	// The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+	RestrictedKey       pulumi.StringPtrInput                             `pulumi:"restrictedKey"`
+	RestrictedKeyConfig PaymentCredentialProviderSecretReferencePtrInput  `pulumi:"restrictedKeyConfig"`
+	RestrictedKeySource PaymentCredentialProviderSecretSourceTypePtrInput `pulumi:"restrictedKeySource"`
+}
+
+func (PaymentCredentialProviderStripeConfigurationInputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PaymentCredentialProviderStripeConfigurationInput)(nil)).Elem()
+}
+
+func (i PaymentCredentialProviderStripeConfigurationInputArgs) ToPaymentCredentialProviderStripeConfigurationInputOutput() PaymentCredentialProviderStripeConfigurationInputOutput {
+	return i.ToPaymentCredentialProviderStripeConfigurationInputOutputWithContext(context.Background())
+}
+
+func (i PaymentCredentialProviderStripeConfigurationInputArgs) ToPaymentCredentialProviderStripeConfigurationInputOutputWithContext(ctx context.Context) PaymentCredentialProviderStripeConfigurationInputOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PaymentCredentialProviderStripeConfigurationInputOutput)
+}
+
+func (i PaymentCredentialProviderStripeConfigurationInputArgs) ToPaymentCredentialProviderStripeConfigurationInputPtrOutput() PaymentCredentialProviderStripeConfigurationInputPtrOutput {
+	return i.ToPaymentCredentialProviderStripeConfigurationInputPtrOutputWithContext(context.Background())
+}
+
+func (i PaymentCredentialProviderStripeConfigurationInputArgs) ToPaymentCredentialProviderStripeConfigurationInputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderStripeConfigurationInputPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PaymentCredentialProviderStripeConfigurationInputOutput).ToPaymentCredentialProviderStripeConfigurationInputPtrOutputWithContext(ctx)
+}
+
+// PaymentCredentialProviderStripeConfigurationInputPtrInput is an input type that accepts PaymentCredentialProviderStripeConfigurationInputArgs, PaymentCredentialProviderStripeConfigurationInputPtr and PaymentCredentialProviderStripeConfigurationInputPtrOutput values.
+// You can construct a concrete instance of `PaymentCredentialProviderStripeConfigurationInputPtrInput` via:
+//
+//	        PaymentCredentialProviderStripeConfigurationInputArgs{...}
+//
+//	or:
+//
+//	        nil
+type PaymentCredentialProviderStripeConfigurationInputPtrInput interface {
+	pulumi.Input
+
+	ToPaymentCredentialProviderStripeConfigurationInputPtrOutput() PaymentCredentialProviderStripeConfigurationInputPtrOutput
+	ToPaymentCredentialProviderStripeConfigurationInputPtrOutputWithContext(context.Context) PaymentCredentialProviderStripeConfigurationInputPtrOutput
+}
+
+type paymentCredentialProviderStripeConfigurationInputPtrType PaymentCredentialProviderStripeConfigurationInputArgs
+
+func PaymentCredentialProviderStripeConfigurationInputPtr(v *PaymentCredentialProviderStripeConfigurationInputArgs) PaymentCredentialProviderStripeConfigurationInputPtrInput {
+	return (*paymentCredentialProviderStripeConfigurationInputPtrType)(v)
+}
+
+func (*paymentCredentialProviderStripeConfigurationInputPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PaymentCredentialProviderStripeConfigurationInput)(nil)).Elem()
+}
+
+func (i *paymentCredentialProviderStripeConfigurationInputPtrType) ToPaymentCredentialProviderStripeConfigurationInputPtrOutput() PaymentCredentialProviderStripeConfigurationInputPtrOutput {
+	return i.ToPaymentCredentialProviderStripeConfigurationInputPtrOutputWithContext(context.Background())
+}
+
+func (i *paymentCredentialProviderStripeConfigurationInputPtrType) ToPaymentCredentialProviderStripeConfigurationInputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderStripeConfigurationInputPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PaymentCredentialProviderStripeConfigurationInputPtrOutput)
+}
+
+// Stripe configuration with a restricted key, supplied inline (MANAGED) or as a Secrets Manager reference (EXTERNAL)
+type PaymentCredentialProviderStripeConfigurationInputOutput struct{ *pulumi.OutputState }
+
+func (PaymentCredentialProviderStripeConfigurationInputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PaymentCredentialProviderStripeConfigurationInput)(nil)).Elem()
+}
+
+func (o PaymentCredentialProviderStripeConfigurationInputOutput) ToPaymentCredentialProviderStripeConfigurationInputOutput() PaymentCredentialProviderStripeConfigurationInputOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderStripeConfigurationInputOutput) ToPaymentCredentialProviderStripeConfigurationInputOutputWithContext(ctx context.Context) PaymentCredentialProviderStripeConfigurationInputOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderStripeConfigurationInputOutput) ToPaymentCredentialProviderStripeConfigurationInputPtrOutput() PaymentCredentialProviderStripeConfigurationInputPtrOutput {
+	return o.ToPaymentCredentialProviderStripeConfigurationInputPtrOutputWithContext(context.Background())
+}
+
+func (o PaymentCredentialProviderStripeConfigurationInputOutput) ToPaymentCredentialProviderStripeConfigurationInputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderStripeConfigurationInputPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PaymentCredentialProviderStripeConfigurationInput) *PaymentCredentialProviderStripeConfigurationInput {
+		return &v
+	}).(PaymentCredentialProviderStripeConfigurationInputPtrOutput)
+}
+
+// The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+func (o PaymentCredentialProviderStripeConfigurationInputOutput) PublishableKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderStripeConfigurationInput) *string { return v.PublishableKey }).(pulumi.StringPtrOutput)
+}
+
+// The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+func (o PaymentCredentialProviderStripeConfigurationInputOutput) RestrictedKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderStripeConfigurationInput) *string { return v.RestrictedKey }).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderStripeConfigurationInputOutput) RestrictedKeyConfig() PaymentCredentialProviderSecretReferencePtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderStripeConfigurationInput) *PaymentCredentialProviderSecretReference {
+		return v.RestrictedKeyConfig
+	}).(PaymentCredentialProviderSecretReferencePtrOutput)
+}
+
+func (o PaymentCredentialProviderStripeConfigurationInputOutput) RestrictedKeySource() PaymentCredentialProviderSecretSourceTypePtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderStripeConfigurationInput) *PaymentCredentialProviderSecretSourceType {
+		return v.RestrictedKeySource
+	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
+}
+
+type PaymentCredentialProviderStripeConfigurationInputPtrOutput struct{ *pulumi.OutputState }
+
+func (PaymentCredentialProviderStripeConfigurationInputPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PaymentCredentialProviderStripeConfigurationInput)(nil)).Elem()
+}
+
+func (o PaymentCredentialProviderStripeConfigurationInputPtrOutput) ToPaymentCredentialProviderStripeConfigurationInputPtrOutput() PaymentCredentialProviderStripeConfigurationInputPtrOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderStripeConfigurationInputPtrOutput) ToPaymentCredentialProviderStripeConfigurationInputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderStripeConfigurationInputPtrOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderStripeConfigurationInputPtrOutput) Elem() PaymentCredentialProviderStripeConfigurationInputOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderStripeConfigurationInput) PaymentCredentialProviderStripeConfigurationInput {
+		if v != nil {
+			return *v
+		}
+		var ret PaymentCredentialProviderStripeConfigurationInput
+		return ret
+	}).(PaymentCredentialProviderStripeConfigurationInputOutput)
+}
+
+// The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+func (o PaymentCredentialProviderStripeConfigurationInputPtrOutput) PublishableKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderStripeConfigurationInput) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PublishableKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+func (o PaymentCredentialProviderStripeConfigurationInputPtrOutput) RestrictedKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderStripeConfigurationInput) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RestrictedKey
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderStripeConfigurationInputPtrOutput) RestrictedKeyConfig() PaymentCredentialProviderSecretReferencePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderStripeConfigurationInput) *PaymentCredentialProviderSecretReference {
+		if v == nil {
+			return nil
+		}
+		return v.RestrictedKeyConfig
+	}).(PaymentCredentialProviderSecretReferencePtrOutput)
+}
+
+func (o PaymentCredentialProviderStripeConfigurationInputPtrOutput) RestrictedKeySource() PaymentCredentialProviderSecretSourceTypePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderStripeConfigurationInput) *PaymentCredentialProviderSecretSourceType {
+		if v == nil {
+			return nil
+		}
+		return v.RestrictedKeySource
+	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
+}
+
+// Stripe configuration output with the restricted key secret ARN
+type PaymentCredentialProviderStripeConfigurationOutput struct {
+	// The Stripe publishable key stored on the provider. Only present when one was supplied.
+	PublishableKey   *string                             `pulumi:"publishableKey"`
+	RestrictedKeyArn PaymentCredentialProviderSecretInfo `pulumi:"restrictedKeyArn"`
+	// The JSON key within the secret that contains the restricted key value
+	RestrictedKeyJsonKey *string                                    `pulumi:"restrictedKeyJsonKey"`
+	RestrictedKeySource  *PaymentCredentialProviderSecretSourceType `pulumi:"restrictedKeySource"`
+}
+
+// Stripe configuration output with the restricted key secret ARN
+type PaymentCredentialProviderStripeConfigurationOutputOutput struct{ *pulumi.OutputState }
+
+func (PaymentCredentialProviderStripeConfigurationOutputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PaymentCredentialProviderStripeConfigurationOutput)(nil)).Elem()
+}
+
+func (o PaymentCredentialProviderStripeConfigurationOutputOutput) ToPaymentCredentialProviderStripeConfigurationOutputOutput() PaymentCredentialProviderStripeConfigurationOutputOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderStripeConfigurationOutputOutput) ToPaymentCredentialProviderStripeConfigurationOutputOutputWithContext(ctx context.Context) PaymentCredentialProviderStripeConfigurationOutputOutput {
+	return o
+}
+
+// The Stripe publishable key stored on the provider. Only present when one was supplied.
+func (o PaymentCredentialProviderStripeConfigurationOutputOutput) PublishableKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderStripeConfigurationOutput) *string { return v.PublishableKey }).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderStripeConfigurationOutputOutput) RestrictedKeyArn() PaymentCredentialProviderSecretInfoOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderStripeConfigurationOutput) PaymentCredentialProviderSecretInfo {
+		return v.RestrictedKeyArn
+	}).(PaymentCredentialProviderSecretInfoOutput)
+}
+
+// The JSON key within the secret that contains the restricted key value
+func (o PaymentCredentialProviderStripeConfigurationOutputOutput) RestrictedKeyJsonKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderStripeConfigurationOutput) *string { return v.RestrictedKeyJsonKey }).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderStripeConfigurationOutputOutput) RestrictedKeySource() PaymentCredentialProviderSecretSourceTypePtrOutput {
+	return o.ApplyT(func(v PaymentCredentialProviderStripeConfigurationOutput) *PaymentCredentialProviderSecretSourceType {
+		return v.RestrictedKeySource
+	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
+}
+
+type PaymentCredentialProviderStripeConfigurationOutputPtrOutput struct{ *pulumi.OutputState }
+
+func (PaymentCredentialProviderStripeConfigurationOutputPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PaymentCredentialProviderStripeConfigurationOutput)(nil)).Elem()
+}
+
+func (o PaymentCredentialProviderStripeConfigurationOutputPtrOutput) ToPaymentCredentialProviderStripeConfigurationOutputPtrOutput() PaymentCredentialProviderStripeConfigurationOutputPtrOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderStripeConfigurationOutputPtrOutput) ToPaymentCredentialProviderStripeConfigurationOutputPtrOutputWithContext(ctx context.Context) PaymentCredentialProviderStripeConfigurationOutputPtrOutput {
+	return o
+}
+
+func (o PaymentCredentialProviderStripeConfigurationOutputPtrOutput) Elem() PaymentCredentialProviderStripeConfigurationOutputOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderStripeConfigurationOutput) PaymentCredentialProviderStripeConfigurationOutput {
+		if v != nil {
+			return *v
+		}
+		var ret PaymentCredentialProviderStripeConfigurationOutput
+		return ret
+	}).(PaymentCredentialProviderStripeConfigurationOutputOutput)
+}
+
+// The Stripe publishable key stored on the provider. Only present when one was supplied.
+func (o PaymentCredentialProviderStripeConfigurationOutputPtrOutput) PublishableKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderStripeConfigurationOutput) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PublishableKey
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderStripeConfigurationOutputPtrOutput) RestrictedKeyArn() PaymentCredentialProviderSecretInfoPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderStripeConfigurationOutput) *PaymentCredentialProviderSecretInfo {
+		if v == nil {
+			return nil
+		}
+		return &v.RestrictedKeyArn
+	}).(PaymentCredentialProviderSecretInfoPtrOutput)
+}
+
+// The JSON key within the secret that contains the restricted key value
+func (o PaymentCredentialProviderStripeConfigurationOutputPtrOutput) RestrictedKeyJsonKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderStripeConfigurationOutput) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RestrictedKeyJsonKey
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o PaymentCredentialProviderStripeConfigurationOutputPtrOutput) RestrictedKeySource() PaymentCredentialProviderSecretSourceTypePtrOutput {
+	return o.ApplyT(func(v *PaymentCredentialProviderStripeConfigurationOutput) *PaymentCredentialProviderSecretSourceType {
+		if v == nil {
+			return nil
+		}
+		return v.RestrictedKeySource
+	}).(PaymentCredentialProviderSecretSourceTypePtrOutput)
 }
 
 // Stripe Privy configuration with credentials
@@ -49550,12 +50716,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PaymentConnectorCredentialsProviderConfigurationArrayInput)(nil)).Elem(), PaymentConnectorCredentialsProviderConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PaymentConnectorPaymentCredentialProviderConfigurationInput)(nil)).Elem(), PaymentConnectorPaymentCredentialProviderConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PaymentConnectorPaymentCredentialProviderConfigurationPtrInput)(nil)).Elem(), PaymentConnectorPaymentCredentialProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderAmazonPayConfigurationInputInput)(nil)).Elem(), PaymentCredentialProviderAmazonPayConfigurationInputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderAmazonPayConfigurationInputPtrInput)(nil)).Elem(), PaymentCredentialProviderAmazonPayConfigurationInputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderCoinbaseCdpConfigurationInputInput)(nil)).Elem(), PaymentCredentialProviderCoinbaseCdpConfigurationInputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderCoinbaseCdpConfigurationInputPtrInput)(nil)).Elem(), PaymentCredentialProviderCoinbaseCdpConfigurationInputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderPayPalConfigurationInputInput)(nil)).Elem(), PaymentCredentialProviderPayPalConfigurationInputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderPayPalConfigurationInputPtrInput)(nil)).Elem(), PaymentCredentialProviderPayPalConfigurationInputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderPaymentProviderConfigurationInputInput)(nil)).Elem(), PaymentCredentialProviderPaymentProviderConfigurationInputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderPaymentProviderConfigurationInputPtrInput)(nil)).Elem(), PaymentCredentialProviderPaymentProviderConfigurationInputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderSecretReferenceInput)(nil)).Elem(), PaymentCredentialProviderSecretReferenceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderSecretReferencePtrInput)(nil)).Elem(), PaymentCredentialProviderSecretReferenceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderStripeConfigurationInputInput)(nil)).Elem(), PaymentCredentialProviderStripeConfigurationInputArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderStripeConfigurationInputPtrInput)(nil)).Elem(), PaymentCredentialProviderStripeConfigurationInputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderStripePrivyConfigurationInputInput)(nil)).Elem(), PaymentCredentialProviderStripePrivyConfigurationInputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PaymentCredentialProviderStripePrivyConfigurationInputPtrInput)(nil)).Elem(), PaymentCredentialProviderStripePrivyConfigurationInputArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PaymentManagerAuthorizerConfigurationPropertiesInput)(nil)).Elem(), PaymentManagerAuthorizerConfigurationPropertiesArgs{})
@@ -50229,10 +51401,18 @@ func init() {
 	pulumi.RegisterOutputType(PaymentConnectorCredentialsProviderConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(PaymentConnectorPaymentCredentialProviderConfigurationOutput{})
 	pulumi.RegisterOutputType(PaymentConnectorPaymentCredentialProviderConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(PaymentCredentialProviderAmazonPayConfigurationInputOutput{})
+	pulumi.RegisterOutputType(PaymentCredentialProviderAmazonPayConfigurationInputPtrOutput{})
+	pulumi.RegisterOutputType(PaymentCredentialProviderAmazonPayConfigurationOutputOutput{})
+	pulumi.RegisterOutputType(PaymentCredentialProviderAmazonPayConfigurationOutputPtrOutput{})
 	pulumi.RegisterOutputType(PaymentCredentialProviderCoinbaseCdpConfigurationInputOutput{})
 	pulumi.RegisterOutputType(PaymentCredentialProviderCoinbaseCdpConfigurationInputPtrOutput{})
 	pulumi.RegisterOutputType(PaymentCredentialProviderCoinbaseCdpConfigurationOutputOutput{})
 	pulumi.RegisterOutputType(PaymentCredentialProviderCoinbaseCdpConfigurationOutputPtrOutput{})
+	pulumi.RegisterOutputType(PaymentCredentialProviderPayPalConfigurationInputOutput{})
+	pulumi.RegisterOutputType(PaymentCredentialProviderPayPalConfigurationInputPtrOutput{})
+	pulumi.RegisterOutputType(PaymentCredentialProviderPayPalConfigurationOutputOutput{})
+	pulumi.RegisterOutputType(PaymentCredentialProviderPayPalConfigurationOutputPtrOutput{})
 	pulumi.RegisterOutputType(PaymentCredentialProviderPaymentProviderConfigurationInputOutput{})
 	pulumi.RegisterOutputType(PaymentCredentialProviderPaymentProviderConfigurationInputPtrOutput{})
 	pulumi.RegisterOutputType(PaymentCredentialProviderPaymentProviderConfigurationOutputOutput{})
@@ -50241,6 +51421,10 @@ func init() {
 	pulumi.RegisterOutputType(PaymentCredentialProviderSecretInfoPtrOutput{})
 	pulumi.RegisterOutputType(PaymentCredentialProviderSecretReferenceOutput{})
 	pulumi.RegisterOutputType(PaymentCredentialProviderSecretReferencePtrOutput{})
+	pulumi.RegisterOutputType(PaymentCredentialProviderStripeConfigurationInputOutput{})
+	pulumi.RegisterOutputType(PaymentCredentialProviderStripeConfigurationInputPtrOutput{})
+	pulumi.RegisterOutputType(PaymentCredentialProviderStripeConfigurationOutputOutput{})
+	pulumi.RegisterOutputType(PaymentCredentialProviderStripeConfigurationOutputPtrOutput{})
 	pulumi.RegisterOutputType(PaymentCredentialProviderStripePrivyConfigurationInputOutput{})
 	pulumi.RegisterOutputType(PaymentCredentialProviderStripePrivyConfigurationInputPtrOutput{})
 	pulumi.RegisterOutputType(PaymentCredentialProviderStripePrivyConfigurationOutputOutput{})

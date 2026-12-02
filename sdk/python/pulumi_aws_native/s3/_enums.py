@@ -55,11 +55,12 @@ __all__ = [
 @pulumi.type_token("aws-native:s3:AccessGrantGranteeGranteeType")
 class AccessGrantGranteeGranteeType(_builtins.str, Enum):
     """
-    Configures the transfer acceleration state for an Amazon S3 bucket.
+    The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
     """
     IAM = "IAM"
     DIRECTORY_USER = "DIRECTORY_USER"
     DIRECTORY_GROUP = "DIRECTORY_GROUP"
+    ATTRIBUTE = "ATTRIBUTE"
 
 
 @pulumi.type_token("aws-native:s3:AccessGrantPermission")

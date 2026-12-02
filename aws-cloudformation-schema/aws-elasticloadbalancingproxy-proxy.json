@@ -93,6 +93,7 @@
       "properties" : {
         "ConfigurationBytes" : {
           "type" : "string",
+          "pattern" : "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}(?:==)?|[A-Za-z0-9+/]{3}=?)?$(?![\\s\\S])",
           "description" : "The base64-encoded contents of the proxy configuration file. The decoded contents must be a valid Envoy bootstrap configuration for the requested proxy version, and can be at most 128 KB (131,072 bytes)."
         }
       },
@@ -105,6 +106,7 @@
       "properties" : {
         "ConfigurationBytes" : {
           "type" : "string",
+          "pattern" : "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}(?:==)?|[A-Za-z0-9+/]{3}=?)?$(?![\\s\\S])",
           "description" : "The base64-encoded contents of the proxy configuration archive. The decoded contents must be a valid ZIP archive with at least one entry. The archive can be at most 10 MB (10,485,760 bytes), with at most 50 entries and at most 50 MB (52,428,800 bytes) of uncompressed content."
         }
       },

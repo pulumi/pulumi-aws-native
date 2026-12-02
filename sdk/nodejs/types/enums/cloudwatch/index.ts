@@ -216,6 +216,15 @@ export const DomainStatus = {
  */
 export type DomainStatus = (typeof DomainStatus)[keyof typeof DomainStatus];
 
+export const ExperimentType = {
+    Dataset: "DATASET",
+} as const;
+
+/**
+ * The type of the experiment, which determines what its runs test the target against. Cannot be changed after the experiment is created.
+ */
+export type ExperimentType = (typeof ExperimentType)[keyof typeof ExperimentType];
+
 export const InsightRuleRuleState = {
     Enabled: "ENABLED",
     Disabled: "DISABLED",

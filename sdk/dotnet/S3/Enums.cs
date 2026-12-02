@@ -8,7 +8,7 @@ using Pulumi;
 namespace Pulumi.AwsNative.S3
 {
     /// <summary>
-    /// Configures the transfer acceleration state for an Amazon S3 bucket.
+    /// The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
     /// </summary>
     [EnumType]
     public readonly struct AccessGrantGranteeGranteeType : IEquatable<AccessGrantGranteeGranteeType>
@@ -23,6 +23,7 @@ namespace Pulumi.AwsNative.S3
         public static AccessGrantGranteeGranteeType Iam { get; } = new AccessGrantGranteeGranteeType("IAM");
         public static AccessGrantGranteeGranteeType DirectoryUser { get; } = new AccessGrantGranteeGranteeType("DIRECTORY_USER");
         public static AccessGrantGranteeGranteeType DirectoryGroup { get; } = new AccessGrantGranteeGranteeType("DIRECTORY_GROUP");
+        public static AccessGrantGranteeGranteeType Attribute { get; } = new AccessGrantGranteeGranteeType("ATTRIBUTE");
 
         public static bool operator ==(AccessGrantGranteeGranteeType left, AccessGrantGranteeGranteeType right) => left.Equals(right);
         public static bool operator !=(AccessGrantGranteeGranteeType left, AccessGrantGranteeGranteeType right) => !left.Equals(right);

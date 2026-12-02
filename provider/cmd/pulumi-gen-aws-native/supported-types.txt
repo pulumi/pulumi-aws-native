@@ -37,6 +37,12 @@ AWS::Amplify::App
 AWS::Amplify::Branch
 AWS::Amplify::Domain
 AWS::Amplify::Webhook
+AWS::AmplifyGen3::App
+AWS::AmplifyGen3::DomainAssociation
+AWS::AmplifyGen3::Environment
+AWS::AmplifyGen3::IntegrationConfiguration
+AWS::AmplifyGen3::IntegrationConnection
+AWS::AmplifyGen3::NetworkConnector
 AWS::AmplifyUIBuilder::Component
 AWS::AmplifyUIBuilder::Form
 AWS::AmplifyUIBuilder::Theme
@@ -130,6 +136,7 @@ AWS::ApplicationSignals::Discovery
 AWS::ApplicationSignals::GroupingConfiguration
 AWS::ApplicationSignals::InstrumentationConfig
 AWS::ApplicationSignals::ServiceLevelObjective
+AWS::Assurance::Environment
 AWS::Athena::CapacityReservation
 AWS::Athena::DataCatalog
 AWS::Athena::NamedQuery
@@ -264,6 +271,8 @@ AWS::CleanRoomsML::ConfiguredModelAlgorithm
 AWS::CleanRoomsML::ConfiguredModelAlgorithmAssociation
 AWS::CleanRoomsML::TrainingDataset
 AWS::Cloud9::EnvironmentEC2
+AWS::CloudExtensions::Profile
+AWS::CloudExtensions::ProfileEntry
 AWS::CloudFormation::ChangeSet
 AWS::CloudFormation::GeneratedTemplate
 AWS::CloudFormation::GuardHook
@@ -316,6 +325,7 @@ AWS::CloudWatch::Dashboard
 AWS::CloudWatch::Domain
 AWS::CloudWatch::DomainAccessGrantForOrganization
 AWS::CloudWatch::DomainForOrganization
+AWS::CloudWatch::Experiment
 AWS::CloudWatch::InsightRule
 AWS::CloudWatch::Integration
 AWS::CloudWatch::LogAlarm
@@ -1382,6 +1392,7 @@ AWS::Redshift::Snapshot
 AWS::Redshift::SnapshotCopyGrant
 AWS::Redshift::SnapshotSchedule
 AWS::Redshift::UsageLimit
+AWS::RedshiftServerless::ExpressConfiguration
 AWS::RedshiftServerless::Namespace
 AWS::RedshiftServerless::Snapshot
 AWS::RedshiftServerless::Workgroup
@@ -1481,6 +1492,7 @@ AWS::S3Outposts::Bucket
 AWS::S3Outposts::BucketPolicy
 AWS::S3Outposts::Endpoint
 AWS::S3Tables::Namespace
+AWS::S3Tables::StorageLens
 AWS::S3Tables::Table
 AWS::S3Tables::TableBucket
 AWS::S3Tables::TableBucketPolicy
@@ -1893,6 +1905,7 @@ MongoDB::Atlas::LDAPConfiguration
 MongoDB::Atlas::LDAPVerify
 MongoDB::Atlas::LogIntegration
 MongoDB::Atlas::MaintenanceWindow
+MongoDB::Atlas::MetricIntegration
 MongoDB::Atlas::MongoDbEmployeeAccessGrant
 MongoDB::Atlas::NetworkContainer
 MongoDB::Atlas::NetworkPeering

@@ -15,7 +15,7 @@
     },
     "PaymentConnectorType" : {
       "type" : "string",
-      "enum" : [ "CoinbaseCDP", "StripePrivy", "AwsBilling" ]
+      "enum" : [ "CoinbaseCDP", "StripePrivy", "Stripe", "PayPal", "AmazonPay", "AwsBilling" ]
     },
     "PaymentConnectorProvisionMode" : {
       "type" : "string",
@@ -28,6 +28,15 @@
           "$ref" : "#/definitions/PaymentCredentialProviderConfiguration"
         },
         "StripePrivy" : {
+          "$ref" : "#/definitions/PaymentCredentialProviderConfiguration"
+        },
+        "Stripe" : {
+          "$ref" : "#/definitions/PaymentCredentialProviderConfiguration"
+        },
+        "PayPal" : {
+          "$ref" : "#/definitions/PaymentCredentialProviderConfiguration"
+        },
+        "AmazonPay" : {
           "$ref" : "#/definitions/PaymentCredentialProviderConfiguration"
         }
       },

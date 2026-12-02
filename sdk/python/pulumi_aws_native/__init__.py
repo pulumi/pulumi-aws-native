@@ -37,6 +37,8 @@ if typing.TYPE_CHECKING:
     amazonmq = __amazonmq
     import pulumi_aws_native.amplify as __amplify
     amplify = __amplify
+    import pulumi_aws_native.amplifygen3 as __amplifygen3
+    amplifygen3 = __amplifygen3
     import pulumi_aws_native.amplifyuibuilder as __amplifyuibuilder
     amplifyuibuilder = __amplifyuibuilder
     import pulumi_aws_native.apigateway as __apigateway
@@ -69,6 +71,8 @@ if typing.TYPE_CHECKING:
     arcregionswitch = __arcregionswitch
     import pulumi_aws_native.arczonalshift as __arczonalshift
     arczonalshift = __arczonalshift
+    import pulumi_aws_native.assurance as __assurance
+    assurance = __assurance
     import pulumi_aws_native.athena as __athena
     athena = __athena
     import pulumi_aws_native.auditmanager as __auditmanager
@@ -123,6 +127,8 @@ if typing.TYPE_CHECKING:
     cleanroomsml = __cleanroomsml
     import pulumi_aws_native.cloud9 as __cloud9
     cloud9 = __cloud9
+    import pulumi_aws_native.cloudextensions as __cloudextensions
+    cloudextensions = __cloudextensions
     import pulumi_aws_native.cloudformation as __cloudformation
     cloudformation = __cloudformation
     import pulumi_aws_native.cloudfront as __cloudfront
@@ -621,6 +627,7 @@ else:
     aiops = _utilities.lazy_import('pulumi_aws_native.aiops')
     amazonmq = _utilities.lazy_import('pulumi_aws_native.amazonmq')
     amplify = _utilities.lazy_import('pulumi_aws_native.amplify')
+    amplifygen3 = _utilities.lazy_import('pulumi_aws_native.amplifygen3')
     amplifyuibuilder = _utilities.lazy_import('pulumi_aws_native.amplifyuibuilder')
     apigateway = _utilities.lazy_import('pulumi_aws_native.apigateway')
     apigatewayv2 = _utilities.lazy_import('pulumi_aws_native.apigatewayv2')
@@ -637,6 +644,7 @@ else:
     aps = _utilities.lazy_import('pulumi_aws_native.aps')
     arcregionswitch = _utilities.lazy_import('pulumi_aws_native.arcregionswitch')
     arczonalshift = _utilities.lazy_import('pulumi_aws_native.arczonalshift')
+    assurance = _utilities.lazy_import('pulumi_aws_native.assurance')
     athena = _utilities.lazy_import('pulumi_aws_native.athena')
     auditmanager = _utilities.lazy_import('pulumi_aws_native.auditmanager')
     autoscaling = _utilities.lazy_import('pulumi_aws_native.autoscaling')
@@ -664,6 +672,7 @@ else:
     cleanrooms = _utilities.lazy_import('pulumi_aws_native.cleanrooms')
     cleanroomsml = _utilities.lazy_import('pulumi_aws_native.cleanroomsml')
     cloud9 = _utilities.lazy_import('pulumi_aws_native.cloud9')
+    cloudextensions = _utilities.lazy_import('pulumi_aws_native.cloudextensions')
     cloudformation = _utilities.lazy_import('pulumi_aws_native.cloudformation')
     cloudfront = _utilities.lazy_import('pulumi_aws_native.cloudfront')
     cloudhsm = _utilities.lazy_import('pulumi_aws_native.cloudhsm')
@@ -982,6 +991,19 @@ _utilities.register(
  },
  {
   "pkg": "aws-native",
+  "mod": "amplifygen3",
+  "fqn": "pulumi_aws_native.amplifygen3",
+  "classes": {
+   "aws-native:amplifygen3:App": "App",
+   "aws-native:amplifygen3:DomainAssociation": "DomainAssociation",
+   "aws-native:amplifygen3:Environment": "Environment",
+   "aws-native:amplifygen3:IntegrationConfiguration": "IntegrationConfiguration",
+   "aws-native:amplifygen3:IntegrationConnection": "IntegrationConnection",
+   "aws-native:amplifygen3:NetworkConnector": "NetworkConnector"
+  }
+ },
+ {
+  "pkg": "aws-native",
   "mod": "amplifyuibuilder",
   "fqn": "pulumi_aws_native.amplifyuibuilder",
   "classes": {
@@ -1203,6 +1225,14 @@ _utilities.register(
   "classes": {
    "aws-native:arczonalshift:AutoshiftObserverNotificationStatus": "AutoshiftObserverNotificationStatus",
    "aws-native:arczonalshift:ZonalAutoshiftConfiguration": "ZonalAutoshiftConfiguration"
+  }
+ },
+ {
+  "pkg": "aws-native",
+  "mod": "assurance",
+  "fqn": "pulumi_aws_native.assurance",
+  "classes": {
+   "aws-native:assurance:Environment": "Environment"
   }
  },
  {
@@ -1531,6 +1561,15 @@ _utilities.register(
  },
  {
   "pkg": "aws-native",
+  "mod": "cloudextensions",
+  "fqn": "pulumi_aws_native.cloudextensions",
+  "classes": {
+   "aws-native:cloudextensions:Profile": "Profile",
+   "aws-native:cloudextensions:ProfileEntry": "ProfileEntry"
+  }
+ },
+ {
+  "pkg": "aws-native",
   "mod": "cloudformation",
   "fqn": "pulumi_aws_native.cloudformation",
   "classes": {
@@ -1615,6 +1654,7 @@ _utilities.register(
    "aws-native:cloudwatch:Domain": "Domain",
    "aws-native:cloudwatch:DomainAccessGrantForOrganization": "DomainAccessGrantForOrganization",
    "aws-native:cloudwatch:DomainForOrganization": "DomainForOrganization",
+   "aws-native:cloudwatch:Experiment": "Experiment",
    "aws-native:cloudwatch:InsightRule": "InsightRule",
    "aws-native:cloudwatch:Integration": "Integration",
    "aws-native:cloudwatch:LogAlarm": "LogAlarm",
@@ -3861,6 +3901,7 @@ _utilities.register(
   "mod": "redshiftserverless",
   "fqn": "pulumi_aws_native.redshiftserverless",
   "classes": {
+   "aws-native:redshiftserverless:ExpressConfiguration": "ExpressConfiguration",
    "aws-native:redshiftserverless:Namespace": "Namespace",
    "aws-native:redshiftserverless:Snapshot": "Snapshot",
    "aws-native:redshiftserverless:Workgroup": "Workgroup"
@@ -4121,6 +4162,7 @@ _utilities.register(
   "fqn": "pulumi_aws_native.s3tables",
   "classes": {
    "aws-native:s3tables:Namespace": "Namespace",
+   "aws-native:s3tables:StorageLens": "StorageLens",
    "aws-native:s3tables:Table": "Table",
    "aws-native:s3tables:TableBucket": "TableBucket",
    "aws-native:s3tables:TableBucketPolicy": "TableBucketPolicy",

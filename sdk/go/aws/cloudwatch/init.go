@@ -41,6 +41,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &DomainAccessGrantForOrganization{}
 	case "aws-native:cloudwatch:DomainForOrganization":
 		r = &DomainForOrganization{}
+	case "aws-native:cloudwatch:Experiment":
+		r = &Experiment{}
 	case "aws-native:cloudwatch:InsightRule":
 		r = &InsightRule{}
 	case "aws-native:cloudwatch:Integration":
