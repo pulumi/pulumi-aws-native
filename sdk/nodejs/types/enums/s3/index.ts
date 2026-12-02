@@ -6,10 +6,11 @@ export const AccessGrantGranteeGranteeType = {
     Iam: "IAM",
     DirectoryUser: "DIRECTORY_USER",
     DirectoryGroup: "DIRECTORY_GROUP",
+    Attribute: "ATTRIBUTE",
 } as const;
 
 /**
- * Configures the transfer acceleration state for an Amazon S3 bucket.
+ * The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
  */
 export type AccessGrantGranteeGranteeType = (typeof AccessGrantGranteeGranteeType)[keyof typeof AccessGrantGranteeGranteeType];
 

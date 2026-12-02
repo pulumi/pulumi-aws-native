@@ -1769,13 +1769,14 @@ func (in *alertQueryLanguagePtr) ToAlertQueryLanguagePtrOutputWithContext(ctx co
 	return pulumi.ToOutputWithContext(ctx, in).(AlertQueryLanguagePtrOutput)
 }
 
-// The target type. Valid values: sns, slack, pagerduty.
+// The target type. Valid values: sns, slack, pagerduty, investigation.
 type AlertTargetType string
 
 const (
-	AlertTargetTypeSns       = AlertTargetType("sns")
-	AlertTargetTypeSlack     = AlertTargetType("slack")
-	AlertTargetTypePagerduty = AlertTargetType("pagerduty")
+	AlertTargetTypeSns           = AlertTargetType("sns")
+	AlertTargetTypeSlack         = AlertTargetType("slack")
+	AlertTargetTypePagerduty     = AlertTargetType("pagerduty")
+	AlertTargetTypeInvestigation = AlertTargetType("investigation")
 )
 
 func (AlertTargetType) ElementType() reflect.Type {
@@ -1903,6 +1904,7 @@ func (o AlertTargetTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Conte
 //	AlertTargetTypeSns
 //	AlertTargetTypeSlack
 //	AlertTargetTypePagerduty
+//	AlertTargetTypeInvestigation
 type AlertTargetTypeInput interface {
 	pulumi.Input
 
@@ -3178,6 +3180,170 @@ func (o DomainStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context)
 	}).(pulumi.StringPtrOutput)
 }
 
+// The type of the experiment, which determines what its runs test the target against. Cannot be changed after the experiment is created.
+type ExperimentType string
+
+const (
+	ExperimentTypeDataset = ExperimentType("DATASET")
+)
+
+func (ExperimentType) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentType)(nil)).Elem()
+}
+
+func (e ExperimentType) ToExperimentTypeOutput() ExperimentTypeOutput {
+	return pulumi.ToOutput(e).(ExperimentTypeOutput)
+}
+
+func (e ExperimentType) ToExperimentTypeOutputWithContext(ctx context.Context) ExperimentTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ExperimentTypeOutput)
+}
+
+func (e ExperimentType) ToExperimentTypePtrOutput() ExperimentTypePtrOutput {
+	return e.ToExperimentTypePtrOutputWithContext(context.Background())
+}
+
+func (e ExperimentType) ToExperimentTypePtrOutputWithContext(ctx context.Context) ExperimentTypePtrOutput {
+	return ExperimentType(e).ToExperimentTypeOutputWithContext(ctx).ToExperimentTypePtrOutputWithContext(ctx)
+}
+
+func (e ExperimentType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ExperimentType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ExperimentType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ExperimentType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ExperimentTypeOutput struct{ *pulumi.OutputState }
+
+func (ExperimentTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentType)(nil)).Elem()
+}
+
+func (o ExperimentTypeOutput) ToExperimentTypeOutput() ExperimentTypeOutput {
+	return o
+}
+
+func (o ExperimentTypeOutput) ToExperimentTypeOutputWithContext(ctx context.Context) ExperimentTypeOutput {
+	return o
+}
+
+func (o ExperimentTypeOutput) ToExperimentTypePtrOutput() ExperimentTypePtrOutput {
+	return o.ToExperimentTypePtrOutputWithContext(context.Background())
+}
+
+func (o ExperimentTypeOutput) ToExperimentTypePtrOutputWithContext(ctx context.Context) ExperimentTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExperimentType) *ExperimentType {
+		return &v
+	}).(ExperimentTypePtrOutput)
+}
+
+func (o ExperimentTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ExperimentTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ExperimentType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ExperimentTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ExperimentTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ExperimentType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ExperimentTypePtrOutput struct{ *pulumi.OutputState }
+
+func (ExperimentTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentType)(nil)).Elem()
+}
+
+func (o ExperimentTypePtrOutput) ToExperimentTypePtrOutput() ExperimentTypePtrOutput {
+	return o
+}
+
+func (o ExperimentTypePtrOutput) ToExperimentTypePtrOutputWithContext(ctx context.Context) ExperimentTypePtrOutput {
+	return o
+}
+
+func (o ExperimentTypePtrOutput) Elem() ExperimentTypeOutput {
+	return o.ApplyT(func(v *ExperimentType) ExperimentType {
+		if v != nil {
+			return *v
+		}
+		var ret ExperimentType
+		return ret
+	}).(ExperimentTypeOutput)
+}
+
+func (o ExperimentTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ExperimentTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ExperimentType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ExperimentTypeInput is an input type that accepts values of the ExperimentType enum
+// A concrete instance of `ExperimentTypeInput` can be one of the following:
+//
+//	ExperimentTypeDataset
+type ExperimentTypeInput interface {
+	pulumi.Input
+
+	ToExperimentTypeOutput() ExperimentTypeOutput
+	ToExperimentTypeOutputWithContext(context.Context) ExperimentTypeOutput
+}
+
+var experimentTypePtrType = reflect.TypeOf((**ExperimentType)(nil)).Elem()
+
+type ExperimentTypePtrInput interface {
+	pulumi.Input
+
+	ToExperimentTypePtrOutput() ExperimentTypePtrOutput
+	ToExperimentTypePtrOutputWithContext(context.Context) ExperimentTypePtrOutput
+}
+
+type experimentTypePtr string
+
+func ExperimentTypePtr(v string) ExperimentTypePtrInput {
+	return (*experimentTypePtr)(&v)
+}
+
+func (*experimentTypePtr) ElementType() reflect.Type {
+	return experimentTypePtrType
+}
+
+func (in *experimentTypePtr) ToExperimentTypePtrOutput() ExperimentTypePtrOutput {
+	return pulumi.ToOutput(in).(ExperimentTypePtrOutput)
+}
+
+func (in *experimentTypePtr) ToExperimentTypePtrOutputWithContext(ctx context.Context) ExperimentTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ExperimentTypePtrOutput)
+}
+
 // The current state of the rule. Valid values are `ENABLED` and `DISABLED` .
 type InsightRuleRuleState string
 
@@ -4248,6 +4414,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityProvidersItemInput)(nil)).Elem(), DomainIdentityProvidersItem("IAM"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityProvidersItemPtrInput)(nil)).Elem(), DomainIdentityProvidersItem("IAM"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityProvidersItemArrayInput)(nil)).Elem(), DomainIdentityProvidersItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentTypeInput)(nil)).Elem(), ExperimentType("DATASET"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentTypePtrInput)(nil)).Elem(), ExperimentType("DATASET"))
 	pulumi.RegisterInputType(reflect.TypeOf((*InsightRuleRuleStateInput)(nil)).Elem(), InsightRuleRuleState("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*InsightRuleRuleStatePtrInput)(nil)).Elem(), InsightRuleRuleState("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationTypeInput)(nil)).Elem(), IntegrationType("AWS_CONFIG_SLREC"))
@@ -4302,6 +4470,8 @@ func init() {
 	pulumi.RegisterOutputType(DomainIdentityProvidersItemArrayOutput{})
 	pulumi.RegisterOutputType(DomainStatusOutput{})
 	pulumi.RegisterOutputType(DomainStatusPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentTypeOutput{})
+	pulumi.RegisterOutputType(ExperimentTypePtrOutput{})
 	pulumi.RegisterOutputType(InsightRuleRuleStateOutput{})
 	pulumi.RegisterOutputType(InsightRuleRuleStatePtrOutput{})
 	pulumi.RegisterOutputType(IntegrationStatusOutput{})

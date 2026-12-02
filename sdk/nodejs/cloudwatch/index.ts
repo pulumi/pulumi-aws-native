@@ -55,6 +55,11 @@ export type DomainForOrganization = import("./domainForOrganization").DomainForO
 export const DomainForOrganization: typeof import("./domainForOrganization").DomainForOrganization = null as any;
 utilities.lazyLoad(exports, ["DomainForOrganization"], () => require("./domainForOrganization"));
 
+export { ExperimentArgs } from "./experiment";
+export type Experiment = import("./experiment").Experiment;
+export const Experiment: typeof import("./experiment").Experiment = null as any;
+utilities.lazyLoad(exports, ["Experiment"], () => require("./experiment"));
+
 export { GetAccessGrantArgs, GetAccessGrantResult, GetAccessGrantOutputArgs } from "./getAccessGrant";
 export const getAccessGrant: typeof import("./getAccessGrant").getAccessGrant = null as any;
 export const getAccessGrantOutput: typeof import("./getAccessGrant").getAccessGrantOutput = null as any;
@@ -104,6 +109,11 @@ export { GetDomainForOrganizationArgs, GetDomainForOrganizationResult, GetDomain
 export const getDomainForOrganization: typeof import("./getDomainForOrganization").getDomainForOrganization = null as any;
 export const getDomainForOrganizationOutput: typeof import("./getDomainForOrganization").getDomainForOrganizationOutput = null as any;
 utilities.lazyLoad(exports, ["getDomainForOrganization","getDomainForOrganizationOutput"], () => require("./getDomainForOrganization"));
+
+export { GetExperimentArgs, GetExperimentResult, GetExperimentOutputArgs } from "./getExperiment";
+export const getExperiment: typeof import("./getExperiment").getExperiment = null as any;
+export const getExperimentOutput: typeof import("./getExperiment").getExperimentOutput = null as any;
+utilities.lazyLoad(exports, ["getExperiment","getExperimentOutput"], () => require("./getExperiment"));
 
 export { GetInsightRuleArgs, GetInsightRuleResult, GetInsightRuleOutputArgs } from "./getInsightRule";
 export const getInsightRule: typeof import("./getInsightRule").getInsightRule = null as any;
@@ -233,6 +243,8 @@ const _module = {
                 return new DomainAccessGrantForOrganization(name, <any>undefined, { urn })
             case "aws-native:cloudwatch:DomainForOrganization":
                 return new DomainForOrganization(name, <any>undefined, { urn })
+            case "aws-native:cloudwatch:Experiment":
+                return new Experiment(name, <any>undefined, { urn })
             case "aws-native:cloudwatch:InsightRule":
                 return new InsightRule(name, <any>undefined, { urn })
             case "aws-native:cloudwatch:Integration":

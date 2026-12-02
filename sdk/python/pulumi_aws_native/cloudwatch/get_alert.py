@@ -182,7 +182,7 @@ def get_alert(alert_id: Optional[_builtins.str] = None,
               space_id: Optional[_builtins.str] = None,
               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAlertResult:
     """
-    Resource Type definition for AWS::CloudWatch::Alert. An alert runs a SQL or PromQL query in a CloudWatch Omni space on a fixed interval, compares the result against warning and critical thresholds, and sends notifications to Amazon SNS topics or integrations when its state changes.
+    Resource Type definition for AWS::CloudWatch::Alert. An alert runs a SQL or PromQL query in a CloudWatch Omni space on a fixed interval, or reads the burn rate or error budget of a service level objective (SLO), compares the result against warning and critical thresholds, and sends notifications to Amazon SNS topics or integrations, or requests an investigation, when its state changes.
 
     :param _builtins.str alert_id: The ID of the alert, assigned by CloudWatch when the alert is created. It doesn't change when the alert is updated, and it is the resource ID in the alert's ARN.
     :param _builtins.str space_id: The ID of the space to create the alert in. Changing this value replaces the alert.
@@ -210,7 +210,7 @@ def get_alert_output(alert_id: pulumi.Input[Optional[_builtins.str]] = None,
                      space_id: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAlertResult]:
     """
-    Resource Type definition for AWS::CloudWatch::Alert. An alert runs a SQL or PromQL query in a CloudWatch Omni space on a fixed interval, compares the result against warning and critical thresholds, and sends notifications to Amazon SNS topics or integrations when its state changes.
+    Resource Type definition for AWS::CloudWatch::Alert. An alert runs a SQL or PromQL query in a CloudWatch Omni space on a fixed interval, or reads the burn rate or error budget of a service level objective (SLO), compares the result against warning and critical thresholds, and sends notifications to Amazon SNS topics or integrations, or requests an investigation, when its state changes.
 
     :param _builtins.str alert_id: The ID of the alert, assigned by CloudWatch when the alert is created. It doesn't change when the alert is updated, and it is the resource ID in the alert's ARN.
     :param _builtins.str space_id: The ID of the space to create the alert in. Changing this value replaces the alert.

@@ -389,7 +389,7 @@ namespace Pulumi.AwsNative.CloudWatch
     }
 
     /// <summary>
-    /// The target type. Valid values: sns, slack, pagerduty.
+    /// The target type. Valid values: sns, slack, pagerduty, investigation.
     /// </summary>
     [EnumType]
     public readonly struct AlertTargetType : IEquatable<AlertTargetType>
@@ -404,6 +404,7 @@ namespace Pulumi.AwsNative.CloudWatch
         public static AlertTargetType Sns { get; } = new AlertTargetType("sns");
         public static AlertTargetType Slack { get; } = new AlertTargetType("slack");
         public static AlertTargetType Pagerduty { get; } = new AlertTargetType("pagerduty");
+        public static AlertTargetType Investigation { get; } = new AlertTargetType("investigation");
 
         public static bool operator ==(AlertTargetType left, AlertTargetType right) => left.Equals(right);
         public static bool operator !=(AlertTargetType left, AlertTargetType right) => !left.Equals(right);
@@ -654,6 +655,36 @@ namespace Pulumi.AwsNative.CloudWatch
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is DomainStatus other && Equals(other);
         public bool Equals(DomainStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of the experiment, which determines what its runs test the target against. Cannot be changed after the experiment is created.
+    /// </summary>
+    [EnumType]
+    public readonly struct ExperimentType : IEquatable<ExperimentType>
+    {
+        private readonly string _value;
+
+        private ExperimentType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ExperimentType Dataset { get; } = new ExperimentType("DATASET");
+
+        public static bool operator ==(ExperimentType left, ExperimentType right) => left.Equals(right);
+        public static bool operator !=(ExperimentType left, ExperimentType right) => !left.Equals(right);
+
+        public static explicit operator string(ExperimentType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ExperimentType other && Equals(other);
+        public bool Equals(ExperimentType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

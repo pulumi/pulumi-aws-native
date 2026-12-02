@@ -10,6 +10,714 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+type StorageLensAdvancedMetricsCategoriesItem string
+
+const (
+	StorageLensAdvancedMetricsCategoriesItemActivityMetrics    = StorageLensAdvancedMetricsCategoriesItem("ActivityMetrics")
+	StorageLensAdvancedMetricsCategoriesItemMaintenanceMetrics = StorageLensAdvancedMetricsCategoriesItem("MaintenanceMetrics")
+	StorageLensAdvancedMetricsCategoriesItemStorageMetrics     = StorageLensAdvancedMetricsCategoriesItem("StorageMetrics")
+)
+
+func (StorageLensAdvancedMetricsCategoriesItem) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensAdvancedMetricsCategoriesItem)(nil)).Elem()
+}
+
+func (e StorageLensAdvancedMetricsCategoriesItem) ToStorageLensAdvancedMetricsCategoriesItemOutput() StorageLensAdvancedMetricsCategoriesItemOutput {
+	return pulumi.ToOutput(e).(StorageLensAdvancedMetricsCategoriesItemOutput)
+}
+
+func (e StorageLensAdvancedMetricsCategoriesItem) ToStorageLensAdvancedMetricsCategoriesItemOutputWithContext(ctx context.Context) StorageLensAdvancedMetricsCategoriesItemOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(StorageLensAdvancedMetricsCategoriesItemOutput)
+}
+
+func (e StorageLensAdvancedMetricsCategoriesItem) ToStorageLensAdvancedMetricsCategoriesItemPtrOutput() StorageLensAdvancedMetricsCategoriesItemPtrOutput {
+	return e.ToStorageLensAdvancedMetricsCategoriesItemPtrOutputWithContext(context.Background())
+}
+
+func (e StorageLensAdvancedMetricsCategoriesItem) ToStorageLensAdvancedMetricsCategoriesItemPtrOutputWithContext(ctx context.Context) StorageLensAdvancedMetricsCategoriesItemPtrOutput {
+	return StorageLensAdvancedMetricsCategoriesItem(e).ToStorageLensAdvancedMetricsCategoriesItemOutputWithContext(ctx).ToStorageLensAdvancedMetricsCategoriesItemPtrOutputWithContext(ctx)
+}
+
+func (e StorageLensAdvancedMetricsCategoriesItem) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e StorageLensAdvancedMetricsCategoriesItem) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e StorageLensAdvancedMetricsCategoriesItem) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e StorageLensAdvancedMetricsCategoriesItem) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type StorageLensAdvancedMetricsCategoriesItemOutput struct{ *pulumi.OutputState }
+
+func (StorageLensAdvancedMetricsCategoriesItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensAdvancedMetricsCategoriesItem)(nil)).Elem()
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemOutput) ToStorageLensAdvancedMetricsCategoriesItemOutput() StorageLensAdvancedMetricsCategoriesItemOutput {
+	return o
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemOutput) ToStorageLensAdvancedMetricsCategoriesItemOutputWithContext(ctx context.Context) StorageLensAdvancedMetricsCategoriesItemOutput {
+	return o
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemOutput) ToStorageLensAdvancedMetricsCategoriesItemPtrOutput() StorageLensAdvancedMetricsCategoriesItemPtrOutput {
+	return o.ToStorageLensAdvancedMetricsCategoriesItemPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemOutput) ToStorageLensAdvancedMetricsCategoriesItemPtrOutputWithContext(ctx context.Context) StorageLensAdvancedMetricsCategoriesItemPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensAdvancedMetricsCategoriesItem) *StorageLensAdvancedMetricsCategoriesItem {
+		return &v
+	}).(StorageLensAdvancedMetricsCategoriesItemPtrOutput)
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StorageLensAdvancedMetricsCategoriesItem) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StorageLensAdvancedMetricsCategoriesItem) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type StorageLensAdvancedMetricsCategoriesItemPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensAdvancedMetricsCategoriesItemPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensAdvancedMetricsCategoriesItem)(nil)).Elem()
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemPtrOutput) ToStorageLensAdvancedMetricsCategoriesItemPtrOutput() StorageLensAdvancedMetricsCategoriesItemPtrOutput {
+	return o
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemPtrOutput) ToStorageLensAdvancedMetricsCategoriesItemPtrOutputWithContext(ctx context.Context) StorageLensAdvancedMetricsCategoriesItemPtrOutput {
+	return o
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemPtrOutput) Elem() StorageLensAdvancedMetricsCategoriesItemOutput {
+	return o.ApplyT(func(v *StorageLensAdvancedMetricsCategoriesItem) StorageLensAdvancedMetricsCategoriesItem {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensAdvancedMetricsCategoriesItem
+		return ret
+	}).(StorageLensAdvancedMetricsCategoriesItemOutput)
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *StorageLensAdvancedMetricsCategoriesItem) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// StorageLensAdvancedMetricsCategoriesItemInput is an input type that accepts values of the StorageLensAdvancedMetricsCategoriesItem enum
+// A concrete instance of `StorageLensAdvancedMetricsCategoriesItemInput` can be one of the following:
+//
+//	StorageLensAdvancedMetricsCategoriesItemActivityMetrics
+//	StorageLensAdvancedMetricsCategoriesItemMaintenanceMetrics
+//	StorageLensAdvancedMetricsCategoriesItemStorageMetrics
+type StorageLensAdvancedMetricsCategoriesItemInput interface {
+	pulumi.Input
+
+	ToStorageLensAdvancedMetricsCategoriesItemOutput() StorageLensAdvancedMetricsCategoriesItemOutput
+	ToStorageLensAdvancedMetricsCategoriesItemOutputWithContext(context.Context) StorageLensAdvancedMetricsCategoriesItemOutput
+}
+
+var storageLensAdvancedMetricsCategoriesItemPtrType = reflect.TypeOf((**StorageLensAdvancedMetricsCategoriesItem)(nil)).Elem()
+
+type StorageLensAdvancedMetricsCategoriesItemPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensAdvancedMetricsCategoriesItemPtrOutput() StorageLensAdvancedMetricsCategoriesItemPtrOutput
+	ToStorageLensAdvancedMetricsCategoriesItemPtrOutputWithContext(context.Context) StorageLensAdvancedMetricsCategoriesItemPtrOutput
+}
+
+type storageLensAdvancedMetricsCategoriesItemPtr string
+
+func StorageLensAdvancedMetricsCategoriesItemPtr(v string) StorageLensAdvancedMetricsCategoriesItemPtrInput {
+	return (*storageLensAdvancedMetricsCategoriesItemPtr)(&v)
+}
+
+func (*storageLensAdvancedMetricsCategoriesItemPtr) ElementType() reflect.Type {
+	return storageLensAdvancedMetricsCategoriesItemPtrType
+}
+
+func (in *storageLensAdvancedMetricsCategoriesItemPtr) ToStorageLensAdvancedMetricsCategoriesItemPtrOutput() StorageLensAdvancedMetricsCategoriesItemPtrOutput {
+	return pulumi.ToOutput(in).(StorageLensAdvancedMetricsCategoriesItemPtrOutput)
+}
+
+func (in *storageLensAdvancedMetricsCategoriesItemPtr) ToStorageLensAdvancedMetricsCategoriesItemPtrOutputWithContext(ctx context.Context) StorageLensAdvancedMetricsCategoriesItemPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(StorageLensAdvancedMetricsCategoriesItemPtrOutput)
+}
+
+// StorageLensAdvancedMetricsCategoriesItemArrayInput is an input type that accepts StorageLensAdvancedMetricsCategoriesItemArray and StorageLensAdvancedMetricsCategoriesItemArrayOutput values.
+// You can construct a concrete instance of `StorageLensAdvancedMetricsCategoriesItemArrayInput` via:
+//
+//	StorageLensAdvancedMetricsCategoriesItemArray{ StorageLensAdvancedMetricsCategoriesItemArgs{...} }
+type StorageLensAdvancedMetricsCategoriesItemArrayInput interface {
+	pulumi.Input
+
+	ToStorageLensAdvancedMetricsCategoriesItemArrayOutput() StorageLensAdvancedMetricsCategoriesItemArrayOutput
+	ToStorageLensAdvancedMetricsCategoriesItemArrayOutputWithContext(context.Context) StorageLensAdvancedMetricsCategoriesItemArrayOutput
+}
+
+type StorageLensAdvancedMetricsCategoriesItemArray []StorageLensAdvancedMetricsCategoriesItem
+
+func (StorageLensAdvancedMetricsCategoriesItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]StorageLensAdvancedMetricsCategoriesItem)(nil)).Elem()
+}
+
+func (i StorageLensAdvancedMetricsCategoriesItemArray) ToStorageLensAdvancedMetricsCategoriesItemArrayOutput() StorageLensAdvancedMetricsCategoriesItemArrayOutput {
+	return i.ToStorageLensAdvancedMetricsCategoriesItemArrayOutputWithContext(context.Background())
+}
+
+func (i StorageLensAdvancedMetricsCategoriesItemArray) ToStorageLensAdvancedMetricsCategoriesItemArrayOutputWithContext(ctx context.Context) StorageLensAdvancedMetricsCategoriesItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensAdvancedMetricsCategoriesItemArrayOutput)
+}
+
+type StorageLensAdvancedMetricsCategoriesItemArrayOutput struct{ *pulumi.OutputState }
+
+func (StorageLensAdvancedMetricsCategoriesItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]StorageLensAdvancedMetricsCategoriesItem)(nil)).Elem()
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemArrayOutput) ToStorageLensAdvancedMetricsCategoriesItemArrayOutput() StorageLensAdvancedMetricsCategoriesItemArrayOutput {
+	return o
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemArrayOutput) ToStorageLensAdvancedMetricsCategoriesItemArrayOutputWithContext(ctx context.Context) StorageLensAdvancedMetricsCategoriesItemArrayOutput {
+	return o
+}
+
+func (o StorageLensAdvancedMetricsCategoriesItemArrayOutput) Index(i pulumi.IntInput) StorageLensAdvancedMetricsCategoriesItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) StorageLensAdvancedMetricsCategoriesItem {
+		return vs[0].([]StorageLensAdvancedMetricsCategoriesItem)[vs[1].(int)]
+	}).(StorageLensAdvancedMetricsCategoriesItemOutput)
+}
+
+// Server-side encryption algorithm
+type StorageLensEncryptionConfigurationSseAlgorithm string
+
+const (
+	StorageLensEncryptionConfigurationSseAlgorithmAes256 = StorageLensEncryptionConfigurationSseAlgorithm("AES256")
+	StorageLensEncryptionConfigurationSseAlgorithmAwskms = StorageLensEncryptionConfigurationSseAlgorithm("aws:kms")
+)
+
+func (StorageLensEncryptionConfigurationSseAlgorithm) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensEncryptionConfigurationSseAlgorithm)(nil)).Elem()
+}
+
+func (e StorageLensEncryptionConfigurationSseAlgorithm) ToStorageLensEncryptionConfigurationSseAlgorithmOutput() StorageLensEncryptionConfigurationSseAlgorithmOutput {
+	return pulumi.ToOutput(e).(StorageLensEncryptionConfigurationSseAlgorithmOutput)
+}
+
+func (e StorageLensEncryptionConfigurationSseAlgorithm) ToStorageLensEncryptionConfigurationSseAlgorithmOutputWithContext(ctx context.Context) StorageLensEncryptionConfigurationSseAlgorithmOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(StorageLensEncryptionConfigurationSseAlgorithmOutput)
+}
+
+func (e StorageLensEncryptionConfigurationSseAlgorithm) ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutput() StorageLensEncryptionConfigurationSseAlgorithmPtrOutput {
+	return e.ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutputWithContext(context.Background())
+}
+
+func (e StorageLensEncryptionConfigurationSseAlgorithm) ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutputWithContext(ctx context.Context) StorageLensEncryptionConfigurationSseAlgorithmPtrOutput {
+	return StorageLensEncryptionConfigurationSseAlgorithm(e).ToStorageLensEncryptionConfigurationSseAlgorithmOutputWithContext(ctx).ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutputWithContext(ctx)
+}
+
+func (e StorageLensEncryptionConfigurationSseAlgorithm) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e StorageLensEncryptionConfigurationSseAlgorithm) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e StorageLensEncryptionConfigurationSseAlgorithm) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e StorageLensEncryptionConfigurationSseAlgorithm) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type StorageLensEncryptionConfigurationSseAlgorithmOutput struct{ *pulumi.OutputState }
+
+func (StorageLensEncryptionConfigurationSseAlgorithmOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensEncryptionConfigurationSseAlgorithm)(nil)).Elem()
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmOutput) ToStorageLensEncryptionConfigurationSseAlgorithmOutput() StorageLensEncryptionConfigurationSseAlgorithmOutput {
+	return o
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmOutput) ToStorageLensEncryptionConfigurationSseAlgorithmOutputWithContext(ctx context.Context) StorageLensEncryptionConfigurationSseAlgorithmOutput {
+	return o
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmOutput) ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutput() StorageLensEncryptionConfigurationSseAlgorithmPtrOutput {
+	return o.ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmOutput) ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutputWithContext(ctx context.Context) StorageLensEncryptionConfigurationSseAlgorithmPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensEncryptionConfigurationSseAlgorithm) *StorageLensEncryptionConfigurationSseAlgorithm {
+		return &v
+	}).(StorageLensEncryptionConfigurationSseAlgorithmPtrOutput)
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StorageLensEncryptionConfigurationSseAlgorithm) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StorageLensEncryptionConfigurationSseAlgorithm) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type StorageLensEncryptionConfigurationSseAlgorithmPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensEncryptionConfigurationSseAlgorithmPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensEncryptionConfigurationSseAlgorithm)(nil)).Elem()
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmPtrOutput) ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutput() StorageLensEncryptionConfigurationSseAlgorithmPtrOutput {
+	return o
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmPtrOutput) ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutputWithContext(ctx context.Context) StorageLensEncryptionConfigurationSseAlgorithmPtrOutput {
+	return o
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmPtrOutput) Elem() StorageLensEncryptionConfigurationSseAlgorithmOutput {
+	return o.ApplyT(func(v *StorageLensEncryptionConfigurationSseAlgorithm) StorageLensEncryptionConfigurationSseAlgorithm {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensEncryptionConfigurationSseAlgorithm
+		return ret
+	}).(StorageLensEncryptionConfigurationSseAlgorithmOutput)
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensEncryptionConfigurationSseAlgorithmPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *StorageLensEncryptionConfigurationSseAlgorithm) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// StorageLensEncryptionConfigurationSseAlgorithmInput is an input type that accepts values of the StorageLensEncryptionConfigurationSseAlgorithm enum
+// A concrete instance of `StorageLensEncryptionConfigurationSseAlgorithmInput` can be one of the following:
+//
+//	StorageLensEncryptionConfigurationSseAlgorithmAes256
+//	StorageLensEncryptionConfigurationSseAlgorithmAwskms
+type StorageLensEncryptionConfigurationSseAlgorithmInput interface {
+	pulumi.Input
+
+	ToStorageLensEncryptionConfigurationSseAlgorithmOutput() StorageLensEncryptionConfigurationSseAlgorithmOutput
+	ToStorageLensEncryptionConfigurationSseAlgorithmOutputWithContext(context.Context) StorageLensEncryptionConfigurationSseAlgorithmOutput
+}
+
+var storageLensEncryptionConfigurationSseAlgorithmPtrType = reflect.TypeOf((**StorageLensEncryptionConfigurationSseAlgorithm)(nil)).Elem()
+
+type StorageLensEncryptionConfigurationSseAlgorithmPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutput() StorageLensEncryptionConfigurationSseAlgorithmPtrOutput
+	ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutputWithContext(context.Context) StorageLensEncryptionConfigurationSseAlgorithmPtrOutput
+}
+
+type storageLensEncryptionConfigurationSseAlgorithmPtr string
+
+func StorageLensEncryptionConfigurationSseAlgorithmPtr(v string) StorageLensEncryptionConfigurationSseAlgorithmPtrInput {
+	return (*storageLensEncryptionConfigurationSseAlgorithmPtr)(&v)
+}
+
+func (*storageLensEncryptionConfigurationSseAlgorithmPtr) ElementType() reflect.Type {
+	return storageLensEncryptionConfigurationSseAlgorithmPtrType
+}
+
+func (in *storageLensEncryptionConfigurationSseAlgorithmPtr) ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutput() StorageLensEncryptionConfigurationSseAlgorithmPtrOutput {
+	return pulumi.ToOutput(in).(StorageLensEncryptionConfigurationSseAlgorithmPtrOutput)
+}
+
+func (in *storageLensEncryptionConfigurationSseAlgorithmPtr) ToStorageLensEncryptionConfigurationSseAlgorithmPtrOutputWithContext(ctx context.Context) StorageLensEncryptionConfigurationSseAlgorithmPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(StorageLensEncryptionConfigurationSseAlgorithmPtrOutput)
+}
+
+// The export format.
+type StorageLensS3BucketDestinationFormat string
+
+const (
+	StorageLensS3BucketDestinationFormatCsv     = StorageLensS3BucketDestinationFormat("CSV")
+	StorageLensS3BucketDestinationFormatParquet = StorageLensS3BucketDestinationFormat("Parquet")
+)
+
+func (StorageLensS3BucketDestinationFormat) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensS3BucketDestinationFormat)(nil)).Elem()
+}
+
+func (e StorageLensS3BucketDestinationFormat) ToStorageLensS3BucketDestinationFormatOutput() StorageLensS3BucketDestinationFormatOutput {
+	return pulumi.ToOutput(e).(StorageLensS3BucketDestinationFormatOutput)
+}
+
+func (e StorageLensS3BucketDestinationFormat) ToStorageLensS3BucketDestinationFormatOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationFormatOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(StorageLensS3BucketDestinationFormatOutput)
+}
+
+func (e StorageLensS3BucketDestinationFormat) ToStorageLensS3BucketDestinationFormatPtrOutput() StorageLensS3BucketDestinationFormatPtrOutput {
+	return e.ToStorageLensS3BucketDestinationFormatPtrOutputWithContext(context.Background())
+}
+
+func (e StorageLensS3BucketDestinationFormat) ToStorageLensS3BucketDestinationFormatPtrOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationFormatPtrOutput {
+	return StorageLensS3BucketDestinationFormat(e).ToStorageLensS3BucketDestinationFormatOutputWithContext(ctx).ToStorageLensS3BucketDestinationFormatPtrOutputWithContext(ctx)
+}
+
+func (e StorageLensS3BucketDestinationFormat) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e StorageLensS3BucketDestinationFormat) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e StorageLensS3BucketDestinationFormat) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e StorageLensS3BucketDestinationFormat) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type StorageLensS3BucketDestinationFormatOutput struct{ *pulumi.OutputState }
+
+func (StorageLensS3BucketDestinationFormatOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensS3BucketDestinationFormat)(nil)).Elem()
+}
+
+func (o StorageLensS3BucketDestinationFormatOutput) ToStorageLensS3BucketDestinationFormatOutput() StorageLensS3BucketDestinationFormatOutput {
+	return o
+}
+
+func (o StorageLensS3BucketDestinationFormatOutput) ToStorageLensS3BucketDestinationFormatOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationFormatOutput {
+	return o
+}
+
+func (o StorageLensS3BucketDestinationFormatOutput) ToStorageLensS3BucketDestinationFormatPtrOutput() StorageLensS3BucketDestinationFormatPtrOutput {
+	return o.ToStorageLensS3BucketDestinationFormatPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensS3BucketDestinationFormatOutput) ToStorageLensS3BucketDestinationFormatPtrOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationFormatPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensS3BucketDestinationFormat) *StorageLensS3BucketDestinationFormat {
+		return &v
+	}).(StorageLensS3BucketDestinationFormatPtrOutput)
+}
+
+func (o StorageLensS3BucketDestinationFormatOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o StorageLensS3BucketDestinationFormatOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StorageLensS3BucketDestinationFormat) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o StorageLensS3BucketDestinationFormatOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensS3BucketDestinationFormatOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StorageLensS3BucketDestinationFormat) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type StorageLensS3BucketDestinationFormatPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensS3BucketDestinationFormatPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensS3BucketDestinationFormat)(nil)).Elem()
+}
+
+func (o StorageLensS3BucketDestinationFormatPtrOutput) ToStorageLensS3BucketDestinationFormatPtrOutput() StorageLensS3BucketDestinationFormatPtrOutput {
+	return o
+}
+
+func (o StorageLensS3BucketDestinationFormatPtrOutput) ToStorageLensS3BucketDestinationFormatPtrOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationFormatPtrOutput {
+	return o
+}
+
+func (o StorageLensS3BucketDestinationFormatPtrOutput) Elem() StorageLensS3BucketDestinationFormatOutput {
+	return o.ApplyT(func(v *StorageLensS3BucketDestinationFormat) StorageLensS3BucketDestinationFormat {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensS3BucketDestinationFormat
+		return ret
+	}).(StorageLensS3BucketDestinationFormatOutput)
+}
+
+func (o StorageLensS3BucketDestinationFormatPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensS3BucketDestinationFormatPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *StorageLensS3BucketDestinationFormat) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// StorageLensS3BucketDestinationFormatInput is an input type that accepts values of the StorageLensS3BucketDestinationFormat enum
+// A concrete instance of `StorageLensS3BucketDestinationFormatInput` can be one of the following:
+//
+//	StorageLensS3BucketDestinationFormatCsv
+//	StorageLensS3BucketDestinationFormatParquet
+type StorageLensS3BucketDestinationFormatInput interface {
+	pulumi.Input
+
+	ToStorageLensS3BucketDestinationFormatOutput() StorageLensS3BucketDestinationFormatOutput
+	ToStorageLensS3BucketDestinationFormatOutputWithContext(context.Context) StorageLensS3BucketDestinationFormatOutput
+}
+
+var storageLensS3BucketDestinationFormatPtrType = reflect.TypeOf((**StorageLensS3BucketDestinationFormat)(nil)).Elem()
+
+type StorageLensS3BucketDestinationFormatPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensS3BucketDestinationFormatPtrOutput() StorageLensS3BucketDestinationFormatPtrOutput
+	ToStorageLensS3BucketDestinationFormatPtrOutputWithContext(context.Context) StorageLensS3BucketDestinationFormatPtrOutput
+}
+
+type storageLensS3BucketDestinationFormatPtr string
+
+func StorageLensS3BucketDestinationFormatPtr(v string) StorageLensS3BucketDestinationFormatPtrInput {
+	return (*storageLensS3BucketDestinationFormatPtr)(&v)
+}
+
+func (*storageLensS3BucketDestinationFormatPtr) ElementType() reflect.Type {
+	return storageLensS3BucketDestinationFormatPtrType
+}
+
+func (in *storageLensS3BucketDestinationFormatPtr) ToStorageLensS3BucketDestinationFormatPtrOutput() StorageLensS3BucketDestinationFormatPtrOutput {
+	return pulumi.ToOutput(in).(StorageLensS3BucketDestinationFormatPtrOutput)
+}
+
+func (in *storageLensS3BucketDestinationFormatPtr) ToStorageLensS3BucketDestinationFormatPtrOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationFormatPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(StorageLensS3BucketDestinationFormatPtrOutput)
+}
+
+// The schema version of the export file.
+type StorageLensS3BucketDestinationOutputSchemaVersion string
+
+const (
+	StorageLensS3BucketDestinationOutputSchemaVersionV1 = StorageLensS3BucketDestinationOutputSchemaVersion("V_1")
+)
+
+func (StorageLensS3BucketDestinationOutputSchemaVersion) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensS3BucketDestinationOutputSchemaVersion)(nil)).Elem()
+}
+
+func (e StorageLensS3BucketDestinationOutputSchemaVersion) ToStorageLensS3BucketDestinationOutputSchemaVersionOutput() StorageLensS3BucketDestinationOutputSchemaVersionOutput {
+	return pulumi.ToOutput(e).(StorageLensS3BucketDestinationOutputSchemaVersionOutput)
+}
+
+func (e StorageLensS3BucketDestinationOutputSchemaVersion) ToStorageLensS3BucketDestinationOutputSchemaVersionOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationOutputSchemaVersionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(StorageLensS3BucketDestinationOutputSchemaVersionOutput)
+}
+
+func (e StorageLensS3BucketDestinationOutputSchemaVersion) ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutput() StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput {
+	return e.ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutputWithContext(context.Background())
+}
+
+func (e StorageLensS3BucketDestinationOutputSchemaVersion) ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput {
+	return StorageLensS3BucketDestinationOutputSchemaVersion(e).ToStorageLensS3BucketDestinationOutputSchemaVersionOutputWithContext(ctx).ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutputWithContext(ctx)
+}
+
+func (e StorageLensS3BucketDestinationOutputSchemaVersion) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e StorageLensS3BucketDestinationOutputSchemaVersion) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e StorageLensS3BucketDestinationOutputSchemaVersion) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e StorageLensS3BucketDestinationOutputSchemaVersion) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type StorageLensS3BucketDestinationOutputSchemaVersionOutput struct{ *pulumi.OutputState }
+
+func (StorageLensS3BucketDestinationOutputSchemaVersionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensS3BucketDestinationOutputSchemaVersion)(nil)).Elem()
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionOutput) ToStorageLensS3BucketDestinationOutputSchemaVersionOutput() StorageLensS3BucketDestinationOutputSchemaVersionOutput {
+	return o
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionOutput) ToStorageLensS3BucketDestinationOutputSchemaVersionOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationOutputSchemaVersionOutput {
+	return o
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionOutput) ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutput() StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput {
+	return o.ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionOutput) ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensS3BucketDestinationOutputSchemaVersion) *StorageLensS3BucketDestinationOutputSchemaVersion {
+		return &v
+	}).(StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput)
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StorageLensS3BucketDestinationOutputSchemaVersion) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StorageLensS3BucketDestinationOutputSchemaVersion) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensS3BucketDestinationOutputSchemaVersion)(nil)).Elem()
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput) ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutput() StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput {
+	return o
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput) ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput {
+	return o
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput) Elem() StorageLensS3BucketDestinationOutputSchemaVersionOutput {
+	return o.ApplyT(func(v *StorageLensS3BucketDestinationOutputSchemaVersion) StorageLensS3BucketDestinationOutputSchemaVersion {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensS3BucketDestinationOutputSchemaVersion
+		return ret
+	}).(StorageLensS3BucketDestinationOutputSchemaVersionOutput)
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *StorageLensS3BucketDestinationOutputSchemaVersion) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// StorageLensS3BucketDestinationOutputSchemaVersionInput is an input type that accepts values of the StorageLensS3BucketDestinationOutputSchemaVersion enum
+// A concrete instance of `StorageLensS3BucketDestinationOutputSchemaVersionInput` can be one of the following:
+//
+//	StorageLensS3BucketDestinationOutputSchemaVersionV1
+type StorageLensS3BucketDestinationOutputSchemaVersionInput interface {
+	pulumi.Input
+
+	ToStorageLensS3BucketDestinationOutputSchemaVersionOutput() StorageLensS3BucketDestinationOutputSchemaVersionOutput
+	ToStorageLensS3BucketDestinationOutputSchemaVersionOutputWithContext(context.Context) StorageLensS3BucketDestinationOutputSchemaVersionOutput
+}
+
+var storageLensS3BucketDestinationOutputSchemaVersionPtrType = reflect.TypeOf((**StorageLensS3BucketDestinationOutputSchemaVersion)(nil)).Elem()
+
+type StorageLensS3BucketDestinationOutputSchemaVersionPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutput() StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput
+	ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutputWithContext(context.Context) StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput
+}
+
+type storageLensS3BucketDestinationOutputSchemaVersionPtr string
+
+func StorageLensS3BucketDestinationOutputSchemaVersionPtr(v string) StorageLensS3BucketDestinationOutputSchemaVersionPtrInput {
+	return (*storageLensS3BucketDestinationOutputSchemaVersionPtr)(&v)
+}
+
+func (*storageLensS3BucketDestinationOutputSchemaVersionPtr) ElementType() reflect.Type {
+	return storageLensS3BucketDestinationOutputSchemaVersionPtrType
+}
+
+func (in *storageLensS3BucketDestinationOutputSchemaVersionPtr) ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutput() StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput {
+	return pulumi.ToOutput(in).(StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput)
+}
+
+func (in *storageLensS3BucketDestinationOutputSchemaVersionPtr) ToStorageLensS3BucketDestinationOutputSchemaVersionPtrOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput)
+}
+
 // Server-side encryption algorithm
 type TableBucketEncryptionConfigurationSseAlgorithm string
 
@@ -2163,6 +2871,15 @@ func (in *tableWithoutMetadataPtr) ToTableWithoutMetadataPtrOutputWithContext(ct
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensAdvancedMetricsCategoriesItemInput)(nil)).Elem(), StorageLensAdvancedMetricsCategoriesItem("ActivityMetrics"))
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensAdvancedMetricsCategoriesItemPtrInput)(nil)).Elem(), StorageLensAdvancedMetricsCategoriesItem("ActivityMetrics"))
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensAdvancedMetricsCategoriesItemArrayInput)(nil)).Elem(), StorageLensAdvancedMetricsCategoriesItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensEncryptionConfigurationSseAlgorithmInput)(nil)).Elem(), StorageLensEncryptionConfigurationSseAlgorithm("AES256"))
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensEncryptionConfigurationSseAlgorithmPtrInput)(nil)).Elem(), StorageLensEncryptionConfigurationSseAlgorithm("AES256"))
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensS3BucketDestinationFormatInput)(nil)).Elem(), StorageLensS3BucketDestinationFormat("CSV"))
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensS3BucketDestinationFormatPtrInput)(nil)).Elem(), StorageLensS3BucketDestinationFormat("CSV"))
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensS3BucketDestinationOutputSchemaVersionInput)(nil)).Elem(), StorageLensS3BucketDestinationOutputSchemaVersion("V_1"))
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensS3BucketDestinationOutputSchemaVersionPtrInput)(nil)).Elem(), StorageLensS3BucketDestinationOutputSchemaVersion("V_1"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketEncryptionConfigurationSseAlgorithmInput)(nil)).Elem(), TableBucketEncryptionConfigurationSseAlgorithm("AES256"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketEncryptionConfigurationSseAlgorithmPtrInput)(nil)).Elem(), TableBucketEncryptionConfigurationSseAlgorithm("AES256"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketMetricsConfigurationStatusInput)(nil)).Elem(), TableBucketMetricsConfigurationStatus("Enabled"))
@@ -2189,6 +2906,15 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TableStorageClassConfigurationStorageClassPtrInput)(nil)).Elem(), TableStorageClassConfigurationStorageClass("STANDARD"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TableWithoutMetadataInput)(nil)).Elem(), TableWithoutMetadata("Yes"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TableWithoutMetadataPtrInput)(nil)).Elem(), TableWithoutMetadata("Yes"))
+	pulumi.RegisterOutputType(StorageLensAdvancedMetricsCategoriesItemOutput{})
+	pulumi.RegisterOutputType(StorageLensAdvancedMetricsCategoriesItemPtrOutput{})
+	pulumi.RegisterOutputType(StorageLensAdvancedMetricsCategoriesItemArrayOutput{})
+	pulumi.RegisterOutputType(StorageLensEncryptionConfigurationSseAlgorithmOutput{})
+	pulumi.RegisterOutputType(StorageLensEncryptionConfigurationSseAlgorithmPtrOutput{})
+	pulumi.RegisterOutputType(StorageLensS3BucketDestinationFormatOutput{})
+	pulumi.RegisterOutputType(StorageLensS3BucketDestinationFormatPtrOutput{})
+	pulumi.RegisterOutputType(StorageLensS3BucketDestinationOutputSchemaVersionOutput{})
+	pulumi.RegisterOutputType(StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput{})
 	pulumi.RegisterOutputType(TableBucketEncryptionConfigurationSseAlgorithmOutput{})
 	pulumi.RegisterOutputType(TableBucketEncryptionConfigurationSseAlgorithmPtrOutput{})
 	pulumi.RegisterOutputType(TableBucketMetricsConfigurationStatusOutput{})

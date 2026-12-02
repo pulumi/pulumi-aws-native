@@ -10,13 +10,14 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Configures the transfer acceleration state for an Amazon S3 bucket.
+// The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
 type AccessGrantGranteeGranteeType string
 
 const (
 	AccessGrantGranteeGranteeTypeIam            = AccessGrantGranteeGranteeType("IAM")
 	AccessGrantGranteeGranteeTypeDirectoryUser  = AccessGrantGranteeGranteeType("DIRECTORY_USER")
 	AccessGrantGranteeGranteeTypeDirectoryGroup = AccessGrantGranteeGranteeType("DIRECTORY_GROUP")
+	AccessGrantGranteeGranteeTypeAttribute      = AccessGrantGranteeGranteeType("ATTRIBUTE")
 )
 
 func (AccessGrantGranteeGranteeType) ElementType() reflect.Type {
@@ -144,6 +145,7 @@ func (o AccessGrantGranteeGranteeTypePtrOutput) ToStringPtrOutputWithContext(ctx
 //	AccessGrantGranteeGranteeTypeIam
 //	AccessGrantGranteeGranteeTypeDirectoryUser
 //	AccessGrantGranteeGranteeTypeDirectoryGroup
+//	AccessGrantGranteeGranteeTypeAttribute
 type AccessGrantGranteeGranteeTypeInput interface {
 	pulumi.Input
 

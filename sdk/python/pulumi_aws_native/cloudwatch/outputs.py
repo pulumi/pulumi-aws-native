@@ -39,6 +39,11 @@ __all__ = [
     'AlertNotificationRule',
     'AlertQuery',
     'AlertRule',
+    'AlertSloAlertCondition',
+    'AlertSloBurnRateCondition',
+    'AlertSloErrorBudgetCondition',
+    'AlertSloEvaluation',
+    'AlertSloRule',
     'AlertTarget',
     'AlertTelemetryRule',
     'AlertTrigger',
@@ -50,6 +55,13 @@ __all__ = [
     'DomainForOrganizationIdentityProviderConfiguration',
     'DomainIdentityCenterConfiguration',
     'DomainIdentityProviderConfiguration',
+    'ExperimentAgentCoreRuntimeDefinition',
+    'ExperimentConfig',
+    'ExperimentCustomDefinition',
+    'ExperimentDatasetExperimentConfig',
+    'ExperimentHttpsEndpointDefinition',
+    'ExperimentTarget',
+    'ExperimentTargetDefinition',
     'IntegrationCredential',
     'IntegrationCredentialApiKeyCredentialProperties',
     'LogAlarmActionConfiguration',
@@ -1284,12 +1296,14 @@ class AlertQuery(dict):
 @pulumi.output_type
 class AlertRule(dict):
     """
-    The rule that defines how the alert is evaluated.
+    The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
     """
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "telemetryRule":
+        if key == "sloRule":
+            suggest = "slo_rule"
+        elif key == "telemetryRule":
             suggest = "telemetry_rule"
 
         if suggest:
@@ -1304,16 +1318,340 @@ class AlertRule(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 telemetry_rule: 'outputs.AlertTelemetryRule'):
+                 slo_rule: Optional['outputs.AlertSloRule'] = None,
+                 telemetry_rule: Optional['outputs.AlertTelemetryRule'] = None):
         """
-        The rule that defines how the alert is evaluated.
+        The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
         """
-        pulumi.set(__self__, "telemetry_rule", telemetry_rule)
+        if slo_rule is not None:
+            pulumi.set(__self__, "slo_rule", slo_rule)
+        if telemetry_rule is not None:
+            pulumi.set(__self__, "telemetry_rule", telemetry_rule)
+
+    @_builtins.property
+    @pulumi.getter(name="sloRule")
+    def slo_rule(self) -> Optional['outputs.AlertSloRule']:
+        return pulumi.get(self, "slo_rule")
 
     @_builtins.property
     @pulumi.getter(name="telemetryRule")
-    def telemetry_rule(self) -> 'outputs.AlertTelemetryRule':
+    def telemetry_rule(self) -> Optional['outputs.AlertTelemetryRule']:
         return pulumi.get(self, "telemetry_rule")
+
+
+@pulumi.output_type
+class AlertSloAlertCondition(dict):
+    """
+    What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "burnRate":
+            suggest = "burn_rate"
+        elif key == "errorBudget":
+            suggest = "error_budget"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertSloAlertCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertSloAlertCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertSloAlertCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 burn_rate: Optional['outputs.AlertSloBurnRateCondition'] = None,
+                 error_budget: Optional['outputs.AlertSloErrorBudgetCondition'] = None):
+        """
+        What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+        """
+        if burn_rate is not None:
+            pulumi.set(__self__, "burn_rate", burn_rate)
+        if error_budget is not None:
+            pulumi.set(__self__, "error_budget", error_budget)
+
+    @_builtins.property
+    @pulumi.getter(name="burnRate")
+    def burn_rate(self) -> Optional['outputs.AlertSloBurnRateCondition']:
+        return pulumi.get(self, "burn_rate")
+
+    @_builtins.property
+    @pulumi.getter(name="errorBudget")
+    def error_budget(self) -> Optional['outputs.AlertSloErrorBudgetCondition']:
+        return pulumi.get(self, "error_budget")
+
+
+@pulumi.output_type
+class AlertSloBurnRateCondition(dict):
+    """
+    A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "windowMinutes":
+            suggest = "window_minutes"
+        elif key == "criticalThreshold":
+            suggest = "critical_threshold"
+        elif key == "shortWindowMinutes":
+            suggest = "short_window_minutes"
+        elif key == "warningThreshold":
+            suggest = "warning_threshold"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertSloBurnRateCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertSloBurnRateCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertSloBurnRateCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 window_minutes: _builtins.int,
+                 critical_threshold: Optional[_builtins.float] = None,
+                 short_window_minutes: Optional[_builtins.int] = None,
+                 warning_threshold: Optional[_builtins.float] = None):
+        """
+        A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+
+        :param _builtins.int window_minutes: The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+        :param _builtins.float critical_threshold: The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+        :param _builtins.int short_window_minutes: The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+        :param _builtins.float warning_threshold: The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+        """
+        pulumi.set(__self__, "window_minutes", window_minutes)
+        if critical_threshold is not None:
+            pulumi.set(__self__, "critical_threshold", critical_threshold)
+        if short_window_minutes is not None:
+            pulumi.set(__self__, "short_window_minutes", short_window_minutes)
+        if warning_threshold is not None:
+            pulumi.set(__self__, "warning_threshold", warning_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="windowMinutes")
+    def window_minutes(self) -> _builtins.int:
+        """
+        The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+        """
+        return pulumi.get(self, "window_minutes")
+
+    @_builtins.property
+    @pulumi.getter(name="criticalThreshold")
+    def critical_threshold(self) -> Optional[_builtins.float]:
+        """
+        The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+        """
+        return pulumi.get(self, "critical_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="shortWindowMinutes")
+    def short_window_minutes(self) -> Optional[_builtins.int]:
+        """
+        The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+        """
+        return pulumi.get(self, "short_window_minutes")
+
+    @_builtins.property
+    @pulumi.getter(name="warningThreshold")
+    def warning_threshold(self) -> Optional[_builtins.float]:
+        """
+        The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+        """
+        return pulumi.get(self, "warning_threshold")
+
+
+@pulumi.output_type
+class AlertSloErrorBudgetCondition(dict):
+    """
+    An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "criticalThreshold":
+            suggest = "critical_threshold"
+        elif key == "warningThreshold":
+            suggest = "warning_threshold"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertSloErrorBudgetCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertSloErrorBudgetCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertSloErrorBudgetCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 critical_threshold: Optional[_builtins.float] = None,
+                 warning_threshold: Optional[_builtins.float] = None):
+        """
+        An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+
+        :param _builtins.float critical_threshold: The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+        :param _builtins.float warning_threshold: The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+        """
+        if critical_threshold is not None:
+            pulumi.set(__self__, "critical_threshold", critical_threshold)
+        if warning_threshold is not None:
+            pulumi.set(__self__, "warning_threshold", warning_threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="criticalThreshold")
+    def critical_threshold(self) -> Optional[_builtins.float]:
+        """
+        The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+        """
+        return pulumi.get(self, "critical_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="warningThreshold")
+    def warning_threshold(self) -> Optional[_builtins.float]:
+        """
+        The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+        """
+        return pulumi.get(self, "warning_threshold")
+
+
+@pulumi.output_type
+class AlertSloEvaluation(dict):
+    """
+    How often the alert is evaluated, and how long a change must last before the state changes.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "intervalSeconds":
+            suggest = "interval_seconds"
+        elif key == "pendingDurationSeconds":
+            suggest = "pending_duration_seconds"
+        elif key == "recoveryDurationSeconds":
+            suggest = "recovery_duration_seconds"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertSloEvaluation. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertSloEvaluation.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertSloEvaluation.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 interval_seconds: _builtins.int,
+                 pending_duration_seconds: Optional[_builtins.int] = None,
+                 recovery_duration_seconds: Optional[_builtins.int] = None):
+        """
+        How often the alert is evaluated, and how long a change must last before the state changes.
+
+        :param _builtins.int interval_seconds: The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+        :param _builtins.int pending_duration_seconds: How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+        :param _builtins.int recovery_duration_seconds: How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+        """
+        pulumi.set(__self__, "interval_seconds", interval_seconds)
+        if pending_duration_seconds is not None:
+            pulumi.set(__self__, "pending_duration_seconds", pending_duration_seconds)
+        if recovery_duration_seconds is not None:
+            pulumi.set(__self__, "recovery_duration_seconds", recovery_duration_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="intervalSeconds")
+    def interval_seconds(self) -> _builtins.int:
+        """
+        The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+        """
+        return pulumi.get(self, "interval_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="pendingDurationSeconds")
+    def pending_duration_seconds(self) -> Optional[_builtins.int]:
+        """
+        How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+        """
+        return pulumi.get(self, "pending_duration_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="recoveryDurationSeconds")
+    def recovery_duration_seconds(self) -> Optional[_builtins.int]:
+        """
+        How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+        """
+        return pulumi.get(self, "recovery_duration_seconds")
+
+
+@pulumi.output_type
+class AlertSloRule(dict):
+    """
+    A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sloId":
+            suggest = "slo_id"
+        elif key == "noData":
+            suggest = "no_data"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertSloRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertSloRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertSloRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 condition: 'outputs.AlertSloAlertCondition',
+                 evaluation: 'outputs.AlertSloEvaluation',
+                 slo_id: _builtins.str,
+                 no_data: Optional['outputs.AlertNoData'] = None):
+        """
+        A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+
+        :param _builtins.str slo_id: The ID of the SLO. It must be in the same space as the alert.
+        """
+        pulumi.set(__self__, "condition", condition)
+        pulumi.set(__self__, "evaluation", evaluation)
+        pulumi.set(__self__, "slo_id", slo_id)
+        if no_data is not None:
+            pulumi.set(__self__, "no_data", no_data)
+
+    @_builtins.property
+    @pulumi.getter
+    def condition(self) -> 'outputs.AlertSloAlertCondition':
+        return pulumi.get(self, "condition")
+
+    @_builtins.property
+    @pulumi.getter
+    def evaluation(self) -> 'outputs.AlertSloEvaluation':
+        return pulumi.get(self, "evaluation")
+
+    @_builtins.property
+    @pulumi.getter(name="sloId")
+    def slo_id(self) -> _builtins.str:
+        """
+        The ID of the SLO. It must be in the same space as the alert.
+        """
+        return pulumi.get(self, "slo_id")
+
+    @_builtins.property
+    @pulumi.getter(name="noData")
+    def no_data(self) -> Optional['outputs.AlertNoData']:
+        return pulumi.get(self, "no_data")
 
 
 @pulumi.output_type
@@ -1328,8 +1666,8 @@ class AlertTarget(dict):
         """
         Where the notification is sent.
 
-        :param _builtins.str arn: The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration.
-        :param 'AlertTargetType' type: The target type. Valid values: sns, slack, pagerduty.
+        :param _builtins.str arn: The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
+        :param 'AlertTargetType' type: The target type. Valid values: sns, slack, pagerduty, investigation.
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "type", type)
@@ -1340,7 +1678,7 @@ class AlertTarget(dict):
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration.
+        The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
         """
         return pulumi.get(self, "arn")
 
@@ -1348,7 +1686,7 @@ class AlertTarget(dict):
     @pulumi.getter
     def type(self) -> 'AlertTargetType':
         """
-        The target type. Valid values: sns, slack, pagerduty.
+        The target type. Valid values: sns, slack, pagerduty, investigation.
         """
         return pulumi.get(self, "type")
 
@@ -1817,6 +2155,325 @@ class DomainIdentityProviderConfiguration(dict):
     @pulumi.getter(name="identityCenterConfiguration")
     def identity_center_configuration(self) -> Optional['outputs.DomainIdentityCenterConfiguration']:
         return pulumi.get(self, "identity_center_configuration")
+
+
+@pulumi.output_type
+class ExperimentAgentCoreRuntimeDefinition(dict):
+    """
+    An AgentCore Runtime target. Each run specifies one of its endpoints.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "runtimeArn":
+            suggest = "runtime_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ExperimentAgentCoreRuntimeDefinition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ExperimentAgentCoreRuntimeDefinition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ExperimentAgentCoreRuntimeDefinition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 runtime_arn: _builtins.str):
+        """
+        An AgentCore Runtime target. Each run specifies one of its endpoints.
+
+        :param _builtins.str runtime_arn: The ARN of the AgentCore Runtime.
+        """
+        pulumi.set(__self__, "runtime_arn", runtime_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeArn")
+    def runtime_arn(self) -> _builtins.str:
+        """
+        The ARN of the AgentCore Runtime.
+        """
+        return pulumi.get(self, "runtime_arn")
+
+
+@pulumi.output_type
+class ExperimentConfig(dict):
+    """
+    The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+    """
+    def __init__(__self__, *,
+                 dataset: 'outputs.ExperimentDatasetExperimentConfig'):
+        """
+        The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+        """
+        pulumi.set(__self__, "dataset", dataset)
+
+    @_builtins.property
+    @pulumi.getter
+    def dataset(self) -> 'outputs.ExperimentDatasetExperimentConfig':
+        return pulumi.get(self, "dataset")
+
+
+@pulumi.output_type
+class ExperimentCustomDefinition(dict):
+    """
+    Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+    """
+    def __init__(__self__):
+        """
+        Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+        """
+        pass
+
+
+@pulumi.output_type
+class ExperimentDatasetExperimentConfig(dict):
+    """
+    Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "executionRoleArn":
+            suggest = "execution_role_arn"
+        elif key == "resultsLogGroup":
+            suggest = "results_log_group"
+        elif key == "collectTraceStats":
+            suggest = "collect_trace_stats"
+        elif key == "traceLogGroups":
+            suggest = "trace_log_groups"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ExperimentDatasetExperimentConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ExperimentDatasetExperimentConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ExperimentDatasetExperimentConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 execution_role_arn: _builtins.str,
+                 results_log_group: _builtins.str,
+                 collect_trace_stats: Optional[_builtins.bool] = None,
+                 trace_log_groups: Optional[Sequence[_builtins.str]] = None):
+        """
+        Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+
+        :param _builtins.str execution_role_arn: The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+        :param _builtins.str results_log_group: The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+        :param _builtins.bool collect_trace_stats: Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+        :param Sequence[_builtins.str] trace_log_groups: The log groups that contain the target's spans, if they are not in aws/spans.
+        """
+        pulumi.set(__self__, "execution_role_arn", execution_role_arn)
+        pulumi.set(__self__, "results_log_group", results_log_group)
+        if collect_trace_stats is not None:
+            pulumi.set(__self__, "collect_trace_stats", collect_trace_stats)
+        if trace_log_groups is not None:
+            pulumi.set(__self__, "trace_log_groups", trace_log_groups)
+
+    @_builtins.property
+    @pulumi.getter(name="executionRoleArn")
+    def execution_role_arn(self) -> _builtins.str:
+        """
+        The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+        """
+        return pulumi.get(self, "execution_role_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="resultsLogGroup")
+    def results_log_group(self) -> _builtins.str:
+        """
+        The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+        """
+        return pulumi.get(self, "results_log_group")
+
+    @_builtins.property
+    @pulumi.getter(name="collectTraceStats")
+    def collect_trace_stats(self) -> Optional[_builtins.bool]:
+        """
+        Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+        """
+        return pulumi.get(self, "collect_trace_stats")
+
+    @_builtins.property
+    @pulumi.getter(name="traceLogGroups")
+    def trace_log_groups(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The log groups that contain the target's spans, if they are not in aws/spans.
+        """
+        return pulumi.get(self, "trace_log_groups")
+
+
+@pulumi.output_type
+class ExperimentHttpsEndpointDefinition(dict):
+    """
+    A service target reached over HTTPS.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "baseUrl":
+            suggest = "base_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ExperimentHttpsEndpointDefinition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ExperimentHttpsEndpointDefinition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ExperimentHttpsEndpointDefinition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 base_url: _builtins.str):
+        """
+        A service target reached over HTTPS.
+
+        :param _builtins.str base_url: The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+        """
+        pulumi.set(__self__, "base_url", base_url)
+
+    @_builtins.property
+    @pulumi.getter(name="baseUrl")
+    def base_url(self) -> _builtins.str:
+        """
+        The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+        """
+        return pulumi.get(self, "base_url")
+
+
+@pulumi.output_type
+class ExperimentTarget(dict):
+    """
+    The target that an experiment tests. Each run specifies the version of the target it tests.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceName":
+            suggest = "service_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ExperimentTarget. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ExperimentTarget.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ExperimentTarget.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 definition: 'outputs.ExperimentTargetDefinition',
+                 environment: _builtins.str,
+                 service_name: _builtins.str,
+                 name: Optional[_builtins.str] = None):
+        """
+        The target that an experiment tests. Each run specifies the version of the target it tests.
+
+        :param 'ExperimentTargetDefinition' definition: The kind of target and its identity. Cannot be changed after the experiment is created.
+        :param _builtins.str environment: The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+        :param _builtins.str service_name: The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+        :param _builtins.str name: A display name for the target.
+        """
+        pulumi.set(__self__, "definition", definition)
+        pulumi.set(__self__, "environment", environment)
+        pulumi.set(__self__, "service_name", service_name)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def definition(self) -> 'outputs.ExperimentTargetDefinition':
+        """
+        The kind of target and its identity. Cannot be changed after the experiment is created.
+        """
+        return pulumi.get(self, "definition")
+
+    @_builtins.property
+    @pulumi.getter
+    def environment(self) -> _builtins.str:
+        """
+        The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+        """
+        return pulumi.get(self, "environment")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceName")
+    def service_name(self) -> _builtins.str:
+        """
+        The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+        """
+        return pulumi.get(self, "service_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        A display name for the target.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class ExperimentTargetDefinition(dict):
+    """
+    The kind of target, with its identity. Set exactly one member.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "agentCoreRuntime":
+            suggest = "agent_core_runtime"
+        elif key == "httpsEndpoint":
+            suggest = "https_endpoint"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ExperimentTargetDefinition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ExperimentTargetDefinition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ExperimentTargetDefinition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 agent_core_runtime: Optional['outputs.ExperimentAgentCoreRuntimeDefinition'] = None,
+                 custom: Optional['outputs.ExperimentCustomDefinition'] = None,
+                 https_endpoint: Optional['outputs.ExperimentHttpsEndpointDefinition'] = None):
+        """
+        The kind of target, with its identity. Set exactly one member.
+        """
+        if agent_core_runtime is not None:
+            pulumi.set(__self__, "agent_core_runtime", agent_core_runtime)
+        if custom is not None:
+            pulumi.set(__self__, "custom", custom)
+        if https_endpoint is not None:
+            pulumi.set(__self__, "https_endpoint", https_endpoint)
+
+    @_builtins.property
+    @pulumi.getter(name="agentCoreRuntime")
+    def agent_core_runtime(self) -> Optional['outputs.ExperimentAgentCoreRuntimeDefinition']:
+        return pulumi.get(self, "agent_core_runtime")
+
+    @_builtins.property
+    @pulumi.getter
+    def custom(self) -> Optional['outputs.ExperimentCustomDefinition']:
+        return pulumi.get(self, "custom")
+
+    @_builtins.property
+    @pulumi.getter(name="httpsEndpoint")
+    def https_endpoint(self) -> Optional['outputs.ExperimentHttpsEndpointDefinition']:
+        return pulumi.get(self, "https_endpoint")
 
 
 @pulumi.output_type

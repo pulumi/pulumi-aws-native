@@ -1806,6 +1806,7 @@ func (o EvaluationFormItemEnablementConditionPtrOutput) Operator() EvaluationFor
 
 // An operand of the enablement condition.
 type EvaluationFormItemEnablementConditionOperand struct {
+	Condition *EvaluationFormItemEnablementCondition `pulumi:"condition"`
 	// An expression of the enablement condition.
 	Expression *EvaluationFormItemEnablementExpression `pulumi:"expression"`
 }
@@ -1823,6 +1824,7 @@ type EvaluationFormItemEnablementConditionOperandInput interface {
 
 // An operand of the enablement condition.
 type EvaluationFormItemEnablementConditionOperandArgs struct {
+	Condition EvaluationFormItemEnablementConditionPtrInput `pulumi:"condition"`
 	// An expression of the enablement condition.
 	Expression EvaluationFormItemEnablementExpressionPtrInput `pulumi:"expression"`
 }
@@ -1877,6 +1879,12 @@ func (o EvaluationFormItemEnablementConditionOperandOutput) ToEvaluationFormItem
 
 func (o EvaluationFormItemEnablementConditionOperandOutput) ToEvaluationFormItemEnablementConditionOperandOutputWithContext(ctx context.Context) EvaluationFormItemEnablementConditionOperandOutput {
 	return o
+}
+
+func (o EvaluationFormItemEnablementConditionOperandOutput) Condition() EvaluationFormItemEnablementConditionPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementConditionOperand) *EvaluationFormItemEnablementCondition {
+		return v.Condition
+	}).(EvaluationFormItemEnablementConditionPtrOutput)
 }
 
 // An expression of the enablement condition.
@@ -2274,8 +2282,13 @@ func (o EvaluationFormItemEnablementExpressionPtrOutput) Values() EvaluationForm
 
 // An enablement expression source item.
 type EvaluationFormItemEnablementSource struct {
+	AiMetricsField          *EvaluationFormAiMetricsField          `pulumi:"aiMetricsField"`
+	ContactAttributeKey     *string                                `pulumi:"contactAttributeKey"`
+	ContactField            *EvaluationFormContactField            `pulumi:"contactField"`
+	EvaluationMetadataField *EvaluationFormEvaluationMetadataField `pulumi:"evaluationMetadataField"`
 	// A referenceId of the source item.
-	RefId *string `pulumi:"refId"`
+	RefId               *string `pulumi:"refId"`
+	SegmentAttributeKey *string `pulumi:"segmentAttributeKey"`
 	// A type of source item.
 	Type EvaluationFormItemEnablementSourceType `pulumi:"type"`
 }
@@ -2293,8 +2306,13 @@ type EvaluationFormItemEnablementSourceInput interface {
 
 // An enablement expression source item.
 type EvaluationFormItemEnablementSourceArgs struct {
+	AiMetricsField          EvaluationFormAiMetricsFieldPtrInput          `pulumi:"aiMetricsField"`
+	ContactAttributeKey     pulumi.StringPtrInput                         `pulumi:"contactAttributeKey"`
+	ContactField            EvaluationFormContactFieldPtrInput            `pulumi:"contactField"`
+	EvaluationMetadataField EvaluationFormEvaluationMetadataFieldPtrInput `pulumi:"evaluationMetadataField"`
 	// A referenceId of the source item.
-	RefId pulumi.StringPtrInput `pulumi:"refId"`
+	RefId               pulumi.StringPtrInput `pulumi:"refId"`
+	SegmentAttributeKey pulumi.StringPtrInput `pulumi:"segmentAttributeKey"`
 	// A type of source item.
 	Type EvaluationFormItemEnablementSourceTypeInput `pulumi:"type"`
 }
@@ -2377,9 +2395,31 @@ func (o EvaluationFormItemEnablementSourceOutput) ToEvaluationFormItemEnablement
 	}).(EvaluationFormItemEnablementSourcePtrOutput)
 }
 
+func (o EvaluationFormItemEnablementSourceOutput) AiMetricsField() EvaluationFormAiMetricsFieldPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSource) *EvaluationFormAiMetricsField { return v.AiMetricsField }).(EvaluationFormAiMetricsFieldPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourceOutput) ContactAttributeKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSource) *string { return v.ContactAttributeKey }).(pulumi.StringPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourceOutput) ContactField() EvaluationFormContactFieldPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSource) *EvaluationFormContactField { return v.ContactField }).(EvaluationFormContactFieldPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourceOutput) EvaluationMetadataField() EvaluationFormEvaluationMetadataFieldPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSource) *EvaluationFormEvaluationMetadataField {
+		return v.EvaluationMetadataField
+	}).(EvaluationFormEvaluationMetadataFieldPtrOutput)
+}
+
 // A referenceId of the source item.
 func (o EvaluationFormItemEnablementSourceOutput) RefId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EvaluationFormItemEnablementSource) *string { return v.RefId }).(pulumi.StringPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourceOutput) SegmentAttributeKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSource) *string { return v.SegmentAttributeKey }).(pulumi.StringPtrOutput)
 }
 
 // A type of source item.
@@ -2411,6 +2451,42 @@ func (o EvaluationFormItemEnablementSourcePtrOutput) Elem() EvaluationFormItemEn
 	}).(EvaluationFormItemEnablementSourceOutput)
 }
 
+func (o EvaluationFormItemEnablementSourcePtrOutput) AiMetricsField() EvaluationFormAiMetricsFieldPtrOutput {
+	return o.ApplyT(func(v *EvaluationFormItemEnablementSource) *EvaluationFormAiMetricsField {
+		if v == nil {
+			return nil
+		}
+		return v.AiMetricsField
+	}).(EvaluationFormAiMetricsFieldPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourcePtrOutput) ContactAttributeKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EvaluationFormItemEnablementSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ContactAttributeKey
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourcePtrOutput) ContactField() EvaluationFormContactFieldPtrOutput {
+	return o.ApplyT(func(v *EvaluationFormItemEnablementSource) *EvaluationFormContactField {
+		if v == nil {
+			return nil
+		}
+		return v.ContactField
+	}).(EvaluationFormContactFieldPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourcePtrOutput) EvaluationMetadataField() EvaluationFormEvaluationMetadataFieldPtrOutput {
+	return o.ApplyT(func(v *EvaluationFormItemEnablementSource) *EvaluationFormEvaluationMetadataField {
+		if v == nil {
+			return nil
+		}
+		return v.EvaluationMetadataField
+	}).(EvaluationFormEvaluationMetadataFieldPtrOutput)
+}
+
 // A referenceId of the source item.
 func (o EvaluationFormItemEnablementSourcePtrOutput) RefId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EvaluationFormItemEnablementSource) *string {
@@ -2418,6 +2494,15 @@ func (o EvaluationFormItemEnablementSourcePtrOutput) RefId() pulumi.StringPtrOut
 			return nil
 		}
 		return v.RefId
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourcePtrOutput) SegmentAttributeKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EvaluationFormItemEnablementSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SegmentAttributeKey
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -2433,8 +2518,11 @@ func (o EvaluationFormItemEnablementSourcePtrOutput) Type() EvaluationFormItemEn
 
 // An enablement expression source value.
 type EvaluationFormItemEnablementSourceValue struct {
+	BooleanValue *bool    `pulumi:"booleanValue"`
+	NumericValue *float64 `pulumi:"numericValue"`
 	// A referenceId of the source value.
-	RefId *string `pulumi:"refId"`
+	RefId       *string `pulumi:"refId"`
+	StringValue *string `pulumi:"stringValue"`
 	// A type of source item value.
 	Type *EvaluationFormItemEnablementSourceValueType `pulumi:"type"`
 }
@@ -2452,8 +2540,11 @@ type EvaluationFormItemEnablementSourceValueInput interface {
 
 // An enablement expression source value.
 type EvaluationFormItemEnablementSourceValueArgs struct {
+	BooleanValue pulumi.BoolPtrInput    `pulumi:"booleanValue"`
+	NumericValue pulumi.Float64PtrInput `pulumi:"numericValue"`
 	// A referenceId of the source value.
-	RefId pulumi.StringPtrInput `pulumi:"refId"`
+	RefId       pulumi.StringPtrInput `pulumi:"refId"`
+	StringValue pulumi.StringPtrInput `pulumi:"stringValue"`
 	// A type of source item value.
 	Type EvaluationFormItemEnablementSourceValueTypePtrInput `pulumi:"type"`
 }
@@ -2510,9 +2601,21 @@ func (o EvaluationFormItemEnablementSourceValueOutput) ToEvaluationFormItemEnabl
 	return o
 }
 
+func (o EvaluationFormItemEnablementSourceValueOutput) BooleanValue() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSourceValue) *bool { return v.BooleanValue }).(pulumi.BoolPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourceValueOutput) NumericValue() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSourceValue) *float64 { return v.NumericValue }).(pulumi.Float64PtrOutput)
+}
+
 // A referenceId of the source value.
 func (o EvaluationFormItemEnablementSourceValueOutput) RefId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EvaluationFormItemEnablementSourceValue) *string { return v.RefId }).(pulumi.StringPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourceValueOutput) StringValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSourceValue) *string { return v.StringValue }).(pulumi.StringPtrOutput)
 }
 
 // A type of source item value.

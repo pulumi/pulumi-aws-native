@@ -28,6 +28,7 @@ __all__ = [
     'DomainForOrganizationStatus',
     'DomainIdentityProvidersItem',
     'DomainStatus',
+    'ExperimentType',
     'InsightRuleRuleState',
     'IntegrationStatus',
     'IntegrationType',
@@ -159,11 +160,12 @@ class AlertQueryLanguage(_builtins.str, Enum):
 @pulumi.type_token("aws-native:cloudwatch:AlertTargetType")
 class AlertTargetType(_builtins.str, Enum):
     """
-    The target type. Valid values: sns, slack, pagerduty.
+    The target type. Valid values: sns, slack, pagerduty, investigation.
     """
     SNS = "sns"
     SLACK = "slack"
     PAGERDUTY = "pagerduty"
+    INVESTIGATION = "investigation"
 
 
 @pulumi.type_token("aws-native:cloudwatch:AlertTriggerStateValuesItem")
@@ -229,6 +231,14 @@ class DomainStatus(_builtins.str, Enum):
     Current status of the domain.
     """
     ACTIVE = "ACTIVE"
+
+
+@pulumi.type_token("aws-native:cloudwatch:ExperimentType")
+class ExperimentType(_builtins.str, Enum):
+    """
+    The type of the experiment, which determines what its runs test the target against. Cannot be changed after the experiment is created.
+    """
+    DATASET = "DATASET"
 
 
 @pulumi.type_token("aws-native:cloudwatch:InsightRuleRuleState")

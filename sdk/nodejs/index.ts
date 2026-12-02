@@ -72,9 +72,11 @@ import * as agentregistry from "./agentregistry";
 import * as aiops from "./aiops";
 import * as amazonmq from "./amazonmq";
 import * as amplify from "./amplify";
+import * as amplifygen3 from "./amplifygen3";
 import * as amplifyuibuilder from "./amplifyuibuilder";
 import * as apigateway from "./apigateway";
 import * as apigatewayv2 from "./apigatewayv2";
+import * as apiportal from "./apiportal";
 import * as appconfig from "./appconfig";
 import * as appflow from "./appflow";
 import * as appintegrations from "./appintegrations";
@@ -87,6 +89,7 @@ import * as appsync from "./appsync";
 import * as aps from "./aps";
 import * as arcregionswitch from "./arcregionswitch";
 import * as arczonalshift from "./arczonalshift";
+import * as assurance from "./assurance";
 import * as athena from "./athena";
 import * as auditmanager from "./auditmanager";
 import * as autoscaling from "./autoscaling";
@@ -114,6 +117,7 @@ import * as chime from "./chime";
 import * as cleanrooms from "./cleanrooms";
 import * as cleanroomsml from "./cleanroomsml";
 import * as cloud9 from "./cloud9";
+import * as cloudextensions from "./cloudextensions";
 import * as cloudformation from "./cloudformation";
 import * as cloudfront from "./cloudfront";
 import * as cloudhsm from "./cloudhsm";
@@ -138,6 +142,7 @@ import * as connect from "./connect";
 import * as connectcampaigns from "./connectcampaigns";
 import * as connectcampaignsv2 from "./connectcampaignsv2";
 import * as controltower from "./controltower";
+import * as credentialbroker from "./credentialbroker";
 import * as customerprofiles from "./customerprofiles";
 import * as databrew from "./databrew";
 import * as dataexchange from "./dataexchange";
@@ -167,6 +172,7 @@ import * as eks from "./eks";
 import * as elasticache from "./elasticache";
 import * as elasticbeanstalk from "./elasticbeanstalk";
 import * as elasticloadbalancing from "./elasticloadbalancing";
+import * as elasticloadbalancingproxy from "./elasticloadbalancingproxy";
 import * as elasticloadbalancingv2 from "./elasticloadbalancingv2";
 import * as elasticsearch from "./elasticsearch";
 import * as elementalinference from "./elementalinference";
@@ -260,6 +266,7 @@ import * as observabilityadmin from "./observabilityadmin";
 import * as odb from "./odb";
 import * as omics from "./omics";
 import * as opensearch from "./opensearch";
+import * as opensearchmemory from "./opensearchmemory";
 import * as opensearchserverless from "./opensearchserverless";
 import * as opensearchservice from "./opensearchservice";
 import * as opsworkscm from "./opsworkscm";
@@ -366,9 +373,11 @@ export {
     aiops,
     amazonmq,
     amplify,
+    amplifygen3,
     amplifyuibuilder,
     apigateway,
     apigatewayv2,
+    apiportal,
     appconfig,
     appflow,
     appintegrations,
@@ -381,6 +390,7 @@ export {
     aps,
     arcregionswitch,
     arczonalshift,
+    assurance,
     athena,
     auditmanager,
     autoscaling,
@@ -408,6 +418,7 @@ export {
     cleanrooms,
     cleanroomsml,
     cloud9,
+    cloudextensions,
     cloudformation,
     cloudfront,
     cloudhsm,
@@ -432,6 +443,7 @@ export {
     connectcampaigns,
     connectcampaignsv2,
     controltower,
+    credentialbroker,
     customerprofiles,
     databrew,
     dataexchange,
@@ -461,6 +473,7 @@ export {
     elasticache,
     elasticbeanstalk,
     elasticloadbalancing,
+    elasticloadbalancingproxy,
     elasticloadbalancingv2,
     elasticsearch,
     elementalinference,
@@ -554,6 +567,7 @@ export {
     odb,
     omics,
     opensearch,
+    opensearchmemory,
     opensearchserverless,
     opensearchservice,
     opsworkscm,

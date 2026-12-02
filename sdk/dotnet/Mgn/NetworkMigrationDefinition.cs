@@ -22,6 +22,12 @@ namespace Pulumi.AwsNative.Mgn
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
+        /// A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
+        /// </summary>
+        [Output("cidrMappings")]
+        public Output<ImmutableArray<Outputs.NetworkMigrationDefinitionCidrMapping>> CidrMappings { get; private set; } = null!;
+
+        /// <summary>
         /// The timestamp when the network migration definition was created.
         /// </summary>
         [Output("createdAt")]
@@ -87,6 +93,12 @@ namespace Pulumi.AwsNative.Mgn
         [Output("updatedAt")]
         public Output<string> UpdatedAt { get; private set; } = null!;
 
+        /// <summary>
+        /// Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+        /// </summary>
+        [Output("vpcProvisioningStrategy")]
+        public Output<Pulumi.AwsNative.Mgn.NetworkMigrationDefinitionVpcProvisioningStrategy?> VpcProvisioningStrategy { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a NetworkMigrationDefinition resource with the given unique name, arguments, and options.
@@ -132,6 +144,18 @@ namespace Pulumi.AwsNative.Mgn
 
     public sealed class NetworkMigrationDefinitionArgs : global::Pulumi.ResourceArgs
     {
+        [Input("cidrMappings")]
+        private InputList<Inputs.NetworkMigrationDefinitionCidrMappingArgs>? _cidrMappings;
+
+        /// <summary>
+        /// A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
+        /// </summary>
+        public InputList<Inputs.NetworkMigrationDefinitionCidrMappingArgs> CidrMappings
+        {
+            get => _cidrMappings ?? (_cidrMappings = new InputList<Inputs.NetworkMigrationDefinitionCidrMappingArgs>());
+            set => _cidrMappings = value;
+        }
+
         /// <summary>
         /// A description of the network migration definition.
         /// </summary>
@@ -197,6 +221,12 @@ namespace Pulumi.AwsNative.Mgn
         /// </summary>
         [Input("targetS3Configuration", required: true)]
         public Input<Inputs.NetworkMigrationDefinitionTargetS3ConfigurationArgs> TargetS3Configuration { get; set; } = null!;
+
+        /// <summary>
+        /// Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+        /// </summary>
+        [Input("vpcProvisioningStrategy")]
+        public Input<Pulumi.AwsNative.Mgn.NetworkMigrationDefinitionVpcProvisioningStrategy>? VpcProvisioningStrategy { get; set; }
 
         public NetworkMigrationDefinitionArgs()
         {

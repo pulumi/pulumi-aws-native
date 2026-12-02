@@ -12,8 +12,17 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Inputs
 
     public sealed class PaymentConnectorCredentialsProviderConfigurationArgs : global::Pulumi.ResourceArgs
     {
+        [Input("amazonPay")]
+        public Input<Inputs.PaymentConnectorPaymentCredentialProviderConfigurationArgs>? AmazonPay { get; set; }
+
         [Input("coinbaseCdp")]
         public Input<Inputs.PaymentConnectorPaymentCredentialProviderConfigurationArgs>? CoinbaseCdp { get; set; }
+
+        [Input("payPal")]
+        public Input<Inputs.PaymentConnectorPaymentCredentialProviderConfigurationArgs>? PayPal { get; set; }
+
+        [Input("stripe")]
+        public Input<Inputs.PaymentConnectorPaymentCredentialProviderConfigurationArgs>? Stripe { get; set; }
 
         [Input("stripePrivy")]
         public Input<Inputs.PaymentConnectorPaymentCredentialProviderConfigurationArgs>? StripePrivy { get; set; }

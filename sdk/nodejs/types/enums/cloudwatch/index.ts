@@ -135,10 +135,11 @@ export const AlertTargetType = {
     Sns: "sns",
     Slack: "slack",
     Pagerduty: "pagerduty",
+    Investigation: "investigation",
 } as const;
 
 /**
- * The target type. Valid values: sns, slack, pagerduty.
+ * The target type. Valid values: sns, slack, pagerduty, investigation.
  */
 export type AlertTargetType = (typeof AlertTargetType)[keyof typeof AlertTargetType];
 
@@ -214,6 +215,15 @@ export const DomainStatus = {
  * Current status of the domain.
  */
 export type DomainStatus = (typeof DomainStatus)[keyof typeof DomainStatus];
+
+export const ExperimentType = {
+    Dataset: "DATASET",
+} as const;
+
+/**
+ * The type of the experiment, which determines what its runs test the target against. Cannot be changed after the experiment is created.
+ */
+export type ExperimentType = (typeof ExperimentType)[keyof typeof ExperimentType];
 
 export const InsightRuleRuleState = {
     Enabled: "ENABLED",

@@ -2423,6 +2423,119 @@ func (o SiteToSiteVpnAttachmentTagArrayOutput) Index(i pulumi.IntInput) SiteToSi
 	}).(SiteToSiteVpnAttachmentTagOutput)
 }
 
+// A region participating in an SSE connect and its per-region peer health status.
+type SseConnectSseRegion struct {
+	RegionName string `pulumi:"regionName"`
+}
+
+// SseConnectSseRegionInput is an input type that accepts SseConnectSseRegionArgs and SseConnectSseRegionOutput values.
+// You can construct a concrete instance of `SseConnectSseRegionInput` via:
+//
+//	SseConnectSseRegionArgs{...}
+type SseConnectSseRegionInput interface {
+	pulumi.Input
+
+	ToSseConnectSseRegionOutput() SseConnectSseRegionOutput
+	ToSseConnectSseRegionOutputWithContext(context.Context) SseConnectSseRegionOutput
+}
+
+// A region participating in an SSE connect and its per-region peer health status.
+type SseConnectSseRegionArgs struct {
+	RegionName pulumi.StringInput `pulumi:"regionName"`
+}
+
+func (SseConnectSseRegionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SseConnectSseRegion)(nil)).Elem()
+}
+
+func (i SseConnectSseRegionArgs) ToSseConnectSseRegionOutput() SseConnectSseRegionOutput {
+	return i.ToSseConnectSseRegionOutputWithContext(context.Background())
+}
+
+func (i SseConnectSseRegionArgs) ToSseConnectSseRegionOutputWithContext(ctx context.Context) SseConnectSseRegionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SseConnectSseRegionOutput)
+}
+
+// SseConnectSseRegionArrayInput is an input type that accepts SseConnectSseRegionArray and SseConnectSseRegionArrayOutput values.
+// You can construct a concrete instance of `SseConnectSseRegionArrayInput` via:
+//
+//	SseConnectSseRegionArray{ SseConnectSseRegionArgs{...} }
+type SseConnectSseRegionArrayInput interface {
+	pulumi.Input
+
+	ToSseConnectSseRegionArrayOutput() SseConnectSseRegionArrayOutput
+	ToSseConnectSseRegionArrayOutputWithContext(context.Context) SseConnectSseRegionArrayOutput
+}
+
+type SseConnectSseRegionArray []SseConnectSseRegionInput
+
+func (SseConnectSseRegionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SseConnectSseRegion)(nil)).Elem()
+}
+
+func (i SseConnectSseRegionArray) ToSseConnectSseRegionArrayOutput() SseConnectSseRegionArrayOutput {
+	return i.ToSseConnectSseRegionArrayOutputWithContext(context.Background())
+}
+
+func (i SseConnectSseRegionArray) ToSseConnectSseRegionArrayOutputWithContext(ctx context.Context) SseConnectSseRegionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SseConnectSseRegionArrayOutput)
+}
+
+// A region participating in an SSE connect and its per-region peer health status.
+type SseConnectSseRegionOutput struct{ *pulumi.OutputState }
+
+func (SseConnectSseRegionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SseConnectSseRegion)(nil)).Elem()
+}
+
+func (o SseConnectSseRegionOutput) ToSseConnectSseRegionOutput() SseConnectSseRegionOutput {
+	return o
+}
+
+func (o SseConnectSseRegionOutput) ToSseConnectSseRegionOutputWithContext(ctx context.Context) SseConnectSseRegionOutput {
+	return o
+}
+
+func (o SseConnectSseRegionOutput) RegionName() pulumi.StringOutput {
+	return o.ApplyT(func(v SseConnectSseRegion) string { return v.RegionName }).(pulumi.StringOutput)
+}
+
+type SseConnectSseRegionArrayOutput struct{ *pulumi.OutputState }
+
+func (SseConnectSseRegionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SseConnectSseRegion)(nil)).Elem()
+}
+
+func (o SseConnectSseRegionArrayOutput) ToSseConnectSseRegionArrayOutput() SseConnectSseRegionArrayOutput {
+	return o
+}
+
+func (o SseConnectSseRegionArrayOutput) ToSseConnectSseRegionArrayOutputWithContext(ctx context.Context) SseConnectSseRegionArrayOutput {
+	return o
+}
+
+func (o SseConnectSseRegionArrayOutput) Index(i pulumi.IntInput) SseConnectSseRegionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SseConnectSseRegion {
+		return vs[0].([]SseConnectSseRegion)[vs[1].(int)]
+	}).(SseConnectSseRegionOutput)
+}
+
+// A key-value pair to associate with a resource.
+type SseConnectTag struct {
+	// The key name of the tag.
+	Key string `pulumi:"key"`
+	// The value for the tag.
+	Value string `pulumi:"value"`
+}
+
+// A key-value pair to associate with a resource.
+type SseConnectTransitGatewayAttachmentTag struct {
+	// The key name of the tag.
+	Key string `pulumi:"key"`
+	// The value for the tag.
+	Value string `pulumi:"value"`
+}
+
 // A key-value pair to associate with a resource.
 type TransitGatewayPeeringTag struct {
 	// The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
@@ -3255,6 +3368,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SiteLocationPtrInput)(nil)).Elem(), SiteLocationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SiteToSiteVpnAttachmentNatRuleInput)(nil)).Elem(), SiteToSiteVpnAttachmentNatRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SiteToSiteVpnAttachmentNatRuleArrayInput)(nil)).Elem(), SiteToSiteVpnAttachmentNatRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SseConnectSseRegionInput)(nil)).Elem(), SseConnectSseRegionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SseConnectSseRegionArrayInput)(nil)).Elem(), SseConnectSseRegionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcAttachmentNatRuleInput)(nil)).Elem(), VpcAttachmentNatRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcAttachmentNatRuleArrayInput)(nil)).Elem(), VpcAttachmentNatRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcAttachmentVpcOptionsInput)(nil)).Elem(), VpcAttachmentVpcOptionsArgs{})
@@ -3306,6 +3421,8 @@ func init() {
 	pulumi.RegisterOutputType(SiteToSiteVpnAttachmentProposedSegmentChangePtrOutput{})
 	pulumi.RegisterOutputType(SiteToSiteVpnAttachmentTagOutput{})
 	pulumi.RegisterOutputType(SiteToSiteVpnAttachmentTagArrayOutput{})
+	pulumi.RegisterOutputType(SseConnectSseRegionOutput{})
+	pulumi.RegisterOutputType(SseConnectSseRegionArrayOutput{})
 	pulumi.RegisterOutputType(TransitGatewayRouteTableAttachmentProposedNetworkFunctionGroupChangeOutput{})
 	pulumi.RegisterOutputType(TransitGatewayRouteTableAttachmentProposedNetworkFunctionGroupChangePtrOutput{})
 	pulumi.RegisterOutputType(TransitGatewayRouteTableAttachmentProposedSegmentChangeOutput{})

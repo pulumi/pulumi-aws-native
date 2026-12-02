@@ -86,6 +86,62 @@ export const DataTableValueLockLevel = {
  */
 export type DataTableValueLockLevel = (typeof DataTableValueLockLevel)[keyof typeof DataTableValueLockLevel];
 
+export const EvaluationFormAiMetricsField = {
+    AiSessionIsHandedOff: "AI_SESSION_IS_HANDED_OFF",
+    AiSessionSelfServiceDuration: "AI_SESSION_SELF_SERVICE_DURATION",
+    AiSessionGoalSuccessRate: "AI_SESSION_GOAL_SUCCESS_RATE",
+    AiSessionCompletenessScore: "AI_SESSION_COMPLETENESS_SCORE",
+    AiSessionFaithfulnessScore: "AI_SESSION_FAITHFULNESS_SCORE",
+    AiAgentMaxPromptLatency: "AI_AGENT_MAX_PROMPT_LATENCY",
+    AiToolMaxLatency: "AI_TOOL_MAX_LATENCY",
+    AiToolSelectionAccuracy: "AI_TOOL_SELECTION_ACCURACY",
+    AiToolParameterAccuracy: "AI_TOOL_PARAMETER_ACCURACY",
+    AiToolUtilizationAccuracy: "AI_TOOL_UTILIZATION_ACCURACY",
+} as const;
+
+/**
+ * The AI metrics field used by an AI_METRICS enablement source.
+ */
+export type EvaluationFormAiMetricsField = (typeof EvaluationFormAiMetricsField)[keyof typeof EvaluationFormAiMetricsField];
+
+export const EvaluationFormContactField = {
+    Categories: "CATEGORIES",
+    AgentArn: "AGENT_ARN",
+    QueueArn: "QUEUE_ARN",
+    RoutingProfileArn: "ROUTING_PROFILE_ARN",
+    Channel: "CHANNEL",
+    InitiationMethod: "INITIATION_METHOD",
+    IsQueued: "IS_QUEUED",
+    OverallCustomerSentimentScore: "OVERALL_CUSTOMER_SENTIMENT_SCORE",
+    OverallAgentSentimentScore: "OVERALL_AGENT_SENTIMENT_SCORE",
+    CustomerSentimentScoreWithoutAgent: "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT",
+    CustomerSentimentScoreWithAgent: "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT",
+    NonTalkTime: "NON_TALK_TIME",
+    NonTalkTimePercentage: "NON_TALK_TIME_PERCENTAGE",
+    NumberOfInterruptions: "NUMBER_OF_INTERRUPTIONS",
+    ContactDuration: "CONTACT_DURATION",
+    AgentInteractionDuration: "AGENT_INTERACTION_DURATION",
+    CustomerHoldTime: "CUSTOMER_HOLD_TIME",
+    LongestHoldDuration: "LONGEST_HOLD_DURATION",
+    NumberOfHolds: "NUMBER_OF_HOLDS",
+    AgentInteractionAndHoldDuration: "AGENT_INTERACTION_AND_HOLD_DURATION",
+    RecordingMediaStreamTypes: "RECORDING_MEDIA_STREAM_TYPES",
+} as const;
+
+/**
+ * The contact field used by a CONTACT enablement source.
+ */
+export type EvaluationFormContactField = (typeof EvaluationFormContactField)[keyof typeof EvaluationFormContactField];
+
+export const EvaluationFormEvaluationMetadataField = {
+    EvaluationType: "EVALUATION_TYPE",
+} as const;
+
+/**
+ * The evaluation metadata field used by an EVALUATION_METADATA enablement source.
+ */
+export type EvaluationFormEvaluationMetadataField = (typeof EvaluationFormEvaluationMetadataField)[keyof typeof EvaluationFormEvaluationMetadataField];
+
 export const EvaluationFormEvaluationReviewNotificationRecipientType = {
     UserId: "USER_ID",
 } as const;
@@ -130,6 +186,12 @@ export const EvaluationFormItemEnablementExpressionComparator = {
     NotIn: "NOT_IN",
     AllIn: "ALL_IN",
     Exact: "EXACT",
+    GreaterThan: "GREATER_THAN",
+    LessThan: "LESS_THAN",
+    GreaterThanOrEqualTo: "GREATER_THAN_OR_EQUAL_TO",
+    LessThanOrEqualTo: "LESS_THAN_OR_EQUAL_TO",
+    EqualTo: "EQUAL_TO",
+    NotEqualTo: "NOT_EQUAL_TO",
 } as const;
 
 /**
@@ -139,6 +201,9 @@ export type EvaluationFormItemEnablementExpressionComparator = (typeof Evaluatio
 
 export const EvaluationFormItemEnablementSourceType = {
     QuestionRefId: "QUESTION_REF_ID",
+    Contact: "CONTACT",
+    EvaluationMetadata: "EVALUATION_METADATA",
+    AiMetrics: "AI_METRICS",
 } as const;
 
 /**
@@ -148,6 +213,9 @@ export type EvaluationFormItemEnablementSourceType = (typeof EvaluationFormItemE
 
 export const EvaluationFormItemEnablementSourceValueType = {
     OptionRefId: "OPTION_REF_ID",
+    StringValue: "STRING_VALUE",
+    NumericValue: "NUMERIC_VALUE",
+    BooleanValue: "BOOLEAN_VALUE",
 } as const;
 
 /**
@@ -312,6 +380,15 @@ export const EvaluationFormNumericQuestionPropertyValueAutomationLabel = {
     AgentInteractionAndHoldDuration: "AGENT_INTERACTION_AND_HOLD_DURATION",
     CustomerSentimentScoreWithoutAgent: "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT",
     CustomerSentimentScoreWithAgent: "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT",
+    AiSessionSelfServiceDuration: "AI_SESSION_SELF_SERVICE_DURATION",
+    AiSessionGoalSuccessRate: "AI_SESSION_GOAL_SUCCESS_RATE",
+    AiSessionCompletenessScore: "AI_SESSION_COMPLETENESS_SCORE",
+    AiSessionFaithfulnessScore: "AI_SESSION_FAITHFULNESS_SCORE",
+    AiAgentMaxPromptLatency: "AI_AGENT_MAX_PROMPT_LATENCY",
+    AiToolMaxLatency: "AI_TOOL_MAX_LATENCY",
+    AiToolSelectionAccuracy: "AI_TOOL_SELECTION_ACCURACY",
+    AiToolParameterAccuracy: "AI_TOOL_PARAMETER_ACCURACY",
+    AiToolUtilizationAccuracy: "AI_TOOL_UTILIZATION_ACCURACY",
 } as const;
 
 /**

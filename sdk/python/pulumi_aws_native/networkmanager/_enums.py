@@ -11,6 +11,11 @@ __all__ = [
     'ConnectionState',
     'DirectConnectGatewayAttachmentNatGatewaySupport',
     'SiteToSiteVpnAttachmentNatGatewaySupport',
+    'SseConnectPartnerLinkStatus',
+    'SseConnectSseLicenseModel',
+    'SseConnectSseVendor',
+    'SseConnectState',
+    'SseConnectTransitGatewayAttachmentState',
     'VpcAttachmentNatGatewaySupport',
 ]
 
@@ -51,6 +56,50 @@ class SiteToSiteVpnAttachmentNatGatewaySupport(_builtins.str, Enum):
     """
     ENABLE = "ENABLE"
     DISABLE = "DISABLE"
+
+
+@pulumi.type_token("aws-native:networkmanager:SseConnectPartnerLinkStatus")
+class SseConnectPartnerLinkStatus(_builtins.str, Enum):
+    PENDING = "PENDING"
+    LINKED = "LINKED"
+    NOT_LINKED = "NOT_LINKED"
+
+
+@pulumi.type_token("aws-native:networkmanager:SseConnectSseLicenseModel")
+class SseConnectSseLicenseModel(_builtins.str, Enum):
+    BRING_YOUR_OWN_LICENSE = "BRING_YOUR_OWN_LICENSE"
+    AWS_MARKETPLACE = "AWS_MARKETPLACE"
+
+
+@pulumi.type_token("aws-native:networkmanager:SseConnectSseVendor")
+class SseConnectSseVendor(_builtins.str, Enum):
+    CISCO = "CISCO"
+    PALO_ALTO = "PALO_ALTO"
+    NETSKOPE = "NETSKOPE"
+    VERSA = "VERSA"
+    MOCK = "MOCK"
+
+
+@pulumi.type_token("aws-native:networkmanager:SseConnectState")
+class SseConnectState(_builtins.str, Enum):
+    CREATING = "CREATING"
+    AVAILABLE = "AVAILABLE"
+    UPDATING = "UPDATING"
+    FAILED = "FAILED"
+    DELETING = "DELETING"
+    DELETED = "DELETED"
+
+
+@pulumi.type_token("aws-native:networkmanager:SseConnectTransitGatewayAttachmentState")
+class SseConnectTransitGatewayAttachmentState(_builtins.str, Enum):
+    CREATING = "CREATING"
+    PENDING_ATTACHMENT_ACCEPTANCE = "PENDING_ATTACHMENT_ACCEPTANCE"
+    AVAILABLE = "AVAILABLE"
+    UPDATING = "UPDATING"
+    FAILED = "FAILED"
+    REJECTED = "REJECTED"
+    DELETING = "DELETING"
+    DELETED = "DELETED"
 
 
 @pulumi.type_token("aws-native:networkmanager:VpcAttachmentNatGatewaySupport")

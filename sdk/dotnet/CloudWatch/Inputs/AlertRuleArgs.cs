@@ -11,12 +11,15 @@ namespace Pulumi.AwsNative.CloudWatch.Inputs
 {
 
     /// <summary>
-    /// The rule that defines how the alert is evaluated.
+    /// The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
     /// </summary>
     public sealed class AlertRuleArgs : global::Pulumi.ResourceArgs
     {
-        [Input("telemetryRule", required: true)]
-        public Input<Inputs.AlertTelemetryRuleArgs> TelemetryRule { get; set; } = null!;
+        [Input("sloRule")]
+        public Input<Inputs.AlertSloRuleArgs>? SloRule { get; set; }
+
+        [Input("telemetryRule")]
+        public Input<Inputs.AlertTelemetryRuleArgs>? TelemetryRule { get; set; }
 
         public AlertRuleArgs()
         {

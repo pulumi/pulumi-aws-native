@@ -51,6 +51,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Site{}
 	case "aws-native:networkmanager:SiteToSiteVpnAttachment":
 		r = &SiteToSiteVpnAttachment{}
+	case "aws-native:networkmanager:SseConnect":
+		r = &SseConnect{}
+	case "aws-native:networkmanager:SseConnectTransitGatewayAttachment":
+		r = &SseConnectTransitGatewayAttachment{}
 	case "aws-native:networkmanager:TransitGatewayPeering":
 		r = &TransitGatewayPeering{}
 	case "aws-native:networkmanager:TransitGatewayRegistration":

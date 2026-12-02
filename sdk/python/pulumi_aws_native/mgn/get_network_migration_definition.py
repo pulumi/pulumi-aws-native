@@ -26,10 +26,13 @@ __all__ = [
 
 @pulumi.output_type
 class GetNetworkMigrationDefinitionResult:
-    def __init__(__self__, arn=None, created_at=None, description=None, name=None, network_migration_definition_id=None, scope_tags=None, source_configurations=None, tags=None, target_deployment=None, target_network=None, target_s3_configuration=None, updated_at=None):
+    def __init__(__self__, arn=None, cidr_mappings=None, created_at=None, description=None, name=None, network_migration_definition_id=None, scope_tags=None, source_configurations=None, tags=None, target_deployment=None, target_network=None, target_s3_configuration=None, updated_at=None, vpc_provisioning_strategy=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
+        if cidr_mappings and not isinstance(cidr_mappings, list):
+            raise TypeError("Expected argument 'cidr_mappings' to be a list")
+        pulumi.set(__self__, "cidr_mappings", cidr_mappings)
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -63,6 +66,9 @@ class GetNetworkMigrationDefinitionResult:
         if updated_at and not isinstance(updated_at, str):
             raise TypeError("Expected argument 'updated_at' to be a str")
         pulumi.set(__self__, "updated_at", updated_at)
+        if vpc_provisioning_strategy and not isinstance(vpc_provisioning_strategy, str):
+            raise TypeError("Expected argument 'vpc_provisioning_strategy' to be a str")
+        pulumi.set(__self__, "vpc_provisioning_strategy", vpc_provisioning_strategy)
 
     @_builtins.property
     @pulumi.getter
@@ -71,6 +77,14 @@ class GetNetworkMigrationDefinitionResult:
         The Amazon Resource Name (ARN) of the network migration definition.
         """
         return pulumi.get(self, "arn")
+
+    @_builtins.property
+    @pulumi.getter(name="cidrMappings")
+    def cidr_mappings(self) -> Optional[Sequence['outputs.NetworkMigrationDefinitionCidrMapping']]:
+        """
+        A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
+        """
+        return pulumi.get(self, "cidr_mappings")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -160,6 +174,14 @@ class GetNetworkMigrationDefinitionResult:
         """
         return pulumi.get(self, "updated_at")
 
+    @_builtins.property
+    @pulumi.getter(name="vpcProvisioningStrategy")
+    def vpc_provisioning_strategy(self) -> Optional['NetworkMigrationDefinitionVpcProvisioningStrategy']:
+        """
+        Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+        """
+        return pulumi.get(self, "vpc_provisioning_strategy")
+
 
 class AwaitableGetNetworkMigrationDefinitionResult(GetNetworkMigrationDefinitionResult):
     # pylint: disable=using-constant-test
@@ -168,6 +190,7 @@ class AwaitableGetNetworkMigrationDefinitionResult(GetNetworkMigrationDefinition
             yield self
         return GetNetworkMigrationDefinitionResult(
             arn=self.arn,
+            cidr_mappings=self.cidr_mappings,
             created_at=self.created_at,
             description=self.description,
             name=self.name,
@@ -178,7 +201,8 @@ class AwaitableGetNetworkMigrationDefinitionResult(GetNetworkMigrationDefinition
             target_deployment=self.target_deployment,
             target_network=self.target_network,
             target_s3_configuration=self.target_s3_configuration,
-            updated_at=self.updated_at)
+            updated_at=self.updated_at,
+            vpc_provisioning_strategy=self.vpc_provisioning_strategy)
 
 
 def get_network_migration_definition(arn: Optional[_builtins.str] = None,
@@ -195,6 +219,7 @@ def get_network_migration_definition(arn: Optional[_builtins.str] = None,
 
     return AwaitableGetNetworkMigrationDefinitionResult(
         arn=pulumi.get(__ret__, 'arn'),
+        cidr_mappings=pulumi.get(__ret__, 'cidr_mappings'),
         created_at=pulumi.get(__ret__, 'created_at'),
         description=pulumi.get(__ret__, 'description'),
         name=pulumi.get(__ret__, 'name'),
@@ -205,7 +230,8 @@ def get_network_migration_definition(arn: Optional[_builtins.str] = None,
         target_deployment=pulumi.get(__ret__, 'target_deployment'),
         target_network=pulumi.get(__ret__, 'target_network'),
         target_s3_configuration=pulumi.get(__ret__, 'target_s3_configuration'),
-        updated_at=pulumi.get(__ret__, 'updated_at'))
+        updated_at=pulumi.get(__ret__, 'updated_at'),
+        vpc_provisioning_strategy=pulumi.get(__ret__, 'vpc_provisioning_strategy'))
 def get_network_migration_definition_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
                                             opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetNetworkMigrationDefinitionResult]:
     """
@@ -219,6 +245,7 @@ def get_network_migration_definition_output(arn: pulumi.Input[Optional[_builtins
     __ret__ = pulumi.runtime.invoke_output('aws-native:mgn:getNetworkMigrationDefinition', __args__, opts=opts, typ=GetNetworkMigrationDefinitionResult)
     return __ret__.apply(lambda __response__: GetNetworkMigrationDefinitionResult(
         arn=pulumi.get(__response__, 'arn'),
+        cidr_mappings=pulumi.get(__response__, 'cidr_mappings'),
         created_at=pulumi.get(__response__, 'created_at'),
         description=pulumi.get(__response__, 'description'),
         name=pulumi.get(__response__, 'name'),
@@ -229,4 +256,5 @@ def get_network_migration_definition_output(arn: pulumi.Input[Optional[_builtins
         target_deployment=pulumi.get(__response__, 'target_deployment'),
         target_network=pulumi.get(__response__, 'target_network'),
         target_s3_configuration=pulumi.get(__response__, 'target_s3_configuration'),
-        updated_at=pulumi.get(__response__, 'updated_at')))
+        updated_at=pulumi.get(__response__, 'updated_at'),
+        vpc_provisioning_strategy=pulumi.get(__response__, 'vpc_provisioning_strategy')))

@@ -2,6 +2,43 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const StorageLensAdvancedMetricsCategoriesItem = {
+    ActivityMetrics: "ActivityMetrics",
+    MaintenanceMetrics: "MaintenanceMetrics",
+    StorageMetrics: "StorageMetrics",
+} as const;
+
+export type StorageLensAdvancedMetricsCategoriesItem = (typeof StorageLensAdvancedMetricsCategoriesItem)[keyof typeof StorageLensAdvancedMetricsCategoriesItem];
+
+export const StorageLensEncryptionConfigurationSseAlgorithm = {
+    Aes256: "AES256",
+    Awskms: "aws:kms",
+} as const;
+
+/**
+ * Server-side encryption algorithm
+ */
+export type StorageLensEncryptionConfigurationSseAlgorithm = (typeof StorageLensEncryptionConfigurationSseAlgorithm)[keyof typeof StorageLensEncryptionConfigurationSseAlgorithm];
+
+export const StorageLensS3BucketDestinationFormat = {
+    Csv: "CSV",
+    Parquet: "Parquet",
+} as const;
+
+/**
+ * The export format.
+ */
+export type StorageLensS3BucketDestinationFormat = (typeof StorageLensS3BucketDestinationFormat)[keyof typeof StorageLensS3BucketDestinationFormat];
+
+export const StorageLensS3BucketDestinationOutputSchemaVersion = {
+    V1: "V_1",
+} as const;
+
+/**
+ * The schema version of the export file.
+ */
+export type StorageLensS3BucketDestinationOutputSchemaVersion = (typeof StorageLensS3BucketDestinationOutputSchemaVersion)[keyof typeof StorageLensS3BucketDestinationOutputSchemaVersion];
+
 export const TableBucketEncryptionConfigurationSseAlgorithm = {
     Aes256: "AES256",
     Awskms: "aws:kms",

@@ -17,6 +17,13 @@ from . import outputs
 from ._enums import *
 
 __all__ = [
+    'StorageLensAwsOrg',
+    'StorageLensCloudWatchMetrics',
+    'StorageLensDataExport',
+    'StorageLensEncryptionConfiguration',
+    'StorageLensS3BucketDestination',
+    'StorageLensScope',
+    'StorageLensTableDestination',
     'TableBucketEncryptionConfiguration',
     'TableBucketLoggingConfiguration',
     'TableBucketMetricsConfiguration',
@@ -42,6 +49,375 @@ __all__ = [
     'TableSnapshotManagement',
     'TableStorageClassConfiguration',
 ]
+
+@pulumi.output_type
+class StorageLensAwsOrg(dict):
+    """
+    Specifies the AWS Organization for an organization-level Storage Lens configuration.
+    """
+    def __init__(__self__, *,
+                 arn: _builtins.str):
+        """
+        Specifies the AWS Organization for an organization-level Storage Lens configuration.
+
+        :param _builtins.str arn: The ARN of the AWS Organization.
+        """
+        pulumi.set(__self__, "arn", arn)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> _builtins.str:
+        """
+        The ARN of the AWS Organization.
+        """
+        return pulumi.get(self, "arn")
+
+
+@pulumi.output_type
+class StorageLensCloudWatchMetrics(dict):
+    """
+    Specifies whether Storage Lens metrics are published to CloudWatch.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StorageLensCloudWatchMetrics. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StorageLensCloudWatchMetrics.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StorageLensCloudWatchMetrics.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 is_enabled: _builtins.bool):
+        """
+        Specifies whether Storage Lens metrics are published to CloudWatch.
+
+        :param _builtins.bool is_enabled: Indicates whether CloudWatch publishing is enabled.
+        """
+        pulumi.set(__self__, "is_enabled", is_enabled)
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> _builtins.bool:
+        """
+        Indicates whether CloudWatch publishing is enabled.
+        """
+        return pulumi.get(self, "is_enabled")
+
+
+@pulumi.output_type
+class StorageLensDataExport(dict):
+    """
+    Specifies where Storage Lens metrics are exported.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cloudWatchMetrics":
+            suggest = "cloud_watch_metrics"
+        elif key == "s3BucketDestination":
+            suggest = "s3_bucket_destination"
+        elif key == "storageLensTableDestination":
+            suggest = "storage_lens_table_destination"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StorageLensDataExport. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StorageLensDataExport.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StorageLensDataExport.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 cloud_watch_metrics: Optional['outputs.StorageLensCloudWatchMetrics'] = None,
+                 s3_bucket_destination: Optional['outputs.StorageLensS3BucketDestination'] = None,
+                 storage_lens_table_destination: Optional['outputs.StorageLensTableDestination'] = None):
+        """
+        Specifies where Storage Lens metrics are exported.
+        """
+        if cloud_watch_metrics is not None:
+            pulumi.set(__self__, "cloud_watch_metrics", cloud_watch_metrics)
+        if s3_bucket_destination is not None:
+            pulumi.set(__self__, "s3_bucket_destination", s3_bucket_destination)
+        if storage_lens_table_destination is not None:
+            pulumi.set(__self__, "storage_lens_table_destination", storage_lens_table_destination)
+
+    @_builtins.property
+    @pulumi.getter(name="cloudWatchMetrics")
+    def cloud_watch_metrics(self) -> Optional['outputs.StorageLensCloudWatchMetrics']:
+        return pulumi.get(self, "cloud_watch_metrics")
+
+    @_builtins.property
+    @pulumi.getter(name="s3BucketDestination")
+    def s3_bucket_destination(self) -> Optional['outputs.StorageLensS3BucketDestination']:
+        return pulumi.get(self, "s3_bucket_destination")
+
+    @_builtins.property
+    @pulumi.getter(name="storageLensTableDestination")
+    def storage_lens_table_destination(self) -> Optional['outputs.StorageLensTableDestination']:
+        return pulumi.get(self, "storage_lens_table_destination")
+
+
+@pulumi.output_type
+class StorageLensEncryptionConfiguration(dict):
+    """
+    Specifies encryption settings for an export destination
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sseAlgorithm":
+            suggest = "sse_algorithm"
+        elif key == "kmsKeyArn":
+            suggest = "kms_key_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StorageLensEncryptionConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StorageLensEncryptionConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StorageLensEncryptionConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 sse_algorithm: 'StorageLensEncryptionConfigurationSseAlgorithm',
+                 kms_key_arn: Optional[_builtins.str] = None):
+        """
+        Specifies encryption settings for an export destination
+
+        :param 'StorageLensEncryptionConfigurationSseAlgorithm' sse_algorithm: Server-side encryption algorithm
+        :param _builtins.str kms_key_arn: ARN of the KMS key to use for encryption
+        """
+        pulumi.set(__self__, "sse_algorithm", sse_algorithm)
+        if kms_key_arn is not None:
+            pulumi.set(__self__, "kms_key_arn", kms_key_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="sseAlgorithm")
+    def sse_algorithm(self) -> 'StorageLensEncryptionConfigurationSseAlgorithm':
+        """
+        Server-side encryption algorithm
+        """
+        return pulumi.get(self, "sse_algorithm")
+
+    @_builtins.property
+    @pulumi.getter(name="kmsKeyArn")
+    def kms_key_arn(self) -> Optional[_builtins.str]:
+        """
+        ARN of the KMS key to use for encryption
+        """
+        return pulumi.get(self, "kms_key_arn")
+
+
+@pulumi.output_type
+class StorageLensS3BucketDestination(dict):
+    """
+    Specifies the general purpose S3 bucket destination for the Storage Lens metrics export.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "accountId":
+            suggest = "account_id"
+        elif key == "outputSchemaVersion":
+            suggest = "output_schema_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StorageLensS3BucketDestination. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StorageLensS3BucketDestination.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StorageLensS3BucketDestination.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 account_id: _builtins.str,
+                 arn: _builtins.str,
+                 format: 'StorageLensS3BucketDestinationFormat',
+                 output_schema_version: 'StorageLensS3BucketDestinationOutputSchemaVersion',
+                 encryption: Optional['outputs.StorageLensEncryptionConfiguration'] = None,
+                 prefix: Optional[_builtins.str] = None):
+        """
+        Specifies the general purpose S3 bucket destination for the Storage Lens metrics export.
+
+        :param _builtins.str account_id: The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration.
+        :param _builtins.str arn: The ARN of the destination bucket.
+        :param 'StorageLensS3BucketDestinationFormat' format: The export format.
+        :param 'StorageLensS3BucketDestinationOutputSchemaVersion' output_schema_version: The schema version of the export file.
+        :param _builtins.str prefix: The prefix under which the export is written.
+        """
+        pulumi.set(__self__, "account_id", account_id)
+        pulumi.set(__self__, "arn", arn)
+        pulumi.set(__self__, "format", format)
+        pulumi.set(__self__, "output_schema_version", output_schema_version)
+        if encryption is not None:
+            pulumi.set(__self__, "encryption", encryption)
+        if prefix is not None:
+            pulumi.set(__self__, "prefix", prefix)
+
+    @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> _builtins.str:
+        """
+        The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration.
+        """
+        return pulumi.get(self, "account_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> _builtins.str:
+        """
+        The ARN of the destination bucket.
+        """
+        return pulumi.get(self, "arn")
+
+    @_builtins.property
+    @pulumi.getter
+    def format(self) -> 'StorageLensS3BucketDestinationFormat':
+        """
+        The export format.
+        """
+        return pulumi.get(self, "format")
+
+    @_builtins.property
+    @pulumi.getter(name="outputSchemaVersion")
+    def output_schema_version(self) -> 'StorageLensS3BucketDestinationOutputSchemaVersion':
+        """
+        The schema version of the export file.
+        """
+        return pulumi.get(self, "output_schema_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def encryption(self) -> Optional['outputs.StorageLensEncryptionConfiguration']:
+        return pulumi.get(self, "encryption")
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> Optional[_builtins.str]:
+        """
+        The prefix under which the export is written.
+        """
+        return pulumi.get(self, "prefix")
+
+
+@pulumi.output_type
+class StorageLensScope(dict):
+    """
+    Specifies a set of table buckets and regions that scope the Storage Lens configuration. Include and Exclude cannot both be set.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tableBuckets":
+            suggest = "table_buckets"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StorageLensScope. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StorageLensScope.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StorageLensScope.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 regions: Optional[Sequence[_builtins.str]] = None,
+                 table_buckets: Optional[Sequence[_builtins.str]] = None):
+        """
+        Specifies a set of table buckets and regions that scope the Storage Lens configuration. Include and Exclude cannot both be set.
+
+        :param Sequence[_builtins.str] regions: The list of AWS Regions.
+        :param Sequence[_builtins.str] table_buckets: The list of table bucket ARNs.
+        """
+        if regions is not None:
+            pulumi.set(__self__, "regions", regions)
+        if table_buckets is not None:
+            pulumi.set(__self__, "table_buckets", table_buckets)
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The list of AWS Regions.
+        """
+        return pulumi.get(self, "regions")
+
+    @_builtins.property
+    @pulumi.getter(name="tableBuckets")
+    def table_buckets(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The list of table bucket ARNs.
+        """
+        return pulumi.get(self, "table_buckets")
+
+
+@pulumi.output_type
+class StorageLensTableDestination(dict):
+    """
+    Specifies whether Storage Lens metrics are exported to S3 Tables in the account.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isEnabled":
+            suggest = "is_enabled"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StorageLensTableDestination. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StorageLensTableDestination.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StorageLensTableDestination.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 is_enabled: _builtins.bool,
+                 encryption: Optional['outputs.StorageLensEncryptionConfiguration'] = None):
+        """
+        Specifies whether Storage Lens metrics are exported to S3 Tables in the account.
+
+        :param _builtins.bool is_enabled: Indicates whether the S3 Tables export is enabled.
+        """
+        pulumi.set(__self__, "is_enabled", is_enabled)
+        if encryption is not None:
+            pulumi.set(__self__, "encryption", encryption)
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> _builtins.bool:
+        """
+        Indicates whether the S3 Tables export is enabled.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def encryption(self) -> Optional['outputs.StorageLensEncryptionConfiguration']:
+        return pulumi.get(self, "encryption")
+
 
 @pulumi.output_type
 class TableBucketEncryptionConfiguration(dict):

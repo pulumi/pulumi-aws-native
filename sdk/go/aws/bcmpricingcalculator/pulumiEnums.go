@@ -10,6 +10,188 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+type BillEstimateGroupSharingPreference string
+
+const (
+	BillEstimateGroupSharingPreferenceOpen        = BillEstimateGroupSharingPreference("OPEN")
+	BillEstimateGroupSharingPreferencePrioritized = BillEstimateGroupSharingPreference("PRIORITIZED")
+	BillEstimateGroupSharingPreferenceRestricted  = BillEstimateGroupSharingPreference("RESTRICTED")
+)
+
+type BillEstimateGroupSharingPreferenceOutput struct{ *pulumi.OutputState }
+
+func (BillEstimateGroupSharingPreferenceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BillEstimateGroupSharingPreference)(nil)).Elem()
+}
+
+func (o BillEstimateGroupSharingPreferenceOutput) ToBillEstimateGroupSharingPreferenceOutput() BillEstimateGroupSharingPreferenceOutput {
+	return o
+}
+
+func (o BillEstimateGroupSharingPreferenceOutput) ToBillEstimateGroupSharingPreferenceOutputWithContext(ctx context.Context) BillEstimateGroupSharingPreferenceOutput {
+	return o
+}
+
+func (o BillEstimateGroupSharingPreferenceOutput) ToBillEstimateGroupSharingPreferencePtrOutput() BillEstimateGroupSharingPreferencePtrOutput {
+	return o.ToBillEstimateGroupSharingPreferencePtrOutputWithContext(context.Background())
+}
+
+func (o BillEstimateGroupSharingPreferenceOutput) ToBillEstimateGroupSharingPreferencePtrOutputWithContext(ctx context.Context) BillEstimateGroupSharingPreferencePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BillEstimateGroupSharingPreference) *BillEstimateGroupSharingPreference {
+		return &v
+	}).(BillEstimateGroupSharingPreferencePtrOutput)
+}
+
+func (o BillEstimateGroupSharingPreferenceOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o BillEstimateGroupSharingPreferenceOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e BillEstimateGroupSharingPreference) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o BillEstimateGroupSharingPreferenceOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o BillEstimateGroupSharingPreferenceOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e BillEstimateGroupSharingPreference) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type BillEstimateGroupSharingPreferencePtrOutput struct{ *pulumi.OutputState }
+
+func (BillEstimateGroupSharingPreferencePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BillEstimateGroupSharingPreference)(nil)).Elem()
+}
+
+func (o BillEstimateGroupSharingPreferencePtrOutput) ToBillEstimateGroupSharingPreferencePtrOutput() BillEstimateGroupSharingPreferencePtrOutput {
+	return o
+}
+
+func (o BillEstimateGroupSharingPreferencePtrOutput) ToBillEstimateGroupSharingPreferencePtrOutputWithContext(ctx context.Context) BillEstimateGroupSharingPreferencePtrOutput {
+	return o
+}
+
+func (o BillEstimateGroupSharingPreferencePtrOutput) Elem() BillEstimateGroupSharingPreferenceOutput {
+	return o.ApplyT(func(v *BillEstimateGroupSharingPreference) BillEstimateGroupSharingPreference {
+		if v != nil {
+			return *v
+		}
+		var ret BillEstimateGroupSharingPreference
+		return ret
+	}).(BillEstimateGroupSharingPreferenceOutput)
+}
+
+func (o BillEstimateGroupSharingPreferencePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o BillEstimateGroupSharingPreferencePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *BillEstimateGroupSharingPreference) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type BillEstimateStatus string
+
+const (
+	BillEstimateStatusInProgress = BillEstimateStatus("IN_PROGRESS")
+	BillEstimateStatusComplete   = BillEstimateStatus("COMPLETE")
+	BillEstimateStatusFailed     = BillEstimateStatus("FAILED")
+)
+
+type BillEstimateStatusOutput struct{ *pulumi.OutputState }
+
+func (BillEstimateStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BillEstimateStatus)(nil)).Elem()
+}
+
+func (o BillEstimateStatusOutput) ToBillEstimateStatusOutput() BillEstimateStatusOutput {
+	return o
+}
+
+func (o BillEstimateStatusOutput) ToBillEstimateStatusOutputWithContext(ctx context.Context) BillEstimateStatusOutput {
+	return o
+}
+
+func (o BillEstimateStatusOutput) ToBillEstimateStatusPtrOutput() BillEstimateStatusPtrOutput {
+	return o.ToBillEstimateStatusPtrOutputWithContext(context.Background())
+}
+
+func (o BillEstimateStatusOutput) ToBillEstimateStatusPtrOutputWithContext(ctx context.Context) BillEstimateStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BillEstimateStatus) *BillEstimateStatus {
+		return &v
+	}).(BillEstimateStatusPtrOutput)
+}
+
+func (o BillEstimateStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o BillEstimateStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e BillEstimateStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o BillEstimateStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o BillEstimateStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e BillEstimateStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type BillEstimateStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (BillEstimateStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BillEstimateStatus)(nil)).Elem()
+}
+
+func (o BillEstimateStatusPtrOutput) ToBillEstimateStatusPtrOutput() BillEstimateStatusPtrOutput {
+	return o
+}
+
+func (o BillEstimateStatusPtrOutput) ToBillEstimateStatusPtrOutputWithContext(ctx context.Context) BillEstimateStatusPtrOutput {
+	return o
+}
+
+func (o BillEstimateStatusPtrOutput) Elem() BillEstimateStatusOutput {
+	return o.ApplyT(func(v *BillEstimateStatus) BillEstimateStatus {
+		if v != nil {
+			return *v
+		}
+		var ret BillEstimateStatus
+		return ret
+	}).(BillEstimateStatusOutput)
+}
+
+func (o BillEstimateStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o BillEstimateStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *BillEstimateStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 type BillScenarioGroupSharingPreference string
 
 const (
@@ -268,11 +450,371 @@ func (o BillScenarioStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Co
 	}).(pulumi.StringPtrOutput)
 }
 
+type WorkloadEstimateCurrencyCode string
+
+const (
+	WorkloadEstimateCurrencyCodeUsd = WorkloadEstimateCurrencyCode("USD")
+)
+
+type WorkloadEstimateCurrencyCodeOutput struct{ *pulumi.OutputState }
+
+func (WorkloadEstimateCurrencyCodeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadEstimateCurrencyCode)(nil)).Elem()
+}
+
+func (o WorkloadEstimateCurrencyCodeOutput) ToWorkloadEstimateCurrencyCodeOutput() WorkloadEstimateCurrencyCodeOutput {
+	return o
+}
+
+func (o WorkloadEstimateCurrencyCodeOutput) ToWorkloadEstimateCurrencyCodeOutputWithContext(ctx context.Context) WorkloadEstimateCurrencyCodeOutput {
+	return o
+}
+
+func (o WorkloadEstimateCurrencyCodeOutput) ToWorkloadEstimateCurrencyCodePtrOutput() WorkloadEstimateCurrencyCodePtrOutput {
+	return o.ToWorkloadEstimateCurrencyCodePtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadEstimateCurrencyCodeOutput) ToWorkloadEstimateCurrencyCodePtrOutputWithContext(ctx context.Context) WorkloadEstimateCurrencyCodePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadEstimateCurrencyCode) *WorkloadEstimateCurrencyCode {
+		return &v
+	}).(WorkloadEstimateCurrencyCodePtrOutput)
+}
+
+func (o WorkloadEstimateCurrencyCodeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o WorkloadEstimateCurrencyCodeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WorkloadEstimateCurrencyCode) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o WorkloadEstimateCurrencyCodeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadEstimateCurrencyCodeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WorkloadEstimateCurrencyCode) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type WorkloadEstimateCurrencyCodePtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadEstimateCurrencyCodePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadEstimateCurrencyCode)(nil)).Elem()
+}
+
+func (o WorkloadEstimateCurrencyCodePtrOutput) ToWorkloadEstimateCurrencyCodePtrOutput() WorkloadEstimateCurrencyCodePtrOutput {
+	return o
+}
+
+func (o WorkloadEstimateCurrencyCodePtrOutput) ToWorkloadEstimateCurrencyCodePtrOutputWithContext(ctx context.Context) WorkloadEstimateCurrencyCodePtrOutput {
+	return o
+}
+
+func (o WorkloadEstimateCurrencyCodePtrOutput) Elem() WorkloadEstimateCurrencyCodeOutput {
+	return o.ApplyT(func(v *WorkloadEstimateCurrencyCode) WorkloadEstimateCurrencyCode {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadEstimateCurrencyCode
+		return ret
+	}).(WorkloadEstimateCurrencyCodeOutput)
+}
+
+func (o WorkloadEstimateCurrencyCodePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadEstimateCurrencyCodePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *WorkloadEstimateCurrencyCode) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type WorkloadEstimateRateType string
+
+const (
+	WorkloadEstimateRateTypeBeforeDiscounts              = WorkloadEstimateRateType("BEFORE_DISCOUNTS")
+	WorkloadEstimateRateTypeAfterDiscounts               = WorkloadEstimateRateType("AFTER_DISCOUNTS")
+	WorkloadEstimateRateTypeAfterDiscountsAndCommitments = WorkloadEstimateRateType("AFTER_DISCOUNTS_AND_COMMITMENTS")
+)
+
+func (WorkloadEstimateRateType) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadEstimateRateType)(nil)).Elem()
+}
+
+func (e WorkloadEstimateRateType) ToWorkloadEstimateRateTypeOutput() WorkloadEstimateRateTypeOutput {
+	return pulumi.ToOutput(e).(WorkloadEstimateRateTypeOutput)
+}
+
+func (e WorkloadEstimateRateType) ToWorkloadEstimateRateTypeOutputWithContext(ctx context.Context) WorkloadEstimateRateTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(WorkloadEstimateRateTypeOutput)
+}
+
+func (e WorkloadEstimateRateType) ToWorkloadEstimateRateTypePtrOutput() WorkloadEstimateRateTypePtrOutput {
+	return e.ToWorkloadEstimateRateTypePtrOutputWithContext(context.Background())
+}
+
+func (e WorkloadEstimateRateType) ToWorkloadEstimateRateTypePtrOutputWithContext(ctx context.Context) WorkloadEstimateRateTypePtrOutput {
+	return WorkloadEstimateRateType(e).ToWorkloadEstimateRateTypeOutputWithContext(ctx).ToWorkloadEstimateRateTypePtrOutputWithContext(ctx)
+}
+
+func (e WorkloadEstimateRateType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e WorkloadEstimateRateType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e WorkloadEstimateRateType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e WorkloadEstimateRateType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type WorkloadEstimateRateTypeOutput struct{ *pulumi.OutputState }
+
+func (WorkloadEstimateRateTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadEstimateRateType)(nil)).Elem()
+}
+
+func (o WorkloadEstimateRateTypeOutput) ToWorkloadEstimateRateTypeOutput() WorkloadEstimateRateTypeOutput {
+	return o
+}
+
+func (o WorkloadEstimateRateTypeOutput) ToWorkloadEstimateRateTypeOutputWithContext(ctx context.Context) WorkloadEstimateRateTypeOutput {
+	return o
+}
+
+func (o WorkloadEstimateRateTypeOutput) ToWorkloadEstimateRateTypePtrOutput() WorkloadEstimateRateTypePtrOutput {
+	return o.ToWorkloadEstimateRateTypePtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadEstimateRateTypeOutput) ToWorkloadEstimateRateTypePtrOutputWithContext(ctx context.Context) WorkloadEstimateRateTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadEstimateRateType) *WorkloadEstimateRateType {
+		return &v
+	}).(WorkloadEstimateRateTypePtrOutput)
+}
+
+func (o WorkloadEstimateRateTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o WorkloadEstimateRateTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WorkloadEstimateRateType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o WorkloadEstimateRateTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadEstimateRateTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WorkloadEstimateRateType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type WorkloadEstimateRateTypePtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadEstimateRateTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadEstimateRateType)(nil)).Elem()
+}
+
+func (o WorkloadEstimateRateTypePtrOutput) ToWorkloadEstimateRateTypePtrOutput() WorkloadEstimateRateTypePtrOutput {
+	return o
+}
+
+func (o WorkloadEstimateRateTypePtrOutput) ToWorkloadEstimateRateTypePtrOutputWithContext(ctx context.Context) WorkloadEstimateRateTypePtrOutput {
+	return o
+}
+
+func (o WorkloadEstimateRateTypePtrOutput) Elem() WorkloadEstimateRateTypeOutput {
+	return o.ApplyT(func(v *WorkloadEstimateRateType) WorkloadEstimateRateType {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadEstimateRateType
+		return ret
+	}).(WorkloadEstimateRateTypeOutput)
+}
+
+func (o WorkloadEstimateRateTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadEstimateRateTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *WorkloadEstimateRateType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// WorkloadEstimateRateTypeInput is an input type that accepts values of the WorkloadEstimateRateType enum
+// A concrete instance of `WorkloadEstimateRateTypeInput` can be one of the following:
+//
+//	WorkloadEstimateRateTypeBeforeDiscounts
+//	WorkloadEstimateRateTypeAfterDiscounts
+//	WorkloadEstimateRateTypeAfterDiscountsAndCommitments
+type WorkloadEstimateRateTypeInput interface {
+	pulumi.Input
+
+	ToWorkloadEstimateRateTypeOutput() WorkloadEstimateRateTypeOutput
+	ToWorkloadEstimateRateTypeOutputWithContext(context.Context) WorkloadEstimateRateTypeOutput
+}
+
+var workloadEstimateRateTypePtrType = reflect.TypeOf((**WorkloadEstimateRateType)(nil)).Elem()
+
+type WorkloadEstimateRateTypePtrInput interface {
+	pulumi.Input
+
+	ToWorkloadEstimateRateTypePtrOutput() WorkloadEstimateRateTypePtrOutput
+	ToWorkloadEstimateRateTypePtrOutputWithContext(context.Context) WorkloadEstimateRateTypePtrOutput
+}
+
+type workloadEstimateRateTypePtr string
+
+func WorkloadEstimateRateTypePtr(v string) WorkloadEstimateRateTypePtrInput {
+	return (*workloadEstimateRateTypePtr)(&v)
+}
+
+func (*workloadEstimateRateTypePtr) ElementType() reflect.Type {
+	return workloadEstimateRateTypePtrType
+}
+
+func (in *workloadEstimateRateTypePtr) ToWorkloadEstimateRateTypePtrOutput() WorkloadEstimateRateTypePtrOutput {
+	return pulumi.ToOutput(in).(WorkloadEstimateRateTypePtrOutput)
+}
+
+func (in *workloadEstimateRateTypePtr) ToWorkloadEstimateRateTypePtrOutputWithContext(ctx context.Context) WorkloadEstimateRateTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(WorkloadEstimateRateTypePtrOutput)
+}
+
+type WorkloadEstimateStatus string
+
+const (
+	WorkloadEstimateStatusUpdating     = WorkloadEstimateStatus("UPDATING")
+	WorkloadEstimateStatusValid        = WorkloadEstimateStatus("VALID")
+	WorkloadEstimateStatusInvalid      = WorkloadEstimateStatus("INVALID")
+	WorkloadEstimateStatusActionNeeded = WorkloadEstimateStatus("ACTION_NEEDED")
+)
+
+type WorkloadEstimateStatusOutput struct{ *pulumi.OutputState }
+
+func (WorkloadEstimateStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadEstimateStatus)(nil)).Elem()
+}
+
+func (o WorkloadEstimateStatusOutput) ToWorkloadEstimateStatusOutput() WorkloadEstimateStatusOutput {
+	return o
+}
+
+func (o WorkloadEstimateStatusOutput) ToWorkloadEstimateStatusOutputWithContext(ctx context.Context) WorkloadEstimateStatusOutput {
+	return o
+}
+
+func (o WorkloadEstimateStatusOutput) ToWorkloadEstimateStatusPtrOutput() WorkloadEstimateStatusPtrOutput {
+	return o.ToWorkloadEstimateStatusPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadEstimateStatusOutput) ToWorkloadEstimateStatusPtrOutputWithContext(ctx context.Context) WorkloadEstimateStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadEstimateStatus) *WorkloadEstimateStatus {
+		return &v
+	}).(WorkloadEstimateStatusPtrOutput)
+}
+
+func (o WorkloadEstimateStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o WorkloadEstimateStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WorkloadEstimateStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o WorkloadEstimateStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadEstimateStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e WorkloadEstimateStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type WorkloadEstimateStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadEstimateStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadEstimateStatus)(nil)).Elem()
+}
+
+func (o WorkloadEstimateStatusPtrOutput) ToWorkloadEstimateStatusPtrOutput() WorkloadEstimateStatusPtrOutput {
+	return o
+}
+
+func (o WorkloadEstimateStatusPtrOutput) ToWorkloadEstimateStatusPtrOutputWithContext(ctx context.Context) WorkloadEstimateStatusPtrOutput {
+	return o
+}
+
+func (o WorkloadEstimateStatusPtrOutput) Elem() WorkloadEstimateStatusOutput {
+	return o.ApplyT(func(v *WorkloadEstimateStatus) WorkloadEstimateStatus {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadEstimateStatus
+		return ret
+	}).(WorkloadEstimateStatusOutput)
+}
+
+func (o WorkloadEstimateStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadEstimateStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *WorkloadEstimateStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*BillScenarioGroupSharingPreferenceInput)(nil)).Elem(), BillScenarioGroupSharingPreference("OPEN"))
 	pulumi.RegisterInputType(reflect.TypeOf((*BillScenarioGroupSharingPreferencePtrInput)(nil)).Elem(), BillScenarioGroupSharingPreference("OPEN"))
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadEstimateRateTypeInput)(nil)).Elem(), WorkloadEstimateRateType("BEFORE_DISCOUNTS"))
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadEstimateRateTypePtrInput)(nil)).Elem(), WorkloadEstimateRateType("BEFORE_DISCOUNTS"))
+	pulumi.RegisterOutputType(BillEstimateGroupSharingPreferenceOutput{})
+	pulumi.RegisterOutputType(BillEstimateGroupSharingPreferencePtrOutput{})
+	pulumi.RegisterOutputType(BillEstimateStatusOutput{})
+	pulumi.RegisterOutputType(BillEstimateStatusPtrOutput{})
 	pulumi.RegisterOutputType(BillScenarioGroupSharingPreferenceOutput{})
 	pulumi.RegisterOutputType(BillScenarioGroupSharingPreferencePtrOutput{})
 	pulumi.RegisterOutputType(BillScenarioStatusOutput{})
 	pulumi.RegisterOutputType(BillScenarioStatusPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadEstimateCurrencyCodeOutput{})
+	pulumi.RegisterOutputType(WorkloadEstimateCurrencyCodePtrOutput{})
+	pulumi.RegisterOutputType(WorkloadEstimateRateTypeOutput{})
+	pulumi.RegisterOutputType(WorkloadEstimateRateTypePtrOutput{})
+	pulumi.RegisterOutputType(WorkloadEstimateStatusOutput{})
+	pulumi.RegisterOutputType(WorkloadEstimateStatusPtrOutput{})
 }

@@ -17,6 +17,10 @@ from . import outputs
 from ._enums import *
 
 __all__ = [
+    'EndpointProperties',
+    'ExpressConfigurationConfigParameter',
+    'LoggingConfigurationProperties',
+    'LoggingConfigurationPropertiesS3TablePublishStatusProperties',
     'Namespace',
     'NamespaceSnapshotCopyConfiguration',
     'Snapshot',
@@ -27,6 +31,290 @@ __all__ = [
     'WorkgroupPerformanceTarget',
     'WorkgroupVpcEndpoint',
 ]
+
+@pulumi.output_type
+class EndpointProperties(dict):
+    """
+    The endpoint used to connect to Amazon Redshift Serverless with express configuration. The port is always 5439. Not returned in AWS Regions where the endpoint is not yet available.
+    """
+    def __init__(__self__, *,
+                 address: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.int] = None):
+        """
+        The endpoint used to connect to Amazon Redshift Serverless with express configuration. The port is always 5439. Not returned in AWS Regions where the endpoint is not yet available.
+
+        :param _builtins.str address: The DNS address of the endpoint.
+        :param _builtins.int port: The port that Amazon Redshift Serverless listens on. The value is always 5439.
+        """
+        if address is not None:
+            pulumi.set(__self__, "address", address)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+
+    @_builtins.property
+    @pulumi.getter
+    def address(self) -> Optional[_builtins.str]:
+        """
+        The DNS address of the endpoint.
+        """
+        return pulumi.get(self, "address")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.int]:
+        """
+        The port that Amazon Redshift Serverless listens on. The value is always 5439.
+        """
+        return pulumi.get(self, "port")
+
+
+@pulumi.output_type
+class ExpressConfigurationConfigParameter(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "parameterKey":
+            suggest = "parameter_key"
+        elif key == "parameterValue":
+            suggest = "parameter_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ExpressConfigurationConfigParameter. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ExpressConfigurationConfigParameter.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ExpressConfigurationConfigParameter.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 parameter_key: Optional[_builtins.str] = None,
+                 parameter_value: Optional[_builtins.str] = None):
+        if parameter_key is not None:
+            pulumi.set(__self__, "parameter_key", parameter_key)
+        if parameter_value is not None:
+            pulumi.set(__self__, "parameter_value", parameter_value)
+
+    @_builtins.property
+    @pulumi.getter(name="parameterKey")
+    def parameter_key(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "parameter_key")
+
+    @_builtins.property
+    @pulumi.getter(name="parameterValue")
+    def parameter_value(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "parameter_value")
+
+
+@pulumi.output_type
+class LoggingConfigurationProperties(dict):
+    """
+    The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "logDestinationType":
+            suggest = "log_destination_type"
+        elif key == "logExports":
+            suggest = "log_exports"
+        elif key == "s3TableAction":
+            suggest = "s3_table_action"
+        elif key == "s3TableGranularity":
+            suggest = "s3_table_granularity"
+        elif key == "s3TableKmsKeyId":
+            suggest = "s3_table_kms_key_id"
+        elif key == "s3TableNames":
+            suggest = "s3_table_names"
+        elif key == "s3TablePublishStatus":
+            suggest = "s3_table_publish_status"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LoggingConfigurationProperties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LoggingConfigurationProperties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LoggingConfigurationProperties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 log_destination_type: Optional['ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType'] = None,
+                 log_exports: Optional[Sequence['ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem']] = None,
+                 s3_table_action: Optional['ExpressConfigurationLoggingConfigurationPropertiesS3TableAction'] = None,
+                 s3_table_granularity: Optional['ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity'] = None,
+                 s3_table_kms_key_id: Optional[_builtins.str] = None,
+                 s3_table_names: Optional[Sequence[_builtins.str]] = None,
+                 s3_table_publish_status: Optional['outputs.LoggingConfigurationPropertiesS3TablePublishStatusProperties'] = None):
+        """
+        The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
+
+        :param 'ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType' log_destination_type: The destination type for log publishing.
+        :param Sequence['ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem'] log_exports: The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+        :param 'ExpressConfigurationLoggingConfigurationPropertiesS3TableAction' s3_table_action: Whether to enable or disable S3 Tables log publishing.
+        :param 'ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity' s3_table_granularity: The scope for S3 Tables publishing.
+        :param _builtins.str s3_table_kms_key_id: The KMS key used to encrypt the published S3 Tables.
+        :param Sequence[_builtins.str] s3_table_names: The system tables (or "all") to publish to S3 Tables.
+        :param 'LoggingConfigurationPropertiesS3TablePublishStatusProperties' s3_table_publish_status: The current state of S3 Tables log publishing.
+        """
+        if log_destination_type is not None:
+            pulumi.set(__self__, "log_destination_type", log_destination_type)
+        if log_exports is not None:
+            pulumi.set(__self__, "log_exports", log_exports)
+        if s3_table_action is not None:
+            pulumi.set(__self__, "s3_table_action", s3_table_action)
+        if s3_table_granularity is not None:
+            pulumi.set(__self__, "s3_table_granularity", s3_table_granularity)
+        if s3_table_kms_key_id is not None:
+            pulumi.set(__self__, "s3_table_kms_key_id", s3_table_kms_key_id)
+        if s3_table_names is not None:
+            pulumi.set(__self__, "s3_table_names", s3_table_names)
+        if s3_table_publish_status is not None:
+            pulumi.set(__self__, "s3_table_publish_status", s3_table_publish_status)
+
+    @_builtins.property
+    @pulumi.getter(name="logDestinationType")
+    def log_destination_type(self) -> Optional['ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType']:
+        """
+        The destination type for log publishing.
+        """
+        return pulumi.get(self, "log_destination_type")
+
+    @_builtins.property
+    @pulumi.getter(name="logExports")
+    def log_exports(self) -> Optional[Sequence['ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem']]:
+        """
+        The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+        """
+        return pulumi.get(self, "log_exports")
+
+    @_builtins.property
+    @pulumi.getter(name="s3TableAction")
+    def s3_table_action(self) -> Optional['ExpressConfigurationLoggingConfigurationPropertiesS3TableAction']:
+        """
+        Whether to enable or disable S3 Tables log publishing.
+        """
+        return pulumi.get(self, "s3_table_action")
+
+    @_builtins.property
+    @pulumi.getter(name="s3TableGranularity")
+    def s3_table_granularity(self) -> Optional['ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity']:
+        """
+        The scope for S3 Tables publishing.
+        """
+        return pulumi.get(self, "s3_table_granularity")
+
+    @_builtins.property
+    @pulumi.getter(name="s3TableKmsKeyId")
+    def s3_table_kms_key_id(self) -> Optional[_builtins.str]:
+        """
+        The KMS key used to encrypt the published S3 Tables.
+        """
+        return pulumi.get(self, "s3_table_kms_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="s3TableNames")
+    def s3_table_names(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The system tables (or "all") to publish to S3 Tables.
+        """
+        return pulumi.get(self, "s3_table_names")
+
+    @_builtins.property
+    @pulumi.getter(name="s3TablePublishStatus")
+    def s3_table_publish_status(self) -> Optional['outputs.LoggingConfigurationPropertiesS3TablePublishStatusProperties']:
+        """
+        The current state of S3 Tables log publishing.
+        """
+        return pulumi.get(self, "s3_table_publish_status")
+
+
+@pulumi.output_type
+class LoggingConfigurationPropertiesS3TablePublishStatusProperties(dict):
+    """
+    The current state of S3 Tables log publishing.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "enabledAll":
+            suggest = "enabled_all"
+        elif key == "lastIngestionTimes":
+            suggest = "last_ingestion_times"
+        elif key == "s3TableNamespace":
+            suggest = "s3_table_namespace"
+        elif key == "s3Tables":
+            suggest = "s3_tables"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in LoggingConfigurationPropertiesS3TablePublishStatusProperties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        LoggingConfigurationPropertiesS3TablePublishStatusProperties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        LoggingConfigurationPropertiesS3TablePublishStatusProperties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled_all: Optional[_builtins.bool] = None,
+                 last_ingestion_times: Optional[Mapping[str, _builtins.str]] = None,
+                 s3_table_namespace: Optional[_builtins.str] = None,
+                 s3_tables: Optional[Sequence[_builtins.str]] = None):
+        """
+        The current state of S3 Tables log publishing.
+
+        :param _builtins.bool enabled_all: True when enrolled in every current and future system table rather than an explicit list.
+        :param Mapping[str, _builtins.str] last_ingestion_times: Map of system table name to the last ingestion time (ISO-8601).
+        :param _builtins.str s3_table_namespace: The identifier of the namespace in the S3 table bucket that holds the published tables.
+        :param Sequence[_builtins.str] s3_tables: The system tables currently being published.
+        """
+        if enabled_all is not None:
+            pulumi.set(__self__, "enabled_all", enabled_all)
+        if last_ingestion_times is not None:
+            pulumi.set(__self__, "last_ingestion_times", last_ingestion_times)
+        if s3_table_namespace is not None:
+            pulumi.set(__self__, "s3_table_namespace", s3_table_namespace)
+        if s3_tables is not None:
+            pulumi.set(__self__, "s3_tables", s3_tables)
+
+    @_builtins.property
+    @pulumi.getter(name="enabledAll")
+    def enabled_all(self) -> Optional[_builtins.bool]:
+        """
+        True when enrolled in every current and future system table rather than an explicit list.
+        """
+        return pulumi.get(self, "enabled_all")
+
+    @_builtins.property
+    @pulumi.getter(name="lastIngestionTimes")
+    def last_ingestion_times(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        Map of system table name to the last ingestion time (ISO-8601).
+        """
+        return pulumi.get(self, "last_ingestion_times")
+
+    @_builtins.property
+    @pulumi.getter(name="s3TableNamespace")
+    def s3_table_namespace(self) -> Optional[_builtins.str]:
+        """
+        The identifier of the namespace in the S3 table bucket that holds the published tables.
+        """
+        return pulumi.get(self, "s3_table_namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="s3Tables")
+    def s3_tables(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The system tables currently being published.
+        """
+        return pulumi.get(self, "s3_tables")
+
 
 @pulumi.output_type
 class Namespace(dict):

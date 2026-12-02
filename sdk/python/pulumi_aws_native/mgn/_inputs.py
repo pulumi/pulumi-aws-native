@@ -28,6 +28,8 @@ __all__ = [
     'LaunchConfigurationTemplateSsmDocumentArgsDict',
     'LaunchConfigurationTemplateSsmExternalParameterArgs',
     'LaunchConfigurationTemplateSsmExternalParameterArgsDict',
+    'NetworkMigrationDefinitionCidrMappingArgs',
+    'NetworkMigrationDefinitionCidrMappingArgsDict',
     'NetworkMigrationDefinitionSourceConfigurationArgs',
     'NetworkMigrationDefinitionSourceConfigurationArgsDict',
     'NetworkMigrationDefinitionSourceS3ConfigurationArgs',
@@ -501,6 +503,58 @@ class LaunchConfigurationTemplateSsmExternalParameterArgs:
     @dynamic_path.setter
     def dynamic_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "dynamic_path", value)
+
+
+class NetworkMigrationDefinitionCidrMappingArgsDict(TypedDict):
+    """
+    Maps a source CIDR range to the corresponding target CIDR range to use in the target network.
+    """
+    original_cidr: pulumi.Input[_builtins.str]
+    """
+    The original CIDR range in the source network.
+    """
+    updated_cidr: pulumi.Input[_builtins.str]
+    """
+    The updated CIDR range to use in the target network.
+    """
+
+@pulumi.input_type
+class NetworkMigrationDefinitionCidrMappingArgs:
+    def __init__(__self__, *,
+                 original_cidr: pulumi.Input[_builtins.str],
+                 updated_cidr: pulumi.Input[_builtins.str]):
+        """
+        Maps a source CIDR range to the corresponding target CIDR range to use in the target network.
+
+        :param pulumi.Input[_builtins.str] original_cidr: The original CIDR range in the source network.
+        :param pulumi.Input[_builtins.str] updated_cidr: The updated CIDR range to use in the target network.
+        """
+        pulumi.set(__self__, "original_cidr", original_cidr)
+        pulumi.set(__self__, "updated_cidr", updated_cidr)
+
+    @_builtins.property
+    @pulumi.getter(name="originalCidr")
+    def original_cidr(self) -> pulumi.Input[_builtins.str]:
+        """
+        The original CIDR range in the source network.
+        """
+        return pulumi.get(self, "original_cidr")
+
+    @original_cidr.setter
+    def original_cidr(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "original_cidr", value)
+
+    @_builtins.property
+    @pulumi.getter(name="updatedCidr")
+    def updated_cidr(self) -> pulumi.Input[_builtins.str]:
+        """
+        The updated CIDR range to use in the target network.
+        """
+        return pulumi.get(self, "updated_cidr")
+
+    @updated_cidr.setter
+    def updated_cidr(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "updated_cidr", value)
 
 
 class NetworkMigrationDefinitionSourceConfigurationArgsDict(TypedDict):
