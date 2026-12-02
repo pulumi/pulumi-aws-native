@@ -28,6 +28,7 @@ __all__ = [
     'DomainForOrganizationStatus',
     'DomainIdentityProvidersItem',
     'DomainStatus',
+    'ExperimentType',
     'InsightRuleRuleState',
     'IntegrationStatus',
     'IntegrationType',
@@ -230,6 +231,14 @@ class DomainStatus(_builtins.str, Enum):
     Current status of the domain.
     """
     ACTIVE = "ACTIVE"
+
+
+@pulumi.type_token("aws-native:cloudwatch:ExperimentType")
+class ExperimentType(_builtins.str, Enum):
+    """
+    The type of the experiment, which determines what its runs test the target against. Cannot be changed after the experiment is created.
+    """
+    DATASET = "DATASET"
 
 
 @pulumi.type_token("aws-native:cloudwatch:InsightRuleRuleState")

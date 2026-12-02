@@ -5,6 +5,16 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { ExpressConfigurationArgs } from "./expressConfiguration";
+export type ExpressConfiguration = import("./expressConfiguration").ExpressConfiguration;
+export const ExpressConfiguration: typeof import("./expressConfiguration").ExpressConfiguration = null as any;
+utilities.lazyLoad(exports, ["ExpressConfiguration"], () => require("./expressConfiguration"));
+
+export { GetExpressConfigurationArgs, GetExpressConfigurationResult, GetExpressConfigurationOutputArgs } from "./getExpressConfiguration";
+export const getExpressConfiguration: typeof import("./getExpressConfiguration").getExpressConfiguration = null as any;
+export const getExpressConfigurationOutput: typeof import("./getExpressConfiguration").getExpressConfigurationOutput = null as any;
+utilities.lazyLoad(exports, ["getExpressConfiguration","getExpressConfigurationOutput"], () => require("./getExpressConfiguration"));
+
 export { GetNamespaceArgs, GetNamespaceResult, GetNamespaceOutputArgs } from "./getNamespace";
 export const getNamespace: typeof import("./getNamespace").getNamespace = null as any;
 export const getNamespaceOutput: typeof import("./getNamespace").getNamespaceOutput = null as any;
@@ -43,6 +53,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "aws-native:redshiftserverless:ExpressConfiguration":
+                return new ExpressConfiguration(name, <any>undefined, { urn })
             case "aws-native:redshiftserverless:Namespace":
                 return new Namespace(name, <any>undefined, { urn })
             case "aws-native:redshiftserverless:Snapshot":

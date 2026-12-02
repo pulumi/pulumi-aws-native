@@ -2,6 +2,44 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType = {
+    S3table: "s3table",
+    Cloudwatch: "cloudwatch",
+} as const;
+
+/**
+ * The destination type for log publishing.
+ */
+export type ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType = (typeof ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType)[keyof typeof ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType];
+
+export const ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem = {
+    Useractivitylog: "useractivitylog",
+    Userlog: "userlog",
+    Connectionlog: "connectionlog",
+} as const;
+
+export type ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem = (typeof ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem)[keyof typeof ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem];
+
+export const ExpressConfigurationLoggingConfigurationPropertiesS3TableAction = {
+    Enable: "Enable",
+    Disable: "Disable",
+} as const;
+
+/**
+ * Whether to enable or disable S3 Tables log publishing.
+ */
+export type ExpressConfigurationLoggingConfigurationPropertiesS3TableAction = (typeof ExpressConfigurationLoggingConfigurationPropertiesS3TableAction)[keyof typeof ExpressConfigurationLoggingConfigurationPropertiesS3TableAction];
+
+export const ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity = {
+    Workgroup: "workgroup",
+    Account: "account",
+} as const;
+
+/**
+ * The scope for S3 Tables publishing.
+ */
+export type ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity = (typeof ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity)[keyof typeof ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity];
+
 export const NamespaceLogExport = {
     Useractivitylog: "useractivitylog",
     Userlog: "userlog",

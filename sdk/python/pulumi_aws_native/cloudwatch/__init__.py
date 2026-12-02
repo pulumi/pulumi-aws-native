@@ -17,6 +17,7 @@ from .dashboard import *
 from .domain import *
 from .domain_access_grant_for_organization import *
 from .domain_for_organization import *
+from .experiment import *
 from .get_access_grant import *
 from .get_access_profile import *
 from .get_alarm import *
@@ -27,6 +28,7 @@ from .get_dashboard import *
 from .get_domain import *
 from .get_domain_access_grant_for_organization import *
 from .get_domain_for_organization import *
+from .get_experiment import *
 from .get_insight_rule import *
 from .get_integration import *
 from .get_log_alarm import *

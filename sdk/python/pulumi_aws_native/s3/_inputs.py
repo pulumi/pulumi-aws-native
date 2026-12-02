@@ -235,11 +235,11 @@ __all__ = [
 class AccessGrantGranteeArgsDict(TypedDict):
     grantee_identifier: pulumi.Input[_builtins.str]
     """
-    The unique identifier of the Grantee
+    The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
     """
     grantee_type: pulumi.Input['AccessGrantGranteeGranteeType']
     """
-    Configures the transfer acceleration state for an Amazon S3 bucket.
+    The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
     """
 
 @pulumi.input_type
@@ -248,8 +248,8 @@ class AccessGrantGranteeArgs:
                  grantee_identifier: pulumi.Input[_builtins.str],
                  grantee_type: pulumi.Input['AccessGrantGranteeGranteeType']):
         """
-        :param pulumi.Input[_builtins.str] grantee_identifier: The unique identifier of the Grantee
-        :param pulumi.Input['AccessGrantGranteeGranteeType'] grantee_type: Configures the transfer acceleration state for an Amazon S3 bucket.
+        :param pulumi.Input[_builtins.str] grantee_identifier: The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
+        :param pulumi.Input['AccessGrantGranteeGranteeType'] grantee_type: The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
         """
         pulumi.set(__self__, "grantee_identifier", grantee_identifier)
         pulumi.set(__self__, "grantee_type", grantee_type)
@@ -258,7 +258,7 @@ class AccessGrantGranteeArgs:
     @pulumi.getter(name="granteeIdentifier")
     def grantee_identifier(self) -> pulumi.Input[_builtins.str]:
         """
-        The unique identifier of the Grantee
+        The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
         """
         return pulumi.get(self, "grantee_identifier")
 
@@ -270,7 +270,7 @@ class AccessGrantGranteeArgs:
     @pulumi.getter(name="granteeType")
     def grantee_type(self) -> pulumi.Input['AccessGrantGranteeGranteeType']:
         """
-        Configures the transfer acceleration state for an Amazon S3 bucket.
+        The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
         """
         return pulumi.get(self, "grantee_type")
 

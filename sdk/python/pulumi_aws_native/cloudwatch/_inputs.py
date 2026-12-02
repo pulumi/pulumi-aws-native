@@ -92,6 +92,20 @@ __all__ = [
     'DomainIdentityCenterConfigurationArgsDict',
     'DomainIdentityProviderConfigurationArgs',
     'DomainIdentityProviderConfigurationArgsDict',
+    'ExperimentAgentCoreRuntimeDefinitionArgs',
+    'ExperimentAgentCoreRuntimeDefinitionArgsDict',
+    'ExperimentConfigArgs',
+    'ExperimentConfigArgsDict',
+    'ExperimentCustomDefinitionArgs',
+    'ExperimentCustomDefinitionArgsDict',
+    'ExperimentDatasetExperimentConfigArgs',
+    'ExperimentDatasetExperimentConfigArgsDict',
+    'ExperimentHttpsEndpointDefinitionArgs',
+    'ExperimentHttpsEndpointDefinitionArgsDict',
+    'ExperimentTargetArgs',
+    'ExperimentTargetArgsDict',
+    'ExperimentTargetDefinitionArgs',
+    'ExperimentTargetDefinitionArgsDict',
     'IntegrationCredentialArgs',
     'IntegrationCredentialArgsDict',
     'IntegrationCredentialApiKeyCredentialPropertiesArgs',
@@ -2460,6 +2474,347 @@ class DomainIdentityProviderConfigurationArgs:
     @identity_center_configuration.setter
     def identity_center_configuration(self, value: pulumi.Input[Optional['DomainIdentityCenterConfigurationArgs']]):
         pulumi.set(self, "identity_center_configuration", value)
+
+
+class ExperimentAgentCoreRuntimeDefinitionArgsDict(TypedDict):
+    """
+    An AgentCore Runtime target. Each run specifies one of its endpoints.
+    """
+    runtime_arn: pulumi.Input[_builtins.str]
+    """
+    The ARN of the AgentCore Runtime.
+    """
+
+@pulumi.input_type
+class ExperimentAgentCoreRuntimeDefinitionArgs:
+    def __init__(__self__, *,
+                 runtime_arn: pulumi.Input[_builtins.str]):
+        """
+        An AgentCore Runtime target. Each run specifies one of its endpoints.
+
+        :param pulumi.Input[_builtins.str] runtime_arn: The ARN of the AgentCore Runtime.
+        """
+        pulumi.set(__self__, "runtime_arn", runtime_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeArn")
+    def runtime_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ARN of the AgentCore Runtime.
+        """
+        return pulumi.get(self, "runtime_arn")
+
+    @runtime_arn.setter
+    def runtime_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "runtime_arn", value)
+
+
+class ExperimentConfigArgsDict(TypedDict):
+    """
+    The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+    """
+    dataset: pulumi.Input['ExperimentDatasetExperimentConfigArgsDict']
+
+@pulumi.input_type
+class ExperimentConfigArgs:
+    def __init__(__self__, *,
+                 dataset: pulumi.Input['ExperimentDatasetExperimentConfigArgs']):
+        """
+        The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+        """
+        pulumi.set(__self__, "dataset", dataset)
+
+    @_builtins.property
+    @pulumi.getter
+    def dataset(self) -> pulumi.Input['ExperimentDatasetExperimentConfigArgs']:
+        return pulumi.get(self, "dataset")
+
+    @dataset.setter
+    def dataset(self, value: pulumi.Input['ExperimentDatasetExperimentConfigArgs']):
+        pulumi.set(self, "dataset", value)
+
+
+class ExperimentCustomDefinitionArgsDict(TypedDict):
+    """
+    Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+    """
+    pass
+
+@pulumi.input_type
+class ExperimentCustomDefinitionArgs:
+    def __init__(__self__):
+        """
+        Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+        """
+        pass
+
+
+class ExperimentDatasetExperimentConfigArgsDict(TypedDict):
+    """
+    Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+    """
+    execution_role_arn: pulumi.Input[_builtins.str]
+    """
+    The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+    """
+    results_log_group: pulumi.Input[_builtins.str]
+    """
+    The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+    """
+    collect_trace_stats: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+    """
+    trace_log_groups: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The log groups that contain the target's spans, if they are not in aws/spans.
+    """
+
+@pulumi.input_type
+class ExperimentDatasetExperimentConfigArgs:
+    def __init__(__self__, *,
+                 execution_role_arn: pulumi.Input[_builtins.str],
+                 results_log_group: pulumi.Input[_builtins.str],
+                 collect_trace_stats: pulumi.Input[Optional[_builtins.bool]] = None,
+                 trace_log_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+
+        :param pulumi.Input[_builtins.str] execution_role_arn: The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+        :param pulumi.Input[_builtins.str] results_log_group: The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+        :param pulumi.Input[_builtins.bool] collect_trace_stats: Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] trace_log_groups: The log groups that contain the target's spans, if they are not in aws/spans.
+        """
+        pulumi.set(__self__, "execution_role_arn", execution_role_arn)
+        pulumi.set(__self__, "results_log_group", results_log_group)
+        if collect_trace_stats is not None:
+            pulumi.set(__self__, "collect_trace_stats", collect_trace_stats)
+        if trace_log_groups is not None:
+            pulumi.set(__self__, "trace_log_groups", trace_log_groups)
+
+    @_builtins.property
+    @pulumi.getter(name="executionRoleArn")
+    def execution_role_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+        """
+        return pulumi.get(self, "execution_role_arn")
+
+    @execution_role_arn.setter
+    def execution_role_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "execution_role_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resultsLogGroup")
+    def results_log_group(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+        """
+        return pulumi.get(self, "results_log_group")
+
+    @results_log_group.setter
+    def results_log_group(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "results_log_group", value)
+
+    @_builtins.property
+    @pulumi.getter(name="collectTraceStats")
+    def collect_trace_stats(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+        """
+        return pulumi.get(self, "collect_trace_stats")
+
+    @collect_trace_stats.setter
+    def collect_trace_stats(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "collect_trace_stats", value)
+
+    @_builtins.property
+    @pulumi.getter(name="traceLogGroups")
+    def trace_log_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The log groups that contain the target's spans, if they are not in aws/spans.
+        """
+        return pulumi.get(self, "trace_log_groups")
+
+    @trace_log_groups.setter
+    def trace_log_groups(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "trace_log_groups", value)
+
+
+class ExperimentHttpsEndpointDefinitionArgsDict(TypedDict):
+    """
+    A service target reached over HTTPS.
+    """
+    base_url: pulumi.Input[_builtins.str]
+    """
+    The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+    """
+
+@pulumi.input_type
+class ExperimentHttpsEndpointDefinitionArgs:
+    def __init__(__self__, *,
+                 base_url: pulumi.Input[_builtins.str]):
+        """
+        A service target reached over HTTPS.
+
+        :param pulumi.Input[_builtins.str] base_url: The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+        """
+        pulumi.set(__self__, "base_url", base_url)
+
+    @_builtins.property
+    @pulumi.getter(name="baseUrl")
+    def base_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+        """
+        return pulumi.get(self, "base_url")
+
+    @base_url.setter
+    def base_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "base_url", value)
+
+
+class ExperimentTargetArgsDict(TypedDict):
+    """
+    The target that an experiment tests. Each run specifies the version of the target it tests.
+    """
+    definition: pulumi.Input['ExperimentTargetDefinitionArgsDict']
+    """
+    The kind of target and its identity. Cannot be changed after the experiment is created.
+    """
+    environment: pulumi.Input[_builtins.str]
+    """
+    The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+    """
+    service_name: pulumi.Input[_builtins.str]
+    """
+    The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+    """
+    name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A display name for the target.
+    """
+
+@pulumi.input_type
+class ExperimentTargetArgs:
+    def __init__(__self__, *,
+                 definition: pulumi.Input['ExperimentTargetDefinitionArgs'],
+                 environment: pulumi.Input[_builtins.str],
+                 service_name: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        The target that an experiment tests. Each run specifies the version of the target it tests.
+
+        :param pulumi.Input['ExperimentTargetDefinitionArgs'] definition: The kind of target and its identity. Cannot be changed after the experiment is created.
+        :param pulumi.Input[_builtins.str] environment: The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+        :param pulumi.Input[_builtins.str] service_name: The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+        :param pulumi.Input[_builtins.str] name: A display name for the target.
+        """
+        pulumi.set(__self__, "definition", definition)
+        pulumi.set(__self__, "environment", environment)
+        pulumi.set(__self__, "service_name", service_name)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def definition(self) -> pulumi.Input['ExperimentTargetDefinitionArgs']:
+        """
+        The kind of target and its identity. Cannot be changed after the experiment is created.
+        """
+        return pulumi.get(self, "definition")
+
+    @definition.setter
+    def definition(self, value: pulumi.Input['ExperimentTargetDefinitionArgs']):
+        pulumi.set(self, "definition", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def environment(self) -> pulumi.Input[_builtins.str]:
+        """
+        The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+        """
+        return pulumi.get(self, "environment")
+
+    @environment.setter
+    def environment(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "environment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceName")
+    def service_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+        """
+        return pulumi.get(self, "service_name")
+
+    @service_name.setter
+    def service_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "service_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A display name for the target.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "name", value)
+
+
+class ExperimentTargetDefinitionArgsDict(TypedDict):
+    """
+    The kind of target, with its identity. Set exactly one member.
+    """
+    agent_core_runtime: NotRequired[pulumi.Input[Optional['ExperimentAgentCoreRuntimeDefinitionArgsDict']]]
+    custom: NotRequired[pulumi.Input[Optional['ExperimentCustomDefinitionArgsDict']]]
+    https_endpoint: NotRequired[pulumi.Input[Optional['ExperimentHttpsEndpointDefinitionArgsDict']]]
+
+@pulumi.input_type
+class ExperimentTargetDefinitionArgs:
+    def __init__(__self__, *,
+                 agent_core_runtime: pulumi.Input[Optional['ExperimentAgentCoreRuntimeDefinitionArgs']] = None,
+                 custom: pulumi.Input[Optional['ExperimentCustomDefinitionArgs']] = None,
+                 https_endpoint: pulumi.Input[Optional['ExperimentHttpsEndpointDefinitionArgs']] = None):
+        """
+        The kind of target, with its identity. Set exactly one member.
+        """
+        if agent_core_runtime is not None:
+            pulumi.set(__self__, "agent_core_runtime", agent_core_runtime)
+        if custom is not None:
+            pulumi.set(__self__, "custom", custom)
+        if https_endpoint is not None:
+            pulumi.set(__self__, "https_endpoint", https_endpoint)
+
+    @_builtins.property
+    @pulumi.getter(name="agentCoreRuntime")
+    def agent_core_runtime(self) -> pulumi.Input[Optional['ExperimentAgentCoreRuntimeDefinitionArgs']]:
+        return pulumi.get(self, "agent_core_runtime")
+
+    @agent_core_runtime.setter
+    def agent_core_runtime(self, value: pulumi.Input[Optional['ExperimentAgentCoreRuntimeDefinitionArgs']]):
+        pulumi.set(self, "agent_core_runtime", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def custom(self) -> pulumi.Input[Optional['ExperimentCustomDefinitionArgs']]:
+        return pulumi.get(self, "custom")
+
+    @custom.setter
+    def custom(self, value: pulumi.Input[Optional['ExperimentCustomDefinitionArgs']]):
+        pulumi.set(self, "custom", value)
+
+    @_builtins.property
+    @pulumi.getter(name="httpsEndpoint")
+    def https_endpoint(self) -> pulumi.Input[Optional['ExperimentHttpsEndpointDefinitionArgs']]:
+        return pulumi.get(self, "https_endpoint")
+
+    @https_endpoint.setter
+    def https_endpoint(self, value: pulumi.Input[Optional['ExperimentHttpsEndpointDefinitionArgs']]):
+        pulumi.set(self, "https_endpoint", value)
 
 
 class IntegrationCredentialArgsDict(TypedDict):

@@ -7,6 +7,127 @@ using Pulumi;
 
 namespace Pulumi.AwsNative.S3Tables
 {
+    [EnumType]
+    public readonly struct StorageLensAdvancedMetricsCategoriesItem : IEquatable<StorageLensAdvancedMetricsCategoriesItem>
+    {
+        private readonly string _value;
+
+        private StorageLensAdvancedMetricsCategoriesItem(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static StorageLensAdvancedMetricsCategoriesItem ActivityMetrics { get; } = new StorageLensAdvancedMetricsCategoriesItem("ActivityMetrics");
+        public static StorageLensAdvancedMetricsCategoriesItem MaintenanceMetrics { get; } = new StorageLensAdvancedMetricsCategoriesItem("MaintenanceMetrics");
+        public static StorageLensAdvancedMetricsCategoriesItem StorageMetrics { get; } = new StorageLensAdvancedMetricsCategoriesItem("StorageMetrics");
+
+        public static bool operator ==(StorageLensAdvancedMetricsCategoriesItem left, StorageLensAdvancedMetricsCategoriesItem right) => left.Equals(right);
+        public static bool operator !=(StorageLensAdvancedMetricsCategoriesItem left, StorageLensAdvancedMetricsCategoriesItem right) => !left.Equals(right);
+
+        public static explicit operator string(StorageLensAdvancedMetricsCategoriesItem value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is StorageLensAdvancedMetricsCategoriesItem other && Equals(other);
+        public bool Equals(StorageLensAdvancedMetricsCategoriesItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Server-side encryption algorithm
+    /// </summary>
+    [EnumType]
+    public readonly struct StorageLensEncryptionConfigurationSseAlgorithm : IEquatable<StorageLensEncryptionConfigurationSseAlgorithm>
+    {
+        private readonly string _value;
+
+        private StorageLensEncryptionConfigurationSseAlgorithm(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static StorageLensEncryptionConfigurationSseAlgorithm Aes256 { get; } = new StorageLensEncryptionConfigurationSseAlgorithm("AES256");
+        public static StorageLensEncryptionConfigurationSseAlgorithm Awskms { get; } = new StorageLensEncryptionConfigurationSseAlgorithm("aws:kms");
+
+        public static bool operator ==(StorageLensEncryptionConfigurationSseAlgorithm left, StorageLensEncryptionConfigurationSseAlgorithm right) => left.Equals(right);
+        public static bool operator !=(StorageLensEncryptionConfigurationSseAlgorithm left, StorageLensEncryptionConfigurationSseAlgorithm right) => !left.Equals(right);
+
+        public static explicit operator string(StorageLensEncryptionConfigurationSseAlgorithm value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is StorageLensEncryptionConfigurationSseAlgorithm other && Equals(other);
+        public bool Equals(StorageLensEncryptionConfigurationSseAlgorithm other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The export format.
+    /// </summary>
+    [EnumType]
+    public readonly struct StorageLensS3BucketDestinationFormat : IEquatable<StorageLensS3BucketDestinationFormat>
+    {
+        private readonly string _value;
+
+        private StorageLensS3BucketDestinationFormat(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static StorageLensS3BucketDestinationFormat Csv { get; } = new StorageLensS3BucketDestinationFormat("CSV");
+        public static StorageLensS3BucketDestinationFormat Parquet { get; } = new StorageLensS3BucketDestinationFormat("Parquet");
+
+        public static bool operator ==(StorageLensS3BucketDestinationFormat left, StorageLensS3BucketDestinationFormat right) => left.Equals(right);
+        public static bool operator !=(StorageLensS3BucketDestinationFormat left, StorageLensS3BucketDestinationFormat right) => !left.Equals(right);
+
+        public static explicit operator string(StorageLensS3BucketDestinationFormat value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is StorageLensS3BucketDestinationFormat other && Equals(other);
+        public bool Equals(StorageLensS3BucketDestinationFormat other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The schema version of the export file.
+    /// </summary>
+    [EnumType]
+    public readonly struct StorageLensS3BucketDestinationOutputSchemaVersion : IEquatable<StorageLensS3BucketDestinationOutputSchemaVersion>
+    {
+        private readonly string _value;
+
+        private StorageLensS3BucketDestinationOutputSchemaVersion(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static StorageLensS3BucketDestinationOutputSchemaVersion V1 { get; } = new StorageLensS3BucketDestinationOutputSchemaVersion("V_1");
+
+        public static bool operator ==(StorageLensS3BucketDestinationOutputSchemaVersion left, StorageLensS3BucketDestinationOutputSchemaVersion right) => left.Equals(right);
+        public static bool operator !=(StorageLensS3BucketDestinationOutputSchemaVersion left, StorageLensS3BucketDestinationOutputSchemaVersion right) => !left.Equals(right);
+
+        public static explicit operator string(StorageLensS3BucketDestinationOutputSchemaVersion value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is StorageLensS3BucketDestinationOutputSchemaVersion other && Equals(other);
+        public bool Equals(StorageLensS3BucketDestinationOutputSchemaVersion other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     /// <summary>
     /// Server-side encryption algorithm
     /// </summary>

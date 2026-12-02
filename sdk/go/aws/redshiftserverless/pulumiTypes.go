@@ -13,6 +13,648 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// The endpoint used to connect to Amazon Redshift Serverless with express configuration. The port is always 5439. Not returned in AWS Regions where the endpoint is not yet available.
+type EndpointProperties struct {
+	// The DNS address of the endpoint.
+	Address *string `pulumi:"address"`
+	// The port that Amazon Redshift Serverless listens on. The value is always 5439.
+	Port *int `pulumi:"port"`
+}
+
+// The endpoint used to connect to Amazon Redshift Serverless with express configuration. The port is always 5439. Not returned in AWS Regions where the endpoint is not yet available.
+type EndpointPropertiesOutput struct{ *pulumi.OutputState }
+
+func (EndpointPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EndpointProperties)(nil)).Elem()
+}
+
+func (o EndpointPropertiesOutput) ToEndpointPropertiesOutput() EndpointPropertiesOutput {
+	return o
+}
+
+func (o EndpointPropertiesOutput) ToEndpointPropertiesOutputWithContext(ctx context.Context) EndpointPropertiesOutput {
+	return o
+}
+
+// The DNS address of the endpoint.
+func (o EndpointPropertiesOutput) Address() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EndpointProperties) *string { return v.Address }).(pulumi.StringPtrOutput)
+}
+
+// The port that Amazon Redshift Serverless listens on. The value is always 5439.
+func (o EndpointPropertiesOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v EndpointProperties) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+type EndpointPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (EndpointPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EndpointProperties)(nil)).Elem()
+}
+
+func (o EndpointPropertiesPtrOutput) ToEndpointPropertiesPtrOutput() EndpointPropertiesPtrOutput {
+	return o
+}
+
+func (o EndpointPropertiesPtrOutput) ToEndpointPropertiesPtrOutputWithContext(ctx context.Context) EndpointPropertiesPtrOutput {
+	return o
+}
+
+func (o EndpointPropertiesPtrOutput) Elem() EndpointPropertiesOutput {
+	return o.ApplyT(func(v *EndpointProperties) EndpointProperties {
+		if v != nil {
+			return *v
+		}
+		var ret EndpointProperties
+		return ret
+	}).(EndpointPropertiesOutput)
+}
+
+// The DNS address of the endpoint.
+func (o EndpointPropertiesPtrOutput) Address() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EndpointProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Address
+	}).(pulumi.StringPtrOutput)
+}
+
+// The port that Amazon Redshift Serverless listens on. The value is always 5439.
+func (o EndpointPropertiesPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *EndpointProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
+type ExpressConfigurationConfigParameter struct {
+	ParameterKey   *string `pulumi:"parameterKey"`
+	ParameterValue *string `pulumi:"parameterValue"`
+}
+
+// ExpressConfigurationConfigParameterInput is an input type that accepts ExpressConfigurationConfigParameterArgs and ExpressConfigurationConfigParameterOutput values.
+// You can construct a concrete instance of `ExpressConfigurationConfigParameterInput` via:
+//
+//	ExpressConfigurationConfigParameterArgs{...}
+type ExpressConfigurationConfigParameterInput interface {
+	pulumi.Input
+
+	ToExpressConfigurationConfigParameterOutput() ExpressConfigurationConfigParameterOutput
+	ToExpressConfigurationConfigParameterOutputWithContext(context.Context) ExpressConfigurationConfigParameterOutput
+}
+
+type ExpressConfigurationConfigParameterArgs struct {
+	ParameterKey   pulumi.StringPtrInput `pulumi:"parameterKey"`
+	ParameterValue pulumi.StringPtrInput `pulumi:"parameterValue"`
+}
+
+func (ExpressConfigurationConfigParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExpressConfigurationConfigParameter)(nil)).Elem()
+}
+
+func (i ExpressConfigurationConfigParameterArgs) ToExpressConfigurationConfigParameterOutput() ExpressConfigurationConfigParameterOutput {
+	return i.ToExpressConfigurationConfigParameterOutputWithContext(context.Background())
+}
+
+func (i ExpressConfigurationConfigParameterArgs) ToExpressConfigurationConfigParameterOutputWithContext(ctx context.Context) ExpressConfigurationConfigParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExpressConfigurationConfigParameterOutput)
+}
+
+// ExpressConfigurationConfigParameterArrayInput is an input type that accepts ExpressConfigurationConfigParameterArray and ExpressConfigurationConfigParameterArrayOutput values.
+// You can construct a concrete instance of `ExpressConfigurationConfigParameterArrayInput` via:
+//
+//	ExpressConfigurationConfigParameterArray{ ExpressConfigurationConfigParameterArgs{...} }
+type ExpressConfigurationConfigParameterArrayInput interface {
+	pulumi.Input
+
+	ToExpressConfigurationConfigParameterArrayOutput() ExpressConfigurationConfigParameterArrayOutput
+	ToExpressConfigurationConfigParameterArrayOutputWithContext(context.Context) ExpressConfigurationConfigParameterArrayOutput
+}
+
+type ExpressConfigurationConfigParameterArray []ExpressConfigurationConfigParameterInput
+
+func (ExpressConfigurationConfigParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ExpressConfigurationConfigParameter)(nil)).Elem()
+}
+
+func (i ExpressConfigurationConfigParameterArray) ToExpressConfigurationConfigParameterArrayOutput() ExpressConfigurationConfigParameterArrayOutput {
+	return i.ToExpressConfigurationConfigParameterArrayOutputWithContext(context.Background())
+}
+
+func (i ExpressConfigurationConfigParameterArray) ToExpressConfigurationConfigParameterArrayOutputWithContext(ctx context.Context) ExpressConfigurationConfigParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExpressConfigurationConfigParameterArrayOutput)
+}
+
+type ExpressConfigurationConfigParameterOutput struct{ *pulumi.OutputState }
+
+func (ExpressConfigurationConfigParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExpressConfigurationConfigParameter)(nil)).Elem()
+}
+
+func (o ExpressConfigurationConfigParameterOutput) ToExpressConfigurationConfigParameterOutput() ExpressConfigurationConfigParameterOutput {
+	return o
+}
+
+func (o ExpressConfigurationConfigParameterOutput) ToExpressConfigurationConfigParameterOutputWithContext(ctx context.Context) ExpressConfigurationConfigParameterOutput {
+	return o
+}
+
+func (o ExpressConfigurationConfigParameterOutput) ParameterKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ExpressConfigurationConfigParameter) *string { return v.ParameterKey }).(pulumi.StringPtrOutput)
+}
+
+func (o ExpressConfigurationConfigParameterOutput) ParameterValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ExpressConfigurationConfigParameter) *string { return v.ParameterValue }).(pulumi.StringPtrOutput)
+}
+
+type ExpressConfigurationConfigParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (ExpressConfigurationConfigParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ExpressConfigurationConfigParameter)(nil)).Elem()
+}
+
+func (o ExpressConfigurationConfigParameterArrayOutput) ToExpressConfigurationConfigParameterArrayOutput() ExpressConfigurationConfigParameterArrayOutput {
+	return o
+}
+
+func (o ExpressConfigurationConfigParameterArrayOutput) ToExpressConfigurationConfigParameterArrayOutputWithContext(ctx context.Context) ExpressConfigurationConfigParameterArrayOutput {
+	return o
+}
+
+func (o ExpressConfigurationConfigParameterArrayOutput) Index(i pulumi.IntInput) ExpressConfigurationConfigParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ExpressConfigurationConfigParameter {
+		return vs[0].([]ExpressConfigurationConfigParameter)[vs[1].(int)]
+	}).(ExpressConfigurationConfigParameterOutput)
+}
+
+// The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
+type LoggingConfigurationProperties struct {
+	// The destination type for log publishing.
+	LogDestinationType *ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType `pulumi:"logDestinationType"`
+	// The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+	LogExports []ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem `pulumi:"logExports"`
+	// Whether to enable or disable S3 Tables log publishing.
+	S3TableAction *ExpressConfigurationLoggingConfigurationPropertiesS3TableAction `pulumi:"s3TableAction"`
+	// The scope for S3 Tables publishing.
+	S3TableGranularity *ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity `pulumi:"s3TableGranularity"`
+	// The KMS key used to encrypt the published S3 Tables.
+	S3TableKmsKeyId *string `pulumi:"s3TableKmsKeyId"`
+	// The system tables (or "all") to publish to S3 Tables.
+	S3TableNames []string `pulumi:"s3TableNames"`
+	// The current state of S3 Tables log publishing.
+	S3TablePublishStatus *LoggingConfigurationPropertiesS3TablePublishStatusProperties `pulumi:"s3TablePublishStatus"`
+}
+
+// LoggingConfigurationPropertiesInput is an input type that accepts LoggingConfigurationPropertiesArgs and LoggingConfigurationPropertiesOutput values.
+// You can construct a concrete instance of `LoggingConfigurationPropertiesInput` via:
+//
+//	LoggingConfigurationPropertiesArgs{...}
+type LoggingConfigurationPropertiesInput interface {
+	pulumi.Input
+
+	ToLoggingConfigurationPropertiesOutput() LoggingConfigurationPropertiesOutput
+	ToLoggingConfigurationPropertiesOutputWithContext(context.Context) LoggingConfigurationPropertiesOutput
+}
+
+// The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
+type LoggingConfigurationPropertiesArgs struct {
+	// The destination type for log publishing.
+	LogDestinationType ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrInput `pulumi:"logDestinationType"`
+	// The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+	LogExports ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayInput `pulumi:"logExports"`
+	// Whether to enable or disable S3 Tables log publishing.
+	S3TableAction ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrInput `pulumi:"s3TableAction"`
+	// The scope for S3 Tables publishing.
+	S3TableGranularity ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrInput `pulumi:"s3TableGranularity"`
+	// The KMS key used to encrypt the published S3 Tables.
+	S3TableKmsKeyId pulumi.StringPtrInput `pulumi:"s3TableKmsKeyId"`
+	// The system tables (or "all") to publish to S3 Tables.
+	S3TableNames pulumi.StringArrayInput `pulumi:"s3TableNames"`
+	// The current state of S3 Tables log publishing.
+	S3TablePublishStatus LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrInput `pulumi:"s3TablePublishStatus"`
+}
+
+func (LoggingConfigurationPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoggingConfigurationProperties)(nil)).Elem()
+}
+
+func (i LoggingConfigurationPropertiesArgs) ToLoggingConfigurationPropertiesOutput() LoggingConfigurationPropertiesOutput {
+	return i.ToLoggingConfigurationPropertiesOutputWithContext(context.Background())
+}
+
+func (i LoggingConfigurationPropertiesArgs) ToLoggingConfigurationPropertiesOutputWithContext(ctx context.Context) LoggingConfigurationPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoggingConfigurationPropertiesOutput)
+}
+
+func (i LoggingConfigurationPropertiesArgs) ToLoggingConfigurationPropertiesPtrOutput() LoggingConfigurationPropertiesPtrOutput {
+	return i.ToLoggingConfigurationPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i LoggingConfigurationPropertiesArgs) ToLoggingConfigurationPropertiesPtrOutputWithContext(ctx context.Context) LoggingConfigurationPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoggingConfigurationPropertiesOutput).ToLoggingConfigurationPropertiesPtrOutputWithContext(ctx)
+}
+
+// LoggingConfigurationPropertiesPtrInput is an input type that accepts LoggingConfigurationPropertiesArgs, LoggingConfigurationPropertiesPtr and LoggingConfigurationPropertiesPtrOutput values.
+// You can construct a concrete instance of `LoggingConfigurationPropertiesPtrInput` via:
+//
+//	        LoggingConfigurationPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type LoggingConfigurationPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToLoggingConfigurationPropertiesPtrOutput() LoggingConfigurationPropertiesPtrOutput
+	ToLoggingConfigurationPropertiesPtrOutputWithContext(context.Context) LoggingConfigurationPropertiesPtrOutput
+}
+
+type loggingConfigurationPropertiesPtrType LoggingConfigurationPropertiesArgs
+
+func LoggingConfigurationPropertiesPtr(v *LoggingConfigurationPropertiesArgs) LoggingConfigurationPropertiesPtrInput {
+	return (*loggingConfigurationPropertiesPtrType)(v)
+}
+
+func (*loggingConfigurationPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoggingConfigurationProperties)(nil)).Elem()
+}
+
+func (i *loggingConfigurationPropertiesPtrType) ToLoggingConfigurationPropertiesPtrOutput() LoggingConfigurationPropertiesPtrOutput {
+	return i.ToLoggingConfigurationPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *loggingConfigurationPropertiesPtrType) ToLoggingConfigurationPropertiesPtrOutputWithContext(ctx context.Context) LoggingConfigurationPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoggingConfigurationPropertiesPtrOutput)
+}
+
+// The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
+type LoggingConfigurationPropertiesOutput struct{ *pulumi.OutputState }
+
+func (LoggingConfigurationPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoggingConfigurationProperties)(nil)).Elem()
+}
+
+func (o LoggingConfigurationPropertiesOutput) ToLoggingConfigurationPropertiesOutput() LoggingConfigurationPropertiesOutput {
+	return o
+}
+
+func (o LoggingConfigurationPropertiesOutput) ToLoggingConfigurationPropertiesOutputWithContext(ctx context.Context) LoggingConfigurationPropertiesOutput {
+	return o
+}
+
+func (o LoggingConfigurationPropertiesOutput) ToLoggingConfigurationPropertiesPtrOutput() LoggingConfigurationPropertiesPtrOutput {
+	return o.ToLoggingConfigurationPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o LoggingConfigurationPropertiesOutput) ToLoggingConfigurationPropertiesPtrOutputWithContext(ctx context.Context) LoggingConfigurationPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoggingConfigurationProperties) *LoggingConfigurationProperties {
+		return &v
+	}).(LoggingConfigurationPropertiesPtrOutput)
+}
+
+// The destination type for log publishing.
+func (o LoggingConfigurationPropertiesOutput) LogDestinationType() ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput {
+	return o.ApplyT(func(v LoggingConfigurationProperties) *ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType {
+		return v.LogDestinationType
+	}).(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput)
+}
+
+// The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+func (o LoggingConfigurationPropertiesOutput) LogExports() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput {
+	return o.ApplyT(func(v LoggingConfigurationProperties) []ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem {
+		return v.LogExports
+	}).(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput)
+}
+
+// Whether to enable or disable S3 Tables log publishing.
+func (o LoggingConfigurationPropertiesOutput) S3TableAction() ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput {
+	return o.ApplyT(func(v LoggingConfigurationProperties) *ExpressConfigurationLoggingConfigurationPropertiesS3TableAction {
+		return v.S3TableAction
+	}).(ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput)
+}
+
+// The scope for S3 Tables publishing.
+func (o LoggingConfigurationPropertiesOutput) S3TableGranularity() ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput {
+	return o.ApplyT(func(v LoggingConfigurationProperties) *ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity {
+		return v.S3TableGranularity
+	}).(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput)
+}
+
+// The KMS key used to encrypt the published S3 Tables.
+func (o LoggingConfigurationPropertiesOutput) S3TableKmsKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoggingConfigurationProperties) *string { return v.S3TableKmsKeyId }).(pulumi.StringPtrOutput)
+}
+
+// The system tables (or "all") to publish to S3 Tables.
+func (o LoggingConfigurationPropertiesOutput) S3TableNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LoggingConfigurationProperties) []string { return v.S3TableNames }).(pulumi.StringArrayOutput)
+}
+
+// The current state of S3 Tables log publishing.
+func (o LoggingConfigurationPropertiesOutput) S3TablePublishStatus() LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput {
+	return o.ApplyT(func(v LoggingConfigurationProperties) *LoggingConfigurationPropertiesS3TablePublishStatusProperties {
+		return v.S3TablePublishStatus
+	}).(LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput)
+}
+
+type LoggingConfigurationPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (LoggingConfigurationPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoggingConfigurationProperties)(nil)).Elem()
+}
+
+func (o LoggingConfigurationPropertiesPtrOutput) ToLoggingConfigurationPropertiesPtrOutput() LoggingConfigurationPropertiesPtrOutput {
+	return o
+}
+
+func (o LoggingConfigurationPropertiesPtrOutput) ToLoggingConfigurationPropertiesPtrOutputWithContext(ctx context.Context) LoggingConfigurationPropertiesPtrOutput {
+	return o
+}
+
+func (o LoggingConfigurationPropertiesPtrOutput) Elem() LoggingConfigurationPropertiesOutput {
+	return o.ApplyT(func(v *LoggingConfigurationProperties) LoggingConfigurationProperties {
+		if v != nil {
+			return *v
+		}
+		var ret LoggingConfigurationProperties
+		return ret
+	}).(LoggingConfigurationPropertiesOutput)
+}
+
+// The destination type for log publishing.
+func (o LoggingConfigurationPropertiesPtrOutput) LogDestinationType() ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput {
+	return o.ApplyT(func(v *LoggingConfigurationProperties) *ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType {
+		if v == nil {
+			return nil
+		}
+		return v.LogDestinationType
+	}).(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput)
+}
+
+// The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+func (o LoggingConfigurationPropertiesPtrOutput) LogExports() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput {
+	return o.ApplyT(func(v *LoggingConfigurationProperties) []ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem {
+		if v == nil {
+			return nil
+		}
+		return v.LogExports
+	}).(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput)
+}
+
+// Whether to enable or disable S3 Tables log publishing.
+func (o LoggingConfigurationPropertiesPtrOutput) S3TableAction() ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput {
+	return o.ApplyT(func(v *LoggingConfigurationProperties) *ExpressConfigurationLoggingConfigurationPropertiesS3TableAction {
+		if v == nil {
+			return nil
+		}
+		return v.S3TableAction
+	}).(ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput)
+}
+
+// The scope for S3 Tables publishing.
+func (o LoggingConfigurationPropertiesPtrOutput) S3TableGranularity() ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput {
+	return o.ApplyT(func(v *LoggingConfigurationProperties) *ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity {
+		if v == nil {
+			return nil
+		}
+		return v.S3TableGranularity
+	}).(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput)
+}
+
+// The KMS key used to encrypt the published S3 Tables.
+func (o LoggingConfigurationPropertiesPtrOutput) S3TableKmsKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoggingConfigurationProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.S3TableKmsKeyId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The system tables (or "all") to publish to S3 Tables.
+func (o LoggingConfigurationPropertiesPtrOutput) S3TableNames() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *LoggingConfigurationProperties) []string {
+		if v == nil {
+			return nil
+		}
+		return v.S3TableNames
+	}).(pulumi.StringArrayOutput)
+}
+
+// The current state of S3 Tables log publishing.
+func (o LoggingConfigurationPropertiesPtrOutput) S3TablePublishStatus() LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput {
+	return o.ApplyT(func(v *LoggingConfigurationProperties) *LoggingConfigurationPropertiesS3TablePublishStatusProperties {
+		if v == nil {
+			return nil
+		}
+		return v.S3TablePublishStatus
+	}).(LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput)
+}
+
+// The current state of S3 Tables log publishing.
+type LoggingConfigurationPropertiesS3TablePublishStatusProperties struct {
+	// True when enrolled in every current and future system table rather than an explicit list.
+	EnabledAll *bool `pulumi:"enabledAll"`
+	// Map of system table name to the last ingestion time (ISO-8601).
+	LastIngestionTimes map[string]string `pulumi:"lastIngestionTimes"`
+	// The identifier of the namespace in the S3 table bucket that holds the published tables.
+	S3TableNamespace *string `pulumi:"s3TableNamespace"`
+	// The system tables currently being published.
+	S3Tables []string `pulumi:"s3Tables"`
+}
+
+// LoggingConfigurationPropertiesS3TablePublishStatusPropertiesInput is an input type that accepts LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs and LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput values.
+// You can construct a concrete instance of `LoggingConfigurationPropertiesS3TablePublishStatusPropertiesInput` via:
+//
+//	LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs{...}
+type LoggingConfigurationPropertiesS3TablePublishStatusPropertiesInput interface {
+	pulumi.Input
+
+	ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput() LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput
+	ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutputWithContext(context.Context) LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput
+}
+
+// The current state of S3 Tables log publishing.
+type LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs struct {
+	// True when enrolled in every current and future system table rather than an explicit list.
+	EnabledAll pulumi.BoolPtrInput `pulumi:"enabledAll"`
+	// Map of system table name to the last ingestion time (ISO-8601).
+	LastIngestionTimes pulumi.StringMapInput `pulumi:"lastIngestionTimes"`
+	// The identifier of the namespace in the S3 table bucket that holds the published tables.
+	S3TableNamespace pulumi.StringPtrInput `pulumi:"s3TableNamespace"`
+	// The system tables currently being published.
+	S3Tables pulumi.StringArrayInput `pulumi:"s3Tables"`
+}
+
+func (LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoggingConfigurationPropertiesS3TablePublishStatusProperties)(nil)).Elem()
+}
+
+func (i LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs) ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput() LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput {
+	return i.ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutputWithContext(context.Background())
+}
+
+func (i LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs) ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutputWithContext(ctx context.Context) LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput)
+}
+
+func (i LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs) ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput() LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput {
+	return i.ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs) ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutputWithContext(ctx context.Context) LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput).ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutputWithContext(ctx)
+}
+
+// LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrInput is an input type that accepts LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs, LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtr and LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput values.
+// You can construct a concrete instance of `LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrInput` via:
+//
+//	        LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput() LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput
+	ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutputWithContext(context.Context) LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput
+}
+
+type loggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrType LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs
+
+func LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtr(v *LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs) LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrInput {
+	return (*loggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrType)(v)
+}
+
+func (*loggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoggingConfigurationPropertiesS3TablePublishStatusProperties)(nil)).Elem()
+}
+
+func (i *loggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrType) ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput() LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput {
+	return i.ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *loggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrType) ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutputWithContext(ctx context.Context) LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput)
+}
+
+// The current state of S3 Tables log publishing.
+type LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput struct{ *pulumi.OutputState }
+
+func (LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LoggingConfigurationPropertiesS3TablePublishStatusProperties)(nil)).Elem()
+}
+
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput) ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput() LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput {
+	return o
+}
+
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput) ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutputWithContext(ctx context.Context) LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput {
+	return o
+}
+
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput) ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput() LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput {
+	return o.ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput) ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutputWithContext(ctx context.Context) LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LoggingConfigurationPropertiesS3TablePublishStatusProperties) *LoggingConfigurationPropertiesS3TablePublishStatusProperties {
+		return &v
+	}).(LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput)
+}
+
+// True when enrolled in every current and future system table rather than an explicit list.
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput) EnabledAll() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v LoggingConfigurationPropertiesS3TablePublishStatusProperties) *bool { return v.EnabledAll }).(pulumi.BoolPtrOutput)
+}
+
+// Map of system table name to the last ingestion time (ISO-8601).
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput) LastIngestionTimes() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LoggingConfigurationPropertiesS3TablePublishStatusProperties) map[string]string {
+		return v.LastIngestionTimes
+	}).(pulumi.StringMapOutput)
+}
+
+// The identifier of the namespace in the S3 table bucket that holds the published tables.
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput) S3TableNamespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LoggingConfigurationPropertiesS3TablePublishStatusProperties) *string {
+		return v.S3TableNamespace
+	}).(pulumi.StringPtrOutput)
+}
+
+// The system tables currently being published.
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput) S3Tables() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v LoggingConfigurationPropertiesS3TablePublishStatusProperties) []string { return v.S3Tables }).(pulumi.StringArrayOutput)
+}
+
+type LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LoggingConfigurationPropertiesS3TablePublishStatusProperties)(nil)).Elem()
+}
+
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput) ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput() LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput {
+	return o
+}
+
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput) ToLoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutputWithContext(ctx context.Context) LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput {
+	return o
+}
+
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput) Elem() LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput {
+	return o.ApplyT(func(v *LoggingConfigurationPropertiesS3TablePublishStatusProperties) LoggingConfigurationPropertiesS3TablePublishStatusProperties {
+		if v != nil {
+			return *v
+		}
+		var ret LoggingConfigurationPropertiesS3TablePublishStatusProperties
+		return ret
+	}).(LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput)
+}
+
+// True when enrolled in every current and future system table rather than an explicit list.
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput) EnabledAll() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *LoggingConfigurationPropertiesS3TablePublishStatusProperties) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.EnabledAll
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Map of system table name to the last ingestion time (ISO-8601).
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput) LastIngestionTimes() pulumi.StringMapOutput {
+	return o.ApplyT(func(v *LoggingConfigurationPropertiesS3TablePublishStatusProperties) map[string]string {
+		if v == nil {
+			return nil
+		}
+		return v.LastIngestionTimes
+	}).(pulumi.StringMapOutput)
+}
+
+// The identifier of the namespace in the S3 table bucket that holds the published tables.
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput) S3TableNamespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LoggingConfigurationPropertiesS3TablePublishStatusProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.S3TableNamespace
+	}).(pulumi.StringPtrOutput)
+}
+
+// The system tables currently being published.
+func (o LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput) S3Tables() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *LoggingConfigurationPropertiesS3TablePublishStatusProperties) []string {
+		if v == nil {
+			return nil
+		}
+		return v.S3Tables
+	}).(pulumi.StringArrayOutput)
+}
+
 type NamespaceType struct {
 	// The Amazon Resource Name (ARN) for the namespace's admin user credentials secret.
 	AdminPasswordSecretArn *string `pulumi:"adminPasswordSecretArn"`
@@ -1718,6 +2360,12 @@ func (o WorkgroupVpcEndpointArrayOutput) Index(i pulumi.IntInput) WorkgroupVpcEn
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ExpressConfigurationConfigParameterInput)(nil)).Elem(), ExpressConfigurationConfigParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExpressConfigurationConfigParameterArrayInput)(nil)).Elem(), ExpressConfigurationConfigParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoggingConfigurationPropertiesInput)(nil)).Elem(), LoggingConfigurationPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoggingConfigurationPropertiesPtrInput)(nil)).Elem(), LoggingConfigurationPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoggingConfigurationPropertiesS3TablePublishStatusPropertiesInput)(nil)).Elem(), LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrInput)(nil)).Elem(), LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceSnapshotCopyConfigurationInput)(nil)).Elem(), NamespaceSnapshotCopyConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceSnapshotCopyConfigurationArrayInput)(nil)).Elem(), NamespaceSnapshotCopyConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupTypeInput)(nil)).Elem(), WorkgroupTypeArgs{})
@@ -1732,6 +2380,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupPerformanceTargetPtrInput)(nil)).Elem(), WorkgroupPerformanceTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupVpcEndpointInput)(nil)).Elem(), WorkgroupVpcEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupVpcEndpointArrayInput)(nil)).Elem(), WorkgroupVpcEndpointArray{})
+	pulumi.RegisterOutputType(EndpointPropertiesOutput{})
+	pulumi.RegisterOutputType(EndpointPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(ExpressConfigurationConfigParameterOutput{})
+	pulumi.RegisterOutputType(ExpressConfigurationConfigParameterArrayOutput{})
+	pulumi.RegisterOutputType(LoggingConfigurationPropertiesOutput{})
+	pulumi.RegisterOutputType(LoggingConfigurationPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(LoggingConfigurationPropertiesS3TablePublishStatusPropertiesOutput{})
+	pulumi.RegisterOutputType(LoggingConfigurationPropertiesS3TablePublishStatusPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(NamespaceTypeOutput{})
 	pulumi.RegisterOutputType(NamespaceTypePtrOutput{})
 	pulumi.RegisterOutputType(NamespaceSnapshotCopyConfigurationOutput{})

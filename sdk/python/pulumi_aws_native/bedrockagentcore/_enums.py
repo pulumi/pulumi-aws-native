@@ -110,6 +110,9 @@ __all__ = [
     'PaymentConnectorProvisionMode',
     'PaymentConnectorStatus',
     'PaymentConnectorType',
+    'PaymentCredentialProviderAmazonPayEnvironmentType',
+    'PaymentCredentialProviderAmazonPayRegionType',
+    'PaymentCredentialProviderPayPalEnvironmentType',
     'PaymentCredentialProviderSecretSourceType',
     'PaymentCredentialProviderVendorType',
     'PaymentManagerAuthorizerType',
@@ -1082,7 +1085,38 @@ class PaymentConnectorStatus(_builtins.str, Enum):
 class PaymentConnectorType(_builtins.str, Enum):
     COINBASE_CDP = "CoinbaseCDP"
     STRIPE_PRIVY = "StripePrivy"
+    STRIPE = "Stripe"
+    PAY_PAL = "PayPal"
+    AMAZON_PAY = "AmazonPay"
     AWS_BILLING = "AwsBilling"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayEnvironmentType")
+class PaymentCredentialProviderAmazonPayEnvironmentType(_builtins.str, Enum):
+    """
+    The Amazon Pay API environment
+    """
+    LIVE = "LIVE"
+    SANDBOX = "SANDBOX"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayRegionType")
+class PaymentCredentialProviderAmazonPayRegionType(_builtins.str, Enum):
+    """
+    The Amazon Pay region the merchant's authorization token belongs to. AgentCore uses it to pick the Amazon Pay API host.
+    """
+    NA = "NA"
+    EU = "EU"
+    JP = "JP"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:PaymentCredentialProviderPayPalEnvironmentType")
+class PaymentCredentialProviderPayPalEnvironmentType(_builtins.str, Enum):
+    """
+    The PayPal API environment
+    """
+    LIVE = "LIVE"
+    SANDBOX = "SANDBOX"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:PaymentCredentialProviderSecretSourceType")
@@ -1101,6 +1135,9 @@ class PaymentCredentialProviderVendorType(_builtins.str, Enum):
     """
     COINBASE_CDP = "CoinbaseCDP"
     STRIPE_PRIVY = "StripePrivy"
+    STRIPE = "Stripe"
+    PAY_PAL = "PayPal"
+    AMAZON_PAY = "AmazonPay"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:PaymentManagerAuthorizerType")

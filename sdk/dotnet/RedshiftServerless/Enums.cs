@@ -7,6 +7,128 @@ using Pulumi;
 
 namespace Pulumi.AwsNative.RedshiftServerless
 {
+    /// <summary>
+    /// The destination type for log publishing.
+    /// </summary>
+    [EnumType]
+    public readonly struct ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType : IEquatable<ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType>
+    {
+        private readonly string _value;
+
+        private ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType S3table { get; } = new ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType("s3table");
+        public static ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType Cloudwatch { get; } = new ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType("cloudwatch");
+
+        public static bool operator ==(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType left, ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType right) => left.Equals(right);
+        public static bool operator !=(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType left, ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType right) => !left.Equals(right);
+
+        public static explicit operator string(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType other && Equals(other);
+        public bool Equals(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem : IEquatable<ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem>
+    {
+        private readonly string _value;
+
+        private ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem Useractivitylog { get; } = new ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem("useractivitylog");
+        public static ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem Userlog { get; } = new ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem("userlog");
+        public static ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem Connectionlog { get; } = new ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem("connectionlog");
+
+        public static bool operator ==(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem left, ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem right) => left.Equals(right);
+        public static bool operator !=(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem left, ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem right) => !left.Equals(right);
+
+        public static explicit operator string(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem other && Equals(other);
+        public bool Equals(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Whether to enable or disable S3 Tables log publishing.
+    /// </summary>
+    [EnumType]
+    public readonly struct ExpressConfigurationLoggingConfigurationPropertiesS3TableAction : IEquatable<ExpressConfigurationLoggingConfigurationPropertiesS3TableAction>
+    {
+        private readonly string _value;
+
+        private ExpressConfigurationLoggingConfigurationPropertiesS3TableAction(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ExpressConfigurationLoggingConfigurationPropertiesS3TableAction Enable { get; } = new ExpressConfigurationLoggingConfigurationPropertiesS3TableAction("Enable");
+        public static ExpressConfigurationLoggingConfigurationPropertiesS3TableAction Disable { get; } = new ExpressConfigurationLoggingConfigurationPropertiesS3TableAction("Disable");
+
+        public static bool operator ==(ExpressConfigurationLoggingConfigurationPropertiesS3TableAction left, ExpressConfigurationLoggingConfigurationPropertiesS3TableAction right) => left.Equals(right);
+        public static bool operator !=(ExpressConfigurationLoggingConfigurationPropertiesS3TableAction left, ExpressConfigurationLoggingConfigurationPropertiesS3TableAction right) => !left.Equals(right);
+
+        public static explicit operator string(ExpressConfigurationLoggingConfigurationPropertiesS3TableAction value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ExpressConfigurationLoggingConfigurationPropertiesS3TableAction other && Equals(other);
+        public bool Equals(ExpressConfigurationLoggingConfigurationPropertiesS3TableAction other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The scope for S3 Tables publishing.
+    /// </summary>
+    [EnumType]
+    public readonly struct ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity : IEquatable<ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity>
+    {
+        private readonly string _value;
+
+        private ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity Workgroup { get; } = new ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity("workgroup");
+        public static ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity Account { get; } = new ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity("account");
+
+        public static bool operator ==(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity left, ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity right) => left.Equals(right);
+        public static bool operator !=(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity left, ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity right) => !left.Equals(right);
+
+        public static explicit operator string(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity other && Equals(other);
+        public bool Equals(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     [EnumType]
     public readonly struct NamespaceLogExport : IEquatable<NamespaceLogExport>
     {

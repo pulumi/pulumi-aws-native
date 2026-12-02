@@ -663,6 +663,36 @@ namespace Pulumi.AwsNative.CloudWatch
     }
 
     /// <summary>
+    /// The type of the experiment, which determines what its runs test the target against. Cannot be changed after the experiment is created.
+    /// </summary>
+    [EnumType]
+    public readonly struct ExperimentType : IEquatable<ExperimentType>
+    {
+        private readonly string _value;
+
+        private ExperimentType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ExperimentType Dataset { get; } = new ExperimentType("DATASET");
+
+        public static bool operator ==(ExperimentType left, ExperimentType right) => left.Equals(right);
+        public static bool operator !=(ExperimentType left, ExperimentType right) => !left.Equals(right);
+
+        public static explicit operator string(ExperimentType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ExperimentType other && Equals(other);
+        public bool Equals(ExperimentType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The current state of the rule. Valid values are `ENABLED` and `DISABLED` .
     /// </summary>
     [EnumType]

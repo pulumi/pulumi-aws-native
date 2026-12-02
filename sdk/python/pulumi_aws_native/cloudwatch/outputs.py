@@ -55,6 +55,13 @@ __all__ = [
     'DomainForOrganizationIdentityProviderConfiguration',
     'DomainIdentityCenterConfiguration',
     'DomainIdentityProviderConfiguration',
+    'ExperimentAgentCoreRuntimeDefinition',
+    'ExperimentConfig',
+    'ExperimentCustomDefinition',
+    'ExperimentDatasetExperimentConfig',
+    'ExperimentHttpsEndpointDefinition',
+    'ExperimentTarget',
+    'ExperimentTargetDefinition',
     'IntegrationCredential',
     'IntegrationCredentialApiKeyCredentialProperties',
     'LogAlarmActionConfiguration',
@@ -2148,6 +2155,325 @@ class DomainIdentityProviderConfiguration(dict):
     @pulumi.getter(name="identityCenterConfiguration")
     def identity_center_configuration(self) -> Optional['outputs.DomainIdentityCenterConfiguration']:
         return pulumi.get(self, "identity_center_configuration")
+
+
+@pulumi.output_type
+class ExperimentAgentCoreRuntimeDefinition(dict):
+    """
+    An AgentCore Runtime target. Each run specifies one of its endpoints.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "runtimeArn":
+            suggest = "runtime_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ExperimentAgentCoreRuntimeDefinition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ExperimentAgentCoreRuntimeDefinition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ExperimentAgentCoreRuntimeDefinition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 runtime_arn: _builtins.str):
+        """
+        An AgentCore Runtime target. Each run specifies one of its endpoints.
+
+        :param _builtins.str runtime_arn: The ARN of the AgentCore Runtime.
+        """
+        pulumi.set(__self__, "runtime_arn", runtime_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeArn")
+    def runtime_arn(self) -> _builtins.str:
+        """
+        The ARN of the AgentCore Runtime.
+        """
+        return pulumi.get(self, "runtime_arn")
+
+
+@pulumi.output_type
+class ExperimentConfig(dict):
+    """
+    The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+    """
+    def __init__(__self__, *,
+                 dataset: 'outputs.ExperimentDatasetExperimentConfig'):
+        """
+        The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+        """
+        pulumi.set(__self__, "dataset", dataset)
+
+    @_builtins.property
+    @pulumi.getter
+    def dataset(self) -> 'outputs.ExperimentDatasetExperimentConfig':
+        return pulumi.get(self, "dataset")
+
+
+@pulumi.output_type
+class ExperimentCustomDefinition(dict):
+    """
+    Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+    """
+    def __init__(__self__):
+        """
+        Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+        """
+        pass
+
+
+@pulumi.output_type
+class ExperimentDatasetExperimentConfig(dict):
+    """
+    Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "executionRoleArn":
+            suggest = "execution_role_arn"
+        elif key == "resultsLogGroup":
+            suggest = "results_log_group"
+        elif key == "collectTraceStats":
+            suggest = "collect_trace_stats"
+        elif key == "traceLogGroups":
+            suggest = "trace_log_groups"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ExperimentDatasetExperimentConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ExperimentDatasetExperimentConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ExperimentDatasetExperimentConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 execution_role_arn: _builtins.str,
+                 results_log_group: _builtins.str,
+                 collect_trace_stats: Optional[_builtins.bool] = None,
+                 trace_log_groups: Optional[Sequence[_builtins.str]] = None):
+        """
+        Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+
+        :param _builtins.str execution_role_arn: The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+        :param _builtins.str results_log_group: The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+        :param _builtins.bool collect_trace_stats: Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+        :param Sequence[_builtins.str] trace_log_groups: The log groups that contain the target's spans, if they are not in aws/spans.
+        """
+        pulumi.set(__self__, "execution_role_arn", execution_role_arn)
+        pulumi.set(__self__, "results_log_group", results_log_group)
+        if collect_trace_stats is not None:
+            pulumi.set(__self__, "collect_trace_stats", collect_trace_stats)
+        if trace_log_groups is not None:
+            pulumi.set(__self__, "trace_log_groups", trace_log_groups)
+
+    @_builtins.property
+    @pulumi.getter(name="executionRoleArn")
+    def execution_role_arn(self) -> _builtins.str:
+        """
+        The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+        """
+        return pulumi.get(self, "execution_role_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="resultsLogGroup")
+    def results_log_group(self) -> _builtins.str:
+        """
+        The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+        """
+        return pulumi.get(self, "results_log_group")
+
+    @_builtins.property
+    @pulumi.getter(name="collectTraceStats")
+    def collect_trace_stats(self) -> Optional[_builtins.bool]:
+        """
+        Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+        """
+        return pulumi.get(self, "collect_trace_stats")
+
+    @_builtins.property
+    @pulumi.getter(name="traceLogGroups")
+    def trace_log_groups(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The log groups that contain the target's spans, if they are not in aws/spans.
+        """
+        return pulumi.get(self, "trace_log_groups")
+
+
+@pulumi.output_type
+class ExperimentHttpsEndpointDefinition(dict):
+    """
+    A service target reached over HTTPS.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "baseUrl":
+            suggest = "base_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ExperimentHttpsEndpointDefinition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ExperimentHttpsEndpointDefinition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ExperimentHttpsEndpointDefinition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 base_url: _builtins.str):
+        """
+        A service target reached over HTTPS.
+
+        :param _builtins.str base_url: The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+        """
+        pulumi.set(__self__, "base_url", base_url)
+
+    @_builtins.property
+    @pulumi.getter(name="baseUrl")
+    def base_url(self) -> _builtins.str:
+        """
+        The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+        """
+        return pulumi.get(self, "base_url")
+
+
+@pulumi.output_type
+class ExperimentTarget(dict):
+    """
+    The target that an experiment tests. Each run specifies the version of the target it tests.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceName":
+            suggest = "service_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ExperimentTarget. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ExperimentTarget.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ExperimentTarget.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 definition: 'outputs.ExperimentTargetDefinition',
+                 environment: _builtins.str,
+                 service_name: _builtins.str,
+                 name: Optional[_builtins.str] = None):
+        """
+        The target that an experiment tests. Each run specifies the version of the target it tests.
+
+        :param 'ExperimentTargetDefinition' definition: The kind of target and its identity. Cannot be changed after the experiment is created.
+        :param _builtins.str environment: The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+        :param _builtins.str service_name: The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+        :param _builtins.str name: A display name for the target.
+        """
+        pulumi.set(__self__, "definition", definition)
+        pulumi.set(__self__, "environment", environment)
+        pulumi.set(__self__, "service_name", service_name)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def definition(self) -> 'outputs.ExperimentTargetDefinition':
+        """
+        The kind of target and its identity. Cannot be changed after the experiment is created.
+        """
+        return pulumi.get(self, "definition")
+
+    @_builtins.property
+    @pulumi.getter
+    def environment(self) -> _builtins.str:
+        """
+        The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+        """
+        return pulumi.get(self, "environment")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceName")
+    def service_name(self) -> _builtins.str:
+        """
+        The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+        """
+        return pulumi.get(self, "service_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        A display name for the target.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class ExperimentTargetDefinition(dict):
+    """
+    The kind of target, with its identity. Set exactly one member.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "agentCoreRuntime":
+            suggest = "agent_core_runtime"
+        elif key == "httpsEndpoint":
+            suggest = "https_endpoint"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ExperimentTargetDefinition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ExperimentTargetDefinition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ExperimentTargetDefinition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 agent_core_runtime: Optional['outputs.ExperimentAgentCoreRuntimeDefinition'] = None,
+                 custom: Optional['outputs.ExperimentCustomDefinition'] = None,
+                 https_endpoint: Optional['outputs.ExperimentHttpsEndpointDefinition'] = None):
+        """
+        The kind of target, with its identity. Set exactly one member.
+        """
+        if agent_core_runtime is not None:
+            pulumi.set(__self__, "agent_core_runtime", agent_core_runtime)
+        if custom is not None:
+            pulumi.set(__self__, "custom", custom)
+        if https_endpoint is not None:
+            pulumi.set(__self__, "https_endpoint", https_endpoint)
+
+    @_builtins.property
+    @pulumi.getter(name="agentCoreRuntime")
+    def agent_core_runtime(self) -> Optional['outputs.ExperimentAgentCoreRuntimeDefinition']:
+        return pulumi.get(self, "agent_core_runtime")
+
+    @_builtins.property
+    @pulumi.getter
+    def custom(self) -> Optional['outputs.ExperimentCustomDefinition']:
+        return pulumi.get(self, "custom")
+
+    @_builtins.property
+    @pulumi.getter(name="httpsEndpoint")
+    def https_endpoint(self) -> Optional['outputs.ExperimentHttpsEndpointDefinition']:
+        return pulumi.get(self, "https_endpoint")
 
 
 @pulumi.output_type

@@ -7,12 +7,50 @@ import pulumi
 from enum import Enum
 
 __all__ = [
+    'ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType',
+    'ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem',
+    'ExpressConfigurationLoggingConfigurationPropertiesS3TableAction',
+    'ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity',
     'NamespaceLogExport',
     'NamespaceStatus',
     'SnapshotStatus',
     'WorkgroupPerformanceTargetStatus',
     'WorkgroupStatus',
 ]
+
+
+@pulumi.type_token("aws-native:redshiftserverless:ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType")
+class ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType(_builtins.str, Enum):
+    """
+    The destination type for log publishing.
+    """
+    S3TABLE = "s3table"
+    CLOUDWATCH = "cloudwatch"
+
+
+@pulumi.type_token("aws-native:redshiftserverless:ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem")
+class ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem(_builtins.str, Enum):
+    USERACTIVITYLOG = "useractivitylog"
+    USERLOG = "userlog"
+    CONNECTIONLOG = "connectionlog"
+
+
+@pulumi.type_token("aws-native:redshiftserverless:ExpressConfigurationLoggingConfigurationPropertiesS3TableAction")
+class ExpressConfigurationLoggingConfigurationPropertiesS3TableAction(_builtins.str, Enum):
+    """
+    Whether to enable or disable S3 Tables log publishing.
+    """
+    ENABLE = "Enable"
+    DISABLE = "Disable"
+
+
+@pulumi.type_token("aws-native:redshiftserverless:ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity")
+class ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity(_builtins.str, Enum):
+    """
+    The scope for S3 Tables publishing.
+    """
+    WORKGROUP = "workgroup"
+    ACCOUNT = "account"
 
 
 @pulumi.type_token("aws-native:redshiftserverless:NamespaceLogExport")

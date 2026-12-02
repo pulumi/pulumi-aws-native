@@ -3210,6 +3210,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
         public static PaymentConnectorType CoinbaseCdp { get; } = new PaymentConnectorType("CoinbaseCDP");
         public static PaymentConnectorType StripePrivy { get; } = new PaymentConnectorType("StripePrivy");
+        public static PaymentConnectorType Stripe { get; } = new PaymentConnectorType("Stripe");
+        public static PaymentConnectorType PayPal { get; } = new PaymentConnectorType("PayPal");
+        public static PaymentConnectorType AmazonPay { get; } = new PaymentConnectorType("AmazonPay");
         public static PaymentConnectorType AwsBilling { get; } = new PaymentConnectorType("AwsBilling");
 
         public static bool operator ==(PaymentConnectorType left, PaymentConnectorType right) => left.Equals(right);
@@ -3220,6 +3223,100 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is PaymentConnectorType other && Equals(other);
         public bool Equals(PaymentConnectorType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The Amazon Pay API environment
+    /// </summary>
+    [EnumType]
+    public readonly struct PaymentCredentialProviderAmazonPayEnvironmentType : IEquatable<PaymentCredentialProviderAmazonPayEnvironmentType>
+    {
+        private readonly string _value;
+
+        private PaymentCredentialProviderAmazonPayEnvironmentType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static PaymentCredentialProviderAmazonPayEnvironmentType Live { get; } = new PaymentCredentialProviderAmazonPayEnvironmentType("LIVE");
+        public static PaymentCredentialProviderAmazonPayEnvironmentType Sandbox { get; } = new PaymentCredentialProviderAmazonPayEnvironmentType("SANDBOX");
+
+        public static bool operator ==(PaymentCredentialProviderAmazonPayEnvironmentType left, PaymentCredentialProviderAmazonPayEnvironmentType right) => left.Equals(right);
+        public static bool operator !=(PaymentCredentialProviderAmazonPayEnvironmentType left, PaymentCredentialProviderAmazonPayEnvironmentType right) => !left.Equals(right);
+
+        public static explicit operator string(PaymentCredentialProviderAmazonPayEnvironmentType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is PaymentCredentialProviderAmazonPayEnvironmentType other && Equals(other);
+        public bool Equals(PaymentCredentialProviderAmazonPayEnvironmentType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The Amazon Pay region the merchant's authorization token belongs to. AgentCore uses it to pick the Amazon Pay API host.
+    /// </summary>
+    [EnumType]
+    public readonly struct PaymentCredentialProviderAmazonPayRegionType : IEquatable<PaymentCredentialProviderAmazonPayRegionType>
+    {
+        private readonly string _value;
+
+        private PaymentCredentialProviderAmazonPayRegionType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static PaymentCredentialProviderAmazonPayRegionType Na { get; } = new PaymentCredentialProviderAmazonPayRegionType("NA");
+        public static PaymentCredentialProviderAmazonPayRegionType Eu { get; } = new PaymentCredentialProviderAmazonPayRegionType("EU");
+        public static PaymentCredentialProviderAmazonPayRegionType Jp { get; } = new PaymentCredentialProviderAmazonPayRegionType("JP");
+
+        public static bool operator ==(PaymentCredentialProviderAmazonPayRegionType left, PaymentCredentialProviderAmazonPayRegionType right) => left.Equals(right);
+        public static bool operator !=(PaymentCredentialProviderAmazonPayRegionType left, PaymentCredentialProviderAmazonPayRegionType right) => !left.Equals(right);
+
+        public static explicit operator string(PaymentCredentialProviderAmazonPayRegionType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is PaymentCredentialProviderAmazonPayRegionType other && Equals(other);
+        public bool Equals(PaymentCredentialProviderAmazonPayRegionType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The PayPal API environment
+    /// </summary>
+    [EnumType]
+    public readonly struct PaymentCredentialProviderPayPalEnvironmentType : IEquatable<PaymentCredentialProviderPayPalEnvironmentType>
+    {
+        private readonly string _value;
+
+        private PaymentCredentialProviderPayPalEnvironmentType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static PaymentCredentialProviderPayPalEnvironmentType Live { get; } = new PaymentCredentialProviderPayPalEnvironmentType("LIVE");
+        public static PaymentCredentialProviderPayPalEnvironmentType Sandbox { get; } = new PaymentCredentialProviderPayPalEnvironmentType("SANDBOX");
+
+        public static bool operator ==(PaymentCredentialProviderPayPalEnvironmentType left, PaymentCredentialProviderPayPalEnvironmentType right) => left.Equals(right);
+        public static bool operator !=(PaymentCredentialProviderPayPalEnvironmentType left, PaymentCredentialProviderPayPalEnvironmentType right) => !left.Equals(right);
+
+        public static explicit operator string(PaymentCredentialProviderPayPalEnvironmentType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is PaymentCredentialProviderPayPalEnvironmentType other && Equals(other);
+        public bool Equals(PaymentCredentialProviderPayPalEnvironmentType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -3273,6 +3370,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
         public static PaymentCredentialProviderVendorType CoinbaseCdp { get; } = new PaymentCredentialProviderVendorType("CoinbaseCDP");
         public static PaymentCredentialProviderVendorType StripePrivy { get; } = new PaymentCredentialProviderVendorType("StripePrivy");
+        public static PaymentCredentialProviderVendorType Stripe { get; } = new PaymentCredentialProviderVendorType("Stripe");
+        public static PaymentCredentialProviderVendorType PayPal { get; } = new PaymentCredentialProviderVendorType("PayPal");
+        public static PaymentCredentialProviderVendorType AmazonPay { get; } = new PaymentCredentialProviderVendorType("AmazonPay");
 
         public static bool operator ==(PaymentCredentialProviderVendorType left, PaymentCredentialProviderVendorType right) => left.Equals(right);
         public static bool operator !=(PaymentCredentialProviderVendorType left, PaymentCredentialProviderVendorType right) => !left.Equals(right);

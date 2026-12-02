@@ -195,6 +195,78 @@
       }
     }
   },
+  "aws-native:amplifygen3:DomainAssociation": {
+    "cfTypeName": "AWS::AmplifyGen3::DomainAssociation",
+    "properties": {
+      "appName": {
+        "type": "string",
+        "description": "The name of the app."
+      },
+      "dnsManagementType": {
+        "$ref": "#/types/aws-native:amplifygen3:DomainAssociationDnsManagementType",
+        "description": "Who manages the domain's DNS records. ROUTE_53: the service creates them in a Route 53 hosted zone of the account. MANUAL: the customer creates the records. NS_DELEGATION: the service creates a hosted zone and the customer delegates the domain to its name servers."
+      },
+      "domainName": {
+        "type": "string",
+        "description": "The custom domain name."
+      },
+      "routing": {
+        "$ref": "#/types/aws-native:amplifygen3:DomainAssociationRouting",
+        "description": "Where requests for the domain go. Specify exactly one of Alias and Redirect."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:index:Tag"
+        },
+        "description": "Tags to apply to the resource."
+      }
+    }
+  },
+  "aws-native:amplifygen3:IntegrationConfiguration": {
+    "cfTypeName": "AWS::AmplifyGen3::IntegrationConfiguration",
+    "properties": {
+      "environmentVariables": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:amplifygen3:IntegrationConfigurationEnvironmentVariable"
+        },
+        "description": "The environment variables the integration provides to connected apps."
+      },
+      "integrationName": {
+        "type": "string",
+        "description": "The name of the integration configuration. The name must be unique within the account and Region."
+      },
+      "integrationTypeId": {
+        "type": "string",
+        "description": "The integration type, from the catalog that ListIntegrationTypes returns: aws:s3:bucket, aws:dsql:cluster, aws:bedrock:model or custom."
+      },
+      "resourceConfiguration": {
+        "$ref": "#/types/aws-native:amplifygen3:IntegrationConfigurationResourceConfiguration",
+        "description": "The resource the integration targets. The Amazon S3, Aurora DSQL and custom targets cannot be changed after creation; the Amazon Bedrock target can."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:index:Tag"
+        },
+        "description": "The tags to apply to the integration configuration."
+      }
+    }
+  },
+  "aws-native:amplifygen3:IntegrationConnection": {
+    "cfTypeName": "AWS::AmplifyGen3::IntegrationConnection",
+    "properties": {
+      "environmentArn": {
+        "type": "string",
+        "description": "The ARN of the environment to connect the integration configuration to."
+      },
+      "integrationArn": {
+        "type": "string",
+        "description": "The ARN of the integration configuration to connect."
+      }
+    }
+  },
   "aws-native:apigateway:Account": {
     "cfTypeName": "AWS::ApiGateway::Account",
     "properties": {
@@ -19088,6 +19160,26 @@
       }
     }
   },
+  "aws-native:redshiftserverless:ExpressConfiguration": {
+    "cfTypeName": "AWS::RedshiftServerless::ExpressConfiguration",
+    "properties": {
+      "configParameters": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:redshiftserverless:ExpressConfigurationConfigParameter"
+        },
+        "description": "An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, use_fips_ssl, and the query monitoring metrics max_io_skew, max_join_row_count, max_nested_loop_join_row_count, max_query_blocks_read, max_query_execution_time, max_query_queue_time, max_query_temp_blocks_to_disk, max_return_row_count, and max_scan_row_count. Parameters you haven't set are returned with their default values."
+      },
+      "loggingConfiguration": {
+        "$ref": "#/types/aws-native:redshiftserverless:LoggingConfigurationProperties",
+        "description": "The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing."
+      },
+      "maxCapacity": {
+        "type": "integer",
+        "description": "The maximum data-warehouse capacity Amazon Redshift Serverless uses to serve queries, in Redshift Processing Units (RPUs). To remove a previously set maximum capacity, specify -1. Not returned when no maximum capacity is set."
+      }
+    }
+  },
   "aws-native:refactorspaces:Route": {
     "cfTypeName": "AWS::RefactorSpaces::Route",
     "properties": {
@@ -19854,6 +19946,45 @@
       "tableBucketArn": {
         "type": "string",
         "description": "The Amazon Resource Name (ARN) of the table bucket to create the namespace in."
+      }
+    }
+  },
+  "aws-native:s3tables:StorageLens": {
+    "cfTypeName": "AWS::S3Tables::StorageLens",
+    "properties": {
+      "advancedMetricsCategories": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:s3tables:StorageLensAdvancedMetricsCategoriesItem"
+        },
+        "description": "The advanced metrics categories enabled for the Storage Lens configuration. An empty list enables free metrics only."
+      },
+      "awsOrg": {
+        "$ref": "#/types/aws-native:s3tables:StorageLensAwsOrg"
+      },
+      "dataExport": {
+        "$ref": "#/types/aws-native:s3tables:StorageLensDataExport"
+      },
+      "exclude": {
+        "$ref": "#/types/aws-native:s3tables:StorageLensScope"
+      },
+      "include": {
+        "$ref": "#/types/aws-native:s3tables:StorageLensScope"
+      },
+      "isEnabled": {
+        "type": "boolean",
+        "description": "Indicates whether the Storage Lens configuration is enabled."
+      },
+      "storageLensConfigurationId": {
+        "type": "string",
+        "description": "The customer-provided identifier of the Storage Lens configuration. Unique within the account and region."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:index:Tag"
+        },
+        "description": "User tags (key-value pairs) to associate with the Storage Lens configuration."
       }
     }
   },

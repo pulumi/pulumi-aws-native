@@ -1054,10 +1054,44 @@ export type PaymentConnectorStatus = (typeof PaymentConnectorStatus)[keyof typeo
 export const PaymentConnectorType = {
     CoinbaseCdp: "CoinbaseCDP",
     StripePrivy: "StripePrivy",
+    Stripe: "Stripe",
+    PayPal: "PayPal",
+    AmazonPay: "AmazonPay",
     AwsBilling: "AwsBilling",
 } as const;
 
 export type PaymentConnectorType = (typeof PaymentConnectorType)[keyof typeof PaymentConnectorType];
+
+export const PaymentCredentialProviderAmazonPayEnvironmentType = {
+    Live: "LIVE",
+    Sandbox: "SANDBOX",
+} as const;
+
+/**
+ * The Amazon Pay API environment
+ */
+export type PaymentCredentialProviderAmazonPayEnvironmentType = (typeof PaymentCredentialProviderAmazonPayEnvironmentType)[keyof typeof PaymentCredentialProviderAmazonPayEnvironmentType];
+
+export const PaymentCredentialProviderAmazonPayRegionType = {
+    Na: "NA",
+    Eu: "EU",
+    Jp: "JP",
+} as const;
+
+/**
+ * The Amazon Pay region the merchant's authorization token belongs to. AgentCore uses it to pick the Amazon Pay API host.
+ */
+export type PaymentCredentialProviderAmazonPayRegionType = (typeof PaymentCredentialProviderAmazonPayRegionType)[keyof typeof PaymentCredentialProviderAmazonPayRegionType];
+
+export const PaymentCredentialProviderPayPalEnvironmentType = {
+    Live: "LIVE",
+    Sandbox: "SANDBOX",
+} as const;
+
+/**
+ * The PayPal API environment
+ */
+export type PaymentCredentialProviderPayPalEnvironmentType = (typeof PaymentCredentialProviderPayPalEnvironmentType)[keyof typeof PaymentCredentialProviderPayPalEnvironmentType];
 
 export const PaymentCredentialProviderSecretSourceType = {
     Managed: "MANAGED",
@@ -1072,6 +1106,9 @@ export type PaymentCredentialProviderSecretSourceType = (typeof PaymentCredentia
 export const PaymentCredentialProviderVendorType = {
     CoinbaseCdp: "CoinbaseCDP",
     StripePrivy: "StripePrivy",
+    Stripe: "Stripe",
+    PayPal: "PayPal",
+    AmazonPay: "AmazonPay",
 } as const;
 
 /**

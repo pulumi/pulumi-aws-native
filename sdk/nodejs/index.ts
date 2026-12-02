@@ -72,6 +72,7 @@ import * as agentregistry from "./agentregistry";
 import * as aiops from "./aiops";
 import * as amazonmq from "./amazonmq";
 import * as amplify from "./amplify";
+import * as amplifygen3 from "./amplifygen3";
 import * as amplifyuibuilder from "./amplifyuibuilder";
 import * as apigateway from "./apigateway";
 import * as apigatewayv2 from "./apigatewayv2";
@@ -88,6 +89,7 @@ import * as appsync from "./appsync";
 import * as aps from "./aps";
 import * as arcregionswitch from "./arcregionswitch";
 import * as arczonalshift from "./arczonalshift";
+import * as assurance from "./assurance";
 import * as athena from "./athena";
 import * as auditmanager from "./auditmanager";
 import * as autoscaling from "./autoscaling";
@@ -115,6 +117,7 @@ import * as chime from "./chime";
 import * as cleanrooms from "./cleanrooms";
 import * as cleanroomsml from "./cleanroomsml";
 import * as cloud9 from "./cloud9";
+import * as cloudextensions from "./cloudextensions";
 import * as cloudformation from "./cloudformation";
 import * as cloudfront from "./cloudfront";
 import * as cloudhsm from "./cloudhsm";
@@ -370,6 +373,7 @@ export {
     aiops,
     amazonmq,
     amplify,
+    amplifygen3,
     amplifyuibuilder,
     apigateway,
     apigatewayv2,
@@ -386,6 +390,7 @@ export {
     aps,
     arcregionswitch,
     arczonalshift,
+    assurance,
     athena,
     auditmanager,
     autoscaling,
@@ -413,6 +418,7 @@ export {
     cleanrooms,
     cleanroomsml,
     cloud9,
+    cloudextensions,
     cloudformation,
     cloudfront,
     cloudhsm,

@@ -14,9 +14,9 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type AccessGrantGrantee struct {
-	// The unique identifier of the Grantee
+	// The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
 	GranteeIdentifier string `pulumi:"granteeIdentifier"`
-	// Configures the transfer acceleration state for an Amazon S3 bucket.
+	// The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
 	GranteeType AccessGrantGranteeGranteeType `pulumi:"granteeType"`
 }
 
@@ -32,9 +32,9 @@ type AccessGrantGranteeInput interface {
 }
 
 type AccessGrantGranteeArgs struct {
-	// The unique identifier of the Grantee
+	// The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
 	GranteeIdentifier pulumi.StringInput `pulumi:"granteeIdentifier"`
-	// Configures the transfer acceleration state for an Amazon S3 bucket.
+	// The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
 	GranteeType AccessGrantGranteeGranteeTypeInput `pulumi:"granteeType"`
 }
 
@@ -64,12 +64,12 @@ func (o AccessGrantGranteeOutput) ToAccessGrantGranteeOutputWithContext(ctx cont
 	return o
 }
 
-// The unique identifier of the Grantee
+// The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
 func (o AccessGrantGranteeOutput) GranteeIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v AccessGrantGrantee) string { return v.GranteeIdentifier }).(pulumi.StringOutput)
 }
 
-// Configures the transfer acceleration state for an Amazon S3 bucket.
+// The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
 func (o AccessGrantGranteeOutput) GranteeType() AccessGrantGranteeGranteeTypeOutput {
 	return o.ApplyT(func(v AccessGrantGrantee) AccessGrantGranteeGranteeType { return v.GranteeType }).(AccessGrantGranteeGranteeTypeOutput)
 }
@@ -98,7 +98,7 @@ func (o AccessGrantGranteePtrOutput) Elem() AccessGrantGranteeOutput {
 	}).(AccessGrantGranteeOutput)
 }
 
-// The unique identifier of the Grantee
+// The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
 func (o AccessGrantGranteePtrOutput) GranteeIdentifier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccessGrantGrantee) *string {
 		if v == nil {
@@ -108,7 +108,7 @@ func (o AccessGrantGranteePtrOutput) GranteeIdentifier() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Configures the transfer acceleration state for an Amazon S3 bucket.
+// The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
 func (o AccessGrantGranteePtrOutput) GranteeType() AccessGrantGranteeGranteeTypePtrOutput {
 	return o.ApplyT(func(v *AccessGrantGrantee) *AccessGrantGranteeGranteeType {
 		if v == nil {

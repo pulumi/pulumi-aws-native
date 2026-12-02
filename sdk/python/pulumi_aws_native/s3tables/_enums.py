@@ -7,6 +7,10 @@ import pulumi
 from enum import Enum
 
 __all__ = [
+    'StorageLensAdvancedMetricsCategoriesItem',
+    'StorageLensEncryptionConfigurationSseAlgorithm',
+    'StorageLensS3BucketDestinationFormat',
+    'StorageLensS3BucketDestinationOutputSchemaVersion',
     'TableBucketEncryptionConfigurationSseAlgorithm',
     'TableBucketMetricsConfigurationStatus',
     'TableBucketPartitionedPrefixPartitionDateSource',
@@ -21,6 +25,39 @@ __all__ = [
     'TableStorageClassConfigurationStorageClass',
     'TableWithoutMetadata',
 ]
+
+
+@pulumi.type_token("aws-native:s3tables:StorageLensAdvancedMetricsCategoriesItem")
+class StorageLensAdvancedMetricsCategoriesItem(_builtins.str, Enum):
+    ACTIVITY_METRICS = "ActivityMetrics"
+    MAINTENANCE_METRICS = "MaintenanceMetrics"
+    STORAGE_METRICS = "StorageMetrics"
+
+
+@pulumi.type_token("aws-native:s3tables:StorageLensEncryptionConfigurationSseAlgorithm")
+class StorageLensEncryptionConfigurationSseAlgorithm(_builtins.str, Enum):
+    """
+    Server-side encryption algorithm
+    """
+    AES256 = "AES256"
+    AWSKMS = "aws:kms"
+
+
+@pulumi.type_token("aws-native:s3tables:StorageLensS3BucketDestinationFormat")
+class StorageLensS3BucketDestinationFormat(_builtins.str, Enum):
+    """
+    The export format.
+    """
+    CSV = "CSV"
+    PARQUET = "Parquet"
+
+
+@pulumi.type_token("aws-native:s3tables:StorageLensS3BucketDestinationOutputSchemaVersion")
+class StorageLensS3BucketDestinationOutputSchemaVersion(_builtins.str, Enum):
+    """
+    The schema version of the export file.
+    """
+    V1 = "V_1"
 
 
 @pulumi.type_token("aws-native:s3tables:TableBucketEncryptionConfigurationSseAlgorithm")
