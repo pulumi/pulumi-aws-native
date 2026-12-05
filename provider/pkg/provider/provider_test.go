@@ -2901,6 +2901,89 @@ func TestListenerRuleIgnoreChangesPreservesWeights(t *testing.T) {
 	}
 }
 
+// Repro for PVD-5032. Cloud Control is mocked; this tests the provider's
+// checkpoint and outgoing patch, not whether S3 accepts the patch.
+func TestS3BucketRefreshWithBackupTag(t *testing.T) {
+	const resourceType = "aws-native:s3:Bucket"
+	data, err := os.ReadFile("../../cmd/pulumi-resource-aws-native/metadata.json")
+	require.NoError(t, err)
+	var meta metadata.CloudAPIMetadata
+	require.NoError(t, json.Unmarshal(data, &meta))
+	spec := meta.Resources[resourceType]
+	require.Equal(t, "tags", spec.TagsProperty)
+	urn := resource.NewURN("stack", "project", "", resourceType, "bucket")
+	tag := func(key string) map[string]any { return map[string]any{"Key": key, "Value": "1"} }
+	userTags := func(aValue string) []any {
+		return []any{map[string]any{"key": "a", "value": aValue}, map[string]any{"key": "b", "value": "1"}}
+	}
+	desired := resource.NewPropertyMapFromMap(map[string]any{"tags": userTags("1")})
+	for _, tc := range []struct {
+		name       string
+		tags       []any
+		liveAValue string
+	}{
+		{"reorder only", []any{tag("b"), tag("a")}, "1"},
+		{"backup tag first", []any{tag("aws:backup:enabled"), tag("b"), tag("a")}, "1"},
+		{"backup tag last", []any{tag("b"), tag("a"), tag("aws:backup:enabled")}, "1"},
+		{"backup tag and user drift", []any{
+			tag("aws:backup:enabled"), tag("b"), map[string]any{"Key": "a", "Value": "2"},
+		}, "2"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			ccc := client.NewMockCloudControlClient(gomock.NewController(t))
+			p := &cfnProvider{name: "test", resourceMap: &meta, ccc: ccc, canceler: &cancellationContext{context: ctx}}
+			live := map[string]any{"Tags": tc.tags}
+			ccc.EXPECT().Read(ctx, spec.CfType, "bucket").Return(live, true, nil).Times(2)
+			checkpoint := mustMarshalProperties(t, resources.CheckpointPropertyMap(desired, desired))
+			var refreshed resource.PropertyMap
+			for i := 0; i < 2; i++ {
+				read, err := p.Read(ctx, &pulumirpc.ReadRequest{Urn: string(urn), Id: "bucket", Properties: checkpoint})
+				require.NoError(t, err)
+				checkpoint = read.Properties
+				refreshed = mustUnmarshalProperties(t, read.Inputs)
+				outputs := mustUnmarshalProperties(t, checkpoint)
+				wantOutputs := make([]any, 0, len(tc.tags))
+				for _, item := range tc.tags {
+					cfnTag := item.(map[string]any)
+					wantOutputs = append(wantOutputs, map[string]any{"key": cfnTag["Key"], "value": cfnTag["Value"]})
+				}
+				assert.Equal(t, wantOutputs, outputs.Mappable()["tags"])
+				assert.Equal(t, refreshed, resources.ParseCheckpointObject(outputs))
+				assert.ElementsMatch(t, userTags(tc.liveAValue), refreshed.Mappable()["tags"],
+					"refresh %d must preserve valid user tags and reflect real drift", i+1)
+			}
+			diff, err := p.Diff(ctx, &pulumirpc.DiffRequest{
+				Urn: string(urn), Id: "bucket", Olds: checkpoint, News: mustMarshalProperties(t, desired),
+			})
+			require.NoError(t, err)
+			if tc.liveAValue == "1" {
+				assert.Equal(t, pulumirpc.DiffResponse_DIFF_NONE, diff.Changes)
+			} else {
+				assert.Equal(t, pulumirpc.DiffResponse_DIFF_UNKNOWN, diff.Changes, "user tag drift must remain visible")
+			}
+			// Simulate the engine's whole-property ignoreChanges reset, while changing an unrelated input.
+			news := desired.Copy()
+			require.True(t, resource.PropertyPath{"tags"}.Reset(refreshed, news))
+			news["versioningConfiguration"] = resource.NewObjectProperty(resource.PropertyMap{
+				"status": resource.NewStringProperty("Enabled"),
+			})
+			ccc.EXPECT().Update(ctx, urn, spec.CfType, "bucket", gomock.Any()).DoAndReturn(
+				func(_ context.Context, _ resource.URN, _, _ string, ops []jsonpatch.JsonPatchOperation) (map[string]any, error) {
+					assert.Len(t, ops, 1, "an unrelated update must not rewrite tags: %+v", ops)
+					assert.Contains(t, ops, jsonpatch.JsonPatchOperation{
+						Operation: "add", Path: "/VersioningConfiguration", Value: map[string]any{"Status": "Enabled"},
+					})
+					return live, nil
+				})
+			_, err = p.Update(ctx, &pulumirpc.UpdateRequest{
+				Urn: string(urn), Id: "bucket", Olds: checkpoint, News: mustMarshalProperties(t, news),
+			})
+			require.NoError(t, err)
+		})
+	}
+}
+
 func TestStandardResourceReadReturnsOwnershipFilteredInputs(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()
