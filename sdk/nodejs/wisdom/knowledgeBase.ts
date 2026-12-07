@@ -82,7 +82,7 @@ export class KnowledgeBase extends pulumi.CustomResource {
     /**
      * The tags used to organize, track, or control access for this resource.
      */
-    declare public readonly tags: pulumi.Output<outputs.CreateOnlyTag[] | undefined>;
+    declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
     /**
      * Contains details about how to ingest the documents in a data source.
      */
@@ -125,7 +125,7 @@ export class KnowledgeBase extends pulumi.CustomResource {
             resourceInputs["vectorIngestionConfiguration"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["description", "knowledgeBaseType", "name", "serverSideEncryptionConfiguration", "sourceConfiguration", "tags[*]"] };
+        const replaceOnChanges = { replaceOnChanges: ["description", "knowledgeBaseType", "name", "serverSideEncryptionConfiguration", "sourceConfiguration"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(KnowledgeBase.__pulumiType, name, resourceInputs, opts);
     }
@@ -162,7 +162,7 @@ export interface KnowledgeBaseArgs {
     /**
      * The tags used to organize, track, or control access for this resource.
      */
-    tags?: pulumi.Input<pulumi.Input<inputs.CreateOnlyTagArgs>[] | undefined>;
+    tags?: pulumi.Input<pulumi.Input<inputs.TagArgs>[] | undefined>;
     /**
      * Contains details about how to ingest the documents in a data source.
      */

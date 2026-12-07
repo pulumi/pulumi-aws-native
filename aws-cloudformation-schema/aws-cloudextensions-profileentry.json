@@ -183,15 +183,7 @@
         },
         "ExtensionKey" : {
           "description" : "Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.",
-          "type" : "object",
-          "properties" : {
-            "AccessKeyId" : {
-              "description" : "The service-generated access key id.",
-              "type" : "string",
-              "pattern" : "^CXEK[A-Z0-9]{16}$"
-            }
-          },
-          "additionalProperties" : false
+          "$ref" : "#/definitions/InheritedExtensionKey"
         }
       },
       "oneOf" : [ {
@@ -201,6 +193,29 @@
       }, {
         "required" : [ "ExtensionKey" ]
       } ],
+      "additionalProperties" : false
+    },
+    "InheritedExtensionKey" : {
+      "description" : "Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.",
+      "type" : "object",
+      "properties" : {
+        "AccessKeyId" : {
+          "description" : "The service-generated access key id.",
+          "type" : "string",
+          "pattern" : "^CXEK[A-Z0-9]{16}$"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "InheritedHttp" : {
+      "description" : "The defaults for HTTP interfaces.",
+      "type" : "object",
+      "properties" : {
+        "Authentication" : {
+          "description" : "The authentication inherited for HTTP interfaces.",
+          "$ref" : "#/definitions/InheritedAuthentication"
+        }
+      },
       "additionalProperties" : false
     },
     "Interface" : {
@@ -398,14 +413,7 @@
           "properties" : {
             "Http" : {
               "description" : "The defaults for HTTP interfaces.",
-              "type" : "object",
-              "properties" : {
-                "Authentication" : {
-                  "description" : "The authentication inherited for HTTP interfaces.",
-                  "$ref" : "#/definitions/InheritedAuthentication"
-                }
-              },
-              "additionalProperties" : false
+              "$ref" : "#/definitions/InheritedHttp"
             }
           },
           "additionalProperties" : false

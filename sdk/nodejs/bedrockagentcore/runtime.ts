@@ -76,6 +76,10 @@ export class Runtime extends pulumi.CustomResource {
      */
     declare public readonly capacityProviderConfiguration: pulumi.Output<outputs.bedrockagentcore.RuntimeCapacityProviderConfiguration | undefined>;
     /**
+     * CPU configurations for the agent runtime
+     */
+    declare public readonly cpuConfigurations: pulumi.Output<outputs.bedrockagentcore.RuntimeCpuConfiguration[] | undefined>;
+    /**
      * Timestamp when the Agent was created
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
@@ -143,6 +147,7 @@ export class Runtime extends pulumi.CustomResource {
      * Workload identity details for the agent
      */
     declare public /*out*/ readonly workloadIdentityDetails: pulumi.Output<outputs.bedrockagentcore.RuntimeWorkloadIdentityDetails>;
+    declare public readonly workloadIdentityTemplateArn: pulumi.Output<string | undefined>;
 
     /**
      * Create a Runtime resource with the given unique name, arguments, and options.
@@ -168,6 +173,7 @@ export class Runtime extends pulumi.CustomResource {
             resourceInputs["agentRuntimeName"] = args?.agentRuntimeName;
             resourceInputs["authorizerConfiguration"] = args?.authorizerConfiguration;
             resourceInputs["capacityProviderConfiguration"] = args?.capacityProviderConfiguration;
+            resourceInputs["cpuConfigurations"] = args?.cpuConfigurations;
             resourceInputs["description"] = args?.description;
             resourceInputs["environmentVariables"] = args?.environmentVariables;
             resourceInputs["filesystemConfigurations"] = args?.filesystemConfigurations;
@@ -180,6 +186,7 @@ export class Runtime extends pulumi.CustomResource {
             resourceInputs["resourceConfigurations"] = args?.resourceConfigurations;
             resourceInputs["roleArn"] = args?.roleArn;
             resourceInputs["tags"] = args?.tags;
+            resourceInputs["workloadIdentityTemplateArn"] = args?.workloadIdentityTemplateArn;
             resourceInputs["agentRuntimeArn"] = undefined /*out*/;
             resourceInputs["agentRuntimeId"] = undefined /*out*/;
             resourceInputs["agentRuntimeVersion"] = undefined /*out*/;
@@ -196,6 +203,7 @@ export class Runtime extends pulumi.CustomResource {
             resourceInputs["agentRuntimeVersion"] = undefined /*out*/;
             resourceInputs["authorizerConfiguration"] = undefined /*out*/;
             resourceInputs["capacityProviderConfiguration"] = undefined /*out*/;
+            resourceInputs["cpuConfigurations"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["description"] = undefined /*out*/;
             resourceInputs["environmentVariables"] = undefined /*out*/;
@@ -213,9 +221,10 @@ export class Runtime extends pulumi.CustomResource {
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["workloadIdentityDetails"] = undefined /*out*/;
+            resourceInputs["workloadIdentityTemplateArn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["agentRuntimeName"] };
+        const replaceOnChanges = { replaceOnChanges: ["agentRuntimeName", "cpuConfigurations[*]"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(Runtime.__pulumiType, name, resourceInputs, opts);
     }
@@ -241,6 +250,10 @@ export interface RuntimeArgs {
      * Capacity provider configuration for the agent runtime
      */
     capacityProviderConfiguration?: pulumi.Input<inputs.bedrockagentcore.RuntimeCapacityProviderConfigurationArgs | undefined>;
+    /**
+     * CPU configurations for the agent runtime
+     */
+    cpuConfigurations?: pulumi.Input<pulumi.Input<inputs.bedrockagentcore.RuntimeCpuConfigurationArgs>[] | undefined>;
     /**
      * Description of the resource
      */
@@ -289,4 +302,5 @@ export interface RuntimeArgs {
      * The tags for the agent.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    workloadIdentityTemplateArn?: pulumi.Input<string | undefined>;
 }

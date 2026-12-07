@@ -30,7 +30,7 @@ class KnowledgeBaseArgs:
                  rendering_configuration: pulumi.Input[Optional['KnowledgeBaseRenderingConfigurationArgs']] = None,
                  server_side_encryption_configuration: pulumi.Input[Optional['KnowledgeBaseServerSideEncryptionConfigurationArgs']] = None,
                  source_configuration: pulumi.Input[Optional[Union['KnowledgeBaseSourceConfiguration0PropertiesArgs', 'KnowledgeBaseSourceConfiguration1PropertiesArgs']]] = None,
-                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.CreateOnlyTagArgs']]]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
                  vector_ingestion_configuration: pulumi.Input[Optional['KnowledgeBaseVectorIngestionConfigurationArgs']] = None):
         """
         The set of arguments for constructing a KnowledgeBase resource.
@@ -41,7 +41,7 @@ class KnowledgeBaseArgs:
         :param pulumi.Input['KnowledgeBaseRenderingConfigurationArgs'] rendering_configuration: Information about how to render the content.
         :param pulumi.Input['KnowledgeBaseServerSideEncryptionConfigurationArgs'] server_side_encryption_configuration: This customer managed key must have a policy that allows `kms:CreateGrant` and `kms:DescribeKey` permissions to the IAM identity using the key to invoke Wisdom. For more information about setting up a customer managed key for Wisdom, see [Enable Connect Customer Wisdom for your instance](https://docs.aws.amazon.com/connect/latest/adminguide/enable-wisdom.html) . For information about valid ID values, see [Key identifiers (KeyId)](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) in the *AWS Key Management Service Developer Guide* .
         :param pulumi.Input[Union['KnowledgeBaseSourceConfiguration0PropertiesArgs', 'KnowledgeBaseSourceConfiguration1PropertiesArgs']] source_configuration: The source of the knowledge base content. Only set this argument for EXTERNAL or Managed knowledge bases.
-        :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.CreateOnlyTagArgs']]] tags: The tags used to organize, track, or control access for this resource.
+        :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags used to organize, track, or control access for this resource.
         :param pulumi.Input['KnowledgeBaseVectorIngestionConfigurationArgs'] vector_ingestion_configuration: Contains details about how to ingest the documents in a data source.
         """
         pulumi.set(__self__, "knowledge_base_type", knowledge_base_type)
@@ -134,14 +134,14 @@ class KnowledgeBaseArgs:
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.CreateOnlyTagArgs']]]]:
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]:
         """
         The tags used to organize, track, or control access for this resource.
         """
         return pulumi.get(self, "tags")
 
     @tags.setter
-    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.CreateOnlyTagArgs']]]]):
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]):
         pulumi.set(self, "tags", value)
 
     @_builtins.property
@@ -169,7 +169,7 @@ class KnowledgeBase(pulumi.CustomResource):
                  rendering_configuration: pulumi.Input[Optional[Union['KnowledgeBaseRenderingConfigurationArgs', 'KnowledgeBaseRenderingConfigurationArgsDict', 'outputs.KnowledgeBaseRenderingConfiguration']]] = None,
                  server_side_encryption_configuration: pulumi.Input[Optional[Union['KnowledgeBaseServerSideEncryptionConfigurationArgs', 'KnowledgeBaseServerSideEncryptionConfigurationArgsDict', 'outputs.KnowledgeBaseServerSideEncryptionConfiguration']]] = None,
                  source_configuration: pulumi.Input[Optional[Union[Union['KnowledgeBaseSourceConfiguration0PropertiesArgs', 'KnowledgeBaseSourceConfiguration0PropertiesArgsDict', 'outputs.KnowledgeBaseSourceConfiguration0Properties'], Union['KnowledgeBaseSourceConfiguration1PropertiesArgs', 'KnowledgeBaseSourceConfiguration1PropertiesArgsDict', 'outputs.KnowledgeBaseSourceConfiguration1Properties']]]] = None,
-                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.CreateOnlyTagArgs', '_root_inputs.CreateOnlyTagArgsDict', '_root_outputs.CreateOnlyTag']]]]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  vector_ingestion_configuration: pulumi.Input[Optional[Union['KnowledgeBaseVectorIngestionConfigurationArgs', 'KnowledgeBaseVectorIngestionConfigurationArgsDict', 'outputs.KnowledgeBaseVectorIngestionConfiguration']]] = None,
                  __props__=None):
         """
@@ -183,7 +183,7 @@ class KnowledgeBase(pulumi.CustomResource):
         :param pulumi.Input[Union['KnowledgeBaseRenderingConfigurationArgs', 'KnowledgeBaseRenderingConfigurationArgsDict', 'outputs.KnowledgeBaseRenderingConfiguration']] rendering_configuration: Information about how to render the content.
         :param pulumi.Input[Union['KnowledgeBaseServerSideEncryptionConfigurationArgs', 'KnowledgeBaseServerSideEncryptionConfigurationArgsDict', 'outputs.KnowledgeBaseServerSideEncryptionConfiguration']] server_side_encryption_configuration: This customer managed key must have a policy that allows `kms:CreateGrant` and `kms:DescribeKey` permissions to the IAM identity using the key to invoke Wisdom. For more information about setting up a customer managed key for Wisdom, see [Enable Connect Customer Wisdom for your instance](https://docs.aws.amazon.com/connect/latest/adminguide/enable-wisdom.html) . For information about valid ID values, see [Key identifiers (KeyId)](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id) in the *AWS Key Management Service Developer Guide* .
         :param pulumi.Input[Union[Union['KnowledgeBaseSourceConfiguration0PropertiesArgs', 'KnowledgeBaseSourceConfiguration0PropertiesArgsDict', 'outputs.KnowledgeBaseSourceConfiguration0Properties'], Union['KnowledgeBaseSourceConfiguration1PropertiesArgs', 'KnowledgeBaseSourceConfiguration1PropertiesArgsDict', 'outputs.KnowledgeBaseSourceConfiguration1Properties']]] source_configuration: The source of the knowledge base content. Only set this argument for EXTERNAL or Managed knowledge bases.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.CreateOnlyTagArgs', '_root_inputs.CreateOnlyTagArgsDict', '_root_outputs.CreateOnlyTag']]]] tags: The tags used to organize, track, or control access for this resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags used to organize, track, or control access for this resource.
         :param pulumi.Input[Union['KnowledgeBaseVectorIngestionConfigurationArgs', 'KnowledgeBaseVectorIngestionConfigurationArgsDict', 'outputs.KnowledgeBaseVectorIngestionConfiguration']] vector_ingestion_configuration: Contains details about how to ingest the documents in a data source.
         """
         ...
@@ -216,7 +216,7 @@ class KnowledgeBase(pulumi.CustomResource):
                  rendering_configuration: pulumi.Input[Optional[Union['KnowledgeBaseRenderingConfigurationArgs', 'KnowledgeBaseRenderingConfigurationArgsDict', 'outputs.KnowledgeBaseRenderingConfiguration']]] = None,
                  server_side_encryption_configuration: pulumi.Input[Optional[Union['KnowledgeBaseServerSideEncryptionConfigurationArgs', 'KnowledgeBaseServerSideEncryptionConfigurationArgsDict', 'outputs.KnowledgeBaseServerSideEncryptionConfiguration']]] = None,
                  source_configuration: pulumi.Input[Optional[Union[Union['KnowledgeBaseSourceConfiguration0PropertiesArgs', 'KnowledgeBaseSourceConfiguration0PropertiesArgsDict', 'outputs.KnowledgeBaseSourceConfiguration0Properties'], Union['KnowledgeBaseSourceConfiguration1PropertiesArgs', 'KnowledgeBaseSourceConfiguration1PropertiesArgsDict', 'outputs.KnowledgeBaseSourceConfiguration1Properties']]]] = None,
-                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.CreateOnlyTagArgs', '_root_inputs.CreateOnlyTagArgsDict', '_root_outputs.CreateOnlyTag']]]]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  vector_ingestion_configuration: pulumi.Input[Optional[Union['KnowledgeBaseVectorIngestionConfigurationArgs', 'KnowledgeBaseVectorIngestionConfigurationArgsDict', 'outputs.KnowledgeBaseVectorIngestionConfiguration']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -239,7 +239,7 @@ class KnowledgeBase(pulumi.CustomResource):
             __props__.__dict__["vector_ingestion_configuration"] = vector_ingestion_configuration
             __props__.__dict__["knowledge_base_arn"] = None
             __props__.__dict__["knowledge_base_id"] = None
-        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["description", "knowledgeBaseType", "name", "serverSideEncryptionConfiguration", "sourceConfiguration", "tags[*]"])
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["description", "knowledgeBaseType", "name", "serverSideEncryptionConfiguration", "sourceConfiguration"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(KnowledgeBase, __self__).__init__(
             'aws-native:wisdom:KnowledgeBase',
@@ -347,7 +347,7 @@ class KnowledgeBase(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def tags(self) -> pulumi.Output[Optional[Sequence['_root_outputs.CreateOnlyTag']]]:
+    def tags(self) -> pulumi.Output[Optional[Sequence['_root_outputs.Tag']]]:
         """
         The tags used to organize, track, or control access for this resource.
         """

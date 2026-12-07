@@ -75,6 +75,7 @@ namespace Pulumi.AwsNative.Cognito
     [OutputType]
     public sealed class GetUserPoolIdentityProviderResult
     {
+        public readonly Outputs.UserPoolIdentityProviderAcrMapping? AcrMapping;
         /// <summary>
         /// A mapping of IdP attributes to standard and custom user pool attributes. Specify a user pool attribute as the key of the key-value pair, and the IdP attribute claim name as the value.
         /// </summary>
@@ -118,12 +119,15 @@ namespace Pulumi.AwsNative.Cognito
 
         [OutputConstructor]
         private GetUserPoolIdentityProviderResult(
+            Outputs.UserPoolIdentityProviderAcrMapping? acrMapping,
+
             ImmutableDictionary<string, string>? attributeMapping,
 
             ImmutableArray<string> idpIdentifiers,
 
             ImmutableDictionary<string, string>? providerDetails)
         {
+            AcrMapping = acrMapping;
             AttributeMapping = attributeMapping;
             IdpIdentifiers = idpIdentifiers;
             ProviderDetails = providerDetails;

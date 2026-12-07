@@ -29,9 +29,19 @@ namespace Pulumi.AwsNative.Ec2
 
         /// <summary>
         /// The Availability Zone of the instance.
+        /// 
+        /// On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
         /// </summary>
         [Output("availabilityZone")]
         public Output<string?> AvailabilityZone { get; private set; } = null!;
+
+        /// <summary>
+        /// The ID of the Availability Zone of the instance.
+        /// 
+        /// On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+        /// </summary>
+        [Output("availabilityZoneId")]
+        public Output<string?> AvailabilityZoneId { get; private set; } = null!;
 
         /// <summary>
         /// The block device mapping entries that defines the block devices to attach to the instance at launch.
@@ -329,6 +339,7 @@ namespace Pulumi.AwsNative.Ec2
                 ReplaceOnChanges =
                 {
                     "availabilityZone",
+                    "availabilityZoneId",
                     "cpuOptions",
                     "elasticGpuSpecifications[*]",
                     "elasticInferenceAccelerators[*]",
@@ -383,9 +394,19 @@ namespace Pulumi.AwsNative.Ec2
 
         /// <summary>
         /// The Availability Zone of the instance.
+        /// 
+        /// On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
         /// </summary>
         [Input("availabilityZone")]
         public Input<string>? AvailabilityZone { get; set; }
+
+        /// <summary>
+        /// The ID of the Availability Zone of the instance.
+        /// 
+        /// On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+        /// </summary>
+        [Input("availabilityZoneId")]
+        public Input<string>? AvailabilityZoneId { get; set; }
 
         [Input("blockDeviceMappings")]
         private InputList<Inputs.InstanceBlockDeviceMappingArgs>? _blockDeviceMappings;

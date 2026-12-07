@@ -71,6 +71,10 @@ export interface GetAiPromptResult {
     readonly modelId?: string;
     readonly modifiedTimeSeconds?: number;
     /**
+     * The tags used to organize, track, or control access for this resource.
+     */
+    readonly tags?: {[key: string]: string};
+    /**
      * The configuration of the prompt template for this AI Prompt.
      */
     readonly templateConfiguration?: outputs.wisdom.AiPromptAiPromptTemplateConfiguration;

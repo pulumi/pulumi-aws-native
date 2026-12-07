@@ -838,6 +838,13 @@ export const RouterOutputResourceFabricLatencyMode = {
 
 export type RouterOutputResourceFabricLatencyMode = (typeof RouterOutputResourceFabricLatencyMode)[keyof typeof RouterOutputResourceFabricLatencyMode];
 
+export const RouterOutputResourceFabricSwitchingMode = {
+    Immediate: "IMMEDIATE",
+    KeyFrame: "KEY_FRAME",
+} as const;
+
+export type RouterOutputResourceFabricSwitchingMode = (typeof RouterOutputResourceFabricSwitchingMode)[keyof typeof RouterOutputResourceFabricSwitchingMode];
+
 export const RouterOutputResourceFlowTransitEncryptionKeyType = {
     SecretsManager: "SECRETS_MANAGER",
     Automatic: "AUTOMATIC",

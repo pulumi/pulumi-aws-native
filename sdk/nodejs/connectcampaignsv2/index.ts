@@ -15,6 +15,26 @@ export const getCampaign: typeof import("./getCampaign").getCampaign = null as a
 export const getCampaignOutput: typeof import("./getCampaign").getCampaignOutput = null as any;
 utilities.lazyLoad(exports, ["getCampaign","getCampaignOutput"], () => require("./getCampaign"));
 
+export { GetInstanceIntegrationArgs, GetInstanceIntegrationResult, GetInstanceIntegrationOutputArgs } from "./getInstanceIntegration";
+export const getInstanceIntegration: typeof import("./getInstanceIntegration").getInstanceIntegration = null as any;
+export const getInstanceIntegrationOutput: typeof import("./getInstanceIntegration").getInstanceIntegrationOutput = null as any;
+utilities.lazyLoad(exports, ["getInstanceIntegration","getInstanceIntegrationOutput"], () => require("./getInstanceIntegration"));
+
+export { GetInstanceOnboardingArgs, GetInstanceOnboardingResult, GetInstanceOnboardingOutputArgs } from "./getInstanceOnboarding";
+export const getInstanceOnboarding: typeof import("./getInstanceOnboarding").getInstanceOnboarding = null as any;
+export const getInstanceOnboardingOutput: typeof import("./getInstanceOnboarding").getInstanceOnboardingOutput = null as any;
+utilities.lazyLoad(exports, ["getInstanceOnboarding","getInstanceOnboardingOutput"], () => require("./getInstanceOnboarding"));
+
+export { InstanceIntegrationArgs } from "./instanceIntegration";
+export type InstanceIntegration = import("./instanceIntegration").InstanceIntegration;
+export const InstanceIntegration: typeof import("./instanceIntegration").InstanceIntegration = null as any;
+utilities.lazyLoad(exports, ["InstanceIntegration"], () => require("./instanceIntegration"));
+
+export { InstanceOnboardingArgs } from "./instanceOnboarding";
+export type InstanceOnboarding = import("./instanceOnboarding").InstanceOnboarding;
+export const InstanceOnboarding: typeof import("./instanceOnboarding").InstanceOnboarding = null as any;
+utilities.lazyLoad(exports, ["InstanceOnboarding"], () => require("./instanceOnboarding"));
+
 
 // Export enums:
 export * from "../types/enums/connectcampaignsv2";
@@ -25,6 +45,10 @@ const _module = {
         switch (type) {
             case "aws-native:connectcampaignsv2:Campaign":
                 return new Campaign(name, <any>undefined, { urn })
+            case "aws-native:connectcampaignsv2:InstanceIntegration":
+                return new InstanceIntegration(name, <any>undefined, { urn })
+            case "aws-native:connectcampaignsv2:InstanceOnboarding":
+                return new InstanceOnboarding(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

@@ -1394,6 +1394,98 @@ func (in *registryRecordOAuthCredentialProviderGrantTypePtr) ToRegistryRecordOAu
 	return pulumi.ToOutputWithContext(ctx, in).(RegistryRecordOAuthCredentialProviderGrantTypePtrOutput)
 }
 
+// The quarantine status of the workload that the record describes.
+type RegistryRecordQuarantineStatus string
+
+const (
+	RegistryRecordQuarantineStatusQuarantining   = RegistryRecordQuarantineStatus("QUARANTINING")
+	RegistryRecordQuarantineStatusQuarantined    = RegistryRecordQuarantineStatus("QUARANTINED")
+	RegistryRecordQuarantineStatusUnquarantining = RegistryRecordQuarantineStatus("UNQUARANTINING")
+)
+
+type RegistryRecordQuarantineStatusOutput struct{ *pulumi.OutputState }
+
+func (RegistryRecordQuarantineStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RegistryRecordQuarantineStatus)(nil)).Elem()
+}
+
+func (o RegistryRecordQuarantineStatusOutput) ToRegistryRecordQuarantineStatusOutput() RegistryRecordQuarantineStatusOutput {
+	return o
+}
+
+func (o RegistryRecordQuarantineStatusOutput) ToRegistryRecordQuarantineStatusOutputWithContext(ctx context.Context) RegistryRecordQuarantineStatusOutput {
+	return o
+}
+
+func (o RegistryRecordQuarantineStatusOutput) ToRegistryRecordQuarantineStatusPtrOutput() RegistryRecordQuarantineStatusPtrOutput {
+	return o.ToRegistryRecordQuarantineStatusPtrOutputWithContext(context.Background())
+}
+
+func (o RegistryRecordQuarantineStatusOutput) ToRegistryRecordQuarantineStatusPtrOutputWithContext(ctx context.Context) RegistryRecordQuarantineStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RegistryRecordQuarantineStatus) *RegistryRecordQuarantineStatus {
+		return &v
+	}).(RegistryRecordQuarantineStatusPtrOutput)
+}
+
+func (o RegistryRecordQuarantineStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o RegistryRecordQuarantineStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RegistryRecordQuarantineStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o RegistryRecordQuarantineStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RegistryRecordQuarantineStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RegistryRecordQuarantineStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type RegistryRecordQuarantineStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (RegistryRecordQuarantineStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RegistryRecordQuarantineStatus)(nil)).Elem()
+}
+
+func (o RegistryRecordQuarantineStatusPtrOutput) ToRegistryRecordQuarantineStatusPtrOutput() RegistryRecordQuarantineStatusPtrOutput {
+	return o
+}
+
+func (o RegistryRecordQuarantineStatusPtrOutput) ToRegistryRecordQuarantineStatusPtrOutputWithContext(ctx context.Context) RegistryRecordQuarantineStatusPtrOutput {
+	return o
+}
+
+func (o RegistryRecordQuarantineStatusPtrOutput) Elem() RegistryRecordQuarantineStatusOutput {
+	return o.ApplyT(func(v *RegistryRecordQuarantineStatus) RegistryRecordQuarantineStatus {
+		if v != nil {
+			return *v
+		}
+		var ret RegistryRecordQuarantineStatus
+		return ret
+	}).(RegistryRecordQuarantineStatusOutput)
+}
+
+func (o RegistryRecordQuarantineStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RegistryRecordQuarantineStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RegistryRecordQuarantineStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 // The type of the registry record.
 type RegistryRecordRecordType string
 
@@ -2139,6 +2231,8 @@ func init() {
 	pulumi.RegisterOutputType(RegistryRecordCredentialProviderConfigurationCredentialProviderTypePtrOutput{})
 	pulumi.RegisterOutputType(RegistryRecordOAuthCredentialProviderGrantTypeOutput{})
 	pulumi.RegisterOutputType(RegistryRecordOAuthCredentialProviderGrantTypePtrOutput{})
+	pulumi.RegisterOutputType(RegistryRecordQuarantineStatusOutput{})
+	pulumi.RegisterOutputType(RegistryRecordQuarantineStatusPtrOutput{})
 	pulumi.RegisterOutputType(RegistryRecordRecordTypeOutput{})
 	pulumi.RegisterOutputType(RegistryRecordRecordTypePtrOutput{})
 	pulumi.RegisterOutputType(RegistryRecordSkillSourceCredentialProviderConfigurationCredentialProviderTypeOutput{})

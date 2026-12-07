@@ -24,7 +24,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetAiPromptResult:
-    def __init__(__self__, ai_prompt_arn=None, ai_prompt_id=None, assistant_arn=None, description=None, inference_configuration=None, model_id=None, modified_time_seconds=None, template_configuration=None):
+    def __init__(__self__, ai_prompt_arn=None, ai_prompt_id=None, assistant_arn=None, description=None, inference_configuration=None, model_id=None, modified_time_seconds=None, tags=None, template_configuration=None):
         if ai_prompt_arn and not isinstance(ai_prompt_arn, str):
             raise TypeError("Expected argument 'ai_prompt_arn' to be a str")
         pulumi.set(__self__, "ai_prompt_arn", ai_prompt_arn)
@@ -46,6 +46,9 @@ class GetAiPromptResult:
         if modified_time_seconds and not isinstance(modified_time_seconds, float):
             raise TypeError("Expected argument 'modified_time_seconds' to be a float")
         pulumi.set(__self__, "modified_time_seconds", modified_time_seconds)
+        if tags and not isinstance(tags, dict):
+            raise TypeError("Expected argument 'tags' to be a dict")
+        pulumi.set(__self__, "tags", tags)
         if template_configuration and not isinstance(template_configuration, dict):
             raise TypeError("Expected argument 'template_configuration' to be a dict")
         pulumi.set(__self__, "template_configuration", template_configuration)
@@ -119,6 +122,14 @@ class GetAiPromptResult:
         return pulumi.get(self, "modified_time_seconds")
 
     @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        The tags used to organize, track, or control access for this resource.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
     @pulumi.getter(name="templateConfiguration")
     def template_configuration(self) -> Optional['outputs.AiPromptAiPromptTemplateConfiguration']:
         """
@@ -140,6 +151,7 @@ class AwaitableGetAiPromptResult(GetAiPromptResult):
             inference_configuration=self.inference_configuration,
             model_id=self.model_id,
             modified_time_seconds=self.modified_time_seconds,
+            tags=self.tags,
             template_configuration=self.template_configuration)
 
 
@@ -166,6 +178,7 @@ def get_ai_prompt(ai_prompt_id: Optional[_builtins.str] = None,
         inference_configuration=pulumi.get(__ret__, 'inference_configuration'),
         model_id=pulumi.get(__ret__, 'model_id'),
         modified_time_seconds=pulumi.get(__ret__, 'modified_time_seconds'),
+        tags=pulumi.get(__ret__, 'tags'),
         template_configuration=pulumi.get(__ret__, 'template_configuration'))
 def get_ai_prompt_output(ai_prompt_id: pulumi.Input[Optional[_builtins.str]] = None,
                          assistant_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -189,4 +202,5 @@ def get_ai_prompt_output(ai_prompt_id: pulumi.Input[Optional[_builtins.str]] = N
         inference_configuration=pulumi.get(__response__, 'inference_configuration'),
         model_id=pulumi.get(__response__, 'model_id'),
         modified_time_seconds=pulumi.get(__response__, 'modified_time_seconds'),
+        tags=pulumi.get(__response__, 'tags'),
         template_configuration=pulumi.get(__response__, 'template_configuration')))

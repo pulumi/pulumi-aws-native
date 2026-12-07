@@ -146,7 +146,14 @@ namespace Pulumi.AwsNative.Cognito
         /// A friendly name for the app client that you want to create.
         /// </summary>
         public readonly string? ClientName;
+        /// <summary>
+        /// The app client secret. Not returned when Amazon Cognito manages the app client's secret in AWS Secrets Manager. Use ClientSecretArn instead.
+        /// </summary>
         public readonly string? ClientSecret;
+        /// <summary>
+        /// The ARN of the AWS Secrets Manager secret that holds the app client's secret. Present only when Amazon Cognito manages the app client's secret in AWS Secrets Manager.
+        /// </summary>
+        public readonly string? ClientSecretArn;
         /// <summary>
         /// The default redirect URI. In app clients with one assigned IdP, replaces `redirect_uri` in authentication requests. Must be in the `CallbackURLs` list.
         /// </summary>
@@ -208,6 +215,10 @@ namespace Pulumi.AwsNative.Cognito
         /// Defaults to `LEGACY` when you don't provide a value.
         /// </summary>
         public readonly string? PreventUserExistenceErrors;
+        /// <summary>
+        /// When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+        /// </summary>
+        public readonly bool? PublishSecretsInAwsSecretsManager;
         /// <summary>
         /// The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. An example of this kind of activity is when your user selects a link to view their profile information.
         /// 
@@ -271,6 +282,8 @@ namespace Pulumi.AwsNative.Cognito
 
             string? clientSecret,
 
+            string? clientSecretArn,
+
             string? defaultRedirectUri,
 
             bool? enablePropagateAdditionalUserContextData,
@@ -286,6 +299,8 @@ namespace Pulumi.AwsNative.Cognito
             string? name,
 
             string? preventUserExistenceErrors,
+
+            bool? publishSecretsInAwsSecretsManager,
 
             ImmutableArray<string> readAttributes,
 
@@ -309,6 +324,7 @@ namespace Pulumi.AwsNative.Cognito
             ClientId = clientId;
             ClientName = clientName;
             ClientSecret = clientSecret;
+            ClientSecretArn = clientSecretArn;
             DefaultRedirectUri = defaultRedirectUri;
             EnablePropagateAdditionalUserContextData = enablePropagateAdditionalUserContextData;
             EnableTokenRevocation = enableTokenRevocation;
@@ -317,6 +333,7 @@ namespace Pulumi.AwsNative.Cognito
             LogoutUrls = logoutUrls;
             Name = name;
             PreventUserExistenceErrors = preventUserExistenceErrors;
+            PublishSecretsInAwsSecretsManager = publishSecretsInAwsSecretsManager;
             ReadAttributes = readAttributes;
             RefreshTokenRotation = refreshTokenRotation;
             RefreshTokenValidity = refreshTokenValidity;

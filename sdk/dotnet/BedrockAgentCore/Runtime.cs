@@ -58,6 +58,12 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         public Output<Outputs.RuntimeCapacityProviderConfiguration?> CapacityProviderConfiguration { get; private set; } = null!;
 
         /// <summary>
+        /// CPU configurations for the agent runtime
+        /// </summary>
+        [Output("cpuConfigurations")]
+        public Output<ImmutableArray<Outputs.RuntimeCpuConfiguration>> CpuConfigurations { get; private set; } = null!;
+
+        /// <summary>
         /// Timestamp when the Agent was created
         /// </summary>
         [Output("createdAt")]
@@ -159,6 +165,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [Output("workloadIdentityDetails")]
         public Output<Outputs.RuntimeWorkloadIdentityDetails> WorkloadIdentityDetails { get; private set; } = null!;
 
+        [Output("workloadIdentityTemplateArn")]
+        public Output<string?> WorkloadIdentityTemplateArn { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a Runtime resource with the given unique name, arguments, and options.
@@ -185,6 +194,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
                 ReplaceOnChanges =
                 {
                     "agentRuntimeName",
+                    "cpuConfigurations[*]",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -231,6 +241,18 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         /// </summary>
         [Input("capacityProviderConfiguration")]
         public Input<Inputs.RuntimeCapacityProviderConfigurationArgs>? CapacityProviderConfiguration { get; set; }
+
+        [Input("cpuConfigurations")]
+        private InputList<Inputs.RuntimeCpuConfigurationArgs>? _cpuConfigurations;
+
+        /// <summary>
+        /// CPU configurations for the agent runtime
+        /// </summary>
+        public InputList<Inputs.RuntimeCpuConfigurationArgs> CpuConfigurations
+        {
+            get => _cpuConfigurations ?? (_cpuConfigurations = new InputList<Inputs.RuntimeCpuConfigurationArgs>());
+            set => _cpuConfigurations = value;
+        }
 
         /// <summary>
         /// Description of the resource
@@ -327,6 +349,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
             get => _tags ?? (_tags = new InputMap<string>());
             set => _tags = value;
         }
+
+        [Input("workloadIdentityTemplateArn")]
+        public Input<string>? WorkloadIdentityTemplateArn { get; set; }
 
         public RuntimeArgs()
         {

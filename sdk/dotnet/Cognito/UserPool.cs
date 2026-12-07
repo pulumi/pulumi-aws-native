@@ -21,6 +21,9 @@ namespace Pulumi.AwsNative.Cognito
         [Output("accountRecoverySetting")]
         public Output<Outputs.UserPoolAccountRecoverySetting?> AccountRecoverySetting { get; private set; } = null!;
 
+        [Output("acrConfiguration")]
+        public Output<Outputs.UserPoolAcrConfiguration?> AcrConfiguration { get; private set; } = null!;
+
         /// <summary>
         /// The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire.
         /// </summary>
@@ -299,6 +302,9 @@ namespace Pulumi.AwsNative.Cognito
         /// </summary>
         [Input("accountRecoverySetting")]
         public Input<Inputs.UserPoolAccountRecoverySettingArgs>? AccountRecoverySetting { get; set; }
+
+        [Input("acrConfiguration")]
+        public Input<Inputs.UserPoolAcrConfigurationArgs>? AcrConfiguration { get; set; }
 
         /// <summary>
         /// The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire.

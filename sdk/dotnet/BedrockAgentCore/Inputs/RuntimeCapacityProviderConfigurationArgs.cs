@@ -18,6 +18,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Inputs
         [Input("capacityProviderArn", required: true)]
         public Input<string> CapacityProviderArn { get; set; } = null!;
 
+        [Input("operatingSystemConfiguration")]
+        public Input<Inputs.RuntimeOperatingSystemConfigurationArgs>? OperatingSystemConfiguration { get; set; }
+
         public RuntimeCapacityProviderConfigurationArgs()
         {
         }

@@ -139,7 +139,6 @@ namespace Pulumi.AwsNative.Wisdom
                     "apiFormat",
                     "assistantId",
                     "name",
-                    "tags.*",
                     "templateType",
                     "type",
                 },

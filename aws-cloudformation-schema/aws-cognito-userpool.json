@@ -475,6 +475,37 @@
         }
       },
       "additionalProperties" : false
+    },
+    "AcrLevelConfig" : {
+      "type" : "object",
+      "properties" : {
+        "AcrValue" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 64,
+          "pattern" : "^[\\x21\\x23-\\x5B\\x5D-\\x7E]+$"
+        }
+      },
+      "required" : [ "AcrValue" ],
+      "additionalProperties" : false
+    },
+    "AcrConfiguration" : {
+      "type" : "object",
+      "properties" : {
+        "Level1" : {
+          "$ref" : "#/definitions/AcrLevelConfig"
+        },
+        "Level2" : {
+          "$ref" : "#/definitions/AcrLevelConfig"
+        },
+        "Level3" : {
+          "$ref" : "#/definitions/AcrLevelConfig"
+        },
+        "Level4" : {
+          "$ref" : "#/definitions/AcrLevelConfig"
+        }
+      },
+      "additionalProperties" : false
     }
   },
   "properties" : {
@@ -629,6 +660,9 @@
     },
     "IssuerConfiguration" : {
       "$ref" : "#/definitions/IssuerConfiguration"
+    },
+    "AcrConfiguration" : {
+      "$ref" : "#/definitions/AcrConfiguration"
     }
   },
   "additionalProperties" : false,

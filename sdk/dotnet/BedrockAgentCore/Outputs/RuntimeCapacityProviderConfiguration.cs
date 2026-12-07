@@ -17,11 +17,16 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Outputs
     public sealed class RuntimeCapacityProviderConfiguration
     {
         public readonly string CapacityProviderArn;
+        public readonly Outputs.RuntimeOperatingSystemConfiguration? OperatingSystemConfiguration;
 
         [OutputConstructor]
-        private RuntimeCapacityProviderConfiguration(string capacityProviderArn)
+        private RuntimeCapacityProviderConfiguration(
+            string capacityProviderArn,
+
+            Outputs.RuntimeOperatingSystemConfiguration? operatingSystemConfiguration)
         {
             CapacityProviderArn = capacityProviderArn;
+            OperatingSystemConfiguration = operatingSystemConfiguration;
         }
     }
 }

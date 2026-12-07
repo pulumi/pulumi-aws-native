@@ -5335,6 +5335,76 @@ func (o CampaignWhatsAppOutboundModePtrOutput) AgentlessConfig() CampaignAgentle
 	}).(CampaignAgentlessConfigPtrOutput)
 }
 
+// Encryption config for the Connect instance. Sensitive data is always encrypted; if disabled the service encrypts with its own key, if enabled a KMS key must be provided and KMS charges apply.
+type InstanceOnboardingEncryptionConfig struct {
+	// Whether custom (KMS) encryption is enabled.
+	Enabled        bool                              `pulumi:"enabled"`
+	EncryptionType *InstanceOnboardingEncryptionType `pulumi:"encryptionType"`
+	// The KMS key ARN used when custom encryption is enabled.
+	KeyArn *string `pulumi:"keyArn"`
+}
+
+// InstanceOnboardingEncryptionConfigInput is an input type that accepts InstanceOnboardingEncryptionConfigArgs and InstanceOnboardingEncryptionConfigOutput values.
+// You can construct a concrete instance of `InstanceOnboardingEncryptionConfigInput` via:
+//
+//	InstanceOnboardingEncryptionConfigArgs{...}
+type InstanceOnboardingEncryptionConfigInput interface {
+	pulumi.Input
+
+	ToInstanceOnboardingEncryptionConfigOutput() InstanceOnboardingEncryptionConfigOutput
+	ToInstanceOnboardingEncryptionConfigOutputWithContext(context.Context) InstanceOnboardingEncryptionConfigOutput
+}
+
+// Encryption config for the Connect instance. Sensitive data is always encrypted; if disabled the service encrypts with its own key, if enabled a KMS key must be provided and KMS charges apply.
+type InstanceOnboardingEncryptionConfigArgs struct {
+	// Whether custom (KMS) encryption is enabled.
+	Enabled        pulumi.BoolInput                         `pulumi:"enabled"`
+	EncryptionType InstanceOnboardingEncryptionTypePtrInput `pulumi:"encryptionType"`
+	// The KMS key ARN used when custom encryption is enabled.
+	KeyArn pulumi.StringPtrInput `pulumi:"keyArn"`
+}
+
+func (InstanceOnboardingEncryptionConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceOnboardingEncryptionConfig)(nil)).Elem()
+}
+
+func (i InstanceOnboardingEncryptionConfigArgs) ToInstanceOnboardingEncryptionConfigOutput() InstanceOnboardingEncryptionConfigOutput {
+	return i.ToInstanceOnboardingEncryptionConfigOutputWithContext(context.Background())
+}
+
+func (i InstanceOnboardingEncryptionConfigArgs) ToInstanceOnboardingEncryptionConfigOutputWithContext(ctx context.Context) InstanceOnboardingEncryptionConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceOnboardingEncryptionConfigOutput)
+}
+
+// Encryption config for the Connect instance. Sensitive data is always encrypted; if disabled the service encrypts with its own key, if enabled a KMS key must be provided and KMS charges apply.
+type InstanceOnboardingEncryptionConfigOutput struct{ *pulumi.OutputState }
+
+func (InstanceOnboardingEncryptionConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceOnboardingEncryptionConfig)(nil)).Elem()
+}
+
+func (o InstanceOnboardingEncryptionConfigOutput) ToInstanceOnboardingEncryptionConfigOutput() InstanceOnboardingEncryptionConfigOutput {
+	return o
+}
+
+func (o InstanceOnboardingEncryptionConfigOutput) ToInstanceOnboardingEncryptionConfigOutputWithContext(ctx context.Context) InstanceOnboardingEncryptionConfigOutput {
+	return o
+}
+
+// Whether custom (KMS) encryption is enabled.
+func (o InstanceOnboardingEncryptionConfigOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v InstanceOnboardingEncryptionConfig) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+func (o InstanceOnboardingEncryptionConfigOutput) EncryptionType() InstanceOnboardingEncryptionTypePtrOutput {
+	return o.ApplyT(func(v InstanceOnboardingEncryptionConfig) *InstanceOnboardingEncryptionType { return v.EncryptionType }).(InstanceOnboardingEncryptionTypePtrOutput)
+}
+
+// The KMS key ARN used when custom encryption is enabled.
+func (o InstanceOnboardingEncryptionConfigOutput) KeyArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceOnboardingEncryptionConfig) *string { return v.KeyArn }).(pulumi.StringPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CampaignAgentlessConfigInput)(nil)).Elem(), CampaignAgentlessConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CampaignAgentlessConfigPtrInput)(nil)).Elem(), CampaignAgentlessConfigArgs{})
@@ -5404,6 +5474,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CampaignWhatsAppOutboundConfigPtrInput)(nil)).Elem(), CampaignWhatsAppOutboundConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CampaignWhatsAppOutboundModeInput)(nil)).Elem(), CampaignWhatsAppOutboundModeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CampaignWhatsAppOutboundModePtrInput)(nil)).Elem(), CampaignWhatsAppOutboundModeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceOnboardingEncryptionConfigInput)(nil)).Elem(), InstanceOnboardingEncryptionConfigArgs{})
 	pulumi.RegisterOutputType(CampaignAgentlessConfigOutput{})
 	pulumi.RegisterOutputType(CampaignAgentlessConfigPtrOutput{})
 	pulumi.RegisterOutputType(CampaignAnswerMachineDetectionConfigOutput{})
@@ -5472,4 +5543,5 @@ func init() {
 	pulumi.RegisterOutputType(CampaignWhatsAppOutboundConfigPtrOutput{})
 	pulumi.RegisterOutputType(CampaignWhatsAppOutboundModeOutput{})
 	pulumi.RegisterOutputType(CampaignWhatsAppOutboundModePtrOutput{})
+	pulumi.RegisterOutputType(InstanceOnboardingEncryptionConfigOutput{})
 }

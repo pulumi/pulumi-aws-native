@@ -57,8 +57,16 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly affinity: pulumi.Output<enums.ec2.InstanceAffinity | undefined>;
     /**
      * The Availability Zone of the instance.
+     *
+     * On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
      */
     declare public readonly availabilityZone: pulumi.Output<string | undefined>;
+    /**
+     * The ID of the Availability Zone of the instance.
+     *
+     * On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+     */
+    declare public readonly availabilityZoneId: pulumi.Output<string | undefined>;
     /**
      * The block device mapping entries that defines the block devices to attach to the instance at launch.
      */
@@ -254,6 +262,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["additionalInfo"] = args?.additionalInfo;
             resourceInputs["affinity"] = args?.affinity;
             resourceInputs["availabilityZone"] = args?.availabilityZone;
+            resourceInputs["availabilityZoneId"] = args?.availabilityZoneId;
             resourceInputs["blockDeviceMappings"] = args?.blockDeviceMappings;
             resourceInputs["cpuOptions"] = args?.cpuOptions;
             resourceInputs["creditSpecification"] = args?.creditSpecification;
@@ -303,6 +312,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["additionalInfo"] = undefined /*out*/;
             resourceInputs["affinity"] = undefined /*out*/;
             resourceInputs["availabilityZone"] = undefined /*out*/;
+            resourceInputs["availabilityZoneId"] = undefined /*out*/;
             resourceInputs["blockDeviceMappings"] = undefined /*out*/;
             resourceInputs["cpuOptions"] = undefined /*out*/;
             resourceInputs["creditSpecification"] = undefined /*out*/;
@@ -350,7 +360,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["vpcId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["availabilityZone", "cpuOptions", "elasticGpuSpecifications[*]", "elasticInferenceAccelerators[*]", "enclaveOptions", "hibernationOptions", "hostResourceGroupArn", "imageId", "ipv6AddressCount", "ipv6Addresses[*]", "keyName", "launchTemplate", "licenseSpecifications[*]", "networkInterfaces[*]", "placementGroupName", "privateIpAddress", "securityGroups[*]", "subnetId"] };
+        const replaceOnChanges = { replaceOnChanges: ["availabilityZone", "availabilityZoneId", "cpuOptions", "elasticGpuSpecifications[*]", "elasticInferenceAccelerators[*]", "enclaveOptions", "hibernationOptions", "hostResourceGroupArn", "imageId", "ipv6AddressCount", "ipv6Addresses[*]", "keyName", "launchTemplate", "licenseSpecifications[*]", "networkInterfaces[*]", "placementGroupName", "privateIpAddress", "securityGroups[*]", "subnetId"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(Instance.__pulumiType, name, resourceInputs, opts);
     }
@@ -370,8 +380,16 @@ export interface InstanceArgs {
     affinity?: pulumi.Input<enums.ec2.InstanceAffinity | undefined>;
     /**
      * The Availability Zone of the instance.
+     *
+     * On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
      */
     availabilityZone?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the Availability Zone of the instance.
+     *
+     * On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+     */
+    availabilityZoneId?: pulumi.Input<string | undefined>;
     /**
      * The block device mapping entries that defines the block devices to attach to the instance at launch.
      */

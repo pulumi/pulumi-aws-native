@@ -1237,6 +1237,16 @@ export const RuntimeClaimMatchOperator = {
  */
 export type RuntimeClaimMatchOperator = (typeof RuntimeClaimMatchOperator)[keyof typeof RuntimeClaimMatchOperator];
 
+export const RuntimeCpuArchitecture = {
+    Arm64: "ARM64",
+    X8664: "X86_64",
+} as const;
+
+/**
+ * CPU architecture for the agent runtime
+ */
+export type RuntimeCpuArchitecture = (typeof RuntimeCpuArchitecture)[keyof typeof RuntimeCpuArchitecture];
+
 export const RuntimeEndpointAgentRuntimeEndpointStatus = {
     Creating: "CREATING",
     CreateFailed: "CREATE_FAILED",
@@ -1278,6 +1288,16 @@ export const RuntimeNetworkMode = {
  * Network mode configuration type
  */
 export type RuntimeNetworkMode = (typeof RuntimeNetworkMode)[keyof typeof RuntimeNetworkMode];
+
+export const RuntimePrivilegeMode = {
+    Standard: "STANDARD",
+    Privileged: "PRIVILEGED",
+} as const;
+
+/**
+ * The privilege mode for the operating system
+ */
+export type RuntimePrivilegeMode = (typeof RuntimePrivilegeMode)[keyof typeof RuntimePrivilegeMode];
 
 export const RuntimeProtocolConfiguration = {
     Mcp: "MCP",

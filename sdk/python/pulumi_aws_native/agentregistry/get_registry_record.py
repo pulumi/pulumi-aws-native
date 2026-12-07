@@ -26,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetRegistryRecordResult:
-    def __init__(__self__, artifact=None, created_at=None, created_by=None, custom_metadata=None, description=None, descriptors=None, display_name=None, name=None, record_arn=None, record_id=None, record_version=None, registry_arn=None, status=None, synchronized_source=None, tags=None, updated_at=None):
+    def __init__(__self__, artifact=None, created_at=None, created_by=None, custom_metadata=None, description=None, descriptors=None, display_name=None, name=None, quarantine_status=None, quarantined_at=None, quarantined_by=None, record_arn=None, record_id=None, record_version=None, registry_arn=None, status=None, synchronized_source=None, tags=None, updated_at=None):
         if artifact and not isinstance(artifact, dict):
             raise TypeError("Expected argument 'artifact' to be a dict")
         pulumi.set(__self__, "artifact", artifact)
@@ -51,6 +51,15 @@ class GetRegistryRecordResult:
         if name and not isinstance(name, str):
             raise TypeError("Expected argument 'name' to be a str")
         pulumi.set(__self__, "name", name)
+        if quarantine_status and not isinstance(quarantine_status, str):
+            raise TypeError("Expected argument 'quarantine_status' to be a str")
+        pulumi.set(__self__, "quarantine_status", quarantine_status)
+        if quarantined_at and not isinstance(quarantined_at, str):
+            raise TypeError("Expected argument 'quarantined_at' to be a str")
+        pulumi.set(__self__, "quarantined_at", quarantined_at)
+        if quarantined_by and not isinstance(quarantined_by, str):
+            raise TypeError("Expected argument 'quarantined_by' to be a str")
+        pulumi.set(__self__, "quarantined_by", quarantined_by)
         if record_arn and not isinstance(record_arn, str):
             raise TypeError("Expected argument 'record_arn' to be a str")
         pulumi.set(__self__, "record_arn", record_arn)
@@ -140,6 +149,30 @@ class GetRegistryRecordResult:
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="quarantineStatus")
+    def quarantine_status(self) -> Optional['RegistryRecordQuarantineStatus']:
+        """
+        The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+        """
+        return pulumi.get(self, "quarantine_status")
+
+    @_builtins.property
+    @pulumi.getter(name="quarantinedAt")
+    def quarantined_at(self) -> Optional[_builtins.str]:
+        """
+        The timestamp when the workload was quarantined.
+        """
+        return pulumi.get(self, "quarantined_at")
+
+    @_builtins.property
+    @pulumi.getter(name="quarantinedBy")
+    def quarantined_by(self) -> Optional[_builtins.str]:
+        """
+        The AWS account ID that quarantined the workload.
+        """
+        return pulumi.get(self, "quarantined_by")
+
+    @_builtins.property
     @pulumi.getter(name="recordArn")
     def record_arn(self) -> Optional[_builtins.str]:
         """
@@ -215,6 +248,9 @@ class AwaitableGetRegistryRecordResult(GetRegistryRecordResult):
             descriptors=self.descriptors,
             display_name=self.display_name,
             name=self.name,
+            quarantine_status=self.quarantine_status,
+            quarantined_at=self.quarantined_at,
+            quarantined_by=self.quarantined_by,
             record_arn=self.record_arn,
             record_id=self.record_id,
             record_version=self.record_version,
@@ -246,6 +282,9 @@ def get_registry_record(record_arn: Optional[_builtins.str] = None,
         descriptors=pulumi.get(__ret__, 'descriptors'),
         display_name=pulumi.get(__ret__, 'display_name'),
         name=pulumi.get(__ret__, 'name'),
+        quarantine_status=pulumi.get(__ret__, 'quarantine_status'),
+        quarantined_at=pulumi.get(__ret__, 'quarantined_at'),
+        quarantined_by=pulumi.get(__ret__, 'quarantined_by'),
         record_arn=pulumi.get(__ret__, 'record_arn'),
         record_id=pulumi.get(__ret__, 'record_id'),
         record_version=pulumi.get(__ret__, 'record_version'),
@@ -274,6 +313,9 @@ def get_registry_record_output(record_arn: pulumi.Input[Optional[_builtins.str]]
         descriptors=pulumi.get(__response__, 'descriptors'),
         display_name=pulumi.get(__response__, 'display_name'),
         name=pulumi.get(__response__, 'name'),
+        quarantine_status=pulumi.get(__response__, 'quarantine_status'),
+        quarantined_at=pulumi.get(__response__, 'quarantined_at'),
+        quarantined_by=pulumi.get(__response__, 'quarantined_by'),
         record_arn=pulumi.get(__response__, 'record_arn'),
         record_id=pulumi.get(__response__, 'record_id'),
         record_version=pulumi.get(__response__, 'record_version'),

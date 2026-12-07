@@ -13,6 +13,8 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
+from ._inputs import *
 
 __all__ = ['UserPoolIdentityProviderArgs', 'UserPoolIdentityProvider']
 
@@ -22,6 +24,7 @@ class UserPoolIdentityProviderArgs:
                  provider_details: pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]],
                  provider_type: pulumi.Input[_builtins.str],
                  user_pool_id: pulumi.Input[_builtins.str],
+                 acr_mapping: pulumi.Input[Optional['UserPoolIdentityProviderAcrMappingArgs']] = None,
                  attribute_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  idp_identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  provider_name: pulumi.Input[Optional[_builtins.str]] = None):
@@ -66,6 +69,8 @@ class UserPoolIdentityProviderArgs:
         pulumi.set(__self__, "provider_details", provider_details)
         pulumi.set(__self__, "provider_type", provider_type)
         pulumi.set(__self__, "user_pool_id", user_pool_id)
+        if acr_mapping is not None:
+            pulumi.set(__self__, "acr_mapping", acr_mapping)
         if attribute_mapping is not None:
             pulumi.set(__self__, "attribute_mapping", attribute_mapping)
         if idp_identifiers is not None:
@@ -138,6 +143,15 @@ class UserPoolIdentityProviderArgs:
         pulumi.set(self, "user_pool_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="acrMapping")
+    def acr_mapping(self) -> pulumi.Input[Optional['UserPoolIdentityProviderAcrMappingArgs']]:
+        return pulumi.get(self, "acr_mapping")
+
+    @acr_mapping.setter
+    def acr_mapping(self, value: pulumi.Input[Optional['UserPoolIdentityProviderAcrMappingArgs']]):
+        pulumi.set(self, "acr_mapping", value)
+
+    @_builtins.property
     @pulumi.getter(name="attributeMapping")
     def attribute_mapping(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -180,6 +194,7 @@ class UserPoolIdentityProvider(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 acr_mapping: pulumi.Input[Optional[Union['UserPoolIdentityProviderAcrMappingArgs', 'UserPoolIdentityProviderAcrMappingArgsDict', 'outputs.UserPoolIdentityProviderAcrMapping']]] = None,
                  attribute_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  idp_identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  provider_details: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -251,6 +266,7 @@ class UserPoolIdentityProvider(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 acr_mapping: pulumi.Input[Optional[Union['UserPoolIdentityProviderAcrMappingArgs', 'UserPoolIdentityProviderAcrMappingArgsDict', 'outputs.UserPoolIdentityProviderAcrMapping']]] = None,
                  attribute_mapping: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  idp_identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  provider_details: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -266,6 +282,7 @@ class UserPoolIdentityProvider(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = UserPoolIdentityProviderArgs.__new__(UserPoolIdentityProviderArgs)
 
+            __props__.__dict__["acr_mapping"] = acr_mapping
             __props__.__dict__["attribute_mapping"] = attribute_mapping
             __props__.__dict__["idp_identifiers"] = idp_identifiers
             if provider_details is None and not opts.urn:
@@ -302,6 +319,7 @@ class UserPoolIdentityProvider(pulumi.CustomResource):
 
         __props__ = UserPoolIdentityProviderArgs.__new__(UserPoolIdentityProviderArgs)
 
+        __props__.__dict__["acr_mapping"] = None
         __props__.__dict__["attribute_mapping"] = None
         __props__.__dict__["idp_identifiers"] = None
         __props__.__dict__["provider_details"] = None
@@ -315,6 +333,11 @@ class UserPoolIdentityProvider(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         return pulumi.runtime.exists_resource(None, 'aws-native:cognito:UserPoolIdentityProvider', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="acrMapping")
+    def acr_mapping(self) -> pulumi.Output[Optional['outputs.UserPoolIdentityProviderAcrMapping']]:
+        return pulumi.get(self, "acr_mapping")
 
     @_builtins.property
     @pulumi.getter(name="attributeMapping")

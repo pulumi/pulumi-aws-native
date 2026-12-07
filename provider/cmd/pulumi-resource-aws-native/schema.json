@@ -2082,6 +2082,24 @@
                 }
             ]
         },
+        "aws-native:agentregistry:RegistryRecordQuarantineStatus": {
+            "description": "The quarantine status of the workload that the record describes.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "Quarantining",
+                    "value": "QUARANTINING"
+                },
+                {
+                    "name": "Quarantined",
+                    "value": "QUARANTINED"
+                },
+                {
+                    "name": "Unquarantining",
+                    "value": "UNQUARANTINING"
+                }
+            ]
+        },
         "aws-native:agentregistry:RegistryRecordRecordType": {
             "description": "The type of the registry record.",
             "type": "string",
@@ -47220,6 +47238,57 @@
                 }
             ]
         },
+        "aws-native:bedrockagentcore:PolicyEngineApiKeyCredentialProvider": {
+            "description": "An API key credential provider used by a policy information provider to authenticate outbound requests.",
+            "properties": {
+                "arn": {
+                    "type": "string",
+                    "description": "The ARN of the API key credential provider."
+                }
+            },
+            "type": "object",
+            "required": [
+                "arn"
+            ]
+        },
+        "aws-native:bedrockagentcore:PolicyEngineIamCredentials": {
+            "description": "Marker indicating the policy information provider authenticates using the policy engine's IAM identity.",
+            "type": "object"
+        },
+        "aws-native:bedrockagentcore:PolicyEnginePolicyInformationProviderConfiguration": {
+            "description": "The configuration for a single policy information provider on the policy engine.",
+            "properties": {
+                "credentialProvider": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PolicyEnginePolicyInformationProviderCredentialProvider"
+                },
+                "settings": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "pulumi.json#/Any"
+                    }
+                },
+                "url": {
+                    "type": "string",
+                    "description": "The HTTPS endpoint the policy information provider calls."
+                }
+            },
+            "type": "object",
+            "required": [
+                "credentialProvider"
+            ]
+        },
+        "aws-native:bedrockagentcore:PolicyEnginePolicyInformationProviderCredentialProvider": {
+            "description": "The credential provider a policy information provider uses to authenticate outbound requests.",
+            "properties": {
+                "apiKey": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PolicyEngineApiKeyCredentialProvider"
+                },
+                "iam": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:PolicyEngineIamCredentials"
+                }
+            },
+            "type": "object"
+        },
         "aws-native:bedrockagentcore:PolicyEngineStatus": {
             "type": "string",
             "enum": [
@@ -47461,6 +47530,9 @@
             "properties": {
                 "capacityProviderArn": {
                     "type": "string"
+                },
+                "operatingSystemConfiguration": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:RuntimeOperatingSystemConfiguration"
                 }
             },
             "type": "object",
@@ -47483,6 +47555,18 @@
                 "mountPath",
                 "volumeName"
             ]
+        },
+        "aws-native:bedrockagentcore:RuntimeCertificateConfiguration": {
+            "description": "A reference to a private CA certificate. Specify exactly one certificate source.",
+            "properties": {
+                "s3": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:RuntimeS3CertificateConfiguration"
+                },
+                "secretsManager": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:RuntimeSecretsManagerCertificateConfiguration"
+                }
+            },
+            "type": "object"
         },
         "aws-native:bedrockagentcore:RuntimeClaimMatchOperator": {
             "description": "The relationship between the claim field value and the value or values being matched",
@@ -47561,6 +47645,32 @@
                 "containerUri"
             ]
         },
+        "aws-native:bedrockagentcore:RuntimeCpuArchitecture": {
+            "description": "CPU architecture for the agent runtime",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "Arm64",
+                    "value": "ARM64"
+                },
+                {
+                    "name": "X8664",
+                    "value": "X86_64"
+                }
+            ]
+        },
+        "aws-native:bedrockagentcore:RuntimeCpuConfiguration": {
+            "description": "CPU configuration for the agent runtime",
+            "properties": {
+                "architecture": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:RuntimeCpuArchitecture"
+                }
+            },
+            "type": "object",
+            "required": [
+                "architecture"
+            ]
+        },
         "aws-native:bedrockagentcore:RuntimeCustomClaimValidationType": {
             "description": "Required custom claim",
             "properties": {
@@ -47606,6 +47716,12 @@
                 },
                 "allowedWorkloadConfiguration": {
                     "$ref": "#/types/aws-native:bedrockagentcore:RuntimeAllowedWorkloadConfiguration"
+                },
+                "certificateConfigurations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:bedrockagentcore:RuntimeCertificateConfiguration"
+                    }
                 },
                 "customClaims": {
                     "type": "array",
@@ -47792,6 +47908,15 @@
                 "httpPost"
             ]
         },
+        "aws-native:bedrockagentcore:RuntimeLinuxOperatingSystemConfiguration": {
+            "description": "Linux-specific operating system configuration",
+            "properties": {
+                "privilegeMode": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:RuntimePrivilegeMode"
+                }
+            },
+            "type": "object"
+        },
         "aws-native:bedrockagentcore:RuntimeManagedVpcResource": {
             "description": "Managed VPC resource configuration",
             "properties": {
@@ -47879,6 +48004,15 @@
                 }
             ]
         },
+        "aws-native:bedrockagentcore:RuntimeOperatingSystemConfiguration": {
+            "description": "Operating system configuration for the agent runtime",
+            "properties": {
+                "linux": {
+                    "$ref": "#/types/aws-native:bedrockagentcore:RuntimeLinuxOperatingSystemConfiguration"
+                }
+            },
+            "type": "object"
+        },
         "aws-native:bedrockagentcore:RuntimePrivateEndpoint": {
             "description": "Private endpoint configuration. Exactly one of SelfManagedLatticeResource or ManagedVpcResource must be specified.",
             "properties": {
@@ -47906,6 +48040,20 @@
             "required": [
                 "domain",
                 "privateEndpoint"
+            ]
+        },
+        "aws-native:bedrockagentcore:RuntimePrivilegeMode": {
+            "description": "The privilege mode for the operating system",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "Standard",
+                    "value": "STANDARD"
+                },
+                {
+                    "name": "Privileged",
+                    "value": "PRIVILEGED"
+                }
             ]
         },
         "aws-native:bedrockagentcore:RuntimeProtocolConfiguration": {
@@ -47983,6 +48131,23 @@
                 "mountPath"
             ]
         },
+        "aws-native:bedrockagentcore:RuntimeS3CertificateConfiguration": {
+            "description": "A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object",
+            "properties": {
+                "bucketOwnerAccountId": {
+                    "type": "string",
+                    "description": "The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket"
+                },
+                "uri": {
+                    "type": "string",
+                    "description": "The URI of the Amazon S3 object that contains the PEM-encoded certificate"
+                }
+            },
+            "type": "object",
+            "required": [
+                "uri"
+            ]
+        },
         "aws-native:bedrockagentcore:RuntimeS3FilesAccessPointConfiguration": {
             "description": "Configuration for S3 Files access point filesystem",
             "properties": {
@@ -48019,6 +48184,19 @@
             "required": [
                 "bucket",
                 "prefix"
+            ]
+        },
+        "aws-native:bedrockagentcore:RuntimeSecretsManagerCertificateConfiguration": {
+            "description": "A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret",
+            "properties": {
+                "secretArn": {
+                    "type": "string",
+                    "description": "The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate"
+                }
+            },
+            "type": "object",
+            "required": [
+                "secretArn"
             ]
         },
         "aws-native:bedrockagentcore:RuntimeSelfManagedLatticeResource": {
@@ -54429,18 +54607,8 @@
             "description": "The interface defaults inherited from the profile.",
             "properties": {
                 "http": {
-                    "$ref": "#/types/aws-native:cloudextensions:InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties",
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryInheritedHttp",
                     "description": "The defaults for HTTP interfaces."
-                }
-            },
-            "type": "object"
-        },
-        "aws-native:cloudextensions:InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties": {
-            "description": "The defaults for HTTP interfaces.",
-            "properties": {
-                "authentication": {
-                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryInheritedAuthentication",
-                    "description": "The authentication inherited for HTTP interfaces."
                 }
             },
             "type": "object"
@@ -54658,7 +54826,7 @@
             "description": "The authentication an entry inherits. Exactly one member is set.",
             "properties": {
                 "extensionKey": {
-                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryInheritedAuthenticationExtensionKeyProperties",
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryInheritedExtensionKey",
                     "description": "Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned."
                 },
                 "none": {
@@ -54672,12 +54840,22 @@
             },
             "type": "object"
         },
-        "aws-native:cloudextensions:ProfileEntryInheritedAuthenticationExtensionKeyProperties": {
+        "aws-native:cloudextensions:ProfileEntryInheritedExtensionKey": {
             "description": "Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.",
             "properties": {
                 "accessKeyId": {
                     "type": "string",
                     "description": "The service-generated access key id."
+                }
+            },
+            "type": "object"
+        },
+        "aws-native:cloudextensions:ProfileEntryInheritedHttp": {
+            "description": "The defaults for HTTP interfaces.",
+            "properties": {
+                "authentication": {
+                    "$ref": "#/types/aws-native:cloudextensions:ProfileEntryInheritedAuthentication",
+                    "description": "The authentication inherited for HTTP interfaces."
                 }
             },
             "type": "object"
@@ -64844,6 +65022,34 @@
             },
             "type": "object"
         },
+        "aws-native:cognito:UserPoolAcrConfiguration": {
+            "properties": {
+                "level1": {
+                    "$ref": "#/types/aws-native:cognito:UserPoolAcrLevelConfig"
+                },
+                "level2": {
+                    "$ref": "#/types/aws-native:cognito:UserPoolAcrLevelConfig"
+                },
+                "level3": {
+                    "$ref": "#/types/aws-native:cognito:UserPoolAcrLevelConfig"
+                },
+                "level4": {
+                    "$ref": "#/types/aws-native:cognito:UserPoolAcrLevelConfig"
+                }
+            },
+            "type": "object"
+        },
+        "aws-native:cognito:UserPoolAcrLevelConfig": {
+            "properties": {
+                "acrValue": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "acrValue"
+            ]
+        },
         "aws-native:cognito:UserPoolAddOns": {
             "properties": {
                 "advancedSecurityAdditionalFlows": {
@@ -65147,6 +65353,23 @@
             "required": [
                 "callerArn"
             ]
+        },
+        "aws-native:cognito:UserPoolIdentityProviderAcrMapping": {
+            "properties": {
+                "level1": {
+                    "type": "string"
+                },
+                "level2": {
+                    "type": "string"
+                },
+                "level3": {
+                    "type": "string"
+                },
+                "level4": {
+                    "type": "string"
+                }
+            },
+            "type": "object"
         },
         "aws-native:cognito:UserPoolInboundFederation": {
             "properties": {
@@ -74754,6 +74977,54 @@
                 }
             },
             "type": "object"
+        },
+        "aws-native:connectcampaignsv2:InstanceIntegrationIntegrationType": {
+            "description": "The type of the integrated resource.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "CustomerProfiles",
+                    "value": "CUSTOMER_PROFILES"
+                },
+                {
+                    "name": "QConnect",
+                    "value": "Q_CONNECT"
+                },
+                {
+                    "name": "Lambda",
+                    "value": "LAMBDA"
+                }
+            ]
+        },
+        "aws-native:connectcampaignsv2:InstanceOnboardingEncryptionConfig": {
+            "description": "Encryption config for the Connect instance. Sensitive data is always encrypted; if disabled the service encrypts with its own key, if enabled a KMS key must be provided and KMS charges apply.",
+            "properties": {
+                "enabled": {
+                    "type": "boolean",
+                    "description": "Whether custom (KMS) encryption is enabled."
+                },
+                "encryptionType": {
+                    "$ref": "#/types/aws-native:connectcampaignsv2:InstanceOnboardingEncryptionType"
+                },
+                "keyArn": {
+                    "type": "string",
+                    "description": "The KMS key ARN used when custom encryption is enabled."
+                }
+            },
+            "type": "object",
+            "required": [
+                "enabled"
+            ]
+        },
+        "aws-native:connectcampaignsv2:InstanceOnboardingEncryptionType": {
+            "description": "Server-side encryption type. KMS is the only supported type.",
+            "type": "string",
+            "enum": [
+                {
+                    "name": "Kms",
+                    "value": "KMS"
+                }
+            ]
         },
         "aws-native:controltower:EnabledBaselineParameter": {
             "properties": {
@@ -97112,6 +97383,10 @@
                     "type": "string",
                     "description": "The ID of the snapshot."
                 },
+                "throughput": {
+                    "type": "integer",
+                    "description": "The throughput that the volume supports, in MiB/s. This parameter is valid only for gp3 volumes. Valid Range: minimum value of 125, maximum value of 2000."
+                },
                 "volumeSize": {
                     "type": "integer",
                     "description": "The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size."
@@ -104824,10 +105099,11 @@
             ]
         },
         "aws-native:ecr:ReplicationConfigurationDeleteReplication": {
+            "description": "The delete replication configuration for a replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals in the source registry to the replication destinations.",
             "properties": {
                 "enabled": {
                     "type": "boolean",
-                    "description": "Whether image deletions and image tag removals in the source registry are replicated to the replication destinations."
+                    "description": "Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals."
                 }
             },
             "type": "object",
@@ -104867,7 +105143,8 @@
             "description": "An array of objects representing the replication destinations and repository filters for a replication configuration.",
             "properties": {
                 "deleteReplication": {
-                    "$ref": "#/types/aws-native:ecr:ReplicationConfigurationDeleteReplication"
+                    "$ref": "#/types/aws-native:ecr:ReplicationConfigurationDeleteReplication",
+                    "description": "The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule."
                 },
                 "destinations": {
                     "type": "array",
@@ -162336,6 +162613,10 @@
                 {
                     "name": "MetricExtractionPolicy",
                     "value": "METRIC_EXTRACTION_POLICY"
+                },
+                {
+                    "name": "RetentionPolicy",
+                    "value": "RETENTION_POLICY"
                 }
             ]
         },
@@ -168940,6 +169221,19 @@
             "properties": {
                 "recoveryLatencyMode": {
                     "$ref": "#/types/aws-native:mediaconnect:RouterOutputResourceFabricLatencyMode"
+                },
+                "switchingConfiguration": {
+                    "oneOf": [
+                        {
+                            "$ref": "#/types/aws-native:mediaconnect:RouterOutputResourceFabricSwitchingConfiguration0Properties"
+                        },
+                        {
+                            "$ref": "#/types/aws-native:mediaconnect:RouterOutputResourceFabricSwitchingConfiguration1Properties"
+                        }
+                    ]
+                },
+                "switchingMode": {
+                    "$ref": "#/types/aws-native:mediaconnect:RouterOutputResourceFabricSwitchingMode"
                 }
             },
             "type": "object",
@@ -168957,6 +169251,43 @@
                 {
                     "name": "LowLatency",
                     "value": "LOW_LATENCY"
+                }
+            ]
+        },
+        "aws-native:mediaconnect:RouterOutputResourceFabricSwitchingConfiguration0Properties": {
+            "description": "The configuration settings for switching between router inputs.",
+            "properties": {
+                "immediate": {
+                    "$ref": "#/types/aws-native:mediaconnect:RouterOutputResourceImmediateFabricSwitchingConfiguration"
+                }
+            },
+            "type": "object",
+            "required": [
+                "immediate"
+            ]
+        },
+        "aws-native:mediaconnect:RouterOutputResourceFabricSwitchingConfiguration1Properties": {
+            "description": "The configuration settings for switching between router inputs.",
+            "properties": {
+                "keyFrame": {
+                    "$ref": "#/types/aws-native:mediaconnect:RouterOutputResourceKeyFrameFabricSwitchingConfiguration"
+                }
+            },
+            "type": "object",
+            "required": [
+                "keyFrame"
+            ]
+        },
+        "aws-native:mediaconnect:RouterOutputResourceFabricSwitchingMode": {
+            "type": "string",
+            "enum": [
+                {
+                    "name": "Immediate",
+                    "value": "IMMEDIATE"
+                },
+                {
+                    "name": "KeyFrame",
+                    "value": "KEY_FRAME"
                 }
             ]
         },
@@ -169031,6 +169362,20 @@
                     "value": "DISABLED"
                 }
             ]
+        },
+        "aws-native:mediaconnect:RouterOutputResourceImmediateFabricSwitchingConfiguration": {
+            "description": "The switching configuration where the router output switches to the new router input immediately. This type does not require any additional settings.",
+            "type": "object"
+        },
+        "aws-native:mediaconnect:RouterOutputResourceKeyFrameFabricSwitchingConfiguration": {
+            "description": "The switching configuration where the router output waits for a key frame on the new router input before it switches.",
+            "properties": {
+                "keyFrameWaitMilliseconds": {
+                    "type": "integer",
+                    "description": "The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000."
+                }
+            },
+            "type": "object"
         },
         "aws-native:mediaconnect:RouterOutputResourceMaintenanceConfiguration0Properties": {
             "description": "The configuration settings for maintenance operations, including preferred maintenance windows and schedules.",
@@ -190148,12 +190493,10 @@
         "aws-native:paymentcryptography:KeyReplicationStatusType": {
             "properties": {
                 "kmsEncryptionKeyArn": {
-                    "type": "string",
-                    "description": "The ARN of the AWS KMS key that protects the replica in this region."
+                    "type": "string"
                 },
                 "kmsEncryptionKeyId": {
-                    "type": "string",
-                    "description": "The AWS KMS key requested for this region, when replication failed before its ARN was known."
+                    "type": "string"
                 },
                 "status": {
                     "$ref": "#/types/aws-native:paymentcryptography:KeyReplicationState",
@@ -308857,6 +309200,18 @@
                     "type": "string",
                     "description": "The name of the registry record."
                 },
+                "quarantineStatus": {
+                    "$ref": "#/types/aws-native:agentregistry:RegistryRecordQuarantineStatus",
+                    "description": "The quarantine status of the workload that the record describes. Absent when the workload is not quarantined."
+                },
+                "quarantinedAt": {
+                    "type": "string",
+                    "description": "The timestamp when the workload was quarantined."
+                },
+                "quarantinedBy": {
+                    "type": "string",
+                    "description": "The AWS account ID that quarantined the workload."
+                },
                 "recordArn": {
                     "type": "string",
                     "description": "The Amazon Resource Name (ARN) of the registry record."
@@ -308908,6 +309263,9 @@
                 "createdBy",
                 "descriptors",
                 "name",
+                "quarantineStatus",
+                "quarantinedAt",
+                "quarantinedBy",
                 "recordArn",
                 "recordId",
                 "recordType",
@@ -331263,6 +331621,13 @@
                     "type": "string",
                     "description": "The unique identifier for the policy engine"
                 },
+                "policyInformationProviderConfiguration": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/types/aws-native:bedrockagentcore:PolicyEnginePolicyInformationProviderConfiguration"
+                    },
+                    "description": "The policy information provider configurations associated with the policy engine, keyed by provider template id."
+                },
                 "status": {
                     "$ref": "#/types/aws-native:bedrockagentcore:PolicyEngineStatus",
                     "description": "The current status of the policy engine"
@@ -331308,6 +331673,13 @@
                 "name": {
                     "type": "string",
                     "description": "The customer-assigned immutable name for the policy engine"
+                },
+                "policyInformationProviderConfiguration": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/types/aws-native:bedrockagentcore:PolicyEnginePolicyInformationProviderConfiguration"
+                    },
+                    "description": "The policy information provider configurations associated with the policy engine, keyed by provider template id."
                 },
                 "tags": {
                     "type": "array",
@@ -331397,6 +331769,14 @@
                     "$ref": "#/types/aws-native:bedrockagentcore:RuntimeCapacityProviderConfiguration",
                     "description": "Capacity provider configuration for the agent runtime"
                 },
+                "cpuConfigurations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:bedrockagentcore:RuntimeCpuConfiguration"
+                    },
+                    "description": "CPU configurations for the agent runtime",
+                    "replaceOnChanges": true
+                },
                 "createdAt": {
                     "type": "string",
                     "description": "Timestamp when the Agent was created"
@@ -331476,6 +331856,9 @@
                 "workloadIdentityDetails": {
                     "$ref": "#/types/aws-native:bedrockagentcore:RuntimeWorkloadIdentityDetails",
                     "description": "Workload identity details for the agent"
+                },
+                "workloadIdentityTemplateArn": {
+                    "type": "string"
                 }
             },
             "type": "object",
@@ -331508,6 +331891,13 @@
                 "capacityProviderConfiguration": {
                     "$ref": "#/types/aws-native:bedrockagentcore:RuntimeCapacityProviderConfiguration",
                     "description": "Capacity provider configuration for the agent runtime"
+                },
+                "cpuConfigurations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/types/aws-native:bedrockagentcore:RuntimeCpuConfiguration"
+                    },
+                    "description": "CPU configurations for the agent runtime"
                 },
                 "description": {
                     "type": "string",
@@ -331568,6 +331958,9 @@
                         "type": "string"
                     },
                     "description": "The tags for the agent."
+                },
+                "workloadIdentityTemplateArn": {
+                    "type": "string"
                 }
             },
             "requiredInputs": [
@@ -344936,6 +345329,9 @@
                     "$ref": "#/types/aws-native:cognito:UserPoolAccountRecoverySetting",
                     "description": "The available verified method a user can use to recover their password when they call `ForgotPassword` . You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email."
                 },
+                "acrConfiguration": {
+                    "$ref": "#/types/aws-native:cognito:UserPoolAcrConfiguration"
+                },
                 "adminCreateUserConfig": {
                     "$ref": "#/types/aws-native:cognito:UserPoolAdminCreateUserConfig",
                     "description": "The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire."
@@ -345104,6 +345500,9 @@
                 "accountRecoverySetting": {
                     "$ref": "#/types/aws-native:cognito:UserPoolAccountRecoverySetting",
                     "description": "The available verified method a user can use to recover their password when they call `ForgotPassword` . You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email."
+                },
+                "acrConfiguration": {
+                    "$ref": "#/types/aws-native:cognito:UserPoolAcrConfiguration"
                 },
                 "adminCreateUserConfig": {
                     "$ref": "#/types/aws-native:cognito:UserPoolAdminCreateUserConfig",
@@ -345299,7 +345698,12 @@
                     "description": "A friendly name for the app client that you want to create."
                 },
                 "clientSecret": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "The app client secret. Not returned when Amazon Cognito manages the app client's secret in AWS Secrets Manager. Use ClientSecretArn instead."
+                },
+                "clientSecretArn": {
+                    "type": "string",
+                    "description": "The ARN of the AWS Secrets Manager secret that holds the app client's secret. Present only when Amazon Cognito manages the app client's secret in AWS Secrets Manager."
                 },
                 "defaultRedirectUri": {
                     "type": "string",
@@ -345342,6 +345746,10 @@
                 "preventUserExistenceErrors": {
                     "type": "string",
                     "description": "Errors and responses that you want Amazon Cognito APIs to return during authentication, account confirmation, and password recovery when the user doesn't exist in the user pool. When set to `ENABLED` and the user doesn't exist, authentication returns an error indicating either the username or password was incorrect. Account confirmation and password recovery return a response indicating a code was sent to a simulated destination. When set to `LEGACY` , those APIs return a `UserNotFoundException` exception if the user doesn't exist in the user pool.\n\nValid values include:\n\n- `ENABLED` - This prevents user existence-related errors.\n- `LEGACY` - This represents the early behavior of Amazon Cognito where user existence related errors aren't prevented.\n\nDefaults to `LEGACY` when you don't provide a value."
+                },
+                "publishSecretsInAwsSecretsManager": {
+                    "type": "boolean",
+                    "description": "When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window."
                 },
                 "readAttributes": {
                     "type": "array",
@@ -345386,6 +345794,7 @@
             "required": [
                 "clientId",
                 "clientSecret",
+                "clientSecretArn",
                 "name",
                 "userPoolId"
             ],
@@ -345468,6 +345877,10 @@
                 "preventUserExistenceErrors": {
                     "type": "string",
                     "description": "Errors and responses that you want Amazon Cognito APIs to return during authentication, account confirmation, and password recovery when the user doesn't exist in the user pool. When set to `ENABLED` and the user doesn't exist, authentication returns an error indicating either the username or password was incorrect. Account confirmation and password recovery return a response indicating a code was sent to a simulated destination. When set to `LEGACY` , those APIs return a `UserNotFoundException` exception if the user doesn't exist in the user pool.\n\nValid values include:\n\n- `ENABLED` - This prevents user existence-related errors.\n- `LEGACY` - This represents the early behavior of Amazon Cognito where user existence related errors aren't prevented.\n\nDefaults to `LEGACY` when you don't provide a value."
+                },
+                "publishSecretsInAwsSecretsManager": {
+                    "type": "boolean",
+                    "description": "When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window."
                 },
                 "readAttributes": {
                     "type": "array",
@@ -345714,6 +346127,9 @@
         "aws-native:cognito:UserPoolIdentityProvider": {
             "description": "Resource Type definition for AWS::Cognito::UserPoolIdentityProvider",
             "properties": {
+                "acrMapping": {
+                    "$ref": "#/types/aws-native:cognito:UserPoolIdentityProviderAcrMapping"
+                },
                 "attributeMapping": {
                     "type": "object",
                     "additionalProperties": {
@@ -345759,6 +346175,9 @@
                 "userPoolId"
             ],
             "inputProperties": {
+                "acrMapping": {
+                    "$ref": "#/types/aws-native:cognito:UserPoolIdentityProviderAcrMapping"
+                },
                 "attributeMapping": {
                     "type": "object",
                     "additionalProperties": {
@@ -352036,6 +352455,115 @@
             },
             "requiredInputs": [
                 "connectInstanceId"
+            ],
+            "listInputs": {
+                "properties": {
+                    "connectInstanceId": {
+                        "type": "string",
+                        "description": "Amazon Connect Instance Id"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "connectInstanceId"
+                ]
+            }
+        },
+        "aws-native:connectcampaignsv2:InstanceIntegration": {
+            "description": "Resource Type definition for AWS::ConnectCampaignsV2::InstanceIntegration. Associates a single integration (Customer Profiles, Q in Connect, or Lambda) with an Amazon Connect instance for Outbound Campaigns. One resource models one integration.",
+            "properties": {
+                "connectInstanceId": {
+                    "type": "string",
+                    "replaceOnChanges": true
+                },
+                "integrationArn": {
+                    "type": "string",
+                    "replaceOnChanges": true
+                },
+                "integrationType": {
+                    "$ref": "#/types/aws-native:connectcampaignsv2:InstanceIntegrationIntegrationType",
+                    "replaceOnChanges": true
+                },
+                "objectTypeNames": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                }
+            },
+            "type": "object",
+            "required": [
+                "connectInstanceId",
+                "integrationArn",
+                "integrationType"
+            ],
+            "inputProperties": {
+                "connectInstanceId": {
+                    "type": "string"
+                },
+                "integrationArn": {
+                    "type": "string"
+                },
+                "integrationType": {
+                    "$ref": "#/types/aws-native:connectcampaignsv2:InstanceIntegrationIntegrationType"
+                },
+                "objectTypeNames": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "type": "string"
+                    }
+                }
+            },
+            "requiredInputs": [
+                "connectInstanceId",
+                "integrationArn",
+                "integrationType"
+            ],
+            "listInputs": {
+                "properties": {
+                    "connectInstanceId": {
+                        "type": "string",
+                        "description": "Amazon Connect Instance Id"
+                    }
+                },
+                "type": "object",
+                "required": [
+                    "connectInstanceId"
+                ]
+            }
+        },
+        "aws-native:connectcampaignsv2:InstanceOnboarding": {
+            "description": "Resource Type definition for AWS::ConnectCampaignsV2::InstanceOnboarding. Onboards an Amazon Connect instance to Outbound Campaigns, making it ready to host campaigns.",
+            "properties": {
+                "connectInstanceId": {
+                    "type": "string",
+                    "replaceOnChanges": true
+                },
+                "encryptionConfig": {
+                    "$ref": "#/types/aws-native:connectcampaignsv2:InstanceOnboardingEncryptionConfig",
+                    "replaceOnChanges": true
+                },
+                "serviceLinkedRoleArn": {
+                    "type": "string"
+                }
+            },
+            "type": "object",
+            "required": [
+                "connectInstanceId",
+                "encryptionConfig",
+                "serviceLinkedRoleArn"
+            ],
+            "inputProperties": {
+                "connectInstanceId": {
+                    "type": "string"
+                },
+                "encryptionConfig": {
+                    "$ref": "#/types/aws-native:connectcampaignsv2:InstanceOnboardingEncryptionConfig"
+                }
+            },
+            "requiredInputs": [
+                "connectInstanceId",
+                "encryptionConfig"
             ],
             "listInputs": {
                 "properties": {
@@ -368081,7 +368609,12 @@
                 },
                 "availabilityZone": {
                     "type": "string",
-                    "description": "The Availability Zone of the instance.",
+                    "description": "The Availability Zone of the instance. \n\nOn input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.",
+                    "replaceOnChanges": true
+                },
+                "availabilityZoneId": {
+                    "type": "string",
+                    "description": "The ID of the Availability Zone of the instance. \n\nOn input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.",
                     "replaceOnChanges": true
                 },
                 "blockDeviceMappings": {
@@ -368336,7 +368869,11 @@
                 },
                 "availabilityZone": {
                     "type": "string",
-                    "description": "The Availability Zone of the instance."
+                    "description": "The Availability Zone of the instance. \n\nOn input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you."
+                },
+                "availabilityZoneId": {
+                    "type": "string",
+                    "description": "The ID of the Availability Zone of the instance. \n\nOn input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you."
                 },
                 "blockDeviceMappings": {
                     "type": "array",
@@ -416710,7 +417247,7 @@
                 },
                 "policyDocument": {
                     "type": "string",
-                    "description": "The body of the policy document you want to use for this topic.\n\nYou can only add one policy per PolicyType.\n\nThe policy must be in JSON string format.\n\nLength Constraints: Maximum length of 30720"
+                    "description": "The body of the policy document you want to use for this topic.\n\nEach account can have one data protection policy and one subscription filter policy in each Region. Field index, transformer, metric extraction and retention policy types allow more than one policy, up to the limit for that type in the PutAccountPolicy API reference.\n\nThe policy must be in JSON string format.\n\nLength Constraints: Maximum length of 30720\n\n**Retention policy**\n\nA retention policy must include the following attributes in a JSON block:\n\n* retentionInDays The number of days to retain log events. Valid values are 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, and 3653. To retain log events indefinitely, specify the string NEVER_EXPIRE.\n* enforcementMode Specifies which log groups the policy applies to. Valid values are NEW_ONLY and RETROACTIVE. RETROACTIVE applies the policy to every log group that matches the selection criteria, including log groups that existed before you created the policy. NEW_ONLY applies the policy only to log groups that are created after you create the policy. Log groups that already existed when you created the policy keep their own retention period.\n\nThe following is an example of a retention policy document: {\"retentionInDays\": 90, \"enforcementMode\": \"RETROACTIVE\"}\n\nEach account can have up to 20 account-level retention policies in each Region. Account-level retention policies require a minimum retention period of 30 days. A retention policy takes effect 24 hours after you create it. If you update a policy, the new retention period takes effect 24 hours after the update, and the previous retention period stays in effect until then.\n\nAn account-level retention policy replaces the retention period set on a log group, including when the log group's own retention period is longer. For example, if a log group is set to retain log events for 10 years and you create a retention policy that sets a 90-day retention period for that log group, CloudWatch Logs deletes the log events in that log group that are older than 90 days."
                 },
                 "policyName": {
                     "type": "string",
@@ -416728,7 +417265,7 @@
                 },
                 "selectionCriteria": {
                     "type": "string",
-                    "description": "Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes"
+                    "description": "Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes. If PolicyType is RETENTION_POLICY, the only supported SelectionCriteria filter is LogGroupNamePrefix, for example LogGroupNamePrefix = \"/aws/lambda\". If you omit SelectionCriteria, the retention policy applies to all log groups in the account."
                 }
             },
             "type": "object",
@@ -416741,7 +417278,7 @@
             "inputProperties": {
                 "policyDocument": {
                     "type": "string",
-                    "description": "The body of the policy document you want to use for this topic.\n\nYou can only add one policy per PolicyType.\n\nThe policy must be in JSON string format.\n\nLength Constraints: Maximum length of 30720"
+                    "description": "The body of the policy document you want to use for this topic.\n\nEach account can have one data protection policy and one subscription filter policy in each Region. Field index, transformer, metric extraction and retention policy types allow more than one policy, up to the limit for that type in the PutAccountPolicy API reference.\n\nThe policy must be in JSON string format.\n\nLength Constraints: Maximum length of 30720\n\n**Retention policy**\n\nA retention policy must include the following attributes in a JSON block:\n\n* retentionInDays The number of days to retain log events. Valid values are 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, and 3653. To retain log events indefinitely, specify the string NEVER_EXPIRE.\n* enforcementMode Specifies which log groups the policy applies to. Valid values are NEW_ONLY and RETROACTIVE. RETROACTIVE applies the policy to every log group that matches the selection criteria, including log groups that existed before you created the policy. NEW_ONLY applies the policy only to log groups that are created after you create the policy. Log groups that already existed when you created the policy keep their own retention period.\n\nThe following is an example of a retention policy document: {\"retentionInDays\": 90, \"enforcementMode\": \"RETROACTIVE\"}\n\nEach account can have up to 20 account-level retention policies in each Region. Account-level retention policies require a minimum retention period of 30 days. A retention policy takes effect 24 hours after you create it. If you update a policy, the new retention period takes effect 24 hours after the update, and the previous retention period stays in effect until then.\n\nAn account-level retention policy replaces the retention period set on a log group, including when the log group's own retention period is longer. For example, if a log group is set to retain log events for 10 years and you create a retention policy that sets a 90-day retention period for that log group, CloudWatch Logs deletes the log events in that log group that are older than 90 days."
                 },
                 "policyName": {
                     "type": "string",
@@ -416757,7 +417294,7 @@
                 },
                 "selectionCriteria": {
                     "type": "string",
-                    "description": "Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes"
+                    "description": "Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes. If PolicyType is RETENTION_POLICY, the only supported SelectionCriteria filter is LogGroupNamePrefix, for example LogGroupNamePrefix = \"/aws/lambda\". If you omit SelectionCriteria, the retention policy applies to all log groups in the account."
                 }
             },
             "requiredInputs": [
@@ -483895,8 +484432,7 @@
                     "additionalProperties": {
                         "type": "string"
                     },
-                    "description": "The tags used to organize, track, or control access for this resource.",
-                    "replaceOnChanges": true
+                    "description": "The tags used to organize, track, or control access for this resource."
                 },
                 "templateConfiguration": {
                     "$ref": "#/types/aws-native:wisdom:AiPromptAiPromptTemplateConfiguration",
@@ -484534,10 +485070,9 @@
                 "tags": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/types/aws-native:index:CreateOnlyTag"
+                        "$ref": "#/types/aws-native:index:Tag"
                     },
-                    "description": "The tags used to organize, track, or control access for this resource.",
-                    "replaceOnChanges": true
+                    "description": "The tags used to organize, track, or control access for this resource."
                 },
                 "vectorIngestionConfiguration": {
                     "$ref": "#/types/aws-native:wisdom:KnowledgeBaseVectorIngestionConfiguration",
@@ -484586,7 +485121,7 @@
                 "tags": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/types/aws-native:index:CreateOnlyTag"
+                        "$ref": "#/types/aws-native:index:Tag"
                     },
                     "description": "The tags used to organize, track, or control access for this resource."
                 },
@@ -487544,6 +488079,18 @@
                     "name": {
                         "type": "string",
                         "description": "The name of the registry record."
+                    },
+                    "quarantineStatus": {
+                        "$ref": "#/types/aws-native:agentregistry:RegistryRecordQuarantineStatus",
+                        "description": "The quarantine status of the workload that the record describes. Absent when the workload is not quarantined."
+                    },
+                    "quarantinedAt": {
+                        "type": "string",
+                        "description": "The timestamp when the workload was quarantined."
+                    },
+                    "quarantinedBy": {
+                        "type": "string",
+                        "description": "The AWS account ID that quarantined the workload."
                     },
                     "recordArn": {
                         "type": "string",
@@ -499080,6 +499627,13 @@
                         "type": "string",
                         "description": "The unique identifier for the policy engine"
                     },
+                    "policyInformationProviderConfiguration": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "$ref": "#/types/aws-native:bedrockagentcore:PolicyEnginePolicyInformationProviderConfiguration"
+                        },
+                        "description": "The policy information provider configurations associated with the policy engine, keyed by provider template id."
+                    },
                     "status": {
                         "$ref": "#/types/aws-native:bedrockagentcore:PolicyEngineStatus",
                         "description": "The current status of the policy engine"
@@ -499245,6 +499799,9 @@
                     "workloadIdentityDetails": {
                         "$ref": "#/types/aws-native:bedrockagentcore:RuntimeWorkloadIdentityDetails",
                         "description": "Workload identity details for the agent"
+                    },
+                    "workloadIdentityTemplateArn": {
+                        "type": "string"
                     }
                 }
             }
@@ -506222,6 +506779,9 @@
                         "$ref": "#/types/aws-native:cognito:UserPoolAccountRecoverySetting",
                         "description": "The available verified method a user can use to recover their password when they call `ForgotPassword` . You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email."
                     },
+                    "acrConfiguration": {
+                        "$ref": "#/types/aws-native:cognito:UserPoolAcrConfiguration"
+                    },
                     "adminCreateUserConfig": {
                         "$ref": "#/types/aws-native:cognito:UserPoolAdminCreateUserConfig",
                         "description": "The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire."
@@ -506440,7 +507000,12 @@
                         "description": "A friendly name for the app client that you want to create."
                     },
                     "clientSecret": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "The app client secret. Not returned when Amazon Cognito manages the app client's secret in AWS Secrets Manager. Use ClientSecretArn instead."
+                    },
+                    "clientSecretArn": {
+                        "type": "string",
+                        "description": "The ARN of the AWS Secrets Manager secret that holds the app client's secret. Present only when Amazon Cognito manages the app client's secret in AWS Secrets Manager."
                     },
                     "defaultRedirectUri": {
                         "type": "string",
@@ -506478,6 +507043,10 @@
                     "preventUserExistenceErrors": {
                         "type": "string",
                         "description": "Errors and responses that you want Amazon Cognito APIs to return during authentication, account confirmation, and password recovery when the user doesn't exist in the user pool. When set to `ENABLED` and the user doesn't exist, authentication returns an error indicating either the username or password was incorrect. Account confirmation and password recovery return a response indicating a code was sent to a simulated destination. When set to `LEGACY` , those APIs return a `UserNotFoundException` exception if the user doesn't exist in the user pool.\n\nValid values include:\n\n- `ENABLED` - This prevents user existence-related errors.\n- `LEGACY` - This represents the early behavior of Amazon Cognito where user existence related errors aren't prevented.\n\nDefaults to `LEGACY` when you don't provide a value."
+                    },
+                    "publishSecretsInAwsSecretsManager": {
+                        "type": "boolean",
+                        "description": "When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window."
                     },
                     "readAttributes": {
                         "type": "array",
@@ -506630,6 +507199,9 @@
             },
             "outputs": {
                 "properties": {
+                    "acrMapping": {
+                        "$ref": "#/types/aws-native:cognito:UserPoolIdentityProviderAcrMapping"
+                    },
                     "attributeMapping": {
                         "type": "object",
                         "additionalProperties": {
@@ -509777,6 +510349,53 @@
                     "type": {
                         "$ref": "#/types/aws-native:connectcampaignsv2:CampaignType",
                         "description": "The type of campaign."
+                    }
+                }
+            }
+        },
+        "aws-native:connectcampaignsv2:getInstanceIntegration": {
+            "description": "Resource Type definition for AWS::ConnectCampaignsV2::InstanceIntegration. Associates a single integration (Customer Profiles, Q in Connect, or Lambda) with an Amazon Connect instance for Outbound Campaigns. One resource models one integration.",
+            "inputs": {
+                "properties": {
+                    "connectInstanceId": {
+                        "type": "string"
+                    },
+                    "integrationArn": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "connectInstanceId",
+                    "integrationArn"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "objectTypeNames": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "aws-native:connectcampaignsv2:getInstanceOnboarding": {
+            "description": "Resource Type definition for AWS::ConnectCampaignsV2::InstanceOnboarding. Onboards an Amazon Connect instance to Outbound Campaigns, making it ready to host campaigns.",
+            "inputs": {
+                "properties": {
+                    "connectInstanceId": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "connectInstanceId"
+                ]
+            },
+            "outputs": {
+                "properties": {
+                    "serviceLinkedRoleArn": {
+                        "type": "string"
                     }
                 }
             }
@@ -541404,7 +542023,7 @@
                     },
                     "policyDocument": {
                         "type": "string",
-                        "description": "The body of the policy document you want to use for this topic.\n\nYou can only add one policy per PolicyType.\n\nThe policy must be in JSON string format.\n\nLength Constraints: Maximum length of 30720"
+                        "description": "The body of the policy document you want to use for this topic.\n\nEach account can have one data protection policy and one subscription filter policy in each Region. Field index, transformer, metric extraction and retention policy types allow more than one policy, up to the limit for that type in the PutAccountPolicy API reference.\n\nThe policy must be in JSON string format.\n\nLength Constraints: Maximum length of 30720\n\n**Retention policy**\n\nA retention policy must include the following attributes in a JSON block:\n\n* retentionInDays The number of days to retain log events. Valid values are 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, and 3653. To retain log events indefinitely, specify the string NEVER_EXPIRE.\n* enforcementMode Specifies which log groups the policy applies to. Valid values are NEW_ONLY and RETROACTIVE. RETROACTIVE applies the policy to every log group that matches the selection criteria, including log groups that existed before you created the policy. NEW_ONLY applies the policy only to log groups that are created after you create the policy. Log groups that already existed when you created the policy keep their own retention period.\n\nThe following is an example of a retention policy document: {\"retentionInDays\": 90, \"enforcementMode\": \"RETROACTIVE\"}\n\nEach account can have up to 20 account-level retention policies in each Region. Account-level retention policies require a minimum retention period of 30 days. A retention policy takes effect 24 hours after you create it. If you update a policy, the new retention period takes effect 24 hours after the update, and the previous retention period stays in effect until then.\n\nAn account-level retention policy replaces the retention period set on a log group, including when the log group's own retention period is longer. For example, if a log group is set to retain log events for 10 years and you create a retention policy that sets a 90-day retention period for that log group, CloudWatch Logs deletes the log events in that log group that are older than 90 days."
                     },
                     "scope": {
                         "$ref": "#/types/aws-native:logs:AccountPolicyScope",
@@ -541412,7 +542031,7 @@
                     },
                     "selectionCriteria": {
                         "type": "string",
-                        "description": "Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes"
+                        "description": "Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes. If PolicyType is RETENTION_POLICY, the only supported SelectionCriteria filter is LogGroupNamePrefix, for example LogGroupNamePrefix = \"/aws/lambda\". If you omit SelectionCriteria, the retention policy applies to all log groups in the account."
                     }
                 }
             }
@@ -575087,6 +575706,13 @@
                     "modifiedTimeSeconds": {
                         "type": "number"
                     },
+                    "tags": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string"
+                        },
+                        "description": "The tags used to organize, track, or control access for this resource."
+                    },
                     "templateConfiguration": {
                         "$ref": "#/types/aws-native:wisdom:AiPromptAiPromptTemplateConfiguration",
                         "description": "The configuration of the prompt template for this AI Prompt."
@@ -575325,6 +575951,13 @@
                     "renderingConfiguration": {
                         "$ref": "#/types/aws-native:wisdom:KnowledgeBaseRenderingConfiguration",
                         "description": "Information about how to render the content."
+                    },
+                    "tags": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/types/aws-native:index:Tag"
+                        },
+                        "description": "The tags used to organize, track, or control access for this resource."
                     },
                     "vectorIngestionConfiguration": {
                         "$ref": "#/types/aws-native:wisdom:KnowledgeBaseVectorIngestionConfiguration",

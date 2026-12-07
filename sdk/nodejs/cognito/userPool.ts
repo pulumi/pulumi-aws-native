@@ -51,6 +51,7 @@ export class UserPool extends pulumi.CustomResource {
      * The available verified method a user can use to recover their password when they call `ForgotPassword` . You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email.
      */
     declare public readonly accountRecoverySetting: pulumi.Output<outputs.cognito.UserPoolAccountRecoverySetting | undefined>;
+    declare public readonly acrConfiguration: pulumi.Output<outputs.cognito.UserPoolAcrConfiguration | undefined>;
     /**
      * The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire.
      */
@@ -220,6 +221,7 @@ export class UserPool extends pulumi.CustomResource {
         opts = opts || {};
         if (!opts.id) {
             resourceInputs["accountRecoverySetting"] = args?.accountRecoverySetting;
+            resourceInputs["acrConfiguration"] = args?.acrConfiguration;
             resourceInputs["adminCreateUserConfig"] = args?.adminCreateUserConfig;
             resourceInputs["aliasAttributes"] = args?.aliasAttributes;
             resourceInputs["autoVerifiedAttributes"] = args?.autoVerifiedAttributes;
@@ -258,6 +260,7 @@ export class UserPool extends pulumi.CustomResource {
             resourceInputs["userPoolId"] = undefined /*out*/;
         } else {
             resourceInputs["accountRecoverySetting"] = undefined /*out*/;
+            resourceInputs["acrConfiguration"] = undefined /*out*/;
             resourceInputs["adminCreateUserConfig"] = undefined /*out*/;
             resourceInputs["aliasAttributes"] = undefined /*out*/;
             resourceInputs["arn"] = undefined /*out*/;
@@ -308,6 +311,7 @@ export interface UserPoolArgs {
      * The available verified method a user can use to recover their password when they call `ForgotPassword` . You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email.
      */
     accountRecoverySetting?: pulumi.Input<inputs.cognito.UserPoolAccountRecoverySettingArgs | undefined>;
+    acrConfiguration?: pulumi.Input<inputs.cognito.UserPoolAcrConfigurationArgs | undefined>;
     /**
      * The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire.
      */

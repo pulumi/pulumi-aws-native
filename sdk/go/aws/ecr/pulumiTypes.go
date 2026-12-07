@@ -326,8 +326,9 @@ func (o ReplicationConfigurationTypePtrOutput) Rules() ReplicationConfigurationR
 	}).(ReplicationConfigurationReplicationRuleArrayOutput)
 }
 
+// The delete replication configuration for a replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals in the source registry to the replication destinations.
 type ReplicationConfigurationDeleteReplication struct {
-	// Whether image deletions and image tag removals in the source registry are replicated to the replication destinations.
+	// Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -342,8 +343,9 @@ type ReplicationConfigurationDeleteReplicationInput interface {
 	ToReplicationConfigurationDeleteReplicationOutputWithContext(context.Context) ReplicationConfigurationDeleteReplicationOutput
 }
 
+// The delete replication configuration for a replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals in the source registry to the replication destinations.
 type ReplicationConfigurationDeleteReplicationArgs struct {
-	// Whether image deletions and image tag removals in the source registry are replicated to the replication destinations.
+	// Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -400,6 +402,7 @@ func (i *replicationConfigurationDeleteReplicationPtrType) ToReplicationConfigur
 	return pulumi.ToOutputWithContext(ctx, i).(ReplicationConfigurationDeleteReplicationPtrOutput)
 }
 
+// The delete replication configuration for a replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals in the source registry to the replication destinations.
 type ReplicationConfigurationDeleteReplicationOutput struct{ *pulumi.OutputState }
 
 func (ReplicationConfigurationDeleteReplicationOutput) ElementType() reflect.Type {
@@ -424,7 +427,7 @@ func (o ReplicationConfigurationDeleteReplicationOutput) ToReplicationConfigurat
 	}).(ReplicationConfigurationDeleteReplicationPtrOutput)
 }
 
-// Whether image deletions and image tag removals in the source registry are replicated to the replication destinations.
+// Specifies whether delete replication is enabled. If set to “true“, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to “false“, the service does not replicate image deletions or image tag removals.
 func (o ReplicationConfigurationDeleteReplicationOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v ReplicationConfigurationDeleteReplication) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
@@ -453,7 +456,7 @@ func (o ReplicationConfigurationDeleteReplicationPtrOutput) Elem() ReplicationCo
 	}).(ReplicationConfigurationDeleteReplicationOutput)
 }
 
-// Whether image deletions and image tag removals in the source registry are replicated to the replication destinations.
+// Specifies whether delete replication is enabled. If set to “true“, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to “false“, the service does not replicate image deletions or image tag removals.
 func (o ReplicationConfigurationDeleteReplicationPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ReplicationConfigurationDeleteReplication) *bool {
 		if v == nil {
@@ -574,6 +577,7 @@ func (o ReplicationConfigurationReplicationDestinationArrayOutput) Index(i pulum
 
 // An array of objects representing the replication destinations and repository filters for a replication configuration.
 type ReplicationConfigurationReplicationRule struct {
+	// The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
 	DeleteReplication *ReplicationConfigurationDeleteReplication `pulumi:"deleteReplication"`
 	// An array of objects representing the destination for a replication rule.
 	Destinations []ReplicationConfigurationReplicationDestination `pulumi:"destinations"`
@@ -594,6 +598,7 @@ type ReplicationConfigurationReplicationRuleInput interface {
 
 // An array of objects representing the replication destinations and repository filters for a replication configuration.
 type ReplicationConfigurationReplicationRuleArgs struct {
+	// The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
 	DeleteReplication ReplicationConfigurationDeleteReplicationPtrInput `pulumi:"deleteReplication"`
 	// An array of objects representing the destination for a replication rule.
 	Destinations ReplicationConfigurationReplicationDestinationArrayInput `pulumi:"destinations"`
@@ -653,6 +658,7 @@ func (o ReplicationConfigurationReplicationRuleOutput) ToReplicationConfiguratio
 	return o
 }
 
+// The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
 func (o ReplicationConfigurationReplicationRuleOutput) DeleteReplication() ReplicationConfigurationDeleteReplicationPtrOutput {
 	return o.ApplyT(func(v ReplicationConfigurationReplicationRule) *ReplicationConfigurationDeleteReplication {
 		return v.DeleteReplication

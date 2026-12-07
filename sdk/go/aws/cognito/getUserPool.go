@@ -30,6 +30,7 @@ type LookupUserPoolArgs struct {
 type LookupUserPoolResult struct {
 	// The available verified method a user can use to recover their password when they call `ForgotPassword` . You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email.
 	AccountRecoverySetting *UserPoolAccountRecoverySetting `pulumi:"accountRecoverySetting"`
+	AcrConfiguration       *UserPoolAcrConfiguration       `pulumi:"acrConfiguration"`
 	// The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire.
 	AdminCreateUserConfig *UserPoolAdminCreateUserConfig `pulumi:"adminCreateUserConfig"`
 	// Attributes supported as an alias for this user pool. For more information about alias attributes, see [Customizing sign-in attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-aliases) .
@@ -151,6 +152,10 @@ func (o LookupUserPoolResultOutput) ToLookupUserPoolResultOutputWithContext(ctx 
 // The available verified method a user can use to recover their password when they call `ForgotPassword` . You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email.
 func (o LookupUserPoolResultOutput) AccountRecoverySetting() UserPoolAccountRecoverySettingPtrOutput {
 	return o.ApplyT(func(v LookupUserPoolResult) *UserPoolAccountRecoverySetting { return v.AccountRecoverySetting }).(UserPoolAccountRecoverySettingPtrOutput)
+}
+
+func (o LookupUserPoolResultOutput) AcrConfiguration() UserPoolAcrConfigurationPtrOutput {
+	return o.ApplyT(func(v LookupUserPoolResult) *UserPoolAcrConfiguration { return v.AcrConfiguration }).(UserPoolAcrConfigurationPtrOutput)
 }
 
 // The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire.

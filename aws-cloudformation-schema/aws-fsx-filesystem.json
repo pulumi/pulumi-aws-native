@@ -27,6 +27,13 @@
     "DNSName" : {
       "type" : "string"
     },
+    "OntapInterclusterIpAddresses" : {
+      "type" : "array",
+      "uniqueItems" : false,
+      "items" : {
+        "type" : "string"
+      }
+    },
     "SubnetIds" : {
       "type" : "array",
       "uniqueItems" : false,
@@ -505,5 +512,5 @@
   "required" : [ "FileSystemType", "SubnetIds" ],
   "createOnlyProperties" : [ "/properties/KmsKeyId", "/properties/SecurityGroupIds", "/properties/FileSystemType", "/properties/SubnetIds", "/properties/BackupId" ],
   "primaryIdentifier" : [ "/properties/Id" ],
-  "readOnlyProperties" : [ "/properties/ResourceARN", "/properties/Id", "/properties/LustreMountName", "/properties/RootVolumeId", "/properties/DNSName" ]
+  "readOnlyProperties" : [ "/properties/ResourceARN", "/properties/Id", "/properties/LustreMountName", "/properties/OntapInterclusterIpAddresses", "/properties/RootVolumeId", "/properties/DNSName" ]
 }

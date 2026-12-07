@@ -12966,6 +12966,8 @@ type InstanceEbs struct {
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// The ID of the snapshot.
 	SnapshotId *string `pulumi:"snapshotId"`
+	// The throughput that the volume supports, in MiB/s. This parameter is valid only for gp3 volumes. Valid Range: minimum value of 125, maximum value of 2000.
+	Throughput *int `pulumi:"throughput"`
 	// The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.
 	VolumeSize *int `pulumi:"volumeSize"`
 	// The volume type.
@@ -12994,6 +12996,8 @@ type InstanceEbsArgs struct {
 	KmsKeyId pulumi.StringPtrInput `pulumi:"kmsKeyId"`
 	// The ID of the snapshot.
 	SnapshotId pulumi.StringPtrInput `pulumi:"snapshotId"`
+	// The throughput that the volume supports, in MiB/s. This parameter is valid only for gp3 volumes. Valid Range: minimum value of 125, maximum value of 2000.
+	Throughput pulumi.IntPtrInput `pulumi:"throughput"`
 	// The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.
 	VolumeSize pulumi.IntPtrInput `pulumi:"volumeSize"`
 	// The volume type.
@@ -13102,6 +13106,11 @@ func (o InstanceEbsOutput) SnapshotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceEbs) *string { return v.SnapshotId }).(pulumi.StringPtrOutput)
 }
 
+// The throughput that the volume supports, in MiB/s. This parameter is valid only for gp3 volumes. Valid Range: minimum value of 125, maximum value of 2000.
+func (o InstanceEbsOutput) Throughput() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceEbs) *int { return v.Throughput }).(pulumi.IntPtrOutput)
+}
+
 // The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.
 func (o InstanceEbsOutput) VolumeSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstanceEbs) *int { return v.VolumeSize }).(pulumi.IntPtrOutput)
@@ -13184,6 +13193,16 @@ func (o InstanceEbsPtrOutput) SnapshotId() pulumi.StringPtrOutput {
 		}
 		return v.SnapshotId
 	}).(pulumi.StringPtrOutput)
+}
+
+// The throughput that the volume supports, in MiB/s. This parameter is valid only for gp3 volumes. Valid Range: minimum value of 125, maximum value of 2000.
+func (o InstanceEbsPtrOutput) Throughput() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InstanceEbs) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Throughput
+	}).(pulumi.IntPtrOutput)
 }
 
 // The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.

@@ -262,8 +262,6 @@ class KeyReplicationStatusType(dict):
         :param 'KeyReplicationState' status: The current status of key replication in this AWS Region .
                
                This field indicates whether the key replication is in progress, completed successfully, or has encountered an error. Possible values include states such as `SYNCRHONIZED` , `IN_PROGRESS` , `DELETE_IN_PROGRESS` , or `FAILED` . This provides visibility into the replication process for monitoring and troubleshooting purposes.
-        :param _builtins.str kms_encryption_key_arn: The ARN of the AWS KMS key that protects the replica in this region.
-        :param _builtins.str kms_encryption_key_id: The AWS KMS key requested for this region, when replication failed before its ARN was known.
         :param _builtins.str status_message: A message that provides additional information about the current replication status of the key.
                
                This field contains details about any issues or progress updates related to key replication operations. It may include information about replication failures, synchronization status, or other operational details.
@@ -289,17 +287,11 @@ class KeyReplicationStatusType(dict):
     @_builtins.property
     @pulumi.getter(name="kmsEncryptionKeyArn")
     def kms_encryption_key_arn(self) -> Optional[_builtins.str]:
-        """
-        The ARN of the AWS KMS key that protects the replica in this region.
-        """
         return pulumi.get(self, "kms_encryption_key_arn")
 
     @_builtins.property
     @pulumi.getter(name="kmsEncryptionKeyId")
     def kms_encryption_key_id(self) -> Optional[_builtins.str]:
-        """
-        The AWS KMS key requested for this region, when replication failed before its ARN was known.
-        """
         return pulumi.get(self, "kms_encryption_key_id")
 
     @_builtins.property

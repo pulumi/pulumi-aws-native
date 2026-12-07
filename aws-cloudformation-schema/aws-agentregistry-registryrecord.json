@@ -516,6 +516,11 @@
         }
       },
       "additionalProperties" : false
+    },
+    "QuarantineStatus" : {
+      "type" : "string",
+      "description" : "The quarantine status of the workload that the record describes.",
+      "enum" : [ "QUARANTINING", "QUARANTINED", "UNQUARANTINING" ]
     }
   },
   "properties" : {
@@ -619,10 +624,26 @@
     "SynchronizedSource" : {
       "$ref" : "#/definitions/RegistryRecordSynchronizedSource",
       "description" : "The source that the registry last synchronized the record's skill content from, and the version that it read. Absent until the first successful synchronization."
+    },
+    "QuarantineStatus" : {
+      "$ref" : "#/definitions/QuarantineStatus",
+      "description" : "The quarantine status of the workload that the record describes. Absent when the workload is not quarantined."
+    },
+    "QuarantinedBy" : {
+      "type" : "string",
+      "description" : "The AWS account ID that quarantined the workload.",
+      "minLength" : 12,
+      "maxLength" : 12,
+      "pattern" : "^[0-9]{12}$"
+    },
+    "QuarantinedAt" : {
+      "type" : "string",
+      "description" : "The timestamp when the workload was quarantined.",
+      "format" : "date-time"
     }
   },
   "required" : [ "Name", "RecordType", "Descriptors" ],
-  "readOnlyProperties" : [ "/properties/RecordId", "/properties/RecordArn", "/properties/RegistryArn", "/properties/Status", "/properties/CreatedAt", "/properties/UpdatedAt", "/properties/CreatedBy", "/properties/Artifact", "/properties/SynchronizedSource" ],
+  "readOnlyProperties" : [ "/properties/RecordId", "/properties/RecordArn", "/properties/RegistryArn", "/properties/Status", "/properties/CreatedAt", "/properties/UpdatedAt", "/properties/CreatedBy", "/properties/Artifact", "/properties/SynchronizedSource", "/properties/QuarantineStatus", "/properties/QuarantinedBy", "/properties/QuarantinedAt" ],
   "createOnlyProperties" : [ "/properties/RegistryId", "/properties/RecordType" ],
   "primaryIdentifier" : [ "/properties/RecordArn" ],
   "additionalIdentifiers" : [ [ "/properties/RegistryArn", "/properties/RecordId" ] ],

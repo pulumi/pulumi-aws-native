@@ -19,10 +19,10 @@ namespace Pulumi.AwsNative.CloudExtensions.Outputs
         /// <summary>
         /// The defaults for HTTP interfaces.
         /// </summary>
-        public readonly Outputs.InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties? Http;
+        public readonly Outputs.ProfileEntryInheritedHttp? Http;
 
         [OutputConstructor]
-        private InheritedPropertiesInterfaceDefaultsProperties(Outputs.InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties? http)
+        private InheritedPropertiesInterfaceDefaultsProperties(Outputs.ProfileEntryInheritedHttp? http)
         {
             Http = http;
         }

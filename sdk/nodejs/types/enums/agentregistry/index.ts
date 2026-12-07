@@ -81,6 +81,17 @@ export const RegistryRecordOAuthCredentialProviderGrantType = {
 
 export type RegistryRecordOAuthCredentialProviderGrantType = (typeof RegistryRecordOAuthCredentialProviderGrantType)[keyof typeof RegistryRecordOAuthCredentialProviderGrantType];
 
+export const RegistryRecordQuarantineStatus = {
+    Quarantining: "QUARANTINING",
+    Quarantined: "QUARANTINED",
+    Unquarantining: "UNQUARANTINING",
+} as const;
+
+/**
+ * The quarantine status of the workload that the record describes.
+ */
+export type RegistryRecordQuarantineStatus = (typeof RegistryRecordQuarantineStatus)[keyof typeof RegistryRecordQuarantineStatus];
+
 export const RegistryRecordRecordType = {
     Mcp: "MCP",
     Agent: "AGENT",

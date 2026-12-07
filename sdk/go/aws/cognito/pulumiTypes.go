@@ -1618,6 +1618,317 @@ func (o UserPoolAccountRecoverySettingPtrOutput) RecoveryMechanisms() UserPoolRe
 	}).(UserPoolRecoveryOptionArrayOutput)
 }
 
+type UserPoolAcrConfiguration struct {
+	Level1 *UserPoolAcrLevelConfig `pulumi:"level1"`
+	Level2 *UserPoolAcrLevelConfig `pulumi:"level2"`
+	Level3 *UserPoolAcrLevelConfig `pulumi:"level3"`
+	Level4 *UserPoolAcrLevelConfig `pulumi:"level4"`
+}
+
+// UserPoolAcrConfigurationInput is an input type that accepts UserPoolAcrConfigurationArgs and UserPoolAcrConfigurationOutput values.
+// You can construct a concrete instance of `UserPoolAcrConfigurationInput` via:
+//
+//	UserPoolAcrConfigurationArgs{...}
+type UserPoolAcrConfigurationInput interface {
+	pulumi.Input
+
+	ToUserPoolAcrConfigurationOutput() UserPoolAcrConfigurationOutput
+	ToUserPoolAcrConfigurationOutputWithContext(context.Context) UserPoolAcrConfigurationOutput
+}
+
+type UserPoolAcrConfigurationArgs struct {
+	Level1 UserPoolAcrLevelConfigPtrInput `pulumi:"level1"`
+	Level2 UserPoolAcrLevelConfigPtrInput `pulumi:"level2"`
+	Level3 UserPoolAcrLevelConfigPtrInput `pulumi:"level3"`
+	Level4 UserPoolAcrLevelConfigPtrInput `pulumi:"level4"`
+}
+
+func (UserPoolAcrConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolAcrConfiguration)(nil)).Elem()
+}
+
+func (i UserPoolAcrConfigurationArgs) ToUserPoolAcrConfigurationOutput() UserPoolAcrConfigurationOutput {
+	return i.ToUserPoolAcrConfigurationOutputWithContext(context.Background())
+}
+
+func (i UserPoolAcrConfigurationArgs) ToUserPoolAcrConfigurationOutputWithContext(ctx context.Context) UserPoolAcrConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolAcrConfigurationOutput)
+}
+
+func (i UserPoolAcrConfigurationArgs) ToUserPoolAcrConfigurationPtrOutput() UserPoolAcrConfigurationPtrOutput {
+	return i.ToUserPoolAcrConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i UserPoolAcrConfigurationArgs) ToUserPoolAcrConfigurationPtrOutputWithContext(ctx context.Context) UserPoolAcrConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolAcrConfigurationOutput).ToUserPoolAcrConfigurationPtrOutputWithContext(ctx)
+}
+
+// UserPoolAcrConfigurationPtrInput is an input type that accepts UserPoolAcrConfigurationArgs, UserPoolAcrConfigurationPtr and UserPoolAcrConfigurationPtrOutput values.
+// You can construct a concrete instance of `UserPoolAcrConfigurationPtrInput` via:
+//
+//	        UserPoolAcrConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type UserPoolAcrConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToUserPoolAcrConfigurationPtrOutput() UserPoolAcrConfigurationPtrOutput
+	ToUserPoolAcrConfigurationPtrOutputWithContext(context.Context) UserPoolAcrConfigurationPtrOutput
+}
+
+type userPoolAcrConfigurationPtrType UserPoolAcrConfigurationArgs
+
+func UserPoolAcrConfigurationPtr(v *UserPoolAcrConfigurationArgs) UserPoolAcrConfigurationPtrInput {
+	return (*userPoolAcrConfigurationPtrType)(v)
+}
+
+func (*userPoolAcrConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserPoolAcrConfiguration)(nil)).Elem()
+}
+
+func (i *userPoolAcrConfigurationPtrType) ToUserPoolAcrConfigurationPtrOutput() UserPoolAcrConfigurationPtrOutput {
+	return i.ToUserPoolAcrConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *userPoolAcrConfigurationPtrType) ToUserPoolAcrConfigurationPtrOutputWithContext(ctx context.Context) UserPoolAcrConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolAcrConfigurationPtrOutput)
+}
+
+type UserPoolAcrConfigurationOutput struct{ *pulumi.OutputState }
+
+func (UserPoolAcrConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolAcrConfiguration)(nil)).Elem()
+}
+
+func (o UserPoolAcrConfigurationOutput) ToUserPoolAcrConfigurationOutput() UserPoolAcrConfigurationOutput {
+	return o
+}
+
+func (o UserPoolAcrConfigurationOutput) ToUserPoolAcrConfigurationOutputWithContext(ctx context.Context) UserPoolAcrConfigurationOutput {
+	return o
+}
+
+func (o UserPoolAcrConfigurationOutput) ToUserPoolAcrConfigurationPtrOutput() UserPoolAcrConfigurationPtrOutput {
+	return o.ToUserPoolAcrConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o UserPoolAcrConfigurationOutput) ToUserPoolAcrConfigurationPtrOutputWithContext(ctx context.Context) UserPoolAcrConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UserPoolAcrConfiguration) *UserPoolAcrConfiguration {
+		return &v
+	}).(UserPoolAcrConfigurationPtrOutput)
+}
+
+func (o UserPoolAcrConfigurationOutput) Level1() UserPoolAcrLevelConfigPtrOutput {
+	return o.ApplyT(func(v UserPoolAcrConfiguration) *UserPoolAcrLevelConfig { return v.Level1 }).(UserPoolAcrLevelConfigPtrOutput)
+}
+
+func (o UserPoolAcrConfigurationOutput) Level2() UserPoolAcrLevelConfigPtrOutput {
+	return o.ApplyT(func(v UserPoolAcrConfiguration) *UserPoolAcrLevelConfig { return v.Level2 }).(UserPoolAcrLevelConfigPtrOutput)
+}
+
+func (o UserPoolAcrConfigurationOutput) Level3() UserPoolAcrLevelConfigPtrOutput {
+	return o.ApplyT(func(v UserPoolAcrConfiguration) *UserPoolAcrLevelConfig { return v.Level3 }).(UserPoolAcrLevelConfigPtrOutput)
+}
+
+func (o UserPoolAcrConfigurationOutput) Level4() UserPoolAcrLevelConfigPtrOutput {
+	return o.ApplyT(func(v UserPoolAcrConfiguration) *UserPoolAcrLevelConfig { return v.Level4 }).(UserPoolAcrLevelConfigPtrOutput)
+}
+
+type UserPoolAcrConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (UserPoolAcrConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserPoolAcrConfiguration)(nil)).Elem()
+}
+
+func (o UserPoolAcrConfigurationPtrOutput) ToUserPoolAcrConfigurationPtrOutput() UserPoolAcrConfigurationPtrOutput {
+	return o
+}
+
+func (o UserPoolAcrConfigurationPtrOutput) ToUserPoolAcrConfigurationPtrOutputWithContext(ctx context.Context) UserPoolAcrConfigurationPtrOutput {
+	return o
+}
+
+func (o UserPoolAcrConfigurationPtrOutput) Elem() UserPoolAcrConfigurationOutput {
+	return o.ApplyT(func(v *UserPoolAcrConfiguration) UserPoolAcrConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret UserPoolAcrConfiguration
+		return ret
+	}).(UserPoolAcrConfigurationOutput)
+}
+
+func (o UserPoolAcrConfigurationPtrOutput) Level1() UserPoolAcrLevelConfigPtrOutput {
+	return o.ApplyT(func(v *UserPoolAcrConfiguration) *UserPoolAcrLevelConfig {
+		if v == nil {
+			return nil
+		}
+		return v.Level1
+	}).(UserPoolAcrLevelConfigPtrOutput)
+}
+
+func (o UserPoolAcrConfigurationPtrOutput) Level2() UserPoolAcrLevelConfigPtrOutput {
+	return o.ApplyT(func(v *UserPoolAcrConfiguration) *UserPoolAcrLevelConfig {
+		if v == nil {
+			return nil
+		}
+		return v.Level2
+	}).(UserPoolAcrLevelConfigPtrOutput)
+}
+
+func (o UserPoolAcrConfigurationPtrOutput) Level3() UserPoolAcrLevelConfigPtrOutput {
+	return o.ApplyT(func(v *UserPoolAcrConfiguration) *UserPoolAcrLevelConfig {
+		if v == nil {
+			return nil
+		}
+		return v.Level3
+	}).(UserPoolAcrLevelConfigPtrOutput)
+}
+
+func (o UserPoolAcrConfigurationPtrOutput) Level4() UserPoolAcrLevelConfigPtrOutput {
+	return o.ApplyT(func(v *UserPoolAcrConfiguration) *UserPoolAcrLevelConfig {
+		if v == nil {
+			return nil
+		}
+		return v.Level4
+	}).(UserPoolAcrLevelConfigPtrOutput)
+}
+
+type UserPoolAcrLevelConfig struct {
+	AcrValue string `pulumi:"acrValue"`
+}
+
+// UserPoolAcrLevelConfigInput is an input type that accepts UserPoolAcrLevelConfigArgs and UserPoolAcrLevelConfigOutput values.
+// You can construct a concrete instance of `UserPoolAcrLevelConfigInput` via:
+//
+//	UserPoolAcrLevelConfigArgs{...}
+type UserPoolAcrLevelConfigInput interface {
+	pulumi.Input
+
+	ToUserPoolAcrLevelConfigOutput() UserPoolAcrLevelConfigOutput
+	ToUserPoolAcrLevelConfigOutputWithContext(context.Context) UserPoolAcrLevelConfigOutput
+}
+
+type UserPoolAcrLevelConfigArgs struct {
+	AcrValue pulumi.StringInput `pulumi:"acrValue"`
+}
+
+func (UserPoolAcrLevelConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolAcrLevelConfig)(nil)).Elem()
+}
+
+func (i UserPoolAcrLevelConfigArgs) ToUserPoolAcrLevelConfigOutput() UserPoolAcrLevelConfigOutput {
+	return i.ToUserPoolAcrLevelConfigOutputWithContext(context.Background())
+}
+
+func (i UserPoolAcrLevelConfigArgs) ToUserPoolAcrLevelConfigOutputWithContext(ctx context.Context) UserPoolAcrLevelConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolAcrLevelConfigOutput)
+}
+
+func (i UserPoolAcrLevelConfigArgs) ToUserPoolAcrLevelConfigPtrOutput() UserPoolAcrLevelConfigPtrOutput {
+	return i.ToUserPoolAcrLevelConfigPtrOutputWithContext(context.Background())
+}
+
+func (i UserPoolAcrLevelConfigArgs) ToUserPoolAcrLevelConfigPtrOutputWithContext(ctx context.Context) UserPoolAcrLevelConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolAcrLevelConfigOutput).ToUserPoolAcrLevelConfigPtrOutputWithContext(ctx)
+}
+
+// UserPoolAcrLevelConfigPtrInput is an input type that accepts UserPoolAcrLevelConfigArgs, UserPoolAcrLevelConfigPtr and UserPoolAcrLevelConfigPtrOutput values.
+// You can construct a concrete instance of `UserPoolAcrLevelConfigPtrInput` via:
+//
+//	        UserPoolAcrLevelConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type UserPoolAcrLevelConfigPtrInput interface {
+	pulumi.Input
+
+	ToUserPoolAcrLevelConfigPtrOutput() UserPoolAcrLevelConfigPtrOutput
+	ToUserPoolAcrLevelConfigPtrOutputWithContext(context.Context) UserPoolAcrLevelConfigPtrOutput
+}
+
+type userPoolAcrLevelConfigPtrType UserPoolAcrLevelConfigArgs
+
+func UserPoolAcrLevelConfigPtr(v *UserPoolAcrLevelConfigArgs) UserPoolAcrLevelConfigPtrInput {
+	return (*userPoolAcrLevelConfigPtrType)(v)
+}
+
+func (*userPoolAcrLevelConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserPoolAcrLevelConfig)(nil)).Elem()
+}
+
+func (i *userPoolAcrLevelConfigPtrType) ToUserPoolAcrLevelConfigPtrOutput() UserPoolAcrLevelConfigPtrOutput {
+	return i.ToUserPoolAcrLevelConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *userPoolAcrLevelConfigPtrType) ToUserPoolAcrLevelConfigPtrOutputWithContext(ctx context.Context) UserPoolAcrLevelConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolAcrLevelConfigPtrOutput)
+}
+
+type UserPoolAcrLevelConfigOutput struct{ *pulumi.OutputState }
+
+func (UserPoolAcrLevelConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolAcrLevelConfig)(nil)).Elem()
+}
+
+func (o UserPoolAcrLevelConfigOutput) ToUserPoolAcrLevelConfigOutput() UserPoolAcrLevelConfigOutput {
+	return o
+}
+
+func (o UserPoolAcrLevelConfigOutput) ToUserPoolAcrLevelConfigOutputWithContext(ctx context.Context) UserPoolAcrLevelConfigOutput {
+	return o
+}
+
+func (o UserPoolAcrLevelConfigOutput) ToUserPoolAcrLevelConfigPtrOutput() UserPoolAcrLevelConfigPtrOutput {
+	return o.ToUserPoolAcrLevelConfigPtrOutputWithContext(context.Background())
+}
+
+func (o UserPoolAcrLevelConfigOutput) ToUserPoolAcrLevelConfigPtrOutputWithContext(ctx context.Context) UserPoolAcrLevelConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UserPoolAcrLevelConfig) *UserPoolAcrLevelConfig {
+		return &v
+	}).(UserPoolAcrLevelConfigPtrOutput)
+}
+
+func (o UserPoolAcrLevelConfigOutput) AcrValue() pulumi.StringOutput {
+	return o.ApplyT(func(v UserPoolAcrLevelConfig) string { return v.AcrValue }).(pulumi.StringOutput)
+}
+
+type UserPoolAcrLevelConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (UserPoolAcrLevelConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserPoolAcrLevelConfig)(nil)).Elem()
+}
+
+func (o UserPoolAcrLevelConfigPtrOutput) ToUserPoolAcrLevelConfigPtrOutput() UserPoolAcrLevelConfigPtrOutput {
+	return o
+}
+
+func (o UserPoolAcrLevelConfigPtrOutput) ToUserPoolAcrLevelConfigPtrOutputWithContext(ctx context.Context) UserPoolAcrLevelConfigPtrOutput {
+	return o
+}
+
+func (o UserPoolAcrLevelConfigPtrOutput) Elem() UserPoolAcrLevelConfigOutput {
+	return o.ApplyT(func(v *UserPoolAcrLevelConfig) UserPoolAcrLevelConfig {
+		if v != nil {
+			return *v
+		}
+		var ret UserPoolAcrLevelConfig
+		return ret
+	}).(UserPoolAcrLevelConfigOutput)
+}
+
+func (o UserPoolAcrLevelConfigPtrOutput) AcrValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UserPoolAcrLevelConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AcrValue
+	}).(pulumi.StringPtrOutput)
+}
+
 type UserPoolAddOns struct {
 	// Threat protection configuration options for additional authentication types in your user pool, including custom authentication.
 	AdvancedSecurityAdditionalFlows *UserPoolAdvancedSecurityAdditionalFlows `pulumi:"advancedSecurityAdditionalFlows"`
@@ -4382,6 +4693,184 @@ func (o UserPoolEumsSmsConfigurationPtrOutput) Region() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
+type UserPoolIdentityProviderAcrMapping struct {
+	Level1 *string `pulumi:"level1"`
+	Level2 *string `pulumi:"level2"`
+	Level3 *string `pulumi:"level3"`
+	Level4 *string `pulumi:"level4"`
+}
+
+// UserPoolIdentityProviderAcrMappingInput is an input type that accepts UserPoolIdentityProviderAcrMappingArgs and UserPoolIdentityProviderAcrMappingOutput values.
+// You can construct a concrete instance of `UserPoolIdentityProviderAcrMappingInput` via:
+//
+//	UserPoolIdentityProviderAcrMappingArgs{...}
+type UserPoolIdentityProviderAcrMappingInput interface {
+	pulumi.Input
+
+	ToUserPoolIdentityProviderAcrMappingOutput() UserPoolIdentityProviderAcrMappingOutput
+	ToUserPoolIdentityProviderAcrMappingOutputWithContext(context.Context) UserPoolIdentityProviderAcrMappingOutput
+}
+
+type UserPoolIdentityProviderAcrMappingArgs struct {
+	Level1 pulumi.StringPtrInput `pulumi:"level1"`
+	Level2 pulumi.StringPtrInput `pulumi:"level2"`
+	Level3 pulumi.StringPtrInput `pulumi:"level3"`
+	Level4 pulumi.StringPtrInput `pulumi:"level4"`
+}
+
+func (UserPoolIdentityProviderAcrMappingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolIdentityProviderAcrMapping)(nil)).Elem()
+}
+
+func (i UserPoolIdentityProviderAcrMappingArgs) ToUserPoolIdentityProviderAcrMappingOutput() UserPoolIdentityProviderAcrMappingOutput {
+	return i.ToUserPoolIdentityProviderAcrMappingOutputWithContext(context.Background())
+}
+
+func (i UserPoolIdentityProviderAcrMappingArgs) ToUserPoolIdentityProviderAcrMappingOutputWithContext(ctx context.Context) UserPoolIdentityProviderAcrMappingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolIdentityProviderAcrMappingOutput)
+}
+
+func (i UserPoolIdentityProviderAcrMappingArgs) ToUserPoolIdentityProviderAcrMappingPtrOutput() UserPoolIdentityProviderAcrMappingPtrOutput {
+	return i.ToUserPoolIdentityProviderAcrMappingPtrOutputWithContext(context.Background())
+}
+
+func (i UserPoolIdentityProviderAcrMappingArgs) ToUserPoolIdentityProviderAcrMappingPtrOutputWithContext(ctx context.Context) UserPoolIdentityProviderAcrMappingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolIdentityProviderAcrMappingOutput).ToUserPoolIdentityProviderAcrMappingPtrOutputWithContext(ctx)
+}
+
+// UserPoolIdentityProviderAcrMappingPtrInput is an input type that accepts UserPoolIdentityProviderAcrMappingArgs, UserPoolIdentityProviderAcrMappingPtr and UserPoolIdentityProviderAcrMappingPtrOutput values.
+// You can construct a concrete instance of `UserPoolIdentityProviderAcrMappingPtrInput` via:
+//
+//	        UserPoolIdentityProviderAcrMappingArgs{...}
+//
+//	or:
+//
+//	        nil
+type UserPoolIdentityProviderAcrMappingPtrInput interface {
+	pulumi.Input
+
+	ToUserPoolIdentityProviderAcrMappingPtrOutput() UserPoolIdentityProviderAcrMappingPtrOutput
+	ToUserPoolIdentityProviderAcrMappingPtrOutputWithContext(context.Context) UserPoolIdentityProviderAcrMappingPtrOutput
+}
+
+type userPoolIdentityProviderAcrMappingPtrType UserPoolIdentityProviderAcrMappingArgs
+
+func UserPoolIdentityProviderAcrMappingPtr(v *UserPoolIdentityProviderAcrMappingArgs) UserPoolIdentityProviderAcrMappingPtrInput {
+	return (*userPoolIdentityProviderAcrMappingPtrType)(v)
+}
+
+func (*userPoolIdentityProviderAcrMappingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserPoolIdentityProviderAcrMapping)(nil)).Elem()
+}
+
+func (i *userPoolIdentityProviderAcrMappingPtrType) ToUserPoolIdentityProviderAcrMappingPtrOutput() UserPoolIdentityProviderAcrMappingPtrOutput {
+	return i.ToUserPoolIdentityProviderAcrMappingPtrOutputWithContext(context.Background())
+}
+
+func (i *userPoolIdentityProviderAcrMappingPtrType) ToUserPoolIdentityProviderAcrMappingPtrOutputWithContext(ctx context.Context) UserPoolIdentityProviderAcrMappingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(UserPoolIdentityProviderAcrMappingPtrOutput)
+}
+
+type UserPoolIdentityProviderAcrMappingOutput struct{ *pulumi.OutputState }
+
+func (UserPoolIdentityProviderAcrMappingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolIdentityProviderAcrMapping)(nil)).Elem()
+}
+
+func (o UserPoolIdentityProviderAcrMappingOutput) ToUserPoolIdentityProviderAcrMappingOutput() UserPoolIdentityProviderAcrMappingOutput {
+	return o
+}
+
+func (o UserPoolIdentityProviderAcrMappingOutput) ToUserPoolIdentityProviderAcrMappingOutputWithContext(ctx context.Context) UserPoolIdentityProviderAcrMappingOutput {
+	return o
+}
+
+func (o UserPoolIdentityProviderAcrMappingOutput) ToUserPoolIdentityProviderAcrMappingPtrOutput() UserPoolIdentityProviderAcrMappingPtrOutput {
+	return o.ToUserPoolIdentityProviderAcrMappingPtrOutputWithContext(context.Background())
+}
+
+func (o UserPoolIdentityProviderAcrMappingOutput) ToUserPoolIdentityProviderAcrMappingPtrOutputWithContext(ctx context.Context) UserPoolIdentityProviderAcrMappingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UserPoolIdentityProviderAcrMapping) *UserPoolIdentityProviderAcrMapping {
+		return &v
+	}).(UserPoolIdentityProviderAcrMappingPtrOutput)
+}
+
+func (o UserPoolIdentityProviderAcrMappingOutput) Level1() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserPoolIdentityProviderAcrMapping) *string { return v.Level1 }).(pulumi.StringPtrOutput)
+}
+
+func (o UserPoolIdentityProviderAcrMappingOutput) Level2() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserPoolIdentityProviderAcrMapping) *string { return v.Level2 }).(pulumi.StringPtrOutput)
+}
+
+func (o UserPoolIdentityProviderAcrMappingOutput) Level3() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserPoolIdentityProviderAcrMapping) *string { return v.Level3 }).(pulumi.StringPtrOutput)
+}
+
+func (o UserPoolIdentityProviderAcrMappingOutput) Level4() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v UserPoolIdentityProviderAcrMapping) *string { return v.Level4 }).(pulumi.StringPtrOutput)
+}
+
+type UserPoolIdentityProviderAcrMappingPtrOutput struct{ *pulumi.OutputState }
+
+func (UserPoolIdentityProviderAcrMappingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserPoolIdentityProviderAcrMapping)(nil)).Elem()
+}
+
+func (o UserPoolIdentityProviderAcrMappingPtrOutput) ToUserPoolIdentityProviderAcrMappingPtrOutput() UserPoolIdentityProviderAcrMappingPtrOutput {
+	return o
+}
+
+func (o UserPoolIdentityProviderAcrMappingPtrOutput) ToUserPoolIdentityProviderAcrMappingPtrOutputWithContext(ctx context.Context) UserPoolIdentityProviderAcrMappingPtrOutput {
+	return o
+}
+
+func (o UserPoolIdentityProviderAcrMappingPtrOutput) Elem() UserPoolIdentityProviderAcrMappingOutput {
+	return o.ApplyT(func(v *UserPoolIdentityProviderAcrMapping) UserPoolIdentityProviderAcrMapping {
+		if v != nil {
+			return *v
+		}
+		var ret UserPoolIdentityProviderAcrMapping
+		return ret
+	}).(UserPoolIdentityProviderAcrMappingOutput)
+}
+
+func (o UserPoolIdentityProviderAcrMappingPtrOutput) Level1() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UserPoolIdentityProviderAcrMapping) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Level1
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o UserPoolIdentityProviderAcrMappingPtrOutput) Level2() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UserPoolIdentityProviderAcrMapping) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Level2
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o UserPoolIdentityProviderAcrMappingPtrOutput) Level3() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UserPoolIdentityProviderAcrMapping) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Level3
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o UserPoolIdentityProviderAcrMappingPtrOutput) Level4() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *UserPoolIdentityProviderAcrMapping) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Level4
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -10721,6 +11210,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ManagedLoginBrandingAssetTypeArrayInput)(nil)).Elem(), ManagedLoginBrandingAssetTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolAccountRecoverySettingInput)(nil)).Elem(), UserPoolAccountRecoverySettingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolAccountRecoverySettingPtrInput)(nil)).Elem(), UserPoolAccountRecoverySettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolAcrConfigurationInput)(nil)).Elem(), UserPoolAcrConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolAcrConfigurationPtrInput)(nil)).Elem(), UserPoolAcrConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolAcrLevelConfigInput)(nil)).Elem(), UserPoolAcrLevelConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolAcrLevelConfigPtrInput)(nil)).Elem(), UserPoolAcrLevelConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolAddOnsInput)(nil)).Elem(), UserPoolAddOnsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolAddOnsPtrInput)(nil)).Elem(), UserPoolAddOnsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolAdminCreateUserConfigInput)(nil)).Elem(), UserPoolAdminCreateUserConfigArgs{})
@@ -10752,6 +11245,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolEmailConfigurationPtrInput)(nil)).Elem(), UserPoolEmailConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolEumsSmsConfigurationInput)(nil)).Elem(), UserPoolEumsSmsConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolEumsSmsConfigurationPtrInput)(nil)).Elem(), UserPoolEumsSmsConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolIdentityProviderAcrMappingInput)(nil)).Elem(), UserPoolIdentityProviderAcrMappingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolIdentityProviderAcrMappingPtrInput)(nil)).Elem(), UserPoolIdentityProviderAcrMappingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolInboundFederationInput)(nil)).Elem(), UserPoolInboundFederationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolInboundFederationPtrInput)(nil)).Elem(), UserPoolInboundFederationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolInviteMessageTemplateInput)(nil)).Elem(), UserPoolInviteMessageTemplateArgs{})
@@ -10847,6 +11342,10 @@ func init() {
 	pulumi.RegisterOutputType(ManagedLoginBrandingAssetTypeArrayOutput{})
 	pulumi.RegisterOutputType(UserPoolAccountRecoverySettingOutput{})
 	pulumi.RegisterOutputType(UserPoolAccountRecoverySettingPtrOutput{})
+	pulumi.RegisterOutputType(UserPoolAcrConfigurationOutput{})
+	pulumi.RegisterOutputType(UserPoolAcrConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(UserPoolAcrLevelConfigOutput{})
+	pulumi.RegisterOutputType(UserPoolAcrLevelConfigPtrOutput{})
 	pulumi.RegisterOutputType(UserPoolAddOnsOutput{})
 	pulumi.RegisterOutputType(UserPoolAddOnsPtrOutput{})
 	pulumi.RegisterOutputType(UserPoolAdminCreateUserConfigOutput{})
@@ -10879,6 +11378,8 @@ func init() {
 	pulumi.RegisterOutputType(UserPoolEmailConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(UserPoolEumsSmsConfigurationOutput{})
 	pulumi.RegisterOutputType(UserPoolEumsSmsConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(UserPoolIdentityProviderAcrMappingOutput{})
+	pulumi.RegisterOutputType(UserPoolIdentityProviderAcrMappingPtrOutput{})
 	pulumi.RegisterOutputType(UserPoolInboundFederationOutput{})
 	pulumi.RegisterOutputType(UserPoolInboundFederationPtrOutput{})
 	pulumi.RegisterOutputType(UserPoolInviteMessageTemplateOutput{})

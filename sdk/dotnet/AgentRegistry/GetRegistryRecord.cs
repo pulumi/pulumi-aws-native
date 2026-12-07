@@ -95,6 +95,18 @@ namespace Pulumi.AwsNative.AgentRegistry
         /// </summary>
         public readonly string? Name;
         /// <summary>
+        /// The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+        /// </summary>
+        public readonly Pulumi.AwsNative.AgentRegistry.RegistryRecordQuarantineStatus? QuarantineStatus;
+        /// <summary>
+        /// The timestamp when the workload was quarantined.
+        /// </summary>
+        public readonly string? QuarantinedAt;
+        /// <summary>
+        /// The AWS account ID that quarantined the workload.
+        /// </summary>
+        public readonly string? QuarantinedBy;
+        /// <summary>
         /// The Amazon Resource Name (ARN) of the registry record.
         /// </summary>
         public readonly string? RecordArn;
@@ -142,6 +154,12 @@ namespace Pulumi.AwsNative.AgentRegistry
 
             string? name,
 
+            Pulumi.AwsNative.AgentRegistry.RegistryRecordQuarantineStatus? quarantineStatus,
+
+            string? quarantinedAt,
+
+            string? quarantinedBy,
+
             string? recordArn,
 
             string? recordId,
@@ -166,6 +184,9 @@ namespace Pulumi.AwsNative.AgentRegistry
             Descriptors = descriptors;
             DisplayName = displayName;
             Name = name;
+            QuarantineStatus = quarantineStatus;
+            QuarantinedAt = quarantinedAt;
+            QuarantinedBy = quarantinedBy;
             RecordArn = recordArn;
             RecordId = recordId;
             RecordVersion = recordVersion;

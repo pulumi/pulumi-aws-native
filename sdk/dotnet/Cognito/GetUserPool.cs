@@ -67,6 +67,7 @@ namespace Pulumi.AwsNative.Cognito
         /// The available verified method a user can use to recover their password when they call `ForgotPassword` . You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email.
         /// </summary>
         public readonly Outputs.UserPoolAccountRecoverySetting? AccountRecoverySetting;
+        public readonly Outputs.UserPoolAcrConfiguration? AcrConfiguration;
         /// <summary>
         /// The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire.
         /// </summary>
@@ -218,6 +219,8 @@ namespace Pulumi.AwsNative.Cognito
         private GetUserPoolResult(
             Outputs.UserPoolAccountRecoverySetting? accountRecoverySetting,
 
+            Outputs.UserPoolAcrConfiguration? acrConfiguration,
+
             Outputs.UserPoolAdminCreateUserConfig? adminCreateUserConfig,
 
             ImmutableArray<string> aliasAttributes,
@@ -289,6 +292,7 @@ namespace Pulumi.AwsNative.Cognito
             string? webAuthnUserVerification)
         {
             AccountRecoverySetting = accountRecoverySetting;
+            AcrConfiguration = acrConfiguration;
             AdminCreateUserConfig = adminCreateUserConfig;
             AliasAttributes = aliasAttributes;
             Arn = arn;

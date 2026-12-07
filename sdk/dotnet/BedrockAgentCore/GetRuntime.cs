@@ -155,6 +155,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         /// Workload identity details for the agent
         /// </summary>
         public readonly Outputs.RuntimeWorkloadIdentityDetails? WorkloadIdentityDetails;
+        public readonly string? WorkloadIdentityTemplateArn;
 
         [OutputConstructor]
         private GetRuntimeResult(
@@ -202,7 +203,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
             ImmutableDictionary<string, string>? tags,
 
-            Outputs.RuntimeWorkloadIdentityDetails? workloadIdentityDetails)
+            Outputs.RuntimeWorkloadIdentityDetails? workloadIdentityDetails,
+
+            string? workloadIdentityTemplateArn)
         {
             AgentRuntimeArn = agentRuntimeArn;
             AgentRuntimeArtifact = agentRuntimeArtifact;
@@ -227,6 +230,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
             Status = status;
             Tags = tags;
             WorkloadIdentityDetails = workloadIdentityDetails;
+            WorkloadIdentityTemplateArn = workloadIdentityTemplateArn;
         }
     }
 }

@@ -21165,6 +21165,42 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * An API key credential provider used by a policy information provider to authenticate outbound requests.
+     */
+    export interface PolicyEngineApiKeyCredentialProviderArgs {
+        /**
+         * The ARN of the API key credential provider.
+         */
+        arn: pulumi.Input<string>;
+    }
+
+    /**
+     * Marker indicating the policy information provider authenticates using the policy engine's IAM identity.
+     */
+    export interface PolicyEngineIamCredentialsArgs {
+    }
+
+    /**
+     * The configuration for a single policy information provider on the policy engine.
+     */
+    export interface PolicyEnginePolicyInformationProviderConfigurationArgs {
+        credentialProvider: pulumi.Input<inputs.bedrockagentcore.PolicyEnginePolicyInformationProviderCredentialProviderArgs>;
+        settings?: pulumi.Input<{[key: string]: any} | undefined>;
+        /**
+         * The HTTPS endpoint the policy information provider calls.
+         */
+        url?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The credential provider a policy information provider uses to authenticate outbound requests.
+     */
+    export interface PolicyEnginePolicyInformationProviderCredentialProviderArgs {
+        apiKey?: pulumi.Input<inputs.bedrockagentcore.PolicyEngineApiKeyCredentialProviderArgs | undefined>;
+        iam?: pulumi.Input<inputs.bedrockagentcore.PolicyEngineIamCredentialsArgs | undefined>;
+    }
+
+    /**
      * A policy statement within the AgentCore Policy system.
      */
     export interface PolicyStatementArgs {
@@ -21220,6 +21256,7 @@ export namespace bedrockagentcore {
      */
     export interface RuntimeCapacityProviderConfigurationArgs {
         capacityProviderArn: pulumi.Input<string>;
+        operatingSystemConfiguration?: pulumi.Input<inputs.bedrockagentcore.RuntimeOperatingSystemConfigurationArgs | undefined>;
     }
 
     /**
@@ -21228,6 +21265,14 @@ export namespace bedrockagentcore {
     export interface RuntimeCapacityProviderVolumeConfigurationArgs {
         mountPath: pulumi.Input<string>;
         volumeName: pulumi.Input<string>;
+    }
+
+    /**
+     * A reference to a private CA certificate. Specify exactly one certificate source.
+     */
+    export interface RuntimeCertificateConfigurationArgs {
+        s3?: pulumi.Input<inputs.bedrockagentcore.RuntimeS3CertificateConfigurationArgs | undefined>;
+        secretsManager?: pulumi.Input<inputs.bedrockagentcore.RuntimeSecretsManagerCertificateConfigurationArgs | undefined>;
     }
 
     /**
@@ -21262,6 +21307,13 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * CPU configuration for the agent runtime
+     */
+    export interface RuntimeCpuConfigurationArgs {
+        architecture: pulumi.Input<enums.bedrockagentcore.RuntimeCpuArchitecture>;
+    }
+
+    /**
      * Required custom claim
      */
     export interface RuntimeCustomClaimValidationTypeArgs {
@@ -21284,6 +21336,7 @@ export namespace bedrockagentcore {
         allowedClients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         allowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         allowedWorkloadConfiguration?: pulumi.Input<inputs.bedrockagentcore.RuntimeAllowedWorkloadConfigurationArgs | undefined>;
+        certificateConfigurations?: pulumi.Input<pulumi.Input<inputs.bedrockagentcore.RuntimeCertificateConfigurationArgs>[] | undefined>;
         customClaims?: pulumi.Input<pulumi.Input<inputs.bedrockagentcore.RuntimeCustomClaimValidationTypeArgs>[] | undefined>;
         /**
          * The configuration authorization.
@@ -21369,6 +21422,13 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * Linux-specific operating system configuration
+     */
+    export interface RuntimeLinuxOperatingSystemConfigurationArgs {
+        privilegeMode?: pulumi.Input<enums.bedrockagentcore.RuntimePrivilegeMode | undefined>;
+    }
+
+    /**
      * Managed VPC resource configuration
      */
     export interface RuntimeManagedVpcResourceArgs {
@@ -21404,6 +21464,13 @@ export namespace bedrockagentcore {
          */
         networkMode: pulumi.Input<enums.bedrockagentcore.RuntimeNetworkMode>;
         networkModeConfig?: pulumi.Input<inputs.bedrockagentcore.RuntimeVpcConfigArgs | undefined>;
+    }
+
+    /**
+     * Operating system configuration for the agent runtime
+     */
+    export interface RuntimeOperatingSystemConfigurationArgs {
+        linux?: pulumi.Input<inputs.bedrockagentcore.RuntimeLinuxOperatingSystemConfigurationArgs | undefined>;
     }
 
     /**
@@ -21466,6 +21533,20 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+     */
+    export interface RuntimeS3CertificateConfigurationArgs {
+        /**
+         * The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+         */
+        bucketOwnerAccountId?: pulumi.Input<string | undefined>;
+        /**
+         * The URI of the Amazon S3 object that contains the PEM-encoded certificate
+         */
+        uri: pulumi.Input<string>;
+    }
+
+    /**
      * Configuration for S3 Files access point filesystem
      */
     export interface RuntimeS3FilesAccessPointConfigurationArgs {
@@ -21489,6 +21570,16 @@ export namespace bedrockagentcore {
          * S3 object version ID
          */
         versionId?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+     */
+    export interface RuntimeSecretsManagerCertificateConfigurationArgs {
+        /**
+         * The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+         */
+        secretArn: pulumi.Input<string>;
     }
 
     /**
@@ -29676,6 +29767,17 @@ export namespace cognito {
         recoveryMechanisms?: pulumi.Input<pulumi.Input<inputs.cognito.UserPoolRecoveryOptionArgs>[] | undefined>;
     }
 
+    export interface UserPoolAcrConfigurationArgs {
+        level1?: pulumi.Input<inputs.cognito.UserPoolAcrLevelConfigArgs | undefined>;
+        level2?: pulumi.Input<inputs.cognito.UserPoolAcrLevelConfigArgs | undefined>;
+        level3?: pulumi.Input<inputs.cognito.UserPoolAcrLevelConfigArgs | undefined>;
+        level4?: pulumi.Input<inputs.cognito.UserPoolAcrLevelConfigArgs | undefined>;
+    }
+
+    export interface UserPoolAcrLevelConfigArgs {
+        acrValue: pulumi.Input<string>;
+    }
+
     export interface UserPoolAddOnsArgs {
         /**
          * Threat protection configuration options for additional authentication types in your user pool, including custom authentication.
@@ -29890,6 +29992,13 @@ export namespace cognito {
         inTemplateId?: pulumi.Input<string | undefined>;
         originationIdentity?: pulumi.Input<string | undefined>;
         region?: pulumi.Input<string | undefined>;
+    }
+
+    export interface UserPoolIdentityProviderAcrMappingArgs {
+        level1?: pulumi.Input<string | undefined>;
+        level2?: pulumi.Input<string | undefined>;
+        level3?: pulumi.Input<string | undefined>;
+        level4?: pulumi.Input<string | undefined>;
     }
 
     export interface UserPoolInboundFederationArgs {
@@ -34064,6 +34173,21 @@ export namespace connectcampaignsv2 {
      */
     export interface CampaignWhatsAppOutboundModeArgs {
         agentlessConfig?: pulumi.Input<inputs.connectcampaignsv2.CampaignAgentlessConfigArgs | undefined>;
+    }
+
+    /**
+     * Encryption config for the Connect instance. Sensitive data is always encrypted; if disabled the service encrypts with its own key, if enabled a KMS key must be provided and KMS charges apply.
+     */
+    export interface InstanceOnboardingEncryptionConfigArgs {
+        /**
+         * Whether custom (KMS) encryption is enabled.
+         */
+        enabled: pulumi.Input<boolean>;
+        encryptionType?: pulumi.Input<enums.connectcampaignsv2.InstanceOnboardingEncryptionType | undefined>;
+        /**
+         * The KMS key ARN used when custom encryption is enabled.
+         */
+        keyArn?: pulumi.Input<string | undefined>;
     }
 }
 
@@ -43779,6 +43903,10 @@ export namespace ec2 {
          */
         snapshotId?: pulumi.Input<string | undefined>;
         /**
+         * The throughput that the volume supports, in MiB/s. This parameter is valid only for gp3 volumes. Valid Range: minimum value of 125, maximum value of 2000.
+         */
+        throughput?: pulumi.Input<number | undefined>;
+        /**
          * The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.
          */
         volumeSize?: pulumi.Input<number | undefined>;
@@ -47552,9 +47680,12 @@ export namespace ecr {
         rules: pulumi.Input<pulumi.Input<inputs.ecr.ReplicationConfigurationReplicationRuleArgs>[]>;
     }
 
+    /**
+     * The delete replication configuration for a replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals in the source registry to the replication destinations.
+     */
     export interface ReplicationConfigurationDeleteReplicationArgs {
         /**
-         * Whether image deletions and image tag removals in the source registry are replicated to the replication destinations.
+         * Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals.
          */
         enabled: pulumi.Input<boolean>;
     }
@@ -47577,6 +47708,9 @@ export namespace ecr {
      * An array of objects representing the replication destinations and repository filters for a replication configuration.
      */
     export interface ReplicationConfigurationReplicationRuleArgs {
+        /**
+         * The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
+         */
         deleteReplication?: pulumi.Input<inputs.ecr.ReplicationConfigurationDeleteReplicationArgs | undefined>;
         /**
          * An array of objects representing the destination for a replication rule.
@@ -81183,6 +81317,22 @@ export namespace mediaconnect {
      */
     export interface RouterOutputResourceFabricConfigurationArgs {
         recoveryLatencyMode: pulumi.Input<enums.mediaconnect.RouterOutputResourceFabricLatencyMode>;
+        switchingConfiguration?: pulumi.Input<inputs.mediaconnect.RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs | inputs.mediaconnect.RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs | undefined>;
+        switchingMode?: pulumi.Input<enums.mediaconnect.RouterOutputResourceFabricSwitchingMode | undefined>;
+    }
+
+    /**
+     * The configuration settings for switching between router inputs.
+     */
+    export interface RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs {
+        immediate: pulumi.Input<inputs.mediaconnect.RouterOutputResourceImmediateFabricSwitchingConfigurationArgs>;
+    }
+
+    /**
+     * The configuration settings for switching between router inputs.
+     */
+    export interface RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs {
+        keyFrame: pulumi.Input<inputs.mediaconnect.RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs>;
     }
 
     /**
@@ -81205,6 +81355,22 @@ export namespace mediaconnect {
      */
     export interface RouterOutputResourceFlowTransitEncryptionKeyConfiguration1PropertiesArgs {
         automatic: pulumi.Input<inputs.mediaconnect.RouterOutputResourceAutomaticEncryptionKeyConfigurationArgs>;
+    }
+
+    /**
+     * The switching configuration where the router output switches to the new router input immediately. This type does not require any additional settings.
+     */
+    export interface RouterOutputResourceImmediateFabricSwitchingConfigurationArgs {
+    }
+
+    /**
+     * The switching configuration where the router output waits for a key frame on the new router input before it switches.
+     */
+    export interface RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs {
+        /**
+         * The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000.
+         */
+        keyFrameWaitMilliseconds?: pulumi.Input<number | undefined>;
     }
 
     /**

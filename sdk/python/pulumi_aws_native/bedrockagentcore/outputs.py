@@ -360,6 +360,10 @@ __all__ = [
     'PaymentManagerWorkloadIdentityDetails',
     'PolicyCedarPolicy',
     'PolicyDefinition',
+    'PolicyEngineApiKeyCredentialProvider',
+    'PolicyEngineIamCredentials',
+    'PolicyEnginePolicyInformationProviderConfiguration',
+    'PolicyEnginePolicyInformationProviderCredentialProvider',
     'PolicyStatement',
     'RuntimeAgentRuntimeArtifact',
     'RuntimeAllowedWorkloadConfiguration',
@@ -368,10 +372,12 @@ __all__ = [
     'RuntimeBuildLifecycleHooks',
     'RuntimeCapacityProviderConfiguration',
     'RuntimeCapacityProviderVolumeConfiguration',
+    'RuntimeCertificateConfiguration',
     'RuntimeClaimMatchValueType',
     'RuntimeCode',
     'RuntimeCodeConfiguration',
     'RuntimeContainerConfiguration',
+    'RuntimeCpuConfiguration',
     'RuntimeCustomClaimValidationType',
     'RuntimeCustomJwtAuthorizerConfiguration',
     'RuntimeEfsAccessPointConfiguration',
@@ -382,15 +388,19 @@ __all__ = [
     'RuntimeLifecycleConfiguration',
     'RuntimeLifecycleHook',
     'RuntimeLifecycleHookAction',
+    'RuntimeLinuxOperatingSystemConfiguration',
     'RuntimeManagedVpcResource',
     'RuntimeNetworkConfiguration',
+    'RuntimeOperatingSystemConfiguration',
     'RuntimePrivateEndpoint',
     'RuntimePrivateEndpointOverride',
     'RuntimeRequestHeaderConfiguration',
     'RuntimeResourceConfiguration',
     'RuntimeS3BucketMountConfiguration',
+    'RuntimeS3CertificateConfiguration',
     'RuntimeS3FilesAccessPointConfiguration',
     'RuntimeS3Location',
+    'RuntimeSecretsManagerCertificateConfiguration',
     'RuntimeSelfManagedLatticeResource',
     'RuntimeSessionStorageConfiguration',
     'RuntimeVpcConfig',
@@ -16198,6 +16208,141 @@ class PolicyDefinition(dict):
 
 
 @pulumi.output_type
+class PolicyEngineApiKeyCredentialProvider(dict):
+    """
+    An API key credential provider used by a policy information provider to authenticate outbound requests.
+    """
+    def __init__(__self__, *,
+                 arn: _builtins.str):
+        """
+        An API key credential provider used by a policy information provider to authenticate outbound requests.
+
+        :param _builtins.str arn: The ARN of the API key credential provider.
+        """
+        pulumi.set(__self__, "arn", arn)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> _builtins.str:
+        """
+        The ARN of the API key credential provider.
+        """
+        return pulumi.get(self, "arn")
+
+
+@pulumi.output_type
+class PolicyEngineIamCredentials(dict):
+    """
+    Marker indicating the policy information provider authenticates using the policy engine's IAM identity.
+    """
+    def __init__(__self__):
+        """
+        Marker indicating the policy information provider authenticates using the policy engine's IAM identity.
+        """
+        pass
+
+
+@pulumi.output_type
+class PolicyEnginePolicyInformationProviderConfiguration(dict):
+    """
+    The configuration for a single policy information provider on the policy engine.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "credentialProvider":
+            suggest = "credential_provider"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PolicyEnginePolicyInformationProviderConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PolicyEnginePolicyInformationProviderConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PolicyEnginePolicyInformationProviderConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 credential_provider: 'outputs.PolicyEnginePolicyInformationProviderCredentialProvider',
+                 settings: Optional[Mapping[str, Any]] = None,
+                 url: Optional[_builtins.str] = None):
+        """
+        The configuration for a single policy information provider on the policy engine.
+
+        :param _builtins.str url: The HTTPS endpoint the policy information provider calls.
+        """
+        pulumi.set(__self__, "credential_provider", credential_provider)
+        if settings is not None:
+            pulumi.set(__self__, "settings", settings)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter(name="credentialProvider")
+    def credential_provider(self) -> 'outputs.PolicyEnginePolicyInformationProviderCredentialProvider':
+        return pulumi.get(self, "credential_provider")
+
+    @_builtins.property
+    @pulumi.getter
+    def settings(self) -> Optional[Mapping[str, Any]]:
+        return pulumi.get(self, "settings")
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> Optional[_builtins.str]:
+        """
+        The HTTPS endpoint the policy information provider calls.
+        """
+        return pulumi.get(self, "url")
+
+
+@pulumi.output_type
+class PolicyEnginePolicyInformationProviderCredentialProvider(dict):
+    """
+    The credential provider a policy information provider uses to authenticate outbound requests.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "apiKey":
+            suggest = "api_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PolicyEnginePolicyInformationProviderCredentialProvider. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PolicyEnginePolicyInformationProviderCredentialProvider.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PolicyEnginePolicyInformationProviderCredentialProvider.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 api_key: Optional['outputs.PolicyEngineApiKeyCredentialProvider'] = None,
+                 iam: Optional['outputs.PolicyEngineIamCredentials'] = None):
+        """
+        The credential provider a policy information provider uses to authenticate outbound requests.
+        """
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if iam is not None:
+            pulumi.set(__self__, "iam", iam)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKey")
+    def api_key(self) -> Optional['outputs.PolicyEngineApiKeyCredentialProvider']:
+        return pulumi.get(self, "api_key")
+
+    @_builtins.property
+    @pulumi.getter
+    def iam(self) -> Optional['outputs.PolicyEngineIamCredentials']:
+        return pulumi.get(self, "iam")
+
+
+@pulumi.output_type
 class PolicyStatement(dict):
     """
     A policy statement within the AgentCore Policy system.
@@ -16426,6 +16571,8 @@ class RuntimeCapacityProviderConfiguration(dict):
         suggest = None
         if key == "capacityProviderArn":
             suggest = "capacity_provider_arn"
+        elif key == "operatingSystemConfiguration":
+            suggest = "operating_system_configuration"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in RuntimeCapacityProviderConfiguration. Access the value via the '{suggest}' property getter instead.")
@@ -16439,16 +16586,24 @@ class RuntimeCapacityProviderConfiguration(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 capacity_provider_arn: _builtins.str):
+                 capacity_provider_arn: _builtins.str,
+                 operating_system_configuration: Optional['outputs.RuntimeOperatingSystemConfiguration'] = None):
         """
         Configuration for a capacity provider
         """
         pulumi.set(__self__, "capacity_provider_arn", capacity_provider_arn)
+        if operating_system_configuration is not None:
+            pulumi.set(__self__, "operating_system_configuration", operating_system_configuration)
 
     @_builtins.property
     @pulumi.getter(name="capacityProviderArn")
     def capacity_provider_arn(self) -> _builtins.str:
         return pulumi.get(self, "capacity_provider_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="operatingSystemConfiguration")
+    def operating_system_configuration(self) -> Optional['outputs.RuntimeOperatingSystemConfiguration']:
+        return pulumi.get(self, "operating_system_configuration")
 
 
 @pulumi.output_type
@@ -16493,6 +16648,50 @@ class RuntimeCapacityProviderVolumeConfiguration(dict):
     @pulumi.getter(name="volumeName")
     def volume_name(self) -> _builtins.str:
         return pulumi.get(self, "volume_name")
+
+
+@pulumi.output_type
+class RuntimeCertificateConfiguration(dict):
+    """
+    A reference to a private CA certificate. Specify exactly one certificate source.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "secretsManager":
+            suggest = "secrets_manager"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuntimeCertificateConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuntimeCertificateConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuntimeCertificateConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 s3: Optional['outputs.RuntimeS3CertificateConfiguration'] = None,
+                 secrets_manager: Optional['outputs.RuntimeSecretsManagerCertificateConfiguration'] = None):
+        """
+        A reference to a private CA certificate. Specify exactly one certificate source.
+        """
+        if s3 is not None:
+            pulumi.set(__self__, "s3", s3)
+        if secrets_manager is not None:
+            pulumi.set(__self__, "secrets_manager", secrets_manager)
+
+    @_builtins.property
+    @pulumi.getter
+    def s3(self) -> Optional['outputs.RuntimeS3CertificateConfiguration']:
+        return pulumi.get(self, "s3")
+
+    @_builtins.property
+    @pulumi.getter(name="secretsManager")
+    def secrets_manager(self) -> Optional['outputs.RuntimeSecretsManagerCertificateConfiguration']:
+        return pulumi.get(self, "secrets_manager")
 
 
 @pulumi.output_type
@@ -16645,6 +16844,24 @@ class RuntimeContainerConfiguration(dict):
 
 
 @pulumi.output_type
+class RuntimeCpuConfiguration(dict):
+    """
+    CPU configuration for the agent runtime
+    """
+    def __init__(__self__, *,
+                 architecture: 'RuntimeCpuArchitecture'):
+        """
+        CPU configuration for the agent runtime
+        """
+        pulumi.set(__self__, "architecture", architecture)
+
+    @_builtins.property
+    @pulumi.getter
+    def architecture(self) -> 'RuntimeCpuArchitecture':
+        return pulumi.get(self, "architecture")
+
+
+@pulumi.output_type
 class RuntimeCustomClaimValidationType(dict):
     """
     Required custom claim
@@ -16715,6 +16932,8 @@ class RuntimeCustomJwtAuthorizerConfiguration(dict):
             suggest = "allowed_scopes"
         elif key == "allowedWorkloadConfiguration":
             suggest = "allowed_workload_configuration"
+        elif key == "certificateConfigurations":
+            suggest = "certificate_configurations"
         elif key == "customClaims":
             suggest = "custom_claims"
         elif key == "privateEndpoint":
@@ -16739,6 +16958,7 @@ class RuntimeCustomJwtAuthorizerConfiguration(dict):
                  allowed_clients: Optional[Sequence[_builtins.str]] = None,
                  allowed_scopes: Optional[Sequence[_builtins.str]] = None,
                  allowed_workload_configuration: Optional['outputs.RuntimeAllowedWorkloadConfiguration'] = None,
+                 certificate_configurations: Optional[Sequence['outputs.RuntimeCertificateConfiguration']] = None,
                  custom_claims: Optional[Sequence['outputs.RuntimeCustomClaimValidationType']] = None,
                  private_endpoint: Optional['outputs.RuntimePrivateEndpoint'] = None,
                  private_endpoint_overrides: Optional[Sequence['outputs.RuntimePrivateEndpointOverride']] = None):
@@ -16758,6 +16978,8 @@ class RuntimeCustomJwtAuthorizerConfiguration(dict):
             pulumi.set(__self__, "allowed_scopes", allowed_scopes)
         if allowed_workload_configuration is not None:
             pulumi.set(__self__, "allowed_workload_configuration", allowed_workload_configuration)
+        if certificate_configurations is not None:
+            pulumi.set(__self__, "certificate_configurations", certificate_configurations)
         if custom_claims is not None:
             pulumi.set(__self__, "custom_claims", custom_claims)
         if private_endpoint is not None:
@@ -16798,6 +17020,11 @@ class RuntimeCustomJwtAuthorizerConfiguration(dict):
     @pulumi.getter(name="allowedWorkloadConfiguration")
     def allowed_workload_configuration(self) -> Optional['outputs.RuntimeAllowedWorkloadConfiguration']:
         return pulumi.get(self, "allowed_workload_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="certificateConfigurations")
+    def certificate_configurations(self) -> Optional[Sequence['outputs.RuntimeCertificateConfiguration']]:
+        return pulumi.get(self, "certificate_configurations")
 
     @_builtins.property
     @pulumi.getter(name="customClaims")
@@ -17117,6 +17344,42 @@ class RuntimeLifecycleHookAction(dict):
 
 
 @pulumi.output_type
+class RuntimeLinuxOperatingSystemConfiguration(dict):
+    """
+    Linux-specific operating system configuration
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "privilegeMode":
+            suggest = "privilege_mode"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuntimeLinuxOperatingSystemConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuntimeLinuxOperatingSystemConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuntimeLinuxOperatingSystemConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 privilege_mode: Optional['RuntimePrivilegeMode'] = None):
+        """
+        Linux-specific operating system configuration
+        """
+        if privilege_mode is not None:
+            pulumi.set(__self__, "privilege_mode", privilege_mode)
+
+    @_builtins.property
+    @pulumi.getter(name="privilegeMode")
+    def privilege_mode(self) -> Optional['RuntimePrivilegeMode']:
+        return pulumi.get(self, "privilege_mode")
+
+
+@pulumi.output_type
 class RuntimeManagedVpcResource(dict):
     """
     Managed VPC resource configuration
@@ -17265,6 +17528,25 @@ class RuntimeNetworkConfiguration(dict):
     @pulumi.getter(name="networkModeConfig")
     def network_mode_config(self) -> Optional['outputs.RuntimeVpcConfig']:
         return pulumi.get(self, "network_mode_config")
+
+
+@pulumi.output_type
+class RuntimeOperatingSystemConfiguration(dict):
+    """
+    Operating system configuration for the agent runtime
+    """
+    def __init__(__self__, *,
+                 linux: Optional['outputs.RuntimeLinuxOperatingSystemConfiguration'] = None):
+        """
+        Operating system configuration for the agent runtime
+        """
+        if linux is not None:
+            pulumi.set(__self__, "linux", linux)
+
+    @_builtins.property
+    @pulumi.getter
+    def linux(self) -> Optional['outputs.RuntimeLinuxOperatingSystemConfiguration']:
+        return pulumi.get(self, "linux")
 
 
 @pulumi.output_type
@@ -17524,6 +17806,58 @@ class RuntimeS3BucketMountConfiguration(dict):
 
 
 @pulumi.output_type
+class RuntimeS3CertificateConfiguration(dict):
+    """
+    A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "bucketOwnerAccountId":
+            suggest = "bucket_owner_account_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuntimeS3CertificateConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuntimeS3CertificateConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuntimeS3CertificateConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 uri: _builtins.str,
+                 bucket_owner_account_id: Optional[_builtins.str] = None):
+        """
+        A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+
+        :param _builtins.str uri: The URI of the Amazon S3 object that contains the PEM-encoded certificate
+        :param _builtins.str bucket_owner_account_id: The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+        """
+        pulumi.set(__self__, "uri", uri)
+        if bucket_owner_account_id is not None:
+            pulumi.set(__self__, "bucket_owner_account_id", bucket_owner_account_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> _builtins.str:
+        """
+        The URI of the Amazon S3 object that contains the PEM-encoded certificate
+        """
+        return pulumi.get(self, "uri")
+
+    @_builtins.property
+    @pulumi.getter(name="bucketOwnerAccountId")
+    def bucket_owner_account_id(self) -> Optional[_builtins.str]:
+        """
+        The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+        """
+        return pulumi.get(self, "bucket_owner_account_id")
+
+
+@pulumi.output_type
 class RuntimeS3FilesAccessPointConfiguration(dict):
     """
     Configuration for S3 Files access point filesystem
@@ -17628,6 +17962,46 @@ class RuntimeS3Location(dict):
         S3 object version ID
         """
         return pulumi.get(self, "version_id")
+
+
+@pulumi.output_type
+class RuntimeSecretsManagerCertificateConfiguration(dict):
+    """
+    A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "secretArn":
+            suggest = "secret_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuntimeSecretsManagerCertificateConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuntimeSecretsManagerCertificateConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuntimeSecretsManagerCertificateConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 secret_arn: _builtins.str):
+        """
+        A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+
+        :param _builtins.str secret_arn: The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+        """
+        pulumi.set(__self__, "secret_arn", secret_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="secretArn")
+    def secret_arn(self) -> _builtins.str:
+        """
+        The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+        """
+        return pulumi.get(self, "secret_arn")
 
 
 @pulumi.output_type

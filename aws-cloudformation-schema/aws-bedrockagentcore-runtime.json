@@ -152,6 +152,9 @@
         },
         "PrivateEndpointOverrides" : {
           "$ref" : "#/definitions/PrivateEndpointOverridesList"
+        },
+        "CertificateConfigurations" : {
+          "$ref" : "#/definitions/CertificateConfigurationsList"
         }
       },
       "required" : [ "DiscoveryUrl" ],
@@ -354,6 +357,13 @@
       "minLength" : 1,
       "maxLength" : 1024,
       "description" : "ARN of the workload identity"
+    },
+    "WorkloadIdentityTemplateArn" : {
+      "type" : "string",
+      "description" : "ARN of the IAM workload identity template that the runtime's workload identity is issued from",
+      "minLength" : 1,
+      "maxLength" : 1011,
+      "pattern" : "^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$"
     },
     "AgentRuntimeArtifact" : {
       "type" : "object",
@@ -612,6 +622,9 @@
       "properties" : {
         "CapacityProviderArn" : {
           "$ref" : "#/definitions/CapacityProviderArn"
+        },
+        "OperatingSystemConfiguration" : {
+          "$ref" : "#/definitions/OperatingSystemConfiguration"
         }
       },
       "required" : [ "CapacityProviderArn" ],
@@ -794,6 +807,32 @@
       "maxItems" : 1,
       "insertionOrder" : false
     },
+    "CpuArchitecture" : {
+      "type" : "string",
+      "description" : "CPU architecture for the agent runtime",
+      "enum" : [ "ARM64", "X86_64" ]
+    },
+    "CpuConfiguration" : {
+      "type" : "object",
+      "description" : "CPU configuration for the agent runtime",
+      "properties" : {
+        "Architecture" : {
+          "$ref" : "#/definitions/CpuArchitecture"
+        }
+      },
+      "required" : [ "Architecture" ],
+      "additionalProperties" : false
+    },
+    "CpuConfigurations" : {
+      "type" : "array",
+      "description" : "List of CPU configurations for the agent runtime",
+      "items" : {
+        "$ref" : "#/definitions/CpuConfiguration"
+      },
+      "minItems" : 0,
+      "maxItems" : 1,
+      "insertionOrder" : false
+    },
     "PrivateEndpoint" : {
       "type" : "object",
       "description" : "Private endpoint configuration. Exactly one of SelfManagedLatticeResource or ManagedVpcResource must be specified.",
@@ -905,6 +944,90 @@
       "items" : {
         "$ref" : "#/definitions/PrivateEndpointOverride"
       }
+    },
+    "PrivilegeMode" : {
+      "type" : "string",
+      "description" : "The privilege mode for the operating system",
+      "enum" : [ "STANDARD", "PRIVILEGED" ]
+    },
+    "LinuxOperatingSystemConfiguration" : {
+      "type" : "object",
+      "description" : "Linux-specific operating system configuration",
+      "properties" : {
+        "PrivilegeMode" : {
+          "$ref" : "#/definitions/PrivilegeMode"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "OperatingSystemConfiguration" : {
+      "type" : "object",
+      "description" : "Operating system configuration for the agent runtime",
+      "properties" : {
+        "Linux" : {
+          "$ref" : "#/definitions/LinuxOperatingSystemConfiguration"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "CertificateConfigurationsList" : {
+      "type" : "array",
+      "description" : "Private certificate authority (CA) configurations for the identity provider, referenced by Amazon S3 object or AWS Secrets Manager secret",
+      "minItems" : 1,
+      "maxItems" : 1,
+      "insertionOrder" : false,
+      "items" : {
+        "$ref" : "#/definitions/CertificateConfiguration"
+      }
+    },
+    "CertificateConfiguration" : {
+      "type" : "object",
+      "description" : "A reference to a private CA certificate. Specify exactly one certificate source.",
+      "properties" : {
+        "S3" : {
+          "$ref" : "#/definitions/S3CertificateConfiguration"
+        },
+        "SecretsManager" : {
+          "$ref" : "#/definitions/SecretsManagerCertificateConfiguration"
+        }
+      },
+      "oneOf" : [ {
+        "required" : [ "S3" ]
+      }, {
+        "required" : [ "SecretsManager" ]
+      } ],
+      "additionalProperties" : false
+    },
+    "S3CertificateConfiguration" : {
+      "type" : "object",
+      "description" : "A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object",
+      "properties" : {
+        "Uri" : {
+          "type" : "string",
+          "description" : "The URI of the Amazon S3 object that contains the PEM-encoded certificate",
+          "pattern" : "^s3://.{1,2043}$"
+        },
+        "BucketOwnerAccountId" : {
+          "type" : "string",
+          "description" : "The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket",
+          "pattern" : "^[0-9]{12}$"
+        }
+      },
+      "required" : [ "Uri" ],
+      "additionalProperties" : false
+    },
+    "SecretsManagerCertificateConfiguration" : {
+      "type" : "object",
+      "description" : "A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret",
+      "properties" : {
+        "SecretArn" : {
+          "type" : "string",
+          "description" : "The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate",
+          "pattern" : "^arn:aws(-[^:]+)?:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:.+$"
+        }
+      },
+      "required" : [ "SecretArn" ],
+      "additionalProperties" : false
     }
   },
   "properties" : {
@@ -976,6 +1099,13 @@
       "$ref" : "#/definitions/ResourceConfigurations",
       "description" : "Resource configurations for the agent runtime"
     },
+    "WorkloadIdentityTemplateArn" : {
+      "$ref" : "#/definitions/WorkloadIdentityTemplateArn"
+    },
+    "CpuConfigurations" : {
+      "$ref" : "#/definitions/CpuConfigurations",
+      "description" : "CPU configurations for the agent runtime"
+    },
     "AgentRuntimeVersion" : {
       "$ref" : "#/definitions/AgentRuntimeVersion",
       "description" : "Version of the Agent"
@@ -1006,20 +1136,20 @@
   },
   "primaryIdentifier" : [ "/properties/AgentRuntimeId" ],
   "required" : [ "AgentRuntimeName", "AgentRuntimeArtifact", "RoleArn" ],
-  "createOnlyProperties" : [ "/properties/AgentRuntimeName" ],
+  "createOnlyProperties" : [ "/properties/AgentRuntimeName", "/properties/CpuConfigurations" ],
   "readOnlyProperties" : [ "/properties/AgentRuntimeArn", "/properties/AgentRuntimeId", "/properties/AgentRuntimeVersion", "/properties/Status", "/properties/CreatedAt", "/properties/LastUpdatedAt", "/properties/WorkloadIdentityDetails", "/properties/FailureReason" ],
   "replacementStrategy" : "create_then_delete",
   "handlers" : {
     "create" : {
       "timeoutInMinutes" : 35,
-      "permissions" : [ "bedrock-agentcore:CreateAgentRuntime", "bedrock-agentcore:CreateAgentRuntimeEndpoint", "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:CreateWorkloadIdentity", "bedrock-agentcore:TagResource", "bedrock-agentcore:ListTagsForResource", "bedrock-agentcore:PassCapacityProvider", "iam:CreateServiceLinkedRole", "iam:PassRole", "s3:GetObject", "s3:GetObjectVersion", "kms:Decrypt", "vpc-lattice:GetResourceConfiguration", "vpc-lattice:CreateServiceNetworkResourceAssociation", "vpc-lattice:GetServiceNetworkResourceAssociation", "vpc-lattice:ListServiceNetworkResourceAssociations", "vpc-lattice:AssociateViaAWSService", "vpc-lattice:DeleteServiceNetworkResourceAssociation", "ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:CreateNetworkInterface", "secretsmanager:GetSecretValue" ]
+      "permissions" : [ "bedrock-agentcore:CreateAgentRuntime", "bedrock-agentcore:CreateAgentRuntimeEndpoint", "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:CreateWorkloadIdentity", "bedrock-agentcore:TagResource", "bedrock-agentcore:ListTagsForResource", "bedrock-agentcore:PassCapacityProvider", "iam:CreateServiceLinkedRole", "iam:PassRole", "iam:PassWorkloadIdentityTemplate", "s3:GetObject", "s3:GetObjectVersion", "kms:Decrypt", "vpc-lattice:GetResourceConfiguration", "vpc-lattice:CreateServiceNetworkResourceAssociation", "vpc-lattice:GetServiceNetworkResourceAssociation", "vpc-lattice:ListServiceNetworkResourceAssociations", "vpc-lattice:AssociateViaAWSService", "vpc-lattice:DeleteServiceNetworkResourceAssociation", "ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:CreateNetworkInterface", "secretsmanager:GetSecretValue" ]
     },
     "read" : {
       "permissions" : [ "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:ListTagsForResource" ]
     },
     "update" : {
       "timeoutInMinutes" : 35,
-      "permissions" : [ "bedrock-agentcore:UpdateAgentRuntime", "bedrock-agentcore:UpdateAgentRuntimeEndpoint", "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:TagResource", "bedrock-agentcore:UntagResource", "bedrock-agentcore:ListTagsForResource", "bedrock-agentcore:PassCapacityProvider", "iam:CreateServiceLinkedRole", "iam:PassRole", "s3:GetObject", "s3:GetObjectVersion", "kms:Decrypt", "vpc-lattice:GetResourceConfiguration", "vpc-lattice:CreateServiceNetworkResourceAssociation", "vpc-lattice:GetServiceNetworkResourceAssociation", "vpc-lattice:ListServiceNetworkResourceAssociations", "vpc-lattice:AssociateViaAWSService", "vpc-lattice:DeleteServiceNetworkResourceAssociation", "ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:CreateNetworkInterface", "secretsmanager:GetSecretValue" ]
+      "permissions" : [ "bedrock-agentcore:UpdateAgentRuntime", "bedrock-agentcore:UpdateAgentRuntimeEndpoint", "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:TagResource", "bedrock-agentcore:UntagResource", "bedrock-agentcore:ListTagsForResource", "bedrock-agentcore:PassCapacityProvider", "iam:CreateServiceLinkedRole", "iam:PassRole", "iam:PassWorkloadIdentityTemplate", "s3:GetObject", "s3:GetObjectVersion", "kms:Decrypt", "vpc-lattice:GetResourceConfiguration", "vpc-lattice:CreateServiceNetworkResourceAssociation", "vpc-lattice:GetServiceNetworkResourceAssociation", "vpc-lattice:ListServiceNetworkResourceAssociations", "vpc-lattice:AssociateViaAWSService", "vpc-lattice:DeleteServiceNetworkResourceAssociation", "ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:CreateNetworkInterface", "secretsmanager:GetSecretValue" ]
     },
     "delete" : {
       "timeoutInMinutes" : 130,

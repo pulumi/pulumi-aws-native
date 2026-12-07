@@ -15,6 +15,9 @@ namespace Pulumi.AwsNative.Ecr.Inputs
     /// </summary>
     public sealed class ReplicationConfigurationReplicationRuleArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
+        /// </summary>
         [Input("deleteReplication")]
         public Input<Inputs.ReplicationConfigurationDeleteReplicationArgs>? DeleteReplication { get; set; }
 

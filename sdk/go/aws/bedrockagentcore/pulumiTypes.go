@@ -45271,6 +45271,443 @@ func (o PolicyDefinitionPtrOutput) Policy() PolicyStatementPtrOutput {
 	}).(PolicyStatementPtrOutput)
 }
 
+// An API key credential provider used by a policy information provider to authenticate outbound requests.
+type PolicyEngineApiKeyCredentialProvider struct {
+	// The ARN of the API key credential provider.
+	Arn string `pulumi:"arn"`
+}
+
+// PolicyEngineApiKeyCredentialProviderInput is an input type that accepts PolicyEngineApiKeyCredentialProviderArgs and PolicyEngineApiKeyCredentialProviderOutput values.
+// You can construct a concrete instance of `PolicyEngineApiKeyCredentialProviderInput` via:
+//
+//	PolicyEngineApiKeyCredentialProviderArgs{...}
+type PolicyEngineApiKeyCredentialProviderInput interface {
+	pulumi.Input
+
+	ToPolicyEngineApiKeyCredentialProviderOutput() PolicyEngineApiKeyCredentialProviderOutput
+	ToPolicyEngineApiKeyCredentialProviderOutputWithContext(context.Context) PolicyEngineApiKeyCredentialProviderOutput
+}
+
+// An API key credential provider used by a policy information provider to authenticate outbound requests.
+type PolicyEngineApiKeyCredentialProviderArgs struct {
+	// The ARN of the API key credential provider.
+	Arn pulumi.StringInput `pulumi:"arn"`
+}
+
+func (PolicyEngineApiKeyCredentialProviderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyEngineApiKeyCredentialProvider)(nil)).Elem()
+}
+
+func (i PolicyEngineApiKeyCredentialProviderArgs) ToPolicyEngineApiKeyCredentialProviderOutput() PolicyEngineApiKeyCredentialProviderOutput {
+	return i.ToPolicyEngineApiKeyCredentialProviderOutputWithContext(context.Background())
+}
+
+func (i PolicyEngineApiKeyCredentialProviderArgs) ToPolicyEngineApiKeyCredentialProviderOutputWithContext(ctx context.Context) PolicyEngineApiKeyCredentialProviderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyEngineApiKeyCredentialProviderOutput)
+}
+
+func (i PolicyEngineApiKeyCredentialProviderArgs) ToPolicyEngineApiKeyCredentialProviderPtrOutput() PolicyEngineApiKeyCredentialProviderPtrOutput {
+	return i.ToPolicyEngineApiKeyCredentialProviderPtrOutputWithContext(context.Background())
+}
+
+func (i PolicyEngineApiKeyCredentialProviderArgs) ToPolicyEngineApiKeyCredentialProviderPtrOutputWithContext(ctx context.Context) PolicyEngineApiKeyCredentialProviderPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyEngineApiKeyCredentialProviderOutput).ToPolicyEngineApiKeyCredentialProviderPtrOutputWithContext(ctx)
+}
+
+// PolicyEngineApiKeyCredentialProviderPtrInput is an input type that accepts PolicyEngineApiKeyCredentialProviderArgs, PolicyEngineApiKeyCredentialProviderPtr and PolicyEngineApiKeyCredentialProviderPtrOutput values.
+// You can construct a concrete instance of `PolicyEngineApiKeyCredentialProviderPtrInput` via:
+//
+//	        PolicyEngineApiKeyCredentialProviderArgs{...}
+//
+//	or:
+//
+//	        nil
+type PolicyEngineApiKeyCredentialProviderPtrInput interface {
+	pulumi.Input
+
+	ToPolicyEngineApiKeyCredentialProviderPtrOutput() PolicyEngineApiKeyCredentialProviderPtrOutput
+	ToPolicyEngineApiKeyCredentialProviderPtrOutputWithContext(context.Context) PolicyEngineApiKeyCredentialProviderPtrOutput
+}
+
+type policyEngineApiKeyCredentialProviderPtrType PolicyEngineApiKeyCredentialProviderArgs
+
+func PolicyEngineApiKeyCredentialProviderPtr(v *PolicyEngineApiKeyCredentialProviderArgs) PolicyEngineApiKeyCredentialProviderPtrInput {
+	return (*policyEngineApiKeyCredentialProviderPtrType)(v)
+}
+
+func (*policyEngineApiKeyCredentialProviderPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PolicyEngineApiKeyCredentialProvider)(nil)).Elem()
+}
+
+func (i *policyEngineApiKeyCredentialProviderPtrType) ToPolicyEngineApiKeyCredentialProviderPtrOutput() PolicyEngineApiKeyCredentialProviderPtrOutput {
+	return i.ToPolicyEngineApiKeyCredentialProviderPtrOutputWithContext(context.Background())
+}
+
+func (i *policyEngineApiKeyCredentialProviderPtrType) ToPolicyEngineApiKeyCredentialProviderPtrOutputWithContext(ctx context.Context) PolicyEngineApiKeyCredentialProviderPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyEngineApiKeyCredentialProviderPtrOutput)
+}
+
+// An API key credential provider used by a policy information provider to authenticate outbound requests.
+type PolicyEngineApiKeyCredentialProviderOutput struct{ *pulumi.OutputState }
+
+func (PolicyEngineApiKeyCredentialProviderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyEngineApiKeyCredentialProvider)(nil)).Elem()
+}
+
+func (o PolicyEngineApiKeyCredentialProviderOutput) ToPolicyEngineApiKeyCredentialProviderOutput() PolicyEngineApiKeyCredentialProviderOutput {
+	return o
+}
+
+func (o PolicyEngineApiKeyCredentialProviderOutput) ToPolicyEngineApiKeyCredentialProviderOutputWithContext(ctx context.Context) PolicyEngineApiKeyCredentialProviderOutput {
+	return o
+}
+
+func (o PolicyEngineApiKeyCredentialProviderOutput) ToPolicyEngineApiKeyCredentialProviderPtrOutput() PolicyEngineApiKeyCredentialProviderPtrOutput {
+	return o.ToPolicyEngineApiKeyCredentialProviderPtrOutputWithContext(context.Background())
+}
+
+func (o PolicyEngineApiKeyCredentialProviderOutput) ToPolicyEngineApiKeyCredentialProviderPtrOutputWithContext(ctx context.Context) PolicyEngineApiKeyCredentialProviderPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PolicyEngineApiKeyCredentialProvider) *PolicyEngineApiKeyCredentialProvider {
+		return &v
+	}).(PolicyEngineApiKeyCredentialProviderPtrOutput)
+}
+
+// The ARN of the API key credential provider.
+func (o PolicyEngineApiKeyCredentialProviderOutput) Arn() pulumi.StringOutput {
+	return o.ApplyT(func(v PolicyEngineApiKeyCredentialProvider) string { return v.Arn }).(pulumi.StringOutput)
+}
+
+type PolicyEngineApiKeyCredentialProviderPtrOutput struct{ *pulumi.OutputState }
+
+func (PolicyEngineApiKeyCredentialProviderPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PolicyEngineApiKeyCredentialProvider)(nil)).Elem()
+}
+
+func (o PolicyEngineApiKeyCredentialProviderPtrOutput) ToPolicyEngineApiKeyCredentialProviderPtrOutput() PolicyEngineApiKeyCredentialProviderPtrOutput {
+	return o
+}
+
+func (o PolicyEngineApiKeyCredentialProviderPtrOutput) ToPolicyEngineApiKeyCredentialProviderPtrOutputWithContext(ctx context.Context) PolicyEngineApiKeyCredentialProviderPtrOutput {
+	return o
+}
+
+func (o PolicyEngineApiKeyCredentialProviderPtrOutput) Elem() PolicyEngineApiKeyCredentialProviderOutput {
+	return o.ApplyT(func(v *PolicyEngineApiKeyCredentialProvider) PolicyEngineApiKeyCredentialProvider {
+		if v != nil {
+			return *v
+		}
+		var ret PolicyEngineApiKeyCredentialProvider
+		return ret
+	}).(PolicyEngineApiKeyCredentialProviderOutput)
+}
+
+// The ARN of the API key credential provider.
+func (o PolicyEngineApiKeyCredentialProviderPtrOutput) Arn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PolicyEngineApiKeyCredentialProvider) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Arn
+	}).(pulumi.StringPtrOutput)
+}
+
+// Marker indicating the policy information provider authenticates using the policy engine's IAM identity.
+type PolicyEngineIamCredentials struct {
+}
+
+// PolicyEngineIamCredentialsInput is an input type that accepts PolicyEngineIamCredentialsArgs and PolicyEngineIamCredentialsOutput values.
+// You can construct a concrete instance of `PolicyEngineIamCredentialsInput` via:
+//
+//	PolicyEngineIamCredentialsArgs{...}
+type PolicyEngineIamCredentialsInput interface {
+	pulumi.Input
+
+	ToPolicyEngineIamCredentialsOutput() PolicyEngineIamCredentialsOutput
+	ToPolicyEngineIamCredentialsOutputWithContext(context.Context) PolicyEngineIamCredentialsOutput
+}
+
+// Marker indicating the policy information provider authenticates using the policy engine's IAM identity.
+type PolicyEngineIamCredentialsArgs struct {
+}
+
+func (PolicyEngineIamCredentialsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyEngineIamCredentials)(nil)).Elem()
+}
+
+func (i PolicyEngineIamCredentialsArgs) ToPolicyEngineIamCredentialsOutput() PolicyEngineIamCredentialsOutput {
+	return i.ToPolicyEngineIamCredentialsOutputWithContext(context.Background())
+}
+
+func (i PolicyEngineIamCredentialsArgs) ToPolicyEngineIamCredentialsOutputWithContext(ctx context.Context) PolicyEngineIamCredentialsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyEngineIamCredentialsOutput)
+}
+
+func (i PolicyEngineIamCredentialsArgs) ToPolicyEngineIamCredentialsPtrOutput() PolicyEngineIamCredentialsPtrOutput {
+	return i.ToPolicyEngineIamCredentialsPtrOutputWithContext(context.Background())
+}
+
+func (i PolicyEngineIamCredentialsArgs) ToPolicyEngineIamCredentialsPtrOutputWithContext(ctx context.Context) PolicyEngineIamCredentialsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyEngineIamCredentialsOutput).ToPolicyEngineIamCredentialsPtrOutputWithContext(ctx)
+}
+
+// PolicyEngineIamCredentialsPtrInput is an input type that accepts PolicyEngineIamCredentialsArgs, PolicyEngineIamCredentialsPtr and PolicyEngineIamCredentialsPtrOutput values.
+// You can construct a concrete instance of `PolicyEngineIamCredentialsPtrInput` via:
+//
+//	        PolicyEngineIamCredentialsArgs{...}
+//
+//	or:
+//
+//	        nil
+type PolicyEngineIamCredentialsPtrInput interface {
+	pulumi.Input
+
+	ToPolicyEngineIamCredentialsPtrOutput() PolicyEngineIamCredentialsPtrOutput
+	ToPolicyEngineIamCredentialsPtrOutputWithContext(context.Context) PolicyEngineIamCredentialsPtrOutput
+}
+
+type policyEngineIamCredentialsPtrType PolicyEngineIamCredentialsArgs
+
+func PolicyEngineIamCredentialsPtr(v *PolicyEngineIamCredentialsArgs) PolicyEngineIamCredentialsPtrInput {
+	return (*policyEngineIamCredentialsPtrType)(v)
+}
+
+func (*policyEngineIamCredentialsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PolicyEngineIamCredentials)(nil)).Elem()
+}
+
+func (i *policyEngineIamCredentialsPtrType) ToPolicyEngineIamCredentialsPtrOutput() PolicyEngineIamCredentialsPtrOutput {
+	return i.ToPolicyEngineIamCredentialsPtrOutputWithContext(context.Background())
+}
+
+func (i *policyEngineIamCredentialsPtrType) ToPolicyEngineIamCredentialsPtrOutputWithContext(ctx context.Context) PolicyEngineIamCredentialsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyEngineIamCredentialsPtrOutput)
+}
+
+// Marker indicating the policy information provider authenticates using the policy engine's IAM identity.
+type PolicyEngineIamCredentialsOutput struct{ *pulumi.OutputState }
+
+func (PolicyEngineIamCredentialsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyEngineIamCredentials)(nil)).Elem()
+}
+
+func (o PolicyEngineIamCredentialsOutput) ToPolicyEngineIamCredentialsOutput() PolicyEngineIamCredentialsOutput {
+	return o
+}
+
+func (o PolicyEngineIamCredentialsOutput) ToPolicyEngineIamCredentialsOutputWithContext(ctx context.Context) PolicyEngineIamCredentialsOutput {
+	return o
+}
+
+func (o PolicyEngineIamCredentialsOutput) ToPolicyEngineIamCredentialsPtrOutput() PolicyEngineIamCredentialsPtrOutput {
+	return o.ToPolicyEngineIamCredentialsPtrOutputWithContext(context.Background())
+}
+
+func (o PolicyEngineIamCredentialsOutput) ToPolicyEngineIamCredentialsPtrOutputWithContext(ctx context.Context) PolicyEngineIamCredentialsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PolicyEngineIamCredentials) *PolicyEngineIamCredentials {
+		return &v
+	}).(PolicyEngineIamCredentialsPtrOutput)
+}
+
+type PolicyEngineIamCredentialsPtrOutput struct{ *pulumi.OutputState }
+
+func (PolicyEngineIamCredentialsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PolicyEngineIamCredentials)(nil)).Elem()
+}
+
+func (o PolicyEngineIamCredentialsPtrOutput) ToPolicyEngineIamCredentialsPtrOutput() PolicyEngineIamCredentialsPtrOutput {
+	return o
+}
+
+func (o PolicyEngineIamCredentialsPtrOutput) ToPolicyEngineIamCredentialsPtrOutputWithContext(ctx context.Context) PolicyEngineIamCredentialsPtrOutput {
+	return o
+}
+
+func (o PolicyEngineIamCredentialsPtrOutput) Elem() PolicyEngineIamCredentialsOutput {
+	return o.ApplyT(func(v *PolicyEngineIamCredentials) PolicyEngineIamCredentials {
+		if v != nil {
+			return *v
+		}
+		var ret PolicyEngineIamCredentials
+		return ret
+	}).(PolicyEngineIamCredentialsOutput)
+}
+
+// The configuration for a single policy information provider on the policy engine.
+type PolicyEnginePolicyInformationProviderConfiguration struct {
+	CredentialProvider PolicyEnginePolicyInformationProviderCredentialProvider `pulumi:"credentialProvider"`
+	Settings           map[string]interface{}                                  `pulumi:"settings"`
+	// The HTTPS endpoint the policy information provider calls.
+	Url *string `pulumi:"url"`
+}
+
+// PolicyEnginePolicyInformationProviderConfigurationInput is an input type that accepts PolicyEnginePolicyInformationProviderConfigurationArgs and PolicyEnginePolicyInformationProviderConfigurationOutput values.
+// You can construct a concrete instance of `PolicyEnginePolicyInformationProviderConfigurationInput` via:
+//
+//	PolicyEnginePolicyInformationProviderConfigurationArgs{...}
+type PolicyEnginePolicyInformationProviderConfigurationInput interface {
+	pulumi.Input
+
+	ToPolicyEnginePolicyInformationProviderConfigurationOutput() PolicyEnginePolicyInformationProviderConfigurationOutput
+	ToPolicyEnginePolicyInformationProviderConfigurationOutputWithContext(context.Context) PolicyEnginePolicyInformationProviderConfigurationOutput
+}
+
+// The configuration for a single policy information provider on the policy engine.
+type PolicyEnginePolicyInformationProviderConfigurationArgs struct {
+	CredentialProvider PolicyEnginePolicyInformationProviderCredentialProviderInput `pulumi:"credentialProvider"`
+	Settings           pulumi.MapInput                                              `pulumi:"settings"`
+	// The HTTPS endpoint the policy information provider calls.
+	Url pulumi.StringPtrInput `pulumi:"url"`
+}
+
+func (PolicyEnginePolicyInformationProviderConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyEnginePolicyInformationProviderConfiguration)(nil)).Elem()
+}
+
+func (i PolicyEnginePolicyInformationProviderConfigurationArgs) ToPolicyEnginePolicyInformationProviderConfigurationOutput() PolicyEnginePolicyInformationProviderConfigurationOutput {
+	return i.ToPolicyEnginePolicyInformationProviderConfigurationOutputWithContext(context.Background())
+}
+
+func (i PolicyEnginePolicyInformationProviderConfigurationArgs) ToPolicyEnginePolicyInformationProviderConfigurationOutputWithContext(ctx context.Context) PolicyEnginePolicyInformationProviderConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyEnginePolicyInformationProviderConfigurationOutput)
+}
+
+// PolicyEnginePolicyInformationProviderConfigurationMapInput is an input type that accepts PolicyEnginePolicyInformationProviderConfigurationMap and PolicyEnginePolicyInformationProviderConfigurationMapOutput values.
+// You can construct a concrete instance of `PolicyEnginePolicyInformationProviderConfigurationMapInput` via:
+//
+//	PolicyEnginePolicyInformationProviderConfigurationMap{ "key": PolicyEnginePolicyInformationProviderConfigurationArgs{...} }
+type PolicyEnginePolicyInformationProviderConfigurationMapInput interface {
+	pulumi.Input
+
+	ToPolicyEnginePolicyInformationProviderConfigurationMapOutput() PolicyEnginePolicyInformationProviderConfigurationMapOutput
+	ToPolicyEnginePolicyInformationProviderConfigurationMapOutputWithContext(context.Context) PolicyEnginePolicyInformationProviderConfigurationMapOutput
+}
+
+type PolicyEnginePolicyInformationProviderConfigurationMap map[string]PolicyEnginePolicyInformationProviderConfigurationInput
+
+func (PolicyEnginePolicyInformationProviderConfigurationMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]PolicyEnginePolicyInformationProviderConfiguration)(nil)).Elem()
+}
+
+func (i PolicyEnginePolicyInformationProviderConfigurationMap) ToPolicyEnginePolicyInformationProviderConfigurationMapOutput() PolicyEnginePolicyInformationProviderConfigurationMapOutput {
+	return i.ToPolicyEnginePolicyInformationProviderConfigurationMapOutputWithContext(context.Background())
+}
+
+func (i PolicyEnginePolicyInformationProviderConfigurationMap) ToPolicyEnginePolicyInformationProviderConfigurationMapOutputWithContext(ctx context.Context) PolicyEnginePolicyInformationProviderConfigurationMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyEnginePolicyInformationProviderConfigurationMapOutput)
+}
+
+// The configuration for a single policy information provider on the policy engine.
+type PolicyEnginePolicyInformationProviderConfigurationOutput struct{ *pulumi.OutputState }
+
+func (PolicyEnginePolicyInformationProviderConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyEnginePolicyInformationProviderConfiguration)(nil)).Elem()
+}
+
+func (o PolicyEnginePolicyInformationProviderConfigurationOutput) ToPolicyEnginePolicyInformationProviderConfigurationOutput() PolicyEnginePolicyInformationProviderConfigurationOutput {
+	return o
+}
+
+func (o PolicyEnginePolicyInformationProviderConfigurationOutput) ToPolicyEnginePolicyInformationProviderConfigurationOutputWithContext(ctx context.Context) PolicyEnginePolicyInformationProviderConfigurationOutput {
+	return o
+}
+
+func (o PolicyEnginePolicyInformationProviderConfigurationOutput) CredentialProvider() PolicyEnginePolicyInformationProviderCredentialProviderOutput {
+	return o.ApplyT(func(v PolicyEnginePolicyInformationProviderConfiguration) PolicyEnginePolicyInformationProviderCredentialProvider {
+		return v.CredentialProvider
+	}).(PolicyEnginePolicyInformationProviderCredentialProviderOutput)
+}
+
+func (o PolicyEnginePolicyInformationProviderConfigurationOutput) Settings() pulumi.MapOutput {
+	return o.ApplyT(func(v PolicyEnginePolicyInformationProviderConfiguration) map[string]interface{} { return v.Settings }).(pulumi.MapOutput)
+}
+
+// The HTTPS endpoint the policy information provider calls.
+func (o PolicyEnginePolicyInformationProviderConfigurationOutput) Url() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolicyEnginePolicyInformationProviderConfiguration) *string { return v.Url }).(pulumi.StringPtrOutput)
+}
+
+type PolicyEnginePolicyInformationProviderConfigurationMapOutput struct{ *pulumi.OutputState }
+
+func (PolicyEnginePolicyInformationProviderConfigurationMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]PolicyEnginePolicyInformationProviderConfiguration)(nil)).Elem()
+}
+
+func (o PolicyEnginePolicyInformationProviderConfigurationMapOutput) ToPolicyEnginePolicyInformationProviderConfigurationMapOutput() PolicyEnginePolicyInformationProviderConfigurationMapOutput {
+	return o
+}
+
+func (o PolicyEnginePolicyInformationProviderConfigurationMapOutput) ToPolicyEnginePolicyInformationProviderConfigurationMapOutputWithContext(ctx context.Context) PolicyEnginePolicyInformationProviderConfigurationMapOutput {
+	return o
+}
+
+func (o PolicyEnginePolicyInformationProviderConfigurationMapOutput) MapIndex(k pulumi.StringInput) PolicyEnginePolicyInformationProviderConfigurationOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) PolicyEnginePolicyInformationProviderConfiguration {
+		return vs[0].(map[string]PolicyEnginePolicyInformationProviderConfiguration)[vs[1].(string)]
+	}).(PolicyEnginePolicyInformationProviderConfigurationOutput)
+}
+
+// The credential provider a policy information provider uses to authenticate outbound requests.
+type PolicyEnginePolicyInformationProviderCredentialProvider struct {
+	ApiKey *PolicyEngineApiKeyCredentialProvider `pulumi:"apiKey"`
+	Iam    *PolicyEngineIamCredentials           `pulumi:"iam"`
+}
+
+// PolicyEnginePolicyInformationProviderCredentialProviderInput is an input type that accepts PolicyEnginePolicyInformationProviderCredentialProviderArgs and PolicyEnginePolicyInformationProviderCredentialProviderOutput values.
+// You can construct a concrete instance of `PolicyEnginePolicyInformationProviderCredentialProviderInput` via:
+//
+//	PolicyEnginePolicyInformationProviderCredentialProviderArgs{...}
+type PolicyEnginePolicyInformationProviderCredentialProviderInput interface {
+	pulumi.Input
+
+	ToPolicyEnginePolicyInformationProviderCredentialProviderOutput() PolicyEnginePolicyInformationProviderCredentialProviderOutput
+	ToPolicyEnginePolicyInformationProviderCredentialProviderOutputWithContext(context.Context) PolicyEnginePolicyInformationProviderCredentialProviderOutput
+}
+
+// The credential provider a policy information provider uses to authenticate outbound requests.
+type PolicyEnginePolicyInformationProviderCredentialProviderArgs struct {
+	ApiKey PolicyEngineApiKeyCredentialProviderPtrInput `pulumi:"apiKey"`
+	Iam    PolicyEngineIamCredentialsPtrInput           `pulumi:"iam"`
+}
+
+func (PolicyEnginePolicyInformationProviderCredentialProviderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyEnginePolicyInformationProviderCredentialProvider)(nil)).Elem()
+}
+
+func (i PolicyEnginePolicyInformationProviderCredentialProviderArgs) ToPolicyEnginePolicyInformationProviderCredentialProviderOutput() PolicyEnginePolicyInformationProviderCredentialProviderOutput {
+	return i.ToPolicyEnginePolicyInformationProviderCredentialProviderOutputWithContext(context.Background())
+}
+
+func (i PolicyEnginePolicyInformationProviderCredentialProviderArgs) ToPolicyEnginePolicyInformationProviderCredentialProviderOutputWithContext(ctx context.Context) PolicyEnginePolicyInformationProviderCredentialProviderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PolicyEnginePolicyInformationProviderCredentialProviderOutput)
+}
+
+// The credential provider a policy information provider uses to authenticate outbound requests.
+type PolicyEnginePolicyInformationProviderCredentialProviderOutput struct{ *pulumi.OutputState }
+
+func (PolicyEnginePolicyInformationProviderCredentialProviderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PolicyEnginePolicyInformationProviderCredentialProvider)(nil)).Elem()
+}
+
+func (o PolicyEnginePolicyInformationProviderCredentialProviderOutput) ToPolicyEnginePolicyInformationProviderCredentialProviderOutput() PolicyEnginePolicyInformationProviderCredentialProviderOutput {
+	return o
+}
+
+func (o PolicyEnginePolicyInformationProviderCredentialProviderOutput) ToPolicyEnginePolicyInformationProviderCredentialProviderOutputWithContext(ctx context.Context) PolicyEnginePolicyInformationProviderCredentialProviderOutput {
+	return o
+}
+
+func (o PolicyEnginePolicyInformationProviderCredentialProviderOutput) ApiKey() PolicyEngineApiKeyCredentialProviderPtrOutput {
+	return o.ApplyT(func(v PolicyEnginePolicyInformationProviderCredentialProvider) *PolicyEngineApiKeyCredentialProvider {
+		return v.ApiKey
+	}).(PolicyEngineApiKeyCredentialProviderPtrOutput)
+}
+
+func (o PolicyEnginePolicyInformationProviderCredentialProviderOutput) Iam() PolicyEngineIamCredentialsPtrOutput {
+	return o.ApplyT(func(v PolicyEnginePolicyInformationProviderCredentialProvider) *PolicyEngineIamCredentials {
+		return v.Iam
+	}).(PolicyEngineIamCredentialsPtrOutput)
+}
+
 type PolicyEngineTag struct {
 	Key   string `pulumi:"key"`
 	Value string `pulumi:"value"`
@@ -46006,7 +46443,8 @@ func (o RuntimeBuildLifecycleHooksPtrOutput) Warmup() RuntimeLifecycleHookPtrOut
 
 // Configuration for a capacity provider
 type RuntimeCapacityProviderConfiguration struct {
-	CapacityProviderArn string `pulumi:"capacityProviderArn"`
+	CapacityProviderArn          string                               `pulumi:"capacityProviderArn"`
+	OperatingSystemConfiguration *RuntimeOperatingSystemConfiguration `pulumi:"operatingSystemConfiguration"`
 }
 
 // RuntimeCapacityProviderConfigurationInput is an input type that accepts RuntimeCapacityProviderConfigurationArgs and RuntimeCapacityProviderConfigurationOutput values.
@@ -46022,7 +46460,8 @@ type RuntimeCapacityProviderConfigurationInput interface {
 
 // Configuration for a capacity provider
 type RuntimeCapacityProviderConfigurationArgs struct {
-	CapacityProviderArn pulumi.StringInput `pulumi:"capacityProviderArn"`
+	CapacityProviderArn          pulumi.StringInput                          `pulumi:"capacityProviderArn"`
+	OperatingSystemConfiguration RuntimeOperatingSystemConfigurationPtrInput `pulumi:"operatingSystemConfiguration"`
 }
 
 func (RuntimeCapacityProviderConfigurationArgs) ElementType() reflect.Type {
@@ -46107,6 +46546,12 @@ func (o RuntimeCapacityProviderConfigurationOutput) CapacityProviderArn() pulumi
 	return o.ApplyT(func(v RuntimeCapacityProviderConfiguration) string { return v.CapacityProviderArn }).(pulumi.StringOutput)
 }
 
+func (o RuntimeCapacityProviderConfigurationOutput) OperatingSystemConfiguration() RuntimeOperatingSystemConfigurationPtrOutput {
+	return o.ApplyT(func(v RuntimeCapacityProviderConfiguration) *RuntimeOperatingSystemConfiguration {
+		return v.OperatingSystemConfiguration
+	}).(RuntimeOperatingSystemConfigurationPtrOutput)
+}
+
 type RuntimeCapacityProviderConfigurationPtrOutput struct{ *pulumi.OutputState }
 
 func (RuntimeCapacityProviderConfigurationPtrOutput) ElementType() reflect.Type {
@@ -46138,6 +46583,15 @@ func (o RuntimeCapacityProviderConfigurationPtrOutput) CapacityProviderArn() pul
 		}
 		return &v.CapacityProviderArn
 	}).(pulumi.StringPtrOutput)
+}
+
+func (o RuntimeCapacityProviderConfigurationPtrOutput) OperatingSystemConfiguration() RuntimeOperatingSystemConfigurationPtrOutput {
+	return o.ApplyT(func(v *RuntimeCapacityProviderConfiguration) *RuntimeOperatingSystemConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.OperatingSystemConfiguration
+	}).(RuntimeOperatingSystemConfigurationPtrOutput)
 }
 
 // Configuration for a CapacityProvider-managed volume to mount into the agent runtime
@@ -46289,6 +46743,111 @@ func (o RuntimeCapacityProviderVolumeConfigurationPtrOutput) VolumeName() pulumi
 		}
 		return &v.VolumeName
 	}).(pulumi.StringPtrOutput)
+}
+
+// A reference to a private CA certificate. Specify exactly one certificate source.
+type RuntimeCertificateConfiguration struct {
+	S3             *RuntimeS3CertificateConfiguration             `pulumi:"s3"`
+	SecretsManager *RuntimeSecretsManagerCertificateConfiguration `pulumi:"secretsManager"`
+}
+
+// RuntimeCertificateConfigurationInput is an input type that accepts RuntimeCertificateConfigurationArgs and RuntimeCertificateConfigurationOutput values.
+// You can construct a concrete instance of `RuntimeCertificateConfigurationInput` via:
+//
+//	RuntimeCertificateConfigurationArgs{...}
+type RuntimeCertificateConfigurationInput interface {
+	pulumi.Input
+
+	ToRuntimeCertificateConfigurationOutput() RuntimeCertificateConfigurationOutput
+	ToRuntimeCertificateConfigurationOutputWithContext(context.Context) RuntimeCertificateConfigurationOutput
+}
+
+// A reference to a private CA certificate. Specify exactly one certificate source.
+type RuntimeCertificateConfigurationArgs struct {
+	S3             RuntimeS3CertificateConfigurationPtrInput             `pulumi:"s3"`
+	SecretsManager RuntimeSecretsManagerCertificateConfigurationPtrInput `pulumi:"secretsManager"`
+}
+
+func (RuntimeCertificateConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeCertificateConfiguration)(nil)).Elem()
+}
+
+func (i RuntimeCertificateConfigurationArgs) ToRuntimeCertificateConfigurationOutput() RuntimeCertificateConfigurationOutput {
+	return i.ToRuntimeCertificateConfigurationOutputWithContext(context.Background())
+}
+
+func (i RuntimeCertificateConfigurationArgs) ToRuntimeCertificateConfigurationOutputWithContext(ctx context.Context) RuntimeCertificateConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeCertificateConfigurationOutput)
+}
+
+// RuntimeCertificateConfigurationArrayInput is an input type that accepts RuntimeCertificateConfigurationArray and RuntimeCertificateConfigurationArrayOutput values.
+// You can construct a concrete instance of `RuntimeCertificateConfigurationArrayInput` via:
+//
+//	RuntimeCertificateConfigurationArray{ RuntimeCertificateConfigurationArgs{...} }
+type RuntimeCertificateConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToRuntimeCertificateConfigurationArrayOutput() RuntimeCertificateConfigurationArrayOutput
+	ToRuntimeCertificateConfigurationArrayOutputWithContext(context.Context) RuntimeCertificateConfigurationArrayOutput
+}
+
+type RuntimeCertificateConfigurationArray []RuntimeCertificateConfigurationInput
+
+func (RuntimeCertificateConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuntimeCertificateConfiguration)(nil)).Elem()
+}
+
+func (i RuntimeCertificateConfigurationArray) ToRuntimeCertificateConfigurationArrayOutput() RuntimeCertificateConfigurationArrayOutput {
+	return i.ToRuntimeCertificateConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i RuntimeCertificateConfigurationArray) ToRuntimeCertificateConfigurationArrayOutputWithContext(ctx context.Context) RuntimeCertificateConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeCertificateConfigurationArrayOutput)
+}
+
+// A reference to a private CA certificate. Specify exactly one certificate source.
+type RuntimeCertificateConfigurationOutput struct{ *pulumi.OutputState }
+
+func (RuntimeCertificateConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeCertificateConfiguration)(nil)).Elem()
+}
+
+func (o RuntimeCertificateConfigurationOutput) ToRuntimeCertificateConfigurationOutput() RuntimeCertificateConfigurationOutput {
+	return o
+}
+
+func (o RuntimeCertificateConfigurationOutput) ToRuntimeCertificateConfigurationOutputWithContext(ctx context.Context) RuntimeCertificateConfigurationOutput {
+	return o
+}
+
+func (o RuntimeCertificateConfigurationOutput) S3() RuntimeS3CertificateConfigurationPtrOutput {
+	return o.ApplyT(func(v RuntimeCertificateConfiguration) *RuntimeS3CertificateConfiguration { return v.S3 }).(RuntimeS3CertificateConfigurationPtrOutput)
+}
+
+func (o RuntimeCertificateConfigurationOutput) SecretsManager() RuntimeSecretsManagerCertificateConfigurationPtrOutput {
+	return o.ApplyT(func(v RuntimeCertificateConfiguration) *RuntimeSecretsManagerCertificateConfiguration {
+		return v.SecretsManager
+	}).(RuntimeSecretsManagerCertificateConfigurationPtrOutput)
+}
+
+type RuntimeCertificateConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (RuntimeCertificateConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuntimeCertificateConfiguration)(nil)).Elem()
+}
+
+func (o RuntimeCertificateConfigurationArrayOutput) ToRuntimeCertificateConfigurationArrayOutput() RuntimeCertificateConfigurationArrayOutput {
+	return o
+}
+
+func (o RuntimeCertificateConfigurationArrayOutput) ToRuntimeCertificateConfigurationArrayOutputWithContext(ctx context.Context) RuntimeCertificateConfigurationArrayOutput {
+	return o
+}
+
+func (o RuntimeCertificateConfigurationArrayOutput) Index(i pulumi.IntInput) RuntimeCertificateConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RuntimeCertificateConfiguration {
+		return vs[0].([]RuntimeCertificateConfiguration)[vs[1].(int)]
+	}).(RuntimeCertificateConfigurationOutput)
 }
 
 // The value or values in the custom claim to match for
@@ -46788,6 +47347,103 @@ func (o RuntimeContainerConfigurationPtrOutput) ContainerUri() pulumi.StringPtrO
 	}).(pulumi.StringPtrOutput)
 }
 
+// CPU configuration for the agent runtime
+type RuntimeCpuConfiguration struct {
+	Architecture RuntimeCpuArchitecture `pulumi:"architecture"`
+}
+
+// RuntimeCpuConfigurationInput is an input type that accepts RuntimeCpuConfigurationArgs and RuntimeCpuConfigurationOutput values.
+// You can construct a concrete instance of `RuntimeCpuConfigurationInput` via:
+//
+//	RuntimeCpuConfigurationArgs{...}
+type RuntimeCpuConfigurationInput interface {
+	pulumi.Input
+
+	ToRuntimeCpuConfigurationOutput() RuntimeCpuConfigurationOutput
+	ToRuntimeCpuConfigurationOutputWithContext(context.Context) RuntimeCpuConfigurationOutput
+}
+
+// CPU configuration for the agent runtime
+type RuntimeCpuConfigurationArgs struct {
+	Architecture RuntimeCpuArchitectureInput `pulumi:"architecture"`
+}
+
+func (RuntimeCpuConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeCpuConfiguration)(nil)).Elem()
+}
+
+func (i RuntimeCpuConfigurationArgs) ToRuntimeCpuConfigurationOutput() RuntimeCpuConfigurationOutput {
+	return i.ToRuntimeCpuConfigurationOutputWithContext(context.Background())
+}
+
+func (i RuntimeCpuConfigurationArgs) ToRuntimeCpuConfigurationOutputWithContext(ctx context.Context) RuntimeCpuConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeCpuConfigurationOutput)
+}
+
+// RuntimeCpuConfigurationArrayInput is an input type that accepts RuntimeCpuConfigurationArray and RuntimeCpuConfigurationArrayOutput values.
+// You can construct a concrete instance of `RuntimeCpuConfigurationArrayInput` via:
+//
+//	RuntimeCpuConfigurationArray{ RuntimeCpuConfigurationArgs{...} }
+type RuntimeCpuConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToRuntimeCpuConfigurationArrayOutput() RuntimeCpuConfigurationArrayOutput
+	ToRuntimeCpuConfigurationArrayOutputWithContext(context.Context) RuntimeCpuConfigurationArrayOutput
+}
+
+type RuntimeCpuConfigurationArray []RuntimeCpuConfigurationInput
+
+func (RuntimeCpuConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuntimeCpuConfiguration)(nil)).Elem()
+}
+
+func (i RuntimeCpuConfigurationArray) ToRuntimeCpuConfigurationArrayOutput() RuntimeCpuConfigurationArrayOutput {
+	return i.ToRuntimeCpuConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i RuntimeCpuConfigurationArray) ToRuntimeCpuConfigurationArrayOutputWithContext(ctx context.Context) RuntimeCpuConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeCpuConfigurationArrayOutput)
+}
+
+// CPU configuration for the agent runtime
+type RuntimeCpuConfigurationOutput struct{ *pulumi.OutputState }
+
+func (RuntimeCpuConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeCpuConfiguration)(nil)).Elem()
+}
+
+func (o RuntimeCpuConfigurationOutput) ToRuntimeCpuConfigurationOutput() RuntimeCpuConfigurationOutput {
+	return o
+}
+
+func (o RuntimeCpuConfigurationOutput) ToRuntimeCpuConfigurationOutputWithContext(ctx context.Context) RuntimeCpuConfigurationOutput {
+	return o
+}
+
+func (o RuntimeCpuConfigurationOutput) Architecture() RuntimeCpuArchitectureOutput {
+	return o.ApplyT(func(v RuntimeCpuConfiguration) RuntimeCpuArchitecture { return v.Architecture }).(RuntimeCpuArchitectureOutput)
+}
+
+type RuntimeCpuConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (RuntimeCpuConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuntimeCpuConfiguration)(nil)).Elem()
+}
+
+func (o RuntimeCpuConfigurationArrayOutput) ToRuntimeCpuConfigurationArrayOutput() RuntimeCpuConfigurationArrayOutput {
+	return o
+}
+
+func (o RuntimeCpuConfigurationArrayOutput) ToRuntimeCpuConfigurationArrayOutputWithContext(ctx context.Context) RuntimeCpuConfigurationArrayOutput {
+	return o
+}
+
+func (o RuntimeCpuConfigurationArrayOutput) Index(i pulumi.IntInput) RuntimeCpuConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RuntimeCpuConfiguration {
+		return vs[0].([]RuntimeCpuConfiguration)[vs[1].(int)]
+	}).(RuntimeCpuConfigurationOutput)
+}
+
 // Required custom claim
 type RuntimeCustomClaimValidationType struct {
 	AuthorizingClaimMatchValue RuntimeAuthorizingClaimMatchValueType `pulumi:"authorizingClaimMatchValue"`
@@ -46909,6 +47565,7 @@ type RuntimeCustomJwtAuthorizerConfiguration struct {
 	AllowedClients               []string                             `pulumi:"allowedClients"`
 	AllowedScopes                []string                             `pulumi:"allowedScopes"`
 	AllowedWorkloadConfiguration *RuntimeAllowedWorkloadConfiguration `pulumi:"allowedWorkloadConfiguration"`
+	CertificateConfigurations    []RuntimeCertificateConfiguration    `pulumi:"certificateConfigurations"`
 	CustomClaims                 []RuntimeCustomClaimValidationType   `pulumi:"customClaims"`
 	// The configuration authorization.
 	DiscoveryUrl             string                           `pulumi:"discoveryUrl"`
@@ -46935,6 +47592,7 @@ type RuntimeCustomJwtAuthorizerConfigurationArgs struct {
 	AllowedClients               pulumi.StringArrayInput                     `pulumi:"allowedClients"`
 	AllowedScopes                pulumi.StringArrayInput                     `pulumi:"allowedScopes"`
 	AllowedWorkloadConfiguration RuntimeAllowedWorkloadConfigurationPtrInput `pulumi:"allowedWorkloadConfiguration"`
+	CertificateConfigurations    RuntimeCertificateConfigurationArrayInput   `pulumi:"certificateConfigurations"`
 	CustomClaims                 RuntimeCustomClaimValidationTypeArrayInput  `pulumi:"customClaims"`
 	// The configuration authorization.
 	DiscoveryUrl             pulumi.StringInput                       `pulumi:"discoveryUrl"`
@@ -47040,6 +47698,12 @@ func (o RuntimeCustomJwtAuthorizerConfigurationOutput) AllowedWorkloadConfigurat
 	}).(RuntimeAllowedWorkloadConfigurationPtrOutput)
 }
 
+func (o RuntimeCustomJwtAuthorizerConfigurationOutput) CertificateConfigurations() RuntimeCertificateConfigurationArrayOutput {
+	return o.ApplyT(func(v RuntimeCustomJwtAuthorizerConfiguration) []RuntimeCertificateConfiguration {
+		return v.CertificateConfigurations
+	}).(RuntimeCertificateConfigurationArrayOutput)
+}
+
 func (o RuntimeCustomJwtAuthorizerConfigurationOutput) CustomClaims() RuntimeCustomClaimValidationTypeArrayOutput {
 	return o.ApplyT(func(v RuntimeCustomJwtAuthorizerConfiguration) []RuntimeCustomClaimValidationType {
 		return v.CustomClaims
@@ -47121,6 +47785,15 @@ func (o RuntimeCustomJwtAuthorizerConfigurationPtrOutput) AllowedWorkloadConfigu
 		}
 		return v.AllowedWorkloadConfiguration
 	}).(RuntimeAllowedWorkloadConfigurationPtrOutput)
+}
+
+func (o RuntimeCustomJwtAuthorizerConfigurationPtrOutput) CertificateConfigurations() RuntimeCertificateConfigurationArrayOutput {
+	return o.ApplyT(func(v *RuntimeCustomJwtAuthorizerConfiguration) []RuntimeCertificateConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.CertificateConfigurations
+	}).(RuntimeCertificateConfigurationArrayOutput)
 }
 
 func (o RuntimeCustomJwtAuthorizerConfigurationPtrOutput) CustomClaims() RuntimeCustomClaimValidationTypeArrayOutput {
@@ -48258,6 +48931,142 @@ func (o RuntimeLifecycleHookActionPtrOutput) HttpPost() RuntimeHttpPostLifecycle
 	}).(RuntimeHttpPostLifecycleHookActionPtrOutput)
 }
 
+// Linux-specific operating system configuration
+type RuntimeLinuxOperatingSystemConfiguration struct {
+	PrivilegeMode *RuntimePrivilegeMode `pulumi:"privilegeMode"`
+}
+
+// RuntimeLinuxOperatingSystemConfigurationInput is an input type that accepts RuntimeLinuxOperatingSystemConfigurationArgs and RuntimeLinuxOperatingSystemConfigurationOutput values.
+// You can construct a concrete instance of `RuntimeLinuxOperatingSystemConfigurationInput` via:
+//
+//	RuntimeLinuxOperatingSystemConfigurationArgs{...}
+type RuntimeLinuxOperatingSystemConfigurationInput interface {
+	pulumi.Input
+
+	ToRuntimeLinuxOperatingSystemConfigurationOutput() RuntimeLinuxOperatingSystemConfigurationOutput
+	ToRuntimeLinuxOperatingSystemConfigurationOutputWithContext(context.Context) RuntimeLinuxOperatingSystemConfigurationOutput
+}
+
+// Linux-specific operating system configuration
+type RuntimeLinuxOperatingSystemConfigurationArgs struct {
+	PrivilegeMode RuntimePrivilegeModePtrInput `pulumi:"privilegeMode"`
+}
+
+func (RuntimeLinuxOperatingSystemConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeLinuxOperatingSystemConfiguration)(nil)).Elem()
+}
+
+func (i RuntimeLinuxOperatingSystemConfigurationArgs) ToRuntimeLinuxOperatingSystemConfigurationOutput() RuntimeLinuxOperatingSystemConfigurationOutput {
+	return i.ToRuntimeLinuxOperatingSystemConfigurationOutputWithContext(context.Background())
+}
+
+func (i RuntimeLinuxOperatingSystemConfigurationArgs) ToRuntimeLinuxOperatingSystemConfigurationOutputWithContext(ctx context.Context) RuntimeLinuxOperatingSystemConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeLinuxOperatingSystemConfigurationOutput)
+}
+
+func (i RuntimeLinuxOperatingSystemConfigurationArgs) ToRuntimeLinuxOperatingSystemConfigurationPtrOutput() RuntimeLinuxOperatingSystemConfigurationPtrOutput {
+	return i.ToRuntimeLinuxOperatingSystemConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i RuntimeLinuxOperatingSystemConfigurationArgs) ToRuntimeLinuxOperatingSystemConfigurationPtrOutputWithContext(ctx context.Context) RuntimeLinuxOperatingSystemConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeLinuxOperatingSystemConfigurationOutput).ToRuntimeLinuxOperatingSystemConfigurationPtrOutputWithContext(ctx)
+}
+
+// RuntimeLinuxOperatingSystemConfigurationPtrInput is an input type that accepts RuntimeLinuxOperatingSystemConfigurationArgs, RuntimeLinuxOperatingSystemConfigurationPtr and RuntimeLinuxOperatingSystemConfigurationPtrOutput values.
+// You can construct a concrete instance of `RuntimeLinuxOperatingSystemConfigurationPtrInput` via:
+//
+//	        RuntimeLinuxOperatingSystemConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuntimeLinuxOperatingSystemConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToRuntimeLinuxOperatingSystemConfigurationPtrOutput() RuntimeLinuxOperatingSystemConfigurationPtrOutput
+	ToRuntimeLinuxOperatingSystemConfigurationPtrOutputWithContext(context.Context) RuntimeLinuxOperatingSystemConfigurationPtrOutput
+}
+
+type runtimeLinuxOperatingSystemConfigurationPtrType RuntimeLinuxOperatingSystemConfigurationArgs
+
+func RuntimeLinuxOperatingSystemConfigurationPtr(v *RuntimeLinuxOperatingSystemConfigurationArgs) RuntimeLinuxOperatingSystemConfigurationPtrInput {
+	return (*runtimeLinuxOperatingSystemConfigurationPtrType)(v)
+}
+
+func (*runtimeLinuxOperatingSystemConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuntimeLinuxOperatingSystemConfiguration)(nil)).Elem()
+}
+
+func (i *runtimeLinuxOperatingSystemConfigurationPtrType) ToRuntimeLinuxOperatingSystemConfigurationPtrOutput() RuntimeLinuxOperatingSystemConfigurationPtrOutput {
+	return i.ToRuntimeLinuxOperatingSystemConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *runtimeLinuxOperatingSystemConfigurationPtrType) ToRuntimeLinuxOperatingSystemConfigurationPtrOutputWithContext(ctx context.Context) RuntimeLinuxOperatingSystemConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeLinuxOperatingSystemConfigurationPtrOutput)
+}
+
+// Linux-specific operating system configuration
+type RuntimeLinuxOperatingSystemConfigurationOutput struct{ *pulumi.OutputState }
+
+func (RuntimeLinuxOperatingSystemConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeLinuxOperatingSystemConfiguration)(nil)).Elem()
+}
+
+func (o RuntimeLinuxOperatingSystemConfigurationOutput) ToRuntimeLinuxOperatingSystemConfigurationOutput() RuntimeLinuxOperatingSystemConfigurationOutput {
+	return o
+}
+
+func (o RuntimeLinuxOperatingSystemConfigurationOutput) ToRuntimeLinuxOperatingSystemConfigurationOutputWithContext(ctx context.Context) RuntimeLinuxOperatingSystemConfigurationOutput {
+	return o
+}
+
+func (o RuntimeLinuxOperatingSystemConfigurationOutput) ToRuntimeLinuxOperatingSystemConfigurationPtrOutput() RuntimeLinuxOperatingSystemConfigurationPtrOutput {
+	return o.ToRuntimeLinuxOperatingSystemConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o RuntimeLinuxOperatingSystemConfigurationOutput) ToRuntimeLinuxOperatingSystemConfigurationPtrOutputWithContext(ctx context.Context) RuntimeLinuxOperatingSystemConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuntimeLinuxOperatingSystemConfiguration) *RuntimeLinuxOperatingSystemConfiguration {
+		return &v
+	}).(RuntimeLinuxOperatingSystemConfigurationPtrOutput)
+}
+
+func (o RuntimeLinuxOperatingSystemConfigurationOutput) PrivilegeMode() RuntimePrivilegeModePtrOutput {
+	return o.ApplyT(func(v RuntimeLinuxOperatingSystemConfiguration) *RuntimePrivilegeMode { return v.PrivilegeMode }).(RuntimePrivilegeModePtrOutput)
+}
+
+type RuntimeLinuxOperatingSystemConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (RuntimeLinuxOperatingSystemConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuntimeLinuxOperatingSystemConfiguration)(nil)).Elem()
+}
+
+func (o RuntimeLinuxOperatingSystemConfigurationPtrOutput) ToRuntimeLinuxOperatingSystemConfigurationPtrOutput() RuntimeLinuxOperatingSystemConfigurationPtrOutput {
+	return o
+}
+
+func (o RuntimeLinuxOperatingSystemConfigurationPtrOutput) ToRuntimeLinuxOperatingSystemConfigurationPtrOutputWithContext(ctx context.Context) RuntimeLinuxOperatingSystemConfigurationPtrOutput {
+	return o
+}
+
+func (o RuntimeLinuxOperatingSystemConfigurationPtrOutput) Elem() RuntimeLinuxOperatingSystemConfigurationOutput {
+	return o.ApplyT(func(v *RuntimeLinuxOperatingSystemConfiguration) RuntimeLinuxOperatingSystemConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret RuntimeLinuxOperatingSystemConfiguration
+		return ret
+	}).(RuntimeLinuxOperatingSystemConfigurationOutput)
+}
+
+func (o RuntimeLinuxOperatingSystemConfigurationPtrOutput) PrivilegeMode() RuntimePrivilegeModePtrOutput {
+	return o.ApplyT(func(v *RuntimeLinuxOperatingSystemConfiguration) *RuntimePrivilegeMode {
+		if v == nil {
+			return nil
+		}
+		return v.PrivilegeMode
+	}).(RuntimePrivilegeModePtrOutput)
+}
+
 // Managed VPC resource configuration
 type RuntimeManagedVpcResource struct {
 	// The IP address type for the endpoint
@@ -48645,6 +49454,142 @@ func (o RuntimeNetworkConfigurationPtrOutput) NetworkModeConfig() RuntimeVpcConf
 		}
 		return v.NetworkModeConfig
 	}).(RuntimeVpcConfigPtrOutput)
+}
+
+// Operating system configuration for the agent runtime
+type RuntimeOperatingSystemConfiguration struct {
+	Linux *RuntimeLinuxOperatingSystemConfiguration `pulumi:"linux"`
+}
+
+// RuntimeOperatingSystemConfigurationInput is an input type that accepts RuntimeOperatingSystemConfigurationArgs and RuntimeOperatingSystemConfigurationOutput values.
+// You can construct a concrete instance of `RuntimeOperatingSystemConfigurationInput` via:
+//
+//	RuntimeOperatingSystemConfigurationArgs{...}
+type RuntimeOperatingSystemConfigurationInput interface {
+	pulumi.Input
+
+	ToRuntimeOperatingSystemConfigurationOutput() RuntimeOperatingSystemConfigurationOutput
+	ToRuntimeOperatingSystemConfigurationOutputWithContext(context.Context) RuntimeOperatingSystemConfigurationOutput
+}
+
+// Operating system configuration for the agent runtime
+type RuntimeOperatingSystemConfigurationArgs struct {
+	Linux RuntimeLinuxOperatingSystemConfigurationPtrInput `pulumi:"linux"`
+}
+
+func (RuntimeOperatingSystemConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeOperatingSystemConfiguration)(nil)).Elem()
+}
+
+func (i RuntimeOperatingSystemConfigurationArgs) ToRuntimeOperatingSystemConfigurationOutput() RuntimeOperatingSystemConfigurationOutput {
+	return i.ToRuntimeOperatingSystemConfigurationOutputWithContext(context.Background())
+}
+
+func (i RuntimeOperatingSystemConfigurationArgs) ToRuntimeOperatingSystemConfigurationOutputWithContext(ctx context.Context) RuntimeOperatingSystemConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeOperatingSystemConfigurationOutput)
+}
+
+func (i RuntimeOperatingSystemConfigurationArgs) ToRuntimeOperatingSystemConfigurationPtrOutput() RuntimeOperatingSystemConfigurationPtrOutput {
+	return i.ToRuntimeOperatingSystemConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i RuntimeOperatingSystemConfigurationArgs) ToRuntimeOperatingSystemConfigurationPtrOutputWithContext(ctx context.Context) RuntimeOperatingSystemConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeOperatingSystemConfigurationOutput).ToRuntimeOperatingSystemConfigurationPtrOutputWithContext(ctx)
+}
+
+// RuntimeOperatingSystemConfigurationPtrInput is an input type that accepts RuntimeOperatingSystemConfigurationArgs, RuntimeOperatingSystemConfigurationPtr and RuntimeOperatingSystemConfigurationPtrOutput values.
+// You can construct a concrete instance of `RuntimeOperatingSystemConfigurationPtrInput` via:
+//
+//	        RuntimeOperatingSystemConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuntimeOperatingSystemConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToRuntimeOperatingSystemConfigurationPtrOutput() RuntimeOperatingSystemConfigurationPtrOutput
+	ToRuntimeOperatingSystemConfigurationPtrOutputWithContext(context.Context) RuntimeOperatingSystemConfigurationPtrOutput
+}
+
+type runtimeOperatingSystemConfigurationPtrType RuntimeOperatingSystemConfigurationArgs
+
+func RuntimeOperatingSystemConfigurationPtr(v *RuntimeOperatingSystemConfigurationArgs) RuntimeOperatingSystemConfigurationPtrInput {
+	return (*runtimeOperatingSystemConfigurationPtrType)(v)
+}
+
+func (*runtimeOperatingSystemConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuntimeOperatingSystemConfiguration)(nil)).Elem()
+}
+
+func (i *runtimeOperatingSystemConfigurationPtrType) ToRuntimeOperatingSystemConfigurationPtrOutput() RuntimeOperatingSystemConfigurationPtrOutput {
+	return i.ToRuntimeOperatingSystemConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *runtimeOperatingSystemConfigurationPtrType) ToRuntimeOperatingSystemConfigurationPtrOutputWithContext(ctx context.Context) RuntimeOperatingSystemConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeOperatingSystemConfigurationPtrOutput)
+}
+
+// Operating system configuration for the agent runtime
+type RuntimeOperatingSystemConfigurationOutput struct{ *pulumi.OutputState }
+
+func (RuntimeOperatingSystemConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeOperatingSystemConfiguration)(nil)).Elem()
+}
+
+func (o RuntimeOperatingSystemConfigurationOutput) ToRuntimeOperatingSystemConfigurationOutput() RuntimeOperatingSystemConfigurationOutput {
+	return o
+}
+
+func (o RuntimeOperatingSystemConfigurationOutput) ToRuntimeOperatingSystemConfigurationOutputWithContext(ctx context.Context) RuntimeOperatingSystemConfigurationOutput {
+	return o
+}
+
+func (o RuntimeOperatingSystemConfigurationOutput) ToRuntimeOperatingSystemConfigurationPtrOutput() RuntimeOperatingSystemConfigurationPtrOutput {
+	return o.ToRuntimeOperatingSystemConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o RuntimeOperatingSystemConfigurationOutput) ToRuntimeOperatingSystemConfigurationPtrOutputWithContext(ctx context.Context) RuntimeOperatingSystemConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuntimeOperatingSystemConfiguration) *RuntimeOperatingSystemConfiguration {
+		return &v
+	}).(RuntimeOperatingSystemConfigurationPtrOutput)
+}
+
+func (o RuntimeOperatingSystemConfigurationOutput) Linux() RuntimeLinuxOperatingSystemConfigurationPtrOutput {
+	return o.ApplyT(func(v RuntimeOperatingSystemConfiguration) *RuntimeLinuxOperatingSystemConfiguration { return v.Linux }).(RuntimeLinuxOperatingSystemConfigurationPtrOutput)
+}
+
+type RuntimeOperatingSystemConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (RuntimeOperatingSystemConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuntimeOperatingSystemConfiguration)(nil)).Elem()
+}
+
+func (o RuntimeOperatingSystemConfigurationPtrOutput) ToRuntimeOperatingSystemConfigurationPtrOutput() RuntimeOperatingSystemConfigurationPtrOutput {
+	return o
+}
+
+func (o RuntimeOperatingSystemConfigurationPtrOutput) ToRuntimeOperatingSystemConfigurationPtrOutputWithContext(ctx context.Context) RuntimeOperatingSystemConfigurationPtrOutput {
+	return o
+}
+
+func (o RuntimeOperatingSystemConfigurationPtrOutput) Elem() RuntimeOperatingSystemConfigurationOutput {
+	return o.ApplyT(func(v *RuntimeOperatingSystemConfiguration) RuntimeOperatingSystemConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret RuntimeOperatingSystemConfiguration
+		return ret
+	}).(RuntimeOperatingSystemConfigurationOutput)
+}
+
+func (o RuntimeOperatingSystemConfigurationPtrOutput) Linux() RuntimeLinuxOperatingSystemConfigurationPtrOutput {
+	return o.ApplyT(func(v *RuntimeOperatingSystemConfiguration) *RuntimeLinuxOperatingSystemConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.Linux
+	}).(RuntimeLinuxOperatingSystemConfigurationPtrOutput)
 }
 
 // Private endpoint configuration. Exactly one of SelfManagedLatticeResource or ManagedVpcResource must be specified.
@@ -49352,6 +50297,165 @@ func (o RuntimeS3BucketMountConfigurationPtrOutput) S3BucketRegion() pulumi.Stri
 	}).(pulumi.StringPtrOutput)
 }
 
+// A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+type RuntimeS3CertificateConfiguration struct {
+	// The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+	BucketOwnerAccountId *string `pulumi:"bucketOwnerAccountId"`
+	// The URI of the Amazon S3 object that contains the PEM-encoded certificate
+	Uri string `pulumi:"uri"`
+}
+
+// RuntimeS3CertificateConfigurationInput is an input type that accepts RuntimeS3CertificateConfigurationArgs and RuntimeS3CertificateConfigurationOutput values.
+// You can construct a concrete instance of `RuntimeS3CertificateConfigurationInput` via:
+//
+//	RuntimeS3CertificateConfigurationArgs{...}
+type RuntimeS3CertificateConfigurationInput interface {
+	pulumi.Input
+
+	ToRuntimeS3CertificateConfigurationOutput() RuntimeS3CertificateConfigurationOutput
+	ToRuntimeS3CertificateConfigurationOutputWithContext(context.Context) RuntimeS3CertificateConfigurationOutput
+}
+
+// A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+type RuntimeS3CertificateConfigurationArgs struct {
+	// The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+	BucketOwnerAccountId pulumi.StringPtrInput `pulumi:"bucketOwnerAccountId"`
+	// The URI of the Amazon S3 object that contains the PEM-encoded certificate
+	Uri pulumi.StringInput `pulumi:"uri"`
+}
+
+func (RuntimeS3CertificateConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeS3CertificateConfiguration)(nil)).Elem()
+}
+
+func (i RuntimeS3CertificateConfigurationArgs) ToRuntimeS3CertificateConfigurationOutput() RuntimeS3CertificateConfigurationOutput {
+	return i.ToRuntimeS3CertificateConfigurationOutputWithContext(context.Background())
+}
+
+func (i RuntimeS3CertificateConfigurationArgs) ToRuntimeS3CertificateConfigurationOutputWithContext(ctx context.Context) RuntimeS3CertificateConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeS3CertificateConfigurationOutput)
+}
+
+func (i RuntimeS3CertificateConfigurationArgs) ToRuntimeS3CertificateConfigurationPtrOutput() RuntimeS3CertificateConfigurationPtrOutput {
+	return i.ToRuntimeS3CertificateConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i RuntimeS3CertificateConfigurationArgs) ToRuntimeS3CertificateConfigurationPtrOutputWithContext(ctx context.Context) RuntimeS3CertificateConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeS3CertificateConfigurationOutput).ToRuntimeS3CertificateConfigurationPtrOutputWithContext(ctx)
+}
+
+// RuntimeS3CertificateConfigurationPtrInput is an input type that accepts RuntimeS3CertificateConfigurationArgs, RuntimeS3CertificateConfigurationPtr and RuntimeS3CertificateConfigurationPtrOutput values.
+// You can construct a concrete instance of `RuntimeS3CertificateConfigurationPtrInput` via:
+//
+//	        RuntimeS3CertificateConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuntimeS3CertificateConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToRuntimeS3CertificateConfigurationPtrOutput() RuntimeS3CertificateConfigurationPtrOutput
+	ToRuntimeS3CertificateConfigurationPtrOutputWithContext(context.Context) RuntimeS3CertificateConfigurationPtrOutput
+}
+
+type runtimeS3CertificateConfigurationPtrType RuntimeS3CertificateConfigurationArgs
+
+func RuntimeS3CertificateConfigurationPtr(v *RuntimeS3CertificateConfigurationArgs) RuntimeS3CertificateConfigurationPtrInput {
+	return (*runtimeS3CertificateConfigurationPtrType)(v)
+}
+
+func (*runtimeS3CertificateConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuntimeS3CertificateConfiguration)(nil)).Elem()
+}
+
+func (i *runtimeS3CertificateConfigurationPtrType) ToRuntimeS3CertificateConfigurationPtrOutput() RuntimeS3CertificateConfigurationPtrOutput {
+	return i.ToRuntimeS3CertificateConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *runtimeS3CertificateConfigurationPtrType) ToRuntimeS3CertificateConfigurationPtrOutputWithContext(ctx context.Context) RuntimeS3CertificateConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeS3CertificateConfigurationPtrOutput)
+}
+
+// A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+type RuntimeS3CertificateConfigurationOutput struct{ *pulumi.OutputState }
+
+func (RuntimeS3CertificateConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeS3CertificateConfiguration)(nil)).Elem()
+}
+
+func (o RuntimeS3CertificateConfigurationOutput) ToRuntimeS3CertificateConfigurationOutput() RuntimeS3CertificateConfigurationOutput {
+	return o
+}
+
+func (o RuntimeS3CertificateConfigurationOutput) ToRuntimeS3CertificateConfigurationOutputWithContext(ctx context.Context) RuntimeS3CertificateConfigurationOutput {
+	return o
+}
+
+func (o RuntimeS3CertificateConfigurationOutput) ToRuntimeS3CertificateConfigurationPtrOutput() RuntimeS3CertificateConfigurationPtrOutput {
+	return o.ToRuntimeS3CertificateConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o RuntimeS3CertificateConfigurationOutput) ToRuntimeS3CertificateConfigurationPtrOutputWithContext(ctx context.Context) RuntimeS3CertificateConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuntimeS3CertificateConfiguration) *RuntimeS3CertificateConfiguration {
+		return &v
+	}).(RuntimeS3CertificateConfigurationPtrOutput)
+}
+
+// The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+func (o RuntimeS3CertificateConfigurationOutput) BucketOwnerAccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RuntimeS3CertificateConfiguration) *string { return v.BucketOwnerAccountId }).(pulumi.StringPtrOutput)
+}
+
+// The URI of the Amazon S3 object that contains the PEM-encoded certificate
+func (o RuntimeS3CertificateConfigurationOutput) Uri() pulumi.StringOutput {
+	return o.ApplyT(func(v RuntimeS3CertificateConfiguration) string { return v.Uri }).(pulumi.StringOutput)
+}
+
+type RuntimeS3CertificateConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (RuntimeS3CertificateConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuntimeS3CertificateConfiguration)(nil)).Elem()
+}
+
+func (o RuntimeS3CertificateConfigurationPtrOutput) ToRuntimeS3CertificateConfigurationPtrOutput() RuntimeS3CertificateConfigurationPtrOutput {
+	return o
+}
+
+func (o RuntimeS3CertificateConfigurationPtrOutput) ToRuntimeS3CertificateConfigurationPtrOutputWithContext(ctx context.Context) RuntimeS3CertificateConfigurationPtrOutput {
+	return o
+}
+
+func (o RuntimeS3CertificateConfigurationPtrOutput) Elem() RuntimeS3CertificateConfigurationOutput {
+	return o.ApplyT(func(v *RuntimeS3CertificateConfiguration) RuntimeS3CertificateConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret RuntimeS3CertificateConfiguration
+		return ret
+	}).(RuntimeS3CertificateConfigurationOutput)
+}
+
+// The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+func (o RuntimeS3CertificateConfigurationPtrOutput) BucketOwnerAccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuntimeS3CertificateConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.BucketOwnerAccountId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The URI of the Amazon S3 object that contains the PEM-encoded certificate
+func (o RuntimeS3CertificateConfigurationPtrOutput) Uri() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuntimeS3CertificateConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Uri
+	}).(pulumi.StringPtrOutput)
+}
+
 // Configuration for S3 Files access point filesystem
 type RuntimeS3FilesAccessPointConfiguration struct {
 	AccessPointArn string `pulumi:"accessPointArn"`
@@ -49678,6 +50782,146 @@ func (o RuntimeS3LocationPtrOutput) VersionId() pulumi.StringPtrOutput {
 			return nil
 		}
 		return v.VersionId
+	}).(pulumi.StringPtrOutput)
+}
+
+// A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+type RuntimeSecretsManagerCertificateConfiguration struct {
+	// The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+	SecretArn string `pulumi:"secretArn"`
+}
+
+// RuntimeSecretsManagerCertificateConfigurationInput is an input type that accepts RuntimeSecretsManagerCertificateConfigurationArgs and RuntimeSecretsManagerCertificateConfigurationOutput values.
+// You can construct a concrete instance of `RuntimeSecretsManagerCertificateConfigurationInput` via:
+//
+//	RuntimeSecretsManagerCertificateConfigurationArgs{...}
+type RuntimeSecretsManagerCertificateConfigurationInput interface {
+	pulumi.Input
+
+	ToRuntimeSecretsManagerCertificateConfigurationOutput() RuntimeSecretsManagerCertificateConfigurationOutput
+	ToRuntimeSecretsManagerCertificateConfigurationOutputWithContext(context.Context) RuntimeSecretsManagerCertificateConfigurationOutput
+}
+
+// A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+type RuntimeSecretsManagerCertificateConfigurationArgs struct {
+	// The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+	SecretArn pulumi.StringInput `pulumi:"secretArn"`
+}
+
+func (RuntimeSecretsManagerCertificateConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeSecretsManagerCertificateConfiguration)(nil)).Elem()
+}
+
+func (i RuntimeSecretsManagerCertificateConfigurationArgs) ToRuntimeSecretsManagerCertificateConfigurationOutput() RuntimeSecretsManagerCertificateConfigurationOutput {
+	return i.ToRuntimeSecretsManagerCertificateConfigurationOutputWithContext(context.Background())
+}
+
+func (i RuntimeSecretsManagerCertificateConfigurationArgs) ToRuntimeSecretsManagerCertificateConfigurationOutputWithContext(ctx context.Context) RuntimeSecretsManagerCertificateConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeSecretsManagerCertificateConfigurationOutput)
+}
+
+func (i RuntimeSecretsManagerCertificateConfigurationArgs) ToRuntimeSecretsManagerCertificateConfigurationPtrOutput() RuntimeSecretsManagerCertificateConfigurationPtrOutput {
+	return i.ToRuntimeSecretsManagerCertificateConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i RuntimeSecretsManagerCertificateConfigurationArgs) ToRuntimeSecretsManagerCertificateConfigurationPtrOutputWithContext(ctx context.Context) RuntimeSecretsManagerCertificateConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeSecretsManagerCertificateConfigurationOutput).ToRuntimeSecretsManagerCertificateConfigurationPtrOutputWithContext(ctx)
+}
+
+// RuntimeSecretsManagerCertificateConfigurationPtrInput is an input type that accepts RuntimeSecretsManagerCertificateConfigurationArgs, RuntimeSecretsManagerCertificateConfigurationPtr and RuntimeSecretsManagerCertificateConfigurationPtrOutput values.
+// You can construct a concrete instance of `RuntimeSecretsManagerCertificateConfigurationPtrInput` via:
+//
+//	        RuntimeSecretsManagerCertificateConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuntimeSecretsManagerCertificateConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToRuntimeSecretsManagerCertificateConfigurationPtrOutput() RuntimeSecretsManagerCertificateConfigurationPtrOutput
+	ToRuntimeSecretsManagerCertificateConfigurationPtrOutputWithContext(context.Context) RuntimeSecretsManagerCertificateConfigurationPtrOutput
+}
+
+type runtimeSecretsManagerCertificateConfigurationPtrType RuntimeSecretsManagerCertificateConfigurationArgs
+
+func RuntimeSecretsManagerCertificateConfigurationPtr(v *RuntimeSecretsManagerCertificateConfigurationArgs) RuntimeSecretsManagerCertificateConfigurationPtrInput {
+	return (*runtimeSecretsManagerCertificateConfigurationPtrType)(v)
+}
+
+func (*runtimeSecretsManagerCertificateConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuntimeSecretsManagerCertificateConfiguration)(nil)).Elem()
+}
+
+func (i *runtimeSecretsManagerCertificateConfigurationPtrType) ToRuntimeSecretsManagerCertificateConfigurationPtrOutput() RuntimeSecretsManagerCertificateConfigurationPtrOutput {
+	return i.ToRuntimeSecretsManagerCertificateConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *runtimeSecretsManagerCertificateConfigurationPtrType) ToRuntimeSecretsManagerCertificateConfigurationPtrOutputWithContext(ctx context.Context) RuntimeSecretsManagerCertificateConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuntimeSecretsManagerCertificateConfigurationPtrOutput)
+}
+
+// A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+type RuntimeSecretsManagerCertificateConfigurationOutput struct{ *pulumi.OutputState }
+
+func (RuntimeSecretsManagerCertificateConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeSecretsManagerCertificateConfiguration)(nil)).Elem()
+}
+
+func (o RuntimeSecretsManagerCertificateConfigurationOutput) ToRuntimeSecretsManagerCertificateConfigurationOutput() RuntimeSecretsManagerCertificateConfigurationOutput {
+	return o
+}
+
+func (o RuntimeSecretsManagerCertificateConfigurationOutput) ToRuntimeSecretsManagerCertificateConfigurationOutputWithContext(ctx context.Context) RuntimeSecretsManagerCertificateConfigurationOutput {
+	return o
+}
+
+func (o RuntimeSecretsManagerCertificateConfigurationOutput) ToRuntimeSecretsManagerCertificateConfigurationPtrOutput() RuntimeSecretsManagerCertificateConfigurationPtrOutput {
+	return o.ToRuntimeSecretsManagerCertificateConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o RuntimeSecretsManagerCertificateConfigurationOutput) ToRuntimeSecretsManagerCertificateConfigurationPtrOutputWithContext(ctx context.Context) RuntimeSecretsManagerCertificateConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuntimeSecretsManagerCertificateConfiguration) *RuntimeSecretsManagerCertificateConfiguration {
+		return &v
+	}).(RuntimeSecretsManagerCertificateConfigurationPtrOutput)
+}
+
+// The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+func (o RuntimeSecretsManagerCertificateConfigurationOutput) SecretArn() pulumi.StringOutput {
+	return o.ApplyT(func(v RuntimeSecretsManagerCertificateConfiguration) string { return v.SecretArn }).(pulumi.StringOutput)
+}
+
+type RuntimeSecretsManagerCertificateConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (RuntimeSecretsManagerCertificateConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuntimeSecretsManagerCertificateConfiguration)(nil)).Elem()
+}
+
+func (o RuntimeSecretsManagerCertificateConfigurationPtrOutput) ToRuntimeSecretsManagerCertificateConfigurationPtrOutput() RuntimeSecretsManagerCertificateConfigurationPtrOutput {
+	return o
+}
+
+func (o RuntimeSecretsManagerCertificateConfigurationPtrOutput) ToRuntimeSecretsManagerCertificateConfigurationPtrOutputWithContext(ctx context.Context) RuntimeSecretsManagerCertificateConfigurationPtrOutput {
+	return o
+}
+
+func (o RuntimeSecretsManagerCertificateConfigurationPtrOutput) Elem() RuntimeSecretsManagerCertificateConfigurationOutput {
+	return o.ApplyT(func(v *RuntimeSecretsManagerCertificateConfiguration) RuntimeSecretsManagerCertificateConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret RuntimeSecretsManagerCertificateConfiguration
+		return ret
+	}).(RuntimeSecretsManagerCertificateConfigurationOutput)
+}
+
+// The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+func (o RuntimeSecretsManagerCertificateConfigurationPtrOutput) SecretArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RuntimeSecretsManagerCertificateConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SecretArn
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -50742,6 +51986,13 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyCedarPolicyInput)(nil)).Elem(), PolicyCedarPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyCedarPolicyPtrInput)(nil)).Elem(), PolicyCedarPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyDefinitionInput)(nil)).Elem(), PolicyDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyEngineApiKeyCredentialProviderInput)(nil)).Elem(), PolicyEngineApiKeyCredentialProviderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyEngineApiKeyCredentialProviderPtrInput)(nil)).Elem(), PolicyEngineApiKeyCredentialProviderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyEngineIamCredentialsInput)(nil)).Elem(), PolicyEngineIamCredentialsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyEngineIamCredentialsPtrInput)(nil)).Elem(), PolicyEngineIamCredentialsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyEnginePolicyInformationProviderConfigurationInput)(nil)).Elem(), PolicyEnginePolicyInformationProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyEnginePolicyInformationProviderConfigurationMapInput)(nil)).Elem(), PolicyEnginePolicyInformationProviderConfigurationMap{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PolicyEnginePolicyInformationProviderCredentialProviderInput)(nil)).Elem(), PolicyEnginePolicyInformationProviderCredentialProviderArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyStatementInput)(nil)).Elem(), PolicyStatementArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyStatementPtrInput)(nil)).Elem(), PolicyStatementArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeAgentRuntimeArtifactInput)(nil)).Elem(), RuntimeAgentRuntimeArtifactArgs{})
@@ -50756,6 +52007,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCapacityProviderConfigurationPtrInput)(nil)).Elem(), RuntimeCapacityProviderConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCapacityProviderVolumeConfigurationInput)(nil)).Elem(), RuntimeCapacityProviderVolumeConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCapacityProviderVolumeConfigurationPtrInput)(nil)).Elem(), RuntimeCapacityProviderVolumeConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCertificateConfigurationInput)(nil)).Elem(), RuntimeCertificateConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCertificateConfigurationArrayInput)(nil)).Elem(), RuntimeCertificateConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeClaimMatchValueTypeInput)(nil)).Elem(), RuntimeClaimMatchValueTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCodeInput)(nil)).Elem(), RuntimeCodeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCodePtrInput)(nil)).Elem(), RuntimeCodeArgs{})
@@ -50763,6 +52016,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCodeConfigurationPtrInput)(nil)).Elem(), RuntimeCodeConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeContainerConfigurationInput)(nil)).Elem(), RuntimeContainerConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeContainerConfigurationPtrInput)(nil)).Elem(), RuntimeContainerConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCpuConfigurationInput)(nil)).Elem(), RuntimeCpuConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCpuConfigurationArrayInput)(nil)).Elem(), RuntimeCpuConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCustomClaimValidationTypeInput)(nil)).Elem(), RuntimeCustomClaimValidationTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCustomClaimValidationTypeArrayInput)(nil)).Elem(), RuntimeCustomClaimValidationTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCustomJwtAuthorizerConfigurationInput)(nil)).Elem(), RuntimeCustomJwtAuthorizerConfigurationArgs{})
@@ -50783,10 +52038,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeLifecycleHookPtrInput)(nil)).Elem(), RuntimeLifecycleHookArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeLifecycleHookActionInput)(nil)).Elem(), RuntimeLifecycleHookActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeLifecycleHookActionPtrInput)(nil)).Elem(), RuntimeLifecycleHookActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeLinuxOperatingSystemConfigurationInput)(nil)).Elem(), RuntimeLinuxOperatingSystemConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeLinuxOperatingSystemConfigurationPtrInput)(nil)).Elem(), RuntimeLinuxOperatingSystemConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeManagedVpcResourceInput)(nil)).Elem(), RuntimeManagedVpcResourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeManagedVpcResourcePtrInput)(nil)).Elem(), RuntimeManagedVpcResourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeNetworkConfigurationInput)(nil)).Elem(), RuntimeNetworkConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeNetworkConfigurationPtrInput)(nil)).Elem(), RuntimeNetworkConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeOperatingSystemConfigurationInput)(nil)).Elem(), RuntimeOperatingSystemConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeOperatingSystemConfigurationPtrInput)(nil)).Elem(), RuntimeOperatingSystemConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimePrivateEndpointInput)(nil)).Elem(), RuntimePrivateEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimePrivateEndpointPtrInput)(nil)).Elem(), RuntimePrivateEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimePrivateEndpointOverrideInput)(nil)).Elem(), RuntimePrivateEndpointOverrideArgs{})
@@ -50797,10 +52056,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeResourceConfigurationArrayInput)(nil)).Elem(), RuntimeResourceConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeS3BucketMountConfigurationInput)(nil)).Elem(), RuntimeS3BucketMountConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeS3BucketMountConfigurationPtrInput)(nil)).Elem(), RuntimeS3BucketMountConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeS3CertificateConfigurationInput)(nil)).Elem(), RuntimeS3CertificateConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeS3CertificateConfigurationPtrInput)(nil)).Elem(), RuntimeS3CertificateConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeS3FilesAccessPointConfigurationInput)(nil)).Elem(), RuntimeS3FilesAccessPointConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeS3FilesAccessPointConfigurationPtrInput)(nil)).Elem(), RuntimeS3FilesAccessPointConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeS3LocationInput)(nil)).Elem(), RuntimeS3LocationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeS3LocationPtrInput)(nil)).Elem(), RuntimeS3LocationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeSecretsManagerCertificateConfigurationInput)(nil)).Elem(), RuntimeSecretsManagerCertificateConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeSecretsManagerCertificateConfigurationPtrInput)(nil)).Elem(), RuntimeSecretsManagerCertificateConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeSelfManagedLatticeResourceInput)(nil)).Elem(), RuntimeSelfManagedLatticeResourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeSelfManagedLatticeResourcePtrInput)(nil)).Elem(), RuntimeSelfManagedLatticeResourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeSessionStorageConfigurationInput)(nil)).Elem(), RuntimeSessionStorageConfigurationArgs{})
@@ -51444,6 +52707,13 @@ func init() {
 	pulumi.RegisterOutputType(PolicyCedarPolicyPtrOutput{})
 	pulumi.RegisterOutputType(PolicyDefinitionOutput{})
 	pulumi.RegisterOutputType(PolicyDefinitionPtrOutput{})
+	pulumi.RegisterOutputType(PolicyEngineApiKeyCredentialProviderOutput{})
+	pulumi.RegisterOutputType(PolicyEngineApiKeyCredentialProviderPtrOutput{})
+	pulumi.RegisterOutputType(PolicyEngineIamCredentialsOutput{})
+	pulumi.RegisterOutputType(PolicyEngineIamCredentialsPtrOutput{})
+	pulumi.RegisterOutputType(PolicyEnginePolicyInformationProviderConfigurationOutput{})
+	pulumi.RegisterOutputType(PolicyEnginePolicyInformationProviderConfigurationMapOutput{})
+	pulumi.RegisterOutputType(PolicyEnginePolicyInformationProviderCredentialProviderOutput{})
 	pulumi.RegisterOutputType(PolicyStatementOutput{})
 	pulumi.RegisterOutputType(PolicyStatementPtrOutput{})
 	pulumi.RegisterOutputType(RuntimeAgentRuntimeArtifactOutput{})
@@ -51459,6 +52729,8 @@ func init() {
 	pulumi.RegisterOutputType(RuntimeCapacityProviderConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(RuntimeCapacityProviderVolumeConfigurationOutput{})
 	pulumi.RegisterOutputType(RuntimeCapacityProviderVolumeConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(RuntimeCertificateConfigurationOutput{})
+	pulumi.RegisterOutputType(RuntimeCertificateConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(RuntimeClaimMatchValueTypeOutput{})
 	pulumi.RegisterOutputType(RuntimeCodeOutput{})
 	pulumi.RegisterOutputType(RuntimeCodePtrOutput{})
@@ -51466,6 +52738,8 @@ func init() {
 	pulumi.RegisterOutputType(RuntimeCodeConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(RuntimeContainerConfigurationOutput{})
 	pulumi.RegisterOutputType(RuntimeContainerConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(RuntimeCpuConfigurationOutput{})
+	pulumi.RegisterOutputType(RuntimeCpuConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(RuntimeCustomClaimValidationTypeOutput{})
 	pulumi.RegisterOutputType(RuntimeCustomClaimValidationTypeArrayOutput{})
 	pulumi.RegisterOutputType(RuntimeCustomJwtAuthorizerConfigurationOutput{})
@@ -51486,10 +52760,14 @@ func init() {
 	pulumi.RegisterOutputType(RuntimeLifecycleHookPtrOutput{})
 	pulumi.RegisterOutputType(RuntimeLifecycleHookActionOutput{})
 	pulumi.RegisterOutputType(RuntimeLifecycleHookActionPtrOutput{})
+	pulumi.RegisterOutputType(RuntimeLinuxOperatingSystemConfigurationOutput{})
+	pulumi.RegisterOutputType(RuntimeLinuxOperatingSystemConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(RuntimeManagedVpcResourceOutput{})
 	pulumi.RegisterOutputType(RuntimeManagedVpcResourcePtrOutput{})
 	pulumi.RegisterOutputType(RuntimeNetworkConfigurationOutput{})
 	pulumi.RegisterOutputType(RuntimeNetworkConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(RuntimeOperatingSystemConfigurationOutput{})
+	pulumi.RegisterOutputType(RuntimeOperatingSystemConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(RuntimePrivateEndpointOutput{})
 	pulumi.RegisterOutputType(RuntimePrivateEndpointPtrOutput{})
 	pulumi.RegisterOutputType(RuntimePrivateEndpointOverrideOutput{})
@@ -51500,10 +52778,14 @@ func init() {
 	pulumi.RegisterOutputType(RuntimeResourceConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(RuntimeS3BucketMountConfigurationOutput{})
 	pulumi.RegisterOutputType(RuntimeS3BucketMountConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(RuntimeS3CertificateConfigurationOutput{})
+	pulumi.RegisterOutputType(RuntimeS3CertificateConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(RuntimeS3FilesAccessPointConfigurationOutput{})
 	pulumi.RegisterOutputType(RuntimeS3FilesAccessPointConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(RuntimeS3LocationOutput{})
 	pulumi.RegisterOutputType(RuntimeS3LocationPtrOutput{})
+	pulumi.RegisterOutputType(RuntimeSecretsManagerCertificateConfigurationOutput{})
+	pulumi.RegisterOutputType(RuntimeSecretsManagerCertificateConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(RuntimeSelfManagedLatticeResourceOutput{})
 	pulumi.RegisterOutputType(RuntimeSelfManagedLatticeResourcePtrOutput{})
 	pulumi.RegisterOutputType(RuntimeSessionStorageConfigurationOutput{})

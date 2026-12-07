@@ -91,6 +91,7 @@ __all__ = [
     'RouterOutputResourceEndpointEncryptionType',
     'RouterOutputResourceEndpointLifecycle',
     'RouterOutputResourceFabricLatencyMode',
+    'RouterOutputResourceFabricSwitchingMode',
     'RouterOutputResourceFlowTransitEncryptionKeyType',
     'RouterOutputResourceForwardErrorCorrectionState',
     'RouterOutputResourceMaintenanceType',
@@ -864,6 +865,12 @@ class RouterOutputResourceEndpointLifecycle(_builtins.str, Enum):
 class RouterOutputResourceFabricLatencyMode(_builtins.str, Enum):
     BALANCED = "BALANCED"
     LOW_LATENCY = "LOW_LATENCY"
+
+
+@pulumi.type_token("aws-native:mediaconnect:RouterOutputResourceFabricSwitchingMode")
+class RouterOutputResourceFabricSwitchingMode(_builtins.str, Enum):
+    IMMEDIATE = "IMMEDIATE"
+    KEY_FRAME = "KEY_FRAME"
 
 
 @pulumi.type_token("aws-native:mediaconnect:RouterOutputResourceFlowTransitEncryptionKeyType")

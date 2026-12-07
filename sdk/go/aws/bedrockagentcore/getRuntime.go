@@ -73,7 +73,8 @@ type LookupRuntimeResult struct {
 	// The tags for the agent.
 	Tags map[string]string `pulumi:"tags"`
 	// Workload identity details for the agent
-	WorkloadIdentityDetails *RuntimeWorkloadIdentityDetails `pulumi:"workloadIdentityDetails"`
+	WorkloadIdentityDetails     *RuntimeWorkloadIdentityDetails `pulumi:"workloadIdentityDetails"`
+	WorkloadIdentityTemplateArn *string                         `pulumi:"workloadIdentityTemplateArn"`
 }
 
 func LookupRuntimeOutput(ctx *pulumi.Context, args LookupRuntimeOutputArgs, opts ...pulumi.InvokeOption) LookupRuntimeResultOutput {
@@ -219,6 +220,10 @@ func (o LookupRuntimeResultOutput) Tags() pulumi.StringMapOutput {
 // Workload identity details for the agent
 func (o LookupRuntimeResultOutput) WorkloadIdentityDetails() RuntimeWorkloadIdentityDetailsPtrOutput {
 	return o.ApplyT(func(v LookupRuntimeResult) *RuntimeWorkloadIdentityDetails { return v.WorkloadIdentityDetails }).(RuntimeWorkloadIdentityDetailsPtrOutput)
+}
+
+func (o LookupRuntimeResultOutput) WorkloadIdentityTemplateArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupRuntimeResult) *string { return v.WorkloadIdentityTemplateArn }).(pulumi.StringPtrOutput)
 }
 
 func init() {

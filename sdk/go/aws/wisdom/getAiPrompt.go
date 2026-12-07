@@ -60,6 +60,8 @@ type LookupAiPromptResult struct {
 	// - `us.anthropic.claude-3-haiku-20240307-v1:0`
 	ModelId             *string  `pulumi:"modelId"`
 	ModifiedTimeSeconds *float64 `pulumi:"modifiedTimeSeconds"`
+	// The tags used to organize, track, or control access for this resource.
+	Tags map[string]string `pulumi:"tags"`
 	// The configuration of the prompt template for this AI Prompt.
 	TemplateConfiguration *AiPromptAiPromptTemplateConfiguration `pulumi:"templateConfiguration"`
 }
@@ -143,6 +145,11 @@ func (o LookupAiPromptResultOutput) ModelId() pulumi.StringPtrOutput {
 
 func (o LookupAiPromptResultOutput) ModifiedTimeSeconds() pulumi.Float64PtrOutput {
 	return o.ApplyT(func(v LookupAiPromptResult) *float64 { return v.ModifiedTimeSeconds }).(pulumi.Float64PtrOutput)
+}
+
+// The tags used to organize, track, or control access for this resource.
+func (o LookupAiPromptResultOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v LookupAiPromptResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
 // The configuration of the prompt template for this AI Prompt.
