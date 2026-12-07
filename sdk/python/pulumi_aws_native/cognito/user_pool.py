@@ -23,6 +23,7 @@ __all__ = ['UserPoolArgs', 'UserPool']
 class UserPoolArgs:
     def __init__(__self__, *,
                  account_recovery_setting: pulumi.Input[Optional['UserPoolAccountRecoverySettingArgs']] = None,
+                 acr_configuration: pulumi.Input[Optional['UserPoolAcrConfigurationArgs']] = None,
                  admin_create_user_config: pulumi.Input[Optional['UserPoolAdminCreateUserConfigArgs']] = None,
                  alias_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  auto_verified_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -118,6 +119,8 @@ class UserPoolArgs:
         """
         if account_recovery_setting is not None:
             pulumi.set(__self__, "account_recovery_setting", account_recovery_setting)
+        if acr_configuration is not None:
+            pulumi.set(__self__, "acr_configuration", acr_configuration)
         if admin_create_user_config is not None:
             pulumi.set(__self__, "admin_create_user_config", admin_create_user_config)
         if alias_attributes is not None:
@@ -194,6 +197,15 @@ class UserPoolArgs:
     @account_recovery_setting.setter
     def account_recovery_setting(self, value: pulumi.Input[Optional['UserPoolAccountRecoverySettingArgs']]):
         pulumi.set(self, "account_recovery_setting", value)
+
+    @_builtins.property
+    @pulumi.getter(name="acrConfiguration")
+    def acr_configuration(self) -> pulumi.Input[Optional['UserPoolAcrConfigurationArgs']]:
+        return pulumi.get(self, "acr_configuration")
+
+    @acr_configuration.setter
+    def acr_configuration(self, value: pulumi.Input[Optional['UserPoolAcrConfigurationArgs']]):
+        pulumi.set(self, "acr_configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="adminCreateUserConfig")
@@ -599,6 +611,7 @@ class UserPool(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  account_recovery_setting: pulumi.Input[Optional[Union['UserPoolAccountRecoverySettingArgs', 'UserPoolAccountRecoverySettingArgsDict', 'outputs.UserPoolAccountRecoverySetting']]] = None,
+                 acr_configuration: pulumi.Input[Optional[Union['UserPoolAcrConfigurationArgs', 'UserPoolAcrConfigurationArgsDict', 'outputs.UserPoolAcrConfiguration']]] = None,
                  admin_create_user_config: pulumi.Input[Optional[Union['UserPoolAdminCreateUserConfigArgs', 'UserPoolAdminCreateUserConfigArgsDict', 'outputs.UserPoolAdminCreateUserConfig']]] = None,
                  alias_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  auto_verified_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -720,6 +733,7 @@ class UserPool(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  account_recovery_setting: pulumi.Input[Optional[Union['UserPoolAccountRecoverySettingArgs', 'UserPoolAccountRecoverySettingArgsDict', 'outputs.UserPoolAccountRecoverySetting']]] = None,
+                 acr_configuration: pulumi.Input[Optional[Union['UserPoolAcrConfigurationArgs', 'UserPoolAcrConfigurationArgsDict', 'outputs.UserPoolAcrConfiguration']]] = None,
                  admin_create_user_config: pulumi.Input[Optional[Union['UserPoolAdminCreateUserConfigArgs', 'UserPoolAdminCreateUserConfigArgsDict', 'outputs.UserPoolAdminCreateUserConfig']]] = None,
                  alias_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  auto_verified_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -762,6 +776,7 @@ class UserPool(pulumi.CustomResource):
             __props__ = UserPoolArgs.__new__(UserPoolArgs)
 
             __props__.__dict__["account_recovery_setting"] = account_recovery_setting
+            __props__.__dict__["acr_configuration"] = acr_configuration
             __props__.__dict__["admin_create_user_config"] = admin_create_user_config
             __props__.__dict__["alias_attributes"] = alias_attributes
             __props__.__dict__["auto_verified_attributes"] = auto_verified_attributes
@@ -821,6 +836,7 @@ class UserPool(pulumi.CustomResource):
         __props__ = UserPoolArgs.__new__(UserPoolArgs)
 
         __props__.__dict__["account_recovery_setting"] = None
+        __props__.__dict__["acr_configuration"] = None
         __props__.__dict__["admin_create_user_config"] = None
         __props__.__dict__["alias_attributes"] = None
         __props__.__dict__["arn"] = None
@@ -872,6 +888,11 @@ class UserPool(pulumi.CustomResource):
         The available verified method a user can use to recover their password when they call `ForgotPassword` . You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email.
         """
         return pulumi.get(self, "account_recovery_setting")
+
+    @_builtins.property
+    @pulumi.getter(name="acrConfiguration")
+    def acr_configuration(self) -> pulumi.Output[Optional['outputs.UserPoolAcrConfiguration']]:
+        return pulumi.get(self, "acr_configuration")
 
     @_builtins.property
     @pulumi.getter(name="adminCreateUserConfig")

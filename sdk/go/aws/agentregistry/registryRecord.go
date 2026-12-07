@@ -34,6 +34,12 @@ type RegistryRecord struct {
 	DisplayName pulumi.StringPtrOutput `pulumi:"displayName"`
 	// The name of the registry record.
 	Name pulumi.StringOutput `pulumi:"name"`
+	// The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+	QuarantineStatus RegistryRecordQuarantineStatusOutput `pulumi:"quarantineStatus"`
+	// The timestamp when the workload was quarantined.
+	QuarantinedAt pulumi.StringOutput `pulumi:"quarantinedAt"`
+	// The AWS account ID that quarantined the workload.
+	QuarantinedBy pulumi.StringOutput `pulumi:"quarantinedBy"`
 	// The Amazon Resource Name (ARN) of the registry record.
 	RecordArn pulumi.StringOutput `pulumi:"recordArn"`
 	// The unique identifier of the registry record.
@@ -229,6 +235,21 @@ func (o RegistryRecordOutput) DisplayName() pulumi.StringPtrOutput {
 // The name of the registry record.
 func (o RegistryRecordOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *RegistryRecord) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+func (o RegistryRecordOutput) QuarantineStatus() RegistryRecordQuarantineStatusOutput {
+	return o.ApplyT(func(v *RegistryRecord) RegistryRecordQuarantineStatusOutput { return v.QuarantineStatus }).(RegistryRecordQuarantineStatusOutput)
+}
+
+// The timestamp when the workload was quarantined.
+func (o RegistryRecordOutput) QuarantinedAt() pulumi.StringOutput {
+	return o.ApplyT(func(v *RegistryRecord) pulumi.StringOutput { return v.QuarantinedAt }).(pulumi.StringOutput)
+}
+
+// The AWS account ID that quarantined the workload.
+func (o RegistryRecordOutput) QuarantinedBy() pulumi.StringOutput {
+	return o.ApplyT(func(v *RegistryRecord) pulumi.StringOutput { return v.QuarantinedBy }).(pulumi.StringOutput)
 }
 
 // The Amazon Resource Name (ARN) of the registry record.

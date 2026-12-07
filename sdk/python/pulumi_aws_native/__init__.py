@@ -1884,7 +1884,9 @@ _utilities.register(
   "mod": "connectcampaignsv2",
   "fqn": "pulumi_aws_native.connectcampaignsv2",
   "classes": {
-   "aws-native:connectcampaignsv2:Campaign": "Campaign"
+   "aws-native:connectcampaignsv2:Campaign": "Campaign",
+   "aws-native:connectcampaignsv2:InstanceIntegration": "InstanceIntegration",
+   "aws-native:connectcampaignsv2:InstanceOnboarding": "InstanceOnboarding"
   }
  },
  {

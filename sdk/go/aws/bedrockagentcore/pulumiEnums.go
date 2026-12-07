@@ -18316,6 +18316,172 @@ func (in *runtimeClaimMatchOperatorPtr) ToRuntimeClaimMatchOperatorPtrOutputWith
 	return pulumi.ToOutputWithContext(ctx, in).(RuntimeClaimMatchOperatorPtrOutput)
 }
 
+// CPU architecture for the agent runtime
+type RuntimeCpuArchitecture string
+
+const (
+	RuntimeCpuArchitectureArm64 = RuntimeCpuArchitecture("ARM64")
+	RuntimeCpuArchitectureX8664 = RuntimeCpuArchitecture("X86_64")
+)
+
+func (RuntimeCpuArchitecture) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeCpuArchitecture)(nil)).Elem()
+}
+
+func (e RuntimeCpuArchitecture) ToRuntimeCpuArchitectureOutput() RuntimeCpuArchitectureOutput {
+	return pulumi.ToOutput(e).(RuntimeCpuArchitectureOutput)
+}
+
+func (e RuntimeCpuArchitecture) ToRuntimeCpuArchitectureOutputWithContext(ctx context.Context) RuntimeCpuArchitectureOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(RuntimeCpuArchitectureOutput)
+}
+
+func (e RuntimeCpuArchitecture) ToRuntimeCpuArchitecturePtrOutput() RuntimeCpuArchitecturePtrOutput {
+	return e.ToRuntimeCpuArchitecturePtrOutputWithContext(context.Background())
+}
+
+func (e RuntimeCpuArchitecture) ToRuntimeCpuArchitecturePtrOutputWithContext(ctx context.Context) RuntimeCpuArchitecturePtrOutput {
+	return RuntimeCpuArchitecture(e).ToRuntimeCpuArchitectureOutputWithContext(ctx).ToRuntimeCpuArchitecturePtrOutputWithContext(ctx)
+}
+
+func (e RuntimeCpuArchitecture) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RuntimeCpuArchitecture) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RuntimeCpuArchitecture) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e RuntimeCpuArchitecture) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type RuntimeCpuArchitectureOutput struct{ *pulumi.OutputState }
+
+func (RuntimeCpuArchitectureOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimeCpuArchitecture)(nil)).Elem()
+}
+
+func (o RuntimeCpuArchitectureOutput) ToRuntimeCpuArchitectureOutput() RuntimeCpuArchitectureOutput {
+	return o
+}
+
+func (o RuntimeCpuArchitectureOutput) ToRuntimeCpuArchitectureOutputWithContext(ctx context.Context) RuntimeCpuArchitectureOutput {
+	return o
+}
+
+func (o RuntimeCpuArchitectureOutput) ToRuntimeCpuArchitecturePtrOutput() RuntimeCpuArchitecturePtrOutput {
+	return o.ToRuntimeCpuArchitecturePtrOutputWithContext(context.Background())
+}
+
+func (o RuntimeCpuArchitectureOutput) ToRuntimeCpuArchitecturePtrOutputWithContext(ctx context.Context) RuntimeCpuArchitecturePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuntimeCpuArchitecture) *RuntimeCpuArchitecture {
+		return &v
+	}).(RuntimeCpuArchitecturePtrOutput)
+}
+
+func (o RuntimeCpuArchitectureOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o RuntimeCpuArchitectureOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RuntimeCpuArchitecture) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o RuntimeCpuArchitectureOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RuntimeCpuArchitectureOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RuntimeCpuArchitecture) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type RuntimeCpuArchitecturePtrOutput struct{ *pulumi.OutputState }
+
+func (RuntimeCpuArchitecturePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuntimeCpuArchitecture)(nil)).Elem()
+}
+
+func (o RuntimeCpuArchitecturePtrOutput) ToRuntimeCpuArchitecturePtrOutput() RuntimeCpuArchitecturePtrOutput {
+	return o
+}
+
+func (o RuntimeCpuArchitecturePtrOutput) ToRuntimeCpuArchitecturePtrOutputWithContext(ctx context.Context) RuntimeCpuArchitecturePtrOutput {
+	return o
+}
+
+func (o RuntimeCpuArchitecturePtrOutput) Elem() RuntimeCpuArchitectureOutput {
+	return o.ApplyT(func(v *RuntimeCpuArchitecture) RuntimeCpuArchitecture {
+		if v != nil {
+			return *v
+		}
+		var ret RuntimeCpuArchitecture
+		return ret
+	}).(RuntimeCpuArchitectureOutput)
+}
+
+func (o RuntimeCpuArchitecturePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RuntimeCpuArchitecturePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RuntimeCpuArchitecture) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// RuntimeCpuArchitectureInput is an input type that accepts values of the RuntimeCpuArchitecture enum
+// A concrete instance of `RuntimeCpuArchitectureInput` can be one of the following:
+//
+//	RuntimeCpuArchitectureArm64
+//	RuntimeCpuArchitectureX8664
+type RuntimeCpuArchitectureInput interface {
+	pulumi.Input
+
+	ToRuntimeCpuArchitectureOutput() RuntimeCpuArchitectureOutput
+	ToRuntimeCpuArchitectureOutputWithContext(context.Context) RuntimeCpuArchitectureOutput
+}
+
+var runtimeCpuArchitecturePtrType = reflect.TypeOf((**RuntimeCpuArchitecture)(nil)).Elem()
+
+type RuntimeCpuArchitecturePtrInput interface {
+	pulumi.Input
+
+	ToRuntimeCpuArchitecturePtrOutput() RuntimeCpuArchitecturePtrOutput
+	ToRuntimeCpuArchitecturePtrOutputWithContext(context.Context) RuntimeCpuArchitecturePtrOutput
+}
+
+type runtimeCpuArchitecturePtr string
+
+func RuntimeCpuArchitecturePtr(v string) RuntimeCpuArchitecturePtrInput {
+	return (*runtimeCpuArchitecturePtr)(&v)
+}
+
+func (*runtimeCpuArchitecturePtr) ElementType() reflect.Type {
+	return runtimeCpuArchitecturePtrType
+}
+
+func (in *runtimeCpuArchitecturePtr) ToRuntimeCpuArchitecturePtrOutput() RuntimeCpuArchitecturePtrOutput {
+	return pulumi.ToOutput(in).(RuntimeCpuArchitecturePtrOutput)
+}
+
+func (in *runtimeCpuArchitecturePtr) ToRuntimeCpuArchitecturePtrOutputWithContext(ctx context.Context) RuntimeCpuArchitecturePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(RuntimeCpuArchitecturePtrOutput)
+}
+
 type RuntimeEndpointAgentRuntimeEndpointStatus string
 
 const (
@@ -18909,6 +19075,172 @@ func (in *runtimeNetworkModePtr) ToRuntimeNetworkModePtrOutputWithContext(ctx co
 	return pulumi.ToOutputWithContext(ctx, in).(RuntimeNetworkModePtrOutput)
 }
 
+// The privilege mode for the operating system
+type RuntimePrivilegeMode string
+
+const (
+	RuntimePrivilegeModeStandard   = RuntimePrivilegeMode("STANDARD")
+	RuntimePrivilegeModePrivileged = RuntimePrivilegeMode("PRIVILEGED")
+)
+
+func (RuntimePrivilegeMode) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimePrivilegeMode)(nil)).Elem()
+}
+
+func (e RuntimePrivilegeMode) ToRuntimePrivilegeModeOutput() RuntimePrivilegeModeOutput {
+	return pulumi.ToOutput(e).(RuntimePrivilegeModeOutput)
+}
+
+func (e RuntimePrivilegeMode) ToRuntimePrivilegeModeOutputWithContext(ctx context.Context) RuntimePrivilegeModeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(RuntimePrivilegeModeOutput)
+}
+
+func (e RuntimePrivilegeMode) ToRuntimePrivilegeModePtrOutput() RuntimePrivilegeModePtrOutput {
+	return e.ToRuntimePrivilegeModePtrOutputWithContext(context.Background())
+}
+
+func (e RuntimePrivilegeMode) ToRuntimePrivilegeModePtrOutputWithContext(ctx context.Context) RuntimePrivilegeModePtrOutput {
+	return RuntimePrivilegeMode(e).ToRuntimePrivilegeModeOutputWithContext(ctx).ToRuntimePrivilegeModePtrOutputWithContext(ctx)
+}
+
+func (e RuntimePrivilegeMode) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RuntimePrivilegeMode) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RuntimePrivilegeMode) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e RuntimePrivilegeMode) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type RuntimePrivilegeModeOutput struct{ *pulumi.OutputState }
+
+func (RuntimePrivilegeModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuntimePrivilegeMode)(nil)).Elem()
+}
+
+func (o RuntimePrivilegeModeOutput) ToRuntimePrivilegeModeOutput() RuntimePrivilegeModeOutput {
+	return o
+}
+
+func (o RuntimePrivilegeModeOutput) ToRuntimePrivilegeModeOutputWithContext(ctx context.Context) RuntimePrivilegeModeOutput {
+	return o
+}
+
+func (o RuntimePrivilegeModeOutput) ToRuntimePrivilegeModePtrOutput() RuntimePrivilegeModePtrOutput {
+	return o.ToRuntimePrivilegeModePtrOutputWithContext(context.Background())
+}
+
+func (o RuntimePrivilegeModeOutput) ToRuntimePrivilegeModePtrOutputWithContext(ctx context.Context) RuntimePrivilegeModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuntimePrivilegeMode) *RuntimePrivilegeMode {
+		return &v
+	}).(RuntimePrivilegeModePtrOutput)
+}
+
+func (o RuntimePrivilegeModeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o RuntimePrivilegeModeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RuntimePrivilegeMode) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o RuntimePrivilegeModeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RuntimePrivilegeModeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RuntimePrivilegeMode) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type RuntimePrivilegeModePtrOutput struct{ *pulumi.OutputState }
+
+func (RuntimePrivilegeModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuntimePrivilegeMode)(nil)).Elem()
+}
+
+func (o RuntimePrivilegeModePtrOutput) ToRuntimePrivilegeModePtrOutput() RuntimePrivilegeModePtrOutput {
+	return o
+}
+
+func (o RuntimePrivilegeModePtrOutput) ToRuntimePrivilegeModePtrOutputWithContext(ctx context.Context) RuntimePrivilegeModePtrOutput {
+	return o
+}
+
+func (o RuntimePrivilegeModePtrOutput) Elem() RuntimePrivilegeModeOutput {
+	return o.ApplyT(func(v *RuntimePrivilegeMode) RuntimePrivilegeMode {
+		if v != nil {
+			return *v
+		}
+		var ret RuntimePrivilegeMode
+		return ret
+	}).(RuntimePrivilegeModeOutput)
+}
+
+func (o RuntimePrivilegeModePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RuntimePrivilegeModePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RuntimePrivilegeMode) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// RuntimePrivilegeModeInput is an input type that accepts values of the RuntimePrivilegeMode enum
+// A concrete instance of `RuntimePrivilegeModeInput` can be one of the following:
+//
+//	RuntimePrivilegeModeStandard
+//	RuntimePrivilegeModePrivileged
+type RuntimePrivilegeModeInput interface {
+	pulumi.Input
+
+	ToRuntimePrivilegeModeOutput() RuntimePrivilegeModeOutput
+	ToRuntimePrivilegeModeOutputWithContext(context.Context) RuntimePrivilegeModeOutput
+}
+
+var runtimePrivilegeModePtrType = reflect.TypeOf((**RuntimePrivilegeMode)(nil)).Elem()
+
+type RuntimePrivilegeModePtrInput interface {
+	pulumi.Input
+
+	ToRuntimePrivilegeModePtrOutput() RuntimePrivilegeModePtrOutput
+	ToRuntimePrivilegeModePtrOutputWithContext(context.Context) RuntimePrivilegeModePtrOutput
+}
+
+type runtimePrivilegeModePtr string
+
+func RuntimePrivilegeModePtr(v string) RuntimePrivilegeModePtrInput {
+	return (*runtimePrivilegeModePtr)(&v)
+}
+
+func (*runtimePrivilegeModePtr) ElementType() reflect.Type {
+	return runtimePrivilegeModePtrType
+}
+
+func (in *runtimePrivilegeModePtr) ToRuntimePrivilegeModePtrOutput() RuntimePrivilegeModePtrOutput {
+	return pulumi.ToOutput(in).(RuntimePrivilegeModePtrOutput)
+}
+
+func (in *runtimePrivilegeModePtr) ToRuntimePrivilegeModePtrOutputWithContext(ctx context.Context) RuntimePrivilegeModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(RuntimePrivilegeModePtrOutput)
+}
+
 type RuntimeProtocolConfiguration string
 
 const (
@@ -19270,12 +19602,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeAgentManagedRuntimeTypePtrInput)(nil)).Elem(), RuntimeAgentManagedRuntimeType("PYTHON_3_10"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeClaimMatchOperatorInput)(nil)).Elem(), RuntimeClaimMatchOperator("EQUALS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeClaimMatchOperatorPtrInput)(nil)).Elem(), RuntimeClaimMatchOperator("EQUALS"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCpuArchitectureInput)(nil)).Elem(), RuntimeCpuArchitecture("ARM64"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeCpuArchitecturePtrInput)(nil)).Elem(), RuntimeCpuArchitecture("ARM64"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeInboundTokenClaimValueTypeInput)(nil)).Elem(), RuntimeInboundTokenClaimValueType("STRING"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeInboundTokenClaimValueTypePtrInput)(nil)).Elem(), RuntimeInboundTokenClaimValueType("STRING"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeManagedVpcResourceEndpointIpAddressTypeInput)(nil)).Elem(), RuntimeManagedVpcResourceEndpointIpAddressType("IPV4"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeManagedVpcResourceEndpointIpAddressTypePtrInput)(nil)).Elem(), RuntimeManagedVpcResourceEndpointIpAddressType("IPV4"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeNetworkModeInput)(nil)).Elem(), RuntimeNetworkMode("PUBLIC"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeNetworkModePtrInput)(nil)).Elem(), RuntimeNetworkMode("PUBLIC"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimePrivilegeModeInput)(nil)).Elem(), RuntimePrivilegeMode("STANDARD"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RuntimePrivilegeModePtrInput)(nil)).Elem(), RuntimePrivilegeMode("STANDARD"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeProtocolConfigurationInput)(nil)).Elem(), RuntimeProtocolConfiguration("MCP"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RuntimeProtocolConfigurationPtrInput)(nil)).Elem(), RuntimeProtocolConfiguration("MCP"))
 	pulumi.RegisterOutputType(ApiKeyCredentialProviderApiKeySecretSourceOutput{})
@@ -19521,6 +19857,8 @@ func init() {
 	pulumi.RegisterOutputType(RuntimeAgentStatusPtrOutput{})
 	pulumi.RegisterOutputType(RuntimeClaimMatchOperatorOutput{})
 	pulumi.RegisterOutputType(RuntimeClaimMatchOperatorPtrOutput{})
+	pulumi.RegisterOutputType(RuntimeCpuArchitectureOutput{})
+	pulumi.RegisterOutputType(RuntimeCpuArchitecturePtrOutput{})
 	pulumi.RegisterOutputType(RuntimeEndpointAgentRuntimeEndpointStatusOutput{})
 	pulumi.RegisterOutputType(RuntimeEndpointAgentRuntimeEndpointStatusPtrOutput{})
 	pulumi.RegisterOutputType(RuntimeInboundTokenClaimValueTypeOutput{})
@@ -19529,6 +19867,8 @@ func init() {
 	pulumi.RegisterOutputType(RuntimeManagedVpcResourceEndpointIpAddressTypePtrOutput{})
 	pulumi.RegisterOutputType(RuntimeNetworkModeOutput{})
 	pulumi.RegisterOutputType(RuntimeNetworkModePtrOutput{})
+	pulumi.RegisterOutputType(RuntimePrivilegeModeOutput{})
+	pulumi.RegisterOutputType(RuntimePrivilegeModePtrOutput{})
 	pulumi.RegisterOutputType(RuntimeProtocolConfigurationOutput{})
 	pulumi.RegisterOutputType(RuntimeProtocolConfigurationPtrOutput{})
 }

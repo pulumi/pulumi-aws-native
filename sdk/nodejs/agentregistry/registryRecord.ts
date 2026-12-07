@@ -79,6 +79,18 @@ export class RegistryRecord extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
+     * The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+     */
+    declare public /*out*/ readonly quarantineStatus: pulumi.Output<enums.agentregistry.RegistryRecordQuarantineStatus>;
+    /**
+     * The timestamp when the workload was quarantined.
+     */
+    declare public /*out*/ readonly quarantinedAt: pulumi.Output<string>;
+    /**
+     * The AWS account ID that quarantined the workload.
+     */
+    declare public /*out*/ readonly quarantinedBy: pulumi.Output<string>;
+    /**
      * The Amazon Resource Name (ARN) of the registry record.
      */
     declare public /*out*/ readonly recordArn: pulumi.Output<string>;
@@ -142,6 +154,9 @@ export class RegistryRecord extends pulumi.CustomResource {
             resourceInputs["artifact"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["createdBy"] = undefined /*out*/;
+            resourceInputs["quarantineStatus"] = undefined /*out*/;
+            resourceInputs["quarantinedAt"] = undefined /*out*/;
+            resourceInputs["quarantinedBy"] = undefined /*out*/;
             resourceInputs["recordArn"] = undefined /*out*/;
             resourceInputs["recordId"] = undefined /*out*/;
             resourceInputs["registryArn"] = undefined /*out*/;
@@ -157,6 +172,9 @@ export class RegistryRecord extends pulumi.CustomResource {
             resourceInputs["descriptors"] = undefined /*out*/;
             resourceInputs["displayName"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
+            resourceInputs["quarantineStatus"] = undefined /*out*/;
+            resourceInputs["quarantinedAt"] = undefined /*out*/;
+            resourceInputs["quarantinedBy"] = undefined /*out*/;
             resourceInputs["recordArn"] = undefined /*out*/;
             resourceInputs["recordId"] = undefined /*out*/;
             resourceInputs["recordType"] = undefined /*out*/;

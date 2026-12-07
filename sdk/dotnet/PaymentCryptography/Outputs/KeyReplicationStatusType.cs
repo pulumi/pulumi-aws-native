@@ -13,13 +13,7 @@ namespace Pulumi.AwsNative.PaymentCryptography.Outputs
     [OutputType]
     public sealed class KeyReplicationStatusType
     {
-        /// <summary>
-        /// The ARN of the AWS KMS key that protects the replica in this region.
-        /// </summary>
         public readonly string? KmsEncryptionKeyArn;
-        /// <summary>
-        /// The AWS KMS key requested for this region, when replication failed before its ARN was known.
-        /// </summary>
         public readonly string? KmsEncryptionKeyId;
         /// <summary>
         /// The current status of key replication in this AWS Region .

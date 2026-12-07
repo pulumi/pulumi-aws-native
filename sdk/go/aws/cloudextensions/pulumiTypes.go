@@ -540,7 +540,7 @@ func (o InheritedPropertiesPtrOutput) InterfaceDefaults() InheritedPropertiesInt
 // The interface defaults inherited from the profile.
 type InheritedPropertiesInterfaceDefaultsProperties struct {
 	// The defaults for HTTP interfaces.
-	Http *InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties `pulumi:"http"`
+	Http *ProfileEntryInheritedHttp `pulumi:"http"`
 }
 
 // The interface defaults inherited from the profile.
@@ -559,10 +559,8 @@ func (o InheritedPropertiesInterfaceDefaultsPropertiesOutput) ToInheritedPropert
 }
 
 // The defaults for HTTP interfaces.
-func (o InheritedPropertiesInterfaceDefaultsPropertiesOutput) Http() InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput {
-	return o.ApplyT(func(v InheritedPropertiesInterfaceDefaultsProperties) *InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties {
-		return v.Http
-	}).(InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput)
+func (o InheritedPropertiesInterfaceDefaultsPropertiesOutput) Http() ProfileEntryInheritedHttpPtrOutput {
+	return o.ApplyT(func(v InheritedPropertiesInterfaceDefaultsProperties) *ProfileEntryInheritedHttp { return v.Http }).(ProfileEntryInheritedHttpPtrOutput)
 }
 
 type InheritedPropertiesInterfaceDefaultsPropertiesPtrOutput struct{ *pulumi.OutputState }
@@ -590,75 +588,13 @@ func (o InheritedPropertiesInterfaceDefaultsPropertiesPtrOutput) Elem() Inherite
 }
 
 // The defaults for HTTP interfaces.
-func (o InheritedPropertiesInterfaceDefaultsPropertiesPtrOutput) Http() InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput {
-	return o.ApplyT(func(v *InheritedPropertiesInterfaceDefaultsProperties) *InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties {
+func (o InheritedPropertiesInterfaceDefaultsPropertiesPtrOutput) Http() ProfileEntryInheritedHttpPtrOutput {
+	return o.ApplyT(func(v *InheritedPropertiesInterfaceDefaultsProperties) *ProfileEntryInheritedHttp {
 		if v == nil {
 			return nil
 		}
 		return v.Http
-	}).(InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput)
-}
-
-// The defaults for HTTP interfaces.
-type InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties struct {
-	// The authentication inherited for HTTP interfaces.
-	Authentication *ProfileEntryInheritedAuthentication `pulumi:"authentication"`
-}
-
-// The defaults for HTTP interfaces.
-type InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesOutput struct{ *pulumi.OutputState }
-
-func (InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties)(nil)).Elem()
-}
-
-func (o InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesOutput) ToInheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesOutput() InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesOutput {
-	return o
-}
-
-func (o InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesOutput) ToInheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesOutputWithContext(ctx context.Context) InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesOutput {
-	return o
-}
-
-// The authentication inherited for HTTP interfaces.
-func (o InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesOutput) Authentication() ProfileEntryInheritedAuthenticationPtrOutput {
-	return o.ApplyT(func(v InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties) *ProfileEntryInheritedAuthentication {
-		return v.Authentication
-	}).(ProfileEntryInheritedAuthenticationPtrOutput)
-}
-
-type InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput struct{ *pulumi.OutputState }
-
-func (InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties)(nil)).Elem()
-}
-
-func (o InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput) ToInheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput() InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput {
-	return o
-}
-
-func (o InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput) ToInheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutputWithContext(ctx context.Context) InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput {
-	return o
-}
-
-func (o InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput) Elem() InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesOutput {
-	return o.ApplyT(func(v *InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties) InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties {
-		if v != nil {
-			return *v
-		}
-		var ret InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties
-		return ret
-	}).(InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesOutput)
-}
-
-// The authentication inherited for HTTP interfaces.
-func (o InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput) Authentication() ProfileEntryInheritedAuthenticationPtrOutput {
-	return o.ApplyT(func(v *InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties) *ProfileEntryInheritedAuthentication {
-		if v == nil {
-			return nil
-		}
-		return v.Authentication
-	}).(ProfileEntryInheritedAuthenticationPtrOutput)
+	}).(ProfileEntryInheritedHttpPtrOutput)
 }
 
 // Controls how clients identify themselves when interacting with an extension interface. Exactly one member is set.
@@ -1997,7 +1933,7 @@ func (o ProfileEntryCapabilityDefinitionFilesystemPropertiesPtrOutput) Paths() p
 // The authentication an entry inherits. Exactly one member is set.
 type ProfileEntryInheritedAuthentication struct {
 	// Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
-	ExtensionKey *ProfileEntryInheritedAuthenticationExtensionKeyProperties `pulumi:"extensionKey"`
+	ExtensionKey *ProfileEntryInheritedExtensionKey `pulumi:"extensionKey"`
 	// Whether clients may interact with the extension interface without authenticating.
 	None *bool `pulumi:"none"`
 	// Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
@@ -2020,10 +1956,8 @@ func (o ProfileEntryInheritedAuthenticationOutput) ToProfileEntryInheritedAuthen
 }
 
 // Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
-func (o ProfileEntryInheritedAuthenticationOutput) ExtensionKey() ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput {
-	return o.ApplyT(func(v ProfileEntryInheritedAuthentication) *ProfileEntryInheritedAuthenticationExtensionKeyProperties {
-		return v.ExtensionKey
-	}).(ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput)
+func (o ProfileEntryInheritedAuthenticationOutput) ExtensionKey() ProfileEntryInheritedExtensionKeyPtrOutput {
+	return o.ApplyT(func(v ProfileEntryInheritedAuthentication) *ProfileEntryInheritedExtensionKey { return v.ExtensionKey }).(ProfileEntryInheritedExtensionKeyPtrOutput)
 }
 
 // Whether clients may interact with the extension interface without authenticating.
@@ -2061,13 +1995,13 @@ func (o ProfileEntryInheritedAuthenticationPtrOutput) Elem() ProfileEntryInherit
 }
 
 // Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
-func (o ProfileEntryInheritedAuthenticationPtrOutput) ExtensionKey() ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput {
-	return o.ApplyT(func(v *ProfileEntryInheritedAuthentication) *ProfileEntryInheritedAuthenticationExtensionKeyProperties {
+func (o ProfileEntryInheritedAuthenticationPtrOutput) ExtensionKey() ProfileEntryInheritedExtensionKeyPtrOutput {
+	return o.ApplyT(func(v *ProfileEntryInheritedAuthentication) *ProfileEntryInheritedExtensionKey {
 		if v == nil {
 			return nil
 		}
 		return v.ExtensionKey
-	}).(ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput)
+	}).(ProfileEntryInheritedExtensionKeyPtrOutput)
 }
 
 // Whether clients may interact with the extension interface without authenticating.
@@ -2091,63 +2025,123 @@ func (o ProfileEntryInheritedAuthenticationPtrOutput) RuntimeCredentials() pulum
 }
 
 // Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
-type ProfileEntryInheritedAuthenticationExtensionKeyProperties struct {
+type ProfileEntryInheritedExtensionKey struct {
 	// The service-generated access key id.
 	AccessKeyId *string `pulumi:"accessKeyId"`
 }
 
 // Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
-type ProfileEntryInheritedAuthenticationExtensionKeyPropertiesOutput struct{ *pulumi.OutputState }
+type ProfileEntryInheritedExtensionKeyOutput struct{ *pulumi.OutputState }
 
-func (ProfileEntryInheritedAuthenticationExtensionKeyPropertiesOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ProfileEntryInheritedAuthenticationExtensionKeyProperties)(nil)).Elem()
+func (ProfileEntryInheritedExtensionKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProfileEntryInheritedExtensionKey)(nil)).Elem()
 }
 
-func (o ProfileEntryInheritedAuthenticationExtensionKeyPropertiesOutput) ToProfileEntryInheritedAuthenticationExtensionKeyPropertiesOutput() ProfileEntryInheritedAuthenticationExtensionKeyPropertiesOutput {
+func (o ProfileEntryInheritedExtensionKeyOutput) ToProfileEntryInheritedExtensionKeyOutput() ProfileEntryInheritedExtensionKeyOutput {
 	return o
 }
 
-func (o ProfileEntryInheritedAuthenticationExtensionKeyPropertiesOutput) ToProfileEntryInheritedAuthenticationExtensionKeyPropertiesOutputWithContext(ctx context.Context) ProfileEntryInheritedAuthenticationExtensionKeyPropertiesOutput {
+func (o ProfileEntryInheritedExtensionKeyOutput) ToProfileEntryInheritedExtensionKeyOutputWithContext(ctx context.Context) ProfileEntryInheritedExtensionKeyOutput {
 	return o
 }
 
 // The service-generated access key id.
-func (o ProfileEntryInheritedAuthenticationExtensionKeyPropertiesOutput) AccessKeyId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ProfileEntryInheritedAuthenticationExtensionKeyProperties) *string { return v.AccessKeyId }).(pulumi.StringPtrOutput)
+func (o ProfileEntryInheritedExtensionKeyOutput) AccessKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProfileEntryInheritedExtensionKey) *string { return v.AccessKeyId }).(pulumi.StringPtrOutput)
 }
 
-type ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput struct{ *pulumi.OutputState }
+type ProfileEntryInheritedExtensionKeyPtrOutput struct{ *pulumi.OutputState }
 
-func (ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ProfileEntryInheritedAuthenticationExtensionKeyProperties)(nil)).Elem()
+func (ProfileEntryInheritedExtensionKeyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProfileEntryInheritedExtensionKey)(nil)).Elem()
 }
 
-func (o ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput) ToProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput() ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput {
+func (o ProfileEntryInheritedExtensionKeyPtrOutput) ToProfileEntryInheritedExtensionKeyPtrOutput() ProfileEntryInheritedExtensionKeyPtrOutput {
 	return o
 }
 
-func (o ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput) ToProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutputWithContext(ctx context.Context) ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput {
+func (o ProfileEntryInheritedExtensionKeyPtrOutput) ToProfileEntryInheritedExtensionKeyPtrOutputWithContext(ctx context.Context) ProfileEntryInheritedExtensionKeyPtrOutput {
 	return o
 }
 
-func (o ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput) Elem() ProfileEntryInheritedAuthenticationExtensionKeyPropertiesOutput {
-	return o.ApplyT(func(v *ProfileEntryInheritedAuthenticationExtensionKeyProperties) ProfileEntryInheritedAuthenticationExtensionKeyProperties {
+func (o ProfileEntryInheritedExtensionKeyPtrOutput) Elem() ProfileEntryInheritedExtensionKeyOutput {
+	return o.ApplyT(func(v *ProfileEntryInheritedExtensionKey) ProfileEntryInheritedExtensionKey {
 		if v != nil {
 			return *v
 		}
-		var ret ProfileEntryInheritedAuthenticationExtensionKeyProperties
+		var ret ProfileEntryInheritedExtensionKey
 		return ret
-	}).(ProfileEntryInheritedAuthenticationExtensionKeyPropertiesOutput)
+	}).(ProfileEntryInheritedExtensionKeyOutput)
 }
 
 // The service-generated access key id.
-func (o ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput) AccessKeyId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ProfileEntryInheritedAuthenticationExtensionKeyProperties) *string {
+func (o ProfileEntryInheritedExtensionKeyPtrOutput) AccessKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProfileEntryInheritedExtensionKey) *string {
 		if v == nil {
 			return nil
 		}
 		return v.AccessKeyId
 	}).(pulumi.StringPtrOutput)
+}
+
+// The defaults for HTTP interfaces.
+type ProfileEntryInheritedHttp struct {
+	// The authentication inherited for HTTP interfaces.
+	Authentication *ProfileEntryInheritedAuthentication `pulumi:"authentication"`
+}
+
+// The defaults for HTTP interfaces.
+type ProfileEntryInheritedHttpOutput struct{ *pulumi.OutputState }
+
+func (ProfileEntryInheritedHttpOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProfileEntryInheritedHttp)(nil)).Elem()
+}
+
+func (o ProfileEntryInheritedHttpOutput) ToProfileEntryInheritedHttpOutput() ProfileEntryInheritedHttpOutput {
+	return o
+}
+
+func (o ProfileEntryInheritedHttpOutput) ToProfileEntryInheritedHttpOutputWithContext(ctx context.Context) ProfileEntryInheritedHttpOutput {
+	return o
+}
+
+// The authentication inherited for HTTP interfaces.
+func (o ProfileEntryInheritedHttpOutput) Authentication() ProfileEntryInheritedAuthenticationPtrOutput {
+	return o.ApplyT(func(v ProfileEntryInheritedHttp) *ProfileEntryInheritedAuthentication { return v.Authentication }).(ProfileEntryInheritedAuthenticationPtrOutput)
+}
+
+type ProfileEntryInheritedHttpPtrOutput struct{ *pulumi.OutputState }
+
+func (ProfileEntryInheritedHttpPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProfileEntryInheritedHttp)(nil)).Elem()
+}
+
+func (o ProfileEntryInheritedHttpPtrOutput) ToProfileEntryInheritedHttpPtrOutput() ProfileEntryInheritedHttpPtrOutput {
+	return o
+}
+
+func (o ProfileEntryInheritedHttpPtrOutput) ToProfileEntryInheritedHttpPtrOutputWithContext(ctx context.Context) ProfileEntryInheritedHttpPtrOutput {
+	return o
+}
+
+func (o ProfileEntryInheritedHttpPtrOutput) Elem() ProfileEntryInheritedHttpOutput {
+	return o.ApplyT(func(v *ProfileEntryInheritedHttp) ProfileEntryInheritedHttp {
+		if v != nil {
+			return *v
+		}
+		var ret ProfileEntryInheritedHttp
+		return ret
+	}).(ProfileEntryInheritedHttpOutput)
+}
+
+// The authentication inherited for HTTP interfaces.
+func (o ProfileEntryInheritedHttpPtrOutput) Authentication() ProfileEntryInheritedAuthenticationPtrOutput {
+	return o.ApplyT(func(v *ProfileEntryInheritedHttp) *ProfileEntryInheritedAuthentication {
+		if v == nil {
+			return nil
+		}
+		return v.Authentication
+	}).(ProfileEntryInheritedAuthenticationPtrOutput)
 }
 
 // Options for one interface the extension declares.
@@ -2534,8 +2528,6 @@ func init() {
 	pulumi.RegisterOutputType(InheritedPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(InheritedPropertiesInterfaceDefaultsPropertiesOutput{})
 	pulumi.RegisterOutputType(InheritedPropertiesInterfaceDefaultsPropertiesPtrOutput{})
-	pulumi.RegisterOutputType(InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesOutput{})
-	pulumi.RegisterOutputType(InheritedPropertiesInterfaceDefaultsPropertiesHttpPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(ProfileAuthenticationOutput{})
 	pulumi.RegisterOutputType(ProfileAuthenticationPtrOutput{})
 	pulumi.RegisterOutputType(ProfileAuthenticationExtensionKeyPropertiesOutput{})
@@ -2558,8 +2550,10 @@ func init() {
 	pulumi.RegisterOutputType(ProfileEntryCapabilityDefinitionFilesystemPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(ProfileEntryInheritedAuthenticationOutput{})
 	pulumi.RegisterOutputType(ProfileEntryInheritedAuthenticationPtrOutput{})
-	pulumi.RegisterOutputType(ProfileEntryInheritedAuthenticationExtensionKeyPropertiesOutput{})
-	pulumi.RegisterOutputType(ProfileEntryInheritedAuthenticationExtensionKeyPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(ProfileEntryInheritedExtensionKeyOutput{})
+	pulumi.RegisterOutputType(ProfileEntryInheritedExtensionKeyPtrOutput{})
+	pulumi.RegisterOutputType(ProfileEntryInheritedHttpOutput{})
+	pulumi.RegisterOutputType(ProfileEntryInheritedHttpPtrOutput{})
 	pulumi.RegisterOutputType(ProfileEntryInterfaceOutput{})
 	pulumi.RegisterOutputType(ProfileEntryInterfaceArrayOutput{})
 	pulumi.RegisterOutputType(ProfileEntryInterfaceHttpPropertiesOutput{})

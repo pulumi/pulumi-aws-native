@@ -19,7 +19,7 @@ namespace Pulumi.AwsNative.CloudExtensions.Outputs
         /// <summary>
         /// Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
         /// </summary>
-        public readonly Outputs.ProfileEntryInheritedAuthenticationExtensionKeyProperties? ExtensionKey;
+        public readonly Outputs.ProfileEntryInheritedExtensionKey? ExtensionKey;
         /// <summary>
         /// Whether clients may interact with the extension interface without authenticating.
         /// </summary>
@@ -31,7 +31,7 @@ namespace Pulumi.AwsNative.CloudExtensions.Outputs
 
         [OutputConstructor]
         private ProfileEntryInheritedAuthentication(
-            Outputs.ProfileEntryInheritedAuthenticationExtensionKeyProperties? extensionKey,
+            Outputs.ProfileEntryInheritedExtensionKey? extensionKey,
 
             bool? none,
 

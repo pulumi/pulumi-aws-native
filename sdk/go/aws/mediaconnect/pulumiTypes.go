@@ -23203,7 +23203,9 @@ func (o RouterOutputResourceEndpointEncryptionSecretConfigurationPtrOutput) Secr
 
 // The fabric configuration settings for the router output.
 type RouterOutputResourceFabricConfiguration struct {
-	RecoveryLatencyMode RouterOutputResourceFabricLatencyMode `pulumi:"recoveryLatencyMode"`
+	RecoveryLatencyMode    RouterOutputResourceFabricLatencyMode    `pulumi:"recoveryLatencyMode"`
+	SwitchingConfiguration interface{}                              `pulumi:"switchingConfiguration"`
+	SwitchingMode          *RouterOutputResourceFabricSwitchingMode `pulumi:"switchingMode"`
 }
 
 // RouterOutputResourceFabricConfigurationInput is an input type that accepts RouterOutputResourceFabricConfigurationArgs and RouterOutputResourceFabricConfigurationOutput values.
@@ -23219,7 +23221,9 @@ type RouterOutputResourceFabricConfigurationInput interface {
 
 // The fabric configuration settings for the router output.
 type RouterOutputResourceFabricConfigurationArgs struct {
-	RecoveryLatencyMode RouterOutputResourceFabricLatencyModeInput `pulumi:"recoveryLatencyMode"`
+	RecoveryLatencyMode    RouterOutputResourceFabricLatencyModeInput      `pulumi:"recoveryLatencyMode"`
+	SwitchingConfiguration pulumi.Input                                    `pulumi:"switchingConfiguration"`
+	SwitchingMode          RouterOutputResourceFabricSwitchingModePtrInput `pulumi:"switchingMode"`
 }
 
 func (RouterOutputResourceFabricConfigurationArgs) ElementType() reflect.Type {
@@ -23306,6 +23310,16 @@ func (o RouterOutputResourceFabricConfigurationOutput) RecoveryLatencyMode() Rou
 	}).(RouterOutputResourceFabricLatencyModeOutput)
 }
 
+func (o RouterOutputResourceFabricConfigurationOutput) SwitchingConfiguration() pulumi.AnyOutput {
+	return o.ApplyT(func(v RouterOutputResourceFabricConfiguration) interface{} { return v.SwitchingConfiguration }).(pulumi.AnyOutput)
+}
+
+func (o RouterOutputResourceFabricConfigurationOutput) SwitchingMode() RouterOutputResourceFabricSwitchingModePtrOutput {
+	return o.ApplyT(func(v RouterOutputResourceFabricConfiguration) *RouterOutputResourceFabricSwitchingMode {
+		return v.SwitchingMode
+	}).(RouterOutputResourceFabricSwitchingModePtrOutput)
+}
+
 type RouterOutputResourceFabricConfigurationPtrOutput struct{ *pulumi.OutputState }
 
 func (RouterOutputResourceFabricConfigurationPtrOutput) ElementType() reflect.Type {
@@ -23337,6 +23351,300 @@ func (o RouterOutputResourceFabricConfigurationPtrOutput) RecoveryLatencyMode() 
 		}
 		return &v.RecoveryLatencyMode
 	}).(RouterOutputResourceFabricLatencyModePtrOutput)
+}
+
+func (o RouterOutputResourceFabricConfigurationPtrOutput) SwitchingConfiguration() pulumi.AnyOutput {
+	return o.ApplyT(func(v *RouterOutputResourceFabricConfiguration) interface{} {
+		if v == nil {
+			return nil
+		}
+		return v.SwitchingConfiguration
+	}).(pulumi.AnyOutput)
+}
+
+func (o RouterOutputResourceFabricConfigurationPtrOutput) SwitchingMode() RouterOutputResourceFabricSwitchingModePtrOutput {
+	return o.ApplyT(func(v *RouterOutputResourceFabricConfiguration) *RouterOutputResourceFabricSwitchingMode {
+		if v == nil {
+			return nil
+		}
+		return v.SwitchingMode
+	}).(RouterOutputResourceFabricSwitchingModePtrOutput)
+}
+
+// The configuration settings for switching between router inputs.
+type RouterOutputResourceFabricSwitchingConfiguration0Properties struct {
+	Immediate RouterOutputResourceImmediateFabricSwitchingConfiguration `pulumi:"immediate"`
+}
+
+// RouterOutputResourceFabricSwitchingConfiguration0PropertiesInput is an input type that accepts RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs and RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput values.
+// You can construct a concrete instance of `RouterOutputResourceFabricSwitchingConfiguration0PropertiesInput` via:
+//
+//	RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs{...}
+type RouterOutputResourceFabricSwitchingConfiguration0PropertiesInput interface {
+	pulumi.Input
+
+	ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput() RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput
+	ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesOutputWithContext(context.Context) RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput
+}
+
+// The configuration settings for switching between router inputs.
+type RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs struct {
+	Immediate RouterOutputResourceImmediateFabricSwitchingConfigurationInput `pulumi:"immediate"`
+}
+
+func (RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterOutputResourceFabricSwitchingConfiguration0Properties)(nil)).Elem()
+}
+
+func (i RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs) ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput() RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput {
+	return i.ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesOutputWithContext(context.Background())
+}
+
+func (i RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs) ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput)
+}
+
+func (i RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs) ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput() RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput {
+	return i.ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs) ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput).ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutputWithContext(ctx)
+}
+
+// RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrInput is an input type that accepts RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs, RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtr and RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput values.
+// You can construct a concrete instance of `RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrInput` via:
+//
+//	        RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrInput interface {
+	pulumi.Input
+
+	ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput() RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput
+	ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutputWithContext(context.Context) RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput
+}
+
+type routerOutputResourceFabricSwitchingConfiguration0PropertiesPtrType RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs
+
+func RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtr(v *RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs) RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrInput {
+	return (*routerOutputResourceFabricSwitchingConfiguration0PropertiesPtrType)(v)
+}
+
+func (*routerOutputResourceFabricSwitchingConfiguration0PropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouterOutputResourceFabricSwitchingConfiguration0Properties)(nil)).Elem()
+}
+
+func (i *routerOutputResourceFabricSwitchingConfiguration0PropertiesPtrType) ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput() RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput {
+	return i.ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *routerOutputResourceFabricSwitchingConfiguration0PropertiesPtrType) ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput)
+}
+
+// The configuration settings for switching between router inputs.
+type RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput struct{ *pulumi.OutputState }
+
+func (RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterOutputResourceFabricSwitchingConfiguration0Properties)(nil)).Elem()
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput) ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput() RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput {
+	return o
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput) ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput {
+	return o
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput) ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput() RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput {
+	return o.ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput) ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouterOutputResourceFabricSwitchingConfiguration0Properties) *RouterOutputResourceFabricSwitchingConfiguration0Properties {
+		return &v
+	}).(RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput)
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput) Immediate() RouterOutputResourceImmediateFabricSwitchingConfigurationOutput {
+	return o.ApplyT(func(v RouterOutputResourceFabricSwitchingConfiguration0Properties) RouterOutputResourceImmediateFabricSwitchingConfiguration {
+		return v.Immediate
+	}).(RouterOutputResourceImmediateFabricSwitchingConfigurationOutput)
+}
+
+type RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouterOutputResourceFabricSwitchingConfiguration0Properties)(nil)).Elem()
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput) ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput() RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput {
+	return o
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput) ToRouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput {
+	return o
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput) Elem() RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput {
+	return o.ApplyT(func(v *RouterOutputResourceFabricSwitchingConfiguration0Properties) RouterOutputResourceFabricSwitchingConfiguration0Properties {
+		if v != nil {
+			return *v
+		}
+		var ret RouterOutputResourceFabricSwitchingConfiguration0Properties
+		return ret
+	}).(RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput)
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput) Immediate() RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput {
+	return o.ApplyT(func(v *RouterOutputResourceFabricSwitchingConfiguration0Properties) *RouterOutputResourceImmediateFabricSwitchingConfiguration {
+		if v == nil {
+			return nil
+		}
+		return &v.Immediate
+	}).(RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput)
+}
+
+// The configuration settings for switching between router inputs.
+type RouterOutputResourceFabricSwitchingConfiguration1Properties struct {
+	KeyFrame RouterOutputResourceKeyFrameFabricSwitchingConfiguration `pulumi:"keyFrame"`
+}
+
+// RouterOutputResourceFabricSwitchingConfiguration1PropertiesInput is an input type that accepts RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs and RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput values.
+// You can construct a concrete instance of `RouterOutputResourceFabricSwitchingConfiguration1PropertiesInput` via:
+//
+//	RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs{...}
+type RouterOutputResourceFabricSwitchingConfiguration1PropertiesInput interface {
+	pulumi.Input
+
+	ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput() RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput
+	ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesOutputWithContext(context.Context) RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput
+}
+
+// The configuration settings for switching between router inputs.
+type RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs struct {
+	KeyFrame RouterOutputResourceKeyFrameFabricSwitchingConfigurationInput `pulumi:"keyFrame"`
+}
+
+func (RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterOutputResourceFabricSwitchingConfiguration1Properties)(nil)).Elem()
+}
+
+func (i RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs) ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput() RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput {
+	return i.ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesOutputWithContext(context.Background())
+}
+
+func (i RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs) ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput)
+}
+
+func (i RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs) ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput() RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput {
+	return i.ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs) ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput).ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutputWithContext(ctx)
+}
+
+// RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrInput is an input type that accepts RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs, RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtr and RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput values.
+// You can construct a concrete instance of `RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrInput` via:
+//
+//	        RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrInput interface {
+	pulumi.Input
+
+	ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput() RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput
+	ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutputWithContext(context.Context) RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput
+}
+
+type routerOutputResourceFabricSwitchingConfiguration1PropertiesPtrType RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs
+
+func RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtr(v *RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs) RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrInput {
+	return (*routerOutputResourceFabricSwitchingConfiguration1PropertiesPtrType)(v)
+}
+
+func (*routerOutputResourceFabricSwitchingConfiguration1PropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouterOutputResourceFabricSwitchingConfiguration1Properties)(nil)).Elem()
+}
+
+func (i *routerOutputResourceFabricSwitchingConfiguration1PropertiesPtrType) ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput() RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput {
+	return i.ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *routerOutputResourceFabricSwitchingConfiguration1PropertiesPtrType) ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput)
+}
+
+// The configuration settings for switching between router inputs.
+type RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput struct{ *pulumi.OutputState }
+
+func (RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterOutputResourceFabricSwitchingConfiguration1Properties)(nil)).Elem()
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput) ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput() RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput {
+	return o
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput) ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput {
+	return o
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput) ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput() RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput {
+	return o.ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput) ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouterOutputResourceFabricSwitchingConfiguration1Properties) *RouterOutputResourceFabricSwitchingConfiguration1Properties {
+		return &v
+	}).(RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput)
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput) KeyFrame() RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput {
+	return o.ApplyT(func(v RouterOutputResourceFabricSwitchingConfiguration1Properties) RouterOutputResourceKeyFrameFabricSwitchingConfiguration {
+		return v.KeyFrame
+	}).(RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput)
+}
+
+type RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouterOutputResourceFabricSwitchingConfiguration1Properties)(nil)).Elem()
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput) ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput() RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput {
+	return o
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput) ToRouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput {
+	return o
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput) Elem() RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput {
+	return o.ApplyT(func(v *RouterOutputResourceFabricSwitchingConfiguration1Properties) RouterOutputResourceFabricSwitchingConfiguration1Properties {
+		if v != nil {
+			return *v
+		}
+		var ret RouterOutputResourceFabricSwitchingConfiguration1Properties
+		return ret
+	}).(RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput)
+}
+
+func (o RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput) KeyFrame() RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput {
+	return o.ApplyT(func(v *RouterOutputResourceFabricSwitchingConfiguration1Properties) *RouterOutputResourceKeyFrameFabricSwitchingConfiguration {
+		if v == nil {
+			return nil
+		}
+		return &v.KeyFrame
+	}).(RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput)
 }
 
 // The configuration that defines how content is encrypted during transit between the MediaConnect router and a MediaConnect flow.
@@ -23613,6 +23921,269 @@ func (o RouterOutputResourceFlowTransitEncryptionKeyConfiguration1PropertiesPtrO
 		}
 		return &v.Automatic
 	}).(RouterOutputResourceAutomaticEncryptionKeyConfigurationPtrOutput)
+}
+
+// The switching configuration where the router output switches to the new router input immediately. This type does not require any additional settings.
+type RouterOutputResourceImmediateFabricSwitchingConfiguration struct {
+}
+
+// RouterOutputResourceImmediateFabricSwitchingConfigurationInput is an input type that accepts RouterOutputResourceImmediateFabricSwitchingConfigurationArgs and RouterOutputResourceImmediateFabricSwitchingConfigurationOutput values.
+// You can construct a concrete instance of `RouterOutputResourceImmediateFabricSwitchingConfigurationInput` via:
+//
+//	RouterOutputResourceImmediateFabricSwitchingConfigurationArgs{...}
+type RouterOutputResourceImmediateFabricSwitchingConfigurationInput interface {
+	pulumi.Input
+
+	ToRouterOutputResourceImmediateFabricSwitchingConfigurationOutput() RouterOutputResourceImmediateFabricSwitchingConfigurationOutput
+	ToRouterOutputResourceImmediateFabricSwitchingConfigurationOutputWithContext(context.Context) RouterOutputResourceImmediateFabricSwitchingConfigurationOutput
+}
+
+// The switching configuration where the router output switches to the new router input immediately. This type does not require any additional settings.
+type RouterOutputResourceImmediateFabricSwitchingConfigurationArgs struct {
+}
+
+func (RouterOutputResourceImmediateFabricSwitchingConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterOutputResourceImmediateFabricSwitchingConfiguration)(nil)).Elem()
+}
+
+func (i RouterOutputResourceImmediateFabricSwitchingConfigurationArgs) ToRouterOutputResourceImmediateFabricSwitchingConfigurationOutput() RouterOutputResourceImmediateFabricSwitchingConfigurationOutput {
+	return i.ToRouterOutputResourceImmediateFabricSwitchingConfigurationOutputWithContext(context.Background())
+}
+
+func (i RouterOutputResourceImmediateFabricSwitchingConfigurationArgs) ToRouterOutputResourceImmediateFabricSwitchingConfigurationOutputWithContext(ctx context.Context) RouterOutputResourceImmediateFabricSwitchingConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterOutputResourceImmediateFabricSwitchingConfigurationOutput)
+}
+
+func (i RouterOutputResourceImmediateFabricSwitchingConfigurationArgs) ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput() RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput {
+	return i.ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i RouterOutputResourceImmediateFabricSwitchingConfigurationArgs) ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutputWithContext(ctx context.Context) RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterOutputResourceImmediateFabricSwitchingConfigurationOutput).ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutputWithContext(ctx)
+}
+
+// RouterOutputResourceImmediateFabricSwitchingConfigurationPtrInput is an input type that accepts RouterOutputResourceImmediateFabricSwitchingConfigurationArgs, RouterOutputResourceImmediateFabricSwitchingConfigurationPtr and RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput values.
+// You can construct a concrete instance of `RouterOutputResourceImmediateFabricSwitchingConfigurationPtrInput` via:
+//
+//	        RouterOutputResourceImmediateFabricSwitchingConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouterOutputResourceImmediateFabricSwitchingConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput() RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput
+	ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutputWithContext(context.Context) RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput
+}
+
+type routerOutputResourceImmediateFabricSwitchingConfigurationPtrType RouterOutputResourceImmediateFabricSwitchingConfigurationArgs
+
+func RouterOutputResourceImmediateFabricSwitchingConfigurationPtr(v *RouterOutputResourceImmediateFabricSwitchingConfigurationArgs) RouterOutputResourceImmediateFabricSwitchingConfigurationPtrInput {
+	return (*routerOutputResourceImmediateFabricSwitchingConfigurationPtrType)(v)
+}
+
+func (*routerOutputResourceImmediateFabricSwitchingConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouterOutputResourceImmediateFabricSwitchingConfiguration)(nil)).Elem()
+}
+
+func (i *routerOutputResourceImmediateFabricSwitchingConfigurationPtrType) ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput() RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput {
+	return i.ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *routerOutputResourceImmediateFabricSwitchingConfigurationPtrType) ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutputWithContext(ctx context.Context) RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput)
+}
+
+// The switching configuration where the router output switches to the new router input immediately. This type does not require any additional settings.
+type RouterOutputResourceImmediateFabricSwitchingConfigurationOutput struct{ *pulumi.OutputState }
+
+func (RouterOutputResourceImmediateFabricSwitchingConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterOutputResourceImmediateFabricSwitchingConfiguration)(nil)).Elem()
+}
+
+func (o RouterOutputResourceImmediateFabricSwitchingConfigurationOutput) ToRouterOutputResourceImmediateFabricSwitchingConfigurationOutput() RouterOutputResourceImmediateFabricSwitchingConfigurationOutput {
+	return o
+}
+
+func (o RouterOutputResourceImmediateFabricSwitchingConfigurationOutput) ToRouterOutputResourceImmediateFabricSwitchingConfigurationOutputWithContext(ctx context.Context) RouterOutputResourceImmediateFabricSwitchingConfigurationOutput {
+	return o
+}
+
+func (o RouterOutputResourceImmediateFabricSwitchingConfigurationOutput) ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput() RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput {
+	return o.ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o RouterOutputResourceImmediateFabricSwitchingConfigurationOutput) ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutputWithContext(ctx context.Context) RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouterOutputResourceImmediateFabricSwitchingConfiguration) *RouterOutputResourceImmediateFabricSwitchingConfiguration {
+		return &v
+	}).(RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput)
+}
+
+type RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouterOutputResourceImmediateFabricSwitchingConfiguration)(nil)).Elem()
+}
+
+func (o RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput) ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput() RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput {
+	return o
+}
+
+func (o RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput) ToRouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutputWithContext(ctx context.Context) RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput {
+	return o
+}
+
+func (o RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput) Elem() RouterOutputResourceImmediateFabricSwitchingConfigurationOutput {
+	return o.ApplyT(func(v *RouterOutputResourceImmediateFabricSwitchingConfiguration) RouterOutputResourceImmediateFabricSwitchingConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret RouterOutputResourceImmediateFabricSwitchingConfiguration
+		return ret
+	}).(RouterOutputResourceImmediateFabricSwitchingConfigurationOutput)
+}
+
+// The switching configuration where the router output waits for a key frame on the new router input before it switches.
+type RouterOutputResourceKeyFrameFabricSwitchingConfiguration struct {
+	// The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000.
+	KeyFrameWaitMilliseconds *int `pulumi:"keyFrameWaitMilliseconds"`
+}
+
+// RouterOutputResourceKeyFrameFabricSwitchingConfigurationInput is an input type that accepts RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs and RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput values.
+// You can construct a concrete instance of `RouterOutputResourceKeyFrameFabricSwitchingConfigurationInput` via:
+//
+//	RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs{...}
+type RouterOutputResourceKeyFrameFabricSwitchingConfigurationInput interface {
+	pulumi.Input
+
+	ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput() RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput
+	ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationOutputWithContext(context.Context) RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput
+}
+
+// The switching configuration where the router output waits for a key frame on the new router input before it switches.
+type RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs struct {
+	// The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000.
+	KeyFrameWaitMilliseconds pulumi.IntPtrInput `pulumi:"keyFrameWaitMilliseconds"`
+}
+
+func (RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterOutputResourceKeyFrameFabricSwitchingConfiguration)(nil)).Elem()
+}
+
+func (i RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs) ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput() RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput {
+	return i.ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationOutputWithContext(context.Background())
+}
+
+func (i RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs) ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationOutputWithContext(ctx context.Context) RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput)
+}
+
+func (i RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs) ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput() RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput {
+	return i.ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs) ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutputWithContext(ctx context.Context) RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput).ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutputWithContext(ctx)
+}
+
+// RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrInput is an input type that accepts RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs, RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtr and RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput values.
+// You can construct a concrete instance of `RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrInput` via:
+//
+//	        RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput() RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput
+	ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutputWithContext(context.Context) RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput
+}
+
+type routerOutputResourceKeyFrameFabricSwitchingConfigurationPtrType RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs
+
+func RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtr(v *RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs) RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrInput {
+	return (*routerOutputResourceKeyFrameFabricSwitchingConfigurationPtrType)(v)
+}
+
+func (*routerOutputResourceKeyFrameFabricSwitchingConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouterOutputResourceKeyFrameFabricSwitchingConfiguration)(nil)).Elem()
+}
+
+func (i *routerOutputResourceKeyFrameFabricSwitchingConfigurationPtrType) ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput() RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput {
+	return i.ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *routerOutputResourceKeyFrameFabricSwitchingConfigurationPtrType) ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutputWithContext(ctx context.Context) RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput)
+}
+
+// The switching configuration where the router output waits for a key frame on the new router input before it switches.
+type RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput struct{ *pulumi.OutputState }
+
+func (RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterOutputResourceKeyFrameFabricSwitchingConfiguration)(nil)).Elem()
+}
+
+func (o RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput) ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput() RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput {
+	return o
+}
+
+func (o RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput) ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationOutputWithContext(ctx context.Context) RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput {
+	return o
+}
+
+func (o RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput) ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput() RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput {
+	return o.ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput) ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutputWithContext(ctx context.Context) RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouterOutputResourceKeyFrameFabricSwitchingConfiguration) *RouterOutputResourceKeyFrameFabricSwitchingConfiguration {
+		return &v
+	}).(RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput)
+}
+
+// The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000.
+func (o RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput) KeyFrameWaitMilliseconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v RouterOutputResourceKeyFrameFabricSwitchingConfiguration) *int {
+		return v.KeyFrameWaitMilliseconds
+	}).(pulumi.IntPtrOutput)
+}
+
+type RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouterOutputResourceKeyFrameFabricSwitchingConfiguration)(nil)).Elem()
+}
+
+func (o RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput) ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput() RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput {
+	return o
+}
+
+func (o RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput) ToRouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutputWithContext(ctx context.Context) RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput {
+	return o
+}
+
+func (o RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput) Elem() RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput {
+	return o.ApplyT(func(v *RouterOutputResourceKeyFrameFabricSwitchingConfiguration) RouterOutputResourceKeyFrameFabricSwitchingConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret RouterOutputResourceKeyFrameFabricSwitchingConfiguration
+		return ret
+	}).(RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput)
+}
+
+// The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000.
+func (o RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput) KeyFrameWaitMilliseconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *RouterOutputResourceKeyFrameFabricSwitchingConfiguration) *int {
+		if v == nil {
+			return nil
+		}
+		return v.KeyFrameWaitMilliseconds
+	}).(pulumi.IntPtrOutput)
 }
 
 // The configuration settings for maintenance operations, including preferred maintenance windows and schedules.
@@ -29526,9 +30097,17 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceEndpointEncryptionSecretConfigurationInput)(nil)).Elem(), RouterOutputResourceEndpointEncryptionSecretConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFabricConfigurationInput)(nil)).Elem(), RouterOutputResourceFabricConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFabricConfigurationPtrInput)(nil)).Elem(), RouterOutputResourceFabricConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFabricSwitchingConfiguration0PropertiesInput)(nil)).Elem(), RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrInput)(nil)).Elem(), RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFabricSwitchingConfiguration1PropertiesInput)(nil)).Elem(), RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrInput)(nil)).Elem(), RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFlowTransitEncryptionInput)(nil)).Elem(), RouterOutputResourceFlowTransitEncryptionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFlowTransitEncryptionKeyConfiguration0PropertiesInput)(nil)).Elem(), RouterOutputResourceFlowTransitEncryptionKeyConfiguration0PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFlowTransitEncryptionKeyConfiguration1PropertiesInput)(nil)).Elem(), RouterOutputResourceFlowTransitEncryptionKeyConfiguration1PropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceImmediateFabricSwitchingConfigurationInput)(nil)).Elem(), RouterOutputResourceImmediateFabricSwitchingConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceImmediateFabricSwitchingConfigurationPtrInput)(nil)).Elem(), RouterOutputResourceImmediateFabricSwitchingConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceKeyFrameFabricSwitchingConfigurationInput)(nil)).Elem(), RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrInput)(nil)).Elem(), RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceMaintenanceConfiguration0PropertiesInput)(nil)).Elem(), RouterOutputResourceMaintenanceConfiguration0PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceMaintenanceConfiguration0PropertiesPtrInput)(nil)).Elem(), RouterOutputResourceMaintenanceConfiguration0PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceMaintenanceConfiguration1PropertiesInput)(nil)).Elem(), RouterOutputResourceMaintenanceConfiguration1PropertiesArgs{})
@@ -29956,12 +30535,20 @@ func init() {
 	pulumi.RegisterOutputType(RouterOutputResourceEndpointEncryptionSecretConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceFabricConfigurationOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceFabricConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(RouterOutputResourceFabricSwitchingConfiguration0PropertiesOutput{})
+	pulumi.RegisterOutputType(RouterOutputResourceFabricSwitchingConfiguration0PropertiesPtrOutput{})
+	pulumi.RegisterOutputType(RouterOutputResourceFabricSwitchingConfiguration1PropertiesOutput{})
+	pulumi.RegisterOutputType(RouterOutputResourceFabricSwitchingConfiguration1PropertiesPtrOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceFlowTransitEncryptionOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceFlowTransitEncryptionPtrOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceFlowTransitEncryptionKeyConfiguration0PropertiesOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceFlowTransitEncryptionKeyConfiguration0PropertiesPtrOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceFlowTransitEncryptionKeyConfiguration1PropertiesOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceFlowTransitEncryptionKeyConfiguration1PropertiesPtrOutput{})
+	pulumi.RegisterOutputType(RouterOutputResourceImmediateFabricSwitchingConfigurationOutput{})
+	pulumi.RegisterOutputType(RouterOutputResourceImmediateFabricSwitchingConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(RouterOutputResourceKeyFrameFabricSwitchingConfigurationOutput{})
+	pulumi.RegisterOutputType(RouterOutputResourceKeyFrameFabricSwitchingConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceMaintenanceConfiguration0PropertiesOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceMaintenanceConfiguration0PropertiesPtrOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceMaintenanceConfiguration1PropertiesOutput{})

@@ -104,8 +104,17 @@ namespace Pulumi.AwsNative.Cognito
         [Output("clientName")]
         public Output<string?> ClientName { get; private set; } = null!;
 
+        /// <summary>
+        /// The app client secret. Not returned when Amazon Cognito manages the app client's secret in AWS Secrets Manager. Use ClientSecretArn instead.
+        /// </summary>
         [Output("clientSecret")]
         public Output<string> ClientSecret { get; private set; } = null!;
+
+        /// <summary>
+        /// The ARN of the AWS Secrets Manager secret that holds the app client's secret. Present only when Amazon Cognito manages the app client's secret in AWS Secrets Manager.
+        /// </summary>
+        [Output("clientSecretArn")]
+        public Output<string> ClientSecretArn { get; private set; } = null!;
 
         /// <summary>
         /// The default redirect URI. In app clients with one assigned IdP, replaces `redirect_uri` in authentication requests. Must be in the `CallbackURLs` list.
@@ -189,6 +198,12 @@ namespace Pulumi.AwsNative.Cognito
         /// </summary>
         [Output("preventUserExistenceErrors")]
         public Output<string?> PreventUserExistenceErrors { get; private set; } = null!;
+
+        /// <summary>
+        /// When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+        /// </summary>
+        [Output("publishSecretsInAwsSecretsManager")]
+        public Output<bool?> PublishSecretsInAwsSecretsManager { get; private set; } = null!;
 
         /// <summary>
         /// The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. An example of this kind of activity is when your user selects a link to view their profile information.
@@ -490,6 +505,12 @@ namespace Pulumi.AwsNative.Cognito
         /// </summary>
         [Input("preventUserExistenceErrors")]
         public Input<string>? PreventUserExistenceErrors { get; set; }
+
+        /// <summary>
+        /// When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+        /// </summary>
+        [Input("publishSecretsInAwsSecretsManager")]
+        public Input<bool>? PublishSecretsInAwsSecretsManager { get; set; }
 
         [Input("readAttributes")]
         private InputList<string>? _readAttributes;

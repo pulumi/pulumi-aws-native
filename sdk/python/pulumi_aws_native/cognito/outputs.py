@@ -29,6 +29,8 @@ __all__ = [
     'LogDeliveryConfigurationS3Configuration',
     'ManagedLoginBrandingAssetType',
     'UserPoolAccountRecoverySetting',
+    'UserPoolAcrConfiguration',
+    'UserPoolAcrLevelConfig',
     'UserPoolAddOns',
     'UserPoolAdminCreateUserConfig',
     'UserPoolAdvancedSecurityAdditionalFlows',
@@ -45,6 +47,7 @@ __all__ = [
     'UserPoolDomainRoutingType',
     'UserPoolEmailConfiguration',
     'UserPoolEumsSmsConfiguration',
+    'UserPoolIdentityProviderAcrMapping',
     'UserPoolInboundFederation',
     'UserPoolInviteMessageTemplate',
     'UserPoolIssuerConfiguration',
@@ -643,6 +646,72 @@ class UserPoolAccountRecoverySetting(dict):
         The list of options and priorities for user message delivery in forgot-password operations. Sets or displays user pool preferences for email or SMS message priority, whether users should fall back to a second delivery method, and whether passwords should only be reset by administrators.
         """
         return pulumi.get(self, "recovery_mechanisms")
+
+
+@pulumi.output_type
+class UserPoolAcrConfiguration(dict):
+    def __init__(__self__, *,
+                 level1: Optional['outputs.UserPoolAcrLevelConfig'] = None,
+                 level2: Optional['outputs.UserPoolAcrLevelConfig'] = None,
+                 level3: Optional['outputs.UserPoolAcrLevelConfig'] = None,
+                 level4: Optional['outputs.UserPoolAcrLevelConfig'] = None):
+        if level1 is not None:
+            pulumi.set(__self__, "level1", level1)
+        if level2 is not None:
+            pulumi.set(__self__, "level2", level2)
+        if level3 is not None:
+            pulumi.set(__self__, "level3", level3)
+        if level4 is not None:
+            pulumi.set(__self__, "level4", level4)
+
+    @_builtins.property
+    @pulumi.getter
+    def level1(self) -> Optional['outputs.UserPoolAcrLevelConfig']:
+        return pulumi.get(self, "level1")
+
+    @_builtins.property
+    @pulumi.getter
+    def level2(self) -> Optional['outputs.UserPoolAcrLevelConfig']:
+        return pulumi.get(self, "level2")
+
+    @_builtins.property
+    @pulumi.getter
+    def level3(self) -> Optional['outputs.UserPoolAcrLevelConfig']:
+        return pulumi.get(self, "level3")
+
+    @_builtins.property
+    @pulumi.getter
+    def level4(self) -> Optional['outputs.UserPoolAcrLevelConfig']:
+        return pulumi.get(self, "level4")
+
+
+@pulumi.output_type
+class UserPoolAcrLevelConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "acrValue":
+            suggest = "acr_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in UserPoolAcrLevelConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        UserPoolAcrLevelConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        UserPoolAcrLevelConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 acr_value: _builtins.str):
+        pulumi.set(__self__, "acr_value", acr_value)
+
+    @_builtins.property
+    @pulumi.getter(name="acrValue")
+    def acr_value(self) -> _builtins.str:
+        return pulumi.get(self, "acr_value")
 
 
 @pulumi.output_type
@@ -1599,6 +1668,43 @@ class UserPoolEumsSmsConfiguration(dict):
     @pulumi.getter
     def region(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "region")
+
+
+@pulumi.output_type
+class UserPoolIdentityProviderAcrMapping(dict):
+    def __init__(__self__, *,
+                 level1: Optional[_builtins.str] = None,
+                 level2: Optional[_builtins.str] = None,
+                 level3: Optional[_builtins.str] = None,
+                 level4: Optional[_builtins.str] = None):
+        if level1 is not None:
+            pulumi.set(__self__, "level1", level1)
+        if level2 is not None:
+            pulumi.set(__self__, "level2", level2)
+        if level3 is not None:
+            pulumi.set(__self__, "level3", level3)
+        if level4 is not None:
+            pulumi.set(__self__, "level4", level4)
+
+    @_builtins.property
+    @pulumi.getter
+    def level1(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "level1")
+
+    @_builtins.property
+    @pulumi.getter
+    def level2(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "level2")
+
+    @_builtins.property
+    @pulumi.getter
+    def level3(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "level3")
+
+    @_builtins.property
+    @pulumi.getter
+    def level4(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "level4")
 
 
 @pulumi.output_type

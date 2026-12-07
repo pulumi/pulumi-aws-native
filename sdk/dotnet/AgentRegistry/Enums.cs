@@ -276,6 +276,38 @@ namespace Pulumi.AwsNative.AgentRegistry
     }
 
     /// <summary>
+    /// The quarantine status of the workload that the record describes.
+    /// </summary>
+    [EnumType]
+    public readonly struct RegistryRecordQuarantineStatus : IEquatable<RegistryRecordQuarantineStatus>
+    {
+        private readonly string _value;
+
+        private RegistryRecordQuarantineStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static RegistryRecordQuarantineStatus Quarantining { get; } = new RegistryRecordQuarantineStatus("QUARANTINING");
+        public static RegistryRecordQuarantineStatus Quarantined { get; } = new RegistryRecordQuarantineStatus("QUARANTINED");
+        public static RegistryRecordQuarantineStatus Unquarantining { get; } = new RegistryRecordQuarantineStatus("UNQUARANTINING");
+
+        public static bool operator ==(RegistryRecordQuarantineStatus left, RegistryRecordQuarantineStatus right) => left.Equals(right);
+        public static bool operator !=(RegistryRecordQuarantineStatus left, RegistryRecordQuarantineStatus right) => !left.Equals(right);
+
+        public static explicit operator string(RegistryRecordQuarantineStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is RegistryRecordQuarantineStatus other && Equals(other);
+        public bool Equals(RegistryRecordQuarantineStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The type of the registry record.
     /// </summary>
     [EnumType]

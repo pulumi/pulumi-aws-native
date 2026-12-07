@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetRuntimeResult:
-    def __init__(__self__, agent_runtime_arn=None, agent_runtime_artifact=None, agent_runtime_id=None, agent_runtime_version=None, authorizer_configuration=None, capacity_provider_configuration=None, created_at=None, description=None, environment_variables=None, failure_reason=None, filesystem_configurations=None, hooks_configuration=None, last_updated_at=None, lifecycle_configuration=None, network_configuration=None, platform_version=None, protocol_configuration=None, request_header_configuration=None, resource_configurations=None, role_arn=None, status=None, tags=None, workload_identity_details=None):
+    def __init__(__self__, agent_runtime_arn=None, agent_runtime_artifact=None, agent_runtime_id=None, agent_runtime_version=None, authorizer_configuration=None, capacity_provider_configuration=None, created_at=None, description=None, environment_variables=None, failure_reason=None, filesystem_configurations=None, hooks_configuration=None, last_updated_at=None, lifecycle_configuration=None, network_configuration=None, platform_version=None, protocol_configuration=None, request_header_configuration=None, resource_configurations=None, role_arn=None, status=None, tags=None, workload_identity_details=None, workload_identity_template_arn=None):
         if agent_runtime_arn and not isinstance(agent_runtime_arn, str):
             raise TypeError("Expected argument 'agent_runtime_arn' to be a str")
         pulumi.set(__self__, "agent_runtime_arn", agent_runtime_arn)
@@ -95,6 +95,9 @@ class GetRuntimeResult:
         if workload_identity_details and not isinstance(workload_identity_details, dict):
             raise TypeError("Expected argument 'workload_identity_details' to be a dict")
         pulumi.set(__self__, "workload_identity_details", workload_identity_details)
+        if workload_identity_template_arn and not isinstance(workload_identity_template_arn, str):
+            raise TypeError("Expected argument 'workload_identity_template_arn' to be a str")
+        pulumi.set(__self__, "workload_identity_template_arn", workload_identity_template_arn)
 
     @_builtins.property
     @pulumi.getter(name="agentRuntimeArn")
@@ -280,6 +283,11 @@ class GetRuntimeResult:
         """
         return pulumi.get(self, "workload_identity_details")
 
+    @_builtins.property
+    @pulumi.getter(name="workloadIdentityTemplateArn")
+    def workload_identity_template_arn(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "workload_identity_template_arn")
+
 
 class AwaitableGetRuntimeResult(GetRuntimeResult):
     # pylint: disable=using-constant-test
@@ -309,7 +317,8 @@ class AwaitableGetRuntimeResult(GetRuntimeResult):
             role_arn=self.role_arn,
             status=self.status,
             tags=self.tags,
-            workload_identity_details=self.workload_identity_details)
+            workload_identity_details=self.workload_identity_details,
+            workload_identity_template_arn=self.workload_identity_template_arn)
 
 
 def get_runtime(agent_runtime_id: Optional[_builtins.str] = None,
@@ -347,7 +356,8 @@ def get_runtime(agent_runtime_id: Optional[_builtins.str] = None,
         role_arn=pulumi.get(__ret__, 'role_arn'),
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'),
-        workload_identity_details=pulumi.get(__ret__, 'workload_identity_details'))
+        workload_identity_details=pulumi.get(__ret__, 'workload_identity_details'),
+        workload_identity_template_arn=pulumi.get(__ret__, 'workload_identity_template_arn'))
 def get_runtime_output(agent_runtime_id: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetRuntimeResult]:
     """
@@ -382,4 +392,5 @@ def get_runtime_output(agent_runtime_id: pulumi.Input[Optional[_builtins.str]] =
         role_arn=pulumi.get(__response__, 'role_arn'),
         status=pulumi.get(__response__, 'status'),
         tags=pulumi.get(__response__, 'tags'),
-        workload_identity_details=pulumi.get(__response__, 'workload_identity_details')))
+        workload_identity_details=pulumi.get(__response__, 'workload_identity_details'),
+        workload_identity_template_arn=pulumi.get(__response__, 'workload_identity_template_arn')))

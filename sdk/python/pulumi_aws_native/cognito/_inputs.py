@@ -40,6 +40,10 @@ __all__ = [
     'ManagedLoginBrandingAssetTypeArgsDict',
     'UserPoolAccountRecoverySettingArgs',
     'UserPoolAccountRecoverySettingArgsDict',
+    'UserPoolAcrConfigurationArgs',
+    'UserPoolAcrConfigurationArgsDict',
+    'UserPoolAcrLevelConfigArgs',
+    'UserPoolAcrLevelConfigArgsDict',
     'UserPoolAddOnsArgs',
     'UserPoolAddOnsArgsDict',
     'UserPoolAdminCreateUserConfigArgs',
@@ -72,6 +76,8 @@ __all__ = [
     'UserPoolEmailConfigurationArgsDict',
     'UserPoolEumsSmsConfigurationArgs',
     'UserPoolEumsSmsConfigurationArgsDict',
+    'UserPoolIdentityProviderAcrMappingArgs',
+    'UserPoolIdentityProviderAcrMappingArgsDict',
     'UserPoolInboundFederationArgs',
     'UserPoolInboundFederationArgsDict',
     'UserPoolInviteMessageTemplateArgs',
@@ -703,6 +709,84 @@ class UserPoolAccountRecoverySettingArgs:
     @recovery_mechanisms.setter
     def recovery_mechanisms(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['UserPoolRecoveryOptionArgs']]]]):
         pulumi.set(self, "recovery_mechanisms", value)
+
+
+class UserPoolAcrConfigurationArgsDict(TypedDict):
+    level1: NotRequired[pulumi.Input[Optional['UserPoolAcrLevelConfigArgsDict']]]
+    level2: NotRequired[pulumi.Input[Optional['UserPoolAcrLevelConfigArgsDict']]]
+    level3: NotRequired[pulumi.Input[Optional['UserPoolAcrLevelConfigArgsDict']]]
+    level4: NotRequired[pulumi.Input[Optional['UserPoolAcrLevelConfigArgsDict']]]
+
+@pulumi.input_type
+class UserPoolAcrConfigurationArgs:
+    def __init__(__self__, *,
+                 level1: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']] = None,
+                 level2: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']] = None,
+                 level3: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']] = None,
+                 level4: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']] = None):
+        if level1 is not None:
+            pulumi.set(__self__, "level1", level1)
+        if level2 is not None:
+            pulumi.set(__self__, "level2", level2)
+        if level3 is not None:
+            pulumi.set(__self__, "level3", level3)
+        if level4 is not None:
+            pulumi.set(__self__, "level4", level4)
+
+    @_builtins.property
+    @pulumi.getter
+    def level1(self) -> pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]:
+        return pulumi.get(self, "level1")
+
+    @level1.setter
+    def level1(self, value: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]):
+        pulumi.set(self, "level1", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level2(self) -> pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]:
+        return pulumi.get(self, "level2")
+
+    @level2.setter
+    def level2(self, value: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]):
+        pulumi.set(self, "level2", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level3(self) -> pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]:
+        return pulumi.get(self, "level3")
+
+    @level3.setter
+    def level3(self, value: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]):
+        pulumi.set(self, "level3", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level4(self) -> pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]:
+        return pulumi.get(self, "level4")
+
+    @level4.setter
+    def level4(self, value: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]):
+        pulumi.set(self, "level4", value)
+
+
+class UserPoolAcrLevelConfigArgsDict(TypedDict):
+    acr_value: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class UserPoolAcrLevelConfigArgs:
+    def __init__(__self__, *,
+                 acr_value: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "acr_value", acr_value)
+
+    @_builtins.property
+    @pulumi.getter(name="acrValue")
+    def acr_value(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "acr_value")
+
+    @acr_value.setter
+    def acr_value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "acr_value", value)
 
 
 class UserPoolAddOnsArgsDict(TypedDict):
@@ -1727,6 +1811,65 @@ class UserPoolEumsSmsConfigurationArgs:
     @region.setter
     def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
+
+
+class UserPoolIdentityProviderAcrMappingArgsDict(TypedDict):
+    level1: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level2: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level3: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level4: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class UserPoolIdentityProviderAcrMappingArgs:
+    def __init__(__self__, *,
+                 level1: pulumi.Input[Optional[_builtins.str]] = None,
+                 level2: pulumi.Input[Optional[_builtins.str]] = None,
+                 level3: pulumi.Input[Optional[_builtins.str]] = None,
+                 level4: pulumi.Input[Optional[_builtins.str]] = None):
+        if level1 is not None:
+            pulumi.set(__self__, "level1", level1)
+        if level2 is not None:
+            pulumi.set(__self__, "level2", level2)
+        if level3 is not None:
+            pulumi.set(__self__, "level3", level3)
+        if level4 is not None:
+            pulumi.set(__self__, "level4", level4)
+
+    @_builtins.property
+    @pulumi.getter
+    def level1(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level1")
+
+    @level1.setter
+    def level1(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level1", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level2(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level2")
+
+    @level2.setter
+    def level2(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level2", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level3(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level3")
+
+    @level3.setter
+    def level3(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level3", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level4(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level4")
+
+    @level4.setter
+    def level4(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level4", value)
 
 
 class UserPoolInboundFederationArgsDict(TypedDict):

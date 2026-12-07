@@ -16,6 +16,7 @@ __all__ = [
     'RegistryCustomClaimValidationTypeInboundTokenClaimValueType',
     'RegistryRecordCredentialProviderConfigurationCredentialProviderType',
     'RegistryRecordOAuthCredentialProviderGrantType',
+    'RegistryRecordQuarantineStatus',
     'RegistryRecordRecordType',
     'RegistryRecordSkillSourceCredentialProviderConfigurationCredentialProviderType',
     'RegistryRecordStatus',
@@ -92,6 +93,16 @@ class RegistryRecordCredentialProviderConfigurationCredentialProviderType(_built
 @pulumi.type_token("aws-native:agentregistry:RegistryRecordOAuthCredentialProviderGrantType")
 class RegistryRecordOAuthCredentialProviderGrantType(_builtins.str, Enum):
     CLIENT_CREDENTIALS = "CLIENT_CREDENTIALS"
+
+
+@pulumi.type_token("aws-native:agentregistry:RegistryRecordQuarantineStatus")
+class RegistryRecordQuarantineStatus(_builtins.str, Enum):
+    """
+    The quarantine status of the workload that the record describes.
+    """
+    QUARANTINING = "QUARANTINING"
+    QUARANTINED = "QUARANTINED"
+    UNQUARANTINING = "UNQUARANTINING"
 
 
 @pulumi.type_token("aws-native:agentregistry:RegistryRecordRecordType")

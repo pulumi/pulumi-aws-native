@@ -349,17 +349,17 @@
   },
   "required" : [ "KnowledgeBaseType", "Name" ],
   "readOnlyProperties" : [ "/properties/KnowledgeBaseId", "/properties/KnowledgeBaseArn" ],
-  "createOnlyProperties" : [ "/properties/Description", "/properties/KnowledgeBaseType", "/properties/Name", "/properties/ServerSideEncryptionConfiguration", "/properties/SourceConfiguration", "/properties/Tags" ],
+  "createOnlyProperties" : [ "/properties/Description", "/properties/KnowledgeBaseType", "/properties/Name", "/properties/ServerSideEncryptionConfiguration", "/properties/SourceConfiguration" ],
   "primaryIdentifier" : [ "/properties/KnowledgeBaseId" ],
   "additionalIdentifiers" : [ [ "/properties/KnowledgeBaseArn" ] ],
   "additionalProperties" : false,
   "tagging" : {
     "taggable" : true,
     "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false,
+    "tagUpdatable" : true,
+    "cloudFormationSystemTags" : true,
     "tagProperty" : "/properties/Tags",
-    "permissions" : [ "wisdom:TagResource" ]
+    "permissions" : [ "wisdom:TagResource", "wisdom:UntagResource" ]
   },
   "replacementStrategy" : "delete_then_create",
   "handlers" : {
@@ -367,7 +367,7 @@
       "permissions" : [ "appflow:CreateFlow", "appflow:DeleteFlow", "appflow:StartFlow", "appflow:TagResource", "appflow:UseConnectorProfile", "app-integrations:CreateDataIntegrationAssociation", "app-integrations:GetDataIntegration", "kms:DescribeKey", "kms:CreateGrant", "kms:ListGrants", "wisdom:CreateKnowledgeBase", "wisdom:TagResource" ]
     },
     "update" : {
-      "permissions" : [ "wisdom:GetKnowledgeBase" ]
+      "permissions" : [ "wisdom:GetKnowledgeBase", "wisdom:UpdateKnowledgeBaseTemplateUri", "wisdom:RemoveKnowledgeBaseTemplateUri", "wisdom:TagResource", "wisdom:UntagResource" ]
     },
     "delete" : {
       "permissions" : [ "appflow:DeleteFlow", "appflow:StopFlow", "app-integrations:DeleteDataIntegrationAssociation", "wisdom:DeleteKnowledgeBase" ]

@@ -30,6 +30,8 @@ type Runtime struct {
 	AuthorizerConfiguration RuntimeAuthorizerConfigurationPtrOutput `pulumi:"authorizerConfiguration"`
 	// Capacity provider configuration for the agent runtime
 	CapacityProviderConfiguration RuntimeCapacityProviderConfigurationPtrOutput `pulumi:"capacityProviderConfiguration"`
+	// CPU configurations for the agent runtime
+	CpuConfigurations RuntimeCpuConfigurationArrayOutput `pulumi:"cpuConfigurations"`
 	// Timestamp when the Agent was created
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// Description of the resource
@@ -63,7 +65,8 @@ type Runtime struct {
 	// The tags for the agent.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// Workload identity details for the agent
-	WorkloadIdentityDetails RuntimeWorkloadIdentityDetailsOutput `pulumi:"workloadIdentityDetails"`
+	WorkloadIdentityDetails     RuntimeWorkloadIdentityDetailsOutput `pulumi:"workloadIdentityDetails"`
+	WorkloadIdentityTemplateArn pulumi.StringPtrOutput               `pulumi:"workloadIdentityTemplateArn"`
 }
 
 // NewRuntime registers a new resource with the given unique name, arguments, and options.
@@ -84,6 +87,7 @@ func NewRuntime(ctx *pulumi.Context,
 	}
 	replaceOnChanges := pulumi.ReplaceOnChanges([]string{
 		"agentRuntimeName",
+		"cpuConfigurations[*]",
 	})
 	opts = append(opts, replaceOnChanges)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -133,6 +137,8 @@ type runtimeArgs struct {
 	AuthorizerConfiguration *RuntimeAuthorizerConfiguration `pulumi:"authorizerConfiguration"`
 	// Capacity provider configuration for the agent runtime
 	CapacityProviderConfiguration *RuntimeCapacityProviderConfiguration `pulumi:"capacityProviderConfiguration"`
+	// CPU configurations for the agent runtime
+	CpuConfigurations []RuntimeCpuConfiguration `pulumi:"cpuConfigurations"`
 	// Description of the resource
 	Description *string `pulumi:"description"`
 	// Environment variables for the agent runtime
@@ -156,7 +162,8 @@ type runtimeArgs struct {
 	// Amazon Resource Name (ARN) of an IAM role
 	RoleArn string `pulumi:"roleArn"`
 	// The tags for the agent.
-	Tags map[string]string `pulumi:"tags"`
+	Tags                        map[string]string `pulumi:"tags"`
+	WorkloadIdentityTemplateArn *string           `pulumi:"workloadIdentityTemplateArn"`
 }
 
 // The set of arguments for constructing a Runtime resource.
@@ -169,6 +176,8 @@ type RuntimeArgs struct {
 	AuthorizerConfiguration RuntimeAuthorizerConfigurationPtrInput
 	// Capacity provider configuration for the agent runtime
 	CapacityProviderConfiguration RuntimeCapacityProviderConfigurationPtrInput
+	// CPU configurations for the agent runtime
+	CpuConfigurations RuntimeCpuConfigurationArrayInput
 	// Description of the resource
 	Description pulumi.StringPtrInput
 	// Environment variables for the agent runtime
@@ -192,7 +201,8 @@ type RuntimeArgs struct {
 	// Amazon Resource Name (ARN) of an IAM role
 	RoleArn pulumi.StringInput
 	// The tags for the agent.
-	Tags pulumi.StringMapInput
+	Tags                        pulumi.StringMapInput
+	WorkloadIdentityTemplateArn pulumi.StringPtrInput
 }
 
 func (RuntimeArgs) ElementType() reflect.Type {
@@ -265,6 +275,11 @@ func (o RuntimeOutput) AuthorizerConfiguration() RuntimeAuthorizerConfigurationP
 // Capacity provider configuration for the agent runtime
 func (o RuntimeOutput) CapacityProviderConfiguration() RuntimeCapacityProviderConfigurationPtrOutput {
 	return o.ApplyT(func(v *Runtime) RuntimeCapacityProviderConfigurationPtrOutput { return v.CapacityProviderConfiguration }).(RuntimeCapacityProviderConfigurationPtrOutput)
+}
+
+// CPU configurations for the agent runtime
+func (o RuntimeOutput) CpuConfigurations() RuntimeCpuConfigurationArrayOutput {
+	return o.ApplyT(func(v *Runtime) RuntimeCpuConfigurationArrayOutput { return v.CpuConfigurations }).(RuntimeCpuConfigurationArrayOutput)
 }
 
 // Timestamp when the Agent was created
@@ -350,6 +365,10 @@ func (o RuntimeOutput) Tags() pulumi.StringMapOutput {
 // Workload identity details for the agent
 func (o RuntimeOutput) WorkloadIdentityDetails() RuntimeWorkloadIdentityDetailsOutput {
 	return o.ApplyT(func(v *Runtime) RuntimeWorkloadIdentityDetailsOutput { return v.WorkloadIdentityDetails }).(RuntimeWorkloadIdentityDetailsOutput)
+}
+
+func (o RuntimeOutput) WorkloadIdentityTemplateArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Runtime) pulumi.StringPtrOutput { return v.WorkloadIdentityTemplateArn }).(pulumi.StringPtrOutput)
 }
 
 func init() {

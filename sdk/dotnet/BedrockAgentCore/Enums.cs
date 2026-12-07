@@ -3741,6 +3741,37 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// CPU architecture for the agent runtime
+    /// </summary>
+    [EnumType]
+    public readonly struct RuntimeCpuArchitecture : IEquatable<RuntimeCpuArchitecture>
+    {
+        private readonly string _value;
+
+        private RuntimeCpuArchitecture(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static RuntimeCpuArchitecture Arm64 { get; } = new RuntimeCpuArchitecture("ARM64");
+        public static RuntimeCpuArchitecture X8664 { get; } = new RuntimeCpuArchitecture("X86_64");
+
+        public static bool operator ==(RuntimeCpuArchitecture left, RuntimeCpuArchitecture right) => left.Equals(right);
+        public static bool operator !=(RuntimeCpuArchitecture left, RuntimeCpuArchitecture right) => !left.Equals(right);
+
+        public static explicit operator string(RuntimeCpuArchitecture value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is RuntimeCpuArchitecture other && Equals(other);
+        public bool Equals(RuntimeCpuArchitecture other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     [EnumType]
     public readonly struct RuntimeEndpointAgentRuntimeEndpointStatus : IEquatable<RuntimeEndpointAgentRuntimeEndpointStatus>
     {
@@ -3860,6 +3891,37 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is RuntimeNetworkMode other && Equals(other);
         public bool Equals(RuntimeNetworkMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The privilege mode for the operating system
+    /// </summary>
+    [EnumType]
+    public readonly struct RuntimePrivilegeMode : IEquatable<RuntimePrivilegeMode>
+    {
+        private readonly string _value;
+
+        private RuntimePrivilegeMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static RuntimePrivilegeMode Standard { get; } = new RuntimePrivilegeMode("STANDARD");
+        public static RuntimePrivilegeMode Privileged { get; } = new RuntimePrivilegeMode("PRIVILEGED");
+
+        public static bool operator ==(RuntimePrivilegeMode left, RuntimePrivilegeMode right) => left.Equals(right);
+        public static bool operator !=(RuntimePrivilegeMode left, RuntimePrivilegeMode right) => !left.Equals(right);
+
+        public static explicit operator string(RuntimePrivilegeMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is RuntimePrivilegeMode other && Equals(other);
+        public bool Equals(RuntimePrivilegeMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

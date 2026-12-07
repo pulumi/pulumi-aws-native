@@ -1268,6 +1268,338 @@ func (in *campaignTypePtr) ToCampaignTypePtrOutputWithContext(ctx context.Contex
 	return pulumi.ToOutputWithContext(ctx, in).(CampaignTypePtrOutput)
 }
 
+// The type of the integrated resource.
+type InstanceIntegrationIntegrationType string
+
+const (
+	InstanceIntegrationIntegrationTypeCustomerProfiles = InstanceIntegrationIntegrationType("CUSTOMER_PROFILES")
+	InstanceIntegrationIntegrationTypeQConnect         = InstanceIntegrationIntegrationType("Q_CONNECT")
+	InstanceIntegrationIntegrationTypeLambda           = InstanceIntegrationIntegrationType("LAMBDA")
+)
+
+func (InstanceIntegrationIntegrationType) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceIntegrationIntegrationType)(nil)).Elem()
+}
+
+func (e InstanceIntegrationIntegrationType) ToInstanceIntegrationIntegrationTypeOutput() InstanceIntegrationIntegrationTypeOutput {
+	return pulumi.ToOutput(e).(InstanceIntegrationIntegrationTypeOutput)
+}
+
+func (e InstanceIntegrationIntegrationType) ToInstanceIntegrationIntegrationTypeOutputWithContext(ctx context.Context) InstanceIntegrationIntegrationTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(InstanceIntegrationIntegrationTypeOutput)
+}
+
+func (e InstanceIntegrationIntegrationType) ToInstanceIntegrationIntegrationTypePtrOutput() InstanceIntegrationIntegrationTypePtrOutput {
+	return e.ToInstanceIntegrationIntegrationTypePtrOutputWithContext(context.Background())
+}
+
+func (e InstanceIntegrationIntegrationType) ToInstanceIntegrationIntegrationTypePtrOutputWithContext(ctx context.Context) InstanceIntegrationIntegrationTypePtrOutput {
+	return InstanceIntegrationIntegrationType(e).ToInstanceIntegrationIntegrationTypeOutputWithContext(ctx).ToInstanceIntegrationIntegrationTypePtrOutputWithContext(ctx)
+}
+
+func (e InstanceIntegrationIntegrationType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e InstanceIntegrationIntegrationType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e InstanceIntegrationIntegrationType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e InstanceIntegrationIntegrationType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type InstanceIntegrationIntegrationTypeOutput struct{ *pulumi.OutputState }
+
+func (InstanceIntegrationIntegrationTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceIntegrationIntegrationType)(nil)).Elem()
+}
+
+func (o InstanceIntegrationIntegrationTypeOutput) ToInstanceIntegrationIntegrationTypeOutput() InstanceIntegrationIntegrationTypeOutput {
+	return o
+}
+
+func (o InstanceIntegrationIntegrationTypeOutput) ToInstanceIntegrationIntegrationTypeOutputWithContext(ctx context.Context) InstanceIntegrationIntegrationTypeOutput {
+	return o
+}
+
+func (o InstanceIntegrationIntegrationTypeOutput) ToInstanceIntegrationIntegrationTypePtrOutput() InstanceIntegrationIntegrationTypePtrOutput {
+	return o.ToInstanceIntegrationIntegrationTypePtrOutputWithContext(context.Background())
+}
+
+func (o InstanceIntegrationIntegrationTypeOutput) ToInstanceIntegrationIntegrationTypePtrOutputWithContext(ctx context.Context) InstanceIntegrationIntegrationTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InstanceIntegrationIntegrationType) *InstanceIntegrationIntegrationType {
+		return &v
+	}).(InstanceIntegrationIntegrationTypePtrOutput)
+}
+
+func (o InstanceIntegrationIntegrationTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o InstanceIntegrationIntegrationTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e InstanceIntegrationIntegrationType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o InstanceIntegrationIntegrationTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o InstanceIntegrationIntegrationTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e InstanceIntegrationIntegrationType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type InstanceIntegrationIntegrationTypePtrOutput struct{ *pulumi.OutputState }
+
+func (InstanceIntegrationIntegrationTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InstanceIntegrationIntegrationType)(nil)).Elem()
+}
+
+func (o InstanceIntegrationIntegrationTypePtrOutput) ToInstanceIntegrationIntegrationTypePtrOutput() InstanceIntegrationIntegrationTypePtrOutput {
+	return o
+}
+
+func (o InstanceIntegrationIntegrationTypePtrOutput) ToInstanceIntegrationIntegrationTypePtrOutputWithContext(ctx context.Context) InstanceIntegrationIntegrationTypePtrOutput {
+	return o
+}
+
+func (o InstanceIntegrationIntegrationTypePtrOutput) Elem() InstanceIntegrationIntegrationTypeOutput {
+	return o.ApplyT(func(v *InstanceIntegrationIntegrationType) InstanceIntegrationIntegrationType {
+		if v != nil {
+			return *v
+		}
+		var ret InstanceIntegrationIntegrationType
+		return ret
+	}).(InstanceIntegrationIntegrationTypeOutput)
+}
+
+func (o InstanceIntegrationIntegrationTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o InstanceIntegrationIntegrationTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *InstanceIntegrationIntegrationType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// InstanceIntegrationIntegrationTypeInput is an input type that accepts values of the InstanceIntegrationIntegrationType enum
+// A concrete instance of `InstanceIntegrationIntegrationTypeInput` can be one of the following:
+//
+//	InstanceIntegrationIntegrationTypeCustomerProfiles
+//	InstanceIntegrationIntegrationTypeQConnect
+//	InstanceIntegrationIntegrationTypeLambda
+type InstanceIntegrationIntegrationTypeInput interface {
+	pulumi.Input
+
+	ToInstanceIntegrationIntegrationTypeOutput() InstanceIntegrationIntegrationTypeOutput
+	ToInstanceIntegrationIntegrationTypeOutputWithContext(context.Context) InstanceIntegrationIntegrationTypeOutput
+}
+
+var instanceIntegrationIntegrationTypePtrType = reflect.TypeOf((**InstanceIntegrationIntegrationType)(nil)).Elem()
+
+type InstanceIntegrationIntegrationTypePtrInput interface {
+	pulumi.Input
+
+	ToInstanceIntegrationIntegrationTypePtrOutput() InstanceIntegrationIntegrationTypePtrOutput
+	ToInstanceIntegrationIntegrationTypePtrOutputWithContext(context.Context) InstanceIntegrationIntegrationTypePtrOutput
+}
+
+type instanceIntegrationIntegrationTypePtr string
+
+func InstanceIntegrationIntegrationTypePtr(v string) InstanceIntegrationIntegrationTypePtrInput {
+	return (*instanceIntegrationIntegrationTypePtr)(&v)
+}
+
+func (*instanceIntegrationIntegrationTypePtr) ElementType() reflect.Type {
+	return instanceIntegrationIntegrationTypePtrType
+}
+
+func (in *instanceIntegrationIntegrationTypePtr) ToInstanceIntegrationIntegrationTypePtrOutput() InstanceIntegrationIntegrationTypePtrOutput {
+	return pulumi.ToOutput(in).(InstanceIntegrationIntegrationTypePtrOutput)
+}
+
+func (in *instanceIntegrationIntegrationTypePtr) ToInstanceIntegrationIntegrationTypePtrOutputWithContext(ctx context.Context) InstanceIntegrationIntegrationTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(InstanceIntegrationIntegrationTypePtrOutput)
+}
+
+// Server-side encryption type. KMS is the only supported type.
+type InstanceOnboardingEncryptionType string
+
+const (
+	InstanceOnboardingEncryptionTypeKms = InstanceOnboardingEncryptionType("KMS")
+)
+
+func (InstanceOnboardingEncryptionType) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceOnboardingEncryptionType)(nil)).Elem()
+}
+
+func (e InstanceOnboardingEncryptionType) ToInstanceOnboardingEncryptionTypeOutput() InstanceOnboardingEncryptionTypeOutput {
+	return pulumi.ToOutput(e).(InstanceOnboardingEncryptionTypeOutput)
+}
+
+func (e InstanceOnboardingEncryptionType) ToInstanceOnboardingEncryptionTypeOutputWithContext(ctx context.Context) InstanceOnboardingEncryptionTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(InstanceOnboardingEncryptionTypeOutput)
+}
+
+func (e InstanceOnboardingEncryptionType) ToInstanceOnboardingEncryptionTypePtrOutput() InstanceOnboardingEncryptionTypePtrOutput {
+	return e.ToInstanceOnboardingEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (e InstanceOnboardingEncryptionType) ToInstanceOnboardingEncryptionTypePtrOutputWithContext(ctx context.Context) InstanceOnboardingEncryptionTypePtrOutput {
+	return InstanceOnboardingEncryptionType(e).ToInstanceOnboardingEncryptionTypeOutputWithContext(ctx).ToInstanceOnboardingEncryptionTypePtrOutputWithContext(ctx)
+}
+
+func (e InstanceOnboardingEncryptionType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e InstanceOnboardingEncryptionType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e InstanceOnboardingEncryptionType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e InstanceOnboardingEncryptionType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type InstanceOnboardingEncryptionTypeOutput struct{ *pulumi.OutputState }
+
+func (InstanceOnboardingEncryptionTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceOnboardingEncryptionType)(nil)).Elem()
+}
+
+func (o InstanceOnboardingEncryptionTypeOutput) ToInstanceOnboardingEncryptionTypeOutput() InstanceOnboardingEncryptionTypeOutput {
+	return o
+}
+
+func (o InstanceOnboardingEncryptionTypeOutput) ToInstanceOnboardingEncryptionTypeOutputWithContext(ctx context.Context) InstanceOnboardingEncryptionTypeOutput {
+	return o
+}
+
+func (o InstanceOnboardingEncryptionTypeOutput) ToInstanceOnboardingEncryptionTypePtrOutput() InstanceOnboardingEncryptionTypePtrOutput {
+	return o.ToInstanceOnboardingEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (o InstanceOnboardingEncryptionTypeOutput) ToInstanceOnboardingEncryptionTypePtrOutputWithContext(ctx context.Context) InstanceOnboardingEncryptionTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v InstanceOnboardingEncryptionType) *InstanceOnboardingEncryptionType {
+		return &v
+	}).(InstanceOnboardingEncryptionTypePtrOutput)
+}
+
+func (o InstanceOnboardingEncryptionTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o InstanceOnboardingEncryptionTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e InstanceOnboardingEncryptionType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o InstanceOnboardingEncryptionTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o InstanceOnboardingEncryptionTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e InstanceOnboardingEncryptionType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type InstanceOnboardingEncryptionTypePtrOutput struct{ *pulumi.OutputState }
+
+func (InstanceOnboardingEncryptionTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**InstanceOnboardingEncryptionType)(nil)).Elem()
+}
+
+func (o InstanceOnboardingEncryptionTypePtrOutput) ToInstanceOnboardingEncryptionTypePtrOutput() InstanceOnboardingEncryptionTypePtrOutput {
+	return o
+}
+
+func (o InstanceOnboardingEncryptionTypePtrOutput) ToInstanceOnboardingEncryptionTypePtrOutputWithContext(ctx context.Context) InstanceOnboardingEncryptionTypePtrOutput {
+	return o
+}
+
+func (o InstanceOnboardingEncryptionTypePtrOutput) Elem() InstanceOnboardingEncryptionTypeOutput {
+	return o.ApplyT(func(v *InstanceOnboardingEncryptionType) InstanceOnboardingEncryptionType {
+		if v != nil {
+			return *v
+		}
+		var ret InstanceOnboardingEncryptionType
+		return ret
+	}).(InstanceOnboardingEncryptionTypeOutput)
+}
+
+func (o InstanceOnboardingEncryptionTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o InstanceOnboardingEncryptionTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *InstanceOnboardingEncryptionType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// InstanceOnboardingEncryptionTypeInput is an input type that accepts values of the InstanceOnboardingEncryptionType enum
+// A concrete instance of `InstanceOnboardingEncryptionTypeInput` can be one of the following:
+//
+//	InstanceOnboardingEncryptionTypeKms
+type InstanceOnboardingEncryptionTypeInput interface {
+	pulumi.Input
+
+	ToInstanceOnboardingEncryptionTypeOutput() InstanceOnboardingEncryptionTypeOutput
+	ToInstanceOnboardingEncryptionTypeOutputWithContext(context.Context) InstanceOnboardingEncryptionTypeOutput
+}
+
+var instanceOnboardingEncryptionTypePtrType = reflect.TypeOf((**InstanceOnboardingEncryptionType)(nil)).Elem()
+
+type InstanceOnboardingEncryptionTypePtrInput interface {
+	pulumi.Input
+
+	ToInstanceOnboardingEncryptionTypePtrOutput() InstanceOnboardingEncryptionTypePtrOutput
+	ToInstanceOnboardingEncryptionTypePtrOutputWithContext(context.Context) InstanceOnboardingEncryptionTypePtrOutput
+}
+
+type instanceOnboardingEncryptionTypePtr string
+
+func InstanceOnboardingEncryptionTypePtr(v string) InstanceOnboardingEncryptionTypePtrInput {
+	return (*instanceOnboardingEncryptionTypePtr)(&v)
+}
+
+func (*instanceOnboardingEncryptionTypePtr) ElementType() reflect.Type {
+	return instanceOnboardingEncryptionTypePtrType
+}
+
+func (in *instanceOnboardingEncryptionTypePtr) ToInstanceOnboardingEncryptionTypePtrOutput() InstanceOnboardingEncryptionTypePtrOutput {
+	return pulumi.ToOutput(in).(InstanceOnboardingEncryptionTypePtrOutput)
+}
+
+func (in *instanceOnboardingEncryptionTypePtr) ToInstanceOnboardingEncryptionTypePtrOutputWithContext(ctx context.Context) InstanceOnboardingEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(InstanceOnboardingEncryptionTypePtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CampaignAgentActionInput)(nil)).Elem(), CampaignAgentAction("DISCARD"))
 	pulumi.RegisterInputType(reflect.TypeOf((*CampaignAgentActionPtrInput)(nil)).Elem(), CampaignAgentAction("DISCARD"))
@@ -1285,6 +1617,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CampaignLocalTimeZoneDetectionTypeArrayInput)(nil)).Elem(), CampaignLocalTimeZoneDetectionTypeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CampaignTypeInput)(nil)).Elem(), CampaignType("MANAGED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*CampaignTypePtrInput)(nil)).Elem(), CampaignType("MANAGED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceIntegrationIntegrationTypeInput)(nil)).Elem(), InstanceIntegrationIntegrationType("CUSTOMER_PROFILES"))
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceIntegrationIntegrationTypePtrInput)(nil)).Elem(), InstanceIntegrationIntegrationType("CUSTOMER_PROFILES"))
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceOnboardingEncryptionTypeInput)(nil)).Elem(), InstanceOnboardingEncryptionType("KMS"))
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceOnboardingEncryptionTypePtrInput)(nil)).Elem(), InstanceOnboardingEncryptionType("KMS"))
 	pulumi.RegisterOutputType(CampaignAgentActionOutput{})
 	pulumi.RegisterOutputType(CampaignAgentActionPtrOutput{})
 	pulumi.RegisterOutputType(CampaignAgentActionArrayOutput{})
@@ -1301,4 +1637,8 @@ func init() {
 	pulumi.RegisterOutputType(CampaignLocalTimeZoneDetectionTypeArrayOutput{})
 	pulumi.RegisterOutputType(CampaignTypeOutput{})
 	pulumi.RegisterOutputType(CampaignTypePtrOutput{})
+	pulumi.RegisterOutputType(InstanceIntegrationIntegrationTypeOutput{})
+	pulumi.RegisterOutputType(InstanceIntegrationIntegrationTypePtrOutput{})
+	pulumi.RegisterOutputType(InstanceOnboardingEncryptionTypeOutput{})
+	pulumi.RegisterOutputType(InstanceOnboardingEncryptionTypePtrOutput{})
 }

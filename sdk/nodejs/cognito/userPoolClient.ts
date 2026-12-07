@@ -118,7 +118,14 @@ export class UserPoolClient extends pulumi.CustomResource {
      * A friendly name for the app client that you want to create.
      */
     declare public readonly clientName: pulumi.Output<string | undefined>;
+    /**
+     * The app client secret. Not returned when Amazon Cognito manages the app client's secret in AWS Secrets Manager. Use ClientSecretArn instead.
+     */
     declare public /*out*/ readonly clientSecret: pulumi.Output<string>;
+    /**
+     * The ARN of the AWS Secrets Manager secret that holds the app client's secret. Present only when Amazon Cognito manages the app client's secret in AWS Secrets Manager.
+     */
+    declare public /*out*/ readonly clientSecretArn: pulumi.Output<string>;
     /**
      * The default redirect URI. In app clients with one assigned IdP, replaces `redirect_uri` in authentication requests. Must be in the `CallbackURLs` list.
      */
@@ -184,6 +191,10 @@ export class UserPoolClient extends pulumi.CustomResource {
      * Defaults to `LEGACY` when you don't provide a value.
      */
     declare public readonly preventUserExistenceErrors: pulumi.Output<string | undefined>;
+    /**
+     * When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+     */
+    declare public readonly publishSecretsInAwsSecretsManager: pulumi.Output<boolean | undefined>;
     /**
      * The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. An example of this kind of activity is when your user selects a link to view their profile information.
      *
@@ -259,6 +270,7 @@ export class UserPoolClient extends pulumi.CustomResource {
             resourceInputs["idTokenValidity"] = args?.idTokenValidity;
             resourceInputs["logoutUrls"] = args?.logoutUrls;
             resourceInputs["preventUserExistenceErrors"] = args?.preventUserExistenceErrors;
+            resourceInputs["publishSecretsInAwsSecretsManager"] = args?.publishSecretsInAwsSecretsManager;
             resourceInputs["readAttributes"] = args?.readAttributes;
             resourceInputs["refreshTokenRotation"] = args?.refreshTokenRotation;
             resourceInputs["refreshTokenValidity"] = args?.refreshTokenValidity;
@@ -268,6 +280,7 @@ export class UserPoolClient extends pulumi.CustomResource {
             resourceInputs["writeAttributes"] = args?.writeAttributes;
             resourceInputs["clientId"] = undefined /*out*/;
             resourceInputs["clientSecret"] = undefined /*out*/;
+            resourceInputs["clientSecretArn"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
         } else {
             resourceInputs["accessTokenValidity"] = undefined /*out*/;
@@ -280,6 +293,7 @@ export class UserPoolClient extends pulumi.CustomResource {
             resourceInputs["clientId"] = undefined /*out*/;
             resourceInputs["clientName"] = undefined /*out*/;
             resourceInputs["clientSecret"] = undefined /*out*/;
+            resourceInputs["clientSecretArn"] = undefined /*out*/;
             resourceInputs["defaultRedirectUri"] = undefined /*out*/;
             resourceInputs["enablePropagateAdditionalUserContextData"] = undefined /*out*/;
             resourceInputs["enableTokenRevocation"] = undefined /*out*/;
@@ -289,6 +303,7 @@ export class UserPoolClient extends pulumi.CustomResource {
             resourceInputs["logoutUrls"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["preventUserExistenceErrors"] = undefined /*out*/;
+            resourceInputs["publishSecretsInAwsSecretsManager"] = undefined /*out*/;
             resourceInputs["readAttributes"] = undefined /*out*/;
             resourceInputs["refreshTokenRotation"] = undefined /*out*/;
             resourceInputs["refreshTokenValidity"] = undefined /*out*/;
@@ -439,6 +454,10 @@ export interface UserPoolClientArgs {
      * Defaults to `LEGACY` when you don't provide a value.
      */
     preventUserExistenceErrors?: pulumi.Input<string | undefined>;
+    /**
+     * When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+     */
+    publishSecretsInAwsSecretsManager?: pulumi.Input<boolean | undefined>;
     /**
      * The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. An example of this kind of activity is when your user selects a link to view their profile information.
      *

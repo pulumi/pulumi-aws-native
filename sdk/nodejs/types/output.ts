@@ -22401,6 +22401,42 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * An API key credential provider used by a policy information provider to authenticate outbound requests.
+     */
+    export interface PolicyEngineApiKeyCredentialProvider {
+        /**
+         * The ARN of the API key credential provider.
+         */
+        arn: string;
+    }
+
+    /**
+     * Marker indicating the policy information provider authenticates using the policy engine's IAM identity.
+     */
+    export interface PolicyEngineIamCredentials {
+    }
+
+    /**
+     * The configuration for a single policy information provider on the policy engine.
+     */
+    export interface PolicyEnginePolicyInformationProviderConfiguration {
+        credentialProvider: outputs.bedrockagentcore.PolicyEnginePolicyInformationProviderCredentialProvider;
+        settings?: {[key: string]: any};
+        /**
+         * The HTTPS endpoint the policy information provider calls.
+         */
+        url?: string;
+    }
+
+    /**
+     * The credential provider a policy information provider uses to authenticate outbound requests.
+     */
+    export interface PolicyEnginePolicyInformationProviderCredentialProvider {
+        apiKey?: outputs.bedrockagentcore.PolicyEngineApiKeyCredentialProvider;
+        iam?: outputs.bedrockagentcore.PolicyEngineIamCredentials;
+    }
+
+    /**
      * A policy statement within the AgentCore Policy system.
      */
     export interface PolicyStatement {
@@ -22456,6 +22492,7 @@ export namespace bedrockagentcore {
      */
     export interface RuntimeCapacityProviderConfiguration {
         capacityProviderArn: string;
+        operatingSystemConfiguration?: outputs.bedrockagentcore.RuntimeOperatingSystemConfiguration;
     }
 
     /**
@@ -22464,6 +22501,14 @@ export namespace bedrockagentcore {
     export interface RuntimeCapacityProviderVolumeConfiguration {
         mountPath: string;
         volumeName: string;
+    }
+
+    /**
+     * A reference to a private CA certificate. Specify exactly one certificate source.
+     */
+    export interface RuntimeCertificateConfiguration {
+        s3?: outputs.bedrockagentcore.RuntimeS3CertificateConfiguration;
+        secretsManager?: outputs.bedrockagentcore.RuntimeSecretsManagerCertificateConfiguration;
     }
 
     /**
@@ -22498,6 +22543,13 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * CPU configuration for the agent runtime
+     */
+    export interface RuntimeCpuConfiguration {
+        architecture: enums.bedrockagentcore.RuntimeCpuArchitecture;
+    }
+
+    /**
      * Required custom claim
      */
     export interface RuntimeCustomClaimValidationType {
@@ -22520,6 +22572,7 @@ export namespace bedrockagentcore {
         allowedClients?: string[];
         allowedScopes?: string[];
         allowedWorkloadConfiguration?: outputs.bedrockagentcore.RuntimeAllowedWorkloadConfiguration;
+        certificateConfigurations?: outputs.bedrockagentcore.RuntimeCertificateConfiguration[];
         customClaims?: outputs.bedrockagentcore.RuntimeCustomClaimValidationType[];
         /**
          * The configuration authorization.
@@ -22605,6 +22658,13 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * Linux-specific operating system configuration
+     */
+    export interface RuntimeLinuxOperatingSystemConfiguration {
+        privilegeMode?: enums.bedrockagentcore.RuntimePrivilegeMode;
+    }
+
+    /**
      * Managed VPC resource configuration
      */
     export interface RuntimeManagedVpcResource {
@@ -22640,6 +22700,13 @@ export namespace bedrockagentcore {
          */
         networkMode: enums.bedrockagentcore.RuntimeNetworkMode;
         networkModeConfig?: outputs.bedrockagentcore.RuntimeVpcConfig;
+    }
+
+    /**
+     * Operating system configuration for the agent runtime
+     */
+    export interface RuntimeOperatingSystemConfiguration {
+        linux?: outputs.bedrockagentcore.RuntimeLinuxOperatingSystemConfiguration;
     }
 
     /**
@@ -22702,6 +22769,20 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+     */
+    export interface RuntimeS3CertificateConfiguration {
+        /**
+         * The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+         */
+        bucketOwnerAccountId?: string;
+        /**
+         * The URI of the Amazon S3 object that contains the PEM-encoded certificate
+         */
+        uri: string;
+    }
+
+    /**
      * Configuration for S3 Files access point filesystem
      */
     export interface RuntimeS3FilesAccessPointConfiguration {
@@ -22725,6 +22806,16 @@ export namespace bedrockagentcore {
          * S3 object version ID
          */
         versionId?: string;
+    }
+
+    /**
+     * A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+     */
+    export interface RuntimeSecretsManagerCertificateConfiguration {
+        /**
+         * The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+         */
+        secretArn: string;
     }
 
     /**
@@ -25108,17 +25199,7 @@ export namespace cloudextensions {
         /**
          * The defaults for HTTP interfaces.
          */
-        http?: outputs.cloudextensions.InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties;
-    }
-
-    /**
-     * The defaults for HTTP interfaces.
-     */
-    export interface InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties {
-        /**
-         * The authentication inherited for HTTP interfaces.
-         */
-        authentication?: outputs.cloudextensions.ProfileEntryInheritedAuthentication;
+        http?: outputs.cloudextensions.ProfileEntryInheritedHttp;
     }
 
     /**
@@ -25288,7 +25369,7 @@ export namespace cloudextensions {
         /**
          * Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
          */
-        extensionKey?: outputs.cloudextensions.ProfileEntryInheritedAuthenticationExtensionKeyProperties;
+        extensionKey?: outputs.cloudextensions.ProfileEntryInheritedExtensionKey;
         /**
          * Whether clients may interact with the extension interface without authenticating.
          */
@@ -25302,11 +25383,21 @@ export namespace cloudextensions {
     /**
      * Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
      */
-    export interface ProfileEntryInheritedAuthenticationExtensionKeyProperties {
+    export interface ProfileEntryInheritedExtensionKey {
         /**
          * The service-generated access key id.
          */
         accessKeyId?: string;
+    }
+
+    /**
+     * The defaults for HTTP interfaces.
+     */
+    export interface ProfileEntryInheritedHttp {
+        /**
+         * The authentication inherited for HTTP interfaces.
+         */
+        authentication?: outputs.cloudextensions.ProfileEntryInheritedAuthentication;
     }
 
     /**
@@ -31152,6 +31243,17 @@ export namespace cognito {
         recoveryMechanisms?: outputs.cognito.UserPoolRecoveryOption[];
     }
 
+    export interface UserPoolAcrConfiguration {
+        level1?: outputs.cognito.UserPoolAcrLevelConfig;
+        level2?: outputs.cognito.UserPoolAcrLevelConfig;
+        level3?: outputs.cognito.UserPoolAcrLevelConfig;
+        level4?: outputs.cognito.UserPoolAcrLevelConfig;
+    }
+
+    export interface UserPoolAcrLevelConfig {
+        acrValue: string;
+    }
+
     export interface UserPoolAddOns {
         /**
          * Threat protection configuration options for additional authentication types in your user pool, including custom authentication.
@@ -31366,6 +31468,13 @@ export namespace cognito {
         inTemplateId?: string;
         originationIdentity?: string;
         region?: string;
+    }
+
+    export interface UserPoolIdentityProviderAcrMapping {
+        level1?: string;
+        level2?: string;
+        level3?: string;
+        level4?: string;
     }
 
     export interface UserPoolInboundFederation {
@@ -35676,6 +35785,21 @@ export namespace connectcampaignsv2 {
      */
     export interface CampaignWhatsAppOutboundMode {
         agentlessConfig?: outputs.connectcampaignsv2.CampaignAgentlessConfig;
+    }
+
+    /**
+     * Encryption config for the Connect instance. Sensitive data is always encrypted; if disabled the service encrypts with its own key, if enabled a KMS key must be provided and KMS charges apply.
+     */
+    export interface InstanceOnboardingEncryptionConfig {
+        /**
+         * Whether custom (KMS) encryption is enabled.
+         */
+        enabled: boolean;
+        encryptionType?: enums.connectcampaignsv2.InstanceOnboardingEncryptionType;
+        /**
+         * The KMS key ARN used when custom encryption is enabled.
+         */
+        keyArn?: string;
     }
 
 }
@@ -46054,6 +46178,10 @@ export namespace ec2 {
          */
         snapshotId?: string;
         /**
+         * The throughput that the volume supports, in MiB/s. This parameter is valid only for gp3 volumes. Valid Range: minimum value of 125, maximum value of 2000.
+         */
+        throughput?: number;
+        /**
          * The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.
          */
         volumeSize?: number;
@@ -50468,9 +50596,12 @@ export namespace ecr {
         rules: outputs.ecr.ReplicationConfigurationReplicationRule[];
     }
 
+    /**
+     * The delete replication configuration for a replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals in the source registry to the replication destinations.
+     */
     export interface ReplicationConfigurationDeleteReplication {
         /**
-         * Whether image deletions and image tag removals in the source registry are replicated to the replication destinations.
+         * Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals.
          */
         enabled: boolean;
     }
@@ -50493,6 +50624,9 @@ export namespace ecr {
      * An array of objects representing the replication destinations and repository filters for a replication configuration.
      */
     export interface ReplicationConfigurationReplicationRule {
+        /**
+         * The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
+         */
         deleteReplication?: outputs.ecr.ReplicationConfigurationDeleteReplication;
         /**
          * An array of objects representing the destination for a replication rule.
@@ -85118,6 +85252,22 @@ export namespace mediaconnect {
      */
     export interface RouterOutputResourceFabricConfiguration {
         recoveryLatencyMode: enums.mediaconnect.RouterOutputResourceFabricLatencyMode;
+        switchingConfiguration?: outputs.mediaconnect.RouterOutputResourceFabricSwitchingConfiguration0Properties | outputs.mediaconnect.RouterOutputResourceFabricSwitchingConfiguration1Properties;
+        switchingMode?: enums.mediaconnect.RouterOutputResourceFabricSwitchingMode;
+    }
+
+    /**
+     * The configuration settings for switching between router inputs.
+     */
+    export interface RouterOutputResourceFabricSwitchingConfiguration0Properties {
+        immediate: outputs.mediaconnect.RouterOutputResourceImmediateFabricSwitchingConfiguration;
+    }
+
+    /**
+     * The configuration settings for switching between router inputs.
+     */
+    export interface RouterOutputResourceFabricSwitchingConfiguration1Properties {
+        keyFrame: outputs.mediaconnect.RouterOutputResourceKeyFrameFabricSwitchingConfiguration;
     }
 
     /**
@@ -85140,6 +85290,22 @@ export namespace mediaconnect {
      */
     export interface RouterOutputResourceFlowTransitEncryptionKeyConfiguration1Properties {
         automatic: outputs.mediaconnect.RouterOutputResourceAutomaticEncryptionKeyConfiguration;
+    }
+
+    /**
+     * The switching configuration where the router output switches to the new router input immediately. This type does not require any additional settings.
+     */
+    export interface RouterOutputResourceImmediateFabricSwitchingConfiguration {
+    }
+
+    /**
+     * The switching configuration where the router output waits for a key frame on the new router input before it switches.
+     */
+    export interface RouterOutputResourceKeyFrameFabricSwitchingConfiguration {
+        /**
+         * The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000.
+         */
+        keyFrameWaitMilliseconds?: number;
     }
 
     /**
@@ -94568,13 +94734,7 @@ export namespace paymentcryptography {
     }
 
     export interface KeyReplicationStatusType {
-        /**
-         * The ARN of the AWS KMS key that protects the replica in this region.
-         */
         kmsEncryptionKeyArn?: string;
-        /**
-         * The AWS KMS key requested for this region, when replication failed before its ARN was known.
-         */
         kmsEncryptionKeyId?: string;
         /**
          * The current status of key replication in this AWS Region .

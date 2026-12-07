@@ -34,6 +34,10 @@ namespace Pulumi.AwsNative.Ec2.Outputs
         /// </summary>
         public readonly string? SnapshotId;
         /// <summary>
+        /// The throughput that the volume supports, in MiB/s. This parameter is valid only for gp3 volumes. Valid Range: minimum value of 125, maximum value of 2000.
+        /// </summary>
+        public readonly int? Throughput;
+        /// <summary>
         /// The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.
         /// </summary>
         public readonly int? VolumeSize;
@@ -54,6 +58,8 @@ namespace Pulumi.AwsNative.Ec2.Outputs
 
             string? snapshotId,
 
+            int? throughput,
+
             int? volumeSize,
 
             string? volumeType)
@@ -63,6 +69,7 @@ namespace Pulumi.AwsNative.Ec2.Outputs
             Iops = iops;
             KmsKeyId = kmsKeyId;
             SnapshotId = snapshotId;
+            Throughput = throughput;
             VolumeSize = volumeSize;
             VolumeType = volumeType;
         }

@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from .. import outputs as _root_outputs
 from ._enums import *
 
@@ -25,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetPolicyEngineResult:
-    def __init__(__self__, created_at=None, description=None, policy_engine_arn=None, policy_engine_id=None, status=None, status_reasons=None, tags=None, updated_at=None):
+    def __init__(__self__, created_at=None, description=None, policy_engine_arn=None, policy_engine_id=None, policy_information_provider_configuration=None, status=None, status_reasons=None, tags=None, updated_at=None):
         if created_at and not isinstance(created_at, str):
             raise TypeError("Expected argument 'created_at' to be a str")
         pulumi.set(__self__, "created_at", created_at)
@@ -38,6 +39,9 @@ class GetPolicyEngineResult:
         if policy_engine_id and not isinstance(policy_engine_id, str):
             raise TypeError("Expected argument 'policy_engine_id' to be a str")
         pulumi.set(__self__, "policy_engine_id", policy_engine_id)
+        if policy_information_provider_configuration and not isinstance(policy_information_provider_configuration, dict):
+            raise TypeError("Expected argument 'policy_information_provider_configuration' to be a dict")
+        pulumi.set(__self__, "policy_information_provider_configuration", policy_information_provider_configuration)
         if status and not isinstance(status, str):
             raise TypeError("Expected argument 'status' to be a str")
         pulumi.set(__self__, "status", status)
@@ -84,6 +88,14 @@ class GetPolicyEngineResult:
         return pulumi.get(self, "policy_engine_id")
 
     @_builtins.property
+    @pulumi.getter(name="policyInformationProviderConfiguration")
+    def policy_information_provider_configuration(self) -> Optional[Mapping[str, 'outputs.PolicyEnginePolicyInformationProviderConfiguration']]:
+        """
+        The policy information provider configurations associated with the policy engine, keyed by provider template id.
+        """
+        return pulumi.get(self, "policy_information_provider_configuration")
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> Optional['PolicyEngineStatus']:
         """
@@ -126,6 +138,7 @@ class AwaitableGetPolicyEngineResult(GetPolicyEngineResult):
             description=self.description,
             policy_engine_arn=self.policy_engine_arn,
             policy_engine_id=self.policy_engine_id,
+            policy_information_provider_configuration=self.policy_information_provider_configuration,
             status=self.status,
             status_reasons=self.status_reasons,
             tags=self.tags,
@@ -149,6 +162,7 @@ def get_policy_engine(policy_engine_arn: Optional[_builtins.str] = None,
         description=pulumi.get(__ret__, 'description'),
         policy_engine_arn=pulumi.get(__ret__, 'policy_engine_arn'),
         policy_engine_id=pulumi.get(__ret__, 'policy_engine_id'),
+        policy_information_provider_configuration=pulumi.get(__ret__, 'policy_information_provider_configuration'),
         status=pulumi.get(__ret__, 'status'),
         status_reasons=pulumi.get(__ret__, 'status_reasons'),
         tags=pulumi.get(__ret__, 'tags'),
@@ -169,6 +183,7 @@ def get_policy_engine_output(policy_engine_arn: pulumi.Input[Optional[_builtins.
         description=pulumi.get(__response__, 'description'),
         policy_engine_arn=pulumi.get(__response__, 'policy_engine_arn'),
         policy_engine_id=pulumi.get(__response__, 'policy_engine_id'),
+        policy_information_provider_configuration=pulumi.get(__response__, 'policy_information_provider_configuration'),
         status=pulumi.get(__response__, 'status'),
         status_reasons=pulumi.get(__response__, 'status_reasons'),
         tags=pulumi.get(__response__, 'tags'),

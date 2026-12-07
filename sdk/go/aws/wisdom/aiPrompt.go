@@ -88,7 +88,6 @@ func NewAiPrompt(ctx *pulumi.Context,
 		"apiFormat",
 		"assistantId",
 		"name",
-		"tags.*",
 		"templateType",
 		"type",
 	})

@@ -126,10 +126,12 @@ __all__ = [
     'RuntimeAgentManagedRuntimeType',
     'RuntimeAgentStatus',
     'RuntimeClaimMatchOperator',
+    'RuntimeCpuArchitecture',
     'RuntimeEndpointAgentRuntimeEndpointStatus',
     'RuntimeInboundTokenClaimValueType',
     'RuntimeManagedVpcResourceEndpointIpAddressType',
     'RuntimeNetworkMode',
+    'RuntimePrivilegeMode',
     'RuntimeProtocolConfiguration',
 ]
 
@@ -1250,6 +1252,15 @@ class RuntimeClaimMatchOperator(_builtins.str, Enum):
     CONTAINS_ANY = "CONTAINS_ANY"
 
 
+@pulumi.type_token("aws-native:bedrockagentcore:RuntimeCpuArchitecture")
+class RuntimeCpuArchitecture(_builtins.str, Enum):
+    """
+    CPU architecture for the agent runtime
+    """
+    ARM64 = "ARM64"
+    X8664 = "X86_64"
+
+
 @pulumi.type_token("aws-native:bedrockagentcore:RuntimeEndpointAgentRuntimeEndpointStatus")
 class RuntimeEndpointAgentRuntimeEndpointStatus(_builtins.str, Enum):
     CREATING = "CREATING"
@@ -1286,6 +1297,15 @@ class RuntimeNetworkMode(_builtins.str, Enum):
     """
     PUBLIC = "PUBLIC"
     VPC = "VPC"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:RuntimePrivilegeMode")
+class RuntimePrivilegeMode(_builtins.str, Enum):
+    """
+    The privilege mode for the operating system
+    """
+    STANDARD = "STANDARD"
+    PRIVILEGED = "PRIVILEGED"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:RuntimeProtocolConfiguration")

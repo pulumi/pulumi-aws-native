@@ -52,6 +52,12 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         public Output<string> PolicyEngineId { get; private set; } = null!;
 
         /// <summary>
+        /// The policy information provider configurations associated with the policy engine, keyed by provider template id.
+        /// </summary>
+        [Output("policyInformationProviderConfiguration")]
+        public Output<ImmutableDictionary<string, Outputs.PolicyEnginePolicyInformationProviderConfiguration>?> PolicyInformationProviderConfiguration { get; private set; } = null!;
+
+        /// <summary>
         /// The current status of the policy engine
         /// </summary>
         [Output("status")]
@@ -142,6 +148,18 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        [Input("policyInformationProviderConfiguration")]
+        private InputMap<Inputs.PolicyEnginePolicyInformationProviderConfigurationArgs>? _policyInformationProviderConfiguration;
+
+        /// <summary>
+        /// The policy information provider configurations associated with the policy engine, keyed by provider template id.
+        /// </summary>
+        public InputMap<Inputs.PolicyEnginePolicyInformationProviderConfigurationArgs> PolicyInformationProviderConfiguration
+        {
+            get => _policyInformationProviderConfiguration ?? (_policyInformationProviderConfiguration = new InputMap<Inputs.PolicyEnginePolicyInformationProviderConfigurationArgs>());
+            set => _policyInformationProviderConfiguration = value;
+        }
 
         [Input("tags")]
         private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;

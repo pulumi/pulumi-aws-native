@@ -76,6 +76,10 @@ namespace Pulumi.AwsNative.Wisdom
         /// </summary>
         public readonly Outputs.KnowledgeBaseRenderingConfiguration? RenderingConfiguration;
         /// <summary>
+        /// The tags used to organize, track, or control access for this resource.
+        /// </summary>
+        public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
+        /// <summary>
         /// Contains details about how to ingest the documents in a data source.
         /// </summary>
         public readonly Outputs.KnowledgeBaseVectorIngestionConfiguration? VectorIngestionConfiguration;
@@ -88,11 +92,14 @@ namespace Pulumi.AwsNative.Wisdom
 
             Outputs.KnowledgeBaseRenderingConfiguration? renderingConfiguration,
 
+            ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags,
+
             Outputs.KnowledgeBaseVectorIngestionConfiguration? vectorIngestionConfiguration)
         {
             KnowledgeBaseArn = knowledgeBaseArn;
             KnowledgeBaseId = knowledgeBaseId;
             RenderingConfiguration = renderingConfiguration;
+            Tags = tags;
             VectorIngestionConfiguration = vectorIngestionConfiguration;
         }
     }

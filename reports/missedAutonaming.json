@@ -2536,6 +2536,13 @@
         "$ref": "#/types/aws-native:bedrockagentcore:RuntimeCapacityProviderConfiguration",
         "description": "Capacity provider configuration for the agent runtime"
       },
+      "cpuConfigurations": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:bedrockagentcore:RuntimeCpuConfiguration"
+        },
+        "description": "CPU configurations for the agent runtime"
+      },
       "description": {
         "type": "string",
         "description": "Description of the resource"
@@ -2595,6 +2602,9 @@
           "type": "string"
         },
         "description": "The tags for the agent."
+      },
+      "workloadIdentityTemplateArn": {
+        "type": "string"
       }
     }
   },
@@ -4455,6 +4465,37 @@
       "viewContentSha256": {
         "type": "string",
         "description": "The view content hash to be checked."
+      }
+    }
+  },
+  "aws-native:connectcampaignsv2:InstanceIntegration": {
+    "cfTypeName": "AWS::ConnectCampaignsV2::InstanceIntegration",
+    "properties": {
+      "connectInstanceId": {
+        "type": "string"
+      },
+      "integrationArn": {
+        "type": "string"
+      },
+      "integrationType": {
+        "$ref": "#/types/aws-native:connectcampaignsv2:InstanceIntegrationIntegrationType"
+      },
+      "objectTypeNames": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "aws-native:connectcampaignsv2:InstanceOnboarding": {
+    "cfTypeName": "AWS::ConnectCampaignsV2::InstanceOnboarding",
+    "properties": {
+      "connectInstanceId": {
+        "type": "string"
+      },
+      "encryptionConfig": {
+        "$ref": "#/types/aws-native:connectcampaignsv2:InstanceOnboardingEncryptionConfig"
       }
     }
   },
@@ -7465,7 +7506,11 @@
       },
       "availabilityZone": {
         "type": "string",
-        "description": "The Availability Zone of the instance."
+        "description": "The Availability Zone of the instance. \n\nOn input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you."
+      },
+      "availabilityZoneId": {
+        "type": "string",
+        "description": "The ID of the Availability Zone of the instance. \n\nOn input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you."
       },
       "blockDeviceMappings": {
         "type": "array",

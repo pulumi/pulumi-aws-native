@@ -226,4 +226,66 @@ namespace Pulumi.AwsNative.ConnectCampaignsV2
 
         public override string ToString() => _value;
     }
+
+    /// <summary>
+    /// The type of the integrated resource.
+    /// </summary>
+    [EnumType]
+    public readonly struct InstanceIntegrationIntegrationType : IEquatable<InstanceIntegrationIntegrationType>
+    {
+        private readonly string _value;
+
+        private InstanceIntegrationIntegrationType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static InstanceIntegrationIntegrationType CustomerProfiles { get; } = new InstanceIntegrationIntegrationType("CUSTOMER_PROFILES");
+        public static InstanceIntegrationIntegrationType QConnect { get; } = new InstanceIntegrationIntegrationType("Q_CONNECT");
+        public static InstanceIntegrationIntegrationType Lambda { get; } = new InstanceIntegrationIntegrationType("LAMBDA");
+
+        public static bool operator ==(InstanceIntegrationIntegrationType left, InstanceIntegrationIntegrationType right) => left.Equals(right);
+        public static bool operator !=(InstanceIntegrationIntegrationType left, InstanceIntegrationIntegrationType right) => !left.Equals(right);
+
+        public static explicit operator string(InstanceIntegrationIntegrationType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is InstanceIntegrationIntegrationType other && Equals(other);
+        public bool Equals(InstanceIntegrationIntegrationType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Server-side encryption type. KMS is the only supported type.
+    /// </summary>
+    [EnumType]
+    public readonly struct InstanceOnboardingEncryptionType : IEquatable<InstanceOnboardingEncryptionType>
+    {
+        private readonly string _value;
+
+        private InstanceOnboardingEncryptionType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static InstanceOnboardingEncryptionType Kms { get; } = new InstanceOnboardingEncryptionType("KMS");
+
+        public static bool operator ==(InstanceOnboardingEncryptionType left, InstanceOnboardingEncryptionType right) => left.Equals(right);
+        public static bool operator !=(InstanceOnboardingEncryptionType left, InstanceOnboardingEncryptionType right) => !left.Equals(right);
+
+        public static explicit operator string(InstanceOnboardingEncryptionType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is InstanceOnboardingEncryptionType other && Equals(other);
+        public bool Equals(InstanceOnboardingEncryptionType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
 }

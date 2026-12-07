@@ -19,6 +19,7 @@ const (
 	AccountPolicyPolicyTypeFieldIndexPolicy         = AccountPolicyPolicyType("FIELD_INDEX_POLICY")
 	AccountPolicyPolicyTypeTransformerPolicy        = AccountPolicyPolicyType("TRANSFORMER_POLICY")
 	AccountPolicyPolicyTypeMetricExtractionPolicy   = AccountPolicyPolicyType("METRIC_EXTRACTION_POLICY")
+	AccountPolicyPolicyTypeRetentionPolicy          = AccountPolicyPolicyType("RETENTION_POLICY")
 )
 
 func (AccountPolicyPolicyType) ElementType() reflect.Type {
@@ -148,6 +149,7 @@ func (o AccountPolicyPolicyTypePtrOutput) ToStringPtrOutputWithContext(ctx conte
 //	AccountPolicyPolicyTypeFieldIndexPolicy
 //	AccountPolicyPolicyTypeTransformerPolicy
 //	AccountPolicyPolicyTypeMetricExtractionPolicy
+//	AccountPolicyPolicyTypeRetentionPolicy
 type AccountPolicyPolicyTypeInput interface {
 	pulumi.Input
 

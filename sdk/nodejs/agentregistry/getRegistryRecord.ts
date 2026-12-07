@@ -57,6 +57,18 @@ export interface GetRegistryRecordResult {
      */
     readonly name?: string;
     /**
+     * The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+     */
+    readonly quarantineStatus?: enums.agentregistry.RegistryRecordQuarantineStatus;
+    /**
+     * The timestamp when the workload was quarantined.
+     */
+    readonly quarantinedAt?: string;
+    /**
+     * The AWS account ID that quarantined the workload.
+     */
+    readonly quarantinedBy?: string;
+    /**
      * The Amazon Resource Name (ARN) of the registry record.
      */
     readonly recordArn?: string;

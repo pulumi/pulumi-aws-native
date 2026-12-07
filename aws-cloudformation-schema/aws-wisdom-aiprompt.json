@@ -137,16 +137,16 @@
   },
   "required" : [ "ApiFormat", "ModelId", "TemplateConfiguration", "TemplateType", "Type" ],
   "readOnlyProperties" : [ "/properties/AIPromptArn", "/properties/AIPromptId", "/properties/AssistantArn", "/properties/ModifiedTimeSeconds" ],
-  "createOnlyProperties" : [ "/properties/ApiFormat", "/properties/AssistantId", "/properties/Name", "/properties/Tags", "/properties/TemplateType", "/properties/Type" ],
+  "createOnlyProperties" : [ "/properties/ApiFormat", "/properties/AssistantId", "/properties/Name", "/properties/TemplateType", "/properties/Type" ],
   "primaryIdentifier" : [ "/properties/AIPromptId", "/properties/AssistantId" ],
   "additionalIdentifiers" : [ [ "/properties/AIPromptArn", "/properties/AssistantArn" ] ],
   "tagging" : {
     "taggable" : true,
     "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false,
+    "tagUpdatable" : true,
+    "cloudFormationSystemTags" : true,
     "tagProperty" : "/properties/Tags",
-    "permissions" : [ "wisdom:TagResource" ]
+    "permissions" : [ "wisdom:TagResource", "wisdom:UntagResource" ]
   },
   "handlers" : {
     "create" : {
@@ -156,7 +156,7 @@
       "permissions" : [ "wisdom:GetAIPrompt" ]
     },
     "update" : {
-      "permissions" : [ "wisdom:UpdateAIPrompt" ]
+      "permissions" : [ "wisdom:UpdateAIPrompt", "wisdom:GetAIPrompt", "wisdom:TagResource", "wisdom:UntagResource" ]
     },
     "delete" : {
       "permissions" : [ "wisdom:DeleteAIPrompt" ]

@@ -257,6 +257,9 @@ class RegistryRecord(pulumi.CustomResource):
             __props__.__dict__["artifact"] = None
             __props__.__dict__["created_at"] = None
             __props__.__dict__["created_by"] = None
+            __props__.__dict__["quarantine_status"] = None
+            __props__.__dict__["quarantined_at"] = None
+            __props__.__dict__["quarantined_by"] = None
             __props__.__dict__["record_arn"] = None
             __props__.__dict__["record_id"] = None
             __props__.__dict__["registry_arn"] = None
@@ -295,6 +298,9 @@ class RegistryRecord(pulumi.CustomResource):
         __props__.__dict__["descriptors"] = None
         __props__.__dict__["display_name"] = None
         __props__.__dict__["name"] = None
+        __props__.__dict__["quarantine_status"] = None
+        __props__.__dict__["quarantined_at"] = None
+        __props__.__dict__["quarantined_by"] = None
         __props__.__dict__["record_arn"] = None
         __props__.__dict__["record_id"] = None
         __props__.__dict__["record_type"] = None
@@ -375,6 +381,30 @@ class RegistryRecord(pulumi.CustomResource):
         The name of the registry record.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="quarantineStatus")
+    def quarantine_status(self) -> pulumi.Output['RegistryRecordQuarantineStatus']:
+        """
+        The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+        """
+        return pulumi.get(self, "quarantine_status")
+
+    @_builtins.property
+    @pulumi.getter(name="quarantinedAt")
+    def quarantined_at(self) -> pulumi.Output[_builtins.str]:
+        """
+        The timestamp when the workload was quarantined.
+        """
+        return pulumi.get(self, "quarantined_at")
+
+    @_builtins.property
+    @pulumi.getter(name="quarantinedBy")
+    def quarantined_by(self) -> pulumi.Output[_builtins.str]:
+        """
+        The AWS account ID that quarantined the workload.
+        """
+        return pulumi.get(self, "quarantined_by")
 
     @_builtins.property
     @pulumi.getter(name="recordArn")

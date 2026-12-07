@@ -68,8 +68,11 @@ type UserPoolClient struct {
 	// The ID of the app client, for example `1example23456789` .
 	ClientId pulumi.StringOutput `pulumi:"clientId"`
 	// A friendly name for the app client that you want to create.
-	ClientName   pulumi.StringPtrOutput `pulumi:"clientName"`
-	ClientSecret pulumi.StringOutput    `pulumi:"clientSecret"`
+	ClientName pulumi.StringPtrOutput `pulumi:"clientName"`
+	// The app client secret. Not returned when Amazon Cognito manages the app client's secret in AWS Secrets Manager. Use ClientSecretArn instead.
+	ClientSecret pulumi.StringOutput `pulumi:"clientSecret"`
+	// The ARN of the AWS Secrets Manager secret that holds the app client's secret. Present only when Amazon Cognito manages the app client's secret in AWS Secrets Manager.
+	ClientSecretArn pulumi.StringOutput `pulumi:"clientSecretArn"`
 	// The default redirect URI. In app clients with one assigned IdP, replaces `redirect_uri` in authentication requests. Must be in the `CallbackURLs` list.
 	DefaultRedirectUri pulumi.StringPtrOutput `pulumi:"defaultRedirectUri"`
 	// When `true` , your application can include additional `UserContextData` in authentication requests. This data includes the IP address, and contributes to analysis by threat protection features. For more information about propagation of user context data, see [Adding session data to API requests](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-adaptive-authentication.html#user-pool-settings-adaptive-authentication-device-fingerprint) . If you don’t include this parameter, you can't send the source IP address to Amazon Cognito threat protection features. You can only activate `EnablePropagateAdditionalUserContextData` in an app client that has a client secret.
@@ -119,6 +122,8 @@ type UserPoolClient struct {
 	//
 	// Defaults to `LEGACY` when you don't provide a value.
 	PreventUserExistenceErrors pulumi.StringPtrOutput `pulumi:"preventUserExistenceErrors"`
+	// When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+	PublishSecretsInAwsSecretsManager pulumi.BoolPtrOutput `pulumi:"publishSecretsInAwsSecretsManager"`
 	// The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. An example of this kind of activity is when your user selects a link to view their profile information.
 	//
 	// When you don't specify the `ReadAttributes` for your app client, your app can read the values of `email_verified` , `phone_number_verified` , and the Standard attributes of your user pool. When your user pool app client has read access to these default attributes, `ReadAttributes` doesn't return any information. Amazon Cognito only populates `ReadAttributes` in the API response if you have specified your own custom set of read attributes.
@@ -304,6 +309,8 @@ type userPoolClientArgs struct {
 	//
 	// Defaults to `LEGACY` when you don't provide a value.
 	PreventUserExistenceErrors *string `pulumi:"preventUserExistenceErrors"`
+	// When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+	PublishSecretsInAwsSecretsManager *bool `pulumi:"publishSecretsInAwsSecretsManager"`
 	// The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. An example of this kind of activity is when your user selects a link to view their profile information.
 	//
 	// When you don't specify the `ReadAttributes` for your app client, your app can read the values of `email_verified` , `phone_number_verified` , and the Standard attributes of your user pool. When your user pool app client has read access to these default attributes, `ReadAttributes` doesn't return any information. Amazon Cognito only populates `ReadAttributes` in the API response if you have specified your own custom set of read attributes.
@@ -437,6 +444,8 @@ type UserPoolClientArgs struct {
 	//
 	// Defaults to `LEGACY` when you don't provide a value.
 	PreventUserExistenceErrors pulumi.StringPtrInput
+	// When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+	PublishSecretsInAwsSecretsManager pulumi.BoolPtrInput
 	// The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. An example of this kind of activity is when your user selects a link to view their profile information.
 	//
 	// When you don't specify the `ReadAttributes` for your app client, your app can read the values of `email_verified` , `phone_number_verified` , and the Standard attributes of your user pool. When your user pool app client has read access to these default attributes, `ReadAttributes` doesn't return any information. Amazon Cognito only populates `ReadAttributes` in the API response if you have specified your own custom set of read attributes.
@@ -586,8 +595,14 @@ func (o UserPoolClientOutput) ClientName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *UserPoolClient) pulumi.StringPtrOutput { return v.ClientName }).(pulumi.StringPtrOutput)
 }
 
+// The app client secret. Not returned when Amazon Cognito manages the app client's secret in AWS Secrets Manager. Use ClientSecretArn instead.
 func (o UserPoolClientOutput) ClientSecret() pulumi.StringOutput {
 	return o.ApplyT(func(v *UserPoolClient) pulumi.StringOutput { return v.ClientSecret }).(pulumi.StringOutput)
+}
+
+// The ARN of the AWS Secrets Manager secret that holds the app client's secret. Present only when Amazon Cognito manages the app client's secret in AWS Secrets Manager.
+func (o UserPoolClientOutput) ClientSecretArn() pulumi.StringOutput {
+	return o.ApplyT(func(v *UserPoolClient) pulumi.StringOutput { return v.ClientSecretArn }).(pulumi.StringOutput)
 }
 
 // The default redirect URI. In app clients with one assigned IdP, replaces `redirect_uri` in authentication requests. Must be in the `CallbackURLs` list.
@@ -664,6 +679,11 @@ func (o UserPoolClientOutput) Name() pulumi.StringOutput {
 // Defaults to `LEGACY` when you don't provide a value.
 func (o UserPoolClientOutput) PreventUserExistenceErrors() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *UserPoolClient) pulumi.StringPtrOutput { return v.PreventUserExistenceErrors }).(pulumi.StringPtrOutput)
+}
+
+// When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+func (o UserPoolClientOutput) PublishSecretsInAwsSecretsManager() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *UserPoolClient) pulumi.BoolPtrOutput { return v.PublishSecretsInAwsSecretsManager }).(pulumi.BoolPtrOutput)
 }
 
 // The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. An example of this kind of activity is when your user selects a link to view their profile information.

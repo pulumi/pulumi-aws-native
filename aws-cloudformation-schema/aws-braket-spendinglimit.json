@@ -116,7 +116,7 @@
       "permissions" : [ "braket:UpdateSpendingLimit", "braket:SearchSpendingLimits", "braket:TagResource", "braket:UntagResource" ]
     },
     "delete" : {
-      "permissions" : [ "braket:DeleteSpendingLimit", "braket:SearchSpendingLimits" ]
+      "permissions" : [ "braket:DeleteSpendingLimit", "braket:SearchSpendingLimits", "braket:ListTagsForResource" ]
     },
     "list" : {
       "permissions" : [ "braket:SearchSpendingLimits" ]

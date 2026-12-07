@@ -15,6 +15,9 @@ namespace Pulumi.AwsNative.Cognito
     [AwsNativeResourceType("aws-native:cognito:UserPoolIdentityProvider")]
     public partial class UserPoolIdentityProvider : global::Pulumi.CustomResource
     {
+        [Output("acrMapping")]
+        public Output<Outputs.UserPoolIdentityProviderAcrMapping?> AcrMapping { get; private set; } = null!;
+
         /// <summary>
         /// A mapping of IdP attributes to standard and custom user pool attributes. Specify a user pool attribute as the key of the key-value pair, and the IdP attribute claim name as the value.
         /// </summary>
@@ -130,6 +133,9 @@ namespace Pulumi.AwsNative.Cognito
 
     public sealed class UserPoolIdentityProviderArgs : global::Pulumi.ResourceArgs
     {
+        [Input("acrMapping")]
+        public Input<Inputs.UserPoolIdentityProviderAcrMappingArgs>? AcrMapping { get; set; }
+
         [Input("attributeMapping")]
         private InputMap<string>? _attributeMapping;
 

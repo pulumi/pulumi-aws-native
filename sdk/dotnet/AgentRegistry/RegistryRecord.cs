@@ -63,6 +63,24 @@ namespace Pulumi.AwsNative.AgentRegistry
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+        /// </summary>
+        [Output("quarantineStatus")]
+        public Output<Pulumi.AwsNative.AgentRegistry.RegistryRecordQuarantineStatus> QuarantineStatus { get; private set; } = null!;
+
+        /// <summary>
+        /// The timestamp when the workload was quarantined.
+        /// </summary>
+        [Output("quarantinedAt")]
+        public Output<string> QuarantinedAt { get; private set; } = null!;
+
+        /// <summary>
+        /// The AWS account ID that quarantined the workload.
+        /// </summary>
+        [Output("quarantinedBy")]
+        public Output<string> QuarantinedBy { get; private set; } = null!;
+
+        /// <summary>
         /// The Amazon Resource Name (ARN) of the registry record.
         /// </summary>
         [Output("recordArn")]

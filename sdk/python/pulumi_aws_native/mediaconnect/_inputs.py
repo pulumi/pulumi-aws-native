@@ -356,12 +356,20 @@ __all__ = [
     'RouterOutputResourceEndpointEncryptionSecretConfigurationArgsDict',
     'RouterOutputResourceFabricConfigurationArgs',
     'RouterOutputResourceFabricConfigurationArgsDict',
+    'RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs',
+    'RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgsDict',
+    'RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs',
+    'RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgsDict',
     'RouterOutputResourceFlowTransitEncryptionArgs',
     'RouterOutputResourceFlowTransitEncryptionArgsDict',
     'RouterOutputResourceFlowTransitEncryptionKeyConfiguration0PropertiesArgs',
     'RouterOutputResourceFlowTransitEncryptionKeyConfiguration0PropertiesArgsDict',
     'RouterOutputResourceFlowTransitEncryptionKeyConfiguration1PropertiesArgs',
     'RouterOutputResourceFlowTransitEncryptionKeyConfiguration1PropertiesArgsDict',
+    'RouterOutputResourceImmediateFabricSwitchingConfigurationArgs',
+    'RouterOutputResourceImmediateFabricSwitchingConfigurationArgsDict',
+    'RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs',
+    'RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgsDict',
     'RouterOutputResourceMaintenanceConfiguration0PropertiesArgs',
     'RouterOutputResourceMaintenanceConfiguration0PropertiesArgsDict',
     'RouterOutputResourceMaintenanceConfiguration1PropertiesArgs',
@@ -8903,15 +8911,23 @@ class RouterOutputResourceFabricConfigurationArgsDict(TypedDict):
     The fabric configuration settings for the router output.
     """
     recovery_latency_mode: pulumi.Input['RouterOutputResourceFabricLatencyMode']
+    switching_configuration: NotRequired[pulumi.Input[Optional[Union['RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgsDict', 'RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgsDict']]]]
+    switching_mode: NotRequired[pulumi.Input[Optional['RouterOutputResourceFabricSwitchingMode']]]
 
 @pulumi.input_type
 class RouterOutputResourceFabricConfigurationArgs:
     def __init__(__self__, *,
-                 recovery_latency_mode: pulumi.Input['RouterOutputResourceFabricLatencyMode']):
+                 recovery_latency_mode: pulumi.Input['RouterOutputResourceFabricLatencyMode'],
+                 switching_configuration: pulumi.Input[Optional[Union['RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs', 'RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs']]] = None,
+                 switching_mode: pulumi.Input[Optional['RouterOutputResourceFabricSwitchingMode']] = None):
         """
         The fabric configuration settings for the router output.
         """
         pulumi.set(__self__, "recovery_latency_mode", recovery_latency_mode)
+        if switching_configuration is not None:
+            pulumi.set(__self__, "switching_configuration", switching_configuration)
+        if switching_mode is not None:
+            pulumi.set(__self__, "switching_mode", switching_mode)
 
     @_builtins.property
     @pulumi.getter(name="recoveryLatencyMode")
@@ -8921,6 +8937,74 @@ class RouterOutputResourceFabricConfigurationArgs:
     @recovery_latency_mode.setter
     def recovery_latency_mode(self, value: pulumi.Input['RouterOutputResourceFabricLatencyMode']):
         pulumi.set(self, "recovery_latency_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="switchingConfiguration")
+    def switching_configuration(self) -> pulumi.Input[Optional[Union['RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs', 'RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs']]]:
+        return pulumi.get(self, "switching_configuration")
+
+    @switching_configuration.setter
+    def switching_configuration(self, value: pulumi.Input[Optional[Union['RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs', 'RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs']]]):
+        pulumi.set(self, "switching_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="switchingMode")
+    def switching_mode(self) -> pulumi.Input[Optional['RouterOutputResourceFabricSwitchingMode']]:
+        return pulumi.get(self, "switching_mode")
+
+    @switching_mode.setter
+    def switching_mode(self, value: pulumi.Input[Optional['RouterOutputResourceFabricSwitchingMode']]):
+        pulumi.set(self, "switching_mode", value)
+
+
+class RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgsDict(TypedDict):
+    """
+    The configuration settings for switching between router inputs.
+    """
+    immediate: pulumi.Input['RouterOutputResourceImmediateFabricSwitchingConfigurationArgsDict']
+
+@pulumi.input_type
+class RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs:
+    def __init__(__self__, *,
+                 immediate: pulumi.Input['RouterOutputResourceImmediateFabricSwitchingConfigurationArgs']):
+        """
+        The configuration settings for switching between router inputs.
+        """
+        pulumi.set(__self__, "immediate", immediate)
+
+    @_builtins.property
+    @pulumi.getter
+    def immediate(self) -> pulumi.Input['RouterOutputResourceImmediateFabricSwitchingConfigurationArgs']:
+        return pulumi.get(self, "immediate")
+
+    @immediate.setter
+    def immediate(self, value: pulumi.Input['RouterOutputResourceImmediateFabricSwitchingConfigurationArgs']):
+        pulumi.set(self, "immediate", value)
+
+
+class RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgsDict(TypedDict):
+    """
+    The configuration settings for switching between router inputs.
+    """
+    key_frame: pulumi.Input['RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgsDict']
+
+@pulumi.input_type
+class RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs:
+    def __init__(__self__, *,
+                 key_frame: pulumi.Input['RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs']):
+        """
+        The configuration settings for switching between router inputs.
+        """
+        pulumi.set(__self__, "key_frame", key_frame)
+
+    @_builtins.property
+    @pulumi.getter(name="keyFrame")
+    def key_frame(self) -> pulumi.Input['RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs']:
+        return pulumi.get(self, "key_frame")
+
+    @key_frame.setter
+    def key_frame(self, value: pulumi.Input['RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs']):
+        pulumi.set(self, "key_frame", value)
 
 
 class RouterOutputResourceFlowTransitEncryptionArgsDict(TypedDict):
@@ -9009,6 +9093,55 @@ class RouterOutputResourceFlowTransitEncryptionKeyConfiguration1PropertiesArgs:
     @automatic.setter
     def automatic(self, value: pulumi.Input['RouterOutputResourceAutomaticEncryptionKeyConfigurationArgs']):
         pulumi.set(self, "automatic", value)
+
+
+class RouterOutputResourceImmediateFabricSwitchingConfigurationArgsDict(TypedDict):
+    """
+    The switching configuration where the router output switches to the new router input immediately. This type does not require any additional settings.
+    """
+    pass
+
+@pulumi.input_type
+class RouterOutputResourceImmediateFabricSwitchingConfigurationArgs:
+    def __init__(__self__):
+        """
+        The switching configuration where the router output switches to the new router input immediately. This type does not require any additional settings.
+        """
+        pass
+
+
+class RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgsDict(TypedDict):
+    """
+    The switching configuration where the router output waits for a key frame on the new router input before it switches.
+    """
+    key_frame_wait_milliseconds: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000.
+    """
+
+@pulumi.input_type
+class RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs:
+    def __init__(__self__, *,
+                 key_frame_wait_milliseconds: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        The switching configuration where the router output waits for a key frame on the new router input before it switches.
+
+        :param pulumi.Input[_builtins.int] key_frame_wait_milliseconds: The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000.
+        """
+        if key_frame_wait_milliseconds is not None:
+            pulumi.set(__self__, "key_frame_wait_milliseconds", key_frame_wait_milliseconds)
+
+    @_builtins.property
+    @pulumi.getter(name="keyFrameWaitMilliseconds")
+    def key_frame_wait_milliseconds(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000.
+        """
+        return pulumi.get(self, "key_frame_wait_milliseconds")
+
+    @key_frame_wait_milliseconds.setter
+    def key_frame_wait_milliseconds(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "key_frame_wait_milliseconds", value)
 
 
 class RouterOutputResourceMaintenanceConfiguration0PropertiesArgsDict(TypedDict):

@@ -117,6 +117,7 @@ export interface GetRuntimeResult {
      * Workload identity details for the agent
      */
     readonly workloadIdentityDetails?: outputs.bedrockagentcore.RuntimeWorkloadIdentityDetails;
+    readonly workloadIdentityTemplateArn?: string;
 }
 /**
  * Resource Type definition for AWS::BedrockAgentCore::Runtime

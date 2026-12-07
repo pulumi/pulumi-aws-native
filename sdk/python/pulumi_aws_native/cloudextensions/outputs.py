@@ -22,7 +22,6 @@ __all__ = [
     'ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesHttpProperties',
     'InheritedProperties',
     'InheritedPropertiesInterfaceDefaultsProperties',
-    'InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties',
     'ProfileAuthentication',
     'ProfileAuthenticationExtensionKeyProperties',
     'ProfileAuthenticationExtensionKeyPropertiesSecretKeyProperties',
@@ -34,7 +33,8 @@ __all__ = [
     'ProfileEntryCapabilityDefinitionExecProperties',
     'ProfileEntryCapabilityDefinitionFilesystemProperties',
     'ProfileEntryInheritedAuthentication',
-    'ProfileEntryInheritedAuthenticationExtensionKeyProperties',
+    'ProfileEntryInheritedExtensionKey',
+    'ProfileEntryInheritedHttp',
     'ProfileEntryInterface',
     'ProfileEntryInterfaceHttpProperties',
     'VersionPolicyProperties',
@@ -204,46 +204,22 @@ class InheritedPropertiesInterfaceDefaultsProperties(dict):
     The interface defaults inherited from the profile.
     """
     def __init__(__self__, *,
-                 http: Optional['outputs.InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties'] = None):
+                 http: Optional['outputs.ProfileEntryInheritedHttp'] = None):
         """
         The interface defaults inherited from the profile.
 
-        :param 'InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties' http: The defaults for HTTP interfaces.
+        :param 'ProfileEntryInheritedHttp' http: The defaults for HTTP interfaces.
         """
         if http is not None:
             pulumi.set(__self__, "http", http)
 
     @_builtins.property
     @pulumi.getter
-    def http(self) -> Optional['outputs.InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties']:
+    def http(self) -> Optional['outputs.ProfileEntryInheritedHttp']:
         """
         The defaults for HTTP interfaces.
         """
         return pulumi.get(self, "http")
-
-
-@pulumi.output_type
-class InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties(dict):
-    """
-    The defaults for HTTP interfaces.
-    """
-    def __init__(__self__, *,
-                 authentication: Optional['outputs.ProfileEntryInheritedAuthentication'] = None):
-        """
-        The defaults for HTTP interfaces.
-
-        :param 'ProfileEntryInheritedAuthentication' authentication: The authentication inherited for HTTP interfaces.
-        """
-        if authentication is not None:
-            pulumi.set(__self__, "authentication", authentication)
-
-    @_builtins.property
-    @pulumi.getter
-    def authentication(self) -> Optional['outputs.ProfileEntryInheritedAuthentication']:
-        """
-        The authentication inherited for HTTP interfaces.
-        """
-        return pulumi.get(self, "authentication")
 
 
 @pulumi.output_type
@@ -817,13 +793,13 @@ class ProfileEntryInheritedAuthentication(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 extension_key: Optional['outputs.ProfileEntryInheritedAuthenticationExtensionKeyProperties'] = None,
+                 extension_key: Optional['outputs.ProfileEntryInheritedExtensionKey'] = None,
                  none: Optional[_builtins.bool] = None,
                  runtime_credentials: Optional[Any] = None):
         """
         The authentication an entry inherits. Exactly one member is set.
 
-        :param 'ProfileEntryInheritedAuthenticationExtensionKeyProperties' extension_key: Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
+        :param 'ProfileEntryInheritedExtensionKey' extension_key: Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
         :param _builtins.bool none: Whether clients may interact with the extension interface without authenticating.
         :param Any runtime_credentials: Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
         """
@@ -836,7 +812,7 @@ class ProfileEntryInheritedAuthentication(dict):
 
     @_builtins.property
     @pulumi.getter(name="extensionKey")
-    def extension_key(self) -> Optional['outputs.ProfileEntryInheritedAuthenticationExtensionKeyProperties']:
+    def extension_key(self) -> Optional['outputs.ProfileEntryInheritedExtensionKey']:
         """
         Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
         """
@@ -860,7 +836,7 @@ class ProfileEntryInheritedAuthentication(dict):
 
 
 @pulumi.output_type
-class ProfileEntryInheritedAuthenticationExtensionKeyProperties(dict):
+class ProfileEntryInheritedExtensionKey(dict):
     """
     Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
     """
@@ -871,14 +847,14 @@ class ProfileEntryInheritedAuthenticationExtensionKeyProperties(dict):
             suggest = "access_key_id"
 
         if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ProfileEntryInheritedAuthenticationExtensionKeyProperties. Access the value via the '{suggest}' property getter instead.")
+            pulumi.log.warn(f"Key '{key}' not found in ProfileEntryInheritedExtensionKey. Access the value via the '{suggest}' property getter instead.")
 
     def __getitem__(self, key: str) -> Any:
-        ProfileEntryInheritedAuthenticationExtensionKeyProperties.__key_warning(key)
+        ProfileEntryInheritedExtensionKey.__key_warning(key)
         return super().__getitem__(key)
 
     def get(self, key: str, default = None) -> Any:
-        ProfileEntryInheritedAuthenticationExtensionKeyProperties.__key_warning(key)
+        ProfileEntryInheritedExtensionKey.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,
@@ -898,6 +874,30 @@ class ProfileEntryInheritedAuthenticationExtensionKeyProperties(dict):
         The service-generated access key id.
         """
         return pulumi.get(self, "access_key_id")
+
+
+@pulumi.output_type
+class ProfileEntryInheritedHttp(dict):
+    """
+    The defaults for HTTP interfaces.
+    """
+    def __init__(__self__, *,
+                 authentication: Optional['outputs.ProfileEntryInheritedAuthentication'] = None):
+        """
+        The defaults for HTTP interfaces.
+
+        :param 'ProfileEntryInheritedAuthentication' authentication: The authentication inherited for HTTP interfaces.
+        """
+        if authentication is not None:
+            pulumi.set(__self__, "authentication", authentication)
+
+    @_builtins.property
+    @pulumi.getter
+    def authentication(self) -> Optional['outputs.ProfileEntryInheritedAuthentication']:
+        """
+        The authentication inherited for HTTP interfaces.
+        """
+        return pulumi.get(self, "authentication")
 
 
 @pulumi.output_type

@@ -188,9 +188,12 @@ class ReplicationConfigurationArgs:
 
 
 class ReplicationConfigurationDeleteReplicationArgsDict(TypedDict):
+    """
+    The delete replication configuration for a replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals in the source registry to the replication destinations.
+    """
     enabled: pulumi.Input[_builtins.bool]
     """
-    Whether image deletions and image tag removals in the source registry are replicated to the replication destinations.
+    Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals.
     """
 
 @pulumi.input_type
@@ -198,7 +201,9 @@ class ReplicationConfigurationDeleteReplicationArgs:
     def __init__(__self__, *,
                  enabled: pulumi.Input[_builtins.bool]):
         """
-        :param pulumi.Input[_builtins.bool] enabled: Whether image deletions and image tag removals in the source registry are replicated to the replication destinations.
+        The delete replication configuration for a replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals in the source registry to the replication destinations.
+
+        :param pulumi.Input[_builtins.bool] enabled: Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -206,7 +211,7 @@ class ReplicationConfigurationDeleteReplicationArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
-        Whether image deletions and image tag removals in the source registry are replicated to the replication destinations.
+        Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals.
         """
         return pulumi.get(self, "enabled")
 
@@ -276,6 +281,9 @@ class ReplicationConfigurationReplicationRuleArgsDict(TypedDict):
     An array of objects representing the destination for a replication rule.
     """
     delete_replication: NotRequired[pulumi.Input[Optional['ReplicationConfigurationDeleteReplicationArgsDict']]]
+    """
+    The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
+    """
     repository_filters: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ReplicationConfigurationRepositoryFilterArgsDict']]]]]
     """
     An array of objects representing the filters for a replication rule. Specifying a repository filter for a replication rule provides a method for controlling which repositories in a private registry are replicated.
@@ -291,6 +299,7 @@ class ReplicationConfigurationReplicationRuleArgs:
         An array of objects representing the replication destinations and repository filters for a replication configuration.
 
         :param pulumi.Input[Sequence[pulumi.Input['ReplicationConfigurationReplicationDestinationArgs']]] destinations: An array of objects representing the destination for a replication rule.
+        :param pulumi.Input['ReplicationConfigurationDeleteReplicationArgs'] delete_replication: The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
         :param pulumi.Input[Sequence[pulumi.Input['ReplicationConfigurationRepositoryFilterArgs']]] repository_filters: An array of objects representing the filters for a replication rule. Specifying a repository filter for a replication rule provides a method for controlling which repositories in a private registry are replicated.
         """
         pulumi.set(__self__, "destinations", destinations)
@@ -314,6 +323,9 @@ class ReplicationConfigurationReplicationRuleArgs:
     @_builtins.property
     @pulumi.getter(name="deleteReplication")
     def delete_replication(self) -> pulumi.Input[Optional['ReplicationConfigurationDeleteReplicationArgs']]:
+        """
+        The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
+        """
         return pulumi.get(self, "delete_replication")
 
     @delete_replication.setter

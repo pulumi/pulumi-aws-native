@@ -25,10 +25,13 @@ __all__ = [
 
 @pulumi.output_type
 class GetUserPoolResult:
-    def __init__(__self__, account_recovery_setting=None, admin_create_user_config=None, alias_attributes=None, arn=None, auto_verified_attributes=None, dcr_configuration=None, deletion_protection=None, device_configuration=None, email_authentication_message=None, email_authentication_subject=None, email_configuration=None, email_verification_message=None, email_verification_subject=None, issuer_configuration=None, key_configuration=None, lambda_config=None, mfa_configuration=None, policies=None, provider_name=None, provider_url=None, schema=None, sms_authentication_message=None, sms_configuration=None, sms_verification_message=None, user_attribute_update_settings=None, user_pool_add_ons=None, user_pool_id=None, user_pool_name=None, user_pool_tags=None, user_pool_tier=None, username_attributes=None, username_configuration=None, verification_message_template=None, web_authn_factor_configuration=None, web_authn_relying_party_id=None, web_authn_user_verification=None):
+    def __init__(__self__, account_recovery_setting=None, acr_configuration=None, admin_create_user_config=None, alias_attributes=None, arn=None, auto_verified_attributes=None, dcr_configuration=None, deletion_protection=None, device_configuration=None, email_authentication_message=None, email_authentication_subject=None, email_configuration=None, email_verification_message=None, email_verification_subject=None, issuer_configuration=None, key_configuration=None, lambda_config=None, mfa_configuration=None, policies=None, provider_name=None, provider_url=None, schema=None, sms_authentication_message=None, sms_configuration=None, sms_verification_message=None, user_attribute_update_settings=None, user_pool_add_ons=None, user_pool_id=None, user_pool_name=None, user_pool_tags=None, user_pool_tier=None, username_attributes=None, username_configuration=None, verification_message_template=None, web_authn_factor_configuration=None, web_authn_relying_party_id=None, web_authn_user_verification=None):
         if account_recovery_setting and not isinstance(account_recovery_setting, dict):
             raise TypeError("Expected argument 'account_recovery_setting' to be a dict")
         pulumi.set(__self__, "account_recovery_setting", account_recovery_setting)
+        if acr_configuration and not isinstance(acr_configuration, dict):
+            raise TypeError("Expected argument 'acr_configuration' to be a dict")
+        pulumi.set(__self__, "acr_configuration", acr_configuration)
         if admin_create_user_config and not isinstance(admin_create_user_config, dict):
             raise TypeError("Expected argument 'admin_create_user_config' to be a dict")
         pulumi.set(__self__, "admin_create_user_config", admin_create_user_config)
@@ -142,6 +145,11 @@ class GetUserPoolResult:
         The available verified method a user can use to recover their password when they call `ForgotPassword` . You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email.
         """
         return pulumi.get(self, "account_recovery_setting")
+
+    @_builtins.property
+    @pulumi.getter(name="acrConfiguration")
+    def acr_configuration(self) -> Optional['outputs.UserPoolAcrConfiguration']:
+        return pulumi.get(self, "acr_configuration")
 
     @_builtins.property
     @pulumi.getter(name="adminCreateUserConfig")
@@ -437,6 +445,7 @@ class AwaitableGetUserPoolResult(GetUserPoolResult):
             yield self
         return GetUserPoolResult(
             account_recovery_setting=self.account_recovery_setting,
+            acr_configuration=self.acr_configuration,
             admin_create_user_config=self.admin_create_user_config,
             alias_attributes=self.alias_attributes,
             arn=self.arn,
@@ -488,6 +497,7 @@ def get_user_pool(user_pool_id: Optional[_builtins.str] = None,
 
     return AwaitableGetUserPoolResult(
         account_recovery_setting=pulumi.get(__ret__, 'account_recovery_setting'),
+        acr_configuration=pulumi.get(__ret__, 'acr_configuration'),
         admin_create_user_config=pulumi.get(__ret__, 'admin_create_user_config'),
         alias_attributes=pulumi.get(__ret__, 'alias_attributes'),
         arn=pulumi.get(__ret__, 'arn'),
@@ -536,6 +546,7 @@ def get_user_pool_output(user_pool_id: pulumi.Input[Optional[_builtins.str]] = N
     __ret__ = pulumi.runtime.invoke_output('aws-native:cognito:getUserPool', __args__, opts=opts, typ=GetUserPoolResult)
     return __ret__.apply(lambda __response__: GetUserPoolResult(
         account_recovery_setting=pulumi.get(__response__, 'account_recovery_setting'),
+        acr_configuration=pulumi.get(__response__, 'acr_configuration'),
         admin_create_user_config=pulumi.get(__response__, 'admin_create_user_config'),
         alias_attributes=pulumi.get(__response__, 'alias_attributes'),
         arn=pulumi.get(__response__, 'arn'),

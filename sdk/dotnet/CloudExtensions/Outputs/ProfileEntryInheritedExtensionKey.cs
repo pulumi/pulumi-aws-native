@@ -11,20 +11,20 @@ namespace Pulumi.AwsNative.CloudExtensions.Outputs
 {
 
     /// <summary>
-    /// The defaults for HTTP interfaces.
+    /// Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
     /// </summary>
     [OutputType]
-    public sealed class InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties
+    public sealed class ProfileEntryInheritedExtensionKey
     {
         /// <summary>
-        /// The authentication inherited for HTTP interfaces.
+        /// The service-generated access key id.
         /// </summary>
-        public readonly Outputs.ProfileEntryInheritedAuthentication? Authentication;
+        public readonly string? AccessKeyId;
 
         [OutputConstructor]
-        private InheritedPropertiesInterfaceDefaultsPropertiesHttpProperties(Outputs.ProfileEntryInheritedAuthentication? authentication)
+        private ProfileEntryInheritedExtensionKey(string? accessKeyId)
         {
-            Authentication = authentication;
+            AccessKeyId = accessKeyId;
         }
     }
 }

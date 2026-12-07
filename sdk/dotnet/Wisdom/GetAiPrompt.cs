@@ -116,6 +116,10 @@ namespace Pulumi.AwsNative.Wisdom
         public readonly string? ModelId;
         public readonly double? ModifiedTimeSeconds;
         /// <summary>
+        /// The tags used to organize, track, or control access for this resource.
+        /// </summary>
+        public readonly ImmutableDictionary<string, string>? Tags;
+        /// <summary>
         /// The configuration of the prompt template for this AI Prompt.
         /// </summary>
         public readonly Outputs.AiPromptAiPromptTemplateConfiguration? TemplateConfiguration;
@@ -136,6 +140,8 @@ namespace Pulumi.AwsNative.Wisdom
 
             double? modifiedTimeSeconds,
 
+            ImmutableDictionary<string, string>? tags,
+
             Outputs.AiPromptAiPromptTemplateConfiguration? templateConfiguration)
         {
             AiPromptArn = aiPromptArn;
@@ -145,6 +151,7 @@ namespace Pulumi.AwsNative.Wisdom
             InferenceConfiguration = inferenceConfiguration;
             ModelId = modelId;
             ModifiedTimeSeconds = modifiedTimeSeconds;
+            Tags = tags;
             TemplateConfiguration = templateConfiguration;
         }
     }

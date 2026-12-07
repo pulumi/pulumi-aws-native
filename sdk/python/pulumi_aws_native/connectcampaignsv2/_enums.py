@@ -14,6 +14,8 @@ __all__ = [
     'CampaignLocalTimeZoneDetectionScope',
     'CampaignLocalTimeZoneDetectionType',
     'CampaignType',
+    'InstanceIntegrationIntegrationType',
+    'InstanceOnboardingEncryptionType',
 ]
 
 
@@ -81,3 +83,21 @@ class CampaignType(_builtins.str, Enum):
     """
     MANAGED = "MANAGED"
     JOURNEY = "JOURNEY"
+
+
+@pulumi.type_token("aws-native:connectcampaignsv2:InstanceIntegrationIntegrationType")
+class InstanceIntegrationIntegrationType(_builtins.str, Enum):
+    """
+    The type of the integrated resource.
+    """
+    CUSTOMER_PROFILES = "CUSTOMER_PROFILES"
+    Q_CONNECT = "Q_CONNECT"
+    LAMBDA_ = "LAMBDA"
+
+
+@pulumi.type_token("aws-native:connectcampaignsv2:InstanceOnboardingEncryptionType")
+class InstanceOnboardingEncryptionType(_builtins.str, Enum):
+    """
+    Server-side encryption type. KMS is the only supported type.
+    """
+    KMS = "KMS"
