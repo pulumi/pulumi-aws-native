@@ -5,7 +5,7 @@
     },
     "dependencies": {
         "@pulumi/pulumi": "3.279.0",
-        "@pulumi/aws": "7.55.0",
+        "@pulumi/aws": "7.56.0",
         "@pulumi/random": "4.21.6"
     },
     "peerDependencies": {

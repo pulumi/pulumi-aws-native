@@ -5,7 +5,7 @@
         "@types/node": "^16"
     },
     "dependencies": {
-        "@pulumi/aws": "7.55.0",
+        "@pulumi/aws": "7.56.0",
         "@pulumi/aws-native": "1.89.0",
         "@pulumi/pulumi": "3.279.0",
         "archiver": "^7.0.1"
