@@ -163,8 +163,8 @@ github.com/pulumi/appdash v0.0.0-20231130102222-75f619a67231 h1:vkHw5I/plNdTr435
 github.com/pulumi/appdash v0.0.0-20231130102222-75f619a67231/go.mod h1:murToZ2N9hNJzewjHBgfFdXhZKjY3z5cYC1VXk+lbFE=
 github.com/pulumi/pulumi-aws-native/sdk v1.89.0 h1:WYpumXj3V69W9PUyn2eELCflEGZVZ3KiB8c7eLrjIII=
 github.com/pulumi/pulumi-aws-native/sdk v1.89.0/go.mod h1:c/jss1TW9r9Nmg4KTUJT9nd/VzGIoFtfbgd/OalsLd0=
-github.com/pulumi/pulumi-cloud-sdk/go v1.20261209.1542 h1:wzxLEyHv3TjaSmYjP+IsZx6s+GSktyfHSmopV96NWtA=
-github.com/pulumi/pulumi-cloud-sdk/go v1.20261209.1542/go.mod h1:aMwd3130zrFnJzpXi0X+Jd9DidPGT2I5zwGOhqqQ/GA=
+github.com/pulumi/pulumi-cloud-sdk/go v1.20261210.0 h1:ajda1rnaG21j4+80SN2Zs8Yk0ehuQJdoURhJAgn6ULY=
+github.com/pulumi/pulumi-cloud-sdk/go v1.20261210.0/go.mod h1:aMwd3130zrFnJzpXi0X+Jd9DidPGT2I5zwGOhqqQ/GA=
 github.com/pulumi/pulumi/sdk/v3 v3.280.0 h1:wxyNaNXRfOZpbo2FRNuiKW4MIyE2n9/STZkNLUJ4M2o=
 github.com/pulumi/pulumi/sdk/v3 v3.280.0/go.mod h1:beyB2EV9X1drl6AaJp45NzMTZ7lml5xO2O0gRFe8W8o=
 github.com/rivo/uniseg v0.4.7 h1:WUdvkW8uEhrYfLC4ZzdpI2ztxP1I582+49Oc5Mq64VQ=
