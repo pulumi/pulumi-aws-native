@@ -28,7 +28,7 @@ require (
 	github.com/mattbaird/jsonpatch v0.0.0-20200820163806-098863c1fc24
 	github.com/pkg/errors v0.9.1
 	github.com/pulumi/jsschema v0.0.0-20240222154951-2ba83b66ea54
-	github.com/pulumi/providertest v0.8.0
+	github.com/pulumi/providertest v0.9.0
 	github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.1
 	github.com/pulumi/pulumi-go-provider v0.26.0
 	github.com/pulumi/pulumi/pkg/v3 v3.280.0
