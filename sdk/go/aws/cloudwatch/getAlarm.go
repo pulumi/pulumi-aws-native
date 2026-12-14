@@ -33,6 +33,8 @@ type LookupAlarmArgs struct {
 }
 
 type LookupAlarmResult struct {
+	// Settings that change the content of the notifications and events that the alarm sends when its state changes.
+	//  These settings apply to the alarm's actions, whichever state triggers them.
 	ActionConfiguration *AlarmActionConfiguration `pulumi:"actionConfiguration"`
 	// Indicates whether actions should be executed during any changes to the alarm state. The default is TRUE.
 	ActionsEnabled *bool `pulumi:"actionsEnabled"`
@@ -131,6 +133,9 @@ func (o LookupAlarmResultOutput) ToLookupAlarmResultOutputWithContext(ctx contex
 	return o
 }
 
+// Settings that change the content of the notifications and events that the alarm sends when its state changes.
+//
+//	These settings apply to the alarm's actions, whichever state triggers them.
 func (o LookupAlarmResultOutput) ActionConfiguration() AlarmActionConfigurationPtrOutput {
 	return o.ApplyT(func(v LookupAlarmResult) *AlarmActionConfiguration { return v.ActionConfiguration }).(AlarmActionConfigurationPtrOutput)
 }

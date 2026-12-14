@@ -25,7 +25,8 @@ class ProjectMembershipArgs:
                  designation: pulumi.Input[_builtins.str],
                  domain_identifier: pulumi.Input[_builtins.str],
                  member: pulumi.Input[Union['ProjectMembershipMember0PropertiesArgs', 'ProjectMembershipMember1PropertiesArgs']],
-                 project_identifier: pulumi.Input[_builtins.str]):
+                 project_identifier: pulumi.Input[_builtins.str],
+                 user_created_designation_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a ProjectMembership resource.
 
@@ -38,6 +39,8 @@ class ProjectMembershipArgs:
         pulumi.set(__self__, "domain_identifier", domain_identifier)
         pulumi.set(__self__, "member", member)
         pulumi.set(__self__, "project_identifier", project_identifier)
+        if user_created_designation_id is not None:
+            pulumi.set(__self__, "user_created_designation_id", user_created_designation_id)
 
     @_builtins.property
     @pulumi.getter
@@ -87,6 +90,15 @@ class ProjectMembershipArgs:
     def project_identifier(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "project_identifier", value)
 
+    @_builtins.property
+    @pulumi.getter(name="userCreatedDesignationId")
+    def user_created_designation_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "user_created_designation_id")
+
+    @user_created_designation_id.setter
+    def user_created_designation_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user_created_designation_id", value)
+
 
 @pulumi.type_token("aws-native:datazone:ProjectMembership")
 class ProjectMembership(pulumi.CustomResource):
@@ -98,6 +110,7 @@ class ProjectMembership(pulumi.CustomResource):
                  domain_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  member: pulumi.Input[Optional[Union[Union['ProjectMembershipMember0PropertiesArgs', 'ProjectMembershipMember0PropertiesArgsDict', 'outputs.ProjectMembershipMember0Properties'], Union['ProjectMembershipMember1PropertiesArgs', 'ProjectMembershipMember1PropertiesArgsDict', 'outputs.ProjectMembershipMember1Properties']]]] = None,
                  project_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_created_designation_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Definition of AWS::DataZone::ProjectMembership Resource Type
@@ -137,6 +150,7 @@ class ProjectMembership(pulumi.CustomResource):
                  domain_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  member: pulumi.Input[Optional[Union[Union['ProjectMembershipMember0PropertiesArgs', 'ProjectMembershipMember0PropertiesArgsDict', 'outputs.ProjectMembershipMember0Properties'], Union['ProjectMembershipMember1PropertiesArgs', 'ProjectMembershipMember1PropertiesArgsDict', 'outputs.ProjectMembershipMember1Properties']]]] = None,
                  project_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_created_designation_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -158,6 +172,7 @@ class ProjectMembership(pulumi.CustomResource):
             if project_identifier is None and not opts.urn:
                 raise TypeError("Missing required property 'project_identifier'")
             __props__.__dict__["project_identifier"] = project_identifier
+            __props__.__dict__["user_created_designation_id"] = user_created_designation_id
             __props__.__dict__["member_identifier"] = None
             __props__.__dict__["member_identifier_type"] = None
         replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["domainIdentifier", "member", "projectIdentifier"])
@@ -190,6 +205,7 @@ class ProjectMembership(pulumi.CustomResource):
         __props__.__dict__["member_identifier"] = None
         __props__.__dict__["member_identifier_type"] = None
         __props__.__dict__["project_identifier"] = None
+        __props__.__dict__["user_created_designation_id"] = None
         return ProjectMembership(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -239,4 +255,9 @@ class ProjectMembership(pulumi.CustomResource):
         The ID of the project for which this project membership was created.
         """
         return pulumi.get(self, "project_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="userCreatedDesignationId")
+    def user_created_designation_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "user_created_designation_id")
 

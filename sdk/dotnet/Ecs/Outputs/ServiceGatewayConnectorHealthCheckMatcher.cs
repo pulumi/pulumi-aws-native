@@ -10,10 +10,19 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Ecs.Outputs
 {
 
+    /// <summary>
+    /// The codes that indicate a successful health check response from a target.
+    /// </summary>
     [OutputType]
     public sealed class ServiceGatewayConnectorHealthCheckMatcher
     {
+        /// <summary>
+        /// The gRPC codes that indicate a successful response from a target.
+        /// </summary>
         public readonly string? GrpcCode;
+        /// <summary>
+        /// The HTTP codes that indicate a successful response from a target.
+        /// </summary>
         public readonly string? HttpCode;
 
         [OutputConstructor]

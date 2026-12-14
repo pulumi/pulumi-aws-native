@@ -13,13 +13,7 @@ namespace Pulumi.AwsNative.SecurityHub.Outputs
     [OutputType]
     public sealed class ConnectorGcpScopeConfiguration
     {
-        /// <summary>
-        /// The scope type for the GCP connector
-        /// </summary>
         public readonly Pulumi.AwsNative.SecurityHub.ConnectorGcpScopeConfigurationScopeType ScopeType;
-        /// <summary>
-        /// The list of scope values for the GCP connector
-        /// </summary>
         public readonly ImmutableArray<string> ScopeValues;
 
         [OutputConstructor]

@@ -18,6 +18,7 @@ __all__ = [
     'BucketBlockedEncryptionTypeListItem',
     'BucketCorsRuleAllowedMethodsItem',
     'BucketDefaultRetentionMode',
+    'BucketDefaultStorageClass',
     'BucketDeleteMarkerReplicationStatus',
     'BucketDestinationFormat',
     'BucketIntelligentTieringConfigurationStatus',
@@ -157,6 +158,12 @@ class BucketDefaultRetentionMode(_builtins.str, Enum):
     """
     COMPLIANCE = "COMPLIANCE"
     GOVERNANCE = "GOVERNANCE"
+
+
+@pulumi.type_token("aws-native:s3:BucketDefaultStorageClass")
+class BucketDefaultStorageClass(_builtins.str, Enum):
+    STANDARD = "STANDARD"
+    INTELLIGENT_TIERING = "INTELLIGENT_TIERING"
 
 
 @pulumi.type_token("aws-native:s3:BucketDeleteMarkerReplicationStatus")

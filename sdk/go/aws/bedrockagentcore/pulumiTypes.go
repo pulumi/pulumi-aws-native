@@ -13991,6 +13991,141 @@ func (o GatewayTargetCredentialProvider2PropertiesPtrOutput) IamCredentialProvid
 	}).(GatewayTargetIamCredentialProviderPtrOutput)
 }
 
+type GatewayTargetCredentialProvider3Properties struct {
+	SvidCredentialProvider GatewayTargetSvidCredentialProvider `pulumi:"svidCredentialProvider"`
+}
+
+// GatewayTargetCredentialProvider3PropertiesInput is an input type that accepts GatewayTargetCredentialProvider3PropertiesArgs and GatewayTargetCredentialProvider3PropertiesOutput values.
+// You can construct a concrete instance of `GatewayTargetCredentialProvider3PropertiesInput` via:
+//
+//	GatewayTargetCredentialProvider3PropertiesArgs{...}
+type GatewayTargetCredentialProvider3PropertiesInput interface {
+	pulumi.Input
+
+	ToGatewayTargetCredentialProvider3PropertiesOutput() GatewayTargetCredentialProvider3PropertiesOutput
+	ToGatewayTargetCredentialProvider3PropertiesOutputWithContext(context.Context) GatewayTargetCredentialProvider3PropertiesOutput
+}
+
+type GatewayTargetCredentialProvider3PropertiesArgs struct {
+	SvidCredentialProvider GatewayTargetSvidCredentialProviderInput `pulumi:"svidCredentialProvider"`
+}
+
+func (GatewayTargetCredentialProvider3PropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayTargetCredentialProvider3Properties)(nil)).Elem()
+}
+
+func (i GatewayTargetCredentialProvider3PropertiesArgs) ToGatewayTargetCredentialProvider3PropertiesOutput() GatewayTargetCredentialProvider3PropertiesOutput {
+	return i.ToGatewayTargetCredentialProvider3PropertiesOutputWithContext(context.Background())
+}
+
+func (i GatewayTargetCredentialProvider3PropertiesArgs) ToGatewayTargetCredentialProvider3PropertiesOutputWithContext(ctx context.Context) GatewayTargetCredentialProvider3PropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayTargetCredentialProvider3PropertiesOutput)
+}
+
+func (i GatewayTargetCredentialProvider3PropertiesArgs) ToGatewayTargetCredentialProvider3PropertiesPtrOutput() GatewayTargetCredentialProvider3PropertiesPtrOutput {
+	return i.ToGatewayTargetCredentialProvider3PropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i GatewayTargetCredentialProvider3PropertiesArgs) ToGatewayTargetCredentialProvider3PropertiesPtrOutputWithContext(ctx context.Context) GatewayTargetCredentialProvider3PropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayTargetCredentialProvider3PropertiesOutput).ToGatewayTargetCredentialProvider3PropertiesPtrOutputWithContext(ctx)
+}
+
+// GatewayTargetCredentialProvider3PropertiesPtrInput is an input type that accepts GatewayTargetCredentialProvider3PropertiesArgs, GatewayTargetCredentialProvider3PropertiesPtr and GatewayTargetCredentialProvider3PropertiesPtrOutput values.
+// You can construct a concrete instance of `GatewayTargetCredentialProvider3PropertiesPtrInput` via:
+//
+//	        GatewayTargetCredentialProvider3PropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type GatewayTargetCredentialProvider3PropertiesPtrInput interface {
+	pulumi.Input
+
+	ToGatewayTargetCredentialProvider3PropertiesPtrOutput() GatewayTargetCredentialProvider3PropertiesPtrOutput
+	ToGatewayTargetCredentialProvider3PropertiesPtrOutputWithContext(context.Context) GatewayTargetCredentialProvider3PropertiesPtrOutput
+}
+
+type gatewayTargetCredentialProvider3PropertiesPtrType GatewayTargetCredentialProvider3PropertiesArgs
+
+func GatewayTargetCredentialProvider3PropertiesPtr(v *GatewayTargetCredentialProvider3PropertiesArgs) GatewayTargetCredentialProvider3PropertiesPtrInput {
+	return (*gatewayTargetCredentialProvider3PropertiesPtrType)(v)
+}
+
+func (*gatewayTargetCredentialProvider3PropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayTargetCredentialProvider3Properties)(nil)).Elem()
+}
+
+func (i *gatewayTargetCredentialProvider3PropertiesPtrType) ToGatewayTargetCredentialProvider3PropertiesPtrOutput() GatewayTargetCredentialProvider3PropertiesPtrOutput {
+	return i.ToGatewayTargetCredentialProvider3PropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *gatewayTargetCredentialProvider3PropertiesPtrType) ToGatewayTargetCredentialProvider3PropertiesPtrOutputWithContext(ctx context.Context) GatewayTargetCredentialProvider3PropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayTargetCredentialProvider3PropertiesPtrOutput)
+}
+
+type GatewayTargetCredentialProvider3PropertiesOutput struct{ *pulumi.OutputState }
+
+func (GatewayTargetCredentialProvider3PropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayTargetCredentialProvider3Properties)(nil)).Elem()
+}
+
+func (o GatewayTargetCredentialProvider3PropertiesOutput) ToGatewayTargetCredentialProvider3PropertiesOutput() GatewayTargetCredentialProvider3PropertiesOutput {
+	return o
+}
+
+func (o GatewayTargetCredentialProvider3PropertiesOutput) ToGatewayTargetCredentialProvider3PropertiesOutputWithContext(ctx context.Context) GatewayTargetCredentialProvider3PropertiesOutput {
+	return o
+}
+
+func (o GatewayTargetCredentialProvider3PropertiesOutput) ToGatewayTargetCredentialProvider3PropertiesPtrOutput() GatewayTargetCredentialProvider3PropertiesPtrOutput {
+	return o.ToGatewayTargetCredentialProvider3PropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayTargetCredentialProvider3PropertiesOutput) ToGatewayTargetCredentialProvider3PropertiesPtrOutputWithContext(ctx context.Context) GatewayTargetCredentialProvider3PropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GatewayTargetCredentialProvider3Properties) *GatewayTargetCredentialProvider3Properties {
+		return &v
+	}).(GatewayTargetCredentialProvider3PropertiesPtrOutput)
+}
+
+func (o GatewayTargetCredentialProvider3PropertiesOutput) SvidCredentialProvider() GatewayTargetSvidCredentialProviderOutput {
+	return o.ApplyT(func(v GatewayTargetCredentialProvider3Properties) GatewayTargetSvidCredentialProvider {
+		return v.SvidCredentialProvider
+	}).(GatewayTargetSvidCredentialProviderOutput)
+}
+
+type GatewayTargetCredentialProvider3PropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (GatewayTargetCredentialProvider3PropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayTargetCredentialProvider3Properties)(nil)).Elem()
+}
+
+func (o GatewayTargetCredentialProvider3PropertiesPtrOutput) ToGatewayTargetCredentialProvider3PropertiesPtrOutput() GatewayTargetCredentialProvider3PropertiesPtrOutput {
+	return o
+}
+
+func (o GatewayTargetCredentialProvider3PropertiesPtrOutput) ToGatewayTargetCredentialProvider3PropertiesPtrOutputWithContext(ctx context.Context) GatewayTargetCredentialProvider3PropertiesPtrOutput {
+	return o
+}
+
+func (o GatewayTargetCredentialProvider3PropertiesPtrOutput) Elem() GatewayTargetCredentialProvider3PropertiesOutput {
+	return o.ApplyT(func(v *GatewayTargetCredentialProvider3Properties) GatewayTargetCredentialProvider3Properties {
+		if v != nil {
+			return *v
+		}
+		var ret GatewayTargetCredentialProvider3Properties
+		return ret
+	}).(GatewayTargetCredentialProvider3PropertiesOutput)
+}
+
+func (o GatewayTargetCredentialProvider3PropertiesPtrOutput) SvidCredentialProvider() GatewayTargetSvidCredentialProviderPtrOutput {
+	return o.ApplyT(func(v *GatewayTargetCredentialProvider3Properties) *GatewayTargetSvidCredentialProvider {
+		if v == nil {
+			return nil
+		}
+		return &v.SvidCredentialProvider
+	}).(GatewayTargetSvidCredentialProviderPtrOutput)
+}
+
 type GatewayTargetCredentialProviderConfiguration struct {
 	// The credential provider for the gateway target.
 	CredentialProvider interface{} `pulumi:"credentialProvider"`
@@ -18713,6 +18848,156 @@ func (o GatewayTargetStickinessConfigurationPtrOutput) Timeout() pulumi.Float64P
 		}
 		return v.Timeout
 	}).(pulumi.Float64PtrOutput)
+}
+
+type GatewayTargetSvidCredentialProvider struct {
+	Audiences        []string                           `pulumi:"audiences"`
+	SigningAlgorithm *GatewayTargetSvidSigningAlgorithm `pulumi:"signingAlgorithm"`
+}
+
+// GatewayTargetSvidCredentialProviderInput is an input type that accepts GatewayTargetSvidCredentialProviderArgs and GatewayTargetSvidCredentialProviderOutput values.
+// You can construct a concrete instance of `GatewayTargetSvidCredentialProviderInput` via:
+//
+//	GatewayTargetSvidCredentialProviderArgs{...}
+type GatewayTargetSvidCredentialProviderInput interface {
+	pulumi.Input
+
+	ToGatewayTargetSvidCredentialProviderOutput() GatewayTargetSvidCredentialProviderOutput
+	ToGatewayTargetSvidCredentialProviderOutputWithContext(context.Context) GatewayTargetSvidCredentialProviderOutput
+}
+
+type GatewayTargetSvidCredentialProviderArgs struct {
+	Audiences        pulumi.StringArrayInput                   `pulumi:"audiences"`
+	SigningAlgorithm GatewayTargetSvidSigningAlgorithmPtrInput `pulumi:"signingAlgorithm"`
+}
+
+func (GatewayTargetSvidCredentialProviderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayTargetSvidCredentialProvider)(nil)).Elem()
+}
+
+func (i GatewayTargetSvidCredentialProviderArgs) ToGatewayTargetSvidCredentialProviderOutput() GatewayTargetSvidCredentialProviderOutput {
+	return i.ToGatewayTargetSvidCredentialProviderOutputWithContext(context.Background())
+}
+
+func (i GatewayTargetSvidCredentialProviderArgs) ToGatewayTargetSvidCredentialProviderOutputWithContext(ctx context.Context) GatewayTargetSvidCredentialProviderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayTargetSvidCredentialProviderOutput)
+}
+
+func (i GatewayTargetSvidCredentialProviderArgs) ToGatewayTargetSvidCredentialProviderPtrOutput() GatewayTargetSvidCredentialProviderPtrOutput {
+	return i.ToGatewayTargetSvidCredentialProviderPtrOutputWithContext(context.Background())
+}
+
+func (i GatewayTargetSvidCredentialProviderArgs) ToGatewayTargetSvidCredentialProviderPtrOutputWithContext(ctx context.Context) GatewayTargetSvidCredentialProviderPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayTargetSvidCredentialProviderOutput).ToGatewayTargetSvidCredentialProviderPtrOutputWithContext(ctx)
+}
+
+// GatewayTargetSvidCredentialProviderPtrInput is an input type that accepts GatewayTargetSvidCredentialProviderArgs, GatewayTargetSvidCredentialProviderPtr and GatewayTargetSvidCredentialProviderPtrOutput values.
+// You can construct a concrete instance of `GatewayTargetSvidCredentialProviderPtrInput` via:
+//
+//	        GatewayTargetSvidCredentialProviderArgs{...}
+//
+//	or:
+//
+//	        nil
+type GatewayTargetSvidCredentialProviderPtrInput interface {
+	pulumi.Input
+
+	ToGatewayTargetSvidCredentialProviderPtrOutput() GatewayTargetSvidCredentialProviderPtrOutput
+	ToGatewayTargetSvidCredentialProviderPtrOutputWithContext(context.Context) GatewayTargetSvidCredentialProviderPtrOutput
+}
+
+type gatewayTargetSvidCredentialProviderPtrType GatewayTargetSvidCredentialProviderArgs
+
+func GatewayTargetSvidCredentialProviderPtr(v *GatewayTargetSvidCredentialProviderArgs) GatewayTargetSvidCredentialProviderPtrInput {
+	return (*gatewayTargetSvidCredentialProviderPtrType)(v)
+}
+
+func (*gatewayTargetSvidCredentialProviderPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayTargetSvidCredentialProvider)(nil)).Elem()
+}
+
+func (i *gatewayTargetSvidCredentialProviderPtrType) ToGatewayTargetSvidCredentialProviderPtrOutput() GatewayTargetSvidCredentialProviderPtrOutput {
+	return i.ToGatewayTargetSvidCredentialProviderPtrOutputWithContext(context.Background())
+}
+
+func (i *gatewayTargetSvidCredentialProviderPtrType) ToGatewayTargetSvidCredentialProviderPtrOutputWithContext(ctx context.Context) GatewayTargetSvidCredentialProviderPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GatewayTargetSvidCredentialProviderPtrOutput)
+}
+
+type GatewayTargetSvidCredentialProviderOutput struct{ *pulumi.OutputState }
+
+func (GatewayTargetSvidCredentialProviderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayTargetSvidCredentialProvider)(nil)).Elem()
+}
+
+func (o GatewayTargetSvidCredentialProviderOutput) ToGatewayTargetSvidCredentialProviderOutput() GatewayTargetSvidCredentialProviderOutput {
+	return o
+}
+
+func (o GatewayTargetSvidCredentialProviderOutput) ToGatewayTargetSvidCredentialProviderOutputWithContext(ctx context.Context) GatewayTargetSvidCredentialProviderOutput {
+	return o
+}
+
+func (o GatewayTargetSvidCredentialProviderOutput) ToGatewayTargetSvidCredentialProviderPtrOutput() GatewayTargetSvidCredentialProviderPtrOutput {
+	return o.ToGatewayTargetSvidCredentialProviderPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayTargetSvidCredentialProviderOutput) ToGatewayTargetSvidCredentialProviderPtrOutputWithContext(ctx context.Context) GatewayTargetSvidCredentialProviderPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GatewayTargetSvidCredentialProvider) *GatewayTargetSvidCredentialProvider {
+		return &v
+	}).(GatewayTargetSvidCredentialProviderPtrOutput)
+}
+
+func (o GatewayTargetSvidCredentialProviderOutput) Audiences() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GatewayTargetSvidCredentialProvider) []string { return v.Audiences }).(pulumi.StringArrayOutput)
+}
+
+func (o GatewayTargetSvidCredentialProviderOutput) SigningAlgorithm() GatewayTargetSvidSigningAlgorithmPtrOutput {
+	return o.ApplyT(func(v GatewayTargetSvidCredentialProvider) *GatewayTargetSvidSigningAlgorithm {
+		return v.SigningAlgorithm
+	}).(GatewayTargetSvidSigningAlgorithmPtrOutput)
+}
+
+type GatewayTargetSvidCredentialProviderPtrOutput struct{ *pulumi.OutputState }
+
+func (GatewayTargetSvidCredentialProviderPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayTargetSvidCredentialProvider)(nil)).Elem()
+}
+
+func (o GatewayTargetSvidCredentialProviderPtrOutput) ToGatewayTargetSvidCredentialProviderPtrOutput() GatewayTargetSvidCredentialProviderPtrOutput {
+	return o
+}
+
+func (o GatewayTargetSvidCredentialProviderPtrOutput) ToGatewayTargetSvidCredentialProviderPtrOutputWithContext(ctx context.Context) GatewayTargetSvidCredentialProviderPtrOutput {
+	return o
+}
+
+func (o GatewayTargetSvidCredentialProviderPtrOutput) Elem() GatewayTargetSvidCredentialProviderOutput {
+	return o.ApplyT(func(v *GatewayTargetSvidCredentialProvider) GatewayTargetSvidCredentialProvider {
+		if v != nil {
+			return *v
+		}
+		var ret GatewayTargetSvidCredentialProvider
+		return ret
+	}).(GatewayTargetSvidCredentialProviderOutput)
+}
+
+func (o GatewayTargetSvidCredentialProviderPtrOutput) Audiences() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *GatewayTargetSvidCredentialProvider) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Audiences
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o GatewayTargetSvidCredentialProviderPtrOutput) SigningAlgorithm() GatewayTargetSvidSigningAlgorithmPtrOutput {
+	return o.ApplyT(func(v *GatewayTargetSvidCredentialProvider) *GatewayTargetSvidSigningAlgorithm {
+		if v == nil {
+			return nil
+		}
+		return v.SigningAlgorithm
+	}).(GatewayTargetSvidSigningAlgorithmPtrOutput)
 }
 
 type GatewayTargetTargetConfiguration0Properties struct {
@@ -51617,6 +51902,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetCredentialProvider1PropertiesPtrInput)(nil)).Elem(), GatewayTargetCredentialProvider1PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetCredentialProvider2PropertiesInput)(nil)).Elem(), GatewayTargetCredentialProvider2PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetCredentialProvider2PropertiesPtrInput)(nil)).Elem(), GatewayTargetCredentialProvider2PropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetCredentialProvider3PropertiesInput)(nil)).Elem(), GatewayTargetCredentialProvider3PropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetCredentialProvider3PropertiesPtrInput)(nil)).Elem(), GatewayTargetCredentialProvider3PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetCredentialProviderConfigurationInput)(nil)).Elem(), GatewayTargetCredentialProviderConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetCredentialProviderConfigurationArrayInput)(nil)).Elem(), GatewayTargetCredentialProviderConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetHttpApiSchemaConfigurationInput)(nil)).Elem(), GatewayTargetHttpApiSchemaConfigurationArgs{})
@@ -51676,6 +51963,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetSelfManagedLatticeResourcePropertiesPtrInput)(nil)).Elem(), GatewayTargetSelfManagedLatticeResourcePropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetStickinessConfigurationInput)(nil)).Elem(), GatewayTargetStickinessConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetStickinessConfigurationPtrInput)(nil)).Elem(), GatewayTargetStickinessConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetSvidCredentialProviderInput)(nil)).Elem(), GatewayTargetSvidCredentialProviderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetSvidCredentialProviderPtrInput)(nil)).Elem(), GatewayTargetSvidCredentialProviderArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetTargetConfiguration0PropertiesInput)(nil)).Elem(), GatewayTargetTargetConfiguration0PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetTargetConfiguration1PropertiesInput)(nil)).Elem(), GatewayTargetTargetConfiguration1PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetTargetConfiguration2PropertiesInput)(nil)).Elem(), GatewayTargetTargetConfiguration2PropertiesArgs{})
@@ -52281,6 +52570,8 @@ func init() {
 	pulumi.RegisterOutputType(GatewayTargetCredentialProvider1PropertiesPtrOutput{})
 	pulumi.RegisterOutputType(GatewayTargetCredentialProvider2PropertiesOutput{})
 	pulumi.RegisterOutputType(GatewayTargetCredentialProvider2PropertiesPtrOutput{})
+	pulumi.RegisterOutputType(GatewayTargetCredentialProvider3PropertiesOutput{})
+	pulumi.RegisterOutputType(GatewayTargetCredentialProvider3PropertiesPtrOutput{})
 	pulumi.RegisterOutputType(GatewayTargetCredentialProviderConfigurationOutput{})
 	pulumi.RegisterOutputType(GatewayTargetCredentialProviderConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GatewayTargetHttpApiSchemaConfigurationOutput{})
@@ -52364,6 +52655,8 @@ func init() {
 	pulumi.RegisterOutputType(GatewayTargetSelfManagedLatticeResourcePropertiesPtrOutput{})
 	pulumi.RegisterOutputType(GatewayTargetStickinessConfigurationOutput{})
 	pulumi.RegisterOutputType(GatewayTargetStickinessConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(GatewayTargetSvidCredentialProviderOutput{})
+	pulumi.RegisterOutputType(GatewayTargetSvidCredentialProviderPtrOutput{})
 	pulumi.RegisterOutputType(GatewayTargetTargetConfiguration0PropertiesOutput{})
 	pulumi.RegisterOutputType(GatewayTargetTargetConfiguration0PropertiesPtrOutput{})
 	pulumi.RegisterOutputType(GatewayTargetTargetConfiguration1PropertiesOutput{})

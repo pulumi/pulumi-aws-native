@@ -52,8 +52,14 @@ __all__ = [
     'FleetHostConfigurationArgsDict',
     'FleetMemoryMiBRangeArgs',
     'FleetMemoryMiBRangeArgsDict',
+    'FleetMultiRegionConfigurationArgs',
+    'FleetMultiRegionConfigurationArgsDict',
     'FleetPersistentVolumeConfigurationArgs',
     'FleetPersistentVolumeConfigurationArgsDict',
+    'FleetRegionConfigurationArgs',
+    'FleetRegionConfigurationArgsDict',
+    'FleetRegionSelectionConfigurationArgs',
+    'FleetRegionSelectionConfigurationArgsDict',
     'FleetServiceManagedEc2AutoScalingConfigurationArgs',
     'FleetServiceManagedEc2AutoScalingConfigurationArgsDict',
     'FleetServiceManagedEc2FleetConfigurationArgs',
@@ -72,12 +78,16 @@ __all__ = [
     'QueueJobAttachmentSettingsArgsDict',
     'QueueJobRunAsUserArgs',
     'QueueJobRunAsUserArgsDict',
+    'QueueMultiRegionJobAttachmentSettingsArgs',
+    'QueueMultiRegionJobAttachmentSettingsArgsDict',
     'QueuePosixUserArgs',
     'QueuePosixUserArgsDict',
     'QueuePriorityBalancedSchedulingConfigurationArgs',
     'QueuePriorityBalancedSchedulingConfigurationArgsDict',
     'QueuePriorityFifoSchedulingConfigurationArgs',
     'QueuePriorityFifoSchedulingConfigurationArgsDict',
+    'QueueRegionalJobAttachmentSettingArgs',
+    'QueueRegionalJobAttachmentSettingArgsDict',
     'QueueSchedulingConfigurationArgs',
     'QueueSchedulingConfigurationArgsDict',
     'QueueSchedulingMaxPriorityOverrideAlwaysScheduleFirstArgs',
@@ -948,6 +958,25 @@ class FleetMemoryMiBRangeArgs:
         pulumi.set(self, "max", value)
 
 
+class FleetMultiRegionConfigurationArgsDict(TypedDict):
+    region_selection: pulumi.Input['FleetRegionSelectionConfigurationArgsDict']
+
+@pulumi.input_type
+class FleetMultiRegionConfigurationArgs:
+    def __init__(__self__, *,
+                 region_selection: pulumi.Input['FleetRegionSelectionConfigurationArgs']):
+        pulumi.set(__self__, "region_selection", region_selection)
+
+    @_builtins.property
+    @pulumi.getter(name="regionSelection")
+    def region_selection(self) -> pulumi.Input['FleetRegionSelectionConfigurationArgs']:
+        return pulumi.get(self, "region_selection")
+
+    @region_selection.setter
+    def region_selection(self, value: pulumi.Input['FleetRegionSelectionConfigurationArgs']):
+        pulumi.set(self, "region_selection", value)
+
+
 class FleetPersistentVolumeConfigurationArgsDict(TypedDict):
     mount_path: pulumi.Input[_builtins.str]
     iops: NotRequired[pulumi.Input[Optional[_builtins.int]]]
@@ -1019,6 +1048,44 @@ class FleetPersistentVolumeConfigurationArgs:
         pulumi.set(self, "throughput_mi_b", value)
 
 
+class FleetRegionConfigurationArgsDict(TypedDict):
+    region: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class FleetRegionConfigurationArgs:
+    def __init__(__self__, *,
+                 region: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region", value)
+
+
+class FleetRegionSelectionConfigurationArgsDict(TypedDict):
+    regions: pulumi.Input[Sequence[pulumi.Input['FleetRegionConfigurationArgsDict']]]
+
+@pulumi.input_type
+class FleetRegionSelectionConfigurationArgs:
+    def __init__(__self__, *,
+                 regions: pulumi.Input[Sequence[pulumi.Input['FleetRegionConfigurationArgs']]]):
+        pulumi.set(__self__, "regions", regions)
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> pulumi.Input[Sequence[pulumi.Input['FleetRegionConfigurationArgs']]]:
+        return pulumi.get(self, "regions")
+
+    @regions.setter
+    def regions(self, value: pulumi.Input[Sequence[pulumi.Input['FleetRegionConfigurationArgs']]]):
+        pulumi.set(self, "regions", value)
+
+
 class FleetServiceManagedEc2AutoScalingConfigurationArgsDict(TypedDict):
     scale_out_workers_per_minute: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     standby_worker_count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
@@ -1069,6 +1136,7 @@ class FleetServiceManagedEc2FleetConfigurationArgsDict(TypedDict):
     instance_capabilities: pulumi.Input['FleetServiceManagedEc2InstanceCapabilitiesArgsDict']
     instance_market_options: pulumi.Input['FleetServiceManagedEc2InstanceMarketOptionsArgsDict']
     auto_scaling_configuration: NotRequired[pulumi.Input[Optional['FleetServiceManagedEc2AutoScalingConfigurationArgsDict']]]
+    multi_region_configuration: NotRequired[pulumi.Input[Optional['FleetMultiRegionConfigurationArgsDict']]]
     persistent_volume_configuration: NotRequired[pulumi.Input[Optional['FleetPersistentVolumeConfigurationArgsDict']]]
     storage_profile_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     vpc_configuration: NotRequired[pulumi.Input[Optional['FleetVpcConfigurationArgsDict']]]
@@ -1079,6 +1147,7 @@ class FleetServiceManagedEc2FleetConfigurationArgs:
                  instance_capabilities: pulumi.Input['FleetServiceManagedEc2InstanceCapabilitiesArgs'],
                  instance_market_options: pulumi.Input['FleetServiceManagedEc2InstanceMarketOptionsArgs'],
                  auto_scaling_configuration: pulumi.Input[Optional['FleetServiceManagedEc2AutoScalingConfigurationArgs']] = None,
+                 multi_region_configuration: pulumi.Input[Optional['FleetMultiRegionConfigurationArgs']] = None,
                  persistent_volume_configuration: pulumi.Input[Optional['FleetPersistentVolumeConfigurationArgs']] = None,
                  storage_profile_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vpc_configuration: pulumi.Input[Optional['FleetVpcConfigurationArgs']] = None):
@@ -1086,6 +1155,8 @@ class FleetServiceManagedEc2FleetConfigurationArgs:
         pulumi.set(__self__, "instance_market_options", instance_market_options)
         if auto_scaling_configuration is not None:
             pulumi.set(__self__, "auto_scaling_configuration", auto_scaling_configuration)
+        if multi_region_configuration is not None:
+            pulumi.set(__self__, "multi_region_configuration", multi_region_configuration)
         if persistent_volume_configuration is not None:
             pulumi.set(__self__, "persistent_volume_configuration", persistent_volume_configuration)
         if storage_profile_id is not None:
@@ -1119,6 +1190,15 @@ class FleetServiceManagedEc2FleetConfigurationArgs:
     @auto_scaling_configuration.setter
     def auto_scaling_configuration(self, value: pulumi.Input[Optional['FleetServiceManagedEc2AutoScalingConfigurationArgs']]):
         pulumi.set(self, "auto_scaling_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="multiRegionConfiguration")
+    def multi_region_configuration(self) -> pulumi.Input[Optional['FleetMultiRegionConfigurationArgs']]:
+        return pulumi.get(self, "multi_region_configuration")
+
+    @multi_region_configuration.setter
+    def multi_region_configuration(self, value: pulumi.Input[Optional['FleetMultiRegionConfigurationArgs']]):
+        pulumi.set(self, "multi_region_configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="persistentVolumeConfiguration")
@@ -1393,18 +1473,22 @@ class QueueJobAttachmentSettingsArgsDict(TypedDict):
     """
     The Amazon S3 bucket name.
     """
+    multi_region_settings: NotRequired[pulumi.Input[Optional['QueueMultiRegionJobAttachmentSettingsArgsDict']]]
 
 @pulumi.input_type
 class QueueJobAttachmentSettingsArgs:
     def __init__(__self__, *,
                  root_prefix: pulumi.Input[_builtins.str],
-                 s3_bucket_name: pulumi.Input[_builtins.str]):
+                 s3_bucket_name: pulumi.Input[_builtins.str],
+                 multi_region_settings: pulumi.Input[Optional['QueueMultiRegionJobAttachmentSettingsArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] root_prefix: The root prefix.
         :param pulumi.Input[_builtins.str] s3_bucket_name: The Amazon S3 bucket name.
         """
         pulumi.set(__self__, "root_prefix", root_prefix)
         pulumi.set(__self__, "s3_bucket_name", s3_bucket_name)
+        if multi_region_settings is not None:
+            pulumi.set(__self__, "multi_region_settings", multi_region_settings)
 
     @_builtins.property
     @pulumi.getter(name="rootPrefix")
@@ -1429,6 +1513,15 @@ class QueueJobAttachmentSettingsArgs:
     @s3_bucket_name.setter
     def s3_bucket_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "s3_bucket_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="multiRegionSettings")
+    def multi_region_settings(self) -> pulumi.Input[Optional['QueueMultiRegionJobAttachmentSettingsArgs']]:
+        return pulumi.get(self, "multi_region_settings")
+
+    @multi_region_settings.setter
+    def multi_region_settings(self, value: pulumi.Input[Optional['QueueMultiRegionJobAttachmentSettingsArgs']]):
+        pulumi.set(self, "multi_region_settings", value)
 
 
 class QueueJobRunAsUserArgsDict(TypedDict):
@@ -1497,6 +1590,25 @@ class QueueJobRunAsUserArgs:
     @windows.setter
     def windows(self, value: pulumi.Input[Optional['QueueWindowsUserArgs']]):
         pulumi.set(self, "windows", value)
+
+
+class QueueMultiRegionJobAttachmentSettingsArgsDict(TypedDict):
+    regions: pulumi.Input[Sequence[pulumi.Input['QueueRegionalJobAttachmentSettingArgsDict']]]
+
+@pulumi.input_type
+class QueueMultiRegionJobAttachmentSettingsArgs:
+    def __init__(__self__, *,
+                 regions: pulumi.Input[Sequence[pulumi.Input['QueueRegionalJobAttachmentSettingArgs']]]):
+        pulumi.set(__self__, "regions", regions)
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> pulumi.Input[Sequence[pulumi.Input['QueueRegionalJobAttachmentSettingArgs']]]:
+        return pulumi.get(self, "regions")
+
+    @regions.setter
+    def regions(self, value: pulumi.Input[Sequence[pulumi.Input['QueueRegionalJobAttachmentSettingArgs']]]):
+        pulumi.set(self, "regions", value)
 
 
 class QueuePosixUserArgsDict(TypedDict):
@@ -1573,6 +1685,49 @@ class QueuePriorityFifoSchedulingConfigurationArgsDict(TypedDict):
 class QueuePriorityFifoSchedulingConfigurationArgs:
     def __init__(__self__):
         pass
+
+
+class QueueRegionalJobAttachmentSettingArgsDict(TypedDict):
+    region: pulumi.Input[_builtins.str]
+    root_prefix: pulumi.Input[_builtins.str]
+    s3_bucket_name: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class QueueRegionalJobAttachmentSettingArgs:
+    def __init__(__self__, *,
+                 region: pulumi.Input[_builtins.str],
+                 root_prefix: pulumi.Input[_builtins.str],
+                 s3_bucket_name: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "root_prefix", root_prefix)
+        pulumi.set(__self__, "s3_bucket_name", s3_bucket_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region", value)
+
+    @_builtins.property
+    @pulumi.getter(name="rootPrefix")
+    def root_prefix(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "root_prefix")
+
+    @root_prefix.setter
+    def root_prefix(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "root_prefix", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3BucketName")
+    def s3_bucket_name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "s3_bucket_name")
+
+    @s3_bucket_name.setter
+    def s3_bucket_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "s3_bucket_name", value)
 
 
 class QueueSchedulingConfigurationArgsDict(TypedDict):

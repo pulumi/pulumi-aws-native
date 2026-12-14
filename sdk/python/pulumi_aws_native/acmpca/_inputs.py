@@ -41,6 +41,8 @@ __all__ = [
     'CertificateAuthorityOtherNameArgsDict',
     'CertificateAuthorityRevocationConfigurationArgs',
     'CertificateAuthorityRevocationConfigurationArgsDict',
+    'CertificateAuthorityServiceAffiliationArgs',
+    'CertificateAuthorityServiceAffiliationArgsDict',
     'CertificateAuthoritySubjectArgs',
     'CertificateAuthoritySubjectArgsDict',
     'CertificateCustomAttributeArgs',
@@ -1054,6 +1056,39 @@ class CertificateAuthorityRevocationConfigurationArgs:
     @ocsp_configuration.setter
     def ocsp_configuration(self, value: pulumi.Input[Optional['CertificateAuthorityOcspConfigurationArgs']]):
         pulumi.set(self, "ocsp_configuration", value)
+
+
+class CertificateAuthorityServiceAffiliationArgsDict(TypedDict):
+    """
+    The service affiliation of a service-affiliated certificate authority. A service-affiliated certificate authority issues certificates only for the single AWS service named by its affiliation, and requires UsageMode to be set to SERVICE_AFFILIATED at creation. A certificate authority whose affiliation requires multiple Regions (for example, IAM_WORKLOAD_IDENTITY) is created as a multi-Region primary; its Region replicas are created and managed outside CloudFormation, and while any replica exists the certificate authority cannot be deleted, so stack deletion fails until every replica is removed.
+    """
+    service_affiliation_code: pulumi.Input[_builtins.str]
+    """
+    The token that names the single AWS service permitted to issue from the CA.
+    """
+
+@pulumi.input_type
+class CertificateAuthorityServiceAffiliationArgs:
+    def __init__(__self__, *,
+                 service_affiliation_code: pulumi.Input[_builtins.str]):
+        """
+        The service affiliation of a service-affiliated certificate authority. A service-affiliated certificate authority issues certificates only for the single AWS service named by its affiliation, and requires UsageMode to be set to SERVICE_AFFILIATED at creation. A certificate authority whose affiliation requires multiple Regions (for example, IAM_WORKLOAD_IDENTITY) is created as a multi-Region primary; its Region replicas are created and managed outside CloudFormation, and while any replica exists the certificate authority cannot be deleted, so stack deletion fails until every replica is removed.
+
+        :param pulumi.Input[_builtins.str] service_affiliation_code: The token that names the single AWS service permitted to issue from the CA.
+        """
+        pulumi.set(__self__, "service_affiliation_code", service_affiliation_code)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceAffiliationCode")
+    def service_affiliation_code(self) -> pulumi.Input[_builtins.str]:
+        """
+        The token that names the single AWS service permitted to issue from the CA.
+        """
+        return pulumi.get(self, "service_affiliation_code")
+
+    @service_affiliation_code.setter
+    def service_affiliation_code(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "service_affiliation_code", value)
 
 
 class CertificateAuthoritySubjectArgsDict(TypedDict):

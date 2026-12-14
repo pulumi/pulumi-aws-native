@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Creates a capacity provider that manages compute resources for Lambda functions
+ * Creates a capacity provider that manages compute resources for Lambda Event Functions
  */
 export function getCapacityProvider(args: GetCapacityProviderArgs, opts?: pulumi.InvokeOptions): Promise<GetCapacityProviderResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -45,7 +45,7 @@ export interface GetCapacityProviderResult {
     readonly telemetryConfig?: outputs.lambda.CapacityProviderTelemetryConfig;
 }
 /**
- * Creates a capacity provider that manages compute resources for Lambda functions
+ * Creates a capacity provider that manages compute resources for Lambda Event Functions
  */
 export function getCapacityProviderOutput(args: GetCapacityProviderOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetCapacityProviderResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

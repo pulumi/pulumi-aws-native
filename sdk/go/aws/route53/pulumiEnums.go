@@ -672,7 +672,7 @@ func (o HealthCheckSourceStatusPtrOutput) ToStringPtrOutputWithContext(ctx conte
 	}).(pulumi.StringPtrOutput)
 }
 
-// The name of the Change Guardrail.
+// The name of the Change Guardrail. Valid values are “NS_OCCLUSION_CHECK“, “ALIAS_TARGET_CHECK“, “ACTIVE_RECORD_CHECK“, and “ACTIVE_DELEGATION_CHECK“. “NS_OCCLUSION_CHECK“ is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
 type HostedZoneChangeGuardrailName string
 
 const (
@@ -842,7 +842,7 @@ func (in *hostedZoneChangeGuardrailNamePtr) ToHostedZoneChangeGuardrailNamePtrOu
 	return pulumi.ToOutputWithContext(ctx, in).(HostedZoneChangeGuardrailNamePtrOutput)
 }
 
-// The status of the Change Guardrail. ENABLED makes Route 53 block the corresponding destructive change; DISABLED turns the guardrail off.
+// The status of the Change Guardrail. “ENABLED“ makes Route 53 block the corresponding change; “DISABLED“ turns the guardrail off.
 type HostedZoneChangeGuardrailStatus string
 
 const (
@@ -1008,7 +1008,7 @@ func (in *hostedZoneChangeGuardrailStatusPtr) ToHostedZoneChangeGuardrailStatusP
 	return pulumi.ToOutputWithContext(ctx, in).(HostedZoneChangeGuardrailStatusPtrOutput)
 }
 
-// Whether change history is enabled for the hosted zone.
+// Whether change history is enabled for the hosted zone. Valid values are “ENABLED“ and “DISABLED“.
 type HostedZoneChangeHistoryStatus string
 
 const (
@@ -1174,6 +1174,7 @@ func (in *hostedZoneChangeHistoryStatusPtr) ToHostedZoneChangeHistoryStatusPtrOu
 	return pulumi.ToOutputWithContext(ctx, in).(HostedZoneChangeHistoryStatusPtrOutput)
 }
 
+// The service tier of the hosted zone. Specify “ADVANCED“ for the advanced tier; specify “STANDARD“ or omit the property for the standard tier.
 type HostedZoneConfigHostedZoneTier string
 
 const (

@@ -65,6 +65,7 @@ export class ProjectMembership extends pulumi.CustomResource {
      * The ID of the project for which this project membership was created.
      */
     declare public readonly projectIdentifier: pulumi.Output<string>;
+    declare public readonly userCreatedDesignationId: pulumi.Output<string | undefined>;
 
     /**
      * Create a ProjectMembership resource with the given unique name, arguments, and options.
@@ -93,6 +94,7 @@ export class ProjectMembership extends pulumi.CustomResource {
             resourceInputs["domainIdentifier"] = args?.domainIdentifier;
             resourceInputs["member"] = args?.member;
             resourceInputs["projectIdentifier"] = args?.projectIdentifier;
+            resourceInputs["userCreatedDesignationId"] = args?.userCreatedDesignationId;
             resourceInputs["memberIdentifier"] = undefined /*out*/;
             resourceInputs["memberIdentifierType"] = undefined /*out*/;
         } else {
@@ -102,6 +104,7 @@ export class ProjectMembership extends pulumi.CustomResource {
             resourceInputs["memberIdentifier"] = undefined /*out*/;
             resourceInputs["memberIdentifierType"] = undefined /*out*/;
             resourceInputs["projectIdentifier"] = undefined /*out*/;
+            resourceInputs["userCreatedDesignationId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const replaceOnChanges = { replaceOnChanges: ["domainIdentifier", "member", "projectIdentifier"] };
@@ -130,4 +133,5 @@ export interface ProjectMembershipArgs {
      * The ID of the project for which this project membership was created.
      */
     projectIdentifier: pulumi.Input<string>;
+    userCreatedDesignationId?: pulumi.Input<string | undefined>;
 }

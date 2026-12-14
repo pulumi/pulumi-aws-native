@@ -87,6 +87,7 @@ export interface GetVolumeResult {
      *  CFNlong does not currently support updating a single-attach volume to be multi-attach enabled, updating a multi-attach enabled volume to be single-attach, or updating the size or number of I/O operations per second (IOPS) of a multi-attach enabled volume.
      */
     readonly multiAttachEnabled?: boolean;
+    readonly multiAvailabilityZoneConfiguration?: outputs.ec2.VolumeMultiAvailabilityZoneConfiguration;
     /**
      * The size of the volume, in GiBs.
      *   +  Required for new empty volumes.
@@ -120,6 +121,7 @@ export interface GetVolumeResult {
      *  The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).
      */
     readonly throughput?: number;
+    readonly trimOnAttach?: string;
     /**
      * The ID of the volume.
      */

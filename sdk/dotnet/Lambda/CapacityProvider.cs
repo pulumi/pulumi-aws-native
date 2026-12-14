@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Lambda
 {
     /// <summary>
-    /// Creates a capacity provider that manages compute resources for Lambda functions
+    /// Creates a capacity provider that manages compute resources for Lambda Event Functions
     /// </summary>
     [AwsNativeResourceType("aws-native:lambda:CapacityProvider")]
     public partial class CapacityProvider : global::Pulumi.CustomResource

@@ -16,6 +16,7 @@ namespace Pulumi.AwsNative.DataZone.Outputs
         public readonly string? ProjectDesignation;
         public readonly Outputs.PolicyGrantProjectGrantFilterProperties? ProjectGrantFilter;
         public readonly string? ProjectIdentifier;
+        public readonly string? UserCreatedDesignationId;
 
         [OutputConstructor]
         private PolicyGrantProjectPolicyGrantPrincipal(
@@ -23,11 +24,14 @@ namespace Pulumi.AwsNative.DataZone.Outputs
 
             Outputs.PolicyGrantProjectGrantFilterProperties? projectGrantFilter,
 
-            string? projectIdentifier)
+            string? projectIdentifier,
+
+            string? userCreatedDesignationId)
         {
             ProjectDesignation = projectDesignation;
             ProjectGrantFilter = projectGrantFilter;
             ProjectIdentifier = projectIdentifier;
+            UserCreatedDesignationId = userCreatedDesignationId;
         }
     }
 }

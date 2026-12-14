@@ -18,6 +18,7 @@ type HubV2 struct {
 	// The Amazon Resource Name of the Security Hub V2 resource.
 	HubV2Arn        pulumi.StringOutput           `pulumi:"hubV2Arn"`
 	NetworkScanning HubV2NetworkScanningPtrOutput `pulumi:"networkScanning"`
+	SecurityHubPlan HubV2SecurityHubPlanPtrOutput `pulumi:"securityHubPlan"`
 	// The date and time when the service was enabled in the account.
 	SubscribedAt pulumi.StringOutput `pulumi:"subscribedAt"`
 	// The tags to add to the hub V2 resource when you enable Security Hub CSPM.
@@ -71,6 +72,7 @@ func HubV2Exists(ctx *pulumi.Context,
 
 type hubV2Args struct {
 	NetworkScanning *HubV2NetworkScanning `pulumi:"networkScanning"`
+	SecurityHubPlan *HubV2SecurityHubPlan `pulumi:"securityHubPlan"`
 	// The tags to add to the hub V2 resource when you enable Security Hub CSPM.
 	Tags map[string]string `pulumi:"tags"`
 }
@@ -78,6 +80,7 @@ type hubV2Args struct {
 // The set of arguments for constructing a HubV2 resource.
 type HubV2Args struct {
 	NetworkScanning HubV2NetworkScanningPtrInput
+	SecurityHubPlan HubV2SecurityHubPlanPtrInput
 	// The tags to add to the hub V2 resource when you enable Security Hub CSPM.
 	Tags pulumi.StringMapInput
 }
@@ -126,6 +129,10 @@ func (o HubV2Output) HubV2Arn() pulumi.StringOutput {
 
 func (o HubV2Output) NetworkScanning() HubV2NetworkScanningPtrOutput {
 	return o.ApplyT(func(v *HubV2) HubV2NetworkScanningPtrOutput { return v.NetworkScanning }).(HubV2NetworkScanningPtrOutput)
+}
+
+func (o HubV2Output) SecurityHubPlan() HubV2SecurityHubPlanPtrOutput {
+	return o.ApplyT(func(v *HubV2) HubV2SecurityHubPlanPtrOutput { return v.SecurityHubPlan }).(HubV2SecurityHubPlanPtrOutput)
 }
 
 // The date and time when the service was enabled in the account.

@@ -13,6 +13,7 @@ namespace Pulumi.AwsNative.NetworkFirewall.Outputs
     [OutputType]
     public sealed class RuleGroupRuleVariables
     {
+        public readonly ImmutableDictionary<string, Outputs.RuleGroupContextSet>? ContextSets;
         /// <summary>
         /// A list of IP addresses and address ranges, in CIDR notation.
         /// </summary>
@@ -24,10 +25,13 @@ namespace Pulumi.AwsNative.NetworkFirewall.Outputs
 
         [OutputConstructor]
         private RuleGroupRuleVariables(
+            ImmutableDictionary<string, Outputs.RuleGroupContextSet>? contextSets,
+
             ImmutableDictionary<string, Outputs.RuleGroupIpSet>? ipSets,
 
             ImmutableDictionary<string, Outputs.RuleGroupPortSet>? portSets)
         {
+            ContextSets = contextSets;
             IpSets = ipSets;
             PortSets = portSets;
         }

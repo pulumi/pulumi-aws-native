@@ -88,9 +88,17 @@ export class Cluster extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly policyVersion: pulumi.Output<string>;
     /**
+     * The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+     */
+    declare public readonly recoveryPeriodInDays: pulumi.Output<number | undefined>;
+    /**
      * The Amazon Resource Name (ARN) for the cluster.
      */
     declare public /*out*/ readonly resourceArn: pulumi.Output<string>;
+    /**
+     * Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+     */
+    declare public readonly source: pulumi.Output<outputs.dsql.SourceProperties | undefined>;
     /**
      * The status of the cluster.
      */
@@ -124,6 +132,8 @@ export class Cluster extends pulumi.CustomResource {
             resourceInputs["metricGroups"] = args?.metricGroups;
             resourceInputs["multiRegionProperties"] = args?.multiRegionProperties;
             resourceInputs["policyDocument"] = args?.policyDocument;
+            resourceInputs["recoveryPeriodInDays"] = args?.recoveryPeriodInDays;
+            resourceInputs["source"] = args?.source;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["creationTime"] = undefined /*out*/;
             resourceInputs["encryptionDetails"] = undefined /*out*/;
@@ -145,13 +155,17 @@ export class Cluster extends pulumi.CustomResource {
             resourceInputs["multiRegionProperties"] = undefined /*out*/;
             resourceInputs["policyDocument"] = undefined /*out*/;
             resourceInputs["policyVersion"] = undefined /*out*/;
+            resourceInputs["recoveryPeriodInDays"] = undefined /*out*/;
             resourceInputs["resourceArn"] = undefined /*out*/;
+            resourceInputs["source"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["vpcEndpoint"] = undefined /*out*/;
             resourceInputs["vpcEndpointServiceName"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const replaceOnChanges = { replaceOnChanges: ["source"] };
+        opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(Cluster.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -180,6 +194,14 @@ export interface ClusterArgs {
      * The IAM policy applied to the cluster resource.
      */
     policyDocument?: pulumi.Input<string | undefined>;
+    /**
+     * The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+     */
+    recoveryPeriodInDays?: pulumi.Input<number | undefined>;
+    /**
+     * Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+     */
+    source?: pulumi.Input<inputs.dsql.SourcePropertiesArgs | undefined>;
     /**
      * A map of key and value pairs this cluster is tagged with.
      */

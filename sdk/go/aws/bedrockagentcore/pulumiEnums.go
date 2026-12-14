@@ -5909,6 +5909,7 @@ const (
 	GatewayTargetCredentialProviderTypeApiKey               = GatewayTargetCredentialProviderType("API_KEY")
 	GatewayTargetCredentialProviderTypeCallerIamCredentials = GatewayTargetCredentialProviderType("CALLER_IAM_CREDENTIALS")
 	GatewayTargetCredentialProviderTypeJwtPassthrough       = GatewayTargetCredentialProviderType("JWT_PASSTHROUGH")
+	GatewayTargetCredentialProviderTypeJwtSvid              = GatewayTargetCredentialProviderType("JWT_SVID")
 )
 
 func (GatewayTargetCredentialProviderType) ElementType() reflect.Type {
@@ -6038,6 +6039,7 @@ func (o GatewayTargetCredentialProviderTypePtrOutput) ToStringPtrOutputWithConte
 //	GatewayTargetCredentialProviderTypeApiKey
 //	GatewayTargetCredentialProviderTypeCallerIamCredentials
 //	GatewayTargetCredentialProviderTypeJwtPassthrough
+//	GatewayTargetCredentialProviderTypeJwtSvid
 type GatewayTargetCredentialProviderTypeInput interface {
 	pulumi.Input
 
@@ -6962,6 +6964,171 @@ func (in *gatewayTargetSchemaTypePtr) ToGatewayTargetSchemaTypePtrOutput() Gatew
 
 func (in *gatewayTargetSchemaTypePtr) ToGatewayTargetSchemaTypePtrOutputWithContext(ctx context.Context) GatewayTargetSchemaTypePtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(GatewayTargetSchemaTypePtrOutput)
+}
+
+type GatewayTargetSvidSigningAlgorithm string
+
+const (
+	GatewayTargetSvidSigningAlgorithmRs256 = GatewayTargetSvidSigningAlgorithm("RS256")
+	GatewayTargetSvidSigningAlgorithmEs384 = GatewayTargetSvidSigningAlgorithm("ES384")
+)
+
+func (GatewayTargetSvidSigningAlgorithm) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayTargetSvidSigningAlgorithm)(nil)).Elem()
+}
+
+func (e GatewayTargetSvidSigningAlgorithm) ToGatewayTargetSvidSigningAlgorithmOutput() GatewayTargetSvidSigningAlgorithmOutput {
+	return pulumi.ToOutput(e).(GatewayTargetSvidSigningAlgorithmOutput)
+}
+
+func (e GatewayTargetSvidSigningAlgorithm) ToGatewayTargetSvidSigningAlgorithmOutputWithContext(ctx context.Context) GatewayTargetSvidSigningAlgorithmOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(GatewayTargetSvidSigningAlgorithmOutput)
+}
+
+func (e GatewayTargetSvidSigningAlgorithm) ToGatewayTargetSvidSigningAlgorithmPtrOutput() GatewayTargetSvidSigningAlgorithmPtrOutput {
+	return e.ToGatewayTargetSvidSigningAlgorithmPtrOutputWithContext(context.Background())
+}
+
+func (e GatewayTargetSvidSigningAlgorithm) ToGatewayTargetSvidSigningAlgorithmPtrOutputWithContext(ctx context.Context) GatewayTargetSvidSigningAlgorithmPtrOutput {
+	return GatewayTargetSvidSigningAlgorithm(e).ToGatewayTargetSvidSigningAlgorithmOutputWithContext(ctx).ToGatewayTargetSvidSigningAlgorithmPtrOutputWithContext(ctx)
+}
+
+func (e GatewayTargetSvidSigningAlgorithm) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GatewayTargetSvidSigningAlgorithm) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GatewayTargetSvidSigningAlgorithm) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e GatewayTargetSvidSigningAlgorithm) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type GatewayTargetSvidSigningAlgorithmOutput struct{ *pulumi.OutputState }
+
+func (GatewayTargetSvidSigningAlgorithmOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayTargetSvidSigningAlgorithm)(nil)).Elem()
+}
+
+func (o GatewayTargetSvidSigningAlgorithmOutput) ToGatewayTargetSvidSigningAlgorithmOutput() GatewayTargetSvidSigningAlgorithmOutput {
+	return o
+}
+
+func (o GatewayTargetSvidSigningAlgorithmOutput) ToGatewayTargetSvidSigningAlgorithmOutputWithContext(ctx context.Context) GatewayTargetSvidSigningAlgorithmOutput {
+	return o
+}
+
+func (o GatewayTargetSvidSigningAlgorithmOutput) ToGatewayTargetSvidSigningAlgorithmPtrOutput() GatewayTargetSvidSigningAlgorithmPtrOutput {
+	return o.ToGatewayTargetSvidSigningAlgorithmPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayTargetSvidSigningAlgorithmOutput) ToGatewayTargetSvidSigningAlgorithmPtrOutputWithContext(ctx context.Context) GatewayTargetSvidSigningAlgorithmPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GatewayTargetSvidSigningAlgorithm) *GatewayTargetSvidSigningAlgorithm {
+		return &v
+	}).(GatewayTargetSvidSigningAlgorithmPtrOutput)
+}
+
+func (o GatewayTargetSvidSigningAlgorithmOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o GatewayTargetSvidSigningAlgorithmOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GatewayTargetSvidSigningAlgorithm) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o GatewayTargetSvidSigningAlgorithmOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayTargetSvidSigningAlgorithmOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GatewayTargetSvidSigningAlgorithm) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GatewayTargetSvidSigningAlgorithmPtrOutput struct{ *pulumi.OutputState }
+
+func (GatewayTargetSvidSigningAlgorithmPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayTargetSvidSigningAlgorithm)(nil)).Elem()
+}
+
+func (o GatewayTargetSvidSigningAlgorithmPtrOutput) ToGatewayTargetSvidSigningAlgorithmPtrOutput() GatewayTargetSvidSigningAlgorithmPtrOutput {
+	return o
+}
+
+func (o GatewayTargetSvidSigningAlgorithmPtrOutput) ToGatewayTargetSvidSigningAlgorithmPtrOutputWithContext(ctx context.Context) GatewayTargetSvidSigningAlgorithmPtrOutput {
+	return o
+}
+
+func (o GatewayTargetSvidSigningAlgorithmPtrOutput) Elem() GatewayTargetSvidSigningAlgorithmOutput {
+	return o.ApplyT(func(v *GatewayTargetSvidSigningAlgorithm) GatewayTargetSvidSigningAlgorithm {
+		if v != nil {
+			return *v
+		}
+		var ret GatewayTargetSvidSigningAlgorithm
+		return ret
+	}).(GatewayTargetSvidSigningAlgorithmOutput)
+}
+
+func (o GatewayTargetSvidSigningAlgorithmPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayTargetSvidSigningAlgorithmPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GatewayTargetSvidSigningAlgorithm) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// GatewayTargetSvidSigningAlgorithmInput is an input type that accepts values of the GatewayTargetSvidSigningAlgorithm enum
+// A concrete instance of `GatewayTargetSvidSigningAlgorithmInput` can be one of the following:
+//
+//	GatewayTargetSvidSigningAlgorithmRs256
+//	GatewayTargetSvidSigningAlgorithmEs384
+type GatewayTargetSvidSigningAlgorithmInput interface {
+	pulumi.Input
+
+	ToGatewayTargetSvidSigningAlgorithmOutput() GatewayTargetSvidSigningAlgorithmOutput
+	ToGatewayTargetSvidSigningAlgorithmOutputWithContext(context.Context) GatewayTargetSvidSigningAlgorithmOutput
+}
+
+var gatewayTargetSvidSigningAlgorithmPtrType = reflect.TypeOf((**GatewayTargetSvidSigningAlgorithm)(nil)).Elem()
+
+type GatewayTargetSvidSigningAlgorithmPtrInput interface {
+	pulumi.Input
+
+	ToGatewayTargetSvidSigningAlgorithmPtrOutput() GatewayTargetSvidSigningAlgorithmPtrOutput
+	ToGatewayTargetSvidSigningAlgorithmPtrOutputWithContext(context.Context) GatewayTargetSvidSigningAlgorithmPtrOutput
+}
+
+type gatewayTargetSvidSigningAlgorithmPtr string
+
+func GatewayTargetSvidSigningAlgorithmPtr(v string) GatewayTargetSvidSigningAlgorithmPtrInput {
+	return (*gatewayTargetSvidSigningAlgorithmPtr)(&v)
+}
+
+func (*gatewayTargetSvidSigningAlgorithmPtr) ElementType() reflect.Type {
+	return gatewayTargetSvidSigningAlgorithmPtrType
+}
+
+func (in *gatewayTargetSvidSigningAlgorithmPtr) ToGatewayTargetSvidSigningAlgorithmPtrOutput() GatewayTargetSvidSigningAlgorithmPtrOutput {
+	return pulumi.ToOutput(in).(GatewayTargetSvidSigningAlgorithmPtrOutput)
+}
+
+func (in *gatewayTargetSvidSigningAlgorithmPtr) ToGatewayTargetSvidSigningAlgorithmPtrOutputWithContext(ctx context.Context) GatewayTargetSvidSigningAlgorithmPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(GatewayTargetSvidSigningAlgorithmPtrOutput)
 }
 
 type GatewayTargetTargetProtocolType string
@@ -19482,6 +19649,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetRestApiMethodArrayInput)(nil)).Elem(), GatewayTargetRestApiMethodArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetSchemaTypeInput)(nil)).Elem(), GatewayTargetSchemaType("string"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetSchemaTypePtrInput)(nil)).Elem(), GatewayTargetSchemaType("string"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetSvidSigningAlgorithmInput)(nil)).Elem(), GatewayTargetSvidSigningAlgorithm("RS256"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayTargetSvidSigningAlgorithmPtrInput)(nil)).Elem(), GatewayTargetSvidSigningAlgorithm("RS256"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayWafFailureModeInput)(nil)).Elem(), GatewayWafFailureMode("FAIL_CLOSE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayWafFailureModePtrInput)(nil)).Elem(), GatewayWafFailureMode("FAIL_CLOSE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*HarnessAuthorizingClaimMatchValueTypeClaimMatchOperatorInput)(nil)).Elem(), HarnessAuthorizingClaimMatchValueTypeClaimMatchOperator("EQUALS"))
@@ -19709,6 +19878,8 @@ func init() {
 	pulumi.RegisterOutputType(GatewayTargetRestApiMethodArrayOutput{})
 	pulumi.RegisterOutputType(GatewayTargetSchemaTypeOutput{})
 	pulumi.RegisterOutputType(GatewayTargetSchemaTypePtrOutput{})
+	pulumi.RegisterOutputType(GatewayTargetSvidSigningAlgorithmOutput{})
+	pulumi.RegisterOutputType(GatewayTargetSvidSigningAlgorithmPtrOutput{})
 	pulumi.RegisterOutputType(GatewayTargetTargetProtocolTypeOutput{})
 	pulumi.RegisterOutputType(GatewayTargetTargetProtocolTypePtrOutput{})
 	pulumi.RegisterOutputType(GatewayTargetTargetStatusOutput{})

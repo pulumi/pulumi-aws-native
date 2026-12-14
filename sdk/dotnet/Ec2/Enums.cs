@@ -3814,6 +3814,37 @@ namespace Pulumi.AwsNative.Ec2
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// Used to enable or disable API Gateway V2 exclusion
+    /// </summary>
+    [EnumType]
+    public readonly struct VpcEncryptionControlApiGatewayV2ExclusionInput : IEquatable<VpcEncryptionControlApiGatewayV2ExclusionInput>
+    {
+        private readonly string _value;
+
+        private VpcEncryptionControlApiGatewayV2ExclusionInput(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static VpcEncryptionControlApiGatewayV2ExclusionInput Enable { get; } = new VpcEncryptionControlApiGatewayV2ExclusionInput("enable");
+        public static VpcEncryptionControlApiGatewayV2ExclusionInput Disable { get; } = new VpcEncryptionControlApiGatewayV2ExclusionInput("disable");
+
+        public static bool operator ==(VpcEncryptionControlApiGatewayV2ExclusionInput left, VpcEncryptionControlApiGatewayV2ExclusionInput right) => left.Equals(right);
+        public static bool operator !=(VpcEncryptionControlApiGatewayV2ExclusionInput left, VpcEncryptionControlApiGatewayV2ExclusionInput right) => !left.Equals(right);
+
+        public static explicit operator string(VpcEncryptionControlApiGatewayV2ExclusionInput value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is VpcEncryptionControlApiGatewayV2ExclusionInput other && Equals(other);
+        public bool Equals(VpcEncryptionControlApiGatewayV2ExclusionInput other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     [EnumType]
     public readonly struct VpcEncryptionControlEgressOnlyInternetGatewayExclusion : IEquatable<VpcEncryptionControlEgressOnlyInternetGatewayExclusion>
     {
@@ -3925,6 +3956,37 @@ namespace Pulumi.AwsNative.Ec2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is VpcEncryptionControlElasticFileSystemExclusionInput other && Equals(other);
         public bool Equals(VpcEncryptionControlElasticFileSystemExclusionInput other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Used to enable or disable Global Accelerator exclusion
+    /// </summary>
+    [EnumType]
+    public readonly struct VpcEncryptionControlGlobalAcceleratorExclusionInput : IEquatable<VpcEncryptionControlGlobalAcceleratorExclusionInput>
+    {
+        private readonly string _value;
+
+        private VpcEncryptionControlGlobalAcceleratorExclusionInput(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static VpcEncryptionControlGlobalAcceleratorExclusionInput Enable { get; } = new VpcEncryptionControlGlobalAcceleratorExclusionInput("enable");
+        public static VpcEncryptionControlGlobalAcceleratorExclusionInput Disable { get; } = new VpcEncryptionControlGlobalAcceleratorExclusionInput("disable");
+
+        public static bool operator ==(VpcEncryptionControlGlobalAcceleratorExclusionInput left, VpcEncryptionControlGlobalAcceleratorExclusionInput right) => left.Equals(right);
+        public static bool operator !=(VpcEncryptionControlGlobalAcceleratorExclusionInput left, VpcEncryptionControlGlobalAcceleratorExclusionInput right) => !left.Equals(right);
+
+        public static explicit operator string(VpcEncryptionControlGlobalAcceleratorExclusionInput value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is VpcEncryptionControlGlobalAcceleratorExclusionInput other && Equals(other);
+        public bool Equals(VpcEncryptionControlGlobalAcceleratorExclusionInput other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -4517,6 +4579,7 @@ namespace Pulumi.AwsNative.Ec2
 
     /// <summary>
     /// The type of endpoint.
+    ///  For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
     ///  Default: Gateway
     /// </summary>
     [EnumType]

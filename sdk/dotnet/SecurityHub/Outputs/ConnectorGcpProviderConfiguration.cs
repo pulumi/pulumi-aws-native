@@ -13,13 +13,7 @@ namespace Pulumi.AwsNative.SecurityHub.Outputs
     [OutputType]
     public sealed class ConnectorGcpProviderConfiguration
     {
-        /// <summary>
-        /// The ARN of the AWS Config connector used for the GCP integration
-        /// </summary>
         public readonly string AwsConfigConnectorArn;
-        /// <summary>
-        /// The list of GCP regions to include in the connector scope
-        /// </summary>
         public readonly ImmutableArray<string> GcpRegions;
         public readonly Outputs.ConnectorGcpScopeConfiguration ScopeConfiguration;
 

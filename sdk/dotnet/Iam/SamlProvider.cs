@@ -34,6 +34,24 @@ namespace Pulumi.AwsNative.Iam
         public Output<Pulumi.AwsNative.Iam.SamlProviderAssertionEncryptionMode?> AssertionEncryptionMode { get; private set; } = null!;
 
         /// <summary>
+        /// The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+        /// </summary>
+        [Output("contextProvider")]
+        public Output<Outputs.SamlProviderContextProvider?> ContextProvider { get; private set; } = null!;
+
+        /// <summary>
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+        /// </summary>
+        [Output("identityCenterInstanceArn")]
+        public Output<string?> IdentityCenterInstanceArn { get; private set; } = null!;
+
+        /// <summary>
+        /// The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance. This is derived and read-only.
+        /// </summary>
+        [Output("identityStoreArn")]
+        public Output<string> IdentityStoreArn { get; private set; } = null!;
+
+        /// <summary>
         /// The name of the provider to create.
         /// 
         /// This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) ) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-
@@ -137,6 +155,18 @@ namespace Pulumi.AwsNative.Iam
         /// </summary>
         [Input("assertionEncryptionMode")]
         public Input<Pulumi.AwsNative.Iam.SamlProviderAssertionEncryptionMode>? AssertionEncryptionMode { get; set; }
+
+        /// <summary>
+        /// The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+        /// </summary>
+        [Input("contextProvider")]
+        public Input<Inputs.SamlProviderContextProviderArgs>? ContextProvider { get; set; }
+
+        /// <summary>
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+        /// </summary>
+        [Input("identityCenterInstanceArn")]
+        public Input<string>? IdentityCenterInstanceArn { get; set; }
 
         /// <summary>
         /// The name of the provider to create.

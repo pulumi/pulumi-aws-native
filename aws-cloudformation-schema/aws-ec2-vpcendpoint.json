@@ -146,7 +146,7 @@
     "VpcEndpointType" : {
       "type" : "string",
       "enum" : [ "Interface", "Gateway", "GatewayLoadBalancer", "ServiceNetwork", "Resource", "Tunnel" ],
-      "description" : "The type of endpoint.\n Default: Gateway"
+      "description" : "The type of endpoint.\n For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.\n Default: Gateway"
     },
     "VpcId" : {
       "type" : "string",

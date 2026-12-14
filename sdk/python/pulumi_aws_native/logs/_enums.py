@@ -108,6 +108,7 @@ class LogGroupClass(_builtins.str, Enum):
     STANDARD = "STANDARD"
     INFREQUENT_ACCESS = "INFREQUENT_ACCESS"
     DELIVERY = "DELIVERY"
+    ESSENTIALS = "ESSENTIALS"
 
 
 @pulumi.type_token("aws-native:logs:MetricFilterMetricTransformationUnit")

@@ -84,6 +84,10 @@ namespace Pulumi.AwsNative.InspectorV2
         public static CodeSecurityIntegrationIntegrationStatus Inactive { get; } = new CodeSecurityIntegrationIntegrationStatus("INACTIVE");
         public static CodeSecurityIntegrationIntegrationStatus Disabling { get; } = new CodeSecurityIntegrationIntegrationStatus("DISABLING");
         public static CodeSecurityIntegrationIntegrationStatus DeleteInProgress { get; } = new CodeSecurityIntegrationIntegrationStatus("DELETE_IN_PROGRESS");
+        public static CodeSecurityIntegrationIntegrationStatus EstablishingConnectionInProgress { get; } = new CodeSecurityIntegrationIntegrationStatus("ESTABLISHING_CONNECTION_IN_PROGRESS");
+        public static CodeSecurityIntegrationIntegrationStatus EstablishingConnectionCompleted { get; } = new CodeSecurityIntegrationIntegrationStatus("ESTABLISHING_CONNECTION_COMPLETED");
+        public static CodeSecurityIntegrationIntegrationStatus EstablishingConnectionFailed { get; } = new CodeSecurityIntegrationIntegrationStatus("ESTABLISHING_CONNECTION_FAILED");
+        public static CodeSecurityIntegrationIntegrationStatus PendingManifestCode { get; } = new CodeSecurityIntegrationIntegrationStatus("PENDING_MANIFEST_CODE");
         public static CodeSecurityIntegrationIntegrationStatus DeleteFailed { get; } = new CodeSecurityIntegrationIntegrationStatus("DELETE_FAILED");
 
         public static bool operator ==(CodeSecurityIntegrationIntegrationStatus left, CodeSecurityIntegrationIntegrationStatus right) => left.Equals(right);
@@ -113,6 +117,7 @@ namespace Pulumi.AwsNative.InspectorV2
 
         public static CodeSecurityIntegrationIntegrationType GitlabSelfManaged { get; } = new CodeSecurityIntegrationIntegrationType("GITLAB_SELF_MANAGED");
         public static CodeSecurityIntegrationIntegrationType Github { get; } = new CodeSecurityIntegrationIntegrationType("GITHUB");
+        public static CodeSecurityIntegrationIntegrationType GithubEnterpriseServer { get; } = new CodeSecurityIntegrationIntegrationType("GITHUB_ENTERPRISE_SERVER");
 
         public static bool operator ==(CodeSecurityIntegrationIntegrationType left, CodeSecurityIntegrationIntegrationType right) => left.Equals(right);
         public static bool operator !=(CodeSecurityIntegrationIntegrationType left, CodeSecurityIntegrationIntegrationType right) => !left.Equals(right);
@@ -472,6 +477,135 @@ namespace Pulumi.AwsNative.InspectorV2
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is FilterMapComparison other && Equals(other);
         public bool Equals(FilterMapComparison other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct FilterPurlQualifierKey : IEquatable<FilterPurlQualifierKey>
+    {
+        private readonly string _value;
+
+        private FilterPurlQualifierKey(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static FilterPurlQualifierKey Arch { get; } = new FilterPurlQualifierKey("arch");
+        public static FilterPurlQualifierKey Collector { get; } = new FilterPurlQualifierKey("collector");
+        public static FilterPurlQualifierKey DevDependency { get; } = new FilterPurlQualifierKey("dev_dependency");
+        public static FilterPurlQualifierKey Distro { get; } = new FilterPurlQualifierKey("distro");
+        public static FilterPurlQualifierKey Epoch { get; } = new FilterPurlQualifierKey("epoch");
+        public static FilterPurlQualifierKey GoToolchain { get; } = new FilterPurlQualifierKey("go_toolchain");
+        public static FilterPurlQualifierKey Hardened { get; } = new FilterPurlQualifierKey("hardened");
+        public static FilterPurlQualifierKey Private { get; } = new FilterPurlQualifierKey("private");
+        public static FilterPurlQualifierKey RustToolchain { get; } = new FilterPurlQualifierKey("rust_toolchain");
+        public static FilterPurlQualifierKey Scope { get; } = new FilterPurlQualifierKey("scope");
+        public static FilterPurlQualifierKey SkipChromiumDownload { get; } = new FilterPurlQualifierKey("skip_chromium_download");
+        public static FilterPurlQualifierKey Source { get; } = new FilterPurlQualifierKey("source");
+        public static FilterPurlQualifierKey Stream { get; } = new FilterPurlQualifierKey("stream");
+        public static FilterPurlQualifierKey TransitiveDependency { get; } = new FilterPurlQualifierKey("transitive_dependency");
+        public static FilterPurlQualifierKey Unresolved { get; } = new FilterPurlQualifierKey("unresolved");
+        public static FilterPurlQualifierKey Vendor { get; } = new FilterPurlQualifierKey("vendor");
+
+        public static bool operator ==(FilterPurlQualifierKey left, FilterPurlQualifierKey right) => left.Equals(right);
+        public static bool operator !=(FilterPurlQualifierKey left, FilterPurlQualifierKey right) => !left.Equals(right);
+
+        public static explicit operator string(FilterPurlQualifierKey value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is FilterPurlQualifierKey other && Equals(other);
+        public bool Equals(FilterPurlQualifierKey other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct FilterRuntimeReachability : IEquatable<FilterRuntimeReachability>
+    {
+        private readonly string _value;
+
+        private FilterRuntimeReachability(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static FilterRuntimeReachability Reachable { get; } = new FilterRuntimeReachability("REACHABLE");
+        public static FilterRuntimeReachability NotReachable { get; } = new FilterRuntimeReachability("NOT_REACHABLE");
+        public static FilterRuntimeReachability Unknown { get; } = new FilterRuntimeReachability("UNKNOWN");
+
+        public static bool operator ==(FilterRuntimeReachability left, FilterRuntimeReachability right) => left.Equals(right);
+        public static bool operator !=(FilterRuntimeReachability left, FilterRuntimeReachability right) => !left.Equals(right);
+
+        public static explicit operator string(FilterRuntimeReachability value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is FilterRuntimeReachability other && Equals(other);
+        public bool Equals(FilterRuntimeReachability other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct FilterRuntimeReachabilityComparison : IEquatable<FilterRuntimeReachabilityComparison>
+    {
+        private readonly string _value;
+
+        private FilterRuntimeReachabilityComparison(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static FilterRuntimeReachabilityComparison EqualsValue { get; } = new FilterRuntimeReachabilityComparison("EQUALS");
+        public static FilterRuntimeReachabilityComparison NotEquals { get; } = new FilterRuntimeReachabilityComparison("NOT_EQUALS");
+
+        public static bool operator ==(FilterRuntimeReachabilityComparison left, FilterRuntimeReachabilityComparison right) => left.Equals(right);
+        public static bool operator !=(FilterRuntimeReachabilityComparison left, FilterRuntimeReachabilityComparison right) => !left.Equals(right);
+
+        public static explicit operator string(FilterRuntimeReachabilityComparison value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is FilterRuntimeReachabilityComparison other && Equals(other);
+        public bool Equals(FilterRuntimeReachabilityComparison other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct FilterRuntimeReachabilityReason : IEquatable<FilterRuntimeReachabilityReason>
+    {
+        private readonly string _value;
+
+        private FilterRuntimeReachabilityReason(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static FilterRuntimeReachabilityReason PackageInDockerfileWorkloadPath { get; } = new FilterRuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH");
+        public static FilterRuntimeReachabilityReason PackageNotInDockerfileWorkloadPath { get; } = new FilterRuntimeReachabilityReason("PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH");
+        public static FilterRuntimeReachabilityReason ProcessObservedInEc2Runtime { get; } = new FilterRuntimeReachabilityReason("PROCESS_OBSERVED_IN_EC2_RUNTIME");
+        public static FilterRuntimeReachabilityReason ProcessNotObservedInEc2Runtime { get; } = new FilterRuntimeReachabilityReason("PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME");
+
+        public static bool operator ==(FilterRuntimeReachabilityReason left, FilterRuntimeReachabilityReason right) => left.Equals(right);
+        public static bool operator !=(FilterRuntimeReachabilityReason left, FilterRuntimeReachabilityReason right) => !left.Equals(right);
+
+        public static explicit operator string(FilterRuntimeReachabilityReason value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is FilterRuntimeReachabilityReason other && Equals(other);
+        public bool Equals(FilterRuntimeReachabilityReason other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

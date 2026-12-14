@@ -80,7 +80,7 @@
       }
     },
     "AlarmTagsPropagation" : {
-      "description" : "",
+      "description" : "Includes the alarm's tags in the notifications that the alarm sends to SNS topics and LAMlong functions. The tags are also included in the alarm's state-change events in EVlong. Other types of alarm actions don't receive the tags.\n By default, the alarm's tags aren't included.\n Use this to route or filter notifications and events by tag, such as by team or environment. You can also use it to read the alarm's tags without looking them up separately.\n To limit which tags are included, specify either ``IncludedTagKeys`` or ``ExcludedTagKeys``. You can't specify both. If you specify neither, all of the alarm's tags are included. This includes tags that you add to the alarm later.",
       "additionalProperties" : false,
       "type" : "object",
       "properties" : {
@@ -88,7 +88,7 @@
           "minItems" : 1,
           "maxItems" : 50,
           "uniqueItems" : true,
-          "description" : "The only tag keys to include. Cannot be specified together with ExcludedTagKeys.",
+          "description" : "The tag keys to include. Only the alarm's tags with these keys are included.\n You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.\n You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.",
           "insertionOrder" : false,
           "type" : "array",
           "items" : {
@@ -101,7 +101,7 @@
           "minItems" : 1,
           "maxItems" : 50,
           "uniqueItems" : true,
-          "description" : "The tag keys to leave out. Cannot be specified together with IncludedTagKeys.",
+          "description" : "The tag keys to exclude. All of the alarm's tags except those with these keys are included.\n You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.\n You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.",
           "insertionOrder" : false,
           "type" : "array",
           "items" : {
@@ -111,7 +111,7 @@
           }
         },
         "Enabled" : {
-          "description" : "Whether the alarm's tags are included in its action notifications and state-change events.",
+          "description" : "Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.\n When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.",
           "type" : "boolean"
         }
       },
@@ -234,12 +234,12 @@
       }
     },
     "ActionConfiguration" : {
-      "description" : "",
+      "description" : "Settings that change the content of the notifications and events that the alarm sends when its state changes.",
       "additionalProperties" : false,
       "type" : "object",
       "properties" : {
         "AlarmTagsPropagation" : {
-          "description" : "Whether the alarm's tags are included in its action notifications and state-change events.",
+          "description" : "Settings for including the alarm's tags in its action notifications and state-change events.",
           "$ref" : "#/definitions/AlarmTagsPropagation"
         }
       }
@@ -418,7 +418,7 @@
       "type" : "string"
     },
     "ActionConfiguration" : {
-      "description" : "",
+      "description" : "Settings that change the content of the notifications and events that the alarm sends when its state changes.\n These settings apply to the alarm's actions, whichever state triggers them.",
       "$ref" : "#/definitions/ActionConfiguration"
     }
   }

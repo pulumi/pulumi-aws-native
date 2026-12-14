@@ -2,6 +2,447 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const AutonomousDatabaseAdminPasswordSource = {
+    CustomerManagedAwsSecret: "CUSTOMER_MANAGED_AWS_SECRET",
+} as const;
+
+/**
+ * The source of the ADMIN password. Only passwords stored in AWS Secrets Manager are supported through CloudFormation.
+ */
+export type AutonomousDatabaseAdminPasswordSource = (typeof AutonomousDatabaseAdminPasswordSource)[keyof typeof AutonomousDatabaseAdminPasswordSource];
+
+export const AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType = {
+    DatabaseOcid: "database_ocid",
+    CompartmentOcid: "compartment_ocid",
+    TenantOcid: "tenant_ocid",
+} as const;
+
+/**
+ * The type of external ID used for the role assumption.
+ */
+export type AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType = (typeof AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType)[keyof typeof AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType];
+
+export const AutonomousDatabaseAutonomousMaintenanceScheduleType = {
+    Early: "EARLY",
+    Regular: "REGULAR",
+} as const;
+
+/**
+ * The maintenance schedule type.
+ */
+export type AutonomousDatabaseAutonomousMaintenanceScheduleType = (typeof AutonomousDatabaseAutonomousMaintenanceScheduleType)[keyof typeof AutonomousDatabaseAutonomousMaintenanceScheduleType];
+
+export const AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType = {
+    DatabaseOcid: "database_ocid",
+    CompartmentOcid: "compartment_ocid",
+    TenantOcid: "tenant_ocid",
+} as const;
+
+/**
+ * The type of external ID used for the role assumption.
+ */
+export type AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType = (typeof AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType)[keyof typeof AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType];
+
+export const AutonomousDatabaseBackupStatus = {
+    Active: "ACTIVE",
+    Creating: "CREATING",
+    Updating: "UPDATING",
+    Deleting: "DELETING",
+    Failed: "FAILED",
+} as const;
+
+/**
+ * The current status of the Autonomous Database backup.
+ */
+export type AutonomousDatabaseBackupStatus = (typeof AutonomousDatabaseBackupStatus)[keyof typeof AutonomousDatabaseBackupStatus];
+
+export const AutonomousDatabaseBackupType = {
+    Incremental: "INCREMENTAL",
+    Full: "FULL",
+    Longterm: "LONGTERM",
+    VirtualFull: "VIRTUAL_FULL",
+    CumulativeIncremental: "CUMULATIVE_INCREMENTAL",
+    RollForwardImageCopy: "ROLL_FORWARD_IMAGE_COPY",
+} as const;
+
+/**
+ * The type of the Autonomous Database backup.
+ */
+export type AutonomousDatabaseBackupType = (typeof AutonomousDatabaseBackupType)[keyof typeof AutonomousDatabaseBackupType];
+
+export const AutonomousDatabaseCloneToRefreshableConfigurationCloneType = {
+    Full: "FULL",
+    Metadata: "METADATA",
+    Partial: "PARTIAL",
+} as const;
+
+/**
+ * The type of clone to create.
+ */
+export type AutonomousDatabaseCloneToRefreshableConfigurationCloneType = (typeof AutonomousDatabaseCloneToRefreshableConfigurationCloneType)[keyof typeof AutonomousDatabaseCloneToRefreshableConfigurationCloneType];
+
+export const AutonomousDatabaseCloneToRefreshableConfigurationOpenMode = {
+    ReadOnly: "READ_ONLY",
+    ReadWrite: "READ_WRITE",
+} as const;
+
+/**
+ * The open mode of the clone.
+ */
+export type AutonomousDatabaseCloneToRefreshableConfigurationOpenMode = (typeof AutonomousDatabaseCloneToRefreshableConfigurationOpenMode)[keyof typeof AutonomousDatabaseCloneToRefreshableConfigurationOpenMode];
+
+export const AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode = {
+    Automatic: "AUTOMATIC",
+    Manual: "MANUAL",
+} as const;
+
+/**
+ * The refresh mode of the clone.
+ */
+export type AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode = (typeof AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode)[keyof typeof AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode];
+
+export const AutonomousDatabaseComputeModel = {
+    Ecpu: "ECPU",
+    Ocpu: "OCPU",
+} as const;
+
+/**
+ * The compute model of the Autonomous Database.
+ */
+export type AutonomousDatabaseComputeModel = (typeof AutonomousDatabaseComputeModel)[keyof typeof AutonomousDatabaseComputeModel];
+
+export const AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType = {
+    Adg: "ADG",
+    BackupBased: "BACKUP_BASED",
+} as const;
+
+/**
+ * The type of disaster recovery.
+ */
+export type AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType = (typeof AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType)[keyof typeof AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType];
+
+export const AutonomousDatabaseDataSafeStatus = {
+    Registering: "REGISTERING",
+    Registered: "REGISTERED",
+    Deregistering: "DEREGISTERING",
+    NotRegistered: "NOT_REGISTERED",
+    Failed: "FAILED",
+} as const;
+
+/**
+ * The status of the Data Safe registration.
+ */
+export type AutonomousDatabaseDataSafeStatus = (typeof AutonomousDatabaseDataSafeStatus)[keyof typeof AutonomousDatabaseDataSafeStatus];
+
+export const AutonomousDatabaseDatabaseCloneConfigurationCloneType = {
+    Full: "FULL",
+    Metadata: "METADATA",
+    Partial: "PARTIAL",
+} as const;
+
+/**
+ * The type of clone to create.
+ */
+export type AutonomousDatabaseDatabaseCloneConfigurationCloneType = (typeof AutonomousDatabaseDatabaseCloneConfigurationCloneType)[keyof typeof AutonomousDatabaseDatabaseCloneConfigurationCloneType];
+
+export const AutonomousDatabaseDatabaseEdition = {
+    StandardEdition: "STANDARD_EDITION",
+    EnterpriseEdition: "ENTERPRISE_EDITION",
+} as const;
+
+/**
+ * The Oracle Database edition that applies to the Autonomous Database.
+ */
+export type AutonomousDatabaseDatabaseEdition = (typeof AutonomousDatabaseDatabaseEdition)[keyof typeof AutonomousDatabaseDatabaseEdition];
+
+export const AutonomousDatabaseDatabaseManagementStatus = {
+    Enabling: "ENABLING",
+    Enabled: "ENABLED",
+    Disabling: "DISABLING",
+    NotEnabled: "NOT_ENABLED",
+    FailedEnabling: "FAILED_ENABLING",
+    FailedDisabling: "FAILED_DISABLING",
+} as const;
+
+/**
+ * The status of Database Management.
+ */
+export type AutonomousDatabaseDatabaseManagementStatus = (typeof AutonomousDatabaseDatabaseManagementStatus)[keyof typeof AutonomousDatabaseDatabaseManagementStatus];
+
+export const AutonomousDatabaseDatabaseStandbySummaryStatus = {
+    Available: "AVAILABLE",
+    Failed: "FAILED",
+    Provisioning: "PROVISIONING",
+    Terminated: "TERMINATED",
+    Terminating: "TERMINATING",
+    Updating: "UPDATING",
+    MaintenanceInProgress: "MAINTENANCE_IN_PROGRESS",
+    Stopping: "STOPPING",
+    Stopped: "STOPPED",
+    Starting: "STARTING",
+    Unavailable: "UNAVAILABLE",
+    RestoreInProgress: "RESTORE_IN_PROGRESS",
+    RestoreFailed: "RESTORE_FAILED",
+    BackupInProgress: "BACKUP_IN_PROGRESS",
+    ScaleInProgress: "SCALE_IN_PROGRESS",
+    AvailableNeedsAttention: "AVAILABLE_NEEDS_ATTENTION",
+    Restarting: "RESTARTING",
+    Recreating: "RECREATING",
+    RoleChangeInProgress: "ROLE_CHANGE_IN_PROGRESS",
+    Upgrading: "UPGRADING",
+    Inaccessible: "INACCESSIBLE",
+    Standby: "STANDBY",
+} as const;
+
+/**
+ * The current status of the standby database.
+ */
+export type AutonomousDatabaseDatabaseStandbySummaryStatus = (typeof AutonomousDatabaseDatabaseStandbySummaryStatus)[keyof typeof AutonomousDatabaseDatabaseStandbySummaryStatus];
+
+export const AutonomousDatabaseDatabaseType = {
+    Regular: "REGULAR",
+    Clone: "CLONE",
+} as const;
+
+/**
+ * The type of the Autonomous Database.
+ */
+export type AutonomousDatabaseDatabaseType = (typeof AutonomousDatabaseDatabaseType)[keyof typeof AutonomousDatabaseDatabaseType];
+
+export const AutonomousDatabaseDbWorkload = {
+    Oltp: "OLTP",
+    Ajd: "AJD",
+    Apex: "APEX",
+    Lh: "LH",
+} as const;
+
+/**
+ * The Autonomous Database workload type.
+ */
+export type AutonomousDatabaseDbWorkload = (typeof AutonomousDatabaseDbWorkload)[keyof typeof AutonomousDatabaseDbWorkload];
+
+export const AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType = {
+    Adg: "ADG",
+    BackupBased: "BACKUP_BASED",
+} as const;
+
+/**
+ * The type of disaster recovery.
+ */
+export type AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType = (typeof AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType)[keyof typeof AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType];
+
+export const AutonomousDatabaseEncryptionKeyProvider = {
+    OracleManaged: "ORACLE_MANAGED",
+    AwsKms: "AWS_KMS",
+} as const;
+
+/**
+ * The provider of the encryption key for the Autonomous Database.
+ */
+export type AutonomousDatabaseEncryptionKeyProvider = (typeof AutonomousDatabaseEncryptionKeyProvider)[keyof typeof AutonomousDatabaseEncryptionKeyProvider];
+
+export const AutonomousDatabaseLicenseModel = {
+    BringYourOwnLicense: "BRING_YOUR_OWN_LICENSE",
+    LicenseIncluded: "LICENSE_INCLUDED",
+} as const;
+
+/**
+ * The Oracle license model that applies to the Autonomous Database.
+ */
+export type AutonomousDatabaseLicenseModel = (typeof AutonomousDatabaseLicenseModel)[keyof typeof AutonomousDatabaseLicenseModel];
+
+export const AutonomousDatabaseLocalDisasterRecoveryType = {
+    Adg: "ADG",
+    BackupBased: "BACKUP_BASED",
+} as const;
+
+/**
+ * The local disaster recovery type.
+ */
+export type AutonomousDatabaseLocalDisasterRecoveryType = (typeof AutonomousDatabaseLocalDisasterRecoveryType)[keyof typeof AutonomousDatabaseLocalDisasterRecoveryType];
+
+export const AutonomousDatabaseLongTermBackupScheduleRepeatCadence = {
+    OneTime: "ONE_TIME",
+    Weekly: "WEEKLY",
+    Monthly: "MONTHLY",
+    Yearly: "YEARLY",
+} as const;
+
+/**
+ * The repeat cadence of the long-term backup schedule.
+ */
+export type AutonomousDatabaseLongTermBackupScheduleRepeatCadence = (typeof AutonomousDatabaseLongTermBackupScheduleRepeatCadence)[keyof typeof AutonomousDatabaseLongTermBackupScheduleRepeatCadence];
+
+export const AutonomousDatabaseNetServicesArchitecture = {
+    Dedicated: "DEDICATED",
+    Shared: "SHARED",
+} as const;
+
+/**
+ * The net services architecture.
+ */
+export type AutonomousDatabaseNetServicesArchitecture = (typeof AutonomousDatabaseNetServicesArchitecture)[keyof typeof AutonomousDatabaseNetServicesArchitecture];
+
+export const AutonomousDatabaseOpenMode = {
+    ReadOnly: "READ_ONLY",
+    ReadWrite: "READ_WRITE",
+} as const;
+
+/**
+ * The open mode of the Autonomous Database.
+ */
+export type AutonomousDatabaseOpenMode = (typeof AutonomousDatabaseOpenMode)[keyof typeof AutonomousDatabaseOpenMode];
+
+export const AutonomousDatabaseOperationsInsightsStatus = {
+    Enabling: "ENABLING",
+    Enabled: "ENABLED",
+    Disabling: "DISABLING",
+    NotEnabled: "NOT_ENABLED",
+    FailedEnabling: "FAILED_ENABLING",
+    FailedDisabling: "FAILED_DISABLING",
+} as const;
+
+/**
+ * The status of Operations Insights.
+ */
+export type AutonomousDatabaseOperationsInsightsStatus = (typeof AutonomousDatabaseOperationsInsightsStatus)[keyof typeof AutonomousDatabaseOperationsInsightsStatus];
+
+export const AutonomousDatabasePermissionLevel = {
+    Restricted: "RESTRICTED",
+    Unrestricted: "UNRESTRICTED",
+} as const;
+
+/**
+ * The permission level of the Autonomous Database.
+ */
+export type AutonomousDatabasePermissionLevel = (typeof AutonomousDatabasePermissionLevel)[keyof typeof AutonomousDatabasePermissionLevel];
+
+export const AutonomousDatabasePointInTimeRestoreConfigurationCloneType = {
+    Full: "FULL",
+    Metadata: "METADATA",
+    Partial: "PARTIAL",
+} as const;
+
+/**
+ * The type of clone to create.
+ */
+export type AutonomousDatabasePointInTimeRestoreConfigurationCloneType = (typeof AutonomousDatabasePointInTimeRestoreConfigurationCloneType)[keyof typeof AutonomousDatabasePointInTimeRestoreConfigurationCloneType];
+
+export const AutonomousDatabaseRefreshableMode = {
+    Automatic: "AUTOMATIC",
+    Manual: "MANUAL",
+} as const;
+
+/**
+ * The refresh mode of a refreshable clone, set through SourceConfiguration.CloneToRefreshable.
+ */
+export type AutonomousDatabaseRefreshableMode = (typeof AutonomousDatabaseRefreshableMode)[keyof typeof AutonomousDatabaseRefreshableMode];
+
+export const AutonomousDatabaseRefreshableStatus = {
+    Refreshing: "REFRESHING",
+    NotRefreshing: "NOT_REFRESHING",
+} as const;
+
+/**
+ * The refresh status of a refreshable clone.
+ */
+export type AutonomousDatabaseRefreshableStatus = (typeof AutonomousDatabaseRefreshableStatus)[keyof typeof AutonomousDatabaseRefreshableStatus];
+
+export const AutonomousDatabaseRestoreFromBackupConfigurationCloneType = {
+    Full: "FULL",
+    Metadata: "METADATA",
+    Partial: "PARTIAL",
+} as const;
+
+/**
+ * The type of clone to create.
+ */
+export type AutonomousDatabaseRestoreFromBackupConfigurationCloneType = (typeof AutonomousDatabaseRestoreFromBackupConfigurationCloneType)[keyof typeof AutonomousDatabaseRestoreFromBackupConfigurationCloneType];
+
+export const AutonomousDatabaseRole = {
+    Primary: "PRIMARY",
+    Standby: "STANDBY",
+    DisabledStandby: "DISABLED_STANDBY",
+    BackupCopy: "BACKUP_COPY",
+    SnapshotStandby: "SNAPSHOT_STANDBY",
+} as const;
+
+/**
+ * The Data Guard role of the Autonomous Database.
+ */
+export type AutonomousDatabaseRole = (typeof AutonomousDatabaseRole)[keyof typeof AutonomousDatabaseRole];
+
+export const AutonomousDatabaseScheduledOperationDetailsDayOfWeek = {
+    Monday: "MONDAY",
+    Tuesday: "TUESDAY",
+    Wednesday: "WEDNESDAY",
+    Thursday: "THURSDAY",
+    Friday: "FRIDAY",
+    Saturday: "SATURDAY",
+    Sunday: "SUNDAY",
+} as const;
+
+/**
+ * The day of the week for the scheduled operation.
+ */
+export type AutonomousDatabaseScheduledOperationDetailsDayOfWeek = (typeof AutonomousDatabaseScheduledOperationDetailsDayOfWeek)[keyof typeof AutonomousDatabaseScheduledOperationDetailsDayOfWeek];
+
+export const AutonomousDatabaseSource = {
+    None: "NONE",
+    Database: "DATABASE",
+    BackupFromId: "BACKUP_FROM_ID",
+    BackupFromTimestamp: "BACKUP_FROM_TIMESTAMP",
+    CrossRegionDataguard: "CROSS_REGION_DATAGUARD",
+    CrossRegionDisasterRecovery: "CROSS_REGION_DISASTER_RECOVERY",
+    CloneToRefreshable: "CLONE_TO_REFRESHABLE",
+} as const;
+
+/**
+ * The source from which to create the Autonomous Database. NONE creates an empty database.
+ */
+export type AutonomousDatabaseSource = (typeof AutonomousDatabaseSource)[keyof typeof AutonomousDatabaseSource];
+
+export const AutonomousDatabaseStandbyAllowlistedIpsSource = {
+    Primary: "PRIMARY",
+    Separate: "SEPARATE",
+    NotApplicable: "NOT_APPLICABLE",
+} as const;
+
+/**
+ * The source of the standby access control list.
+ */
+export type AutonomousDatabaseStandbyAllowlistedIpsSource = (typeof AutonomousDatabaseStandbyAllowlistedIpsSource)[keyof typeof AutonomousDatabaseStandbyAllowlistedIpsSource];
+
+export const AutonomousDatabaseStatus = {
+    Available: "AVAILABLE",
+    Failed: "FAILED",
+    Provisioning: "PROVISIONING",
+    Terminated: "TERMINATED",
+    Terminating: "TERMINATING",
+    Updating: "UPDATING",
+    MaintenanceInProgress: "MAINTENANCE_IN_PROGRESS",
+    Stopping: "STOPPING",
+    Stopped: "STOPPED",
+    Starting: "STARTING",
+    Unavailable: "UNAVAILABLE",
+    RestoreInProgress: "RESTORE_IN_PROGRESS",
+    RestoreFailed: "RESTORE_FAILED",
+    BackupInProgress: "BACKUP_IN_PROGRESS",
+    ScaleInProgress: "SCALE_IN_PROGRESS",
+    AvailableNeedsAttention: "AVAILABLE_NEEDS_ATTENTION",
+    Restarting: "RESTARTING",
+    Recreating: "RECREATING",
+    RoleChangeInProgress: "ROLE_CHANGE_IN_PROGRESS",
+    Upgrading: "UPGRADING",
+    Inaccessible: "INACCESSIBLE",
+    Standby: "STANDBY",
+} as const;
+
+/**
+ * The current status of the Autonomous Database.
+ */
+export type AutonomousDatabaseStatus = (typeof AutonomousDatabaseStatus)[keyof typeof AutonomousDatabaseStatus];
+
 export const CloudAutonomousVmClusterComputeModel = {
     Ecpu: "ECPU",
     Ocpu: "OCPU",

@@ -33,6 +33,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &EventSourceMapping{}
 	case "aws-native:lambda:Function":
 		r = &Function{}
+	case "aws-native:lambda:Layer":
+		r = &Layer{}
 	case "aws-native:lambda:LayerVersion":
 		r = &LayerVersion{}
 	case "aws-native:lambda:LayerVersionPermission":

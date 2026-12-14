@@ -28,6 +28,7 @@ import * as auditmanager from "./auditmanager";
 import * as autoscaling from "./autoscaling";
 import * as b2bi from "./b2bi";
 import * as backup from "./backup";
+import * as backupexternal from "./backupexternal";
 import * as batch from "./batch";
 import * as bcm from "./bcm";
 import * as bcmdataexports from "./bcmdataexports";
@@ -283,6 +284,7 @@ export {
     autoscaling,
     b2bi,
     backup,
+    backupexternal,
     batch,
     bcm,
     bcmdataexports,
@@ -649,6 +651,10 @@ export const Region = {
      * South America (Sao Paulo)
      */
     SaEast1: "sa-east-1",
+    /**
+     * South America (Chile)
+     */
+    SaWest1: "sa-west-1",
     /**
      * US East (N. Virginia)
      */

@@ -86,6 +86,7 @@ export interface GetGatewayResult {
     readonly wafConfiguration?: outputs.bedrockagentcore.GatewayWafConfiguration;
     readonly webAclArn?: string;
     readonly workloadIdentityDetails?: outputs.bedrockagentcore.GatewayWorkloadIdentityDetails;
+    readonly workloadIdentityTemplateArn?: string;
 }
 /**
  * Definition of AWS::BedrockAgentCore::Gateway Resource Type

@@ -19,6 +19,9 @@ type Profile struct {
 
 	// Used to determine if a custom role session name will be accepted in a temporary credential request.
 	AcceptRoleSessionName pulumi.BoolPtrOutput `pulumi:"acceptRoleSessionName"`
+	AliasArn              pulumi.StringOutput  `pulumi:"aliasArn"`
+	// The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+	AliasName pulumi.StringPtrOutput `pulumi:"aliasName"`
 	// A mapping applied to the authenticating end-entity certificate.
 	AttributeMappings ProfileAttributeMappingArrayOutput `pulumi:"attributeMappings"`
 	// The number of seconds vended session credentials will be valid for
@@ -98,6 +101,8 @@ func ProfileExists(ctx *pulumi.Context,
 type profileArgs struct {
 	// Used to determine if a custom role session name will be accepted in a temporary credential request.
 	AcceptRoleSessionName *bool `pulumi:"acceptRoleSessionName"`
+	// The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+	AliasName *string `pulumi:"aliasName"`
 	// A mapping applied to the authenticating end-entity certificate.
 	AttributeMappings []ProfileAttributeMapping `pulumi:"attributeMappings"`
 	// The number of seconds vended session credentials will be valid for
@@ -122,6 +127,8 @@ type profileArgs struct {
 type ProfileArgs struct {
 	// Used to determine if a custom role session name will be accepted in a temporary credential request.
 	AcceptRoleSessionName pulumi.BoolPtrInput
+	// The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+	AliasName pulumi.StringPtrInput
 	// A mapping applied to the authenticating end-entity certificate.
 	AttributeMappings ProfileAttributeMappingArrayInput
 	// The number of seconds vended session credentials will be valid for
@@ -182,6 +189,15 @@ func (o ProfileOutput) ToProfileOutputWithContext(ctx context.Context) ProfileOu
 // Used to determine if a custom role session name will be accepted in a temporary credential request.
 func (o ProfileOutput) AcceptRoleSessionName() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Profile) pulumi.BoolPtrOutput { return v.AcceptRoleSessionName }).(pulumi.BoolPtrOutput)
+}
+
+func (o ProfileOutput) AliasArn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Profile) pulumi.StringOutput { return v.AliasArn }).(pulumi.StringOutput)
+}
+
+// The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+func (o ProfileOutput) AliasName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Profile) pulumi.StringPtrOutput { return v.AliasName }).(pulumi.StringPtrOutput)
 }
 
 // A mapping applied to the authenticating end-entity certificate.

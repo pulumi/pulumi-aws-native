@@ -12,18 +12,11 @@ namespace Pulumi.AwsNative.SecurityHub.Inputs
 
     public sealed class ConnectorGcpScopeConfigurationArgs : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// The scope type for the GCP connector
-        /// </summary>
         [Input("scopeType", required: true)]
         public Input<Pulumi.AwsNative.SecurityHub.ConnectorGcpScopeConfigurationScopeType> ScopeType { get; set; } = null!;
 
         [Input("scopeValues")]
         private InputList<string>? _scopeValues;
-
-        /// <summary>
-        /// The list of scope values for the GCP connector
-        /// </summary>
         public InputList<string> ScopeValues
         {
             get => _scopeValues ?? (_scopeValues = new InputList<string>());

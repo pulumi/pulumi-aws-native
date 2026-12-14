@@ -2110,7 +2110,7 @@ namespace Pulumi.AwsNative.Connect
     }
 
     /// <summary>
-    /// The type of the filter.
+    /// The type of filter to apply. Valid values: ``TAG``.
     /// </summary>
     [EnumType]
     public readonly struct RulePreEvaluationFilterFilterType : IEquatable<RulePreEvaluationFilterFilterType>
@@ -2140,7 +2140,7 @@ namespace Pulumi.AwsNative.Connect
     }
 
     /// <summary>
-    /// The comparison operator for the filter.
+    /// The comparison operator for the filter condition. Valid values: ``EQUALS``.
     /// </summary>
     [EnumType]
     public readonly struct RulePreEvaluationFilterOperator : IEquatable<RulePreEvaluationFilterOperator>
@@ -2170,7 +2170,9 @@ namespace Pulumi.AwsNative.Connect
     }
 
     /// <summary>
-    /// The type of resource the filter applies to.
+    /// The type of resource to filter on. Valid values:
+    ///   +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+    ///   +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
     /// </summary>
     [EnumType]
     public readonly struct RulePreEvaluationFilterResourceType : IEquatable<RulePreEvaluationFilterResourceType>
@@ -2268,9 +2270,6 @@ namespace Pulumi.AwsNative.Connect
         public override string ToString() => _value;
     }
 
-    /// <summary>
-    /// The priority of the notification.
-    /// </summary>
     [EnumType]
     public readonly struct RuleSendInAppNotificationActionPriority : IEquatable<RuleSendInAppNotificationActionPriority>
     {
@@ -2972,6 +2971,7 @@ namespace Pulumi.AwsNative.Connect
 
         public static WorkspaceVisibility All { get; } = new WorkspaceVisibility("ALL");
         public static WorkspaceVisibility Assigned { get; } = new WorkspaceVisibility("ASSIGNED");
+        public static WorkspaceVisibility Public { get; } = new WorkspaceVisibility("PUBLIC");
         public static WorkspaceVisibility None { get; } = new WorkspaceVisibility("NONE");
 
         public static bool operator ==(WorkspaceVisibility left, WorkspaceVisibility right) => left.Equals(right);

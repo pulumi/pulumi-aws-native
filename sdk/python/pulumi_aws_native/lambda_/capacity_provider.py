@@ -185,7 +185,7 @@ class CapacityProvider(pulumi.CustomResource):
                  vpc_config: pulumi.Input[Optional[Union['CapacityProviderVpcConfigArgs', 'CapacityProviderVpcConfigArgsDict', 'outputs.CapacityProviderVpcConfig']]] = None,
                  __props__=None):
         """
-        Creates a capacity provider that manages compute resources for Lambda functions
+        Creates a capacity provider that manages compute resources for Lambda Event Functions
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -205,7 +205,7 @@ class CapacityProvider(pulumi.CustomResource):
                  args: CapacityProviderArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Creates a capacity provider that manages compute resources for Lambda functions
+        Creates a capacity provider that manages compute resources for Lambda Event Functions
 
         :param str resource_name: The name of the resource.
         :param CapacityProviderArgs args: The arguments to use to populate this resource's properties.

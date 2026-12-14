@@ -1,6 +1,6 @@
 {
   "typeName" : "AWS::Lambda::CapacityProvider",
-  "description" : "Creates a capacity provider that manages compute resources for Lambda functions",
+  "description" : "Creates a capacity provider that manages compute resources for Lambda Event Functions",
   "definitions" : {
     "Architecture" : {
       "description" : "Specifications for the types of EC2 instances that the capacity provider can use.",
@@ -113,7 +113,7 @@
           "minItems" : 1
         },
         "AllowedInstanceTypes" : {
-          "description" : "A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.",
+          "description" : "A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.",
           "type" : "array",
           "insertionOrder" : false,
           "items" : {
@@ -126,7 +126,7 @@
           "minItems" : 0
         },
         "ExcludedInstanceTypes" : {
-          "description" : "A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.",
+          "description" : "A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.",
           "type" : "array",
           "insertionOrder" : false,
           "items" : {
@@ -224,7 +224,7 @@
       "properties" : {
         "PredefinedMetricType" : {
           "$ref" : "#/definitions/CapacityProviderPredefinedMetricType",
-          "description" : "The predefined metric type to track for scaling decisions."
+          "description" : "The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances."
         },
         "TargetValue" : {
           "description" : "The target value for the metric that the scaling policy attempts to maintain through scaling actions.",

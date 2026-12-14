@@ -86,7 +86,7 @@
       }
     }
   },
-  "oneOf" : [ {
+  "anyOf" : [ {
     "required" : [ "SourceDBClusterIdentifier" ]
   }, {
     "required" : [ "Engine" ]
@@ -121,6 +121,6 @@
     "tagUpdatable" : true,
     "cloudFormationSystemTags" : true,
     "tagProperty" : "/properties/Tags",
-    "permissions" : [ "rds:AddTagsToResource", "rds:RemoveTagsFromResource" ]
+    "permissions" : [ "rds:AddTagsToResource", "rds:RemoveTagsFromResource", "rds:ListTagsForResource" ]
   }
 }

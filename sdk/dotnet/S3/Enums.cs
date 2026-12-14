@@ -356,6 +356,34 @@ namespace Pulumi.AwsNative.S3
         public override string ToString() => _value;
     }
 
+    [EnumType]
+    public readonly struct BucketDefaultStorageClass : IEquatable<BucketDefaultStorageClass>
+    {
+        private readonly string _value;
+
+        private BucketDefaultStorageClass(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static BucketDefaultStorageClass Standard { get; } = new BucketDefaultStorageClass("STANDARD");
+        public static BucketDefaultStorageClass IntelligentTiering { get; } = new BucketDefaultStorageClass("INTELLIGENT_TIERING");
+
+        public static bool operator ==(BucketDefaultStorageClass left, BucketDefaultStorageClass right) => left.Equals(right);
+        public static bool operator !=(BucketDefaultStorageClass left, BucketDefaultStorageClass right) => !left.Equals(right);
+
+        public static explicit operator string(BucketDefaultStorageClass value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is BucketDefaultStorageClass other && Equals(other);
+        public bool Equals(BucketDefaultStorageClass other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     /// <summary>
     /// Indicates whether to replicate delete markers.
     /// </summary>

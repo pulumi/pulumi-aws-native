@@ -21,6 +21,9 @@ namespace Pulumi.AwsNative.DataZone.Inputs
         [Input("projectIdentifier")]
         public Input<string>? ProjectIdentifier { get; set; }
 
+        [Input("userCreatedDesignationId")]
+        public Input<string>? UserCreatedDesignationId { get; set; }
+
         public PolicyGrantProjectPolicyGrantPrincipalArgs()
         {
         }

@@ -35,7 +35,7 @@ type LookupParameterArgs struct {
 
 type LookupParameterResult struct {
 	Arn *string `pulumi:"arn"`
-	// The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+	// The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
 	DataType *ParameterDataType `pulumi:"dataType"`
 	// Optional metadata that you assign to a resource in the form of an arbitrary set of tags (key-value pairs). Tags enable you to categorize a resource in different ways, such as by purpose, owner, or environment. For example, you might want to tag a SYS parameter to identify the type of resource to which it applies, the environment, or the type of configuration data referenced by the parameter.
 	Tags map[string]string `pulumi:"tags"`
@@ -81,7 +81,7 @@ func (o LookupParameterResultOutput) Arn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupParameterResult) *string { return v.Arn }).(pulumi.StringPtrOutput)
 }
 
-// The data type of the parameter, such as “text“ or “aws:ec2:image“. The default is “text“.
+// The data type of the parameter, such as “text“, “aws:ec2:image“, or “json“. The default is “text“. For the list of data types, see the “DataType“ parameter of “PutParameter“.
 func (o LookupParameterResultOutput) DataType() ParameterDataTypePtrOutput {
 	return o.ApplyT(func(v LookupParameterResult) *ParameterDataType { return v.DataType }).(ParameterDataTypePtrOutput)
 }

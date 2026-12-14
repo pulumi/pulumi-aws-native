@@ -63,6 +63,9 @@ export class Rule extends pulumi.CustomResource {
      * The name of the rule.
      */
     declare public readonly name: pulumi.Output<string>;
+    /**
+     * The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+     */
     declare public readonly preEvaluationFilters: pulumi.Output<outputs.connect.RulePreEvaluationFilters | undefined>;
     /**
      * The publish status of the rule.
@@ -158,6 +161,9 @@ export interface RuleArgs {
      * The name of the rule.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+     */
     preEvaluationFilters?: pulumi.Input<inputs.connect.RulePreEvaluationFiltersArgs | undefined>;
     /**
      * The publish status of the rule.

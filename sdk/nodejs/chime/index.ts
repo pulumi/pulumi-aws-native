@@ -15,6 +15,11 @@ export const getMediaPipelineKinesisVideoStreamPool: typeof import("./getMediaPi
 export const getMediaPipelineKinesisVideoStreamPoolOutput: typeof import("./getMediaPipelineKinesisVideoStreamPool").getMediaPipelineKinesisVideoStreamPoolOutput = null as any;
 utilities.lazyLoad(exports, ["getMediaPipelineKinesisVideoStreamPool","getMediaPipelineKinesisVideoStreamPoolOutput"], () => require("./getMediaPipelineKinesisVideoStreamPool"));
 
+export { GetSipMediaApplicationArgs, GetSipMediaApplicationResult, GetSipMediaApplicationOutputArgs } from "./getSipMediaApplication";
+export const getSipMediaApplication: typeof import("./getSipMediaApplication").getSipMediaApplication = null as any;
+export const getSipMediaApplicationOutput: typeof import("./getSipMediaApplication").getSipMediaApplicationOutput = null as any;
+utilities.lazyLoad(exports, ["getSipMediaApplication","getSipMediaApplicationOutput"], () => require("./getSipMediaApplication"));
+
 export { MediaInsightsPipelineConfigurationArgs } from "./mediaInsightsPipelineConfiguration";
 export type MediaInsightsPipelineConfiguration = import("./mediaInsightsPipelineConfiguration").MediaInsightsPipelineConfiguration;
 export const MediaInsightsPipelineConfiguration: typeof import("./mediaInsightsPipelineConfiguration").MediaInsightsPipelineConfiguration = null as any;
@@ -24,6 +29,11 @@ export { MediaPipelineKinesisVideoStreamPoolArgs } from "./mediaPipelineKinesisV
 export type MediaPipelineKinesisVideoStreamPool = import("./mediaPipelineKinesisVideoStreamPool").MediaPipelineKinesisVideoStreamPool;
 export const MediaPipelineKinesisVideoStreamPool: typeof import("./mediaPipelineKinesisVideoStreamPool").MediaPipelineKinesisVideoStreamPool = null as any;
 utilities.lazyLoad(exports, ["MediaPipelineKinesisVideoStreamPool"], () => require("./mediaPipelineKinesisVideoStreamPool"));
+
+export { SipMediaApplicationArgs } from "./sipMediaApplication";
+export type SipMediaApplication = import("./sipMediaApplication").SipMediaApplication;
+export const SipMediaApplication: typeof import("./sipMediaApplication").SipMediaApplication = null as any;
+utilities.lazyLoad(exports, ["SipMediaApplication"], () => require("./sipMediaApplication"));
 
 
 // Export enums:
@@ -37,6 +47,8 @@ const _module = {
                 return new MediaInsightsPipelineConfiguration(name, <any>undefined, { urn })
             case "aws-native:chime:MediaPipelineKinesisVideoStreamPool":
                 return new MediaPipelineKinesisVideoStreamPool(name, <any>undefined, { urn })
+            case "aws-native:chime:SipMediaApplication":
+                return new SipMediaApplication(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

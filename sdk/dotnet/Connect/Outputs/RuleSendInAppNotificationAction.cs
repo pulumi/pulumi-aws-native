@@ -15,9 +15,6 @@ namespace Pulumi.AwsNative.Connect.Outputs
     {
         public readonly Outputs.RuleNotificationContent Content;
         public readonly Outputs.RuleInAppNotificationRecipientType? Exclusion;
-        /// <summary>
-        /// The priority of the notification.
-        /// </summary>
         public readonly Pulumi.AwsNative.Connect.RuleSendInAppNotificationActionPriority? Priority;
         public readonly Outputs.RuleInAppNotificationRecipientType Recipient;
 

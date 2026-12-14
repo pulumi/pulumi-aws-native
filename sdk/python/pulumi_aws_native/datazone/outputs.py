@@ -4226,6 +4226,8 @@ class PolicyGrantProjectPolicyGrantPrincipal(dict):
             suggest = "project_grant_filter"
         elif key == "projectIdentifier":
             suggest = "project_identifier"
+        elif key == "userCreatedDesignationId":
+            suggest = "user_created_designation_id"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in PolicyGrantProjectPolicyGrantPrincipal. Access the value via the '{suggest}' property getter instead.")
@@ -4241,13 +4243,16 @@ class PolicyGrantProjectPolicyGrantPrincipal(dict):
     def __init__(__self__, *,
                  project_designation: Optional[_builtins.str] = None,
                  project_grant_filter: Optional['outputs.PolicyGrantProjectGrantFilterProperties'] = None,
-                 project_identifier: Optional[_builtins.str] = None):
+                 project_identifier: Optional[_builtins.str] = None,
+                 user_created_designation_id: Optional[_builtins.str] = None):
         if project_designation is not None:
             pulumi.set(__self__, "project_designation", project_designation)
         if project_grant_filter is not None:
             pulumi.set(__self__, "project_grant_filter", project_grant_filter)
         if project_identifier is not None:
             pulumi.set(__self__, "project_identifier", project_identifier)
+        if user_created_designation_id is not None:
+            pulumi.set(__self__, "user_created_designation_id", user_created_designation_id)
 
     @_builtins.property
     @pulumi.getter(name="projectDesignation")
@@ -4263,6 +4268,11 @@ class PolicyGrantProjectPolicyGrantPrincipal(dict):
     @pulumi.getter(name="projectIdentifier")
     def project_identifier(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "project_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="userCreatedDesignationId")
+    def user_created_designation_id(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "user_created_designation_id")
 
 
 @pulumi.output_type
@@ -4475,14 +4485,34 @@ class ProjectMembershipAssignment(dict):
     """
     The project membership assignment.
     """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "userCreatedDesignationId":
+            suggest = "user_created_designation_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProjectMembershipAssignment. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProjectMembershipAssignment.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProjectMembershipAssignment.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  designation: _builtins.str,
-                 member: 'outputs.ProjectMember'):
+                 member: 'outputs.ProjectMember',
+                 user_created_designation_id: Optional[_builtins.str] = None):
         """
         The project membership assignment.
         """
         pulumi.set(__self__, "designation", designation)
         pulumi.set(__self__, "member", member)
+        if user_created_designation_id is not None:
+            pulumi.set(__self__, "user_created_designation_id", user_created_designation_id)
 
     @_builtins.property
     @pulumi.getter
@@ -4493,6 +4523,11 @@ class ProjectMembershipAssignment(dict):
     @pulumi.getter
     def member(self) -> 'outputs.ProjectMember':
         return pulumi.get(self, "member")
+
+    @_builtins.property
+    @pulumi.getter(name="userCreatedDesignationId")
+    def user_created_designation_id(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "user_created_designation_id")
 
 
 @pulumi.output_type

@@ -65,6 +65,11 @@ export const getFunction: typeof import("./getFunction").getFunction = null as a
 export const getFunctionOutput: typeof import("./getFunction").getFunctionOutput = null as any;
 utilities.lazyLoad(exports, ["getFunction","getFunctionOutput"], () => require("./getFunction"));
 
+export { GetLayerArgs, GetLayerResult, GetLayerOutputArgs } from "./getLayer";
+export const getLayer: typeof import("./getLayer").getLayer = null as any;
+export const getLayerOutput: typeof import("./getLayer").getLayerOutput = null as any;
+utilities.lazyLoad(exports, ["getLayer","getLayerOutput"], () => require("./getLayer"));
+
 export { GetLayerVersionArgs, GetLayerVersionResult, GetLayerVersionOutputArgs } from "./getLayerVersion";
 export const getLayerVersion: typeof import("./getLayerVersion").getLayerVersion = null as any;
 export const getLayerVersionOutput: typeof import("./getLayerVersion").getLayerVersionOutput = null as any;
@@ -134,6 +139,11 @@ export { GetWebFunctionRevisionArgs, GetWebFunctionRevisionResult, GetWebFunctio
 export const getWebFunctionRevision: typeof import("./getWebFunctionRevision").getWebFunctionRevision = null as any;
 export const getWebFunctionRevisionOutput: typeof import("./getWebFunctionRevision").getWebFunctionRevisionOutput = null as any;
 utilities.lazyLoad(exports, ["getWebFunctionRevision","getWebFunctionRevisionOutput"], () => require("./getWebFunctionRevision"));
+
+export { LayerArgs } from "./layer";
+export type Layer = import("./layer").Layer;
+export const Layer: typeof import("./layer").Layer = null as any;
+utilities.lazyLoad(exports, ["Layer"], () => require("./layer"));
 
 export { LayerVersionArgs } from "./layerVersion";
 export type LayerVersion = import("./layerVersion").LayerVersion;
@@ -225,6 +235,8 @@ const _module = {
                 return new EventSourceMapping(name, <any>undefined, { urn })
             case "aws-native:lambda:Function":
                 return new Function(name, <any>undefined, { urn })
+            case "aws-native:lambda:Layer":
+                return new Layer(name, <any>undefined, { urn })
             case "aws-native:lambda:LayerVersion":
                 return new LayerVersion(name, <any>undefined, { urn })
             case "aws-native:lambda:LayerVersionPermission":

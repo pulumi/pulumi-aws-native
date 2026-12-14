@@ -14,6 +14,8 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
 from . import outputs
+from .. import _inputs as _root_inputs
+from .. import outputs as _root_outputs
 from ._enums import *
 from ._inputs import *
 
@@ -26,11 +28,13 @@ class FlowArgs:
                  flow_definition: Any,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input['FlowPermissionArgs']]]] = None):
+                 permissions: pulumi.Input[Optional[Sequence[pulumi.Input['FlowPermissionArgs']]]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None):
         """
         The set of arguments for constructing a Flow resource.
 
         :param Any flow_definition: Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::QuickSight::Flow` for more information about the expected schema for this property.
+        :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: A list of key-value pairs to associate with the flow resource.
         """
         pulumi.set(__self__, "aws_account_id", aws_account_id)
         pulumi.set(__self__, "flow_definition", flow_definition)
@@ -40,6 +44,8 @@ class FlowArgs:
             pulumi.set(__self__, "name", name)
         if permissions is not None:
             pulumi.set(__self__, "permissions", permissions)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter(name="awsAccountId")
@@ -89,6 +95,18 @@ class FlowArgs:
     def permissions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['FlowPermissionArgs']]]]):
         pulumi.set(self, "permissions", value)
 
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]:
+        """
+        A list of key-value pairs to associate with the flow resource.
+        """
+        return pulumi.get(self, "tags")
+
+    @tags.setter
+    def tags(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]):
+        pulumi.set(self, "tags", value)
+
 
 @pulumi.type_token("aws-native:quicksight:Flow")
 class Flow(pulumi.CustomResource):
@@ -101,6 +119,7 @@ class Flow(pulumi.CustomResource):
                  flow_definition: Optional[Any] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FlowPermissionArgs', 'FlowPermissionArgsDict', 'outputs.FlowPermission']]]]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         """
         Definition of AWS::QuickSight::Flow Resource Type
@@ -108,6 +127,7 @@ class Flow(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param Any flow_definition: Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::QuickSight::Flow` for more information about the expected schema for this property.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: A list of key-value pairs to associate with the flow resource.
         """
         ...
     @overload
@@ -138,6 +158,7 @@ class Flow(pulumi.CustomResource):
                  flow_definition: Optional[Any] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  permissions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FlowPermissionArgs', 'FlowPermissionArgsDict', 'outputs.FlowPermission']]]]] = None,
+                 tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -156,6 +177,7 @@ class Flow(pulumi.CustomResource):
             __props__.__dict__["flow_definition"] = flow_definition
             __props__.__dict__["name"] = name
             __props__.__dict__["permissions"] = permissions
+            __props__.__dict__["tags"] = tags
             __props__.__dict__["arn"] = None
             __props__.__dict__["created_time"] = None
             __props__.__dict__["flow_id"] = None
@@ -197,6 +219,7 @@ class Flow(pulumi.CustomResource):
         __props__.__dict__["permissions"] = None
         __props__.__dict__["publish_state"] = None
         __props__.__dict__["step_aliases"] = None
+        __props__.__dict__["tags"] = None
         return Flow(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -262,4 +285,12 @@ class Flow(pulumi.CustomResource):
     @pulumi.getter(name="stepAliases")
     def step_aliases(self) -> pulumi.Output[Sequence['outputs.FlowStepAliasMapping']]:
         return pulumi.get(self, "step_aliases")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> pulumi.Output[Optional[Sequence['_root_outputs.Tag']]]:
+        """
+        A list of key-value pairs to associate with the flow resource.
+        """
+        return pulumi.get(self, "tags")
 

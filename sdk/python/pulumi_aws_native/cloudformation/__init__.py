@@ -25,6 +25,7 @@ from .get_resource_version import *
 from .get_stack import *
 from .get_stack_set import *
 from .get_type_activation import *
+from .get_type_policy import *
 from .guard_hook import *
 from .hook_default_version import *
 from .hook_type_config import *
@@ -39,5 +40,6 @@ from .resource_version import *
 from .stack import *
 from .stack_set import *
 from .type_activation import *
+from .type_policy import *
 from ._inputs import *
 from . import outputs

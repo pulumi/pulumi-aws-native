@@ -25,10 +25,15 @@ __all__ = [
     'CisScanConfigurationTime',
     'CisScanConfigurationWeeklySchedule',
     'CodeSecurityIntegrationCreateDetails',
+    'CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail',
     'CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail',
+    'CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail',
     'CodeSecurityIntegrationUpdateDetails',
+    'CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail',
+    'CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail',
     'CodeSecurityIntegrationUpdateGitHubIntegrationDetail',
     'CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail',
+    'CodeSecurityIntegrationVpcConfiguration',
     'CodeSecurityScanConfiguration',
     'CodeSecurityScanConfigurationContinuousIntegrationScanConfiguration',
     'CodeSecurityScanConfigurationPeriodicScanConfiguration',
@@ -46,6 +51,9 @@ __all__ = [
     'FilterNumberFilter',
     'FilterPackageFilter',
     'FilterPortRangeFilter',
+    'FilterPurlQualifierFilter',
+    'FilterRuntimeReachabilityFilter',
+    'FilterRuntimeReachabilityReasonFilter',
     'FilterStringFilter',
 ]
 
@@ -297,7 +305,9 @@ class CodeSecurityIntegrationCreateDetails(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "gitlabSelfManaged":
+        if key == "githubEnterprise":
+            suggest = "github_enterprise"
+        elif key == "gitlabSelfManaged":
             suggest = "gitlab_self_managed"
 
         if suggest:
@@ -312,19 +322,67 @@ class CodeSecurityIntegrationCreateDetails(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 gitlab_self_managed: 'outputs.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail'):
+                 github_enterprise: Optional['outputs.CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail'] = None,
+                 gitlab_self_managed: Optional['outputs.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail'] = None):
         """
         :param 'CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail' gitlab_self_managed: Details specific to creating an integration with a self-managed GitLab instance.
         """
-        pulumi.set(__self__, "gitlab_self_managed", gitlab_self_managed)
+        if github_enterprise is not None:
+            pulumi.set(__self__, "github_enterprise", github_enterprise)
+        if gitlab_self_managed is not None:
+            pulumi.set(__self__, "gitlab_self_managed", gitlab_self_managed)
+
+    @_builtins.property
+    @pulumi.getter(name="githubEnterprise")
+    def github_enterprise(self) -> Optional['outputs.CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail']:
+        return pulumi.get(self, "github_enterprise")
 
     @_builtins.property
     @pulumi.getter(name="gitlabSelfManaged")
-    def gitlab_self_managed(self) -> 'outputs.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail':
+    def gitlab_self_managed(self) -> Optional['outputs.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail']:
         """
         Details specific to creating an integration with a self-managed GitLab instance.
         """
         return pulumi.get(self, "gitlab_self_managed")
+
+
+@pulumi.output_type
+class CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "instanceUrl":
+            suggest = "instance_url"
+        elif key == "vpcConfiguration":
+            suggest = "vpc_configuration"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 instance_url: _builtins.str,
+                 vpc_configuration: Optional['outputs.CodeSecurityIntegrationVpcConfiguration'] = None):
+        pulumi.set(__self__, "instance_url", instance_url)
+        if vpc_configuration is not None:
+            pulumi.set(__self__, "vpc_configuration", vpc_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceUrl")
+    def instance_url(self) -> _builtins.str:
+        return pulumi.get(self, "instance_url")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcConfiguration")
+    def vpc_configuration(self) -> Optional['outputs.CodeSecurityIntegrationVpcConfiguration']:
+        return pulumi.get(self, "vpc_configuration")
 
 
 @pulumi.output_type
@@ -336,6 +394,8 @@ class CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail(dict):
             suggest = "access_token"
         elif key == "instanceUrl":
             suggest = "instance_url"
+        elif key == "vpcConfiguration":
+            suggest = "vpc_configuration"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail. Access the value via the '{suggest}' property getter instead.")
@@ -350,13 +410,16 @@ class CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail(dict):
 
     def __init__(__self__, *,
                  access_token: _builtins.str,
-                 instance_url: _builtins.str):
+                 instance_url: _builtins.str,
+                 vpc_configuration: Optional['outputs.CodeSecurityIntegrationVpcConfiguration'] = None):
         """
         :param _builtins.str access_token: The personal access token used to authenticate with the self-managed GitLab instance.
         :param _builtins.str instance_url: The URL of the self-managed GitLab instance.
         """
         pulumi.set(__self__, "access_token", access_token)
         pulumi.set(__self__, "instance_url", instance_url)
+        if vpc_configuration is not None:
+            pulumi.set(__self__, "vpc_configuration", vpc_configuration)
 
     @_builtins.property
     @pulumi.getter(name="accessToken")
@@ -374,13 +437,49 @@ class CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail(dict):
         """
         return pulumi.get(self, "instance_url")
 
+    @_builtins.property
+    @pulumi.getter(name="vpcConfiguration")
+    def vpc_configuration(self) -> Optional['outputs.CodeSecurityIntegrationVpcConfiguration']:
+        return pulumi.get(self, "vpc_configuration")
+
+
+@pulumi.output_type
+class CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "manifestCode":
+            suggest = "manifest_code"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 manifest_code: _builtins.str):
+        pulumi.set(__self__, "manifest_code", manifest_code)
+
+    @_builtins.property
+    @pulumi.getter(name="manifestCode")
+    def manifest_code(self) -> _builtins.str:
+        return pulumi.get(self, "manifest_code")
+
 
 @pulumi.output_type
 class CodeSecurityIntegrationUpdateDetails(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "gitlabSelfManaged":
+        if key == "githubEnterpriseServer":
+            suggest = "github_enterprise_server"
+        elif key == "gitlabSelfManaged":
             suggest = "gitlab_self_managed"
 
         if suggest:
@@ -396,6 +495,7 @@ class CodeSecurityIntegrationUpdateDetails(dict):
 
     def __init__(__self__, *,
                  github: Optional['outputs.CodeSecurityIntegrationUpdateGitHubIntegrationDetail'] = None,
+                 github_enterprise_server: Optional['outputs.CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail'] = None,
                  gitlab_self_managed: Optional['outputs.CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail'] = None):
         """
         :param 'CodeSecurityIntegrationUpdateGitHubIntegrationDetail' github: Details specific to updating an integration with GitHub.
@@ -403,6 +503,8 @@ class CodeSecurityIntegrationUpdateDetails(dict):
         """
         if github is not None:
             pulumi.set(__self__, "github", github)
+        if github_enterprise_server is not None:
+            pulumi.set(__self__, "github_enterprise_server", github_enterprise_server)
         if gitlab_self_managed is not None:
             pulumi.set(__self__, "gitlab_self_managed", gitlab_self_managed)
 
@@ -415,6 +517,11 @@ class CodeSecurityIntegrationUpdateDetails(dict):
         return pulumi.get(self, "github")
 
     @_builtins.property
+    @pulumi.getter(name="githubEnterpriseServer")
+    def github_enterprise_server(self) -> Optional['outputs.CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail']:
+        return pulumi.get(self, "github_enterprise_server")
+
+    @_builtins.property
     @pulumi.getter(name="gitlabSelfManaged")
     def gitlab_self_managed(self) -> Optional['outputs.CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail']:
         """
@@ -424,12 +531,100 @@ class CodeSecurityIntegrationUpdateDetails(dict):
 
 
 @pulumi.output_type
+class CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "installationId":
+            suggest = "installation_id"
+        elif key == "stateToken":
+            suggest = "state_token"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 code: _builtins.str,
+                 installation_id: _builtins.str,
+                 state_token: Optional[_builtins.str] = None):
+        pulumi.set(__self__, "code", code)
+        pulumi.set(__self__, "installation_id", installation_id)
+        if state_token is not None:
+            pulumi.set(__self__, "state_token", state_token)
+
+    @_builtins.property
+    @pulumi.getter
+    def code(self) -> _builtins.str:
+        return pulumi.get(self, "code")
+
+    @_builtins.property
+    @pulumi.getter(name="installationId")
+    def installation_id(self) -> _builtins.str:
+        return pulumi.get(self, "installation_id")
+
+    @_builtins.property
+    @pulumi.getter(name="stateToken")
+    def state_token(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "state_token")
+
+
+@pulumi.output_type
+class CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "appInstallation":
+            suggest = "app_installation"
+        elif key == "appRegistration":
+            suggest = "app_registration"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 app_installation: Optional['outputs.CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail'] = None,
+                 app_registration: Optional['outputs.CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail'] = None):
+        if app_installation is not None:
+            pulumi.set(__self__, "app_installation", app_installation)
+        if app_registration is not None:
+            pulumi.set(__self__, "app_registration", app_registration)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstallation")
+    def app_installation(self) -> Optional['outputs.CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail']:
+        return pulumi.get(self, "app_installation")
+
+    @_builtins.property
+    @pulumi.getter(name="appRegistration")
+    def app_registration(self) -> Optional['outputs.CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail']:
+        return pulumi.get(self, "app_registration")
+
+
+@pulumi.output_type
 class CodeSecurityIntegrationUpdateGitHubIntegrationDetail(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
         if key == "installationId":
             suggest = "installation_id"
+        elif key == "stateToken":
+            suggest = "state_token"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in CodeSecurityIntegrationUpdateGitHubIntegrationDetail. Access the value via the '{suggest}' property getter instead.")
@@ -444,13 +639,16 @@ class CodeSecurityIntegrationUpdateGitHubIntegrationDetail(dict):
 
     def __init__(__self__, *,
                  code: _builtins.str,
-                 installation_id: _builtins.str):
+                 installation_id: _builtins.str,
+                 state_token: Optional[_builtins.str] = None):
         """
         :param _builtins.str code: The authorization code received from GitHub to update the integration.
         :param _builtins.str installation_id: The installation ID of the GitHub App associated with the integration.
         """
         pulumi.set(__self__, "code", code)
         pulumi.set(__self__, "installation_id", installation_id)
+        if state_token is not None:
+            pulumi.set(__self__, "state_token", state_token)
 
     @_builtins.property
     @pulumi.getter
@@ -468,6 +666,11 @@ class CodeSecurityIntegrationUpdateGitHubIntegrationDetail(dict):
         """
         return pulumi.get(self, "installation_id")
 
+    @_builtins.property
+    @pulumi.getter(name="stateToken")
+    def state_token(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "state_token")
+
 
 @pulumi.output_type
 class CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail(dict):
@@ -476,6 +679,8 @@ class CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail(dict):
         suggest = None
         if key == "authCode":
             suggest = "auth_code"
+        elif key == "stateToken":
+            suggest = "state_token"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail. Access the value via the '{suggest}' property getter instead.")
@@ -489,11 +694,14 @@ class CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 auth_code: _builtins.str):
+                 auth_code: _builtins.str,
+                 state_token: Optional[_builtins.str] = None):
         """
         :param _builtins.str auth_code: The authorization code received from the self-managed GitLab instance to update the integration.
         """
         pulumi.set(__self__, "auth_code", auth_code)
+        if state_token is not None:
+            pulumi.set(__self__, "state_token", state_token)
 
     @_builtins.property
     @pulumi.getter(name="authCode")
@@ -502,6 +710,89 @@ class CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail(dict):
         The authorization code received from the self-managed GitLab instance to update the integration.
         """
         return pulumi.get(self, "auth_code")
+
+    @_builtins.property
+    @pulumi.getter(name="stateToken")
+    def state_token(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "state_token")
+
+
+@pulumi.output_type
+class CodeSecurityIntegrationVpcConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "vpcEndpointId":
+            suggest = "vpc_endpoint_id"
+        elif key == "vpcId":
+            suggest = "vpc_id"
+        elif key == "codeConnectionsHostArn":
+            suggest = "code_connections_host_arn"
+        elif key == "securityGroups":
+            suggest = "security_groups"
+        elif key == "subnetIds":
+            suggest = "subnet_ids"
+        elif key == "tlsCertificate":
+            suggest = "tls_certificate"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CodeSecurityIntegrationVpcConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CodeSecurityIntegrationVpcConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CodeSecurityIntegrationVpcConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 vpc_endpoint_id: _builtins.str,
+                 vpc_id: _builtins.str,
+                 code_connections_host_arn: Optional[_builtins.str] = None,
+                 security_groups: Optional[Sequence[_builtins.str]] = None,
+                 subnet_ids: Optional[Sequence[_builtins.str]] = None,
+                 tls_certificate: Optional[_builtins.str] = None):
+        pulumi.set(__self__, "vpc_endpoint_id", vpc_endpoint_id)
+        pulumi.set(__self__, "vpc_id", vpc_id)
+        if code_connections_host_arn is not None:
+            pulumi.set(__self__, "code_connections_host_arn", code_connections_host_arn)
+        if security_groups is not None:
+            pulumi.set(__self__, "security_groups", security_groups)
+        if subnet_ids is not None:
+            pulumi.set(__self__, "subnet_ids", subnet_ids)
+        if tls_certificate is not None:
+            pulumi.set(__self__, "tls_certificate", tls_certificate)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcEndpointId")
+    def vpc_endpoint_id(self) -> _builtins.str:
+        return pulumi.get(self, "vpc_endpoint_id")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> _builtins.str:
+        return pulumi.get(self, "vpc_id")
+
+    @_builtins.property
+    @pulumi.getter(name="codeConnectionsHostArn")
+    def code_connections_host_arn(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "code_connections_host_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroups")
+    def security_groups(self) -> Optional[Sequence[_builtins.str]]:
+        return pulumi.get(self, "security_groups")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetIds")
+    def subnet_ids(self) -> Optional[Sequence[_builtins.str]]:
+        return pulumi.get(self, "subnet_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="tlsCertificate")
+    def tls_certificate(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "tls_certificate")
 
 
 @pulumi.output_type
@@ -1778,6 +2069,12 @@ class FilterPackageFilter(dict):
         suggest = None
         if key == "filePath":
             suggest = "file_path"
+        elif key == "purlQualifier":
+            suggest = "purl_qualifier"
+        elif key == "runtimeReachability":
+            suggest = "runtime_reachability"
+        elif key == "runtimeReachabilityReason":
+            suggest = "runtime_reachability_reason"
         elif key == "sourceLambdaLayerArn":
             suggest = "source_lambda_layer_arn"
         elif key == "sourceLayerHash":
@@ -1799,7 +2096,10 @@ class FilterPackageFilter(dict):
                  epoch: Optional['outputs.FilterNumberFilter'] = None,
                  file_path: Optional['outputs.FilterStringFilter'] = None,
                  name: Optional['outputs.FilterStringFilter'] = None,
+                 purl_qualifier: Optional['outputs.FilterPurlQualifierFilter'] = None,
                  release: Optional['outputs.FilterStringFilter'] = None,
+                 runtime_reachability: Optional['outputs.FilterRuntimeReachabilityFilter'] = None,
+                 runtime_reachability_reason: Optional['outputs.FilterRuntimeReachabilityReasonFilter'] = None,
                  source_lambda_layer_arn: Optional['outputs.FilterStringFilter'] = None,
                  source_layer_hash: Optional['outputs.FilterStringFilter'] = None,
                  version: Optional['outputs.FilterStringFilter'] = None):
@@ -1811,8 +2111,14 @@ class FilterPackageFilter(dict):
             pulumi.set(__self__, "file_path", file_path)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if purl_qualifier is not None:
+            pulumi.set(__self__, "purl_qualifier", purl_qualifier)
         if release is not None:
             pulumi.set(__self__, "release", release)
+        if runtime_reachability is not None:
+            pulumi.set(__self__, "runtime_reachability", runtime_reachability)
+        if runtime_reachability_reason is not None:
+            pulumi.set(__self__, "runtime_reachability_reason", runtime_reachability_reason)
         if source_lambda_layer_arn is not None:
             pulumi.set(__self__, "source_lambda_layer_arn", source_lambda_layer_arn)
         if source_layer_hash is not None:
@@ -1841,9 +2147,24 @@ class FilterPackageFilter(dict):
         return pulumi.get(self, "name")
 
     @_builtins.property
+    @pulumi.getter(name="purlQualifier")
+    def purl_qualifier(self) -> Optional['outputs.FilterPurlQualifierFilter']:
+        return pulumi.get(self, "purl_qualifier")
+
+    @_builtins.property
     @pulumi.getter
     def release(self) -> Optional['outputs.FilterStringFilter']:
         return pulumi.get(self, "release")
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeReachability")
+    def runtime_reachability(self) -> Optional['outputs.FilterRuntimeReachabilityFilter']:
+        return pulumi.get(self, "runtime_reachability")
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeReachabilityReason")
+    def runtime_reachability_reason(self) -> Optional['outputs.FilterRuntimeReachabilityReasonFilter']:
+        return pulumi.get(self, "runtime_reachability_reason")
 
     @_builtins.property
     @pulumi.getter(name="sourceLambdaLayerArn")
@@ -1899,6 +2220,71 @@ class FilterPortRangeFilter(dict):
     @pulumi.getter(name="endInclusive")
     def end_inclusive(self) -> Optional[_builtins.int]:
         return pulumi.get(self, "end_inclusive")
+
+
+@pulumi.output_type
+class FilterPurlQualifierFilter(dict):
+    def __init__(__self__, *,
+                 comparison: 'FilterMapComparison',
+                 key: 'FilterPurlQualifierKey',
+                 value: Optional[_builtins.str] = None):
+        pulumi.set(__self__, "comparison", comparison)
+        pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comparison(self) -> 'FilterMapComparison':
+        return pulumi.get(self, "comparison")
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> 'FilterPurlQualifierKey':
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class FilterRuntimeReachabilityFilter(dict):
+    def __init__(__self__, *,
+                 comparison: 'FilterRuntimeReachabilityComparison',
+                 value: 'FilterRuntimeReachability'):
+        pulumi.set(__self__, "comparison", comparison)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comparison(self) -> 'FilterRuntimeReachabilityComparison':
+        return pulumi.get(self, "comparison")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> 'FilterRuntimeReachability':
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class FilterRuntimeReachabilityReasonFilter(dict):
+    def __init__(__self__, *,
+                 comparison: 'FilterRuntimeReachabilityComparison',
+                 value: 'FilterRuntimeReachabilityReason'):
+        pulumi.set(__self__, "comparison", comparison)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comparison(self) -> 'FilterRuntimeReachabilityComparison':
+        return pulumi.get(self, "comparison")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> 'FilterRuntimeReachabilityReason':
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type

@@ -206,11 +206,12 @@ func (o EnvironmentCheckTypePtrOutput) ToStringPtrOutputWithContext(ctx context.
 type EnvironmentHostInfoForCreateInstanceType string
 
 const (
-	EnvironmentHostInfoForCreateInstanceTypeI4iMetal     = EnvironmentHostInfoForCreateInstanceType("i4i.metal")
-	EnvironmentHostInfoForCreateInstanceTypeI7iMetal24xl = EnvironmentHostInfoForCreateInstanceType("i7i.metal-24xl")
-	EnvironmentHostInfoForCreateInstanceTypeI7iMetal48xl = EnvironmentHostInfoForCreateInstanceType("i7i.metal-48xl")
-	EnvironmentHostInfoForCreateInstanceTypeR7iMetal24xl = EnvironmentHostInfoForCreateInstanceType("r7i.metal-24xl")
-	EnvironmentHostInfoForCreateInstanceTypeR7iMetal48xl = EnvironmentHostInfoForCreateInstanceType("r7i.metal-48xl")
+	EnvironmentHostInfoForCreateInstanceTypeI4iMetal      = EnvironmentHostInfoForCreateInstanceType("i4i.metal")
+	EnvironmentHostInfoForCreateInstanceTypeI7iMetal24xl  = EnvironmentHostInfoForCreateInstanceType("i7i.metal-24xl")
+	EnvironmentHostInfoForCreateInstanceTypeI7iMetal48xl  = EnvironmentHostInfoForCreateInstanceType("i7i.metal-48xl")
+	EnvironmentHostInfoForCreateInstanceTypeR7iMetal24xl  = EnvironmentHostInfoForCreateInstanceType("r7i.metal-24xl")
+	EnvironmentHostInfoForCreateInstanceTypeR7iMetal48xl  = EnvironmentHostInfoForCreateInstanceType("r7i.metal-48xl")
+	EnvironmentHostInfoForCreateInstanceTypeI7ieMetal24xl = EnvironmentHostInfoForCreateInstanceType("i7ie.metal-24xl")
 )
 
 func (EnvironmentHostInfoForCreateInstanceType) ElementType() reflect.Type {
@@ -340,6 +341,7 @@ func (o EnvironmentHostInfoForCreateInstanceTypePtrOutput) ToStringPtrOutputWith
 //	EnvironmentHostInfoForCreateInstanceTypeI7iMetal48xl
 //	EnvironmentHostInfoForCreateInstanceTypeR7iMetal24xl
 //	EnvironmentHostInfoForCreateInstanceTypeR7iMetal48xl
+//	EnvironmentHostInfoForCreateInstanceTypeI7ieMetal24xl
 type EnvironmentHostInfoForCreateInstanceTypeInput interface {
 	pulumi.Input
 

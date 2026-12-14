@@ -16,6 +16,7 @@ __all__ = [
     'FirewallPolicyRoute53ResolvedIpValidationDnsExpiryExceptionPolicy',
     'FirewallPolicyRuleOrder',
     'FirewallPolicyStreamExceptionPolicy',
+    'FirewallTransparentFilteringNatScope',
     'LoggingConfigurationLogDestinationConfigLogDestinationType',
     'LoggingConfigurationLogDestinationConfigLogType',
     'RuleGroupGeneratedRulesType',
@@ -28,6 +29,7 @@ __all__ = [
     'RuleGroupTcpFlag',
     'RuleGroupTypeEnum',
     'TlsInspectionConfigurationRevokedStatusAction',
+    'TlsInspectionConfigurationServerCertificateScopeDeploymentMode',
     'TlsInspectionConfigurationUnknownStatusAction',
 ]
 
@@ -100,6 +102,15 @@ class FirewallPolicyStreamExceptionPolicy(_builtins.str, Enum):
     DROP = "DROP"
     CONTINUE_ = "CONTINUE"
     REJECT = "REJECT"
+
+
+@pulumi.type_token("aws-native:networkfirewall:FirewallTransparentFilteringNatScope")
+class FirewallTransparentFilteringNatScope(_builtins.str, Enum):
+    """
+    For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
+    """
+    NAT_ALL = "NAT_ALL"
+    NAT_NONE = "NAT_NONE"
 
 
 @pulumi.type_token("aws-native:networkfirewall:LoggingConfigurationLogDestinationConfigLogDestinationType")
@@ -239,6 +250,16 @@ class TlsInspectionConfigurationRevokedStatusAction(_builtins.str, Enum):
     PASS_ = "PASS"
     DROP = "DROP"
     REJECT = "REJECT"
+
+
+@pulumi.type_token("aws-native:networkfirewall:TlsInspectionConfigurationServerCertificateScopeDeploymentMode")
+class TlsInspectionConfigurationServerCertificateScopeDeploymentMode(_builtins.str, Enum):
+    """
+    Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+    """
+    TRANSPARENT_FIREWALL_ONLY = "TRANSPARENT_FIREWALL_ONLY"
+    EXPLICIT_PROXY_ONLY = "EXPLICIT_PROXY_ONLY"
+    ALL = "ALL"
 
 
 @pulumi.type_token("aws-native:networkfirewall:TlsInspectionConfigurationUnknownStatusAction")

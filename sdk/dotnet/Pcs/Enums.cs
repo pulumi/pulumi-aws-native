@@ -71,6 +71,36 @@ namespace Pulumi.AwsNative.Pcs
     }
 
     /// <summary>
+    /// The runtime that runs the plugin script. The only supported value is `STARLARK`.
+    /// </summary>
+    [EnumType]
+    public readonly struct ClusterJobSubmitPluginType : IEquatable<ClusterJobSubmitPluginType>
+    {
+        private readonly string _value;
+
+        private ClusterJobSubmitPluginType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ClusterJobSubmitPluginType Starlark { get; } = new ClusterJobSubmitPluginType("STARLARK");
+
+        public static bool operator ==(ClusterJobSubmitPluginType left, ClusterJobSubmitPluginType right) => left.Equals(right);
+        public static bool operator !=(ClusterJobSubmitPluginType left, ClusterJobSubmitPluginType right) => !left.Equals(right);
+
+        public static explicit operator string(ClusterJobSubmitPluginType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ClusterJobSubmitPluginType other && Equals(other);
+        public bool Equals(ClusterJobSubmitPluginType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The IP of the cluster (IPV4 or IPV6)
     /// </summary>
     [EnumType]
@@ -223,6 +253,136 @@ namespace Pulumi.AwsNative.Pcs
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is ClusterStatus other && Equals(other);
         public bool Equals(ClusterStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The depth of the deep health check (NONE, QUICK, MEDIUM or LONG).
+    /// </summary>
+    [EnumType]
+    public readonly struct ComputeNodeGroupDeepHealthCheckOnStartProfile : IEquatable<ComputeNodeGroupDeepHealthCheckOnStartProfile>
+    {
+        private readonly string _value;
+
+        private ComputeNodeGroupDeepHealthCheckOnStartProfile(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ComputeNodeGroupDeepHealthCheckOnStartProfile None { get; } = new ComputeNodeGroupDeepHealthCheckOnStartProfile("NONE");
+        public static ComputeNodeGroupDeepHealthCheckOnStartProfile Quick { get; } = new ComputeNodeGroupDeepHealthCheckOnStartProfile("QUICK");
+        public static ComputeNodeGroupDeepHealthCheckOnStartProfile Medium { get; } = new ComputeNodeGroupDeepHealthCheckOnStartProfile("MEDIUM");
+        public static ComputeNodeGroupDeepHealthCheckOnStartProfile Long { get; } = new ComputeNodeGroupDeepHealthCheckOnStartProfile("LONG");
+
+        public static bool operator ==(ComputeNodeGroupDeepHealthCheckOnStartProfile left, ComputeNodeGroupDeepHealthCheckOnStartProfile right) => left.Equals(right);
+        public static bool operator !=(ComputeNodeGroupDeepHealthCheckOnStartProfile left, ComputeNodeGroupDeepHealthCheckOnStartProfile right) => !left.Equals(right);
+
+        public static explicit operator string(ComputeNodeGroupDeepHealthCheckOnStartProfile value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ComputeNodeGroupDeepHealthCheckOnStartProfile other && Equals(other);
+        public bool Equals(ComputeNodeGroupDeepHealthCheckOnStartProfile other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The action AWS PCS takes on an instance that fails the deep health check.
+    /// </summary>
+    [EnumType]
+    public readonly struct ComputeNodeGroupDeepHealthCheckOnStartRepairAction : IEquatable<ComputeNodeGroupDeepHealthCheckOnStartRepairAction>
+    {
+        private readonly string _value;
+
+        private ComputeNodeGroupDeepHealthCheckOnStartRepairAction(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ComputeNodeGroupDeepHealthCheckOnStartRepairAction Auto { get; } = new ComputeNodeGroupDeepHealthCheckOnStartRepairAction("AUTO");
+        public static ComputeNodeGroupDeepHealthCheckOnStartRepairAction Replace { get; } = new ComputeNodeGroupDeepHealthCheckOnStartRepairAction("REPLACE");
+        public static ComputeNodeGroupDeepHealthCheckOnStartRepairAction Isolate { get; } = new ComputeNodeGroupDeepHealthCheckOnStartRepairAction("ISOLATE");
+        public static ComputeNodeGroupDeepHealthCheckOnStartRepairAction None { get; } = new ComputeNodeGroupDeepHealthCheckOnStartRepairAction("NONE");
+
+        public static bool operator ==(ComputeNodeGroupDeepHealthCheckOnStartRepairAction left, ComputeNodeGroupDeepHealthCheckOnStartRepairAction right) => left.Equals(right);
+        public static bool operator !=(ComputeNodeGroupDeepHealthCheckOnStartRepairAction left, ComputeNodeGroupDeepHealthCheckOnStartRepairAction right) => !left.Equals(right);
+
+        public static explicit operator string(ComputeNodeGroupDeepHealthCheckOnStartRepairAction value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ComputeNodeGroupDeepHealthCheckOnStartRepairAction other && Equals(other);
+        public bool Equals(ComputeNodeGroupDeepHealthCheckOnStartRepairAction other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Whether health monitoring is turned on (STANDARD) or off (NONE).
+    /// </summary>
+    [EnumType]
+    public readonly struct ComputeNodeGroupHealthMonitoringMode : IEquatable<ComputeNodeGroupHealthMonitoringMode>
+    {
+        private readonly string _value;
+
+        private ComputeNodeGroupHealthMonitoringMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ComputeNodeGroupHealthMonitoringMode None { get; } = new ComputeNodeGroupHealthMonitoringMode("NONE");
+        public static ComputeNodeGroupHealthMonitoringMode Standard { get; } = new ComputeNodeGroupHealthMonitoringMode("STANDARD");
+
+        public static bool operator ==(ComputeNodeGroupHealthMonitoringMode left, ComputeNodeGroupHealthMonitoringMode right) => left.Equals(right);
+        public static bool operator !=(ComputeNodeGroupHealthMonitoringMode left, ComputeNodeGroupHealthMonitoringMode right) => !left.Equals(right);
+
+        public static explicit operator string(ComputeNodeGroupHealthMonitoringMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ComputeNodeGroupHealthMonitoringMode other && Equals(other);
+        public bool Equals(ComputeNodeGroupHealthMonitoringMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The action AWS PCS takes on an instance that fails health monitoring.
+    /// </summary>
+    [EnumType]
+    public readonly struct ComputeNodeGroupHealthMonitoringRepairAction : IEquatable<ComputeNodeGroupHealthMonitoringRepairAction>
+    {
+        private readonly string _value;
+
+        private ComputeNodeGroupHealthMonitoringRepairAction(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ComputeNodeGroupHealthMonitoringRepairAction Auto { get; } = new ComputeNodeGroupHealthMonitoringRepairAction("AUTO");
+        public static ComputeNodeGroupHealthMonitoringRepairAction Replace { get; } = new ComputeNodeGroupHealthMonitoringRepairAction("REPLACE");
+        public static ComputeNodeGroupHealthMonitoringRepairAction Isolate { get; } = new ComputeNodeGroupHealthMonitoringRepairAction("ISOLATE");
+        public static ComputeNodeGroupHealthMonitoringRepairAction None { get; } = new ComputeNodeGroupHealthMonitoringRepairAction("NONE");
+
+        public static bool operator ==(ComputeNodeGroupHealthMonitoringRepairAction left, ComputeNodeGroupHealthMonitoringRepairAction right) => left.Equals(right);
+        public static bool operator !=(ComputeNodeGroupHealthMonitoringRepairAction left, ComputeNodeGroupHealthMonitoringRepairAction right) => !left.Equals(right);
+
+        public static explicit operator string(ComputeNodeGroupHealthMonitoringRepairAction value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ComputeNodeGroupHealthMonitoringRepairAction other && Equals(other);
+        public bool Equals(ComputeNodeGroupHealthMonitoringRepairAction other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

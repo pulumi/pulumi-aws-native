@@ -10,8 +10,14 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Ecs.Inputs
 {
 
+    /// <summary>
+    /// The amount of time to allow in-flight requests to complete before a deregistering target is removed.
+    /// </summary>
     public sealed class ServiceGatewayConnectorDeregistrationDelayArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The amount of time, in seconds, to wait before a deregistering target is removed. A value of ``0`` removes the target immediately. The valid range is 0-3600 seconds. The default value is 300 seconds.
+        /// </summary>
         [Input("timeoutSeconds")]
         public Input<int>? TimeoutSeconds { get; set; }
 

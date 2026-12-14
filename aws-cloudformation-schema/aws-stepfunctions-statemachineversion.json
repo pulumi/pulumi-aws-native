@@ -41,7 +41,7 @@
       "permissions" : [ "states:DescribeStateMachine" ]
     },
     "delete" : {
-      "permissions" : [ "states:DeleteStateMachineVersion", "states:DescribeStateMachine" ]
+      "permissions" : [ "states:DeleteStateMachineVersion", "states:DescribeStateMachine", "states:ListStateMachineVersions" ]
     },
     "list" : {
       "permissions" : [ "states:ListStateMachineVersions" ],

@@ -145,6 +145,64 @@
       "maxItems" : 10,
       "minItems" : 1
     },
+    "RuntimeReachabilityComparison" : {
+      "type" : "string",
+      "enum" : [ "EQUALS", "NOT_EQUALS" ]
+    },
+    "RuntimeReachability" : {
+      "type" : "string",
+      "enum" : [ "REACHABLE", "NOT_REACHABLE", "UNKNOWN" ]
+    },
+    "RuntimeReachabilityReason" : {
+      "type" : "string",
+      "enum" : [ "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH", "PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH", "PROCESS_OBSERVED_IN_EC2_RUNTIME", "PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME" ]
+    },
+    "RuntimeReachabilityFilter" : {
+      "type" : "object",
+      "required" : [ "Comparison", "Value" ],
+      "properties" : {
+        "Comparison" : {
+          "$ref" : "#/definitions/RuntimeReachabilityComparison"
+        },
+        "Value" : {
+          "$ref" : "#/definitions/RuntimeReachability"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "RuntimeReachabilityReasonFilter" : {
+      "type" : "object",
+      "required" : [ "Comparison", "Value" ],
+      "properties" : {
+        "Comparison" : {
+          "$ref" : "#/definitions/RuntimeReachabilityComparison"
+        },
+        "Value" : {
+          "$ref" : "#/definitions/RuntimeReachabilityReason"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "PurlQualifierKey" : {
+      "type" : "string",
+      "enum" : [ "arch", "collector", "dev_dependency", "distro", "epoch", "go_toolchain", "hardened", "private", "rust_toolchain", "scope", "skip_chromium_download", "source", "stream", "transitive_dependency", "unresolved", "vendor" ]
+    },
+    "PurlQualifierFilter" : {
+      "type" : "object",
+      "required" : [ "Comparison", "Key" ],
+      "properties" : {
+        "Comparison" : {
+          "$ref" : "#/definitions/MapComparison"
+        },
+        "Key" : {
+          "$ref" : "#/definitions/PurlQualifierKey"
+        },
+        "Value" : {
+          "$ref" : "#/definitions/MapValue"
+        }
+      },
+      "additionalProperties" : false
+    },
     "PackageFilter" : {
       "type" : "object",
       "additionalProperties" : false,
@@ -161,8 +219,17 @@
         "Name" : {
           "$ref" : "#/definitions/StringFilter"
         },
+        "PurlQualifier" : {
+          "$ref" : "#/definitions/PurlQualifierFilter"
+        },
         "Release" : {
           "$ref" : "#/definitions/StringFilter"
+        },
+        "RuntimeReachability" : {
+          "$ref" : "#/definitions/RuntimeReachabilityFilter"
+        },
+        "RuntimeReachabilityReason" : {
+          "$ref" : "#/definitions/RuntimeReachabilityReasonFilter"
         },
         "SourceLambdaLayerArn" : {
           "$ref" : "#/definitions/StringFilter"

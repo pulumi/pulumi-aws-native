@@ -44,10 +44,11 @@ export type RegistryAutoApprovalRule = (typeof RegistryAutoApprovalRule)[keyof t
 
 export const RegistryAutoDetectionScope = {
     Organization: "ORGANIZATION",
+    Account: "ACCOUNT",
 } as const;
 
 /**
- * The source from which resources are detected. ORGANIZATION sources resources from all member accounts of an AWS Organization.
+ * The source from which resources are detected. ORGANIZATION sources resources from the management account and all member accounts of an AWS Organization. ACCOUNT sources resources from only the AWS account that owns the registry, and doesn't require an organization. An account can have one ACCOUNT-scoped registry per Region, including one with auto-detection disabled, so replacing it requires deleting the existing registry first. The scope can't be changed after it is set.
  */
 export type RegistryAutoDetectionScope = (typeof RegistryAutoDetectionScope)[keyof typeof RegistryAutoDetectionScope];
 

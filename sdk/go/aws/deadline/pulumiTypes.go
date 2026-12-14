@@ -2364,6 +2364,139 @@ func (o FleetMemoryMiBRangePtrOutput) Min() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+type FleetMultiRegionConfiguration struct {
+	RegionSelection FleetRegionSelectionConfiguration `pulumi:"regionSelection"`
+}
+
+// FleetMultiRegionConfigurationInput is an input type that accepts FleetMultiRegionConfigurationArgs and FleetMultiRegionConfigurationOutput values.
+// You can construct a concrete instance of `FleetMultiRegionConfigurationInput` via:
+//
+//	FleetMultiRegionConfigurationArgs{...}
+type FleetMultiRegionConfigurationInput interface {
+	pulumi.Input
+
+	ToFleetMultiRegionConfigurationOutput() FleetMultiRegionConfigurationOutput
+	ToFleetMultiRegionConfigurationOutputWithContext(context.Context) FleetMultiRegionConfigurationOutput
+}
+
+type FleetMultiRegionConfigurationArgs struct {
+	RegionSelection FleetRegionSelectionConfigurationInput `pulumi:"regionSelection"`
+}
+
+func (FleetMultiRegionConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FleetMultiRegionConfiguration)(nil)).Elem()
+}
+
+func (i FleetMultiRegionConfigurationArgs) ToFleetMultiRegionConfigurationOutput() FleetMultiRegionConfigurationOutput {
+	return i.ToFleetMultiRegionConfigurationOutputWithContext(context.Background())
+}
+
+func (i FleetMultiRegionConfigurationArgs) ToFleetMultiRegionConfigurationOutputWithContext(ctx context.Context) FleetMultiRegionConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetMultiRegionConfigurationOutput)
+}
+
+func (i FleetMultiRegionConfigurationArgs) ToFleetMultiRegionConfigurationPtrOutput() FleetMultiRegionConfigurationPtrOutput {
+	return i.ToFleetMultiRegionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i FleetMultiRegionConfigurationArgs) ToFleetMultiRegionConfigurationPtrOutputWithContext(ctx context.Context) FleetMultiRegionConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetMultiRegionConfigurationOutput).ToFleetMultiRegionConfigurationPtrOutputWithContext(ctx)
+}
+
+// FleetMultiRegionConfigurationPtrInput is an input type that accepts FleetMultiRegionConfigurationArgs, FleetMultiRegionConfigurationPtr and FleetMultiRegionConfigurationPtrOutput values.
+// You can construct a concrete instance of `FleetMultiRegionConfigurationPtrInput` via:
+//
+//	        FleetMultiRegionConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type FleetMultiRegionConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToFleetMultiRegionConfigurationPtrOutput() FleetMultiRegionConfigurationPtrOutput
+	ToFleetMultiRegionConfigurationPtrOutputWithContext(context.Context) FleetMultiRegionConfigurationPtrOutput
+}
+
+type fleetMultiRegionConfigurationPtrType FleetMultiRegionConfigurationArgs
+
+func FleetMultiRegionConfigurationPtr(v *FleetMultiRegionConfigurationArgs) FleetMultiRegionConfigurationPtrInput {
+	return (*fleetMultiRegionConfigurationPtrType)(v)
+}
+
+func (*fleetMultiRegionConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FleetMultiRegionConfiguration)(nil)).Elem()
+}
+
+func (i *fleetMultiRegionConfigurationPtrType) ToFleetMultiRegionConfigurationPtrOutput() FleetMultiRegionConfigurationPtrOutput {
+	return i.ToFleetMultiRegionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *fleetMultiRegionConfigurationPtrType) ToFleetMultiRegionConfigurationPtrOutputWithContext(ctx context.Context) FleetMultiRegionConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetMultiRegionConfigurationPtrOutput)
+}
+
+type FleetMultiRegionConfigurationOutput struct{ *pulumi.OutputState }
+
+func (FleetMultiRegionConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FleetMultiRegionConfiguration)(nil)).Elem()
+}
+
+func (o FleetMultiRegionConfigurationOutput) ToFleetMultiRegionConfigurationOutput() FleetMultiRegionConfigurationOutput {
+	return o
+}
+
+func (o FleetMultiRegionConfigurationOutput) ToFleetMultiRegionConfigurationOutputWithContext(ctx context.Context) FleetMultiRegionConfigurationOutput {
+	return o
+}
+
+func (o FleetMultiRegionConfigurationOutput) ToFleetMultiRegionConfigurationPtrOutput() FleetMultiRegionConfigurationPtrOutput {
+	return o.ToFleetMultiRegionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o FleetMultiRegionConfigurationOutput) ToFleetMultiRegionConfigurationPtrOutputWithContext(ctx context.Context) FleetMultiRegionConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FleetMultiRegionConfiguration) *FleetMultiRegionConfiguration {
+		return &v
+	}).(FleetMultiRegionConfigurationPtrOutput)
+}
+
+func (o FleetMultiRegionConfigurationOutput) RegionSelection() FleetRegionSelectionConfigurationOutput {
+	return o.ApplyT(func(v FleetMultiRegionConfiguration) FleetRegionSelectionConfiguration { return v.RegionSelection }).(FleetRegionSelectionConfigurationOutput)
+}
+
+type FleetMultiRegionConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (FleetMultiRegionConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FleetMultiRegionConfiguration)(nil)).Elem()
+}
+
+func (o FleetMultiRegionConfigurationPtrOutput) ToFleetMultiRegionConfigurationPtrOutput() FleetMultiRegionConfigurationPtrOutput {
+	return o
+}
+
+func (o FleetMultiRegionConfigurationPtrOutput) ToFleetMultiRegionConfigurationPtrOutputWithContext(ctx context.Context) FleetMultiRegionConfigurationPtrOutput {
+	return o
+}
+
+func (o FleetMultiRegionConfigurationPtrOutput) Elem() FleetMultiRegionConfigurationOutput {
+	return o.ApplyT(func(v *FleetMultiRegionConfiguration) FleetMultiRegionConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret FleetMultiRegionConfiguration
+		return ret
+	}).(FleetMultiRegionConfigurationOutput)
+}
+
+func (o FleetMultiRegionConfigurationPtrOutput) RegionSelection() FleetRegionSelectionConfigurationPtrOutput {
+	return o.ApplyT(func(v *FleetMultiRegionConfiguration) *FleetRegionSelectionConfiguration {
+		if v == nil {
+			return nil
+		}
+		return &v.RegionSelection
+	}).(FleetRegionSelectionConfigurationPtrOutput)
+}
+
 type FleetPersistentVolumeConfiguration struct {
 	Iops             *int   `pulumi:"iops"`
 	LastUsedTtlHours *int   `pulumi:"lastUsedTtlHours"`
@@ -2557,6 +2690,233 @@ func (o FleetPersistentVolumeConfigurationPtrOutput) ThroughputMiB() pulumi.IntP
 	}).(pulumi.IntPtrOutput)
 }
 
+type FleetRegionConfiguration struct {
+	Region string `pulumi:"region"`
+}
+
+// FleetRegionConfigurationInput is an input type that accepts FleetRegionConfigurationArgs and FleetRegionConfigurationOutput values.
+// You can construct a concrete instance of `FleetRegionConfigurationInput` via:
+//
+//	FleetRegionConfigurationArgs{...}
+type FleetRegionConfigurationInput interface {
+	pulumi.Input
+
+	ToFleetRegionConfigurationOutput() FleetRegionConfigurationOutput
+	ToFleetRegionConfigurationOutputWithContext(context.Context) FleetRegionConfigurationOutput
+}
+
+type FleetRegionConfigurationArgs struct {
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (FleetRegionConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FleetRegionConfiguration)(nil)).Elem()
+}
+
+func (i FleetRegionConfigurationArgs) ToFleetRegionConfigurationOutput() FleetRegionConfigurationOutput {
+	return i.ToFleetRegionConfigurationOutputWithContext(context.Background())
+}
+
+func (i FleetRegionConfigurationArgs) ToFleetRegionConfigurationOutputWithContext(ctx context.Context) FleetRegionConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetRegionConfigurationOutput)
+}
+
+// FleetRegionConfigurationArrayInput is an input type that accepts FleetRegionConfigurationArray and FleetRegionConfigurationArrayOutput values.
+// You can construct a concrete instance of `FleetRegionConfigurationArrayInput` via:
+//
+//	FleetRegionConfigurationArray{ FleetRegionConfigurationArgs{...} }
+type FleetRegionConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToFleetRegionConfigurationArrayOutput() FleetRegionConfigurationArrayOutput
+	ToFleetRegionConfigurationArrayOutputWithContext(context.Context) FleetRegionConfigurationArrayOutput
+}
+
+type FleetRegionConfigurationArray []FleetRegionConfigurationInput
+
+func (FleetRegionConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FleetRegionConfiguration)(nil)).Elem()
+}
+
+func (i FleetRegionConfigurationArray) ToFleetRegionConfigurationArrayOutput() FleetRegionConfigurationArrayOutput {
+	return i.ToFleetRegionConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i FleetRegionConfigurationArray) ToFleetRegionConfigurationArrayOutputWithContext(ctx context.Context) FleetRegionConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetRegionConfigurationArrayOutput)
+}
+
+type FleetRegionConfigurationOutput struct{ *pulumi.OutputState }
+
+func (FleetRegionConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FleetRegionConfiguration)(nil)).Elem()
+}
+
+func (o FleetRegionConfigurationOutput) ToFleetRegionConfigurationOutput() FleetRegionConfigurationOutput {
+	return o
+}
+
+func (o FleetRegionConfigurationOutput) ToFleetRegionConfigurationOutputWithContext(ctx context.Context) FleetRegionConfigurationOutput {
+	return o
+}
+
+func (o FleetRegionConfigurationOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v FleetRegionConfiguration) string { return v.Region }).(pulumi.StringOutput)
+}
+
+type FleetRegionConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (FleetRegionConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FleetRegionConfiguration)(nil)).Elem()
+}
+
+func (o FleetRegionConfigurationArrayOutput) ToFleetRegionConfigurationArrayOutput() FleetRegionConfigurationArrayOutput {
+	return o
+}
+
+func (o FleetRegionConfigurationArrayOutput) ToFleetRegionConfigurationArrayOutputWithContext(ctx context.Context) FleetRegionConfigurationArrayOutput {
+	return o
+}
+
+func (o FleetRegionConfigurationArrayOutput) Index(i pulumi.IntInput) FleetRegionConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FleetRegionConfiguration {
+		return vs[0].([]FleetRegionConfiguration)[vs[1].(int)]
+	}).(FleetRegionConfigurationOutput)
+}
+
+type FleetRegionSelectionConfiguration struct {
+	Regions []FleetRegionConfiguration `pulumi:"regions"`
+}
+
+// FleetRegionSelectionConfigurationInput is an input type that accepts FleetRegionSelectionConfigurationArgs and FleetRegionSelectionConfigurationOutput values.
+// You can construct a concrete instance of `FleetRegionSelectionConfigurationInput` via:
+//
+//	FleetRegionSelectionConfigurationArgs{...}
+type FleetRegionSelectionConfigurationInput interface {
+	pulumi.Input
+
+	ToFleetRegionSelectionConfigurationOutput() FleetRegionSelectionConfigurationOutput
+	ToFleetRegionSelectionConfigurationOutputWithContext(context.Context) FleetRegionSelectionConfigurationOutput
+}
+
+type FleetRegionSelectionConfigurationArgs struct {
+	Regions FleetRegionConfigurationArrayInput `pulumi:"regions"`
+}
+
+func (FleetRegionSelectionConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FleetRegionSelectionConfiguration)(nil)).Elem()
+}
+
+func (i FleetRegionSelectionConfigurationArgs) ToFleetRegionSelectionConfigurationOutput() FleetRegionSelectionConfigurationOutput {
+	return i.ToFleetRegionSelectionConfigurationOutputWithContext(context.Background())
+}
+
+func (i FleetRegionSelectionConfigurationArgs) ToFleetRegionSelectionConfigurationOutputWithContext(ctx context.Context) FleetRegionSelectionConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetRegionSelectionConfigurationOutput)
+}
+
+func (i FleetRegionSelectionConfigurationArgs) ToFleetRegionSelectionConfigurationPtrOutput() FleetRegionSelectionConfigurationPtrOutput {
+	return i.ToFleetRegionSelectionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i FleetRegionSelectionConfigurationArgs) ToFleetRegionSelectionConfigurationPtrOutputWithContext(ctx context.Context) FleetRegionSelectionConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetRegionSelectionConfigurationOutput).ToFleetRegionSelectionConfigurationPtrOutputWithContext(ctx)
+}
+
+// FleetRegionSelectionConfigurationPtrInput is an input type that accepts FleetRegionSelectionConfigurationArgs, FleetRegionSelectionConfigurationPtr and FleetRegionSelectionConfigurationPtrOutput values.
+// You can construct a concrete instance of `FleetRegionSelectionConfigurationPtrInput` via:
+//
+//	        FleetRegionSelectionConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type FleetRegionSelectionConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToFleetRegionSelectionConfigurationPtrOutput() FleetRegionSelectionConfigurationPtrOutput
+	ToFleetRegionSelectionConfigurationPtrOutputWithContext(context.Context) FleetRegionSelectionConfigurationPtrOutput
+}
+
+type fleetRegionSelectionConfigurationPtrType FleetRegionSelectionConfigurationArgs
+
+func FleetRegionSelectionConfigurationPtr(v *FleetRegionSelectionConfigurationArgs) FleetRegionSelectionConfigurationPtrInput {
+	return (*fleetRegionSelectionConfigurationPtrType)(v)
+}
+
+func (*fleetRegionSelectionConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FleetRegionSelectionConfiguration)(nil)).Elem()
+}
+
+func (i *fleetRegionSelectionConfigurationPtrType) ToFleetRegionSelectionConfigurationPtrOutput() FleetRegionSelectionConfigurationPtrOutput {
+	return i.ToFleetRegionSelectionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *fleetRegionSelectionConfigurationPtrType) ToFleetRegionSelectionConfigurationPtrOutputWithContext(ctx context.Context) FleetRegionSelectionConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FleetRegionSelectionConfigurationPtrOutput)
+}
+
+type FleetRegionSelectionConfigurationOutput struct{ *pulumi.OutputState }
+
+func (FleetRegionSelectionConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FleetRegionSelectionConfiguration)(nil)).Elem()
+}
+
+func (o FleetRegionSelectionConfigurationOutput) ToFleetRegionSelectionConfigurationOutput() FleetRegionSelectionConfigurationOutput {
+	return o
+}
+
+func (o FleetRegionSelectionConfigurationOutput) ToFleetRegionSelectionConfigurationOutputWithContext(ctx context.Context) FleetRegionSelectionConfigurationOutput {
+	return o
+}
+
+func (o FleetRegionSelectionConfigurationOutput) ToFleetRegionSelectionConfigurationPtrOutput() FleetRegionSelectionConfigurationPtrOutput {
+	return o.ToFleetRegionSelectionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o FleetRegionSelectionConfigurationOutput) ToFleetRegionSelectionConfigurationPtrOutputWithContext(ctx context.Context) FleetRegionSelectionConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FleetRegionSelectionConfiguration) *FleetRegionSelectionConfiguration {
+		return &v
+	}).(FleetRegionSelectionConfigurationPtrOutput)
+}
+
+func (o FleetRegionSelectionConfigurationOutput) Regions() FleetRegionConfigurationArrayOutput {
+	return o.ApplyT(func(v FleetRegionSelectionConfiguration) []FleetRegionConfiguration { return v.Regions }).(FleetRegionConfigurationArrayOutput)
+}
+
+type FleetRegionSelectionConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (FleetRegionSelectionConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FleetRegionSelectionConfiguration)(nil)).Elem()
+}
+
+func (o FleetRegionSelectionConfigurationPtrOutput) ToFleetRegionSelectionConfigurationPtrOutput() FleetRegionSelectionConfigurationPtrOutput {
+	return o
+}
+
+func (o FleetRegionSelectionConfigurationPtrOutput) ToFleetRegionSelectionConfigurationPtrOutputWithContext(ctx context.Context) FleetRegionSelectionConfigurationPtrOutput {
+	return o
+}
+
+func (o FleetRegionSelectionConfigurationPtrOutput) Elem() FleetRegionSelectionConfigurationOutput {
+	return o.ApplyT(func(v *FleetRegionSelectionConfiguration) FleetRegionSelectionConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret FleetRegionSelectionConfiguration
+		return ret
+	}).(FleetRegionSelectionConfigurationOutput)
+}
+
+func (o FleetRegionSelectionConfigurationPtrOutput) Regions() FleetRegionConfigurationArrayOutput {
+	return o.ApplyT(func(v *FleetRegionSelectionConfiguration) []FleetRegionConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.Regions
+	}).(FleetRegionConfigurationArrayOutput)
+}
+
 type FleetServiceManagedEc2AutoScalingConfiguration struct {
 	ScaleOutWorkersPerMinute  *int `pulumi:"scaleOutWorkersPerMinute"`
 	StandbyWorkerCount        *int `pulumi:"standbyWorkerCount"`
@@ -2724,6 +3084,7 @@ type FleetServiceManagedEc2FleetConfiguration struct {
 	AutoScalingConfiguration      *FleetServiceManagedEc2AutoScalingConfiguration `pulumi:"autoScalingConfiguration"`
 	InstanceCapabilities          FleetServiceManagedEc2InstanceCapabilities      `pulumi:"instanceCapabilities"`
 	InstanceMarketOptions         FleetServiceManagedEc2InstanceMarketOptions     `pulumi:"instanceMarketOptions"`
+	MultiRegionConfiguration      *FleetMultiRegionConfiguration                  `pulumi:"multiRegionConfiguration"`
 	PersistentVolumeConfiguration *FleetPersistentVolumeConfiguration             `pulumi:"persistentVolumeConfiguration"`
 	StorageProfileId              *string                                         `pulumi:"storageProfileId"`
 	VpcConfiguration              *FleetVpcConfiguration                          `pulumi:"vpcConfiguration"`
@@ -2744,6 +3105,7 @@ type FleetServiceManagedEc2FleetConfigurationArgs struct {
 	AutoScalingConfiguration      FleetServiceManagedEc2AutoScalingConfigurationPtrInput `pulumi:"autoScalingConfiguration"`
 	InstanceCapabilities          FleetServiceManagedEc2InstanceCapabilitiesInput        `pulumi:"instanceCapabilities"`
 	InstanceMarketOptions         FleetServiceManagedEc2InstanceMarketOptionsInput       `pulumi:"instanceMarketOptions"`
+	MultiRegionConfiguration      FleetMultiRegionConfigurationPtrInput                  `pulumi:"multiRegionConfiguration"`
 	PersistentVolumeConfiguration FleetPersistentVolumeConfigurationPtrInput             `pulumi:"persistentVolumeConfiguration"`
 	StorageProfileId              pulumi.StringPtrInput                                  `pulumi:"storageProfileId"`
 	VpcConfiguration              FleetVpcConfigurationPtrInput                          `pulumi:"vpcConfiguration"`
@@ -2791,6 +3153,12 @@ func (o FleetServiceManagedEc2FleetConfigurationOutput) InstanceMarketOptions() 
 	return o.ApplyT(func(v FleetServiceManagedEc2FleetConfiguration) FleetServiceManagedEc2InstanceMarketOptions {
 		return v.InstanceMarketOptions
 	}).(FleetServiceManagedEc2InstanceMarketOptionsOutput)
+}
+
+func (o FleetServiceManagedEc2FleetConfigurationOutput) MultiRegionConfiguration() FleetMultiRegionConfigurationPtrOutput {
+	return o.ApplyT(func(v FleetServiceManagedEc2FleetConfiguration) *FleetMultiRegionConfiguration {
+		return v.MultiRegionConfiguration
+	}).(FleetMultiRegionConfigurationPtrOutput)
 }
 
 func (o FleetServiceManagedEc2FleetConfigurationOutput) PersistentVolumeConfiguration() FleetPersistentVolumeConfigurationPtrOutput {
@@ -2856,6 +3224,15 @@ func (o FleetServiceManagedEc2FleetConfigurationPtrOutput) InstanceMarketOptions
 		}
 		return &v.InstanceMarketOptions
 	}).(FleetServiceManagedEc2InstanceMarketOptionsPtrOutput)
+}
+
+func (o FleetServiceManagedEc2FleetConfigurationPtrOutput) MultiRegionConfiguration() FleetMultiRegionConfigurationPtrOutput {
+	return o.ApplyT(func(v *FleetServiceManagedEc2FleetConfiguration) *FleetMultiRegionConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.MultiRegionConfiguration
+	}).(FleetMultiRegionConfigurationPtrOutput)
 }
 
 func (o FleetServiceManagedEc2FleetConfigurationPtrOutput) PersistentVolumeConfiguration() FleetPersistentVolumeConfigurationPtrOutput {
@@ -3556,6 +3933,7 @@ type MonitorTag struct {
 }
 
 type QueueJobAttachmentSettings struct {
+	MultiRegionSettings *QueueMultiRegionJobAttachmentSettings `pulumi:"multiRegionSettings"`
 	// The root prefix.
 	RootPrefix string `pulumi:"rootPrefix"`
 	// The Amazon S3 bucket name.
@@ -3574,6 +3952,7 @@ type QueueJobAttachmentSettingsInput interface {
 }
 
 type QueueJobAttachmentSettingsArgs struct {
+	MultiRegionSettings QueueMultiRegionJobAttachmentSettingsPtrInput `pulumi:"multiRegionSettings"`
 	// The root prefix.
 	RootPrefix pulumi.StringInput `pulumi:"rootPrefix"`
 	// The Amazon S3 bucket name.
@@ -3657,6 +4036,12 @@ func (o QueueJobAttachmentSettingsOutput) ToQueueJobAttachmentSettingsPtrOutputW
 	}).(QueueJobAttachmentSettingsPtrOutput)
 }
 
+func (o QueueJobAttachmentSettingsOutput) MultiRegionSettings() QueueMultiRegionJobAttachmentSettingsPtrOutput {
+	return o.ApplyT(func(v QueueJobAttachmentSettings) *QueueMultiRegionJobAttachmentSettings {
+		return v.MultiRegionSettings
+	}).(QueueMultiRegionJobAttachmentSettingsPtrOutput)
+}
+
 // The root prefix.
 func (o QueueJobAttachmentSettingsOutput) RootPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v QueueJobAttachmentSettings) string { return v.RootPrefix }).(pulumi.StringOutput)
@@ -3689,6 +4074,15 @@ func (o QueueJobAttachmentSettingsPtrOutput) Elem() QueueJobAttachmentSettingsOu
 		var ret QueueJobAttachmentSettings
 		return ret
 	}).(QueueJobAttachmentSettingsOutput)
+}
+
+func (o QueueJobAttachmentSettingsPtrOutput) MultiRegionSettings() QueueMultiRegionJobAttachmentSettingsPtrOutput {
+	return o.ApplyT(func(v *QueueJobAttachmentSettings) *QueueMultiRegionJobAttachmentSettings {
+		if v == nil {
+			return nil
+		}
+		return v.MultiRegionSettings
+	}).(QueueMultiRegionJobAttachmentSettingsPtrOutput)
 }
 
 // The root prefix.
@@ -3884,6 +4278,139 @@ func (o QueueJobRunAsUserPtrOutput) Windows() QueueWindowsUserPtrOutput {
 		}
 		return v.Windows
 	}).(QueueWindowsUserPtrOutput)
+}
+
+type QueueMultiRegionJobAttachmentSettings struct {
+	Regions []QueueRegionalJobAttachmentSetting `pulumi:"regions"`
+}
+
+// QueueMultiRegionJobAttachmentSettingsInput is an input type that accepts QueueMultiRegionJobAttachmentSettingsArgs and QueueMultiRegionJobAttachmentSettingsOutput values.
+// You can construct a concrete instance of `QueueMultiRegionJobAttachmentSettingsInput` via:
+//
+//	QueueMultiRegionJobAttachmentSettingsArgs{...}
+type QueueMultiRegionJobAttachmentSettingsInput interface {
+	pulumi.Input
+
+	ToQueueMultiRegionJobAttachmentSettingsOutput() QueueMultiRegionJobAttachmentSettingsOutput
+	ToQueueMultiRegionJobAttachmentSettingsOutputWithContext(context.Context) QueueMultiRegionJobAttachmentSettingsOutput
+}
+
+type QueueMultiRegionJobAttachmentSettingsArgs struct {
+	Regions QueueRegionalJobAttachmentSettingArrayInput `pulumi:"regions"`
+}
+
+func (QueueMultiRegionJobAttachmentSettingsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueMultiRegionJobAttachmentSettings)(nil)).Elem()
+}
+
+func (i QueueMultiRegionJobAttachmentSettingsArgs) ToQueueMultiRegionJobAttachmentSettingsOutput() QueueMultiRegionJobAttachmentSettingsOutput {
+	return i.ToQueueMultiRegionJobAttachmentSettingsOutputWithContext(context.Background())
+}
+
+func (i QueueMultiRegionJobAttachmentSettingsArgs) ToQueueMultiRegionJobAttachmentSettingsOutputWithContext(ctx context.Context) QueueMultiRegionJobAttachmentSettingsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueMultiRegionJobAttachmentSettingsOutput)
+}
+
+func (i QueueMultiRegionJobAttachmentSettingsArgs) ToQueueMultiRegionJobAttachmentSettingsPtrOutput() QueueMultiRegionJobAttachmentSettingsPtrOutput {
+	return i.ToQueueMultiRegionJobAttachmentSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i QueueMultiRegionJobAttachmentSettingsArgs) ToQueueMultiRegionJobAttachmentSettingsPtrOutputWithContext(ctx context.Context) QueueMultiRegionJobAttachmentSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueMultiRegionJobAttachmentSettingsOutput).ToQueueMultiRegionJobAttachmentSettingsPtrOutputWithContext(ctx)
+}
+
+// QueueMultiRegionJobAttachmentSettingsPtrInput is an input type that accepts QueueMultiRegionJobAttachmentSettingsArgs, QueueMultiRegionJobAttachmentSettingsPtr and QueueMultiRegionJobAttachmentSettingsPtrOutput values.
+// You can construct a concrete instance of `QueueMultiRegionJobAttachmentSettingsPtrInput` via:
+//
+//	        QueueMultiRegionJobAttachmentSettingsArgs{...}
+//
+//	or:
+//
+//	        nil
+type QueueMultiRegionJobAttachmentSettingsPtrInput interface {
+	pulumi.Input
+
+	ToQueueMultiRegionJobAttachmentSettingsPtrOutput() QueueMultiRegionJobAttachmentSettingsPtrOutput
+	ToQueueMultiRegionJobAttachmentSettingsPtrOutputWithContext(context.Context) QueueMultiRegionJobAttachmentSettingsPtrOutput
+}
+
+type queueMultiRegionJobAttachmentSettingsPtrType QueueMultiRegionJobAttachmentSettingsArgs
+
+func QueueMultiRegionJobAttachmentSettingsPtr(v *QueueMultiRegionJobAttachmentSettingsArgs) QueueMultiRegionJobAttachmentSettingsPtrInput {
+	return (*queueMultiRegionJobAttachmentSettingsPtrType)(v)
+}
+
+func (*queueMultiRegionJobAttachmentSettingsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueMultiRegionJobAttachmentSettings)(nil)).Elem()
+}
+
+func (i *queueMultiRegionJobAttachmentSettingsPtrType) ToQueueMultiRegionJobAttachmentSettingsPtrOutput() QueueMultiRegionJobAttachmentSettingsPtrOutput {
+	return i.ToQueueMultiRegionJobAttachmentSettingsPtrOutputWithContext(context.Background())
+}
+
+func (i *queueMultiRegionJobAttachmentSettingsPtrType) ToQueueMultiRegionJobAttachmentSettingsPtrOutputWithContext(ctx context.Context) QueueMultiRegionJobAttachmentSettingsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueMultiRegionJobAttachmentSettingsPtrOutput)
+}
+
+type QueueMultiRegionJobAttachmentSettingsOutput struct{ *pulumi.OutputState }
+
+func (QueueMultiRegionJobAttachmentSettingsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueMultiRegionJobAttachmentSettings)(nil)).Elem()
+}
+
+func (o QueueMultiRegionJobAttachmentSettingsOutput) ToQueueMultiRegionJobAttachmentSettingsOutput() QueueMultiRegionJobAttachmentSettingsOutput {
+	return o
+}
+
+func (o QueueMultiRegionJobAttachmentSettingsOutput) ToQueueMultiRegionJobAttachmentSettingsOutputWithContext(ctx context.Context) QueueMultiRegionJobAttachmentSettingsOutput {
+	return o
+}
+
+func (o QueueMultiRegionJobAttachmentSettingsOutput) ToQueueMultiRegionJobAttachmentSettingsPtrOutput() QueueMultiRegionJobAttachmentSettingsPtrOutput {
+	return o.ToQueueMultiRegionJobAttachmentSettingsPtrOutputWithContext(context.Background())
+}
+
+func (o QueueMultiRegionJobAttachmentSettingsOutput) ToQueueMultiRegionJobAttachmentSettingsPtrOutputWithContext(ctx context.Context) QueueMultiRegionJobAttachmentSettingsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v QueueMultiRegionJobAttachmentSettings) *QueueMultiRegionJobAttachmentSettings {
+		return &v
+	}).(QueueMultiRegionJobAttachmentSettingsPtrOutput)
+}
+
+func (o QueueMultiRegionJobAttachmentSettingsOutput) Regions() QueueRegionalJobAttachmentSettingArrayOutput {
+	return o.ApplyT(func(v QueueMultiRegionJobAttachmentSettings) []QueueRegionalJobAttachmentSetting { return v.Regions }).(QueueRegionalJobAttachmentSettingArrayOutput)
+}
+
+type QueueMultiRegionJobAttachmentSettingsPtrOutput struct{ *pulumi.OutputState }
+
+func (QueueMultiRegionJobAttachmentSettingsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueMultiRegionJobAttachmentSettings)(nil)).Elem()
+}
+
+func (o QueueMultiRegionJobAttachmentSettingsPtrOutput) ToQueueMultiRegionJobAttachmentSettingsPtrOutput() QueueMultiRegionJobAttachmentSettingsPtrOutput {
+	return o
+}
+
+func (o QueueMultiRegionJobAttachmentSettingsPtrOutput) ToQueueMultiRegionJobAttachmentSettingsPtrOutputWithContext(ctx context.Context) QueueMultiRegionJobAttachmentSettingsPtrOutput {
+	return o
+}
+
+func (o QueueMultiRegionJobAttachmentSettingsPtrOutput) Elem() QueueMultiRegionJobAttachmentSettingsOutput {
+	return o.ApplyT(func(v *QueueMultiRegionJobAttachmentSettings) QueueMultiRegionJobAttachmentSettings {
+		if v != nil {
+			return *v
+		}
+		var ret QueueMultiRegionJobAttachmentSettings
+		return ret
+	}).(QueueMultiRegionJobAttachmentSettingsOutput)
+}
+
+func (o QueueMultiRegionJobAttachmentSettingsPtrOutput) Regions() QueueRegionalJobAttachmentSettingArrayOutput {
+	return o.ApplyT(func(v *QueueMultiRegionJobAttachmentSettings) []QueueRegionalJobAttachmentSetting {
+		if v == nil {
+			return nil
+		}
+		return v.Regions
+	}).(QueueRegionalJobAttachmentSettingArrayOutput)
 }
 
 type QueuePosixUser struct {
@@ -4291,6 +4818,112 @@ func (o QueuePriorityFifoSchedulingConfigurationPtrOutput) Elem() QueuePriorityF
 		var ret QueuePriorityFifoSchedulingConfiguration
 		return ret
 	}).(QueuePriorityFifoSchedulingConfigurationOutput)
+}
+
+type QueueRegionalJobAttachmentSetting struct {
+	Region       string `pulumi:"region"`
+	RootPrefix   string `pulumi:"rootPrefix"`
+	S3BucketName string `pulumi:"s3BucketName"`
+}
+
+// QueueRegionalJobAttachmentSettingInput is an input type that accepts QueueRegionalJobAttachmentSettingArgs and QueueRegionalJobAttachmentSettingOutput values.
+// You can construct a concrete instance of `QueueRegionalJobAttachmentSettingInput` via:
+//
+//	QueueRegionalJobAttachmentSettingArgs{...}
+type QueueRegionalJobAttachmentSettingInput interface {
+	pulumi.Input
+
+	ToQueueRegionalJobAttachmentSettingOutput() QueueRegionalJobAttachmentSettingOutput
+	ToQueueRegionalJobAttachmentSettingOutputWithContext(context.Context) QueueRegionalJobAttachmentSettingOutput
+}
+
+type QueueRegionalJobAttachmentSettingArgs struct {
+	Region       pulumi.StringInput `pulumi:"region"`
+	RootPrefix   pulumi.StringInput `pulumi:"rootPrefix"`
+	S3BucketName pulumi.StringInput `pulumi:"s3BucketName"`
+}
+
+func (QueueRegionalJobAttachmentSettingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueRegionalJobAttachmentSetting)(nil)).Elem()
+}
+
+func (i QueueRegionalJobAttachmentSettingArgs) ToQueueRegionalJobAttachmentSettingOutput() QueueRegionalJobAttachmentSettingOutput {
+	return i.ToQueueRegionalJobAttachmentSettingOutputWithContext(context.Background())
+}
+
+func (i QueueRegionalJobAttachmentSettingArgs) ToQueueRegionalJobAttachmentSettingOutputWithContext(ctx context.Context) QueueRegionalJobAttachmentSettingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueRegionalJobAttachmentSettingOutput)
+}
+
+// QueueRegionalJobAttachmentSettingArrayInput is an input type that accepts QueueRegionalJobAttachmentSettingArray and QueueRegionalJobAttachmentSettingArrayOutput values.
+// You can construct a concrete instance of `QueueRegionalJobAttachmentSettingArrayInput` via:
+//
+//	QueueRegionalJobAttachmentSettingArray{ QueueRegionalJobAttachmentSettingArgs{...} }
+type QueueRegionalJobAttachmentSettingArrayInput interface {
+	pulumi.Input
+
+	ToQueueRegionalJobAttachmentSettingArrayOutput() QueueRegionalJobAttachmentSettingArrayOutput
+	ToQueueRegionalJobAttachmentSettingArrayOutputWithContext(context.Context) QueueRegionalJobAttachmentSettingArrayOutput
+}
+
+type QueueRegionalJobAttachmentSettingArray []QueueRegionalJobAttachmentSettingInput
+
+func (QueueRegionalJobAttachmentSettingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]QueueRegionalJobAttachmentSetting)(nil)).Elem()
+}
+
+func (i QueueRegionalJobAttachmentSettingArray) ToQueueRegionalJobAttachmentSettingArrayOutput() QueueRegionalJobAttachmentSettingArrayOutput {
+	return i.ToQueueRegionalJobAttachmentSettingArrayOutputWithContext(context.Background())
+}
+
+func (i QueueRegionalJobAttachmentSettingArray) ToQueueRegionalJobAttachmentSettingArrayOutputWithContext(ctx context.Context) QueueRegionalJobAttachmentSettingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueRegionalJobAttachmentSettingArrayOutput)
+}
+
+type QueueRegionalJobAttachmentSettingOutput struct{ *pulumi.OutputState }
+
+func (QueueRegionalJobAttachmentSettingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueRegionalJobAttachmentSetting)(nil)).Elem()
+}
+
+func (o QueueRegionalJobAttachmentSettingOutput) ToQueueRegionalJobAttachmentSettingOutput() QueueRegionalJobAttachmentSettingOutput {
+	return o
+}
+
+func (o QueueRegionalJobAttachmentSettingOutput) ToQueueRegionalJobAttachmentSettingOutputWithContext(ctx context.Context) QueueRegionalJobAttachmentSettingOutput {
+	return o
+}
+
+func (o QueueRegionalJobAttachmentSettingOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v QueueRegionalJobAttachmentSetting) string { return v.Region }).(pulumi.StringOutput)
+}
+
+func (o QueueRegionalJobAttachmentSettingOutput) RootPrefix() pulumi.StringOutput {
+	return o.ApplyT(func(v QueueRegionalJobAttachmentSetting) string { return v.RootPrefix }).(pulumi.StringOutput)
+}
+
+func (o QueueRegionalJobAttachmentSettingOutput) S3BucketName() pulumi.StringOutput {
+	return o.ApplyT(func(v QueueRegionalJobAttachmentSetting) string { return v.S3BucketName }).(pulumi.StringOutput)
+}
+
+type QueueRegionalJobAttachmentSettingArrayOutput struct{ *pulumi.OutputState }
+
+func (QueueRegionalJobAttachmentSettingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]QueueRegionalJobAttachmentSetting)(nil)).Elem()
+}
+
+func (o QueueRegionalJobAttachmentSettingArrayOutput) ToQueueRegionalJobAttachmentSettingArrayOutput() QueueRegionalJobAttachmentSettingArrayOutput {
+	return o
+}
+
+func (o QueueRegionalJobAttachmentSettingArrayOutput) ToQueueRegionalJobAttachmentSettingArrayOutputWithContext(ctx context.Context) QueueRegionalJobAttachmentSettingArrayOutput {
+	return o
+}
+
+func (o QueueRegionalJobAttachmentSettingArrayOutput) Index(i pulumi.IntInput) QueueRegionalJobAttachmentSettingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) QueueRegionalJobAttachmentSetting {
+		return vs[0].([]QueueRegionalJobAttachmentSetting)[vs[1].(int)]
+	}).(QueueRegionalJobAttachmentSettingOutput)
 }
 
 type QueueSchedulingConfiguration struct {
@@ -5828,8 +6461,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetHostConfigurationInput)(nil)).Elem(), FleetHostConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetHostConfigurationPtrInput)(nil)).Elem(), FleetHostConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetMemoryMiBRangeInput)(nil)).Elem(), FleetMemoryMiBRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FleetMultiRegionConfigurationInput)(nil)).Elem(), FleetMultiRegionConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FleetMultiRegionConfigurationPtrInput)(nil)).Elem(), FleetMultiRegionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetPersistentVolumeConfigurationInput)(nil)).Elem(), FleetPersistentVolumeConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetPersistentVolumeConfigurationPtrInput)(nil)).Elem(), FleetPersistentVolumeConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FleetRegionConfigurationInput)(nil)).Elem(), FleetRegionConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FleetRegionConfigurationArrayInput)(nil)).Elem(), FleetRegionConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FleetRegionSelectionConfigurationInput)(nil)).Elem(), FleetRegionSelectionConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FleetRegionSelectionConfigurationPtrInput)(nil)).Elem(), FleetRegionSelectionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetServiceManagedEc2AutoScalingConfigurationInput)(nil)).Elem(), FleetServiceManagedEc2AutoScalingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetServiceManagedEc2AutoScalingConfigurationPtrInput)(nil)).Elem(), FleetServiceManagedEc2AutoScalingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FleetServiceManagedEc2FleetConfigurationInput)(nil)).Elem(), FleetServiceManagedEc2FleetConfigurationArgs{})
@@ -5844,12 +6483,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*QueueJobAttachmentSettingsPtrInput)(nil)).Elem(), QueueJobAttachmentSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueueJobRunAsUserInput)(nil)).Elem(), QueueJobRunAsUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueueJobRunAsUserPtrInput)(nil)).Elem(), QueueJobRunAsUserArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueMultiRegionJobAttachmentSettingsInput)(nil)).Elem(), QueueMultiRegionJobAttachmentSettingsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueMultiRegionJobAttachmentSettingsPtrInput)(nil)).Elem(), QueueMultiRegionJobAttachmentSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueuePosixUserInput)(nil)).Elem(), QueuePosixUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueuePosixUserPtrInput)(nil)).Elem(), QueuePosixUserArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueuePriorityBalancedSchedulingConfigurationInput)(nil)).Elem(), QueuePriorityBalancedSchedulingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueuePriorityBalancedSchedulingConfigurationPtrInput)(nil)).Elem(), QueuePriorityBalancedSchedulingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueuePriorityFifoSchedulingConfigurationInput)(nil)).Elem(), QueuePriorityFifoSchedulingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueuePriorityFifoSchedulingConfigurationPtrInput)(nil)).Elem(), QueuePriorityFifoSchedulingConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueRegionalJobAttachmentSettingInput)(nil)).Elem(), QueueRegionalJobAttachmentSettingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueRegionalJobAttachmentSettingArrayInput)(nil)).Elem(), QueueRegionalJobAttachmentSettingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueueSchedulingConfigurationInput)(nil)).Elem(), QueueSchedulingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueueSchedulingConfigurationPtrInput)(nil)).Elem(), QueueSchedulingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*QueueSchedulingMaxPriorityOverrideAlwaysScheduleFirstInput)(nil)).Elem(), QueueSchedulingMaxPriorityOverrideAlwaysScheduleFirstArgs{})
@@ -5907,8 +6550,14 @@ func init() {
 	pulumi.RegisterOutputType(FleetHostConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(FleetMemoryMiBRangeOutput{})
 	pulumi.RegisterOutputType(FleetMemoryMiBRangePtrOutput{})
+	pulumi.RegisterOutputType(FleetMultiRegionConfigurationOutput{})
+	pulumi.RegisterOutputType(FleetMultiRegionConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(FleetPersistentVolumeConfigurationOutput{})
 	pulumi.RegisterOutputType(FleetPersistentVolumeConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(FleetRegionConfigurationOutput{})
+	pulumi.RegisterOutputType(FleetRegionConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(FleetRegionSelectionConfigurationOutput{})
+	pulumi.RegisterOutputType(FleetRegionSelectionConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(FleetServiceManagedEc2AutoScalingConfigurationOutput{})
 	pulumi.RegisterOutputType(FleetServiceManagedEc2AutoScalingConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(FleetServiceManagedEc2FleetConfigurationOutput{})
@@ -5927,12 +6576,16 @@ func init() {
 	pulumi.RegisterOutputType(QueueJobAttachmentSettingsPtrOutput{})
 	pulumi.RegisterOutputType(QueueJobRunAsUserOutput{})
 	pulumi.RegisterOutputType(QueueJobRunAsUserPtrOutput{})
+	pulumi.RegisterOutputType(QueueMultiRegionJobAttachmentSettingsOutput{})
+	pulumi.RegisterOutputType(QueueMultiRegionJobAttachmentSettingsPtrOutput{})
 	pulumi.RegisterOutputType(QueuePosixUserOutput{})
 	pulumi.RegisterOutputType(QueuePosixUserPtrOutput{})
 	pulumi.RegisterOutputType(QueuePriorityBalancedSchedulingConfigurationOutput{})
 	pulumi.RegisterOutputType(QueuePriorityBalancedSchedulingConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(QueuePriorityFifoSchedulingConfigurationOutput{})
 	pulumi.RegisterOutputType(QueuePriorityFifoSchedulingConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(QueueRegionalJobAttachmentSettingOutput{})
+	pulumi.RegisterOutputType(QueueRegionalJobAttachmentSettingArrayOutput{})
 	pulumi.RegisterOutputType(QueueSchedulingConfigurationOutput{})
 	pulumi.RegisterOutputType(QueueSchedulingConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(QueueSchedulingMaxPriorityOverrideAlwaysScheduleFirstOutput{})

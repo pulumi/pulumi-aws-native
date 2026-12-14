@@ -17,7 +17,7 @@ namespace Pulumi.AwsNative.Lambda.Outputs
     public sealed class CapacityProviderInstanceRequirements
     {
         /// <summary>
-        /// A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+        /// A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
         /// </summary>
         public readonly ImmutableArray<string> AllowedInstanceTypes;
         /// <summary>
@@ -25,7 +25,7 @@ namespace Pulumi.AwsNative.Lambda.Outputs
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Lambda.CapacityProviderArchitecture> Architectures;
         /// <summary>
-        /// A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+        /// A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
         /// </summary>
         public readonly ImmutableArray<string> ExcludedInstanceTypes;
 

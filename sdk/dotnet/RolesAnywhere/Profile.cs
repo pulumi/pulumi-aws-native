@@ -21,6 +21,15 @@ namespace Pulumi.AwsNative.RolesAnywhere
         [Output("acceptRoleSessionName")]
         public Output<bool?> AcceptRoleSessionName { get; private set; } = null!;
 
+        [Output("aliasArn")]
+        public Output<string> AliasArn { get; private set; } = null!;
+
+        /// <summary>
+        /// The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        /// </summary>
+        [Output("aliasName")]
+        public Output<string?> AliasName { get; private set; } = null!;
+
         /// <summary>
         /// A mapping applied to the authenticating end-entity certificate.
         /// </summary>
@@ -141,6 +150,12 @@ namespace Pulumi.AwsNative.RolesAnywhere
         /// </summary>
         [Input("acceptRoleSessionName")]
         public Input<bool>? AcceptRoleSessionName { get; set; }
+
+        /// <summary>
+        /// The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        /// </summary>
+        [Input("aliasName")]
+        public Input<string>? AliasName { get; set; }
 
         [Input("attributeMappings")]
         private InputList<Inputs.ProfileAttributeMappingArgs>? _attributeMappings;

@@ -97,10 +97,23 @@ export type DocumentUpdateMethod = (typeof DocumentUpdateMethod)[keyof typeof Do
 export const ParameterDataType = {
     Text: "text",
     Awsec2image: "aws:ec2:image",
+    Awsregion: "aws:region",
+    Awsaccountid: "aws:account:id",
+    Boolean: "boolean",
+    Integer: "integer",
+    Float: "float",
+    Binary: "binary",
+    Hostname: "hostname",
+    Email: "email",
+    Ipv4Address: "ipv4-address",
+    Ipv6Address: "ipv6-address",
+    Url: "url",
+    Json: "json",
+    Jsonc: "jsonc",
 } as const;
 
 /**
- * The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+ * The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
  */
 export type ParameterDataType = (typeof ParameterDataType)[keyof typeof ParameterDataType];
 

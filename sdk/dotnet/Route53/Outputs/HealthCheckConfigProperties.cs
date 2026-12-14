@@ -73,7 +73,7 @@ namespace Pulumi.AwsNative.Route53.Outputs
         /// </summary>
         public readonly string? FullyQualifiedDomainName;
         /// <summary>
-        /// The ID of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
+        /// The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
         /// </summary>
         public readonly string? HealthCheckSourceId;
         /// <summary>

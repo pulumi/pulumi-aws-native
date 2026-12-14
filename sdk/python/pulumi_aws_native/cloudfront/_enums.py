@@ -109,9 +109,6 @@ class DistributionOriginGroupSelectionCriteria(_builtins.str, Enum):
 
 @pulumi.type_token("aws-native:cloudfront:DistributionTenantDomainMappingServeOn")
 class DistributionTenantDomainMappingServeOn(_builtins.str, Enum):
-    """
-    Set to `anycast-ip-list-only` to serve the domain only on the Anycast IP list of the tenant's connection group. To serve a domain normally, on all CloudFront IP addresses, omit it from `DomainMappings`.
-    """
     ANYCAST_IP_LIST_ONLY = "anycast-ip-list-only"
 
 

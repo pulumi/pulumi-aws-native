@@ -13,6 +13,109 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// A relation between two datasets referenced by a V2 (SEMANTIC_VIEW) topic.
+type TopicV2DataSetRelation struct {
+	Left  TopicV2DataSetRelationEndpoint `pulumi:"left"`
+	Right TopicV2DataSetRelationEndpoint `pulumi:"right"`
+}
+
+// TopicV2DataSetRelationInput is an input type that accepts TopicV2DataSetRelationArgs and TopicV2DataSetRelationOutput values.
+// You can construct a concrete instance of `TopicV2DataSetRelationInput` via:
+//
+//	TopicV2DataSetRelationArgs{...}
+type TopicV2DataSetRelationInput interface {
+	pulumi.Input
+
+	ToTopicV2DataSetRelationOutput() TopicV2DataSetRelationOutput
+	ToTopicV2DataSetRelationOutputWithContext(context.Context) TopicV2DataSetRelationOutput
+}
+
+// A relation between two datasets referenced by a V2 (SEMANTIC_VIEW) topic.
+type TopicV2DataSetRelationArgs struct {
+	Left  TopicV2DataSetRelationEndpointInput `pulumi:"left"`
+	Right TopicV2DataSetRelationEndpointInput `pulumi:"right"`
+}
+
+func (TopicV2DataSetRelationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TopicV2DataSetRelation)(nil)).Elem()
+}
+
+func (i TopicV2DataSetRelationArgs) ToTopicV2DataSetRelationOutput() TopicV2DataSetRelationOutput {
+	return i.ToTopicV2DataSetRelationOutputWithContext(context.Background())
+}
+
+func (i TopicV2DataSetRelationArgs) ToTopicV2DataSetRelationOutputWithContext(ctx context.Context) TopicV2DataSetRelationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TopicV2DataSetRelationOutput)
+}
+
+// TopicV2DataSetRelationArrayInput is an input type that accepts TopicV2DataSetRelationArray and TopicV2DataSetRelationArrayOutput values.
+// You can construct a concrete instance of `TopicV2DataSetRelationArrayInput` via:
+//
+//	TopicV2DataSetRelationArray{ TopicV2DataSetRelationArgs{...} }
+type TopicV2DataSetRelationArrayInput interface {
+	pulumi.Input
+
+	ToTopicV2DataSetRelationArrayOutput() TopicV2DataSetRelationArrayOutput
+	ToTopicV2DataSetRelationArrayOutputWithContext(context.Context) TopicV2DataSetRelationArrayOutput
+}
+
+type TopicV2DataSetRelationArray []TopicV2DataSetRelationInput
+
+func (TopicV2DataSetRelationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TopicV2DataSetRelation)(nil)).Elem()
+}
+
+func (i TopicV2DataSetRelationArray) ToTopicV2DataSetRelationArrayOutput() TopicV2DataSetRelationArrayOutput {
+	return i.ToTopicV2DataSetRelationArrayOutputWithContext(context.Background())
+}
+
+func (i TopicV2DataSetRelationArray) ToTopicV2DataSetRelationArrayOutputWithContext(ctx context.Context) TopicV2DataSetRelationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TopicV2DataSetRelationArrayOutput)
+}
+
+// A relation between two datasets referenced by a V2 (SEMANTIC_VIEW) topic.
+type TopicV2DataSetRelationOutput struct{ *pulumi.OutputState }
+
+func (TopicV2DataSetRelationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TopicV2DataSetRelation)(nil)).Elem()
+}
+
+func (o TopicV2DataSetRelationOutput) ToTopicV2DataSetRelationOutput() TopicV2DataSetRelationOutput {
+	return o
+}
+
+func (o TopicV2DataSetRelationOutput) ToTopicV2DataSetRelationOutputWithContext(ctx context.Context) TopicV2DataSetRelationOutput {
+	return o
+}
+
+func (o TopicV2DataSetRelationOutput) Left() TopicV2DataSetRelationEndpointOutput {
+	return o.ApplyT(func(v TopicV2DataSetRelation) TopicV2DataSetRelationEndpoint { return v.Left }).(TopicV2DataSetRelationEndpointOutput)
+}
+
+func (o TopicV2DataSetRelationOutput) Right() TopicV2DataSetRelationEndpointOutput {
+	return o.ApplyT(func(v TopicV2DataSetRelation) TopicV2DataSetRelationEndpoint { return v.Right }).(TopicV2DataSetRelationEndpointOutput)
+}
+
+type TopicV2DataSetRelationArrayOutput struct{ *pulumi.OutputState }
+
+func (TopicV2DataSetRelationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TopicV2DataSetRelation)(nil)).Elem()
+}
+
+func (o TopicV2DataSetRelationArrayOutput) ToTopicV2DataSetRelationArrayOutput() TopicV2DataSetRelationArrayOutput {
+	return o
+}
+
+func (o TopicV2DataSetRelationArrayOutput) ToTopicV2DataSetRelationArrayOutputWithContext(ctx context.Context) TopicV2DataSetRelationArrayOutput {
+	return o
+}
+
+func (o TopicV2DataSetRelationArrayOutput) Index(i pulumi.IntInput) TopicV2DataSetRelationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TopicV2DataSetRelation {
+		return vs[0].([]TopicV2DataSetRelation)[vs[1].(int)]
+	}).(TopicV2DataSetRelationOutput)
+}
+
 type TopicV2DataSetRelationEndpoint struct {
 	ColumnNames []string `pulumi:"columnNames"`
 	DataSetArn  string   `pulumi:"dataSetArn"`
@@ -263,9 +366,13 @@ type VpcConnectionTag struct {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*TopicV2DataSetRelationInput)(nil)).Elem(), TopicV2DataSetRelationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TopicV2DataSetRelationArrayInput)(nil)).Elem(), TopicV2DataSetRelationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TopicV2DataSetRelationEndpointInput)(nil)).Elem(), TopicV2DataSetRelationEndpointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TopicV2ResourcePermissionInput)(nil)).Elem(), TopicV2ResourcePermissionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TopicV2ResourcePermissionArrayInput)(nil)).Elem(), TopicV2ResourcePermissionArray{})
+	pulumi.RegisterOutputType(TopicV2DataSetRelationOutput{})
+	pulumi.RegisterOutputType(TopicV2DataSetRelationArrayOutput{})
 	pulumi.RegisterOutputType(TopicV2DataSetRelationEndpointOutput{})
 	pulumi.RegisterOutputType(TopicV2ResourcePermissionOutput{})
 	pulumi.RegisterOutputType(TopicV2ResourcePermissionArrayOutput{})

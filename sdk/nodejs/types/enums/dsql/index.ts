@@ -10,3 +10,35 @@ export const ClusterMetricGroupMetricGroup = {
  * The name of the metric group. Valid values: STATEMENT_STATISTICS.
  */
 export type ClusterMetricGroupMetricGroup = (typeof ClusterMetricGroupMetricGroup)[keyof typeof ClusterMetricGroupMetricGroup];
+
+export const StreamFormat = {
+    Json: "JSON",
+} as const;
+
+/**
+ * The format of the stream records.
+ */
+export type StreamFormat = (typeof StreamFormat)[keyof typeof StreamFormat];
+
+export const StreamOrdering = {
+    Unordered: "UNORDERED",
+} as const;
+
+/**
+ * The ordering mode for the stream. Determines how change events are ordered when delivered to the target.
+ */
+export type StreamOrdering = (typeof StreamOrdering)[keyof typeof StreamOrdering];
+
+export const StreamStatus = {
+    Creating: "CREATING",
+    Active: "ACTIVE",
+    Deleting: "DELETING",
+    Deleted: "DELETED",
+    Failed: "FAILED",
+    Impaired: "IMPAIRED",
+} as const;
+
+/**
+ * The current status of the stream.
+ */
+export type StreamStatus = (typeof StreamStatus)[keyof typeof StreamStatus];

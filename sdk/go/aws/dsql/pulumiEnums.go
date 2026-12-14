@@ -174,9 +174,442 @@ func (in *clusterMetricGroupMetricGroupPtr) ToClusterMetricGroupMetricGroupPtrOu
 	return pulumi.ToOutputWithContext(ctx, in).(ClusterMetricGroupMetricGroupPtrOutput)
 }
 
+// The format of the stream records.
+type StreamFormat string
+
+const (
+	StreamFormatJson = StreamFormat("JSON")
+)
+
+func (StreamFormat) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamFormat)(nil)).Elem()
+}
+
+func (e StreamFormat) ToStreamFormatOutput() StreamFormatOutput {
+	return pulumi.ToOutput(e).(StreamFormatOutput)
+}
+
+func (e StreamFormat) ToStreamFormatOutputWithContext(ctx context.Context) StreamFormatOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(StreamFormatOutput)
+}
+
+func (e StreamFormat) ToStreamFormatPtrOutput() StreamFormatPtrOutput {
+	return e.ToStreamFormatPtrOutputWithContext(context.Background())
+}
+
+func (e StreamFormat) ToStreamFormatPtrOutputWithContext(ctx context.Context) StreamFormatPtrOutput {
+	return StreamFormat(e).ToStreamFormatOutputWithContext(ctx).ToStreamFormatPtrOutputWithContext(ctx)
+}
+
+func (e StreamFormat) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e StreamFormat) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e StreamFormat) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e StreamFormat) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type StreamFormatOutput struct{ *pulumi.OutputState }
+
+func (StreamFormatOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamFormat)(nil)).Elem()
+}
+
+func (o StreamFormatOutput) ToStreamFormatOutput() StreamFormatOutput {
+	return o
+}
+
+func (o StreamFormatOutput) ToStreamFormatOutputWithContext(ctx context.Context) StreamFormatOutput {
+	return o
+}
+
+func (o StreamFormatOutput) ToStreamFormatPtrOutput() StreamFormatPtrOutput {
+	return o.ToStreamFormatPtrOutputWithContext(context.Background())
+}
+
+func (o StreamFormatOutput) ToStreamFormatPtrOutputWithContext(ctx context.Context) StreamFormatPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StreamFormat) *StreamFormat {
+		return &v
+	}).(StreamFormatPtrOutput)
+}
+
+func (o StreamFormatOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o StreamFormatOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StreamFormat) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o StreamFormatOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StreamFormatOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StreamFormat) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type StreamFormatPtrOutput struct{ *pulumi.OutputState }
+
+func (StreamFormatPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamFormat)(nil)).Elem()
+}
+
+func (o StreamFormatPtrOutput) ToStreamFormatPtrOutput() StreamFormatPtrOutput {
+	return o
+}
+
+func (o StreamFormatPtrOutput) ToStreamFormatPtrOutputWithContext(ctx context.Context) StreamFormatPtrOutput {
+	return o
+}
+
+func (o StreamFormatPtrOutput) Elem() StreamFormatOutput {
+	return o.ApplyT(func(v *StreamFormat) StreamFormat {
+		if v != nil {
+			return *v
+		}
+		var ret StreamFormat
+		return ret
+	}).(StreamFormatOutput)
+}
+
+func (o StreamFormatPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StreamFormatPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *StreamFormat) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// StreamFormatInput is an input type that accepts values of the StreamFormat enum
+// A concrete instance of `StreamFormatInput` can be one of the following:
+//
+//	StreamFormatJson
+type StreamFormatInput interface {
+	pulumi.Input
+
+	ToStreamFormatOutput() StreamFormatOutput
+	ToStreamFormatOutputWithContext(context.Context) StreamFormatOutput
+}
+
+var streamFormatPtrType = reflect.TypeOf((**StreamFormat)(nil)).Elem()
+
+type StreamFormatPtrInput interface {
+	pulumi.Input
+
+	ToStreamFormatPtrOutput() StreamFormatPtrOutput
+	ToStreamFormatPtrOutputWithContext(context.Context) StreamFormatPtrOutput
+}
+
+type streamFormatPtr string
+
+func StreamFormatPtr(v string) StreamFormatPtrInput {
+	return (*streamFormatPtr)(&v)
+}
+
+func (*streamFormatPtr) ElementType() reflect.Type {
+	return streamFormatPtrType
+}
+
+func (in *streamFormatPtr) ToStreamFormatPtrOutput() StreamFormatPtrOutput {
+	return pulumi.ToOutput(in).(StreamFormatPtrOutput)
+}
+
+func (in *streamFormatPtr) ToStreamFormatPtrOutputWithContext(ctx context.Context) StreamFormatPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(StreamFormatPtrOutput)
+}
+
+// The ordering mode for the stream. Determines how change events are ordered when delivered to the target.
+type StreamOrdering string
+
+const (
+	StreamOrderingUnordered = StreamOrdering("UNORDERED")
+)
+
+func (StreamOrdering) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamOrdering)(nil)).Elem()
+}
+
+func (e StreamOrdering) ToStreamOrderingOutput() StreamOrderingOutput {
+	return pulumi.ToOutput(e).(StreamOrderingOutput)
+}
+
+func (e StreamOrdering) ToStreamOrderingOutputWithContext(ctx context.Context) StreamOrderingOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(StreamOrderingOutput)
+}
+
+func (e StreamOrdering) ToStreamOrderingPtrOutput() StreamOrderingPtrOutput {
+	return e.ToStreamOrderingPtrOutputWithContext(context.Background())
+}
+
+func (e StreamOrdering) ToStreamOrderingPtrOutputWithContext(ctx context.Context) StreamOrderingPtrOutput {
+	return StreamOrdering(e).ToStreamOrderingOutputWithContext(ctx).ToStreamOrderingPtrOutputWithContext(ctx)
+}
+
+func (e StreamOrdering) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e StreamOrdering) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e StreamOrdering) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e StreamOrdering) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type StreamOrderingOutput struct{ *pulumi.OutputState }
+
+func (StreamOrderingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamOrdering)(nil)).Elem()
+}
+
+func (o StreamOrderingOutput) ToStreamOrderingOutput() StreamOrderingOutput {
+	return o
+}
+
+func (o StreamOrderingOutput) ToStreamOrderingOutputWithContext(ctx context.Context) StreamOrderingOutput {
+	return o
+}
+
+func (o StreamOrderingOutput) ToStreamOrderingPtrOutput() StreamOrderingPtrOutput {
+	return o.ToStreamOrderingPtrOutputWithContext(context.Background())
+}
+
+func (o StreamOrderingOutput) ToStreamOrderingPtrOutputWithContext(ctx context.Context) StreamOrderingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StreamOrdering) *StreamOrdering {
+		return &v
+	}).(StreamOrderingPtrOutput)
+}
+
+func (o StreamOrderingOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o StreamOrderingOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StreamOrdering) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o StreamOrderingOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StreamOrderingOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StreamOrdering) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type StreamOrderingPtrOutput struct{ *pulumi.OutputState }
+
+func (StreamOrderingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamOrdering)(nil)).Elem()
+}
+
+func (o StreamOrderingPtrOutput) ToStreamOrderingPtrOutput() StreamOrderingPtrOutput {
+	return o
+}
+
+func (o StreamOrderingPtrOutput) ToStreamOrderingPtrOutputWithContext(ctx context.Context) StreamOrderingPtrOutput {
+	return o
+}
+
+func (o StreamOrderingPtrOutput) Elem() StreamOrderingOutput {
+	return o.ApplyT(func(v *StreamOrdering) StreamOrdering {
+		if v != nil {
+			return *v
+		}
+		var ret StreamOrdering
+		return ret
+	}).(StreamOrderingOutput)
+}
+
+func (o StreamOrderingPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StreamOrderingPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *StreamOrdering) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// StreamOrderingInput is an input type that accepts values of the StreamOrdering enum
+// A concrete instance of `StreamOrderingInput` can be one of the following:
+//
+//	StreamOrderingUnordered
+type StreamOrderingInput interface {
+	pulumi.Input
+
+	ToStreamOrderingOutput() StreamOrderingOutput
+	ToStreamOrderingOutputWithContext(context.Context) StreamOrderingOutput
+}
+
+var streamOrderingPtrType = reflect.TypeOf((**StreamOrdering)(nil)).Elem()
+
+type StreamOrderingPtrInput interface {
+	pulumi.Input
+
+	ToStreamOrderingPtrOutput() StreamOrderingPtrOutput
+	ToStreamOrderingPtrOutputWithContext(context.Context) StreamOrderingPtrOutput
+}
+
+type streamOrderingPtr string
+
+func StreamOrderingPtr(v string) StreamOrderingPtrInput {
+	return (*streamOrderingPtr)(&v)
+}
+
+func (*streamOrderingPtr) ElementType() reflect.Type {
+	return streamOrderingPtrType
+}
+
+func (in *streamOrderingPtr) ToStreamOrderingPtrOutput() StreamOrderingPtrOutput {
+	return pulumi.ToOutput(in).(StreamOrderingPtrOutput)
+}
+
+func (in *streamOrderingPtr) ToStreamOrderingPtrOutputWithContext(ctx context.Context) StreamOrderingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(StreamOrderingPtrOutput)
+}
+
+// The current status of the stream.
+type StreamStatus string
+
+const (
+	StreamStatusCreating = StreamStatus("CREATING")
+	StreamStatusActive   = StreamStatus("ACTIVE")
+	StreamStatusDeleting = StreamStatus("DELETING")
+	StreamStatusDeleted  = StreamStatus("DELETED")
+	StreamStatusFailed   = StreamStatus("FAILED")
+	StreamStatusImpaired = StreamStatus("IMPAIRED")
+)
+
+type StreamStatusOutput struct{ *pulumi.OutputState }
+
+func (StreamStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamStatus)(nil)).Elem()
+}
+
+func (o StreamStatusOutput) ToStreamStatusOutput() StreamStatusOutput {
+	return o
+}
+
+func (o StreamStatusOutput) ToStreamStatusOutputWithContext(ctx context.Context) StreamStatusOutput {
+	return o
+}
+
+func (o StreamStatusOutput) ToStreamStatusPtrOutput() StreamStatusPtrOutput {
+	return o.ToStreamStatusPtrOutputWithContext(context.Background())
+}
+
+func (o StreamStatusOutput) ToStreamStatusPtrOutputWithContext(ctx context.Context) StreamStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StreamStatus) *StreamStatus {
+		return &v
+	}).(StreamStatusPtrOutput)
+}
+
+func (o StreamStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o StreamStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StreamStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o StreamStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StreamStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e StreamStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type StreamStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (StreamStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StreamStatus)(nil)).Elem()
+}
+
+func (o StreamStatusPtrOutput) ToStreamStatusPtrOutput() StreamStatusPtrOutput {
+	return o
+}
+
+func (o StreamStatusPtrOutput) ToStreamStatusPtrOutputWithContext(ctx context.Context) StreamStatusPtrOutput {
+	return o
+}
+
+func (o StreamStatusPtrOutput) Elem() StreamStatusOutput {
+	return o.ApplyT(func(v *StreamStatus) StreamStatus {
+		if v != nil {
+			return *v
+		}
+		var ret StreamStatus
+		return ret
+	}).(StreamStatusOutput)
+}
+
+func (o StreamStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o StreamStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *StreamStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterMetricGroupMetricGroupInput)(nil)).Elem(), ClusterMetricGroupMetricGroup("STATEMENT_STATISTICS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterMetricGroupMetricGroupPtrInput)(nil)).Elem(), ClusterMetricGroupMetricGroup("STATEMENT_STATISTICS"))
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamFormatInput)(nil)).Elem(), StreamFormat("JSON"))
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamFormatPtrInput)(nil)).Elem(), StreamFormat("JSON"))
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamOrderingInput)(nil)).Elem(), StreamOrdering("UNORDERED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamOrderingPtrInput)(nil)).Elem(), StreamOrdering("UNORDERED"))
 	pulumi.RegisterOutputType(ClusterMetricGroupMetricGroupOutput{})
 	pulumi.RegisterOutputType(ClusterMetricGroupMetricGroupPtrOutput{})
+	pulumi.RegisterOutputType(StreamFormatOutput{})
+	pulumi.RegisterOutputType(StreamFormatPtrOutput{})
+	pulumi.RegisterOutputType(StreamOrderingOutput{})
+	pulumi.RegisterOutputType(StreamOrderingPtrOutput{})
+	pulumi.RegisterOutputType(StreamStatusOutput{})
+	pulumi.RegisterOutputType(StreamStatusPtrOutput{})
 }

@@ -80,16 +80,34 @@
       "additionalProperties" : false,
       "type" : "object"
     },
-    "InstanceConfig" : {
-      "description" : "An EC2 instance configuration AWS PCS uses to launch compute nodes.",
+    "HealthMonitoring" : {
+      "description" : "Continuous health monitoring of running instances.",
       "additionalProperties" : false,
       "type" : "object",
       "properties" : {
-        "InstanceType" : {
-          "description" : "The EC2 instance type that AWS PCS can provision in the compute node group.",
-          "type" : "string"
+        "RepairAction" : {
+          "description" : "The action AWS PCS takes on an instance that fails health monitoring.",
+          "type" : "string",
+          "enum" : [ "AUTO", "REPLACE", "ISOLATE", "NONE" ]
+        },
+        "Mode" : {
+          "description" : "Whether health monitoring is turned on (STANDARD) or off (NONE).",
+          "type" : "string",
+          "enum" : [ "NONE", "STANDARD" ]
         }
-      }
+      },
+      "required" : [ "Mode" ]
+    },
+    "DeepHealthChecks" : {
+      "description" : "Deep health checks that run at defined points in an instance's lifecycle.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "OnStart" : {
+          "$ref" : "#/definitions/DeepHealthCheckOnStart"
+        }
+      },
+      "required" : [ "OnStart" ]
     },
     "NodeLifecycleScript" : {
       "description" : "A single lifecycle script with its source, arguments, and error behavior.",
@@ -148,6 +166,51 @@
       "description" : "An EC2 security group ID.",
       "type" : "string"
     },
+    "SubnetId" : {
+      "description" : "A VPC subnet ID.",
+      "type" : "string"
+    },
+    "InstanceHealthChecks" : {
+      "description" : "Health checks that AWS PCS runs on the compute node group's instances.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "HealthMonitoring" : {
+          "$ref" : "#/definitions/HealthMonitoring"
+        },
+        "DeepHealthChecks" : {
+          "$ref" : "#/definitions/DeepHealthChecks"
+        }
+      },
+      "minProperties" : 1
+    },
+    "SlurmCustomSetting" : {
+      "description" : "Additional settings that directly map to Slurm settings.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "ParameterValue" : {
+          "description" : "The value for the configured Slurm setting.",
+          "type" : "string"
+        },
+        "ParameterName" : {
+          "description" : "AWS PCS supports configuration of the following Slurm parameters for compute node groups: Weight and RealMemory.",
+          "type" : "string"
+        }
+      },
+      "required" : [ "ParameterName", "ParameterValue" ]
+    },
+    "InstanceConfig" : {
+      "description" : "An EC2 instance configuration AWS PCS uses to launch compute nodes.",
+      "additionalProperties" : false,
+      "type" : "object",
+      "properties" : {
+        "InstanceType" : {
+          "description" : "The EC2 instance type that AWS PCS can provision in the compute node group.",
+          "type" : "string"
+        }
+      }
+    },
     "NodeLifecycleActions" : {
       "description" : "Custom scripts that run at defined points in a compute node's lifecycle.",
       "additionalProperties" : false,
@@ -163,10 +226,6 @@
         }
       },
       "required" : [ "Stages" ]
-    },
-    "SubnetId" : {
-      "description" : "A VPC subnet ID.",
-      "type" : "string"
     },
     "ScriptSource" : {
       "description" : "The external location of a lifecycle script.",
@@ -195,21 +254,23 @@
       },
       "required" : [ "ScriptLocation" ]
     },
-    "SlurmCustomSetting" : {
-      "description" : "Additional settings that directly map to Slurm settings.",
+    "DeepHealthCheckOnStart" : {
+      "description" : "The deep health check that runs when an instance starts.",
       "additionalProperties" : false,
       "type" : "object",
       "properties" : {
-        "ParameterValue" : {
-          "description" : "The value for the configured Slurm setting.",
-          "type" : "string"
+        "RepairAction" : {
+          "description" : "The action AWS PCS takes on an instance that fails the deep health check.",
+          "type" : "string",
+          "enum" : [ "AUTO", "REPLACE", "ISOLATE", "NONE" ]
         },
-        "ParameterName" : {
-          "description" : "AWS PCS supports configuration of the following Slurm parameters for compute node groups: Weight and RealMemory.",
-          "type" : "string"
+        "Profile" : {
+          "description" : "The depth of the deep health check (NONE, QUICK, MEDIUM or LONG).",
+          "type" : "string",
+          "enum" : [ "NONE", "QUICK", "MEDIUM", "LONG" ]
         }
       },
-      "required" : [ "ParameterName", "ParameterValue" ]
+      "required" : [ "Profile" ]
     }
   },
   "required" : [ "ClusterId", "IamInstanceProfileArn", "InstanceConfigs", "ScalingConfiguration", "SubnetIds" ],
@@ -296,6 +357,9 @@
       "items" : {
         "$ref" : "#/definitions/SubnetId"
       }
+    },
+    "InstanceHealthChecks" : {
+      "$ref" : "#/definitions/InstanceHealthChecks"
     },
     "Name" : {
       "description" : "The name that identifies the compute node group.",

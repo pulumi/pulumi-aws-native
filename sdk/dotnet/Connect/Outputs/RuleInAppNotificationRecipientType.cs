@@ -13,13 +13,7 @@ namespace Pulumi.AwsNative.Connect.Outputs
     [OutputType]
     public sealed class RuleInAppNotificationRecipientType
     {
-        /// <summary>
-        /// The list of recipients by user arns.
-        /// </summary>
         public readonly ImmutableArray<string> UserArns;
-        /// <summary>
-        /// The collection of recipients who are identified by user tags
-        /// </summary>
         public readonly ImmutableDictionary<string, string>? UserTags;
 
         [OutputConstructor]

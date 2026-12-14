@@ -458,6 +458,10 @@ namespace Pulumi.AwsNative.Ecs
         [Output("taskRoleArn")]
         public Output<string?> TaskRoleArn { get; private set; } = null!;
 
+        /// <summary>
+        /// The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+        ///   Trusted execution is supported only for Amazon ECS Managed Instances.
+        /// </summary>
         [Output("trustedExecutionConfiguration")]
         public Output<Outputs.TaskDefinitionTrustedExecutionConfiguration?> TrustedExecutionConfiguration { get; private set; } = null!;
 
@@ -705,6 +709,10 @@ namespace Pulumi.AwsNative.Ecs
         [Input("taskRoleArn")]
         public Input<string>? TaskRoleArn { get; set; }
 
+        /// <summary>
+        /// The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+        ///   Trusted execution is supported only for Amazon ECS Managed Instances.
+        /// </summary>
         [Input("trustedExecutionConfiguration")]
         public Input<Inputs.TaskDefinitionTrustedExecutionConfigurationArgs>? TrustedExecutionConfiguration { get; set; }
 

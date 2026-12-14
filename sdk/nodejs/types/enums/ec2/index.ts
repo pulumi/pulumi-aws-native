@@ -1394,6 +1394,16 @@ export const VpcBlockPublicAccessOptionsInternetGatewayBlockMode = {
  */
 export type VpcBlockPublicAccessOptionsInternetGatewayBlockMode = (typeof VpcBlockPublicAccessOptionsInternetGatewayBlockMode)[keyof typeof VpcBlockPublicAccessOptionsInternetGatewayBlockMode];
 
+export const VpcEncryptionControlApiGatewayV2ExclusionInput = {
+    Enable: "enable",
+    Disable: "disable",
+} as const;
+
+/**
+ * Used to enable or disable API Gateway V2 exclusion
+ */
+export type VpcEncryptionControlApiGatewayV2ExclusionInput = (typeof VpcEncryptionControlApiGatewayV2ExclusionInput)[keyof typeof VpcEncryptionControlApiGatewayV2ExclusionInput];
+
 export const VpcEncryptionControlEgressOnlyInternetGatewayExclusion = {
     Enable: "enable",
     Disable: "disable",
@@ -1427,6 +1437,16 @@ export const VpcEncryptionControlElasticFileSystemExclusionInput = {
  * Used to enable or disable EFS exclusion
  */
 export type VpcEncryptionControlElasticFileSystemExclusionInput = (typeof VpcEncryptionControlElasticFileSystemExclusionInput)[keyof typeof VpcEncryptionControlElasticFileSystemExclusionInput];
+
+export const VpcEncryptionControlGlobalAcceleratorExclusionInput = {
+    Enable: "enable",
+    Disable: "disable",
+} as const;
+
+/**
+ * Used to enable or disable Global Accelerator exclusion
+ */
+export type VpcEncryptionControlGlobalAcceleratorExclusionInput = (typeof VpcEncryptionControlGlobalAcceleratorExclusionInput)[keyof typeof VpcEncryptionControlGlobalAcceleratorExclusionInput];
 
 export const VpcEncryptionControlInternetGatewayExclusion = {
     Enable: "enable",
@@ -1623,6 +1643,7 @@ export const VpcEndpointType = {
 
 /**
  * The type of endpoint.
+ *  For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
  *  Default: Gateway
  */
 export type VpcEndpointType = (typeof VpcEndpointType)[keyof typeof VpcEndpointType];

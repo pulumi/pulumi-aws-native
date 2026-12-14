@@ -39,7 +39,8 @@ type LookupComputeNodeGroupResult struct {
 	// The Amazon Resource Name (ARN) of the IAM instance profile used to pass an IAM role when launching EC2 instances. The role contained in your instance profile must have pcs:RegisterComputeNodeGroupInstance permissions attached to provision instances correctly.
 	IamInstanceProfileArn *string `pulumi:"iamInstanceProfileArn"`
 	// The generated unique ID of the compute node group.
-	Id *string `pulumi:"id"`
+	Id                   *string                               `pulumi:"id"`
+	InstanceHealthChecks *ComputeNodeGroupInstanceHealthChecks `pulumi:"instanceHealthChecks"`
 	// How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.
 	LaunchTemplateMode   *ComputeNodeGroupLaunchTemplateMode   `pulumi:"launchTemplateMode"`
 	NodeLifecycleActions *ComputeNodeGroupNodeLifecycleActions `pulumi:"nodeLifecycleActions"`
@@ -119,6 +120,12 @@ func (o LookupComputeNodeGroupResultOutput) IamInstanceProfileArn() pulumi.Strin
 // The generated unique ID of the compute node group.
 func (o LookupComputeNodeGroupResultOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupComputeNodeGroupResult) *string { return v.Id }).(pulumi.StringPtrOutput)
+}
+
+func (o LookupComputeNodeGroupResultOutput) InstanceHealthChecks() ComputeNodeGroupInstanceHealthChecksPtrOutput {
+	return o.ApplyT(func(v LookupComputeNodeGroupResult) *ComputeNodeGroupInstanceHealthChecks {
+		return v.InstanceHealthChecks
+	}).(ComputeNodeGroupInstanceHealthChecksPtrOutput)
 }
 
 // How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.

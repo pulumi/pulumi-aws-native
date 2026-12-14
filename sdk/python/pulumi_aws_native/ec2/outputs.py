@@ -262,6 +262,8 @@ __all__ = [
     'VerifiedAccessTrustProviderDeviceOptions',
     'VerifiedAccessTrustProviderNativeApplicationOidcOptions',
     'VerifiedAccessTrustProviderOidcOptions',
+    'VolumeMultiAvailabilityZoneConfiguration',
+    'VolumeStandbyAvailabilityZone',
     'VpcEncryptionControl',
     'VpcEncryptionControlExclusion',
     'VpcEncryptionControlExclusions',
@@ -18963,6 +18965,120 @@ class VerifiedAccessTrustProviderOidcOptions(dict):
 
 
 @pulumi.output_type
+class VolumeMultiAvailabilityZoneConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "configurationType":
+            suggest = "configuration_type"
+        elif key == "forceDetachStandby":
+            suggest = "force_detach_standby"
+        elif key == "standbyAvailabilityZones":
+            suggest = "standby_availability_zones"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VolumeMultiAvailabilityZoneConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VolumeMultiAvailabilityZoneConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VolumeMultiAvailabilityZoneConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 configuration_type: Optional[_builtins.str] = None,
+                 force_detach_standby: Optional[_builtins.bool] = None,
+                 standby_availability_zones: Optional[Sequence['outputs.VolumeStandbyAvailabilityZone']] = None):
+        """
+        :param _builtins.str configuration_type: The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone.
+        :param _builtins.bool force_detach_standby: Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume.
+        :param Sequence['VolumeStandbyAvailabilityZone'] standby_availability_zones: The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value.
+        """
+        if configuration_type is not None:
+            pulumi.set(__self__, "configuration_type", configuration_type)
+        if force_detach_standby is not None:
+            pulumi.set(__self__, "force_detach_standby", force_detach_standby)
+        if standby_availability_zones is not None:
+            pulumi.set(__self__, "standby_availability_zones", standby_availability_zones)
+
+    @_builtins.property
+    @pulumi.getter(name="configurationType")
+    def configuration_type(self) -> Optional[_builtins.str]:
+        """
+        The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone.
+        """
+        return pulumi.get(self, "configuration_type")
+
+    @_builtins.property
+    @pulumi.getter(name="forceDetachStandby")
+    def force_detach_standby(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume.
+        """
+        return pulumi.get(self, "force_detach_standby")
+
+    @_builtins.property
+    @pulumi.getter(name="standbyAvailabilityZones")
+    def standby_availability_zones(self) -> Optional[Sequence['outputs.VolumeStandbyAvailabilityZone']]:
+        """
+        The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value.
+        """
+        return pulumi.get(self, "standby_availability_zones")
+
+
+@pulumi.output_type
+class VolumeStandbyAvailabilityZone(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "availabilityZone":
+            suggest = "availability_zone"
+        elif key == "availabilityZoneId":
+            suggest = "availability_zone_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in VolumeStandbyAvailabilityZone. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        VolumeStandbyAvailabilityZone.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        VolumeStandbyAvailabilityZone.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 availability_zone: Optional[_builtins.str] = None,
+                 availability_zone_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str availability_zone: The name of the standby Availability Zone. For example, us-east-1a.
+        :param _builtins.str availability_zone_id: The ID of the standby Availability Zone. For example, use1-az1.
+        """
+        if availability_zone is not None:
+            pulumi.set(__self__, "availability_zone", availability_zone)
+        if availability_zone_id is not None:
+            pulumi.set(__self__, "availability_zone_id", availability_zone_id)
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityZone")
+    def availability_zone(self) -> Optional[_builtins.str]:
+        """
+        The name of the standby Availability Zone. For example, us-east-1a.
+        """
+        return pulumi.get(self, "availability_zone")
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityZoneId")
+    def availability_zone_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the standby Availability Zone. For example, use1-az1.
+        """
+        return pulumi.get(self, "availability_zone_id")
+
+
+@pulumi.output_type
 class VpcEncryptionControl(dict):
     """
     Describes the configuration and state of VPC encryption controls.
@@ -19345,10 +19461,14 @@ class VpcEncryptionControlResourceExclusions(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "egressOnlyInternetGateway":
+        if key == "apiGatewayV2":
+            suggest = "api_gateway_v2"
+        elif key == "egressOnlyInternetGateway":
             suggest = "egress_only_internet_gateway"
         elif key == "elasticFileSystem":
             suggest = "elastic_file_system"
+        elif key == "globalAccelerator":
+            suggest = "global_accelerator"
         elif key == "internetGateway":
             suggest = "internet_gateway"
         elif key == "lambda":
@@ -19374,8 +19494,10 @@ class VpcEncryptionControlResourceExclusions(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 api_gateway_v2: Optional['outputs.VpcEncryptionControlExclusion'] = None,
                  egress_only_internet_gateway: Optional['outputs.VpcEncryptionControlExclusion'] = None,
                  elastic_file_system: Optional['outputs.VpcEncryptionControlExclusion'] = None,
+                 global_accelerator: Optional['outputs.VpcEncryptionControlExclusion'] = None,
                  internet_gateway: Optional['outputs.VpcEncryptionControlExclusion'] = None,
                  lambda_: Optional['outputs.VpcEncryptionControlExclusion'] = None,
                  nat_gateway: Optional['outputs.VpcEncryptionControlExclusion'] = None,
@@ -19392,10 +19514,14 @@ class VpcEncryptionControlResourceExclusions(dict):
         :param 'VpcEncryptionControlExclusion' vpc_lattice: Specifies whether to exclude VPC Lattice traffic from encryption enforcement.
         :param 'VpcEncryptionControlExclusion' vpc_peering: Specifies whether to exclude VPC peering connection traffic from encryption enforcement.
         """
+        if api_gateway_v2 is not None:
+            pulumi.set(__self__, "api_gateway_v2", api_gateway_v2)
         if egress_only_internet_gateway is not None:
             pulumi.set(__self__, "egress_only_internet_gateway", egress_only_internet_gateway)
         if elastic_file_system is not None:
             pulumi.set(__self__, "elastic_file_system", elastic_file_system)
+        if global_accelerator is not None:
+            pulumi.set(__self__, "global_accelerator", global_accelerator)
         if internet_gateway is not None:
             pulumi.set(__self__, "internet_gateway", internet_gateway)
         if lambda_ is not None:
@@ -19408,6 +19534,11 @@ class VpcEncryptionControlResourceExclusions(dict):
             pulumi.set(__self__, "vpc_lattice", vpc_lattice)
         if vpc_peering is not None:
             pulumi.set(__self__, "vpc_peering", vpc_peering)
+
+    @_builtins.property
+    @pulumi.getter(name="apiGatewayV2")
+    def api_gateway_v2(self) -> Optional['outputs.VpcEncryptionControlExclusion']:
+        return pulumi.get(self, "api_gateway_v2")
 
     @_builtins.property
     @pulumi.getter(name="egressOnlyInternetGateway")
@@ -19424,6 +19555,11 @@ class VpcEncryptionControlResourceExclusions(dict):
         Specifies whether to exclude Elastic File System traffic from encryption enforcement.
         """
         return pulumi.get(self, "elastic_file_system")
+
+    @_builtins.property
+    @pulumi.getter(name="globalAccelerator")
+    def global_accelerator(self) -> Optional['outputs.VpcEncryptionControlExclusion']:
+        return pulumi.get(self, "global_accelerator")
 
     @_builtins.property
     @pulumi.getter(name="internetGateway")

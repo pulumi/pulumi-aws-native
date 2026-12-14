@@ -90,7 +90,7 @@ namespace Pulumi.AwsNative.Route53.Inputs
         public Input<string>? FullyQualifiedDomainName { get; set; }
 
         /// <summary>
-        /// The ID of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
+        /// The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
         /// </summary>
         [Input("healthCheckSourceId")]
         public Input<string>? HealthCheckSourceId { get; set; }

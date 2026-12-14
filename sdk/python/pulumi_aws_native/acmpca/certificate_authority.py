@@ -30,6 +30,7 @@ class CertificateAuthorityArgs:
                  csr_extensions: pulumi.Input[Optional['CertificateAuthorityCsrExtensionsArgs']] = None,
                  key_storage_security_standard: pulumi.Input[Optional[_builtins.str]] = None,
                  revocation_configuration: pulumi.Input[Optional['CertificateAuthorityRevocationConfigurationArgs']] = None,
+                 service_affiliation: pulumi.Input[Optional['CertificateAuthorityServiceAffiliationArgs']] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
                  usage_mode: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -42,8 +43,9 @@ class CertificateAuthorityArgs:
         :param pulumi.Input['CertificateAuthorityCsrExtensionsArgs'] csr_extensions: Structure that contains CSR pass through extension information used by the CreateCertificateAuthority action.
         :param pulumi.Input[_builtins.str] key_storage_security_standard: KeyStorageSecurityStadard defines a cryptographic key management compliance standard used for handling CA keys.
         :param pulumi.Input['CertificateAuthorityRevocationConfigurationArgs'] revocation_configuration: Certificate revocation information used by the CreateCertificateAuthority and UpdateCertificateAuthority actions.
+        :param pulumi.Input['CertificateAuthorityServiceAffiliationArgs'] service_affiliation: The service affiliation of a service-affiliated certificate authority (SACA).
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: Key-value pairs that will be attached to the new private CA. You can associate up to 50 tags with a private CA. For information using tags with IAM to manage permissions, see [Controlling Access Using IAM Tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html) .
-        :param pulumi.Input[_builtins.str] usage_mode: Usage mode of the ceritificate authority.
+        :param pulumi.Input[_builtins.str] usage_mode: Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
         """
         pulumi.set(__self__, "key_algorithm", key_algorithm)
         pulumi.set(__self__, "signing_algorithm", signing_algorithm)
@@ -55,6 +57,8 @@ class CertificateAuthorityArgs:
             pulumi.set(__self__, "key_storage_security_standard", key_storage_security_standard)
         if revocation_configuration is not None:
             pulumi.set(__self__, "revocation_configuration", revocation_configuration)
+        if service_affiliation is not None:
+            pulumi.set(__self__, "service_affiliation", service_affiliation)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if usage_mode is not None:
@@ -145,6 +149,18 @@ class CertificateAuthorityArgs:
         pulumi.set(self, "revocation_configuration", value)
 
     @_builtins.property
+    @pulumi.getter(name="serviceAffiliation")
+    def service_affiliation(self) -> pulumi.Input[Optional['CertificateAuthorityServiceAffiliationArgs']]:
+        """
+        The service affiliation of a service-affiliated certificate authority (SACA).
+        """
+        return pulumi.get(self, "service_affiliation")
+
+    @service_affiliation.setter
+    def service_affiliation(self, value: pulumi.Input[Optional['CertificateAuthorityServiceAffiliationArgs']]):
+        pulumi.set(self, "service_affiliation", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]:
         """
@@ -160,7 +176,7 @@ class CertificateAuthorityArgs:
     @pulumi.getter(name="usageMode")
     def usage_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Usage mode of the ceritificate authority.
+        Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
         """
         return pulumi.get(self, "usage_mode")
 
@@ -179,6 +195,7 @@ class CertificateAuthority(pulumi.CustomResource):
                  key_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
                  key_storage_security_standard: pulumi.Input[Optional[_builtins.str]] = None,
                  revocation_configuration: pulumi.Input[Optional[Union['CertificateAuthorityRevocationConfigurationArgs', 'CertificateAuthorityRevocationConfigurationArgsDict', 'outputs.CertificateAuthorityRevocationConfiguration']]] = None,
+                 service_affiliation: pulumi.Input[Optional[Union['CertificateAuthorityServiceAffiliationArgs', 'CertificateAuthorityServiceAffiliationArgsDict', 'outputs.CertificateAuthorityServiceAffiliation']]] = None,
                  signing_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
                  subject: pulumi.Input[Optional[Union['CertificateAuthoritySubjectArgs', 'CertificateAuthoritySubjectArgsDict', 'outputs.CertificateAuthoritySubject']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
@@ -374,11 +391,12 @@ class CertificateAuthority(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] key_algorithm: Public key algorithm and size, in bits, of the key pair that your CA creates when it issues a certificate.
         :param pulumi.Input[_builtins.str] key_storage_security_standard: KeyStorageSecurityStadard defines a cryptographic key management compliance standard used for handling CA keys.
         :param pulumi.Input[Union['CertificateAuthorityRevocationConfigurationArgs', 'CertificateAuthorityRevocationConfigurationArgsDict', 'outputs.CertificateAuthorityRevocationConfiguration']] revocation_configuration: Certificate revocation information used by the CreateCertificateAuthority and UpdateCertificateAuthority actions.
+        :param pulumi.Input[Union['CertificateAuthorityServiceAffiliationArgs', 'CertificateAuthorityServiceAffiliationArgsDict', 'outputs.CertificateAuthorityServiceAffiliation']] service_affiliation: The service affiliation of a service-affiliated certificate authority (SACA).
         :param pulumi.Input[_builtins.str] signing_algorithm: Algorithm your CA uses to sign certificate requests.
         :param pulumi.Input[Union['CertificateAuthoritySubjectArgs', 'CertificateAuthoritySubjectArgsDict', 'outputs.CertificateAuthoritySubject']] subject: Structure that contains X.500 distinguished name information for your CA.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: Key-value pairs that will be attached to the new private CA. You can associate up to 50 tags with a private CA. For information using tags with IAM to manage permissions, see [Controlling Access Using IAM Tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html) .
         :param pulumi.Input[_builtins.str] type: The type of the certificate authority.
-        :param pulumi.Input[_builtins.str] usage_mode: Usage mode of the ceritificate authority.
+        :param pulumi.Input[_builtins.str] usage_mode: Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
         """
         ...
     @overload
@@ -588,6 +606,7 @@ class CertificateAuthority(pulumi.CustomResource):
                  key_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
                  key_storage_security_standard: pulumi.Input[Optional[_builtins.str]] = None,
                  revocation_configuration: pulumi.Input[Optional[Union['CertificateAuthorityRevocationConfigurationArgs', 'CertificateAuthorityRevocationConfigurationArgsDict', 'outputs.CertificateAuthorityRevocationConfiguration']]] = None,
+                 service_affiliation: pulumi.Input[Optional[Union['CertificateAuthorityServiceAffiliationArgs', 'CertificateAuthorityServiceAffiliationArgsDict', 'outputs.CertificateAuthorityServiceAffiliation']]] = None,
                  signing_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
                  subject: pulumi.Input[Optional[Union['CertificateAuthoritySubjectArgs', 'CertificateAuthoritySubjectArgsDict', 'outputs.CertificateAuthoritySubject']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
@@ -608,6 +627,7 @@ class CertificateAuthority(pulumi.CustomResource):
             __props__.__dict__["key_algorithm"] = key_algorithm
             __props__.__dict__["key_storage_security_standard"] = key_storage_security_standard
             __props__.__dict__["revocation_configuration"] = revocation_configuration
+            __props__.__dict__["service_affiliation"] = service_affiliation
             if signing_algorithm is None and not opts.urn:
                 raise TypeError("Missing required property 'signing_algorithm'")
             __props__.__dict__["signing_algorithm"] = signing_algorithm
@@ -621,7 +641,7 @@ class CertificateAuthority(pulumi.CustomResource):
             __props__.__dict__["usage_mode"] = usage_mode
             __props__.__dict__["arn"] = None
             __props__.__dict__["certificate_signing_request"] = None
-        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["csrExtensions", "keyAlgorithm", "keyStorageSecurityStandard", "signingAlgorithm", "subject", "type", "usageMode"])
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["csrExtensions", "keyAlgorithm", "keyStorageSecurityStandard", "serviceAffiliation", "signingAlgorithm", "subject", "type", "usageMode"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(CertificateAuthority, __self__).__init__(
             'aws-native:acmpca:CertificateAuthority',
@@ -651,6 +671,7 @@ class CertificateAuthority(pulumi.CustomResource):
         __props__.__dict__["key_algorithm"] = None
         __props__.__dict__["key_storage_security_standard"] = None
         __props__.__dict__["revocation_configuration"] = None
+        __props__.__dict__["service_affiliation"] = None
         __props__.__dict__["signing_algorithm"] = None
         __props__.__dict__["subject"] = None
         __props__.__dict__["tags"] = None
@@ -713,6 +734,14 @@ class CertificateAuthority(pulumi.CustomResource):
         return pulumi.get(self, "revocation_configuration")
 
     @_builtins.property
+    @pulumi.getter(name="serviceAffiliation")
+    def service_affiliation(self) -> pulumi.Output[Optional['outputs.CertificateAuthorityServiceAffiliation']]:
+        """
+        The service affiliation of a service-affiliated certificate authority (SACA).
+        """
+        return pulumi.get(self, "service_affiliation")
+
+    @_builtins.property
     @pulumi.getter(name="signingAlgorithm")
     def signing_algorithm(self) -> pulumi.Output[_builtins.str]:
         """
@@ -748,7 +777,7 @@ class CertificateAuthority(pulumi.CustomResource):
     @pulumi.getter(name="usageMode")
     def usage_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Usage mode of the ceritificate authority.
+        Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
         """
         return pulumi.get(self, "usage_mode")
 

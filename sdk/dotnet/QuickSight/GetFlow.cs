@@ -69,6 +69,10 @@ namespace Pulumi.AwsNative.QuickSight
         public readonly string? Name;
         public readonly Pulumi.AwsNative.QuickSight.FlowPublishState? PublishState;
         public readonly ImmutableArray<Outputs.FlowStepAliasMapping> StepAliases;
+        /// <summary>
+        /// A list of key-value pairs to associate with the flow resource.
+        /// </summary>
+        public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
 
         [OutputConstructor]
         private GetFlowResult(
@@ -88,7 +92,9 @@ namespace Pulumi.AwsNative.QuickSight
 
             Pulumi.AwsNative.QuickSight.FlowPublishState? publishState,
 
-            ImmutableArray<Outputs.FlowStepAliasMapping> stepAliases)
+            ImmutableArray<Outputs.FlowStepAliasMapping> stepAliases,
+
+            ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags)
         {
             Arn = arn;
             CreatedTime = createdTime;
@@ -99,6 +105,7 @@ namespace Pulumi.AwsNative.QuickSight
             Name = name;
             PublishState = publishState;
             StepAliases = stepAliases;
+            Tags = tags;
         }
     }
 }

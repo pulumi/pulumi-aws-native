@@ -97,6 +97,7 @@ import * as autoscalingplans from "./autoscalingplans";
 import * as awsexternalanthropic from "./awsexternalanthropic";
 import * as b2bi from "./b2bi";
 import * as backup from "./backup";
+import * as backupexternal from "./backupexternal";
 import * as backupgateway from "./backupgateway";
 import * as batch from "./batch";
 import * as bcm from "./bcm";
@@ -398,6 +399,7 @@ export {
     awsexternalanthropic,
     b2bi,
     backup,
+    backupexternal,
     backupgateway,
     batch,
     bcm,

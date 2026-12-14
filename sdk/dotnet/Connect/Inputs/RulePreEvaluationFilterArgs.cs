@@ -10,34 +10,39 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Connect.Inputs
 {
 
+    /// <summary>
+    /// A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
+    /// </summary>
     public sealed class RulePreEvaluationFilterArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The key of the filter.
+        /// The key of the attribute to filter on. For tag filters, this is the tag key.
         /// </summary>
         [Input("filterKey", required: true)]
         public Input<string> FilterKey { get; set; } = null!;
 
         /// <summary>
-        /// The type of the filter.
+        /// The type of filter to apply. Valid values: ``TAG``.
         /// </summary>
         [Input("filterType", required: true)]
         public Input<Pulumi.AwsNative.Connect.RulePreEvaluationFilterFilterType> FilterType { get; set; } = null!;
 
         /// <summary>
-        /// The value of the filter.
+        /// The value to match against. For tag filters, this is the tag value.
         /// </summary>
         [Input("filterValue", required: true)]
         public Input<string> FilterValue { get; set; } = null!;
 
         /// <summary>
-        /// The comparison operator for the filter.
+        /// The comparison operator for the filter condition. Valid values: ``EQUALS``.
         /// </summary>
         [Input("operator", required: true)]
         public Input<Pulumi.AwsNative.Connect.RulePreEvaluationFilterOperator> Operator { get; set; } = null!;
 
         /// <summary>
-        /// The type of resource the filter applies to.
+        /// The type of resource to filter on. Valid values:
+        ///   +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+        ///   +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
         /// </summary>
         [Input("resourceType", required: true)]
         public Input<Pulumi.AwsNative.Connect.RulePreEvaluationFilterResourceType> ResourceType { get; set; } = null!;

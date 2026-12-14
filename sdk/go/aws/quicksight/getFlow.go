@@ -7,6 +7,7 @@ import (
 	"context"
 	"reflect"
 
+	"github.com/pulumi/pulumi-aws-native/sdk/go/aws"
 	"github.com/pulumi/pulumi-aws-native/sdk/go/aws/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -37,6 +38,8 @@ type LookupFlowResult struct {
 	Name            *string                `pulumi:"name"`
 	PublishState    *FlowPublishState      `pulumi:"publishState"`
 	StepAliases     []FlowStepAliasMapping `pulumi:"stepAliases"`
+	// A list of key-value pairs to associate with the flow resource.
+	Tags []aws.Tag `pulumi:"tags"`
 }
 
 func LookupFlowOutput(ctx *pulumi.Context, args LookupFlowOutputArgs, opts ...pulumi.InvokeOption) LookupFlowResultOutput {
@@ -101,6 +104,11 @@ func (o LookupFlowResultOutput) PublishState() FlowPublishStatePtrOutput {
 
 func (o LookupFlowResultOutput) StepAliases() FlowStepAliasMappingArrayOutput {
 	return o.ApplyT(func(v LookupFlowResult) []FlowStepAliasMapping { return v.StepAliases }).(FlowStepAliasMappingArrayOutput)
+}
+
+// A list of key-value pairs to associate with the flow resource.
+func (o LookupFlowResultOutput) Tags() aws.TagArrayOutput {
+	return o.ApplyT(func(v LookupFlowResult) []aws.Tag { return v.Tags }).(aws.TagArrayOutput)
 }
 
 func init() {

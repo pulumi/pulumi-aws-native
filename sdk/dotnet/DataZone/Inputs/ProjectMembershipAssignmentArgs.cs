@@ -21,6 +21,9 @@ namespace Pulumi.AwsNative.DataZone.Inputs
         [Input("member", required: true)]
         public Input<Inputs.ProjectMemberArgs> Member { get; set; } = null!;
 
+        [Input("userCreatedDesignationId")]
+        public Input<string>? UserCreatedDesignationId { get; set; }
+
         public ProjectMembershipAssignmentArgs()
         {
         }

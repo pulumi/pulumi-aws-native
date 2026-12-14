@@ -39,6 +39,37 @@ namespace Pulumi.AwsNative.Drs
     }
 
     /// <summary>
+    /// Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+    /// </summary>
+    [EnumType]
+    public readonly struct LaunchConfigurationTemplateRecoveryMode : IEquatable<LaunchConfigurationTemplateRecoveryMode>
+    {
+        private readonly string _value;
+
+        private LaunchConfigurationTemplateRecoveryMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static LaunchConfigurationTemplateRecoveryMode Fast { get; } = new LaunchConfigurationTemplateRecoveryMode("FAST");
+        public static LaunchConfigurationTemplateRecoveryMode Optimal { get; } = new LaunchConfigurationTemplateRecoveryMode("OPTIMAL");
+
+        public static bool operator ==(LaunchConfigurationTemplateRecoveryMode left, LaunchConfigurationTemplateRecoveryMode right) => left.Equals(right);
+        public static bool operator !=(LaunchConfigurationTemplateRecoveryMode left, LaunchConfigurationTemplateRecoveryMode right) => !left.Equals(right);
+
+        public static explicit operator string(LaunchConfigurationTemplateRecoveryMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is LaunchConfigurationTemplateRecoveryMode other && Equals(other);
+        public bool Equals(LaunchConfigurationTemplateRecoveryMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// Target instance type right-sizing method.
     /// </summary>
     [EnumType]

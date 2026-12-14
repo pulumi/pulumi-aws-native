@@ -169,6 +169,10 @@ AWS::Backup::ReportPlan
 AWS::Backup::RestoreTestingPlan
 AWS::Backup::RestoreTestingSelection
 AWS::Backup::TieringConfiguration
+AWS::BackupExternal::Appliance
+AWS::BackupExternal::ApplianceNode
+AWS::BackupExternal::ResourceProvider
+AWS::BackupExternal::ResourceTarget
 AWS::BackupGateway::Hypervisor
 AWS::Batch::ComputeEnvironment
 AWS::Batch::ConsumableResource
@@ -258,6 +262,7 @@ AWS::Chatbot::MicrosoftTeamsChannelConfiguration
 AWS::Chatbot::SlackChannelConfiguration
 AWS::Chime::MediaInsightsPipelineConfiguration
 AWS::Chime::MediaPipelineKinesisVideoStreamPool
+AWS::Chime::SipMediaApplication
 AWS::CleanRooms::AnalysisTemplate
 AWS::CleanRooms::Collaboration
 AWS::CleanRooms::ConfiguredTable
@@ -289,6 +294,7 @@ AWS::CloudFormation::ResourceVersion
 AWS::CloudFormation::Stack
 AWS::CloudFormation::StackSet
 AWS::CloudFormation::TypeActivation
+AWS::CloudFormation::TypePolicy
 AWS::CloudFront::CachePolicy
 AWS::CloudFront::CloudFrontOriginAccessIdentity
 AWS::CloudFront::ConnectionFunction
@@ -475,6 +481,7 @@ AWS::DRS::RecoveryPlan
 AWS::DRS::ReplicationConfigurationTemplate
 AWS::DRS::SourceNetwork
 AWS::DSQL::Cluster
+AWS::DSQL::Stream
 AWS::DataBrew::Dataset
 AWS::DataBrew::Job
 AWS::DataBrew::Project
@@ -1037,6 +1044,7 @@ AWS::Lambda::CodeSigningConfig
 AWS::Lambda::EventInvokeConfig
 AWS::Lambda::EventSourceMapping
 AWS::Lambda::Function
+AWS::Lambda::Layer
 AWS::Lambda::LayerVersion
 AWS::Lambda::LayerVersionPermission
 AWS::Lambda::MicrovmImage
@@ -1241,6 +1249,8 @@ AWS::NimbleStudio::LaunchProfile
 AWS::NimbleStudio::StreamingImage
 AWS::NimbleStudio::Studio
 AWS::NimbleStudio::StudioComponent
+AWS::ODB::AutonomousDatabase
+AWS::ODB::AutonomousDatabaseBackup
 AWS::ODB::CloudAutonomousVmCluster
 AWS::ODB::CloudExadataInfrastructure
 AWS::ODB::CloudVmCluster
@@ -1250,6 +1260,7 @@ AWS::OSIS::Pipeline
 AWS::OSIS::PipelineEndpoint
 AWS::Oam::Link
 AWS::Oam::Sink
+AWS::ObservabilityAdmin::Connector
 AWS::ObservabilityAdmin::DatasetIntegration
 AWS::ObservabilityAdmin::OrganizationCentralizationRule
 AWS::ObservabilityAdmin::OrganizationTelemetryRule

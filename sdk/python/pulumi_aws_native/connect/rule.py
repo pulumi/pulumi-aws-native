@@ -42,6 +42,7 @@ class RuleArgs:
                 *Allowed values*: ``DRAFT`` | ``PUBLISHED``
         :param pulumi.Input['RuleTriggerEventSourceArgs'] trigger_event_source: The event source to trigger the rule.
         :param pulumi.Input[_builtins.str] name: The name of the rule.
+        :param pulumi.Input['RulePreEvaluationFiltersArgs'] pre_evaluation_filters: The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.
         """
         pulumi.set(__self__, "actions", actions)
@@ -132,6 +133,9 @@ class RuleArgs:
     @_builtins.property
     @pulumi.getter(name="preEvaluationFilters")
     def pre_evaluation_filters(self) -> pulumi.Input[Optional['RulePreEvaluationFiltersArgs']]:
+        """
+        The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+        """
         return pulumi.get(self, "pre_evaluation_filters")
 
     @pre_evaluation_filters.setter
@@ -175,6 +179,7 @@ class Rule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] function: The conditions of the rule.
         :param pulumi.Input[_builtins.str] instance_arn: The Amazon Resource Name (ARN) of the instance.
         :param pulumi.Input[_builtins.str] name: The name of the rule.
+        :param pulumi.Input[Union['RulePreEvaluationFiltersArgs', 'RulePreEvaluationFiltersArgsDict', 'outputs.RulePreEvaluationFilters']] pre_evaluation_filters: The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
         :param pulumi.Input['RulePublishStatus'] publish_status: The publish status of the rule.
                 *Allowed values*: ``DRAFT`` | ``PUBLISHED``
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.
@@ -318,6 +323,9 @@ class Rule(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="preEvaluationFilters")
     def pre_evaluation_filters(self) -> pulumi.Output[Optional['outputs.RulePreEvaluationFilters']]:
+        """
+        The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+        """
         return pulumi.get(self, "pre_evaluation_filters")
 
     @_builtins.property

@@ -28,6 +28,7 @@ __all__ = [
     'MediaInsightsPipelineConfigurationRealTimeAlertRule',
     'MediaInsightsPipelineConfigurationS3RecordingSinkConfiguration',
     'MediaInsightsPipelineConfigurationSentimentConfiguration',
+    'SipMediaApplicationEndpoint',
     'StreamConfigurationProperties',
 ]
 
@@ -983,6 +984,41 @@ class MediaInsightsPipelineConfigurationSentimentConfiguration(dict):
         The analysis interval in seconds.
         """
         return pulumi.get(self, "time_period")
+
+
+@pulumi.output_type
+class SipMediaApplicationEndpoint(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lambdaArn":
+            suggest = "lambda_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SipMediaApplicationEndpoint. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SipMediaApplicationEndpoint.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SipMediaApplicationEndpoint.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 lambda_arn: _builtins.str):
+        """
+        :param _builtins.str lambda_arn: Valid Amazon Resource Name (ARN) of the Lambda function.
+        """
+        pulumi.set(__self__, "lambda_arn", lambda_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="lambdaArn")
+    def lambda_arn(self) -> _builtins.str:
+        """
+        Valid Amazon Resource Name (ARN) of the Lambda function.
+        """
+        return pulumi.get(self, "lambda_arn")
 
 
 @pulumi.output_type

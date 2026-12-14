@@ -12,18 +12,11 @@ namespace Pulumi.AwsNative.SecurityHub.Inputs
 
     public sealed class ConnectorGcpProviderConfigurationArgs : global::Pulumi.ResourceArgs
     {
-        /// <summary>
-        /// The ARN of the AWS Config connector used for the GCP integration
-        /// </summary>
         [Input("awsConfigConnectorArn", required: true)]
         public Input<string> AwsConfigConnectorArn { get; set; } = null!;
 
         [Input("gcpRegions", required: true)]
         private InputList<string>? _gcpRegions;
-
-        /// <summary>
-        /// The list of GCP regions to include in the connector scope
-        /// </summary>
         public InputList<string> GcpRegions
         {
             get => _gcpRegions ?? (_gcpRegions = new InputList<string>());

@@ -27,11 +27,13 @@ class FirewallArgs:
                  firewall_policy_arn: pulumi.Input[_builtins.str],
                  availability_zone_change_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  availability_zone_mappings: pulumi.Input[Optional[Sequence[pulumi.Input['FirewallAvailabilityZoneMappingArgs']]]] = None,
+                 delete_associated_nat_gateways: pulumi.Input[Optional[_builtins.bool]] = None,
                  delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled_analysis_types: pulumi.Input[Optional[Sequence[pulumi.Input['FirewallEnabledAnalysisType']]]] = None,
                  firewall_name: pulumi.Input[Optional[_builtins.str]] = None,
                  firewall_policy_change_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 nat_gateway_create_mappings: pulumi.Input[Optional[Sequence[pulumi.Input['FirewallNatGatewayCreateMappingArgs']]]] = None,
                  nat_gateway_mappings: pulumi.Input[Optional[Sequence[pulumi.Input['FirewallNatGatewayMappingArgs']]]] = None,
                  no_source_preservation: pulumi.Input[Optional[_builtins.bool]] = None,
                  proxy_settings: pulumi.Input[Optional['FirewallProxySettingsArgs']] = None,
@@ -39,6 +41,7 @@ class FirewallArgs:
                  subnet_mappings: pulumi.Input[Optional[Sequence[pulumi.Input['FirewallSubnetMappingArgs']]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
                  transit_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 transparent_filtering_nat_scope: pulumi.Input[Optional['FirewallTransparentFilteringNatScope']] = None,
                  vpc_endpoint: pulumi.Input[Optional['FirewallVpcEndpointArgs']] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -49,13 +52,15 @@ class FirewallArgs:
                The relationship of firewall to firewall policy is many to one. Each firewall requires one firewall policy association, and you can use the same firewall policy for multiple firewalls.
         :param pulumi.Input[_builtins.bool] availability_zone_change_protection: A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `TRUE` , you must first disable this protection before adding or removing Availability Zones.
         :param pulumi.Input[Sequence[pulumi.Input['FirewallAvailabilityZoneMappingArgs']]] availability_zone_mappings: The Availability Zones where the firewall endpoints are created for a transit gateway-attached firewall. Each mapping specifies an Availability Zone where the firewall processes traffic.
+        :param pulumi.Input[_builtins.bool] delete_associated_nat_gateways: Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only.
         :param pulumi.Input[_builtins.bool] delete_protection: A flag indicating whether it is possible to delete the firewall. A setting of `TRUE` indicates that the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. When you create a firewall, the operation initializes this flag to `TRUE` .
         :param pulumi.Input[_builtins.str] description: A description of the firewall.
         :param pulumi.Input[Sequence[pulumi.Input['FirewallEnabledAnalysisType']]] enabled_analysis_types: The types of analysis to enable for the firewall. Can be TLS_SNI, HTTP_HOST, or both.
         :param pulumi.Input[_builtins.str] firewall_name: The descriptive name of the firewall. You can't change the name of a firewall after you create it.
         :param pulumi.Input[_builtins.bool] firewall_policy_change_protection: A setting indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. When you create a firewall, the operation initializes this setting to `TRUE` .
-        :param pulumi.Input[Sequence[pulumi.Input['FirewallNatGatewayMappingArgs']]] nat_gateway_mappings: The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true.
-        :param pulumi.Input[_builtins.bool] no_source_preservation: Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
+        :param pulumi.Input[Sequence[pulumi.Input['FirewallNatGatewayCreateMappingArgs']]] nat_gateway_create_mappings: NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it.
+        :param pulumi.Input[Sequence[pulumi.Input['FirewallNatGatewayMappingArgs']]] nat_gateway_mappings: Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
+        :param pulumi.Input[_builtins.bool] no_source_preservation: Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall.
         :param pulumi.Input[_builtins.bool] subnet_change_protection: A setting indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. When you create a firewall, the operation initializes this setting to `TRUE` .
         :param pulumi.Input[Sequence[pulumi.Input['FirewallSubnetMappingArgs']]] subnet_mappings: The primary public subnets that Network Firewall is using for the firewall. Network Firewall creates a firewall endpoint in each subnet. Create a subnet mapping for each Availability Zone where you want to use the firewall.
                
@@ -66,6 +71,7 @@ class FirewallArgs:
                
                For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html) .
         :param pulumi.Input[_builtins.str] transit_gateway_id: The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
+        :param pulumi.Input['FirewallTransparentFilteringNatScope'] transparent_filtering_nat_scope: For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
         :param pulumi.Input[_builtins.str] vpc_id: The unique identifier of the VPC where the firewall is in use. You can't change the VPC of a firewall after you create the firewall.
         """
         pulumi.set(__self__, "firewall_policy_arn", firewall_policy_arn)
@@ -73,6 +79,8 @@ class FirewallArgs:
             pulumi.set(__self__, "availability_zone_change_protection", availability_zone_change_protection)
         if availability_zone_mappings is not None:
             pulumi.set(__self__, "availability_zone_mappings", availability_zone_mappings)
+        if delete_associated_nat_gateways is not None:
+            pulumi.set(__self__, "delete_associated_nat_gateways", delete_associated_nat_gateways)
         if delete_protection is not None:
             pulumi.set(__self__, "delete_protection", delete_protection)
         if description is not None:
@@ -83,6 +91,8 @@ class FirewallArgs:
             pulumi.set(__self__, "firewall_name", firewall_name)
         if firewall_policy_change_protection is not None:
             pulumi.set(__self__, "firewall_policy_change_protection", firewall_policy_change_protection)
+        if nat_gateway_create_mappings is not None:
+            pulumi.set(__self__, "nat_gateway_create_mappings", nat_gateway_create_mappings)
         if nat_gateway_mappings is not None:
             pulumi.set(__self__, "nat_gateway_mappings", nat_gateway_mappings)
         if no_source_preservation is not None:
@@ -97,6 +107,8 @@ class FirewallArgs:
             pulumi.set(__self__, "tags", tags)
         if transit_gateway_id is not None:
             pulumi.set(__self__, "transit_gateway_id", transit_gateway_id)
+        if transparent_filtering_nat_scope is not None:
+            pulumi.set(__self__, "transparent_filtering_nat_scope", transparent_filtering_nat_scope)
         if vpc_endpoint is not None:
             pulumi.set(__self__, "vpc_endpoint", vpc_endpoint)
         if vpc_id is not None:
@@ -139,6 +151,18 @@ class FirewallArgs:
     @availability_zone_mappings.setter
     def availability_zone_mappings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['FirewallAvailabilityZoneMappingArgs']]]]):
         pulumi.set(self, "availability_zone_mappings", value)
+
+    @_builtins.property
+    @pulumi.getter(name="deleteAssociatedNatGateways")
+    def delete_associated_nat_gateways(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only.
+        """
+        return pulumi.get(self, "delete_associated_nat_gateways")
+
+    @delete_associated_nat_gateways.setter
+    def delete_associated_nat_gateways(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "delete_associated_nat_gateways", value)
 
     @_builtins.property
     @pulumi.getter(name="deleteProtection")
@@ -201,10 +225,22 @@ class FirewallArgs:
         pulumi.set(self, "firewall_policy_change_protection", value)
 
     @_builtins.property
+    @pulumi.getter(name="natGatewayCreateMappings")
+    def nat_gateway_create_mappings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['FirewallNatGatewayCreateMappingArgs']]]]:
+        """
+        NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it.
+        """
+        return pulumi.get(self, "nat_gateway_create_mappings")
+
+    @nat_gateway_create_mappings.setter
+    def nat_gateway_create_mappings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['FirewallNatGatewayCreateMappingArgs']]]]):
+        pulumi.set(self, "nat_gateway_create_mappings", value)
+
+    @_builtins.property
     @pulumi.getter(name="natGatewayMappings")
     def nat_gateway_mappings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['FirewallNatGatewayMappingArgs']]]]:
         """
-        The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true.
+        Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
         """
         return pulumi.get(self, "nat_gateway_mappings")
 
@@ -216,7 +252,7 @@ class FirewallArgs:
     @pulumi.getter(name="noSourcePreservation")
     def no_source_preservation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
+        Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall.
         """
         return pulumi.get(self, "no_source_preservation")
 
@@ -288,6 +324,18 @@ class FirewallArgs:
         pulumi.set(self, "transit_gateway_id", value)
 
     @_builtins.property
+    @pulumi.getter(name="transparentFilteringNatScope")
+    def transparent_filtering_nat_scope(self) -> pulumi.Input[Optional['FirewallTransparentFilteringNatScope']]:
+        """
+        For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
+        """
+        return pulumi.get(self, "transparent_filtering_nat_scope")
+
+    @transparent_filtering_nat_scope.setter
+    def transparent_filtering_nat_scope(self, value: pulumi.Input[Optional['FirewallTransparentFilteringNatScope']]):
+        pulumi.set(self, "transparent_filtering_nat_scope", value)
+
+    @_builtins.property
     @pulumi.getter(name="vpcEndpoint")
     def vpc_endpoint(self) -> pulumi.Input[Optional['FirewallVpcEndpointArgs']]:
         return pulumi.get(self, "vpc_endpoint")
@@ -317,12 +365,14 @@ class Firewall(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  availability_zone_change_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  availability_zone_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FirewallAvailabilityZoneMappingArgs', 'FirewallAvailabilityZoneMappingArgsDict', 'outputs.FirewallAvailabilityZoneMapping']]]]] = None,
+                 delete_associated_nat_gateways: pulumi.Input[Optional[_builtins.bool]] = None,
                  delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled_analysis_types: pulumi.Input[Optional[Sequence[pulumi.Input['FirewallEnabledAnalysisType']]]] = None,
                  firewall_name: pulumi.Input[Optional[_builtins.str]] = None,
                  firewall_policy_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  firewall_policy_change_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 nat_gateway_create_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FirewallNatGatewayCreateMappingArgs', 'FirewallNatGatewayCreateMappingArgsDict', 'outputs.FirewallNatGatewayCreateMapping']]]]] = None,
                  nat_gateway_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FirewallNatGatewayMappingArgs', 'FirewallNatGatewayMappingArgsDict', 'outputs.FirewallNatGatewayMapping']]]]] = None,
                  no_source_preservation: pulumi.Input[Optional[_builtins.bool]] = None,
                  proxy_settings: pulumi.Input[Optional[Union['FirewallProxySettingsArgs', 'FirewallProxySettingsArgsDict', 'outputs.FirewallProxySettings']]] = None,
@@ -330,6 +380,7 @@ class Firewall(pulumi.CustomResource):
                  subnet_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FirewallSubnetMappingArgs', 'FirewallSubnetMappingArgsDict', 'outputs.FirewallSubnetMapping']]]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  transit_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 transparent_filtering_nat_scope: pulumi.Input[Optional['FirewallTransparentFilteringNatScope']] = None,
                  vpc_endpoint: pulumi.Input[Optional[Union['FirewallVpcEndpointArgs', 'FirewallVpcEndpointArgsDict', 'outputs.FirewallVpcEndpoint']]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -340,6 +391,7 @@ class Firewall(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] availability_zone_change_protection: A setting indicating whether the firewall is protected against changes to its Availability Zone configuration. When set to `TRUE` , you must first disable this protection before adding or removing Availability Zones.
         :param pulumi.Input[Sequence[pulumi.Input[Union['FirewallAvailabilityZoneMappingArgs', 'FirewallAvailabilityZoneMappingArgsDict', 'outputs.FirewallAvailabilityZoneMapping']]]] availability_zone_mappings: The Availability Zones where the firewall endpoints are created for a transit gateway-attached firewall. Each mapping specifies an Availability Zone where the firewall processes traffic.
+        :param pulumi.Input[_builtins.bool] delete_associated_nat_gateways: Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only.
         :param pulumi.Input[_builtins.bool] delete_protection: A flag indicating whether it is possible to delete the firewall. A setting of `TRUE` indicates that the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. When you create a firewall, the operation initializes this flag to `TRUE` .
         :param pulumi.Input[_builtins.str] description: A description of the firewall.
         :param pulumi.Input[Sequence[pulumi.Input['FirewallEnabledAnalysisType']]] enabled_analysis_types: The types of analysis to enable for the firewall. Can be TLS_SNI, HTTP_HOST, or both.
@@ -348,8 +400,9 @@ class Firewall(pulumi.CustomResource):
                
                The relationship of firewall to firewall policy is many to one. Each firewall requires one firewall policy association, and you can use the same firewall policy for multiple firewalls.
         :param pulumi.Input[_builtins.bool] firewall_policy_change_protection: A setting indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. When you create a firewall, the operation initializes this setting to `TRUE` .
-        :param pulumi.Input[Sequence[pulumi.Input[Union['FirewallNatGatewayMappingArgs', 'FirewallNatGatewayMappingArgsDict', 'outputs.FirewallNatGatewayMapping']]]] nat_gateway_mappings: The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true.
-        :param pulumi.Input[_builtins.bool] no_source_preservation: Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['FirewallNatGatewayCreateMappingArgs', 'FirewallNatGatewayCreateMappingArgsDict', 'outputs.FirewallNatGatewayCreateMapping']]]] nat_gateway_create_mappings: NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['FirewallNatGatewayMappingArgs', 'FirewallNatGatewayMappingArgsDict', 'outputs.FirewallNatGatewayMapping']]]] nat_gateway_mappings: Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
+        :param pulumi.Input[_builtins.bool] no_source_preservation: Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall.
         :param pulumi.Input[_builtins.bool] subnet_change_protection: A setting indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. When you create a firewall, the operation initializes this setting to `TRUE` .
         :param pulumi.Input[Sequence[pulumi.Input[Union['FirewallSubnetMappingArgs', 'FirewallSubnetMappingArgsDict', 'outputs.FirewallSubnetMapping']]]] subnet_mappings: The primary public subnets that Network Firewall is using for the firewall. Network Firewall creates a firewall endpoint in each subnet. Create a subnet mapping for each Availability Zone where you want to use the firewall.
                
@@ -360,6 +413,7 @@ class Firewall(pulumi.CustomResource):
                
                For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html) .
         :param pulumi.Input[_builtins.str] transit_gateway_id: The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
+        :param pulumi.Input['FirewallTransparentFilteringNatScope'] transparent_filtering_nat_scope: For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
         :param pulumi.Input[_builtins.str] vpc_id: The unique identifier of the VPC where the firewall is in use. You can't change the VPC of a firewall after you create the firewall.
         """
         ...
@@ -388,12 +442,14 @@ class Firewall(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  availability_zone_change_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  availability_zone_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FirewallAvailabilityZoneMappingArgs', 'FirewallAvailabilityZoneMappingArgsDict', 'outputs.FirewallAvailabilityZoneMapping']]]]] = None,
+                 delete_associated_nat_gateways: pulumi.Input[Optional[_builtins.bool]] = None,
                  delete_protection: pulumi.Input[Optional[_builtins.bool]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled_analysis_types: pulumi.Input[Optional[Sequence[pulumi.Input['FirewallEnabledAnalysisType']]]] = None,
                  firewall_name: pulumi.Input[Optional[_builtins.str]] = None,
                  firewall_policy_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  firewall_policy_change_protection: pulumi.Input[Optional[_builtins.bool]] = None,
+                 nat_gateway_create_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FirewallNatGatewayCreateMappingArgs', 'FirewallNatGatewayCreateMappingArgsDict', 'outputs.FirewallNatGatewayCreateMapping']]]]] = None,
                  nat_gateway_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FirewallNatGatewayMappingArgs', 'FirewallNatGatewayMappingArgsDict', 'outputs.FirewallNatGatewayMapping']]]]] = None,
                  no_source_preservation: pulumi.Input[Optional[_builtins.bool]] = None,
                  proxy_settings: pulumi.Input[Optional[Union['FirewallProxySettingsArgs', 'FirewallProxySettingsArgsDict', 'outputs.FirewallProxySettings']]] = None,
@@ -401,6 +457,7 @@ class Firewall(pulumi.CustomResource):
                  subnet_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['FirewallSubnetMappingArgs', 'FirewallSubnetMappingArgsDict', 'outputs.FirewallSubnetMapping']]]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  transit_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 transparent_filtering_nat_scope: pulumi.Input[Optional['FirewallTransparentFilteringNatScope']] = None,
                  vpc_endpoint: pulumi.Input[Optional[Union['FirewallVpcEndpointArgs', 'FirewallVpcEndpointArgsDict', 'outputs.FirewallVpcEndpoint']]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -414,6 +471,7 @@ class Firewall(pulumi.CustomResource):
 
             __props__.__dict__["availability_zone_change_protection"] = availability_zone_change_protection
             __props__.__dict__["availability_zone_mappings"] = availability_zone_mappings
+            __props__.__dict__["delete_associated_nat_gateways"] = delete_associated_nat_gateways
             __props__.__dict__["delete_protection"] = delete_protection
             __props__.__dict__["description"] = description
             __props__.__dict__["enabled_analysis_types"] = enabled_analysis_types
@@ -422,6 +480,7 @@ class Firewall(pulumi.CustomResource):
                 raise TypeError("Missing required property 'firewall_policy_arn'")
             __props__.__dict__["firewall_policy_arn"] = firewall_policy_arn
             __props__.__dict__["firewall_policy_change_protection"] = firewall_policy_change_protection
+            __props__.__dict__["nat_gateway_create_mappings"] = nat_gateway_create_mappings
             __props__.__dict__["nat_gateway_mappings"] = nat_gateway_mappings
             __props__.__dict__["no_source_preservation"] = no_source_preservation
             __props__.__dict__["proxy_settings"] = proxy_settings
@@ -429,6 +488,7 @@ class Firewall(pulumi.CustomResource):
             __props__.__dict__["subnet_mappings"] = subnet_mappings
             __props__.__dict__["tags"] = tags
             __props__.__dict__["transit_gateway_id"] = transit_gateway_id
+            __props__.__dict__["transparent_filtering_nat_scope"] = transparent_filtering_nat_scope
             __props__.__dict__["vpc_endpoint"] = vpc_endpoint
             __props__.__dict__["vpc_id"] = vpc_id
             __props__.__dict__["endpoint_ids"] = None
@@ -436,7 +496,7 @@ class Firewall(pulumi.CustomResource):
             __props__.__dict__["firewall_id"] = None
             __props__.__dict__["number_of_associations"] = None
             __props__.__dict__["transit_gateway_attachment_id"] = None
-        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["firewallName", "natGatewayMappings[*]", "noSourcePreservation", "vpcEndpoint", "vpcId"])
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["firewallName", "noSourcePreservation", "transparentFilteringNatScope", "vpcId"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(Firewall, __self__).__init__(
             'aws-native:networkfirewall:Firewall',
@@ -462,6 +522,7 @@ class Firewall(pulumi.CustomResource):
 
         __props__.__dict__["availability_zone_change_protection"] = None
         __props__.__dict__["availability_zone_mappings"] = None
+        __props__.__dict__["delete_associated_nat_gateways"] = None
         __props__.__dict__["delete_protection"] = None
         __props__.__dict__["description"] = None
         __props__.__dict__["enabled_analysis_types"] = None
@@ -471,6 +532,7 @@ class Firewall(pulumi.CustomResource):
         __props__.__dict__["firewall_name"] = None
         __props__.__dict__["firewall_policy_arn"] = None
         __props__.__dict__["firewall_policy_change_protection"] = None
+        __props__.__dict__["nat_gateway_create_mappings"] = None
         __props__.__dict__["nat_gateway_mappings"] = None
         __props__.__dict__["no_source_preservation"] = None
         __props__.__dict__["number_of_associations"] = None
@@ -480,6 +542,7 @@ class Firewall(pulumi.CustomResource):
         __props__.__dict__["tags"] = None
         __props__.__dict__["transit_gateway_attachment_id"] = None
         __props__.__dict__["transit_gateway_id"] = None
+        __props__.__dict__["transparent_filtering_nat_scope"] = None
         __props__.__dict__["vpc_endpoint"] = None
         __props__.__dict__["vpc_id"] = None
         return Firewall(resource_name, opts=opts, __props__=__props__)
@@ -505,6 +568,14 @@ class Firewall(pulumi.CustomResource):
         The Availability Zones where the firewall endpoints are created for a transit gateway-attached firewall. Each mapping specifies an Availability Zone where the firewall processes traffic.
         """
         return pulumi.get(self, "availability_zone_mappings")
+
+    @_builtins.property
+    @pulumi.getter(name="deleteAssociatedNatGateways")
+    def delete_associated_nat_gateways(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only.
+        """
+        return pulumi.get(self, "delete_associated_nat_gateways")
 
     @_builtins.property
     @pulumi.getter(name="deleteProtection")
@@ -581,10 +652,18 @@ class Firewall(pulumi.CustomResource):
         return pulumi.get(self, "firewall_policy_change_protection")
 
     @_builtins.property
+    @pulumi.getter(name="natGatewayCreateMappings")
+    def nat_gateway_create_mappings(self) -> pulumi.Output[Optional[Sequence['outputs.FirewallNatGatewayCreateMapping']]]:
+        """
+        NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it.
+        """
+        return pulumi.get(self, "nat_gateway_create_mappings")
+
+    @_builtins.property
     @pulumi.getter(name="natGatewayMappings")
     def nat_gateway_mappings(self) -> pulumi.Output[Optional[Sequence['outputs.FirewallNatGatewayMapping']]]:
         """
-        The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true.
+        Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
         """
         return pulumi.get(self, "nat_gateway_mappings")
 
@@ -592,7 +671,7 @@ class Firewall(pulumi.CustomResource):
     @pulumi.getter(name="noSourcePreservation")
     def no_source_preservation(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
+        Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall.
         """
         return pulumi.get(self, "no_source_preservation")
 
@@ -654,6 +733,14 @@ class Firewall(pulumi.CustomResource):
         The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
         """
         return pulumi.get(self, "transit_gateway_id")
+
+    @_builtins.property
+    @pulumi.getter(name="transparentFilteringNatScope")
+    def transparent_filtering_nat_scope(self) -> pulumi.Output[Optional['FirewallTransparentFilteringNatScope']]:
+        """
+        For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
+        """
+        return pulumi.get(self, "transparent_filtering_nat_scope")
 
     @_builtins.property
     @pulumi.getter(name="vpcEndpoint")

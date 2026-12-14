@@ -100,6 +100,10 @@ namespace Pulumi.AwsNative.Dsql
         /// </summary>
         public readonly string? PolicyVersion;
         /// <summary>
+        /// The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+        /// </summary>
+        public readonly int? RecoveryPeriodInDays;
+        /// <summary>
         /// The Amazon Resource Name (ARN) for the cluster.
         /// </summary>
         public readonly string? ResourceArn;
@@ -140,6 +144,8 @@ namespace Pulumi.AwsNative.Dsql
 
             string? policyVersion,
 
+            int? recoveryPeriodInDays,
+
             string? resourceArn,
 
             string? status,
@@ -159,6 +165,7 @@ namespace Pulumi.AwsNative.Dsql
             MultiRegionProperties = multiRegionProperties;
             PolicyDocument = policyDocument;
             PolicyVersion = policyVersion;
+            RecoveryPeriodInDays = recoveryPeriodInDays;
             ResourceArn = resourceArn;
             Status = status;
             Tags = tags;

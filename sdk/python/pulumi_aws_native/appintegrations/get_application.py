@@ -88,7 +88,7 @@ class GetApplicationResult:
     @pulumi.getter(name="applicationConfig")
     def application_config(self) -> Optional['outputs.ApplicationConfig']:
         """
-        The application configuration. Cannot be used when IsService is true.
+        The configuration settings for the application. Can't be used when IsService is true.
         """
         return pulumi.get(self, "application_config")
 
@@ -96,7 +96,7 @@ class GetApplicationResult:
     @pulumi.getter(name="applicationSourceConfig")
     def application_source_config(self) -> Optional['outputs.ApplicationSourceConfigProperties']:
         """
-        Application source config
+        The configuration for where the application should be loaded from.
         """
         return pulumi.get(self, "application_source_config")
 
@@ -104,7 +104,7 @@ class GetApplicationResult:
     @pulumi.getter(name="applicationType")
     def application_type(self) -> Optional['ApplicationType']:
         """
-        The type of application
+        The type of application.
         """
         return pulumi.get(self, "application_type")
 
@@ -112,7 +112,7 @@ class GetApplicationResult:
     @pulumi.getter(name="authConfig")
     def auth_config(self) -> Optional['outputs.ApplicationAuthConfig']:
         """
-        The authentication configuration. Required when ApplicationType is A2A_SERVER.
+        The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
         """
         return pulumi.get(self, "auth_config")
 
@@ -120,7 +120,7 @@ class GetApplicationResult:
     @pulumi.getter
     def description(self) -> Optional[_builtins.str]:
         """
-        The application description.
+        The description of the application.
         """
         return pulumi.get(self, "description")
 
@@ -128,7 +128,7 @@ class GetApplicationResult:
     @pulumi.getter
     def id(self) -> Optional[_builtins.str]:
         """
-        The id of the application.
+        A unique identifier for the application.
         """
         return pulumi.get(self, "id")
 
@@ -136,7 +136,7 @@ class GetApplicationResult:
     @pulumi.getter(name="iframeConfig")
     def iframe_config(self) -> Optional['outputs.ApplicationIframeConfig']:
         """
-        The iframe configuration
+        The iframe configuration for the application.
         """
         return pulumi.get(self, "iframe_config")
 
@@ -144,7 +144,7 @@ class GetApplicationResult:
     @pulumi.getter(name="initializationTimeout")
     def initialization_timeout(self) -> Optional[_builtins.int]:
         """
-        The initialization timeout in milliseconds. Required when IsService is true.
+        The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
         """
         return pulumi.get(self, "initialization_timeout")
 
@@ -152,7 +152,7 @@ class GetApplicationResult:
     @pulumi.getter(name="isService")
     def is_service(self) -> Optional[_builtins.bool]:
         """
-        Indicates if the application is a service
+        Indicates whether the application is a service.
         """
         return pulumi.get(self, "is_service")
 
@@ -168,7 +168,7 @@ class GetApplicationResult:
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> Optional[_builtins.str]:
         """
-        The time when the application was last modified.
+        The last modified time of the application.
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -200,7 +200,7 @@ class GetApplicationResult:
     @pulumi.getter
     def tags(self) -> Optional[Sequence['_root_outputs.Tag']]:
         """
-        The tags (keys and values) associated with the application.
+        The tags used to organize, track, or control access for this resource.
         """
         return pulumi.get(self, "tags")
 
@@ -232,7 +232,7 @@ class AwaitableGetApplicationResult(GetApplicationResult):
 def get_application(application_arn: Optional[_builtins.str] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetApplicationResult:
     """
-    Resource Type definition for AWS:AppIntegrations::Application
+    Resource Type definition for AWS::AppIntegrations::Application
 
     :param _builtins.str application_arn: The Amazon Resource Name (ARN) of the application.
     """
@@ -261,7 +261,7 @@ def get_application(application_arn: Optional[_builtins.str] = None,
 def get_application_output(application_arn: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetApplicationResult]:
     """
-    Resource Type definition for AWS:AppIntegrations::Application
+    Resource Type definition for AWS::AppIntegrations::Application
 
     :param _builtins.str application_arn: The Amazon Resource Name (ARN) of the application.
     """

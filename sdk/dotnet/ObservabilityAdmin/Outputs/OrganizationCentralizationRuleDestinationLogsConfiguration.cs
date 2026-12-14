@@ -17,6 +17,10 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Outputs
         /// Configuration defining the backup region and an optional KMS key for the backup destination.
         /// </summary>
         public readonly Outputs.OrganizationCentralizationRuleLogsBackupConfiguration? BackupConfiguration;
+        /// <summary>
+        /// Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+        /// </summary>
+        public readonly Pulumi.AwsNative.ObservabilityAdmin.OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection? LogGroupDeletionProtection;
         public readonly Outputs.OrganizationCentralizationRuleLogGroupNameConfiguration? LogGroupNameConfiguration;
         /// <summary>
         /// The encryption configuration for centralization destination log groups.
@@ -28,6 +32,8 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Outputs
         private OrganizationCentralizationRuleDestinationLogsConfiguration(
             Outputs.OrganizationCentralizationRuleLogsBackupConfiguration? backupConfiguration,
 
+            Pulumi.AwsNative.ObservabilityAdmin.OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection? logGroupDeletionProtection,
+
             Outputs.OrganizationCentralizationRuleLogGroupNameConfiguration? logGroupNameConfiguration,
 
             Outputs.OrganizationCentralizationRuleLogsEncryptionConfiguration? logsEncryptionConfiguration,
@@ -35,6 +41,7 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Outputs
             Outputs.OrganizationCentralizationRuleTagPropagationConfiguration? tagPropagationConfiguration)
         {
             BackupConfiguration = backupConfiguration;
+            LogGroupDeletionProtection = logGroupDeletionProtection;
             LogGroupNameConfiguration = logGroupNameConfiguration;
             LogsEncryptionConfiguration = logsEncryptionConfiguration;
             TagPropagationConfiguration = tagPropagationConfiguration;

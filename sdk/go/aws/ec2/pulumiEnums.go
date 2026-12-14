@@ -19114,6 +19114,172 @@ func (in *vpcBlockPublicAccessOptionsInternetGatewayBlockModePtr) ToVpcBlockPubl
 	return pulumi.ToOutputWithContext(ctx, in).(VpcBlockPublicAccessOptionsInternetGatewayBlockModePtrOutput)
 }
 
+// Used to enable or disable API Gateway V2 exclusion
+type VpcEncryptionControlApiGatewayV2ExclusionInput string
+
+const (
+	VpcEncryptionControlApiGatewayV2ExclusionInputEnable  = VpcEncryptionControlApiGatewayV2ExclusionInput("enable")
+	VpcEncryptionControlApiGatewayV2ExclusionInputDisable = VpcEncryptionControlApiGatewayV2ExclusionInput("disable")
+)
+
+func (VpcEncryptionControlApiGatewayV2ExclusionInput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcEncryptionControlApiGatewayV2ExclusionInput)(nil)).Elem()
+}
+
+func (e VpcEncryptionControlApiGatewayV2ExclusionInput) ToVpcEncryptionControlApiGatewayV2ExclusionInputOutput() VpcEncryptionControlApiGatewayV2ExclusionInputOutput {
+	return pulumi.ToOutput(e).(VpcEncryptionControlApiGatewayV2ExclusionInputOutput)
+}
+
+func (e VpcEncryptionControlApiGatewayV2ExclusionInput) ToVpcEncryptionControlApiGatewayV2ExclusionInputOutputWithContext(ctx context.Context) VpcEncryptionControlApiGatewayV2ExclusionInputOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(VpcEncryptionControlApiGatewayV2ExclusionInputOutput)
+}
+
+func (e VpcEncryptionControlApiGatewayV2ExclusionInput) ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput() VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput {
+	return e.ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutputWithContext(context.Background())
+}
+
+func (e VpcEncryptionControlApiGatewayV2ExclusionInput) ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutputWithContext(ctx context.Context) VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput {
+	return VpcEncryptionControlApiGatewayV2ExclusionInput(e).ToVpcEncryptionControlApiGatewayV2ExclusionInputOutputWithContext(ctx).ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutputWithContext(ctx)
+}
+
+func (e VpcEncryptionControlApiGatewayV2ExclusionInput) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VpcEncryptionControlApiGatewayV2ExclusionInput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VpcEncryptionControlApiGatewayV2ExclusionInput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e VpcEncryptionControlApiGatewayV2ExclusionInput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type VpcEncryptionControlApiGatewayV2ExclusionInputOutput struct{ *pulumi.OutputState }
+
+func (VpcEncryptionControlApiGatewayV2ExclusionInputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcEncryptionControlApiGatewayV2ExclusionInput)(nil)).Elem()
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputOutput) ToVpcEncryptionControlApiGatewayV2ExclusionInputOutput() VpcEncryptionControlApiGatewayV2ExclusionInputOutput {
+	return o
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputOutput) ToVpcEncryptionControlApiGatewayV2ExclusionInputOutputWithContext(ctx context.Context) VpcEncryptionControlApiGatewayV2ExclusionInputOutput {
+	return o
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputOutput) ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput() VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput {
+	return o.ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutputWithContext(context.Background())
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputOutput) ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutputWithContext(ctx context.Context) VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcEncryptionControlApiGatewayV2ExclusionInput) *VpcEncryptionControlApiGatewayV2ExclusionInput {
+		return &v
+	}).(VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput)
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VpcEncryptionControlApiGatewayV2ExclusionInput) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VpcEncryptionControlApiGatewayV2ExclusionInput) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcEncryptionControlApiGatewayV2ExclusionInput)(nil)).Elem()
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput) ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput() VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput {
+	return o
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput) ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutputWithContext(ctx context.Context) VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput {
+	return o
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput) Elem() VpcEncryptionControlApiGatewayV2ExclusionInputOutput {
+	return o.ApplyT(func(v *VpcEncryptionControlApiGatewayV2ExclusionInput) VpcEncryptionControlApiGatewayV2ExclusionInput {
+		if v != nil {
+			return *v
+		}
+		var ret VpcEncryptionControlApiGatewayV2ExclusionInput
+		return ret
+	}).(VpcEncryptionControlApiGatewayV2ExclusionInputOutput)
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *VpcEncryptionControlApiGatewayV2ExclusionInput) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// VpcEncryptionControlApiGatewayV2ExclusionInputInput is an input type that accepts values of the VpcEncryptionControlApiGatewayV2ExclusionInput enum
+// A concrete instance of `VpcEncryptionControlApiGatewayV2ExclusionInputInput` can be one of the following:
+//
+//	VpcEncryptionControlApiGatewayV2ExclusionInputEnable
+//	VpcEncryptionControlApiGatewayV2ExclusionInputDisable
+type VpcEncryptionControlApiGatewayV2ExclusionInputInput interface {
+	pulumi.Input
+
+	ToVpcEncryptionControlApiGatewayV2ExclusionInputOutput() VpcEncryptionControlApiGatewayV2ExclusionInputOutput
+	ToVpcEncryptionControlApiGatewayV2ExclusionInputOutputWithContext(context.Context) VpcEncryptionControlApiGatewayV2ExclusionInputOutput
+}
+
+var vpcEncryptionControlApiGatewayV2ExclusionInputPtrType = reflect.TypeOf((**VpcEncryptionControlApiGatewayV2ExclusionInput)(nil)).Elem()
+
+type VpcEncryptionControlApiGatewayV2ExclusionInputPtrInput interface {
+	pulumi.Input
+
+	ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput() VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput
+	ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutputWithContext(context.Context) VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput
+}
+
+type vpcEncryptionControlApiGatewayV2ExclusionInputPtr string
+
+func VpcEncryptionControlApiGatewayV2ExclusionInputPtr(v string) VpcEncryptionControlApiGatewayV2ExclusionInputPtrInput {
+	return (*vpcEncryptionControlApiGatewayV2ExclusionInputPtr)(&v)
+}
+
+func (*vpcEncryptionControlApiGatewayV2ExclusionInputPtr) ElementType() reflect.Type {
+	return vpcEncryptionControlApiGatewayV2ExclusionInputPtrType
+}
+
+func (in *vpcEncryptionControlApiGatewayV2ExclusionInputPtr) ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput() VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput {
+	return pulumi.ToOutput(in).(VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput)
+}
+
+func (in *vpcEncryptionControlApiGatewayV2ExclusionInputPtr) ToVpcEncryptionControlApiGatewayV2ExclusionInputPtrOutputWithContext(ctx context.Context) VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput)
+}
+
 type VpcEncryptionControlEgressOnlyInternetGatewayExclusion string
 
 const (
@@ -19774,6 +19940,172 @@ func (in *vpcEncryptionControlElasticFileSystemExclusionInputEnumPtr) ToVpcEncry
 
 func (in *vpcEncryptionControlElasticFileSystemExclusionInputEnumPtr) ToVpcEncryptionControlElasticFileSystemExclusionInputEnumPtrOutputWithContext(ctx context.Context) VpcEncryptionControlElasticFileSystemExclusionInputEnumPtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(VpcEncryptionControlElasticFileSystemExclusionInputEnumPtrOutput)
+}
+
+// Used to enable or disable Global Accelerator exclusion
+type VpcEncryptionControlGlobalAcceleratorExclusionInput string
+
+const (
+	VpcEncryptionControlGlobalAcceleratorExclusionInputEnable  = VpcEncryptionControlGlobalAcceleratorExclusionInput("enable")
+	VpcEncryptionControlGlobalAcceleratorExclusionInputDisable = VpcEncryptionControlGlobalAcceleratorExclusionInput("disable")
+)
+
+func (VpcEncryptionControlGlobalAcceleratorExclusionInput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcEncryptionControlGlobalAcceleratorExclusionInput)(nil)).Elem()
+}
+
+func (e VpcEncryptionControlGlobalAcceleratorExclusionInput) ToVpcEncryptionControlGlobalAcceleratorExclusionInputOutput() VpcEncryptionControlGlobalAcceleratorExclusionInputOutput {
+	return pulumi.ToOutput(e).(VpcEncryptionControlGlobalAcceleratorExclusionInputOutput)
+}
+
+func (e VpcEncryptionControlGlobalAcceleratorExclusionInput) ToVpcEncryptionControlGlobalAcceleratorExclusionInputOutputWithContext(ctx context.Context) VpcEncryptionControlGlobalAcceleratorExclusionInputOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(VpcEncryptionControlGlobalAcceleratorExclusionInputOutput)
+}
+
+func (e VpcEncryptionControlGlobalAcceleratorExclusionInput) ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput() VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput {
+	return e.ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutputWithContext(context.Background())
+}
+
+func (e VpcEncryptionControlGlobalAcceleratorExclusionInput) ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutputWithContext(ctx context.Context) VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput {
+	return VpcEncryptionControlGlobalAcceleratorExclusionInput(e).ToVpcEncryptionControlGlobalAcceleratorExclusionInputOutputWithContext(ctx).ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutputWithContext(ctx)
+}
+
+func (e VpcEncryptionControlGlobalAcceleratorExclusionInput) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VpcEncryptionControlGlobalAcceleratorExclusionInput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VpcEncryptionControlGlobalAcceleratorExclusionInput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e VpcEncryptionControlGlobalAcceleratorExclusionInput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type VpcEncryptionControlGlobalAcceleratorExclusionInputOutput struct{ *pulumi.OutputState }
+
+func (VpcEncryptionControlGlobalAcceleratorExclusionInputOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VpcEncryptionControlGlobalAcceleratorExclusionInput)(nil)).Elem()
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputOutput) ToVpcEncryptionControlGlobalAcceleratorExclusionInputOutput() VpcEncryptionControlGlobalAcceleratorExclusionInputOutput {
+	return o
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputOutput) ToVpcEncryptionControlGlobalAcceleratorExclusionInputOutputWithContext(ctx context.Context) VpcEncryptionControlGlobalAcceleratorExclusionInputOutput {
+	return o
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputOutput) ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput() VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput {
+	return o.ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutputWithContext(context.Background())
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputOutput) ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutputWithContext(ctx context.Context) VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VpcEncryptionControlGlobalAcceleratorExclusionInput) *VpcEncryptionControlGlobalAcceleratorExclusionInput {
+		return &v
+	}).(VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput)
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VpcEncryptionControlGlobalAcceleratorExclusionInput) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VpcEncryptionControlGlobalAcceleratorExclusionInput) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput struct{ *pulumi.OutputState }
+
+func (VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VpcEncryptionControlGlobalAcceleratorExclusionInput)(nil)).Elem()
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput) ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput() VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput {
+	return o
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput) ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutputWithContext(ctx context.Context) VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput {
+	return o
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput) Elem() VpcEncryptionControlGlobalAcceleratorExclusionInputOutput {
+	return o.ApplyT(func(v *VpcEncryptionControlGlobalAcceleratorExclusionInput) VpcEncryptionControlGlobalAcceleratorExclusionInput {
+		if v != nil {
+			return *v
+		}
+		var ret VpcEncryptionControlGlobalAcceleratorExclusionInput
+		return ret
+	}).(VpcEncryptionControlGlobalAcceleratorExclusionInputOutput)
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *VpcEncryptionControlGlobalAcceleratorExclusionInput) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// VpcEncryptionControlGlobalAcceleratorExclusionInputInput is an input type that accepts values of the VpcEncryptionControlGlobalAcceleratorExclusionInput enum
+// A concrete instance of `VpcEncryptionControlGlobalAcceleratorExclusionInputInput` can be one of the following:
+//
+//	VpcEncryptionControlGlobalAcceleratorExclusionInputEnable
+//	VpcEncryptionControlGlobalAcceleratorExclusionInputDisable
+type VpcEncryptionControlGlobalAcceleratorExclusionInputInput interface {
+	pulumi.Input
+
+	ToVpcEncryptionControlGlobalAcceleratorExclusionInputOutput() VpcEncryptionControlGlobalAcceleratorExclusionInputOutput
+	ToVpcEncryptionControlGlobalAcceleratorExclusionInputOutputWithContext(context.Context) VpcEncryptionControlGlobalAcceleratorExclusionInputOutput
+}
+
+var vpcEncryptionControlGlobalAcceleratorExclusionInputPtrType = reflect.TypeOf((**VpcEncryptionControlGlobalAcceleratorExclusionInput)(nil)).Elem()
+
+type VpcEncryptionControlGlobalAcceleratorExclusionInputPtrInput interface {
+	pulumi.Input
+
+	ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput() VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput
+	ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutputWithContext(context.Context) VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput
+}
+
+type vpcEncryptionControlGlobalAcceleratorExclusionInputPtr string
+
+func VpcEncryptionControlGlobalAcceleratorExclusionInputPtr(v string) VpcEncryptionControlGlobalAcceleratorExclusionInputPtrInput {
+	return (*vpcEncryptionControlGlobalAcceleratorExclusionInputPtr)(&v)
+}
+
+func (*vpcEncryptionControlGlobalAcceleratorExclusionInputPtr) ElementType() reflect.Type {
+	return vpcEncryptionControlGlobalAcceleratorExclusionInputPtrType
+}
+
+func (in *vpcEncryptionControlGlobalAcceleratorExclusionInputPtr) ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput() VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput {
+	return pulumi.ToOutput(in).(VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput)
+}
+
+func (in *vpcEncryptionControlGlobalAcceleratorExclusionInputPtr) ToVpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutputWithContext(ctx context.Context) VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput)
 }
 
 type VpcEncryptionControlInternetGatewayExclusion string
@@ -22918,6 +23250,7 @@ func (o VpcEndpointServiceIpAddressTypeArrayOutput) Index(i pulumi.IntInput) Vpc
 
 // The type of endpoint.
 //
+//	For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
 //	Default: Gateway
 type VpcEndpointType string
 
@@ -25417,6 +25750,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcBlockPublicAccessExclusionInternetGatewayExclusionModePtrInput)(nil)).Elem(), VpcBlockPublicAccessExclusionInternetGatewayExclusionMode("allow-bidirectional"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcBlockPublicAccessOptionsInternetGatewayBlockModeInput)(nil)).Elem(), VpcBlockPublicAccessOptionsInternetGatewayBlockMode("block-bidirectional"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcBlockPublicAccessOptionsInternetGatewayBlockModePtrInput)(nil)).Elem(), VpcBlockPublicAccessOptionsInternetGatewayBlockMode("block-bidirectional"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlApiGatewayV2ExclusionInputInput)(nil)).Elem(), VpcEncryptionControlApiGatewayV2ExclusionInput("enable"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlApiGatewayV2ExclusionInputPtrInput)(nil)).Elem(), VpcEncryptionControlApiGatewayV2ExclusionInput("enable"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlEgressOnlyInternetGatewayExclusionInput)(nil)).Elem(), VpcEncryptionControlEgressOnlyInternetGatewayExclusion("enable"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlEgressOnlyInternetGatewayExclusionPtrInput)(nil)).Elem(), VpcEncryptionControlEgressOnlyInternetGatewayExclusion("enable"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlEgressOnlyInternetGatewayExclusionInputEnumInput)(nil)).Elem(), VpcEncryptionControlEgressOnlyInternetGatewayExclusionInputEnum("enable"))
@@ -25425,6 +25760,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlElasticFileSystemExclusionPtrInput)(nil)).Elem(), VpcEncryptionControlElasticFileSystemExclusion("enable"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlElasticFileSystemExclusionInputEnumInput)(nil)).Elem(), VpcEncryptionControlElasticFileSystemExclusionInputEnum("enable"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlElasticFileSystemExclusionInputEnumPtrInput)(nil)).Elem(), VpcEncryptionControlElasticFileSystemExclusionInputEnum("enable"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlGlobalAcceleratorExclusionInputInput)(nil)).Elem(), VpcEncryptionControlGlobalAcceleratorExclusionInput("enable"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlGlobalAcceleratorExclusionInputPtrInput)(nil)).Elem(), VpcEncryptionControlGlobalAcceleratorExclusionInput("enable"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlInternetGatewayExclusionInput)(nil)).Elem(), VpcEncryptionControlInternetGatewayExclusion("enable"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlInternetGatewayExclusionPtrInput)(nil)).Elem(), VpcEncryptionControlInternetGatewayExclusion("enable"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlInternetGatewayExclusionInputEnumInput)(nil)).Elem(), VpcEncryptionControlInternetGatewayExclusionInputEnum("enable"))
@@ -25736,6 +26073,8 @@ func init() {
 	pulumi.RegisterOutputType(VpcBlockPublicAccessExclusionInternetGatewayExclusionModePtrOutput{})
 	pulumi.RegisterOutputType(VpcBlockPublicAccessOptionsInternetGatewayBlockModeOutput{})
 	pulumi.RegisterOutputType(VpcBlockPublicAccessOptionsInternetGatewayBlockModePtrOutput{})
+	pulumi.RegisterOutputType(VpcEncryptionControlApiGatewayV2ExclusionInputOutput{})
+	pulumi.RegisterOutputType(VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput{})
 	pulumi.RegisterOutputType(VpcEncryptionControlEgressOnlyInternetGatewayExclusionOutput{})
 	pulumi.RegisterOutputType(VpcEncryptionControlEgressOnlyInternetGatewayExclusionPtrOutput{})
 	pulumi.RegisterOutputType(VpcEncryptionControlEgressOnlyInternetGatewayExclusionInputEnumOutput{})
@@ -25744,6 +26083,8 @@ func init() {
 	pulumi.RegisterOutputType(VpcEncryptionControlElasticFileSystemExclusionPtrOutput{})
 	pulumi.RegisterOutputType(VpcEncryptionControlElasticFileSystemExclusionInputEnumOutput{})
 	pulumi.RegisterOutputType(VpcEncryptionControlElasticFileSystemExclusionInputEnumPtrOutput{})
+	pulumi.RegisterOutputType(VpcEncryptionControlGlobalAcceleratorExclusionInputOutput{})
+	pulumi.RegisterOutputType(VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput{})
 	pulumi.RegisterOutputType(VpcEncryptionControlInternetGatewayExclusionOutput{})
 	pulumi.RegisterOutputType(VpcEncryptionControlInternetGatewayExclusionPtrOutput{})
 	pulumi.RegisterOutputType(VpcEncryptionControlInternetGatewayExclusionInputEnumOutput{})

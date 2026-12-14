@@ -51,7 +51,13 @@ class EventBusState(_builtins.str, Enum):
 @pulumi.type_token("aws-native:eventsv2:EventSourceLogConfigurationIncludePayload")
 class EventSourceLogConfigurationIncludePayload(_builtins.str, Enum):
     """
-    Whether the event payload is included in emitted log records: FULL includes it in every emitted record, and ON_ERROR_ONLY includes it only in error records. The default is ON_ERROR_ONLY.
+    Specifies whether the webhook request payload is included in emitted log records.
+
+    Valid values:
+    - FULL - The payload is included in every emitted record.
+    - ON_ERROR_ONLY - The payload is included only in error records.
+
+    If you do not specify a value, EventBridge uses ON_ERROR_ONLY.
     """
     FULL = "FULL"
     ON_ERROR_ONLY = "ON_ERROR_ONLY"
@@ -60,7 +66,14 @@ class EventSourceLogConfigurationIncludePayload(_builtins.str, Enum):
 @pulumi.type_token("aws-native:eventsv2:EventSourceLogConfigurationLevel")
 class EventSourceLogConfigurationLevel(_builtins.str, Enum):
     """
-    The minimum log level: OFF (no logging), ERROR, or INFO. Records below this level are not emitted. The default is OFF.
+    The minimum level of the log records EventBridge emits.
+
+    Valid values:
+    - OFF - No log records are emitted.
+    - ERROR - Only error records are emitted.
+    - INFO - Error and informational records are emitted.
+
+    If you do not specify a level, EventBridge uses OFF.
     """
     OFF = "OFF"
     ERROR = "ERROR"

@@ -28,6 +28,24 @@ namespace Pulumi.AwsNative.Iam
         public Output<ImmutableArray<string>> ClientIdList { get; private set; } = null!;
 
         /// <summary>
+        /// The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+        /// </summary>
+        [Output("contextProvider")]
+        public Output<Outputs.OidcProviderContextProvider?> ContextProvider { get; private set; } = null!;
+
+        /// <summary>
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+        /// </summary>
+        [Output("identityCenterInstanceArn")]
+        public Output<string?> IdentityCenterInstanceArn { get; private set; } = null!;
+
+        /// <summary>
+        /// The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance.
+        /// </summary>
+        [Output("identityStoreArn")]
+        public Output<string> IdentityStoreArn { get; private set; } = null!;
+
+        /// <summary>
         /// A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide* .
         /// </summary>
         [Output("tags")]
@@ -107,6 +125,18 @@ namespace Pulumi.AwsNative.Iam
             get => _clientIdList ?? (_clientIdList = new InputList<string>());
             set => _clientIdList = value;
         }
+
+        /// <summary>
+        /// The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+        /// </summary>
+        [Input("contextProvider")]
+        public Input<Inputs.OidcProviderContextProviderArgs>? ContextProvider { get; set; }
+
+        /// <summary>
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+        /// </summary>
+        [Input("identityCenterInstanceArn")]
+        public Input<string>? IdentityCenterInstanceArn { get; set; }
 
         [Input("tags")]
         private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;

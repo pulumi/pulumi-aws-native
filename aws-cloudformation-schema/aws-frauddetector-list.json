@@ -111,7 +111,8 @@
     "taggable" : true,
     "tagOnCreate" : true,
     "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
-    "tagProperty" : "/properties/Tags"
+    "cloudFormationSystemTags" : true,
+    "tagProperty" : "/properties/Tags",
+    "permissions" : [ "frauddetector:ListTagsForResource", "frauddetector:TagResource", "frauddetector:UntagResource" ]
   }
 }

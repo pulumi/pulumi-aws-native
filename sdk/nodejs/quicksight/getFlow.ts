@@ -34,6 +34,10 @@ export interface GetFlowResult {
     readonly name?: string;
     readonly publishState?: enums.quicksight.FlowPublishState;
     readonly stepAliases?: outputs.quicksight.FlowStepAliasMapping[];
+    /**
+     * A list of key-value pairs to associate with the flow resource.
+     */
+    readonly tags?: outputs.Tag[];
 }
 /**
  * Definition of AWS::QuickSight::Flow Resource Type

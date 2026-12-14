@@ -53,6 +53,8 @@ class AlarmArgs:
         """
         The set of arguments for constructing a Alarm resource.
 
+        :param pulumi.Input['AlarmActionConfigurationArgs'] action_configuration: Settings that change the content of the notifications and events that the alarm sends when its state changes.
+                These settings apply to the alarm's actions, whichever state triggers them.
         :param pulumi.Input[_builtins.bool] actions_enabled: Indicates whether actions should be executed during any changes to the alarm state. The default is TRUE.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alarm_actions: The list of actions to execute when this alarm transitions into an ALARM state from any other state. Specify each action as an Amazon Resource Name (ARN). For more information about creating alarms and the actions that you can specify, see [PutMetricAlarm](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html) in the *API Reference*.
         :param pulumi.Input[_builtins.str] alarm_description: The description of the alarm.
@@ -153,6 +155,10 @@ class AlarmArgs:
     @_builtins.property
     @pulumi.getter(name="actionConfiguration")
     def action_configuration(self) -> pulumi.Input[Optional['AlarmActionConfigurationArgs']]:
+        """
+        Settings that change the content of the notifications and events that the alarm sends when its state changes.
+         These settings apply to the alarm's actions, whichever state triggers them.
+        """
         return pulumi.get(self, "action_configuration")
 
     @action_configuration.setter
@@ -528,6 +534,8 @@ class Alarm(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Union['AlarmActionConfigurationArgs', 'AlarmActionConfigurationArgsDict', 'outputs.AlarmActionConfiguration']] action_configuration: Settings that change the content of the notifications and events that the alarm sends when its state changes.
+                These settings apply to the alarm's actions, whichever state triggers them.
         :param pulumi.Input[_builtins.bool] actions_enabled: Indicates whether actions should be executed during any changes to the alarm state. The default is TRUE.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] alarm_actions: The list of actions to execute when this alarm transitions into an ALARM state from any other state. Specify each action as an Amazon Resource Name (ARN). For more information about creating alarms and the actions that you can specify, see [PutMetricAlarm](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html) in the *API Reference*.
         :param pulumi.Input[_builtins.str] alarm_description: The description of the alarm.
@@ -723,6 +731,10 @@ class Alarm(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="actionConfiguration")
     def action_configuration(self) -> pulumi.Output[Optional['outputs.AlarmActionConfiguration']]:
+        """
+        Settings that change the content of the notifications and events that the alarm sends when its state changes.
+         These settings apply to the alarm's actions, whichever state triggers them.
+        """
         return pulumi.get(self, "action_configuration")
 
     @_builtins.property

@@ -68,6 +68,10 @@ namespace Pulumi.AwsNative.CloudWatch
         /// </summary>
         public readonly string? AccountId;
         /// <summary>
+        /// Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource ARN and resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this property when you create the resource, the default is true. Removing this property from the template does not change the stored value; to change it, set it to true or false.
+        /// </summary>
+        public readonly bool? EnableTagEnrichment;
+        /// <summary>
         /// Removes metrics from the include set. Absent or empty means nothing is removed. Evaluated after IncludeFilters, so ExcludeFilters always wins.
         /// </summary>
         public readonly ImmutableArray<Outputs.OTelEnrichmentMetricSelector> ExcludeFilters;
@@ -81,6 +85,8 @@ namespace Pulumi.AwsNative.CloudWatch
         private GetOTelEnrichmentResult(
             string? accountId,
 
+            bool? enableTagEnrichment,
+
             ImmutableArray<Outputs.OTelEnrichmentMetricSelector> excludeFilters,
 
             ImmutableArray<Outputs.OTelEnrichmentMetricSelector> includeFilters,
@@ -88,6 +94,7 @@ namespace Pulumi.AwsNative.CloudWatch
             Pulumi.AwsNative.CloudWatch.OTelEnrichmentStatus? status)
         {
             AccountId = accountId;
+            EnableTagEnrichment = enableTagEnrichment;
             ExcludeFilters = excludeFilters;
             IncludeFilters = includeFilters;
             Status = status;

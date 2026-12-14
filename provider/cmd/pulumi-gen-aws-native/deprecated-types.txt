@@ -25,3 +25,13 @@ MongoDB::Atlas::DataLakes
 MongoDB::Atlas::PrivateEndpointADL
 MongoDB::Atlas::ServerlessInstance
 MongoDB::Atlas::ServerlessPrivateEndpoint
+NetApp::FSxN::CifsShare
+NetApp::FSxN::ClusterPeer
+NetApp::FSxN::ExportPolicy
+NetApp::FSxN::IGroup
+NetApp::FSxN::Lun
+NetApp::FSxN::SnapMirror
+NetApp::FSxN::Snapshot
+NetApp::FSxN::SnapshotPolicy
+NetApp::FSxN::SvmPeer
+NetApp::FSxN::Volume

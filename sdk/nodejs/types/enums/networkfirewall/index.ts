@@ -81,6 +81,16 @@ export const FirewallPolicyStreamExceptionPolicy = {
 
 export type FirewallPolicyStreamExceptionPolicy = (typeof FirewallPolicyStreamExceptionPolicy)[keyof typeof FirewallPolicyStreamExceptionPolicy];
 
+export const FirewallTransparentFilteringNatScope = {
+    NatAll: "NAT_ALL",
+    NatNone: "NAT_NONE",
+} as const;
+
+/**
+ * For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
+ */
+export type FirewallTransparentFilteringNatScope = (typeof FirewallTransparentFilteringNatScope)[keyof typeof FirewallTransparentFilteringNatScope];
+
 export const LoggingConfigurationLogDestinationConfigLogDestinationType = {
     S3: "S3",
     CloudWatchLogs: "CloudWatchLogs",
@@ -231,6 +241,17 @@ export const TlsInspectionConfigurationRevokedStatusAction = {
 } as const;
 
 export type TlsInspectionConfigurationRevokedStatusAction = (typeof TlsInspectionConfigurationRevokedStatusAction)[keyof typeof TlsInspectionConfigurationRevokedStatusAction];
+
+export const TlsInspectionConfigurationServerCertificateScopeDeploymentMode = {
+    TransparentFirewallOnly: "TRANSPARENT_FIREWALL_ONLY",
+    ExplicitProxyOnly: "EXPLICIT_PROXY_ONLY",
+    All: "ALL",
+} as const;
+
+/**
+ * Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+ */
+export type TlsInspectionConfigurationServerCertificateScopeDeploymentMode = (typeof TlsInspectionConfigurationServerCertificateScopeDeploymentMode)[keyof typeof TlsInspectionConfigurationServerCertificateScopeDeploymentMode];
 
 export const TlsInspectionConfigurationUnknownStatusAction = {
     Pass: "PASS",

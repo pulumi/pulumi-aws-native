@@ -8,6 +8,126 @@ using Pulumi;
 namespace Pulumi.AwsNative.ObservabilityAdmin
 {
     /// <summary>
+    /// The Event Hubs tier.
+    /// </summary>
+    [EnumType]
+    public readonly struct ConnectorAzureEventHubConfigurationTier : IEquatable<ConnectorAzureEventHubConfigurationTier>
+    {
+        private readonly string _value;
+
+        private ConnectorAzureEventHubConfigurationTier(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ConnectorAzureEventHubConfigurationTier Standard { get; } = new ConnectorAzureEventHubConfigurationTier("Standard");
+        public static ConnectorAzureEventHubConfigurationTier Premium { get; } = new ConnectorAzureEventHubConfigurationTier("Premium");
+
+        public static bool operator ==(ConnectorAzureEventHubConfigurationTier left, ConnectorAzureEventHubConfigurationTier right) => left.Equals(right);
+        public static bool operator !=(ConnectorAzureEventHubConfigurationTier left, ConnectorAzureEventHubConfigurationTier right) => !left.Equals(right);
+
+        public static explicit operator string(ConnectorAzureEventHubConfigurationTier value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ConnectorAzureEventHubConfigurationTier other && Equals(other);
+        public bool Equals(ConnectorAzureEventHubConfigurationTier other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct ConnectorAzureScopeItemTelemetryTypesItem : IEquatable<ConnectorAzureScopeItemTelemetryTypesItem>
+    {
+        private readonly string _value;
+
+        private ConnectorAzureScopeItemTelemetryTypesItem(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ConnectorAzureScopeItemTelemetryTypesItem ResourceLogs { get; } = new ConnectorAzureScopeItemTelemetryTypesItem("ResourceLogs");
+        public static ConnectorAzureScopeItemTelemetryTypesItem Metrics { get; } = new ConnectorAzureScopeItemTelemetryTypesItem("Metrics");
+        public static ConnectorAzureScopeItemTelemetryTypesItem FlowLogs { get; } = new ConnectorAzureScopeItemTelemetryTypesItem("FlowLogs");
+
+        public static bool operator ==(ConnectorAzureScopeItemTelemetryTypesItem left, ConnectorAzureScopeItemTelemetryTypesItem right) => left.Equals(right);
+        public static bool operator !=(ConnectorAzureScopeItemTelemetryTypesItem left, ConnectorAzureScopeItemTelemetryTypesItem right) => !left.Equals(right);
+
+        public static explicit operator string(ConnectorAzureScopeItemTelemetryTypesItem value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ConnectorAzureScopeItemTelemetryTypesItem other && Equals(other);
+        public bool Equals(ConnectorAzureScopeItemTelemetryTypesItem other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The cloud provider of the connector.
+    /// </summary>
+    [EnumType]
+    public readonly struct ConnectorProvider : IEquatable<ConnectorProvider>
+    {
+        private readonly string _value;
+
+        private ConnectorProvider(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ConnectorProvider Azure { get; } = new ConnectorProvider("AZURE");
+
+        public static bool operator ==(ConnectorProvider left, ConnectorProvider right) => left.Equals(right);
+        public static bool operator !=(ConnectorProvider left, ConnectorProvider right) => !left.Equals(right);
+
+        public static explicit operator string(ConnectorProvider value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ConnectorProvider other && Equals(other);
+        public bool Equals(ConnectorProvider other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+    /// </summary>
+    [EnumType]
+    public readonly struct OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection : IEquatable<OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection>
+    {
+        private readonly string _value;
+
+        private OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection Enabled { get; } = new OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection("ENABLED");
+
+        public static bool operator ==(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection left, OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection right) => left.Equals(right);
+        public static bool operator !=(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection left, OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection right) => !left.Equals(right);
+
+        public static explicit operator string(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection other && Equals(other);
+        public bool Equals(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// Conflict resolution strategy for centralization if the encryption strategy is set to CUSTOMER_MANAGED and the destination log group is encrypted with an AWS_OWNED KMS Key. ALLOW lets centralization go through while SKIP prevents centralization into the destination log group.
     /// </summary>
     [EnumType]

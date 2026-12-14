@@ -425,7 +425,7 @@ class CapacityProviderInstanceRequirementsArgsDict(TypedDict):
     """
     allowed_instance_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+    A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
     """
     architectures: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['CapacityProviderArchitecture']]]]]
     """
@@ -433,7 +433,7 @@ class CapacityProviderInstanceRequirementsArgsDict(TypedDict):
     """
     excluded_instance_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+    A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
     """
 
 @pulumi.input_type
@@ -445,9 +445,9 @@ class CapacityProviderInstanceRequirementsArgs:
         """
         Specifications that define the characteristics and constraints for compute instances used by the capacity provider.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_instance_types: A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_instance_types: A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
         :param pulumi.Input[Sequence[pulumi.Input['CapacityProviderArchitecture']]] architectures: A list of supported CPU architectures for compute instances. Valid values include ``x86_64`` and ``arm64``.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_instance_types: A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_instance_types: A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
         """
         if allowed_instance_types is not None:
             pulumi.set(__self__, "allowed_instance_types", allowed_instance_types)
@@ -460,7 +460,7 @@ class CapacityProviderInstanceRequirementsArgs:
     @pulumi.getter(name="allowedInstanceTypes")
     def allowed_instance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+        A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
         """
         return pulumi.get(self, "allowed_instance_types")
 
@@ -484,7 +484,7 @@ class CapacityProviderInstanceRequirementsArgs:
     @pulumi.getter(name="excludedInstanceTypes")
     def excluded_instance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+        A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
         """
         return pulumi.get(self, "excluded_instance_types")
 
@@ -767,7 +767,7 @@ class CapacityProviderTargetTrackingScalingPolicyArgsDict(TypedDict):
     """
     predefined_metric_type: pulumi.Input['CapacityProviderPredefinedMetricType']
     """
-    The predefined metric type to track for scaling decisions.
+    The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances.
     """
     target_value: pulumi.Input[_builtins.float]
     """
@@ -782,7 +782,7 @@ class CapacityProviderTargetTrackingScalingPolicyArgs:
         """
         A scaling policy for the capacity provider that automatically adjusts capacity to maintain a target value for a specific metric.
 
-        :param pulumi.Input['CapacityProviderPredefinedMetricType'] predefined_metric_type: The predefined metric type to track for scaling decisions.
+        :param pulumi.Input['CapacityProviderPredefinedMetricType'] predefined_metric_type: The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances.
         :param pulumi.Input[_builtins.float] target_value: The target value for the metric that the scaling policy attempts to maintain through scaling actions.
         """
         pulumi.set(__self__, "predefined_metric_type", predefined_metric_type)
@@ -792,7 +792,7 @@ class CapacityProviderTargetTrackingScalingPolicyArgs:
     @pulumi.getter(name="predefinedMetricType")
     def predefined_metric_type(self) -> pulumi.Input['CapacityProviderPredefinedMetricType']:
         """
-        The predefined metric type to track for scaling decisions.
+        The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances.
         """
         return pulumi.get(self, "predefined_metric_type")
 
@@ -1848,6 +1848,15 @@ class EventSourceMappingSelfManagedKafkaEventSourceConfigArgsDict(TypedDict):
     The identifier for the Kafka consumer group to join. The consumer group ID must be unique among all your Kafka event sources. After creating a Kafka event source mapping with the consumer group ID specified, you cannot update this value. For more information, see [Customizable consumer group ID](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-process.html#services-smaa-topic-add).
     """
     consumption_mode: NotRequired[pulumi.Input[Optional['EventSourceMappingConsumptionMode']]]
+    """
+    The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+      +  ``Stream`` (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+      +  ``Queue`` – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+
+     If you omit this parameter, Lambda uses ``Stream``.
+     You cannot change ``ConsumptionMode`` after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+     When ``ConsumptionMode`` is ``Queue``, the ``StartingPosition``, ``StartingPositionTimestamp``, and ``MaximumBatchingWindowInSeconds`` parameters are not supported.
+    """
     schema_registry_config: NotRequired[pulumi.Input[Optional['EventSourceMappingSchemaRegistryConfigArgsDict']]]
     """
     Specific configuration settings for a Kafka schema registry.
@@ -1863,6 +1872,13 @@ class EventSourceMappingSelfManagedKafkaEventSourceConfigArgs:
         Specific configuration settings for a self-managed Apache Kafka event source.
 
         :param pulumi.Input[_builtins.str] consumer_group_id: The identifier for the Kafka consumer group to join. The consumer group ID must be unique among all your Kafka event sources. After creating a Kafka event source mapping with the consumer group ID specified, you cannot update this value. For more information, see [Customizable consumer group ID](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-process.html#services-smaa-topic-add).
+        :param pulumi.Input['EventSourceMappingConsumptionMode'] consumption_mode: The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+                 +  ``Stream`` (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+                 +  ``Queue`` – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+               
+                If you omit this parameter, Lambda uses ``Stream``.
+                You cannot change ``ConsumptionMode`` after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+                When ``ConsumptionMode`` is ``Queue``, the ``StartingPosition``, ``StartingPositionTimestamp``, and ``MaximumBatchingWindowInSeconds`` parameters are not supported.
         :param pulumi.Input['EventSourceMappingSchemaRegistryConfigArgs'] schema_registry_config: Specific configuration settings for a Kafka schema registry.
         """
         if consumer_group_id is not None:
@@ -1887,6 +1903,15 @@ class EventSourceMappingSelfManagedKafkaEventSourceConfigArgs:
     @_builtins.property
     @pulumi.getter(name="consumptionMode")
     def consumption_mode(self) -> pulumi.Input[Optional['EventSourceMappingConsumptionMode']]:
+        """
+        The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+          +  ``Stream`` (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+          +  ``Queue`` – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+
+         If you omit this parameter, Lambda uses ``Stream``.
+         You cannot change ``ConsumptionMode`` after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+         When ``ConsumptionMode`` is ``Queue``, the ``StartingPosition``, ``StartingPositionTimestamp``, and ``MaximumBatchingWindowInSeconds`` parameters are not supported.
+        """
         return pulumi.get(self, "consumption_mode")
 
     @consumption_mode.setter

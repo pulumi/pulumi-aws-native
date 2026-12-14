@@ -3785,7 +3785,6 @@ func (in *connectorAzureScopeConfigurationScopeTypePtr) ToConnectorAzureScopeCon
 	return pulumi.ToOutputWithContext(ctx, in).(ConnectorAzureScopeConfigurationScopeTypePtrOutput)
 }
 
-// The scope type for the GCP connector
 type ConnectorGcpScopeConfigurationScopeType string
 
 const (
@@ -4714,6 +4713,172 @@ func (in *hubV2NetworkScanningStatusPtr) ToHubV2NetworkScanningStatusPtrOutput()
 
 func (in *hubV2NetworkScanningStatusPtr) ToHubV2NetworkScanningStatusPtrOutputWithContext(ctx context.Context) HubV2NetworkScanningStatusPtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(HubV2NetworkScanningStatusPtrOutput)
+}
+
+// The Security Hub plan for this account and Region: SECURITYHUB or SECURITYHUB_ESSENTIALS. Available only in the AWS commercial partition. If you omit this property, CloudFormation doesn't change the plan, except that a rollback can restore SECURITYHUB_ESSENTIALS when the restored template sets NetworkScanning to ENABLED. A new hub uses SECURITYHUB_ESSENTIALS unless an organization policy sets a different plan, in which case you must specify that plan. SECURITYHUB doesn't support Network Scanning: changing to SECURITYHUB disables it, and you can't set NetworkScanning to ENABLED with SECURITYHUB.
+type HubV2SecurityHubPlan string
+
+const (
+	HubV2SecurityHubPlanSecurityhub           = HubV2SecurityHubPlan("SECURITYHUB")
+	HubV2SecurityHubPlanSecurityhubEssentials = HubV2SecurityHubPlan("SECURITYHUB_ESSENTIALS")
+)
+
+func (HubV2SecurityHubPlan) ElementType() reflect.Type {
+	return reflect.TypeOf((*HubV2SecurityHubPlan)(nil)).Elem()
+}
+
+func (e HubV2SecurityHubPlan) ToHubV2SecurityHubPlanOutput() HubV2SecurityHubPlanOutput {
+	return pulumi.ToOutput(e).(HubV2SecurityHubPlanOutput)
+}
+
+func (e HubV2SecurityHubPlan) ToHubV2SecurityHubPlanOutputWithContext(ctx context.Context) HubV2SecurityHubPlanOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(HubV2SecurityHubPlanOutput)
+}
+
+func (e HubV2SecurityHubPlan) ToHubV2SecurityHubPlanPtrOutput() HubV2SecurityHubPlanPtrOutput {
+	return e.ToHubV2SecurityHubPlanPtrOutputWithContext(context.Background())
+}
+
+func (e HubV2SecurityHubPlan) ToHubV2SecurityHubPlanPtrOutputWithContext(ctx context.Context) HubV2SecurityHubPlanPtrOutput {
+	return HubV2SecurityHubPlan(e).ToHubV2SecurityHubPlanOutputWithContext(ctx).ToHubV2SecurityHubPlanPtrOutputWithContext(ctx)
+}
+
+func (e HubV2SecurityHubPlan) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e HubV2SecurityHubPlan) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e HubV2SecurityHubPlan) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e HubV2SecurityHubPlan) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type HubV2SecurityHubPlanOutput struct{ *pulumi.OutputState }
+
+func (HubV2SecurityHubPlanOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*HubV2SecurityHubPlan)(nil)).Elem()
+}
+
+func (o HubV2SecurityHubPlanOutput) ToHubV2SecurityHubPlanOutput() HubV2SecurityHubPlanOutput {
+	return o
+}
+
+func (o HubV2SecurityHubPlanOutput) ToHubV2SecurityHubPlanOutputWithContext(ctx context.Context) HubV2SecurityHubPlanOutput {
+	return o
+}
+
+func (o HubV2SecurityHubPlanOutput) ToHubV2SecurityHubPlanPtrOutput() HubV2SecurityHubPlanPtrOutput {
+	return o.ToHubV2SecurityHubPlanPtrOutputWithContext(context.Background())
+}
+
+func (o HubV2SecurityHubPlanOutput) ToHubV2SecurityHubPlanPtrOutputWithContext(ctx context.Context) HubV2SecurityHubPlanPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v HubV2SecurityHubPlan) *HubV2SecurityHubPlan {
+		return &v
+	}).(HubV2SecurityHubPlanPtrOutput)
+}
+
+func (o HubV2SecurityHubPlanOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o HubV2SecurityHubPlanOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e HubV2SecurityHubPlan) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o HubV2SecurityHubPlanOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o HubV2SecurityHubPlanOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e HubV2SecurityHubPlan) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type HubV2SecurityHubPlanPtrOutput struct{ *pulumi.OutputState }
+
+func (HubV2SecurityHubPlanPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**HubV2SecurityHubPlan)(nil)).Elem()
+}
+
+func (o HubV2SecurityHubPlanPtrOutput) ToHubV2SecurityHubPlanPtrOutput() HubV2SecurityHubPlanPtrOutput {
+	return o
+}
+
+func (o HubV2SecurityHubPlanPtrOutput) ToHubV2SecurityHubPlanPtrOutputWithContext(ctx context.Context) HubV2SecurityHubPlanPtrOutput {
+	return o
+}
+
+func (o HubV2SecurityHubPlanPtrOutput) Elem() HubV2SecurityHubPlanOutput {
+	return o.ApplyT(func(v *HubV2SecurityHubPlan) HubV2SecurityHubPlan {
+		if v != nil {
+			return *v
+		}
+		var ret HubV2SecurityHubPlan
+		return ret
+	}).(HubV2SecurityHubPlanOutput)
+}
+
+func (o HubV2SecurityHubPlanPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o HubV2SecurityHubPlanPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *HubV2SecurityHubPlan) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// HubV2SecurityHubPlanInput is an input type that accepts values of the HubV2SecurityHubPlan enum
+// A concrete instance of `HubV2SecurityHubPlanInput` can be one of the following:
+//
+//	HubV2SecurityHubPlanSecurityhub
+//	HubV2SecurityHubPlanSecurityhubEssentials
+type HubV2SecurityHubPlanInput interface {
+	pulumi.Input
+
+	ToHubV2SecurityHubPlanOutput() HubV2SecurityHubPlanOutput
+	ToHubV2SecurityHubPlanOutputWithContext(context.Context) HubV2SecurityHubPlanOutput
+}
+
+var hubV2SecurityHubPlanPtrType = reflect.TypeOf((**HubV2SecurityHubPlan)(nil)).Elem()
+
+type HubV2SecurityHubPlanPtrInput interface {
+	pulumi.Input
+
+	ToHubV2SecurityHubPlanPtrOutput() HubV2SecurityHubPlanPtrOutput
+	ToHubV2SecurityHubPlanPtrOutputWithContext(context.Context) HubV2SecurityHubPlanPtrOutput
+}
+
+type hubV2SecurityHubPlanPtr string
+
+func HubV2SecurityHubPlanPtr(v string) HubV2SecurityHubPlanPtrInput {
+	return (*hubV2SecurityHubPlanPtr)(&v)
+}
+
+func (*hubV2SecurityHubPlanPtr) ElementType() reflect.Type {
+	return hubV2SecurityHubPlanPtrType
+}
+
+func (in *hubV2SecurityHubPlanPtr) ToHubV2SecurityHubPlanPtrOutput() HubV2SecurityHubPlanPtrOutput {
+	return pulumi.ToOutput(in).(HubV2SecurityHubPlanPtrOutput)
+}
+
+func (in *hubV2SecurityHubPlanPtr) ToHubV2SecurityHubPlanPtrOutputWithContext(ctx context.Context) HubV2SecurityHubPlanPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(HubV2SecurityHubPlanPtrOutput)
 }
 
 // A date range unit for the date filter.
@@ -6217,6 +6382,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FindingAggregatorRegionLinkingModePtrInput)(nil)).Elem(), FindingAggregatorRegionLinkingMode("ALL_REGIONS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*HubV2NetworkScanningStatusInput)(nil)).Elem(), HubV2NetworkScanningStatus("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*HubV2NetworkScanningStatusPtrInput)(nil)).Elem(), HubV2NetworkScanningStatus("ENABLED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*HubV2SecurityHubPlanInput)(nil)).Elem(), HubV2SecurityHubPlan("SECURITYHUB"))
+	pulumi.RegisterInputType(reflect.TypeOf((*HubV2SecurityHubPlanPtrInput)(nil)).Elem(), HubV2SecurityHubPlan("SECURITYHUB"))
 	pulumi.RegisterInputType(reflect.TypeOf((*InsightDateRangeUnitInput)(nil)).Elem(), InsightDateRangeUnit("DAYS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*InsightDateRangeUnitPtrInput)(nil)).Elem(), InsightDateRangeUnit("DAYS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*InsightMapFilterComparisonInput)(nil)).Elem(), InsightMapFilterComparison("EQUALS"))
@@ -6287,6 +6454,8 @@ func init() {
 	pulumi.RegisterOutputType(FindingAggregatorRegionLinkingModePtrOutput{})
 	pulumi.RegisterOutputType(HubV2NetworkScanningStatusOutput{})
 	pulumi.RegisterOutputType(HubV2NetworkScanningStatusPtrOutput{})
+	pulumi.RegisterOutputType(HubV2SecurityHubPlanOutput{})
+	pulumi.RegisterOutputType(HubV2SecurityHubPlanPtrOutput{})
 	pulumi.RegisterOutputType(InsightDateRangeUnitOutput{})
 	pulumi.RegisterOutputType(InsightDateRangeUnitPtrOutput{})
 	pulumi.RegisterOutputType(InsightMapFilterComparisonOutput{})

@@ -8,6 +8,9 @@ from enum import Enum
 
 __all__ = [
     'ClusterMetricGroupMetricGroup',
+    'StreamFormat',
+    'StreamOrdering',
+    'StreamStatus',
 ]
 
 
@@ -17,3 +20,32 @@ class ClusterMetricGroupMetricGroup(_builtins.str, Enum):
     The name of the metric group. Valid values: STATEMENT_STATISTICS.
     """
     STATEMENT_STATISTICS = "STATEMENT_STATISTICS"
+
+
+@pulumi.type_token("aws-native:dsql:StreamFormat")
+class StreamFormat(_builtins.str, Enum):
+    """
+    The format of the stream records.
+    """
+    JSON = "JSON"
+
+
+@pulumi.type_token("aws-native:dsql:StreamOrdering")
+class StreamOrdering(_builtins.str, Enum):
+    """
+    The ordering mode for the stream. Determines how change events are ordered when delivered to the target.
+    """
+    UNORDERED = "UNORDERED"
+
+
+@pulumi.type_token("aws-native:dsql:StreamStatus")
+class StreamStatus(_builtins.str, Enum):
+    """
+    The current status of the stream.
+    """
+    CREATING = "CREATING"
+    ACTIVE = "ACTIVE"
+    DELETING = "DELETING"
+    DELETED = "DELETED"
+    FAILED = "FAILED"
+    IMPAIRED = "IMPAIRED"

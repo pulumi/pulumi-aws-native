@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetComputeNodeGroupResult:
-    def __init__(__self__, ami_id=None, arn=None, custom_launch_template=None, error_info=None, iam_instance_profile_arn=None, id=None, launch_template_mode=None, node_lifecycle_actions=None, purchase_option=None, scaling_configuration=None, security_group_ids=None, slurm_configuration=None, spot_options=None, ssh_key_name=None, status=None, subnet_ids=None, tags=None):
+    def __init__(__self__, ami_id=None, arn=None, custom_launch_template=None, error_info=None, iam_instance_profile_arn=None, id=None, instance_health_checks=None, launch_template_mode=None, node_lifecycle_actions=None, purchase_option=None, scaling_configuration=None, security_group_ids=None, slurm_configuration=None, spot_options=None, ssh_key_name=None, status=None, subnet_ids=None, tags=None):
         if ami_id and not isinstance(ami_id, str):
             raise TypeError("Expected argument 'ami_id' to be a str")
         pulumi.set(__self__, "ami_id", ami_id)
@@ -44,6 +44,9 @@ class GetComputeNodeGroupResult:
         if id and not isinstance(id, str):
             raise TypeError("Expected argument 'id' to be a str")
         pulumi.set(__self__, "id", id)
+        if instance_health_checks and not isinstance(instance_health_checks, dict):
+            raise TypeError("Expected argument 'instance_health_checks' to be a dict")
+        pulumi.set(__self__, "instance_health_checks", instance_health_checks)
         if launch_template_mode and not isinstance(launch_template_mode, str):
             raise TypeError("Expected argument 'launch_template_mode' to be a str")
         pulumi.set(__self__, "launch_template_mode", launch_template_mode)
@@ -125,6 +128,11 @@ class GetComputeNodeGroupResult:
         The generated unique ID of the compute node group.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceHealthChecks")
+    def instance_health_checks(self) -> Optional['outputs.ComputeNodeGroupInstanceHealthChecks']:
+        return pulumi.get(self, "instance_health_checks")
 
     @_builtins.property
     @pulumi.getter(name="launchTemplateMode")
@@ -224,6 +232,7 @@ class AwaitableGetComputeNodeGroupResult(GetComputeNodeGroupResult):
             error_info=self.error_info,
             iam_instance_profile_arn=self.iam_instance_profile_arn,
             id=self.id,
+            instance_health_checks=self.instance_health_checks,
             launch_template_mode=self.launch_template_mode,
             node_lifecycle_actions=self.node_lifecycle_actions,
             purchase_option=self.purchase_option,
@@ -256,6 +265,7 @@ def get_compute_node_group(arn: Optional[_builtins.str] = None,
         error_info=pulumi.get(__ret__, 'error_info'),
         iam_instance_profile_arn=pulumi.get(__ret__, 'iam_instance_profile_arn'),
         id=pulumi.get(__ret__, 'id'),
+        instance_health_checks=pulumi.get(__ret__, 'instance_health_checks'),
         launch_template_mode=pulumi.get(__ret__, 'launch_template_mode'),
         node_lifecycle_actions=pulumi.get(__ret__, 'node_lifecycle_actions'),
         purchase_option=pulumi.get(__ret__, 'purchase_option'),
@@ -285,6 +295,7 @@ def get_compute_node_group_output(arn: pulumi.Input[Optional[_builtins.str]] = N
         error_info=pulumi.get(__response__, 'error_info'),
         iam_instance_profile_arn=pulumi.get(__response__, 'iam_instance_profile_arn'),
         id=pulumi.get(__response__, 'id'),
+        instance_health_checks=pulumi.get(__response__, 'instance_health_checks'),
         launch_template_mode=pulumi.get(__response__, 'launch_template_mode'),
         node_lifecycle_actions=pulumi.get(__response__, 'node_lifecycle_actions'),
         purchase_option=pulumi.get(__response__, 'purchase_option'),

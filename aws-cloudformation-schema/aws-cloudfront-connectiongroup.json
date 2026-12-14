@@ -22,7 +22,8 @@
       "properties" : {
         "DistributionId" : {
           "minLength" : 1,
-          "type" : "string"
+          "type" : "string",
+          "description" : ""
         }
       },
       "required" : [ "DistributionId" ],

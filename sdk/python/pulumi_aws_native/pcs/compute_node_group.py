@@ -29,6 +29,7 @@ class ComputeNodeGroupArgs:
                  subnet_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  ami_id: pulumi.Input[Optional[_builtins.str]] = None,
                  custom_launch_template: pulumi.Input[Optional['CustomLaunchTemplatePropertiesArgs']] = None,
+                 instance_health_checks: pulumi.Input[Optional['ComputeNodeGroupInstanceHealthChecksArgs']] = None,
                  launch_template_mode: pulumi.Input[Optional['ComputeNodeGroupLaunchTemplateMode']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_lifecycle_actions: pulumi.Input[Optional['ComputeNodeGroupNodeLifecycleActionsArgs']] = None,
@@ -66,6 +67,8 @@ class ComputeNodeGroupArgs:
             pulumi.set(__self__, "ami_id", ami_id)
         if custom_launch_template is not None:
             pulumi.set(__self__, "custom_launch_template", custom_launch_template)
+        if instance_health_checks is not None:
+            pulumi.set(__self__, "instance_health_checks", instance_health_checks)
         if launch_template_mode is not None:
             pulumi.set(__self__, "launch_template_mode", launch_template_mode)
         if name is not None:
@@ -168,6 +171,15 @@ class ComputeNodeGroupArgs:
     @custom_launch_template.setter
     def custom_launch_template(self, value: pulumi.Input[Optional['CustomLaunchTemplatePropertiesArgs']]):
         pulumi.set(self, "custom_launch_template", value)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceHealthChecks")
+    def instance_health_checks(self) -> pulumi.Input[Optional['ComputeNodeGroupInstanceHealthChecksArgs']]:
+        return pulumi.get(self, "instance_health_checks")
+
+    @instance_health_checks.setter
+    def instance_health_checks(self, value: pulumi.Input[Optional['ComputeNodeGroupInstanceHealthChecksArgs']]):
+        pulumi.set(self, "instance_health_checks", value)
 
     @_builtins.property
     @pulumi.getter(name="launchTemplateMode")
@@ -286,6 +298,7 @@ class ComputeNodeGroup(pulumi.CustomResource):
                  custom_launch_template: pulumi.Input[Optional[Union['CustomLaunchTemplatePropertiesArgs', 'CustomLaunchTemplatePropertiesArgsDict', 'outputs.CustomLaunchTemplateProperties']]] = None,
                  iam_instance_profile_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ComputeNodeGroupInstanceConfigArgs', 'ComputeNodeGroupInstanceConfigArgsDict', 'outputs.ComputeNodeGroupInstanceConfig']]]]] = None,
+                 instance_health_checks: pulumi.Input[Optional[Union['ComputeNodeGroupInstanceHealthChecksArgs', 'ComputeNodeGroupInstanceHealthChecksArgsDict', 'outputs.ComputeNodeGroupInstanceHealthChecks']]] = None,
                  launch_template_mode: pulumi.Input[Optional['ComputeNodeGroupLaunchTemplateMode']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_lifecycle_actions: pulumi.Input[Optional[Union['ComputeNodeGroupNodeLifecycleActionsArgs', 'ComputeNodeGroupNodeLifecycleActionsArgsDict', 'outputs.ComputeNodeGroupNodeLifecycleActions']]] = None,
@@ -348,6 +361,7 @@ class ComputeNodeGroup(pulumi.CustomResource):
                  custom_launch_template: pulumi.Input[Optional[Union['CustomLaunchTemplatePropertiesArgs', 'CustomLaunchTemplatePropertiesArgsDict', 'outputs.CustomLaunchTemplateProperties']]] = None,
                  iam_instance_profile_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ComputeNodeGroupInstanceConfigArgs', 'ComputeNodeGroupInstanceConfigArgsDict', 'outputs.ComputeNodeGroupInstanceConfig']]]]] = None,
+                 instance_health_checks: pulumi.Input[Optional[Union['ComputeNodeGroupInstanceHealthChecksArgs', 'ComputeNodeGroupInstanceHealthChecksArgsDict', 'outputs.ComputeNodeGroupInstanceHealthChecks']]] = None,
                  launch_template_mode: pulumi.Input[Optional['ComputeNodeGroupLaunchTemplateMode']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  node_lifecycle_actions: pulumi.Input[Optional[Union['ComputeNodeGroupNodeLifecycleActionsArgs', 'ComputeNodeGroupNodeLifecycleActionsArgsDict', 'outputs.ComputeNodeGroupNodeLifecycleActions']]] = None,
@@ -379,6 +393,7 @@ class ComputeNodeGroup(pulumi.CustomResource):
             if instance_configs is None and not opts.urn:
                 raise TypeError("Missing required property 'instance_configs'")
             __props__.__dict__["instance_configs"] = instance_configs
+            __props__.__dict__["instance_health_checks"] = instance_health_checks
             __props__.__dict__["launch_template_mode"] = launch_template_mode
             __props__.__dict__["name"] = name
             __props__.__dict__["node_lifecycle_actions"] = node_lifecycle_actions
@@ -430,6 +445,7 @@ class ComputeNodeGroup(pulumi.CustomResource):
         __props__.__dict__["error_info"] = None
         __props__.__dict__["iam_instance_profile_arn"] = None
         __props__.__dict__["instance_configs"] = None
+        __props__.__dict__["instance_health_checks"] = None
         __props__.__dict__["launch_template_mode"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["node_lifecycle_actions"] = None
@@ -513,6 +529,11 @@ class ComputeNodeGroup(pulumi.CustomResource):
         A list of EC2 instance configurations that AWS PCS can provision in the compute node group.
         """
         return pulumi.get(self, "instance_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceHealthChecks")
+    def instance_health_checks(self) -> pulumi.Output[Optional['outputs.ComputeNodeGroupInstanceHealthChecks']]:
+        return pulumi.get(self, "instance_health_checks")
 
     @_builtins.property
     @pulumi.getter(name="launchTemplateMode")

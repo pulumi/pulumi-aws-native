@@ -51,6 +51,7 @@ class EnvironmentHostInfoForCreateInstanceType(_builtins.str, Enum):
     I7I_METAL48XL = "i7i.metal-48xl"
     R7I_METAL24XL = "r7i.metal-24xl"
     R7I_METAL48XL = "r7i.metal-48xl"
+    I7IE_METAL24XL = "i7ie.metal-24xl"
 
 
 @pulumi.type_token("aws-native:evs:EnvironmentState")

@@ -131,6 +131,10 @@ type RotationScheduleHostedRotationLambda struct {
 	MasterSecretArn *string `pulumi:"masterSecretArn"`
 	// The ARN of the KMS key that Secrets Manager used to encrypt the superuser secret, if you use the alternating users strategy and the superuser secret is encrypted with a customer managed key. You don't need to specify this property if the superuser secret is encrypted using the key aws/secretsmanager. CloudFormation grants the execution role for the Lambda rotation function Decrypt, DescribeKey, and GenerateDataKey permission to the key in this property.
 	MasterSecretKmsKeyArn *string `pulumi:"masterSecretKmsKeyArn"`
+	// The ARN of an IAM managed policy to use as the permissions boundary for the execution role that CloudFormation creates for the Lambda rotation function.
+	PermissionsBoundaryArn *string `pulumi:"permissionsBoundaryArn"`
+	// The ARN of an IAM role to use as this function's execution role. If a role isn't specified, one is created for you automatically. This parameter cannot be used together with PermissionsBoundaryArn.
+	RoleArn *string `pulumi:"roleArn"`
 	// The name of the Lambda rotation function.
 	RotationLambdaName *string `pulumi:"rotationLambdaName"`
 	// The type of rotation template to use
@@ -167,6 +171,10 @@ type RotationScheduleHostedRotationLambdaArgs struct {
 	MasterSecretArn pulumi.StringPtrInput `pulumi:"masterSecretArn"`
 	// The ARN of the KMS key that Secrets Manager used to encrypt the superuser secret, if you use the alternating users strategy and the superuser secret is encrypted with a customer managed key. You don't need to specify this property if the superuser secret is encrypted using the key aws/secretsmanager. CloudFormation grants the execution role for the Lambda rotation function Decrypt, DescribeKey, and GenerateDataKey permission to the key in this property.
 	MasterSecretKmsKeyArn pulumi.StringPtrInput `pulumi:"masterSecretKmsKeyArn"`
+	// The ARN of an IAM managed policy to use as the permissions boundary for the execution role that CloudFormation creates for the Lambda rotation function.
+	PermissionsBoundaryArn pulumi.StringPtrInput `pulumi:"permissionsBoundaryArn"`
+	// The ARN of an IAM role to use as this function's execution role. If a role isn't specified, one is created for you automatically. This parameter cannot be used together with PermissionsBoundaryArn.
+	RoleArn pulumi.StringPtrInput `pulumi:"roleArn"`
 	// The name of the Lambda rotation function.
 	RotationLambdaName pulumi.StringPtrInput `pulumi:"rotationLambdaName"`
 	// The type of rotation template to use
@@ -280,6 +288,16 @@ func (o RotationScheduleHostedRotationLambdaOutput) MasterSecretKmsKeyArn() pulu
 	return o.ApplyT(func(v RotationScheduleHostedRotationLambda) *string { return v.MasterSecretKmsKeyArn }).(pulumi.StringPtrOutput)
 }
 
+// The ARN of an IAM managed policy to use as the permissions boundary for the execution role that CloudFormation creates for the Lambda rotation function.
+func (o RotationScheduleHostedRotationLambdaOutput) PermissionsBoundaryArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RotationScheduleHostedRotationLambda) *string { return v.PermissionsBoundaryArn }).(pulumi.StringPtrOutput)
+}
+
+// The ARN of an IAM role to use as this function's execution role. If a role isn't specified, one is created for you automatically. This parameter cannot be used together with PermissionsBoundaryArn.
+func (o RotationScheduleHostedRotationLambdaOutput) RoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v RotationScheduleHostedRotationLambda) *string { return v.RoleArn }).(pulumi.StringPtrOutput)
+}
+
 // The name of the Lambda rotation function.
 func (o RotationScheduleHostedRotationLambdaOutput) RotationLambdaName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RotationScheduleHostedRotationLambda) *string { return v.RotationLambdaName }).(pulumi.StringPtrOutput)
@@ -376,6 +394,26 @@ func (o RotationScheduleHostedRotationLambdaPtrOutput) MasterSecretKmsKeyArn() p
 			return nil
 		}
 		return v.MasterSecretKmsKeyArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// The ARN of an IAM managed policy to use as the permissions boundary for the execution role that CloudFormation creates for the Lambda rotation function.
+func (o RotationScheduleHostedRotationLambdaPtrOutput) PermissionsBoundaryArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RotationScheduleHostedRotationLambda) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PermissionsBoundaryArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// The ARN of an IAM role to use as this function's execution role. If a role isn't specified, one is created for you automatically. This parameter cannot be used together with PermissionsBoundaryArn.
+func (o RotationScheduleHostedRotationLambdaPtrOutput) RoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *RotationScheduleHostedRotationLambda) *string {
+		if v == nil {
+			return nil
+		}
+		return v.RoleArn
 	}).(pulumi.StringPtrOutput)
 }
 

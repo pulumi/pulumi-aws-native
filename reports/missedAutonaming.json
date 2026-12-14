@@ -85,6 +85,10 @@
         "$ref": "#/types/aws-native:acmpca:CertificateAuthorityRevocationConfiguration",
         "description": "Certificate revocation information used by the CreateCertificateAuthority and UpdateCertificateAuthority actions."
       },
+      "serviceAffiliation": {
+        "$ref": "#/types/aws-native:acmpca:CertificateAuthorityServiceAffiliation",
+        "description": "The service affiliation of a service-affiliated certificate authority (SACA)."
+      },
       "signingAlgorithm": {
         "type": "string",
         "description": "Algorithm your CA uses to sign certificate requests."
@@ -106,7 +110,7 @@
       },
       "usageMode": {
         "type": "string",
-        "description": "Usage mode of the ceritificate authority."
+        "description": "Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation."
       }
     }
   },
@@ -2277,6 +2281,26 @@
       }
     }
   },
+  "aws-native:backupexternal:ApplianceNode": {
+    "cfTypeName": "AWS::BackupExternal::ApplianceNode",
+    "properties": {
+      "applianceArn": {
+        "type": "string",
+        "description": "The Amazon Resource Name (ARN) of the appliance whose cluster this node joins. Required to identify and operate on the node (GetNode/DeleteNode are scoped by appliance)."
+      },
+      "instanceId": {
+        "type": "string",
+        "description": "The ID of the EC2 instance that backs this node. Used only at create time to discover the service-generated node (by matching the instance's private IP); the service never stores or returns it."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:index:Tag"
+        },
+        "description": "The tags to associate with the node. A node has no create API of its own, so tags are applied once the node has been verified into the cluster rather than as part of a create call."
+      }
+    }
+  },
   "aws-native:bcmdataexports:Export": {
     "cfTypeName": "AWS::BCMDataExports::Export",
     "properties": {
@@ -3297,6 +3321,19 @@
       }
     }
   },
+  "aws-native:cloudformation:TypePolicy": {
+    "cfTypeName": "AWS::CloudFormation::TypePolicy",
+    "properties": {
+      "policyDocument": {
+        "$ref": "pulumi.json#/Any",
+        "description": "The type policy document, as a JSON object. Each statement must allow or deny the cloudformation:DescribeType action on the type's unversioned ARN, to principals in your organization (account IDs, account root ARNs, or \"*\" with an aws:PrincipalOrgID or aws:PrincipalOrgPaths condition). The policy can have at most 25 statements and 8,192 characters. The service stores the document in a canonical form, so keep the form the service returns, to avoid drift.\n\nSearch the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::CloudFormation::TypePolicy` for more information about the expected schema for this property."
+      },
+      "typeArn": {
+        "type": "string",
+        "description": "The Amazon Resource Name (ARN) of the private resource type the policy is attached to, without a version, for example arn:aws:cloudformation:us-east-1:111122223333:type/resource/MyOrg-MyService-MyResource."
+      }
+    }
+  },
   "aws-native:cloudfront:CachePolicy": {
     "cfTypeName": "AWS::CloudFront::CachePolicy",
     "properties": {
@@ -3526,6 +3563,10 @@
   "aws-native:cloudwatch:OTelEnrichment": {
     "cfTypeName": "AWS::CloudWatch::OTelEnrichment",
     "properties": {
+      "enableTagEnrichment": {
+        "type": "boolean",
+        "description": "Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource ARN and resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this property when you create the resource, the default is true. Removing this property from the template does not change the stored value; to change it, set it to true or false."
+      },
       "excludeFilters": {
         "type": "array",
         "items": {
@@ -5394,6 +5435,9 @@
       "projectIdentifier": {
         "type": "string",
         "description": "The ID of the project for which this project membership was created."
+      },
+      "userCreatedDesignationId": {
+        "type": "string"
       }
     }
   },
@@ -6517,6 +6561,10 @@
         "type": "boolean",
         "description": "Whether we want to activate post-launch actions."
       },
+      "recoveryMode": {
+        "$ref": "#/types/aws-native:drs:LaunchConfigurationTemplateRecoveryMode",
+        "description": "Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility."
+      },
       "tags": {
         "type": "array",
         "items": {
@@ -6661,12 +6709,48 @@
         "type": "string",
         "description": "The IAM policy applied to the cluster resource."
       },
+      "recoveryPeriodInDays": {
+        "type": "integer",
+        "description": "The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off."
+      },
+      "source": {
+        "$ref": "#/types/aws-native:dsql:SourceProperties",
+        "description": "Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain."
+      },
       "tags": {
         "type": "array",
         "items": {
           "$ref": "#/types/aws-native:index:Tag"
         },
         "description": "A map of key and value pairs this cluster is tagged with."
+      }
+    }
+  },
+  "aws-native:dsql:Stream": {
+    "cfTypeName": "AWS::DSQL::Stream",
+    "properties": {
+      "clusterIdentifier": {
+        "type": "string",
+        "description": "The ID of the cluster for which to create the stream."
+      },
+      "format": {
+        "$ref": "#/types/aws-native:dsql:StreamFormat",
+        "description": "The format of the stream records."
+      },
+      "ordering": {
+        "$ref": "#/types/aws-native:dsql:StreamOrdering",
+        "description": "The ordering mode for the stream. Determines how change events are ordered when delivered to the target."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:index:Tag"
+        },
+        "description": "An array of key-value pairs to apply to this stream."
+      },
+      "targetDefinition": {
+        "$ref": "#/types/aws-native:dsql:StreamTargetDefinition",
+        "description": "The target for the stream's change data capture records. The target is an Amazon Kinesis data stream."
       }
     }
   },
@@ -10067,6 +10151,9 @@
         "type": "boolean",
         "description": "Indicates whether Amazon EBS Multi-Attach is enabled.\n CFNlong does not currently support updating a single-attach volume to be multi-attach enabled, updating a multi-attach enabled volume to be single-attach, or updating the size or number of I/O operations per second (IOPS) of a multi-attach enabled volume."
       },
+      "multiAvailabilityZoneConfiguration": {
+        "$ref": "#/types/aws-native:ec2:VolumeMultiAvailabilityZoneConfiguration"
+      },
       "outpostArn": {
         "type": "string",
         "description": "The Amazon Resource Name (ARN) of the Outpost on which to create the volume.\n If you intend to use a volume with an instance running on an outpost, then you must create the volume on the same outpost as the instance. You can't use a volume created in an AWS Region with an instance on an AWS outpost, or the other way around."
@@ -10093,6 +10180,9 @@
       "throughput": {
         "type": "integer",
         "description": "The throughput to provision for a volume, with a maximum of 2,000 MiB/s.\n This parameter is valid only for ``gp3`` volumes. The default value is 125.\n Valid Range: Minimum value of 125. Maximum value of 2000.\n The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25)."
+      },
+      "trimOnAttach": {
+        "type": "string"
       },
       "volumeInitializationRate": {
         "type": "integer",
@@ -10246,6 +10336,10 @@
   "aws-native:ec2:VpcEncryptionControl": {
     "cfTypeName": "AWS::EC2::VPCEncryptionControl",
     "properties": {
+      "apiGatewayV2ExclusionInput": {
+        "$ref": "#/types/aws-native:ec2:VpcEncryptionControlApiGatewayV2ExclusionInput",
+        "description": "Used to enable or disable API Gateway V2 exclusion"
+      },
       "egressOnlyInternetGatewayExclusionInput": {
         "$ref": "#/types/aws-native:ec2:VpcEncryptionControlEgressOnlyInternetGatewayExclusionInput",
         "description": "Used to enable or disable EIGW exclusion"
@@ -10253,6 +10347,10 @@
       "elasticFileSystemExclusionInput": {
         "$ref": "#/types/aws-native:ec2:VpcEncryptionControlElasticFileSystemExclusionInput",
         "description": "Used to enable or disable EFS exclusion"
+      },
+      "globalAcceleratorExclusionInput": {
+        "$ref": "#/types/aws-native:ec2:VpcEncryptionControlGlobalAcceleratorExclusionInput",
+        "description": "Used to enable or disable Global Accelerator exclusion"
       },
       "internetGatewayExclusionInput": {
         "$ref": "#/types/aws-native:ec2:VpcEncryptionControlInternetGatewayExclusionInput",
@@ -10360,7 +10458,7 @@
       },
       "vpcEndpointType": {
         "$ref": "#/types/aws-native:ec2:VpcEndpointType",
-        "description": "The type of endpoint.\n Default: Gateway"
+        "description": "The type of endpoint.\n For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.\n Default: Gateway"
       },
       "vpcId": {
         "type": "string",
@@ -11028,7 +11126,8 @@
         "description": "The short name or full Amazon Resource Name (ARN) of the IAMlong role that grants containers in the task permission to call AWS APIs on your behalf. For more information, see [Amazon ECS Task Role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) in the *Amazon Elastic Container Service Developer Guide*.\n IAM roles for tasks on Windows require that the ``-EnableTaskIAMRole`` option is set when you launch the Amazon ECS-optimized Windows AMI. Your containers must also run some configuration code to use the feature. For more information, see [Windows IAM roles for tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/windows_task_IAM_roles.html) in the *Amazon Elastic Container Service Developer Guide*.\n  String validation is done on the ECS side. If an invalid string value is given for ``TaskRoleArn``, it may cause the Cloudformation job to hang."
       },
       "trustedExecutionConfiguration": {
-        "$ref": "#/types/aws-native:ecs:TaskDefinitionTrustedExecutionConfiguration"
+        "$ref": "#/types/aws-native:ecs:TaskDefinitionTrustedExecutionConfiguration",
+        "description": "The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.\n  Trusted execution is supported only for Amazon ECS Managed Instances."
       },
       "volumes": {
         "type": "array",
@@ -13098,6 +13197,14 @@
           "type": "string"
         },
         "description": "A list of client IDs (also known as audiences) that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) ."
+      },
+      "contextProvider": {
+        "$ref": "#/types/aws-native:iam:OidcProviderContextProvider",
+        "description": "The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context."
+      },
+      "identityCenterInstanceArn": {
+        "type": "string",
+        "description": "The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider."
       },
       "tags": {
         "type": "array",
@@ -16811,6 +16918,221 @@
       }
     }
   },
+  "aws-native:odb:AutonomousDatabase": {
+    "cfTypeName": "AWS::ODB::AutonomousDatabase",
+    "properties": {
+      "adminPasswordSource": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseAdminPasswordSource",
+        "description": "The source of the ADMIN password. Only passwords stored in AWS Secrets Manager are supported through CloudFormation."
+      },
+      "adminPasswordSourceConfiguration": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseAdminPasswordSourceConfiguration",
+        "description": "The AWS Secrets Manager configuration for the ADMIN password."
+      },
+      "allowlistedIps": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "The client IP access control list (ACL)."
+      },
+      "autonomousMaintenanceScheduleType": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseAutonomousMaintenanceScheduleType",
+        "description": "The maintenance schedule type."
+      },
+      "backupRetentionPeriodInDays": {
+        "type": "integer",
+        "description": "The retention period for automatic backups, in days."
+      },
+      "byolComputeCountLimit": {
+        "type": "number",
+        "description": "The maximum compute count that can be used with a bring-your-own-license model."
+      },
+      "characterSet": {
+        "type": "string",
+        "description": "The character set for the Autonomous Database."
+      },
+      "computeCount": {
+        "type": "number",
+        "description": "The compute amount (ECPUs) available to the database."
+      },
+      "cpuCoreCount": {
+        "type": "integer",
+        "description": "The number of CPU cores (OCPUs) available to the database."
+      },
+      "customerContactsToSendToOci": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:odb:AutonomousDatabaseCustomerContact"
+        },
+        "description": "The contacts that receive maintenance notifications from Oracle."
+      },
+      "dataStorageSizeInGbs": {
+        "type": "integer",
+        "description": "The quantity of data in the database, in gigabytes."
+      },
+      "dataStorageSizeInTbs": {
+        "type": "integer",
+        "description": "The quantity of data in the database, in terabytes."
+      },
+      "databaseEdition": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseDatabaseEdition",
+        "description": "The Oracle Database edition that applies to the Autonomous Database."
+      },
+      "dbName": {
+        "type": "string",
+        "description": "The database name."
+      },
+      "dbToolsDetails": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:odb:AutonomousDatabaseDatabaseTool"
+        },
+        "description": "The database tools configuration."
+      },
+      "dbVersion": {
+        "type": "string",
+        "description": "A valid Oracle Database version for Autonomous Database."
+      },
+      "dbWorkload": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseDbWorkload",
+        "description": "The Autonomous Database workload type."
+      },
+      "displayName": {
+        "type": "string",
+        "description": "The user-friendly name for the Autonomous Database."
+      },
+      "encryptionKeyConfiguration": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseEncryptionKeyConfiguration",
+        "description": "The customer-managed encryption key configuration. Required when EncryptionKeyProvider is AWS_KMS."
+      },
+      "encryptionKeyProvider": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseEncryptionKeyProvider",
+        "description": "The provider of the encryption key for the Autonomous Database."
+      },
+      "isAutoScalingEnabled": {
+        "type": "boolean",
+        "description": "Indicates whether compute auto scaling is enabled."
+      },
+      "isAutoScalingForStorageEnabled": {
+        "type": "boolean",
+        "description": "Indicates whether storage auto scaling is enabled."
+      },
+      "isBackupRetentionLocked": {
+        "type": "boolean",
+        "description": "Indicates whether the backup retention period is locked."
+      },
+      "isLocalDataGuardEnabled": {
+        "type": "boolean",
+        "description": "Indicates whether local Autonomous Data Guard is enabled."
+      },
+      "isMtlsConnectionRequired": {
+        "type": "boolean",
+        "description": "Indicates whether the Autonomous Database requires mTLS connections."
+      },
+      "licenseModel": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseLicenseModel",
+        "description": "The Oracle license model that applies to the Autonomous Database."
+      },
+      "localAdgAutoFailoverMaxDataLossLimit": {
+        "type": "integer",
+        "description": "The maximum data loss limit, in seconds, for local Autonomous Data Guard automatic failover."
+      },
+      "longTermBackupSchedule": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseLongTermBackupSchedule",
+        "description": "The long-term backup schedule for the Autonomous Database."
+      },
+      "ncharacterSet": {
+        "type": "string",
+        "description": "The national character set for the Autonomous Database."
+      },
+      "odbNetworkId": {
+        "type": "string",
+        "description": "The ID or ARN of the ODB network for the Autonomous Database."
+      },
+      "openMode": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseOpenMode",
+        "description": "The open mode of the Autonomous Database."
+      },
+      "permissionLevel": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabasePermissionLevel",
+        "description": "The permission level of the Autonomous Database."
+      },
+      "privateEndpointIp": {
+        "type": "string",
+        "description": "The private endpoint IP address for the Autonomous Database."
+      },
+      "privateEndpointLabel": {
+        "type": "string",
+        "description": "The private endpoint label for the Autonomous Database."
+      },
+      "resourcePoolLeaderId": {
+        "type": "string",
+        "description": "The ID or ARN of the elastic resource pool leader."
+      },
+      "resourcePoolSummary": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseResourcePoolSummary",
+        "description": "The elastic resource pool configuration, when this database is a resource pool leader."
+      },
+      "scheduledOperations": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:odb:AutonomousDatabaseScheduledOperationDetails"
+        },
+        "description": "The scheduled start and stop times for the Autonomous Database."
+      },
+      "source": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseSource",
+        "description": "The source from which to create the Autonomous Database. NONE creates an empty database."
+      },
+      "sourceConfiguration": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseSourceConfiguration",
+        "description": "The configuration for the source specified by Source."
+      },
+      "standbyAllowlistedIps": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "The client IP access control list for the standby database."
+      },
+      "standbyAllowlistedIpsSource": {
+        "$ref": "#/types/aws-native:odb:AutonomousDatabaseStandbyAllowlistedIpsSource",
+        "description": "The source of the standby access control list."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:index:Tag"
+        },
+        "description": "The list of resource tags applied to the Autonomous Database."
+      }
+    }
+  },
+  "aws-native:odb:AutonomousDatabaseBackup": {
+    "cfTypeName": "AWS::ODB::AutonomousDatabaseBackup",
+    "properties": {
+      "autonomousDatabaseId": {
+        "type": "string",
+        "description": "The unique identifier of the Autonomous Database that the backup was created from."
+      },
+      "displayName": {
+        "type": "string",
+        "description": "The user-friendly name of the Autonomous Database backup."
+      },
+      "retentionPeriodInDays": {
+        "type": "integer",
+        "description": "The retention period, in days, for the Autonomous Database backup."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:index:Tag"
+        },
+        "description": "The list of resource tags applied to the Autonomous Database backup."
+      }
+    }
+  },
   "aws-native:odb:CloudAutonomousVmCluster": {
     "cfTypeName": "AWS::ODB::CloudAutonomousVmCluster",
     "properties": {
@@ -20506,6 +20828,9 @@
     "properties": {
       "networkScanning": {
         "$ref": "#/types/aws-native:securityhub:HubV2NetworkScanning"
+      },
+      "securityHubPlan": {
+        "$ref": "#/types/aws-native:securityhub:HubV2SecurityHubPlan"
       },
       "tags": {
         "type": "object",

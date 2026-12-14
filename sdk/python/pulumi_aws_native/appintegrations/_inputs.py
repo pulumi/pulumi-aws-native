@@ -37,9 +37,21 @@ __all__ = [
 ]
 
 class ApplicationAuthConfigArgsDict(TypedDict):
+    """
+    The authentication settings that Connect Customer uses to call an external application endpoint.
+    """
     auth_type: pulumi.Input['ApplicationAuthConfigAuthType']
+    """
+    The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
+    """
     audience_override: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The value that Connect Customer uses as the audience (aud) claim of the JSON Web Token (JWT) that it issues. You can specify it only when AuthType is CONNECT_JWT. If you don't specify it, the audience is the AccessUrl of the application. The value can't contain connect.amazonaws.com.
+    """
     credential_provider_identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ARN of the AWS Secrets Manager secret that stores the credentials. The secret must be accessible to Connect Customer. Required when AuthType is API_KEY. Don't specify it when AuthType is CONNECT_JWT.
+    """
 
 @pulumi.input_type
 class ApplicationAuthConfigArgs:
@@ -47,6 +59,13 @@ class ApplicationAuthConfigArgs:
                  auth_type: pulumi.Input['ApplicationAuthConfigAuthType'],
                  audience_override: pulumi.Input[Optional[_builtins.str]] = None,
                  credential_provider_identifier: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        The authentication settings that Connect Customer uses to call an external application endpoint.
+
+        :param pulumi.Input['ApplicationAuthConfigAuthType'] auth_type: The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
+        :param pulumi.Input[_builtins.str] audience_override: The value that Connect Customer uses as the audience (aud) claim of the JSON Web Token (JWT) that it issues. You can specify it only when AuthType is CONNECT_JWT. If you don't specify it, the audience is the AccessUrl of the application. The value can't contain connect.amazonaws.com.
+        :param pulumi.Input[_builtins.str] credential_provider_identifier: The ARN of the AWS Secrets Manager secret that stores the credentials. The secret must be accessible to Connect Customer. Required when AuthType is API_KEY. Don't specify it when AuthType is CONNECT_JWT.
+        """
         pulumi.set(__self__, "auth_type", auth_type)
         if audience_override is not None:
             pulumi.set(__self__, "audience_override", audience_override)
@@ -56,6 +75,9 @@ class ApplicationAuthConfigArgs:
     @_builtins.property
     @pulumi.getter(name="authType")
     def auth_type(self) -> pulumi.Input['ApplicationAuthConfigAuthType']:
+        """
+        The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
+        """
         return pulumi.get(self, "auth_type")
 
     @auth_type.setter
@@ -65,6 +87,9 @@ class ApplicationAuthConfigArgs:
     @_builtins.property
     @pulumi.getter(name="audienceOverride")
     def audience_override(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The value that Connect Customer uses as the audience (aud) claim of the JSON Web Token (JWT) that it issues. You can specify it only when AuthType is CONNECT_JWT. If you don't specify it, the audience is the AccessUrl of the application. The value can't contain connect.amazonaws.com.
+        """
         return pulumi.get(self, "audience_override")
 
     @audience_override.setter
@@ -74,6 +99,9 @@ class ApplicationAuthConfigArgs:
     @_builtins.property
     @pulumi.getter(name="credentialProviderIdentifier")
     def credential_provider_identifier(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ARN of the AWS Secrets Manager secret that stores the credentials. The secret must be accessible to Connect Customer. Required when AuthType is API_KEY. Don't specify it when AuthType is CONNECT_JWT.
+        """
         return pulumi.get(self, "credential_provider_identifier")
 
     @credential_provider_identifier.setter
@@ -82,12 +110,18 @@ class ApplicationAuthConfigArgs:
 
 
 class ApplicationConfigArgsDict(TypedDict):
+    """
+    The configuration settings for the application.
+    """
     contact_handling: NotRequired[pulumi.Input[Optional['ApplicationContactHandlingArgsDict']]]
 
 @pulumi.input_type
 class ApplicationConfigArgs:
     def __init__(__self__, *,
                  contact_handling: pulumi.Input[Optional['ApplicationContactHandlingArgs']] = None):
+        """
+        The configuration settings for the application.
+        """
         if contact_handling is not None:
             pulumi.set(__self__, "contact_handling", contact_handling)
 
@@ -102,18 +136,32 @@ class ApplicationConfigArgs:
 
 
 class ApplicationContactHandlingArgsDict(TypedDict):
+    """
+    The contact handling configuration for the application.
+    """
     scope: NotRequired[pulumi.Input[Optional['ApplicationContactHandlingScope']]]
+    """
+    Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
+    """
 
 @pulumi.input_type
 class ApplicationContactHandlingArgs:
     def __init__(__self__, *,
                  scope: pulumi.Input[Optional['ApplicationContactHandlingScope']] = None):
+        """
+        The contact handling configuration for the application.
+
+        :param pulumi.Input['ApplicationContactHandlingScope'] scope: Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
+        """
         if scope is not None:
             pulumi.set(__self__, "scope", scope)
 
     @_builtins.property
     @pulumi.getter
     def scope(self) -> pulumi.Input[Optional['ApplicationContactHandlingScope']]:
+        """
+        Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
+        """
         return pulumi.get(self, "scope")
 
     @scope.setter
@@ -122,6 +170,9 @@ class ApplicationContactHandlingArgs:
 
 
 class ApplicationExternalUrlConfigArgsDict(TypedDict):
+    """
+    The external URL source for the application.
+    """
     access_url: pulumi.Input[_builtins.str]
     """
     The URL to access the application.
@@ -137,6 +188,8 @@ class ApplicationExternalUrlConfigArgs:
                  access_url: pulumi.Input[_builtins.str],
                  approved_origins: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
+        The external URL source for the application.
+
         :param pulumi.Input[_builtins.str] access_url: The URL to access the application.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] approved_origins: Additional URLs to allow list if different than the access URL.
         """
@@ -170,14 +223,29 @@ class ApplicationExternalUrlConfigArgs:
 
 
 class ApplicationIframeConfigArgsDict(TypedDict):
+    """
+    The iframe configuration for the application.
+    """
     allow: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The list of features that are allowed in the iframe.
+    """
     sandbox: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The list of sandbox attributes for the iframe.
+    """
 
 @pulumi.input_type
 class ApplicationIframeConfigArgs:
     def __init__(__self__, *,
                  allow: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  sandbox: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        The iframe configuration for the application.
+
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allow: The list of features that are allowed in the iframe.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] sandbox: The list of sandbox attributes for the iframe.
+        """
         if allow is not None:
             pulumi.set(__self__, "allow", allow)
         if sandbox is not None:
@@ -186,6 +254,9 @@ class ApplicationIframeConfigArgs:
     @_builtins.property
     @pulumi.getter
     def allow(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of features that are allowed in the iframe.
+        """
         return pulumi.get(self, "allow")
 
     @allow.setter
@@ -195,6 +266,9 @@ class ApplicationIframeConfigArgs:
     @_builtins.property
     @pulumi.getter
     def sandbox(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of sandbox attributes for the iframe.
+        """
         return pulumi.get(self, "sandbox")
 
     @sandbox.setter
@@ -204,7 +278,7 @@ class ApplicationIframeConfigArgs:
 
 class ApplicationSourceConfigPropertiesArgsDict(TypedDict):
     """
-    Application source config
+    The configuration for where the application should be loaded from.
     """
     external_url_config: NotRequired[pulumi.Input[Optional['ApplicationExternalUrlConfigArgsDict']]]
     """
@@ -216,7 +290,7 @@ class ApplicationSourceConfigPropertiesArgs:
     def __init__(__self__, *,
                  external_url_config: pulumi.Input[Optional['ApplicationExternalUrlConfigArgs']] = None):
         """
-        Application source config
+        The configuration for where the application should be loaded from.
 
         :param pulumi.Input['ApplicationExternalUrlConfigArgs'] external_url_config: The external URL source for the application.
         """

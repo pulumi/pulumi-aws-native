@@ -447,6 +447,124 @@ func (o FirewallListenerPropertyArrayOutput) Index(i pulumi.IntInput) FirewallLi
 	}).(FirewallListenerPropertyOutput)
 }
 
+// A request for Network Firewall to create a NAT gateway for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates the NAT gateway in the specified subnet and the firewall proxies egress traffic through it. The NAT subnet must be a different subnet than the firewall endpoint subnet in the same Availability Zone.
+type FirewallNatGatewayCreateMapping struct {
+	// The allocation IDs of the Elastic IP addresses to assign to the NAT gateway. At least one is required.
+	AllocationIds []string `pulumi:"allocationIds"`
+	// The private IPv4 addresses for the NAT gateway, from the NAT subnet's range. Specify one for each Elastic IP in AllocationIds.
+	PrivateIps []string `pulumi:"privateIps"`
+	// The unique identifier of the subnet that Network Firewall creates the NAT gateway in. This must be a public subnet with a route to an internet gateway.
+	SubnetId string `pulumi:"subnetId"`
+}
+
+// FirewallNatGatewayCreateMappingInput is an input type that accepts FirewallNatGatewayCreateMappingArgs and FirewallNatGatewayCreateMappingOutput values.
+// You can construct a concrete instance of `FirewallNatGatewayCreateMappingInput` via:
+//
+//	FirewallNatGatewayCreateMappingArgs{...}
+type FirewallNatGatewayCreateMappingInput interface {
+	pulumi.Input
+
+	ToFirewallNatGatewayCreateMappingOutput() FirewallNatGatewayCreateMappingOutput
+	ToFirewallNatGatewayCreateMappingOutputWithContext(context.Context) FirewallNatGatewayCreateMappingOutput
+}
+
+// A request for Network Firewall to create a NAT gateway for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates the NAT gateway in the specified subnet and the firewall proxies egress traffic through it. The NAT subnet must be a different subnet than the firewall endpoint subnet in the same Availability Zone.
+type FirewallNatGatewayCreateMappingArgs struct {
+	// The allocation IDs of the Elastic IP addresses to assign to the NAT gateway. At least one is required.
+	AllocationIds pulumi.StringArrayInput `pulumi:"allocationIds"`
+	// The private IPv4 addresses for the NAT gateway, from the NAT subnet's range. Specify one for each Elastic IP in AllocationIds.
+	PrivateIps pulumi.StringArrayInput `pulumi:"privateIps"`
+	// The unique identifier of the subnet that Network Firewall creates the NAT gateway in. This must be a public subnet with a route to an internet gateway.
+	SubnetId pulumi.StringInput `pulumi:"subnetId"`
+}
+
+func (FirewallNatGatewayCreateMappingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallNatGatewayCreateMapping)(nil)).Elem()
+}
+
+func (i FirewallNatGatewayCreateMappingArgs) ToFirewallNatGatewayCreateMappingOutput() FirewallNatGatewayCreateMappingOutput {
+	return i.ToFirewallNatGatewayCreateMappingOutputWithContext(context.Background())
+}
+
+func (i FirewallNatGatewayCreateMappingArgs) ToFirewallNatGatewayCreateMappingOutputWithContext(ctx context.Context) FirewallNatGatewayCreateMappingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FirewallNatGatewayCreateMappingOutput)
+}
+
+// FirewallNatGatewayCreateMappingArrayInput is an input type that accepts FirewallNatGatewayCreateMappingArray and FirewallNatGatewayCreateMappingArrayOutput values.
+// You can construct a concrete instance of `FirewallNatGatewayCreateMappingArrayInput` via:
+//
+//	FirewallNatGatewayCreateMappingArray{ FirewallNatGatewayCreateMappingArgs{...} }
+type FirewallNatGatewayCreateMappingArrayInput interface {
+	pulumi.Input
+
+	ToFirewallNatGatewayCreateMappingArrayOutput() FirewallNatGatewayCreateMappingArrayOutput
+	ToFirewallNatGatewayCreateMappingArrayOutputWithContext(context.Context) FirewallNatGatewayCreateMappingArrayOutput
+}
+
+type FirewallNatGatewayCreateMappingArray []FirewallNatGatewayCreateMappingInput
+
+func (FirewallNatGatewayCreateMappingArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FirewallNatGatewayCreateMapping)(nil)).Elem()
+}
+
+func (i FirewallNatGatewayCreateMappingArray) ToFirewallNatGatewayCreateMappingArrayOutput() FirewallNatGatewayCreateMappingArrayOutput {
+	return i.ToFirewallNatGatewayCreateMappingArrayOutputWithContext(context.Background())
+}
+
+func (i FirewallNatGatewayCreateMappingArray) ToFirewallNatGatewayCreateMappingArrayOutputWithContext(ctx context.Context) FirewallNatGatewayCreateMappingArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FirewallNatGatewayCreateMappingArrayOutput)
+}
+
+// A request for Network Firewall to create a NAT gateway for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates the NAT gateway in the specified subnet and the firewall proxies egress traffic through it. The NAT subnet must be a different subnet than the firewall endpoint subnet in the same Availability Zone.
+type FirewallNatGatewayCreateMappingOutput struct{ *pulumi.OutputState }
+
+func (FirewallNatGatewayCreateMappingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallNatGatewayCreateMapping)(nil)).Elem()
+}
+
+func (o FirewallNatGatewayCreateMappingOutput) ToFirewallNatGatewayCreateMappingOutput() FirewallNatGatewayCreateMappingOutput {
+	return o
+}
+
+func (o FirewallNatGatewayCreateMappingOutput) ToFirewallNatGatewayCreateMappingOutputWithContext(ctx context.Context) FirewallNatGatewayCreateMappingOutput {
+	return o
+}
+
+// The allocation IDs of the Elastic IP addresses to assign to the NAT gateway. At least one is required.
+func (o FirewallNatGatewayCreateMappingOutput) AllocationIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FirewallNatGatewayCreateMapping) []string { return v.AllocationIds }).(pulumi.StringArrayOutput)
+}
+
+// The private IPv4 addresses for the NAT gateway, from the NAT subnet's range. Specify one for each Elastic IP in AllocationIds.
+func (o FirewallNatGatewayCreateMappingOutput) PrivateIps() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v FirewallNatGatewayCreateMapping) []string { return v.PrivateIps }).(pulumi.StringArrayOutput)
+}
+
+// The unique identifier of the subnet that Network Firewall creates the NAT gateway in. This must be a public subnet with a route to an internet gateway.
+func (o FirewallNatGatewayCreateMappingOutput) SubnetId() pulumi.StringOutput {
+	return o.ApplyT(func(v FirewallNatGatewayCreateMapping) string { return v.SubnetId }).(pulumi.StringOutput)
+}
+
+type FirewallNatGatewayCreateMappingArrayOutput struct{ *pulumi.OutputState }
+
+func (FirewallNatGatewayCreateMappingArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]FirewallNatGatewayCreateMapping)(nil)).Elem()
+}
+
+func (o FirewallNatGatewayCreateMappingArrayOutput) ToFirewallNatGatewayCreateMappingArrayOutput() FirewallNatGatewayCreateMappingArrayOutput {
+	return o
+}
+
+func (o FirewallNatGatewayCreateMappingArrayOutput) ToFirewallNatGatewayCreateMappingArrayOutputWithContext(ctx context.Context) FirewallNatGatewayCreateMappingArrayOutput {
+	return o
+}
+
+func (o FirewallNatGatewayCreateMappingArrayOutput) Index(i pulumi.IntInput) FirewallNatGatewayCreateMappingOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FirewallNatGatewayCreateMapping {
+		return vs[0].([]FirewallNatGatewayCreateMapping)[vs[1].(int)]
+	}).(FirewallNatGatewayCreateMappingOutput)
+}
+
 // A mapping to a NAT gateway that a proxy-mode firewall proxies egress traffic through.
 type FirewallNatGatewayMapping struct {
 	// The unique identifier of a NAT gateway.
@@ -2789,7 +2907,7 @@ type FirewallTag struct {
 	Value string `pulumi:"value"`
 }
 
-// The VPC and subnets for a proxy-mode firewall's endpoint. Provide this instead of the top-level VpcId and SubnetMappings when NoSourcePreservation is true.
+// The VPC and endpoint subnets for a proxy-mode firewall. To create a proxy-mode firewall, provide this and NatGatewayCreateMappings instead of the top-level VpcId and SubnetMappings. VpcId can't be changed after creation. To add an Availability Zone, add an endpoint subnet in that zone here together with a matching NatGatewayCreateMappings entry; to remove an Availability Zone, remove its endpoint subnet.
 type FirewallVpcEndpoint struct {
 	SubnetMappings []FirewallSubnetMapping `pulumi:"subnetMappings"`
 	// The unique identifier of the VPC for the firewall endpoint.
@@ -2807,7 +2925,7 @@ type FirewallVpcEndpointInput interface {
 	ToFirewallVpcEndpointOutputWithContext(context.Context) FirewallVpcEndpointOutput
 }
 
-// The VPC and subnets for a proxy-mode firewall's endpoint. Provide this instead of the top-level VpcId and SubnetMappings when NoSourcePreservation is true.
+// The VPC and endpoint subnets for a proxy-mode firewall. To create a proxy-mode firewall, provide this and NatGatewayCreateMappings instead of the top-level VpcId and SubnetMappings. VpcId can't be changed after creation. To add an Availability Zone, add an endpoint subnet in that zone here together with a matching NatGatewayCreateMappings entry; to remove an Availability Zone, remove its endpoint subnet.
 type FirewallVpcEndpointArgs struct {
 	SubnetMappings FirewallSubnetMappingArrayInput `pulumi:"subnetMappings"`
 	// The unique identifier of the VPC for the firewall endpoint.
@@ -2867,7 +2985,7 @@ func (i *firewallVpcEndpointPtrType) ToFirewallVpcEndpointPtrOutputWithContext(c
 	return pulumi.ToOutputWithContext(ctx, i).(FirewallVpcEndpointPtrOutput)
 }
 
-// The VPC and subnets for a proxy-mode firewall's endpoint. Provide this instead of the top-level VpcId and SubnetMappings when NoSourcePreservation is true.
+// The VPC and endpoint subnets for a proxy-mode firewall. To create a proxy-mode firewall, provide this and NatGatewayCreateMappings instead of the top-level VpcId and SubnetMappings. VpcId can't be changed after creation. To add an Availability Zone, add an endpoint subnet in that zone here together with a matching NatGatewayCreateMappings entry; to remove an Availability Zone, remove its endpoint subnet.
 type FirewallVpcEndpointOutput struct{ *pulumi.OutputState }
 
 func (FirewallVpcEndpointOutput) ElementType() reflect.Type {
@@ -3537,6 +3655,100 @@ func (o RuleGroupAddressArrayOutput) Index(i pulumi.IntInput) RuleGroupAddressOu
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RuleGroupAddress {
 		return vs[0].([]RuleGroupAddress)[vs[1].(int)]
 	}).(RuleGroupAddressOutput)
+}
+
+type RuleGroupContextSet struct {
+	Definition []string `pulumi:"definition"`
+}
+
+// RuleGroupContextSetInput is an input type that accepts RuleGroupContextSetArgs and RuleGroupContextSetOutput values.
+// You can construct a concrete instance of `RuleGroupContextSetInput` via:
+//
+//	RuleGroupContextSetArgs{...}
+type RuleGroupContextSetInput interface {
+	pulumi.Input
+
+	ToRuleGroupContextSetOutput() RuleGroupContextSetOutput
+	ToRuleGroupContextSetOutputWithContext(context.Context) RuleGroupContextSetOutput
+}
+
+type RuleGroupContextSetArgs struct {
+	Definition pulumi.StringArrayInput `pulumi:"definition"`
+}
+
+func (RuleGroupContextSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleGroupContextSet)(nil)).Elem()
+}
+
+func (i RuleGroupContextSetArgs) ToRuleGroupContextSetOutput() RuleGroupContextSetOutput {
+	return i.ToRuleGroupContextSetOutputWithContext(context.Background())
+}
+
+func (i RuleGroupContextSetArgs) ToRuleGroupContextSetOutputWithContext(ctx context.Context) RuleGroupContextSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleGroupContextSetOutput)
+}
+
+// RuleGroupContextSetMapInput is an input type that accepts RuleGroupContextSetMap and RuleGroupContextSetMapOutput values.
+// You can construct a concrete instance of `RuleGroupContextSetMapInput` via:
+//
+//	RuleGroupContextSetMap{ "key": RuleGroupContextSetArgs{...} }
+type RuleGroupContextSetMapInput interface {
+	pulumi.Input
+
+	ToRuleGroupContextSetMapOutput() RuleGroupContextSetMapOutput
+	ToRuleGroupContextSetMapOutputWithContext(context.Context) RuleGroupContextSetMapOutput
+}
+
+type RuleGroupContextSetMap map[string]RuleGroupContextSetInput
+
+func (RuleGroupContextSetMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]RuleGroupContextSet)(nil)).Elem()
+}
+
+func (i RuleGroupContextSetMap) ToRuleGroupContextSetMapOutput() RuleGroupContextSetMapOutput {
+	return i.ToRuleGroupContextSetMapOutputWithContext(context.Background())
+}
+
+func (i RuleGroupContextSetMap) ToRuleGroupContextSetMapOutputWithContext(ctx context.Context) RuleGroupContextSetMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleGroupContextSetMapOutput)
+}
+
+type RuleGroupContextSetOutput struct{ *pulumi.OutputState }
+
+func (RuleGroupContextSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleGroupContextSet)(nil)).Elem()
+}
+
+func (o RuleGroupContextSetOutput) ToRuleGroupContextSetOutput() RuleGroupContextSetOutput {
+	return o
+}
+
+func (o RuleGroupContextSetOutput) ToRuleGroupContextSetOutputWithContext(ctx context.Context) RuleGroupContextSetOutput {
+	return o
+}
+
+func (o RuleGroupContextSetOutput) Definition() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RuleGroupContextSet) []string { return v.Definition }).(pulumi.StringArrayOutput)
+}
+
+type RuleGroupContextSetMapOutput struct{ *pulumi.OutputState }
+
+func (RuleGroupContextSetMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]RuleGroupContextSet)(nil)).Elem()
+}
+
+func (o RuleGroupContextSetMapOutput) ToRuleGroupContextSetMapOutput() RuleGroupContextSetMapOutput {
+	return o
+}
+
+func (o RuleGroupContextSetMapOutput) ToRuleGroupContextSetMapOutputWithContext(ctx context.Context) RuleGroupContextSetMapOutput {
+	return o
+}
+
+func (o RuleGroupContextSetMapOutput) MapIndex(k pulumi.StringInput) RuleGroupContextSetOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) RuleGroupContextSet {
+		return vs[0].(map[string]RuleGroupContextSet)[vs[1].(string)]
+	}).(RuleGroupContextSetOutput)
 }
 
 type RuleGroupCustomAction struct {
@@ -4882,6 +5094,7 @@ func (o RuleGroupRuleOptionArrayOutput) Index(i pulumi.IntInput) RuleGroupRuleOp
 }
 
 type RuleGroupRuleVariables struct {
+	ContextSets map[string]RuleGroupContextSet `pulumi:"contextSets"`
 	// A list of IP addresses and address ranges, in CIDR notation.
 	IpSets map[string]RuleGroupIpSet `pulumi:"ipSets"`
 	// A list of port ranges.
@@ -4900,6 +5113,7 @@ type RuleGroupRuleVariablesInput interface {
 }
 
 type RuleGroupRuleVariablesArgs struct {
+	ContextSets RuleGroupContextSetMapInput `pulumi:"contextSets"`
 	// A list of IP addresses and address ranges, in CIDR notation.
 	IpSets RuleGroupIpSetMapInput `pulumi:"ipSets"`
 	// A list of port ranges.
@@ -4983,6 +5197,10 @@ func (o RuleGroupRuleVariablesOutput) ToRuleGroupRuleVariablesPtrOutputWithConte
 	}).(RuleGroupRuleVariablesPtrOutput)
 }
 
+func (o RuleGroupRuleVariablesOutput) ContextSets() RuleGroupContextSetMapOutput {
+	return o.ApplyT(func(v RuleGroupRuleVariables) map[string]RuleGroupContextSet { return v.ContextSets }).(RuleGroupContextSetMapOutput)
+}
+
 // A list of IP addresses and address ranges, in CIDR notation.
 func (o RuleGroupRuleVariablesOutput) IpSets() RuleGroupIpSetMapOutput {
 	return o.ApplyT(func(v RuleGroupRuleVariables) map[string]RuleGroupIpSet { return v.IpSets }).(RuleGroupIpSetMapOutput)
@@ -5015,6 +5233,15 @@ func (o RuleGroupRuleVariablesPtrOutput) Elem() RuleGroupRuleVariablesOutput {
 		var ret RuleGroupRuleVariables
 		return ret
 	}).(RuleGroupRuleVariablesOutput)
+}
+
+func (o RuleGroupRuleVariablesPtrOutput) ContextSets() RuleGroupContextSetMapOutput {
+	return o.ApplyT(func(v *RuleGroupRuleVariables) map[string]RuleGroupContextSet {
+		if v == nil {
+			return nil
+		}
+		return v.ContextSets
+	}).(RuleGroupContextSetMapOutput)
 }
 
 // A list of IP addresses and address ranges, in CIDR notation.
@@ -6925,6 +7152,8 @@ func (o TlsInspectionConfigurationServerCertificateConfigurationCheckCertificate
 }
 
 type TlsInspectionConfigurationServerCertificateScope struct {
+	// Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+	DeploymentMode *TlsInspectionConfigurationServerCertificateScopeDeploymentMode `pulumi:"deploymentMode"`
 	// The destination ports to decrypt for inspection, in Transmission Control Protocol (TCP) format. If not specified, this matches with any destination port.
 	//
 	// You can specify individual ports, for example `1994` , and you can specify port ranges, such as `1990:1994` .
@@ -6957,6 +7186,8 @@ type TlsInspectionConfigurationServerCertificateScopeInput interface {
 }
 
 type TlsInspectionConfigurationServerCertificateScopeArgs struct {
+	// Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+	DeploymentMode TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrInput `pulumi:"deploymentMode"`
 	// The destination ports to decrypt for inspection, in Transmission Control Protocol (TCP) format. If not specified, this matches with any destination port.
 	//
 	// You can specify individual ports, for example `1994` , and you can specify port ranges, such as `1990:1994` .
@@ -7026,6 +7257,13 @@ func (o TlsInspectionConfigurationServerCertificateScopeOutput) ToTlsInspectionC
 
 func (o TlsInspectionConfigurationServerCertificateScopeOutput) ToTlsInspectionConfigurationServerCertificateScopeOutputWithContext(ctx context.Context) TlsInspectionConfigurationServerCertificateScopeOutput {
 	return o
+}
+
+// Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+func (o TlsInspectionConfigurationServerCertificateScopeOutput) DeploymentMode() TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput {
+	return o.ApplyT(func(v TlsInspectionConfigurationServerCertificateScope) *TlsInspectionConfigurationServerCertificateScopeDeploymentMode {
+		return v.DeploymentMode
+	}).(TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput)
 }
 
 // The destination ports to decrypt for inspection, in Transmission Control Protocol (TCP) format. If not specified, this matches with any destination port.
@@ -7261,6 +7499,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallAvailabilityZoneMappingArrayInput)(nil)).Elem(), FirewallAvailabilityZoneMappingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallListenerPropertyInput)(nil)).Elem(), FirewallListenerPropertyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallListenerPropertyArrayInput)(nil)).Elem(), FirewallListenerPropertyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallNatGatewayCreateMappingInput)(nil)).Elem(), FirewallNatGatewayCreateMappingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallNatGatewayCreateMappingArrayInput)(nil)).Elem(), FirewallNatGatewayCreateMappingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallNatGatewayMappingInput)(nil)).Elem(), FirewallNatGatewayMappingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallNatGatewayMappingArrayInput)(nil)).Elem(), FirewallNatGatewayMappingArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallPolicyTypeInput)(nil)).Elem(), FirewallPolicyTypeArgs{})
@@ -7303,6 +7543,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleGroupActionDefinitionInput)(nil)).Elem(), RuleGroupActionDefinitionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleGroupAddressInput)(nil)).Elem(), RuleGroupAddressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleGroupAddressArrayInput)(nil)).Elem(), RuleGroupAddressArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleGroupContextSetInput)(nil)).Elem(), RuleGroupContextSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleGroupContextSetMapInput)(nil)).Elem(), RuleGroupContextSetMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleGroupCustomActionInput)(nil)).Elem(), RuleGroupCustomActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleGroupCustomActionArrayInput)(nil)).Elem(), RuleGroupCustomActionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleGroupDimensionInput)(nil)).Elem(), RuleGroupDimensionArgs{})
@@ -7364,6 +7606,8 @@ func init() {
 	pulumi.RegisterOutputType(FirewallAvailabilityZoneMappingArrayOutput{})
 	pulumi.RegisterOutputType(FirewallListenerPropertyOutput{})
 	pulumi.RegisterOutputType(FirewallListenerPropertyArrayOutput{})
+	pulumi.RegisterOutputType(FirewallNatGatewayCreateMappingOutput{})
+	pulumi.RegisterOutputType(FirewallNatGatewayCreateMappingArrayOutput{})
 	pulumi.RegisterOutputType(FirewallNatGatewayMappingOutput{})
 	pulumi.RegisterOutputType(FirewallNatGatewayMappingArrayOutput{})
 	pulumi.RegisterOutputType(FirewallPolicyTypeOutput{})
@@ -7408,6 +7652,8 @@ func init() {
 	pulumi.RegisterOutputType(RuleGroupActionDefinitionOutput{})
 	pulumi.RegisterOutputType(RuleGroupAddressOutput{})
 	pulumi.RegisterOutputType(RuleGroupAddressArrayOutput{})
+	pulumi.RegisterOutputType(RuleGroupContextSetOutput{})
+	pulumi.RegisterOutputType(RuleGroupContextSetMapOutput{})
 	pulumi.RegisterOutputType(RuleGroupCustomActionOutput{})
 	pulumi.RegisterOutputType(RuleGroupCustomActionArrayOutput{})
 	pulumi.RegisterOutputType(RuleGroupDimensionOutput{})

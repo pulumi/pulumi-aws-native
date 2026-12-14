@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Resource Type definition for AWS:AppIntegrations::Application
+ * Resource Type definition for AWS::AppIntegrations::Application
  */
 export class Application extends pulumi.CustomResource {
     /**
@@ -52,39 +52,39 @@ export class Application extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly applicationArn: pulumi.Output<string>;
     /**
-     * The application configuration. Cannot be used when IsService is true.
+     * The configuration settings for the application. Can't be used when IsService is true.
      */
     declare public readonly applicationConfig: pulumi.Output<outputs.appintegrations.ApplicationConfig | undefined>;
     /**
-     * Application source config
+     * The configuration for where the application should be loaded from.
      */
     declare public readonly applicationSourceConfig: pulumi.Output<outputs.appintegrations.ApplicationSourceConfigProperties>;
     /**
-     * The type of application
+     * The type of application.
      */
     declare public readonly applicationType: pulumi.Output<enums.appintegrations.ApplicationType | undefined>;
     /**
-     * The authentication configuration. Required when ApplicationType is A2A_SERVER.
+     * The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
      */
     declare public readonly authConfig: pulumi.Output<outputs.appintegrations.ApplicationAuthConfig | undefined>;
     /**
-     * The id of the application.
+     * A unique identifier for the application.
      */
     declare public /*out*/ readonly awsId: pulumi.Output<string>;
     /**
-     * The application description.
+     * The description of the application.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The iframe configuration
+     * The iframe configuration for the application.
      */
     declare public readonly iframeConfig: pulumi.Output<outputs.appintegrations.ApplicationIframeConfig | undefined>;
     /**
-     * The initialization timeout in milliseconds. Required when IsService is true.
+     * The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
      */
     declare public readonly initializationTimeout: pulumi.Output<number | undefined>;
     /**
-     * Indicates if the application is a service
+     * Indicates whether the application is a service.
      */
     declare public readonly isService: pulumi.Output<boolean | undefined>;
     /**
@@ -92,7 +92,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly lastModifiedRegion: pulumi.Output<string>;
     /**
-     * The time when the application was last modified.
+     * The last modified time of the application.
      */
     declare public /*out*/ readonly lastModifiedTime: pulumi.Output<string>;
     /**
@@ -108,7 +108,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly permissions: pulumi.Output<string[] | undefined>;
     /**
-     * The tags (keys and values) associated with the application.
+     * The tags used to organize, track, or control access for this resource.
      */
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
 
@@ -173,35 +173,35 @@ export class Application extends pulumi.CustomResource {
  */
 export interface ApplicationArgs {
     /**
-     * The application configuration. Cannot be used when IsService is true.
+     * The configuration settings for the application. Can't be used when IsService is true.
      */
     applicationConfig?: pulumi.Input<inputs.appintegrations.ApplicationConfigArgs | undefined>;
     /**
-     * Application source config
+     * The configuration for where the application should be loaded from.
      */
     applicationSourceConfig: pulumi.Input<inputs.appintegrations.ApplicationSourceConfigPropertiesArgs>;
     /**
-     * The type of application
+     * The type of application.
      */
     applicationType?: pulumi.Input<enums.appintegrations.ApplicationType | undefined>;
     /**
-     * The authentication configuration. Required when ApplicationType is A2A_SERVER.
+     * The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
      */
     authConfig?: pulumi.Input<inputs.appintegrations.ApplicationAuthConfigArgs | undefined>;
     /**
-     * The application description.
+     * The description of the application.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The iframe configuration
+     * The iframe configuration for the application.
      */
     iframeConfig?: pulumi.Input<inputs.appintegrations.ApplicationIframeConfigArgs | undefined>;
     /**
-     * The initialization timeout in milliseconds. Required when IsService is true.
+     * The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
      */
     initializationTimeout?: pulumi.Input<number | undefined>;
     /**
-     * Indicates if the application is a service
+     * Indicates whether the application is a service.
      */
     isService?: pulumi.Input<boolean | undefined>;
     /**
@@ -217,7 +217,7 @@ export interface ApplicationArgs {
      */
     permissions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The tags (keys and values) associated with the application.
+     * The tags used to organize, track, or control access for this resource.
      */
     tags?: pulumi.Input<pulumi.Input<inputs.TagArgs>[] | undefined>;
 }

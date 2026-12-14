@@ -826,7 +826,7 @@
         },
         "S3Bucket" : {
           "type" : "string",
-          "maxLength" : 62,
+          "maxLength" : 63,
           "minLength" : 1,
           "pattern" : "^[a-zA-Z0-9.-]+$"
         },

@@ -72,6 +72,18 @@ namespace Pulumi.AwsNative.Iam
         /// </summary>
         public readonly ImmutableArray<string> ClientIdList;
         /// <summary>
+        /// The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+        /// </summary>
+        public readonly Outputs.OidcProviderContextProvider? ContextProvider;
+        /// <summary>
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+        /// </summary>
+        public readonly string? IdentityCenterInstanceArn;
+        /// <summary>
+        /// The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance.
+        /// </summary>
+        public readonly string? IdentityStoreArn;
+        /// <summary>
         /// A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide* .
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
@@ -88,12 +100,21 @@ namespace Pulumi.AwsNative.Iam
 
             ImmutableArray<string> clientIdList,
 
+            Outputs.OidcProviderContextProvider? contextProvider,
+
+            string? identityCenterInstanceArn,
+
+            string? identityStoreArn,
+
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags,
 
             ImmutableArray<string> thumbprintList)
         {
             Arn = arn;
             ClientIdList = clientIdList;
+            ContextProvider = contextProvider;
+            IdentityCenterInstanceArn = identityCenterInstanceArn;
+            IdentityStoreArn = identityStoreArn;
             Tags = tags;
             ThumbprintList = thumbprintList;
         }

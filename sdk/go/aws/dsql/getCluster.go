@@ -47,6 +47,8 @@ type LookupClusterResult struct {
 	PolicyDocument *string `pulumi:"policyDocument"`
 	// The version number of the cluster's resource based policy
 	PolicyVersion *string `pulumi:"policyVersion"`
+	// The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+	RecoveryPeriodInDays *int `pulumi:"recoveryPeriodInDays"`
 	// The Amazon Resource Name (ARN) for the cluster.
 	ResourceArn *string `pulumi:"resourceArn"`
 	// The status of the cluster.
@@ -130,6 +132,11 @@ func (o LookupClusterResultOutput) PolicyDocument() pulumi.StringPtrOutput {
 // The version number of the cluster's resource based policy
 func (o LookupClusterResultOutput) PolicyVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupClusterResult) *string { return v.PolicyVersion }).(pulumi.StringPtrOutput)
+}
+
+// The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+func (o LookupClusterResultOutput) RecoveryPeriodInDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v LookupClusterResult) *int { return v.RecoveryPeriodInDays }).(pulumi.IntPtrOutput)
 }
 
 // The Amazon Resource Name (ARN) for the cluster.

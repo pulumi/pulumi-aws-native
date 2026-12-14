@@ -71,6 +71,10 @@ namespace Pulumi.AwsNative.CloudWatch
     [OutputType]
     public sealed class GetAlarmResult
     {
+        /// <summary>
+        /// Settings that change the content of the notifications and events that the alarm sends when its state changes.
+        ///  These settings apply to the alarm's actions, whichever state triggers them.
+        /// </summary>
         public readonly Outputs.AlarmActionConfiguration? ActionConfiguration;
         /// <summary>
         /// Indicates whether actions should be executed during any changes to the alarm state. The default is TRUE.

@@ -66,10 +66,14 @@ export class HostedZone extends pulumi.CustomResource {
      * The ID that Amazon Route 53 assigned to the hosted zone when you created it.
      */
     declare public /*out*/ readonly awsId: pulumi.Output<string>;
+    /**
+     * If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
+     *  If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a ``ConflictingDomainsExist`` error.
+     */
     declare public readonly delegationSetId: pulumi.Output<string | undefined>;
     /**
-     * A complex type that contains an optional comment.
-     *  If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.
+     * A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.
+     *  If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
      */
     declare public readonly hostedZoneConfig: pulumi.Output<outputs.route53.HostedZoneConfig | undefined>;
     /**
@@ -151,10 +155,14 @@ export class HostedZone extends pulumi.CustomResource {
  * The set of arguments for constructing a HostedZone resource.
  */
 export interface HostedZoneArgs {
+    /**
+     * If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
+     *  If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a ``ConflictingDomainsExist`` error.
+     */
     delegationSetId?: pulumi.Input<string | undefined>;
     /**
-     * A complex type that contains an optional comment.
-     *  If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.
+     * A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.
+     *  If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
      */
     hostedZoneConfig?: pulumi.Input<inputs.route53.HostedZoneConfigArgs | undefined>;
     /**

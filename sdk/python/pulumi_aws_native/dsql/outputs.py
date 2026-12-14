@@ -13,12 +13,19 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from ._enums import *
 
 __all__ = [
     'ClusterMetricGroup',
+    'ClusterPointInTimeSource',
+    'ClusterPointInTimeTarget',
+    'ClusterTimespec',
     'EncryptionDetailsProperties',
     'MultiRegionPropertiesProperties',
+    'SourceProperties',
+    'StreamKinesisTargetDefinition',
+    'StreamTargetDefinition',
 ]
 
 @pulumi.output_type
@@ -59,6 +66,120 @@ class ClusterMetricGroup(dict):
         The name of the metric group. Valid values: STATEMENT_STATISTICS.
         """
         return pulumi.get(self, "metric_group")
+
+
+@pulumi.output_type
+class ClusterPointInTimeSource(dict):
+    """
+    Restores the cluster from a source cluster's data at a point in time.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sourceClusterIdentifier":
+            suggest = "source_cluster_identifier"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ClusterPointInTimeSource. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ClusterPointInTimeSource.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ClusterPointInTimeSource.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 source_cluster_identifier: _builtins.str,
+                 target: 'outputs.ClusterPointInTimeTarget'):
+        """
+        Restores the cluster from a source cluster's data at a point in time.
+
+        :param _builtins.str source_cluster_identifier: The ID or ARN of the source cluster, in the same account and Region. A deleted cluster that is still inside its recovery window can be a source.
+        """
+        pulumi.set(__self__, "source_cluster_identifier", source_cluster_identifier)
+        pulumi.set(__self__, "target", target)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceClusterIdentifier")
+    def source_cluster_identifier(self) -> _builtins.str:
+        """
+        The ID or ARN of the source cluster, in the same account and Region. A deleted cluster that is still inside its recovery window can be a source.
+        """
+        return pulumi.get(self, "source_cluster_identifier")
+
+    @_builtins.property
+    @pulumi.getter
+    def target(self) -> 'outputs.ClusterPointInTimeTarget':
+        return pulumi.get(self, "target")
+
+
+@pulumi.output_type
+class ClusterPointInTimeTarget(dict):
+    """
+    The point in the source cluster's history to restore. Specify exactly one of Timestamp or Timespec.
+    """
+    def __init__(__self__, *,
+                 timespec: Optional['outputs.ClusterTimespec'] = None,
+                 timestamp: Optional[_builtins.str] = None):
+        """
+        The point in the source cluster's history to restore. Specify exactly one of Timestamp or Timespec.
+
+        :param _builtins.str timestamp: An instant in RFC 3339 format, for example 2026-06-13T18:30:00Z. Fractional seconds are kept to the millisecond.
+        """
+        if timespec is not None:
+            pulumi.set(__self__, "timespec", timespec)
+        if timestamp is not None:
+            pulumi.set(__self__, "timestamp", timestamp)
+
+    @_builtins.property
+    @pulumi.getter
+    def timespec(self) -> Optional['outputs.ClusterTimespec']:
+        return pulumi.get(self, "timespec")
+
+    @_builtins.property
+    @pulumi.getter
+    def timestamp(self) -> Optional[_builtins.str]:
+        """
+        An instant in RFC 3339 format, for example 2026-06-13T18:30:00Z. Fractional seconds are kept to the millisecond.
+        """
+        return pulumi.get(self, "timestamp")
+
+
+@pulumi.output_type
+class ClusterTimespec(dict):
+    """
+    An instant as seconds and nanoseconds since 1970-01-01T00:00:00Z.
+    """
+    def __init__(__self__, *,
+                 seconds: _builtins.int,
+                 nanoseconds: Optional[_builtins.int] = None):
+        """
+        An instant as seconds and nanoseconds since 1970-01-01T00:00:00Z.
+
+        :param _builtins.int seconds: Whole seconds since 1970-01-01T00:00:00Z.
+        :param _builtins.int nanoseconds: Nanoseconds added to Seconds, from 0 to 999999999. Defaults to 0.
+        """
+        pulumi.set(__self__, "seconds", seconds)
+        if nanoseconds is not None:
+            pulumi.set(__self__, "nanoseconds", nanoseconds)
+
+    @_builtins.property
+    @pulumi.getter
+    def seconds(self) -> _builtins.int:
+        """
+        Whole seconds since 1970-01-01T00:00:00Z.
+        """
+        return pulumi.get(self, "seconds")
+
+    @_builtins.property
+    @pulumi.getter
+    def nanoseconds(self) -> Optional[_builtins.int]:
+        """
+        Nanoseconds added to Seconds, from 0 to 999999999. Defaults to 0.
+        """
+        return pulumi.get(self, "nanoseconds")
 
 
 @pulumi.output_type
@@ -181,5 +302,116 @@ class MultiRegionPropertiesProperties(dict):
         The witness region in a multi-region cluster.
         """
         return pulumi.get(self, "witness_region")
+
+
+@pulumi.output_type
+class SourceProperties(dict):
+    """
+    Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "pointInTime":
+            suggest = "point_in_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SourceProperties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SourceProperties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SourceProperties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 point_in_time: 'outputs.ClusterPointInTimeSource'):
+        """
+        Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+        """
+        pulumi.set(__self__, "point_in_time", point_in_time)
+
+    @_builtins.property
+    @pulumi.getter(name="pointInTime")
+    def point_in_time(self) -> 'outputs.ClusterPointInTimeSource':
+        return pulumi.get(self, "point_in_time")
+
+
+@pulumi.output_type
+class StreamKinesisTargetDefinition(dict):
+    """
+    Kinesis stream target configuration.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "roleArn":
+            suggest = "role_arn"
+        elif key == "streamArn":
+            suggest = "stream_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in StreamKinesisTargetDefinition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        StreamKinesisTargetDefinition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        StreamKinesisTargetDefinition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 role_arn: _builtins.str,
+                 stream_arn: _builtins.str):
+        """
+        Kinesis stream target configuration.
+
+        :param _builtins.str role_arn: The ARN of the IAM role that grants permission to write to the Kinesis stream. This can be a standard role (arn:aws:iam::account-id:role/role-name) or a role with a path prefix (arn:aws:iam::account-id:role/service-role/role-name), such as roles auto-created by the console.
+        :param _builtins.str stream_arn: The ARN of the Kinesis stream.
+        """
+        pulumi.set(__self__, "role_arn", role_arn)
+        pulumi.set(__self__, "stream_arn", stream_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="roleArn")
+    def role_arn(self) -> _builtins.str:
+        """
+        The ARN of the IAM role that grants permission to write to the Kinesis stream. This can be a standard role (arn:aws:iam::account-id:role/role-name) or a role with a path prefix (arn:aws:iam::account-id:role/service-role/role-name), such as roles auto-created by the console.
+        """
+        return pulumi.get(self, "role_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="streamArn")
+    def stream_arn(self) -> _builtins.str:
+        """
+        The ARN of the Kinesis stream.
+        """
+        return pulumi.get(self, "stream_arn")
+
+
+@pulumi.output_type
+class StreamTargetDefinition(dict):
+    """
+    The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.
+    """
+    def __init__(__self__, *,
+                 kinesis: 'outputs.StreamKinesisTargetDefinition'):
+        """
+        The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.
+
+        :param 'StreamKinesisTargetDefinition' kinesis: The Amazon Kinesis Data Streams target: the ARN of the Kinesis data stream and the ARN of the IAM role that Aurora DSQL assumes to write to it.
+        """
+        pulumi.set(__self__, "kinesis", kinesis)
+
+    @_builtins.property
+    @pulumi.getter
+    def kinesis(self) -> 'outputs.StreamKinesisTargetDefinition':
+        """
+        The Amazon Kinesis Data Streams target: the ARN of the Kinesis data stream and the ARN of the IAM role that Aurora DSQL assumes to write to it.
+        """
+        return pulumi.get(self, "kinesis")
 
 

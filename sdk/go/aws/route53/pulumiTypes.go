@@ -324,7 +324,7 @@ type HealthCheckConfigProperties struct {
 	//
 	// In addition, if the value that you specify for `Type` is `HTTP` , `HTTPS` , `HTTP_STR_MATCH` , or `HTTPS_STR_MATCH` , Route 53 passes the value of `FullyQualifiedDomainName` in the `Host` header, as it does when you specify a value for `IPAddress` . If the value of `Type` is `TCP` , Route 53 doesn't pass a `Host` header.
 	FullyQualifiedDomainName *string `pulumi:"fullyQualifiedDomainName"`
-	// The ID of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
+	// The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
 	HealthCheckSourceId *string `pulumi:"healthCheckSourceId"`
 	// The number of child health checks that are associated with a `CALCULATED` health check that Amazon Route 53 must consider healthy for the `CALCULATED` health check to be considered healthy. To specify the child health checks that you want to associate with a `CALCULATED` health check, use the [ChildHealthChecks](https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHealthCheck.html#Route53-UpdateHealthCheck-request-ChildHealthChecks) element.
 	//
@@ -476,7 +476,7 @@ type HealthCheckConfigPropertiesArgs struct {
 	//
 	// In addition, if the value that you specify for `Type` is `HTTP` , `HTTPS` , `HTTP_STR_MATCH` , or `HTTPS_STR_MATCH` , Route 53 passes the value of `FullyQualifiedDomainName` in the `Host` header, as it does when you specify a value for `IPAddress` . If the value of `Type` is `TCP` , Route 53 doesn't pass a `Host` header.
 	FullyQualifiedDomainName pulumi.StringPtrInput `pulumi:"fullyQualifiedDomainName"`
-	// The ID of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
+	// The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
 	HealthCheckSourceId pulumi.StringPtrInput `pulumi:"healthCheckSourceId"`
 	// The number of child health checks that are associated with a `CALCULATED` health check that Amazon Route 53 must consider healthy for the `CALCULATED` health check to be considered healthy. To specify the child health checks that you want to associate with a `CALCULATED` health check, use the [ChildHealthChecks](https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHealthCheck.html#Route53-UpdateHealthCheck-request-ChildHealthChecks) element.
 	//
@@ -660,7 +660,7 @@ func (o HealthCheckConfigPropertiesOutput) FullyQualifiedDomainName() pulumi.Str
 	return o.ApplyT(func(v HealthCheckConfigProperties) *string { return v.FullyQualifiedDomainName }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
+// The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
 func (o HealthCheckConfigPropertiesOutput) HealthCheckSourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v HealthCheckConfigProperties) *string { return v.HealthCheckSourceId }).(pulumi.StringPtrOutput)
 }
@@ -910,7 +910,7 @@ func (o HealthCheckConfigPropertiesPtrOutput) FullyQualifiedDomainName() pulumi.
 	}).(pulumi.StringPtrOutput)
 }
 
-// The ID of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
+// The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
 func (o HealthCheckConfigPropertiesPtrOutput) HealthCheckSourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HealthCheckConfigProperties) *string {
 		if v == nil {
@@ -1307,10 +1307,11 @@ type HealthCheckTag struct {
 	Value string `pulumi:"value"`
 }
 
+// A Change Guardrail setting for a hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change.
 type HostedZoneChangeGuardrail struct {
-	// The name of the Change Guardrail.
+	// The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
 	Name HostedZoneChangeGuardrailName `pulumi:"name"`
-	// The status of the Change Guardrail. ENABLED makes Route 53 block the corresponding destructive change; DISABLED turns the guardrail off.
+	// The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.
 	Status HostedZoneChangeGuardrailStatus `pulumi:"status"`
 }
 
@@ -1325,10 +1326,11 @@ type HostedZoneChangeGuardrailInput interface {
 	ToHostedZoneChangeGuardrailOutputWithContext(context.Context) HostedZoneChangeGuardrailOutput
 }
 
+// A Change Guardrail setting for a hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change.
 type HostedZoneChangeGuardrailArgs struct {
-	// The name of the Change Guardrail.
+	// The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
 	Name HostedZoneChangeGuardrailNameInput `pulumi:"name"`
-	// The status of the Change Guardrail. ENABLED makes Route 53 block the corresponding destructive change; DISABLED turns the guardrail off.
+	// The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.
 	Status HostedZoneChangeGuardrailStatusInput `pulumi:"status"`
 }
 
@@ -1369,6 +1371,7 @@ func (i HostedZoneChangeGuardrailArray) ToHostedZoneChangeGuardrailArrayOutputWi
 	return pulumi.ToOutputWithContext(ctx, i).(HostedZoneChangeGuardrailArrayOutput)
 }
 
+// A Change Guardrail setting for a hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change.
 type HostedZoneChangeGuardrailOutput struct{ *pulumi.OutputState }
 
 func (HostedZoneChangeGuardrailOutput) ElementType() reflect.Type {
@@ -1383,12 +1386,12 @@ func (o HostedZoneChangeGuardrailOutput) ToHostedZoneChangeGuardrailOutputWithCo
 	return o
 }
 
-// The name of the Change Guardrail.
+// The name of the Change Guardrail. Valid values are “NS_OCCLUSION_CHECK“, “ALIAS_TARGET_CHECK“, “ACTIVE_RECORD_CHECK“, and “ACTIVE_DELEGATION_CHECK“. “NS_OCCLUSION_CHECK“ is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
 func (o HostedZoneChangeGuardrailOutput) Name() HostedZoneChangeGuardrailNameOutput {
 	return o.ApplyT(func(v HostedZoneChangeGuardrail) HostedZoneChangeGuardrailName { return v.Name }).(HostedZoneChangeGuardrailNameOutput)
 }
 
-// The status of the Change Guardrail. ENABLED makes Route 53 block the corresponding destructive change; DISABLED turns the guardrail off.
+// The status of the Change Guardrail. “ENABLED“ makes Route 53 block the corresponding change; “DISABLED“ turns the guardrail off.
 func (o HostedZoneChangeGuardrailOutput) Status() HostedZoneChangeGuardrailStatusOutput {
 	return o.ApplyT(func(v HostedZoneChangeGuardrail) HostedZoneChangeGuardrailStatus { return v.Status }).(HostedZoneChangeGuardrailStatusOutput)
 }
@@ -1413,10 +1416,11 @@ func (o HostedZoneChangeGuardrailArrayOutput) Index(i pulumi.IntInput) HostedZon
 	}).(HostedZoneChangeGuardrailOutput)
 }
 
+// The change history feature of a hosted zone. This complex type is read-only and reports whether change history is enabled and, when enabled, the earliest time the hosted zone's change history can be read from.
 type HostedZoneChangeHistory struct {
-	// The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when Status is ENABLED.
+	// The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when ``Status`` is ``ENABLED``.
 	RetentionStartsAt *string `pulumi:"retentionStartsAt"`
-	// Whether change history is enabled for the hosted zone.
+	// Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.
 	Status *HostedZoneChangeHistoryStatus `pulumi:"status"`
 }
 
@@ -1431,10 +1435,11 @@ type HostedZoneChangeHistoryInput interface {
 	ToHostedZoneChangeHistoryOutputWithContext(context.Context) HostedZoneChangeHistoryOutput
 }
 
+// The change history feature of a hosted zone. This complex type is read-only and reports whether change history is enabled and, when enabled, the earliest time the hosted zone's change history can be read from.
 type HostedZoneChangeHistoryArgs struct {
-	// The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when Status is ENABLED.
+	// The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when ``Status`` is ``ENABLED``.
 	RetentionStartsAt pulumi.StringPtrInput `pulumi:"retentionStartsAt"`
-	// Whether change history is enabled for the hosted zone.
+	// Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.
 	Status HostedZoneChangeHistoryStatusPtrInput `pulumi:"status"`
 }
 
@@ -1491,6 +1496,7 @@ func (i *hostedZoneChangeHistoryPtrType) ToHostedZoneChangeHistoryPtrOutputWithC
 	return pulumi.ToOutputWithContext(ctx, i).(HostedZoneChangeHistoryPtrOutput)
 }
 
+// The change history feature of a hosted zone. This complex type is read-only and reports whether change history is enabled and, when enabled, the earliest time the hosted zone's change history can be read from.
 type HostedZoneChangeHistoryOutput struct{ *pulumi.OutputState }
 
 func (HostedZoneChangeHistoryOutput) ElementType() reflect.Type {
@@ -1515,12 +1521,12 @@ func (o HostedZoneChangeHistoryOutput) ToHostedZoneChangeHistoryPtrOutputWithCon
 	}).(HostedZoneChangeHistoryPtrOutput)
 }
 
-// The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when Status is ENABLED.
+// The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when “Status“ is “ENABLED“.
 func (o HostedZoneChangeHistoryOutput) RetentionStartsAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v HostedZoneChangeHistory) *string { return v.RetentionStartsAt }).(pulumi.StringPtrOutput)
 }
 
-// Whether change history is enabled for the hosted zone.
+// Whether change history is enabled for the hosted zone. Valid values are “ENABLED“ and “DISABLED“.
 func (o HostedZoneChangeHistoryOutput) Status() HostedZoneChangeHistoryStatusPtrOutput {
 	return o.ApplyT(func(v HostedZoneChangeHistory) *HostedZoneChangeHistoryStatus { return v.Status }).(HostedZoneChangeHistoryStatusPtrOutput)
 }
@@ -1549,7 +1555,7 @@ func (o HostedZoneChangeHistoryPtrOutput) Elem() HostedZoneChangeHistoryOutput {
 	}).(HostedZoneChangeHistoryOutput)
 }
 
-// The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when Status is ENABLED.
+// The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when “Status“ is “ENABLED“.
 func (o HostedZoneChangeHistoryPtrOutput) RetentionStartsAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HostedZoneChangeHistory) *string {
 		if v == nil {
@@ -1559,7 +1565,7 @@ func (o HostedZoneChangeHistoryPtrOutput) RetentionStartsAt() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Whether change history is enabled for the hosted zone.
+// Whether change history is enabled for the hosted zone. Valid values are “ENABLED“ and “DISABLED“.
 func (o HostedZoneChangeHistoryPtrOutput) Status() HostedZoneChangeHistoryStatusPtrOutput {
 	return o.ApplyT(func(v *HostedZoneChangeHistory) *HostedZoneChangeHistoryStatus {
 		if v == nil {
@@ -1569,10 +1575,11 @@ func (o HostedZoneChangeHistoryPtrOutput) Status() HostedZoneChangeHistoryStatus
 	}).(HostedZoneChangeHistoryStatusPtrOutput)
 }
 
-// A complex type that contains an optional comment about your hosted zone. If you don't want to specify a comment, omit both the “HostedZoneConfig“ and “Comment“ elements.
+// A complex type that contains an optional comment about your hosted zone and the hosted zone's service tier. If you don't want to specify a comment or a service tier, omit the “HostedZoneConfig“ element and its child elements.
 type HostedZoneConfig struct {
 	// Any comments that you want to include about the hosted zone.
-	Comment        *string                         `pulumi:"comment"`
+	Comment *string `pulumi:"comment"`
+	// The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.
 	HostedZoneTier *HostedZoneConfigHostedZoneTier `pulumi:"hostedZoneTier"`
 }
 
@@ -1587,10 +1594,11 @@ type HostedZoneConfigInput interface {
 	ToHostedZoneConfigOutputWithContext(context.Context) HostedZoneConfigOutput
 }
 
-// A complex type that contains an optional comment about your hosted zone. If you don't want to specify a comment, omit both the “HostedZoneConfig“ and “Comment“ elements.
+// A complex type that contains an optional comment about your hosted zone and the hosted zone's service tier. If you don't want to specify a comment or a service tier, omit the “HostedZoneConfig“ element and its child elements.
 type HostedZoneConfigArgs struct {
 	// Any comments that you want to include about the hosted zone.
-	Comment        pulumi.StringPtrInput                  `pulumi:"comment"`
+	Comment pulumi.StringPtrInput `pulumi:"comment"`
+	// The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.
 	HostedZoneTier HostedZoneConfigHostedZoneTierPtrInput `pulumi:"hostedZoneTier"`
 }
 
@@ -1647,7 +1655,7 @@ func (i *hostedZoneConfigPtrType) ToHostedZoneConfigPtrOutputWithContext(ctx con
 	return pulumi.ToOutputWithContext(ctx, i).(HostedZoneConfigPtrOutput)
 }
 
-// A complex type that contains an optional comment about your hosted zone. If you don't want to specify a comment, omit both the “HostedZoneConfig“ and “Comment“ elements.
+// A complex type that contains an optional comment about your hosted zone and the hosted zone's service tier. If you don't want to specify a comment or a service tier, omit the “HostedZoneConfig“ element and its child elements.
 type HostedZoneConfigOutput struct{ *pulumi.OutputState }
 
 func (HostedZoneConfigOutput) ElementType() reflect.Type {
@@ -1677,6 +1685,7 @@ func (o HostedZoneConfigOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v HostedZoneConfig) *string { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
+// The service tier of the hosted zone. Specify “ADVANCED“ for the advanced tier; specify “STANDARD“ or omit the property for the standard tier.
 func (o HostedZoneConfigOutput) HostedZoneTier() HostedZoneConfigHostedZoneTierPtrOutput {
 	return o.ApplyT(func(v HostedZoneConfig) *HostedZoneConfigHostedZoneTier { return v.HostedZoneTier }).(HostedZoneConfigHostedZoneTierPtrOutput)
 }
@@ -1715,6 +1724,7 @@ func (o HostedZoneConfigPtrOutput) Comment() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// The service tier of the hosted zone. Specify “ADVANCED“ for the advanced tier; specify “STANDARD“ or omit the property for the standard tier.
 func (o HostedZoneConfigPtrOutput) HostedZoneTier() HostedZoneConfigHostedZoneTierPtrOutput {
 	return o.ApplyT(func(v *HostedZoneConfig) *HostedZoneConfigHostedZoneTier {
 		if v == nil {
@@ -1726,10 +1736,14 @@ func (o HostedZoneConfigPtrOutput) HostedZoneTier() HostedZoneConfigHostedZoneTi
 
 // Represents the features configuration for a hosted zone, including the status of various features and any associated failure reasons.
 type HostedZoneFeatures struct {
-	ChangeGuardrails          []HostedZoneChangeGuardrail `pulumi:"changeGuardrails"`
-	ChangeHistory             *HostedZoneChangeHistory    `pulumi:"changeHistory"`
-	EnableAcceleratedRecovery *bool                       `pulumi:"enableAcceleratedRecovery"`
-	EnablePublicDnsFallback   *bool                       `pulumi:"enablePublicDnsFallback"`
+	// The Change Guardrail settings for the hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other guardrails are available only on the advanced tier.
+	ChangeGuardrails []HostedZoneChangeGuardrail `pulumi:"changeGuardrails"`
+	// The change history setting for the hosted zone. This property is read-only and reports whether change history is enabled for the hosted zone.
+	ChangeHistory             *HostedZoneChangeHistory `pulumi:"changeHistory"`
+	EnableAcceleratedRecovery *bool                    `pulumi:"enableAcceleratedRecovery"`
+	// Enables public DNS fallback for a private hosted zone. When a query for a name in the private hosted zone matches no existing name, Route 53 falls back to public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.
+	//  Supported on private hosted zones only, and only when the hosted zone is on the advanced tier.
+	EnablePublicDnsFallback *bool `pulumi:"enablePublicDnsFallback"`
 }
 
 // HostedZoneFeaturesInput is an input type that accepts HostedZoneFeaturesArgs and HostedZoneFeaturesOutput values.
@@ -1745,10 +1759,14 @@ type HostedZoneFeaturesInput interface {
 
 // Represents the features configuration for a hosted zone, including the status of various features and any associated failure reasons.
 type HostedZoneFeaturesArgs struct {
-	ChangeGuardrails          HostedZoneChangeGuardrailArrayInput `pulumi:"changeGuardrails"`
-	ChangeHistory             HostedZoneChangeHistoryPtrInput     `pulumi:"changeHistory"`
-	EnableAcceleratedRecovery pulumi.BoolPtrInput                 `pulumi:"enableAcceleratedRecovery"`
-	EnablePublicDnsFallback   pulumi.BoolPtrInput                 `pulumi:"enablePublicDnsFallback"`
+	// The Change Guardrail settings for the hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other guardrails are available only on the advanced tier.
+	ChangeGuardrails HostedZoneChangeGuardrailArrayInput `pulumi:"changeGuardrails"`
+	// The change history setting for the hosted zone. This property is read-only and reports whether change history is enabled for the hosted zone.
+	ChangeHistory             HostedZoneChangeHistoryPtrInput `pulumi:"changeHistory"`
+	EnableAcceleratedRecovery pulumi.BoolPtrInput             `pulumi:"enableAcceleratedRecovery"`
+	// Enables public DNS fallback for a private hosted zone. When a query for a name in the private hosted zone matches no existing name, Route 53 falls back to public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.
+	//  Supported on private hosted zones only, and only when the hosted zone is on the advanced tier.
+	EnablePublicDnsFallback pulumi.BoolPtrInput `pulumi:"enablePublicDnsFallback"`
 }
 
 func (HostedZoneFeaturesArgs) ElementType() reflect.Type {
@@ -1829,10 +1847,12 @@ func (o HostedZoneFeaturesOutput) ToHostedZoneFeaturesPtrOutputWithContext(ctx c
 	}).(HostedZoneFeaturesPtrOutput)
 }
 
+// The Change Guardrail settings for the hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change. “NS_OCCLUSION_CHECK“ is available on both the standard and advanced tiers; the other guardrails are available only on the advanced tier.
 func (o HostedZoneFeaturesOutput) ChangeGuardrails() HostedZoneChangeGuardrailArrayOutput {
 	return o.ApplyT(func(v HostedZoneFeatures) []HostedZoneChangeGuardrail { return v.ChangeGuardrails }).(HostedZoneChangeGuardrailArrayOutput)
 }
 
+// The change history setting for the hosted zone. This property is read-only and reports whether change history is enabled for the hosted zone.
 func (o HostedZoneFeaturesOutput) ChangeHistory() HostedZoneChangeHistoryPtrOutput {
 	return o.ApplyT(func(v HostedZoneFeatures) *HostedZoneChangeHistory { return v.ChangeHistory }).(HostedZoneChangeHistoryPtrOutput)
 }
@@ -1841,6 +1861,9 @@ func (o HostedZoneFeaturesOutput) EnableAcceleratedRecovery() pulumi.BoolPtrOutp
 	return o.ApplyT(func(v HostedZoneFeatures) *bool { return v.EnableAcceleratedRecovery }).(pulumi.BoolPtrOutput)
 }
 
+// Enables public DNS fallback for a private hosted zone. When a query for a name in the private hosted zone matches no existing name, Route 53 falls back to public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.
+//
+//	Supported on private hosted zones only, and only when the hosted zone is on the advanced tier.
 func (o HostedZoneFeaturesOutput) EnablePublicDnsFallback() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v HostedZoneFeatures) *bool { return v.EnablePublicDnsFallback }).(pulumi.BoolPtrOutput)
 }
@@ -1869,6 +1892,7 @@ func (o HostedZoneFeaturesPtrOutput) Elem() HostedZoneFeaturesOutput {
 	}).(HostedZoneFeaturesOutput)
 }
 
+// The Change Guardrail settings for the hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change. “NS_OCCLUSION_CHECK“ is available on both the standard and advanced tiers; the other guardrails are available only on the advanced tier.
 func (o HostedZoneFeaturesPtrOutput) ChangeGuardrails() HostedZoneChangeGuardrailArrayOutput {
 	return o.ApplyT(func(v *HostedZoneFeatures) []HostedZoneChangeGuardrail {
 		if v == nil {
@@ -1878,6 +1902,7 @@ func (o HostedZoneFeaturesPtrOutput) ChangeGuardrails() HostedZoneChangeGuardrai
 	}).(HostedZoneChangeGuardrailArrayOutput)
 }
 
+// The change history setting for the hosted zone. This property is read-only and reports whether change history is enabled for the hosted zone.
 func (o HostedZoneFeaturesPtrOutput) ChangeHistory() HostedZoneChangeHistoryPtrOutput {
 	return o.ApplyT(func(v *HostedZoneFeatures) *HostedZoneChangeHistory {
 		if v == nil {
@@ -1896,6 +1921,9 @@ func (o HostedZoneFeaturesPtrOutput) EnableAcceleratedRecovery() pulumi.BoolPtrO
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Enables public DNS fallback for a private hosted zone. When a query for a name in the private hosted zone matches no existing name, Route 53 falls back to public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.
+//
+//	Supported on private hosted zones only, and only when the hosted zone is on the advanced tier.
 func (o HostedZoneFeaturesPtrOutput) EnablePublicDnsFallback() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *HostedZoneFeatures) *bool {
 		if v == nil {

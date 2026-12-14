@@ -344,6 +344,45 @@
       "required" : [ "Min" ],
       "additionalProperties" : false
     },
+    "MultiRegionConfiguration" : {
+      "type" : "object",
+      "properties" : {
+        "RegionSelection" : {
+          "$ref" : "#/definitions/RegionSelectionConfiguration"
+        }
+      },
+      "required" : [ "RegionSelection" ],
+      "additionalProperties" : false
+    },
+    "RegionConfiguration" : {
+      "type" : "object",
+      "properties" : {
+        "Region" : {
+          "type" : "string",
+          "maxLength" : 64,
+          "minLength" : 1
+        }
+      },
+      "required" : [ "Region" ],
+      "additionalProperties" : false
+    },
+    "RegionSelectionConfiguration" : {
+      "type" : "object",
+      "properties" : {
+        "Regions" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/RegionConfiguration"
+          },
+          "maxItems" : 100,
+          "minItems" : 1,
+          "uniqueItems" : true,
+          "insertionOrder" : false
+        }
+      },
+      "required" : [ "Regions" ],
+      "additionalProperties" : false
+    },
     "ServiceManagedEc2AutoScalingConfiguration" : {
       "type" : "object",
       "properties" : {
@@ -422,6 +461,9 @@
         },
         "AutoScalingConfiguration" : {
           "$ref" : "#/definitions/ServiceManagedEc2AutoScalingConfiguration"
+        },
+        "MultiRegionConfiguration" : {
+          "$ref" : "#/definitions/MultiRegionConfiguration"
         }
       },
       "required" : [ "InstanceCapabilities", "InstanceMarketOptions" ],

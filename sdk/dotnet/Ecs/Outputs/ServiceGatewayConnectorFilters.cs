@@ -10,9 +10,18 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Ecs.Outputs
 {
 
+    /// <summary>
+    /// The filters that determine which gateway ingress paths a connector applies to.
+    /// </summary>
     [OutputType]
     public sealed class ServiceGatewayConnectorFilters
     {
+        /// <summary>
+        /// The access types of the gateway ingress paths that the connector applies to.
+        ///  The access type can be one of the following values:
+        ///   +  ``PUBLIC`` - The ingress path is publicly accessible.
+        ///   +  ``PRIVATE`` - The ingress path is only accessible privately.
+        /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Ecs.ServiceGatewayConnectorFiltersAccessTypesItem> AccessTypes;
 
         [OutputConstructor]

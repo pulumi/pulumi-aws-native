@@ -10,8 +10,14 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Ecs.Inputs
 {
 
+    /// <summary>
+    /// The strategy that a container uses to share a GPU with other containers. Specify exactly one member.
+    /// </summary>
     public sealed class TaskDefinitionSharingStrategyArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Shares a GPU between containers by using NVIDIA Multi-Process Service (MPS). You specify the GPU memory to allocate to the container and, optionally, the maximum percentage of the GPU's compute capacity that the container can use.
+        /// </summary>
         [Input("nvidiaMps", required: true)]
         public Input<Inputs.TaskDefinitionNvidiaMpsAllocationArgs> NvidiaMps { get; set; } = null!;
 

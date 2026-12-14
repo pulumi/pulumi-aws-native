@@ -10,14 +10,26 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.AppIntegrations.Inputs
 {
 
+    /// <summary>
+    /// The authentication settings that Connect Customer uses to call an external application endpoint.
+    /// </summary>
     public sealed class ApplicationAuthConfigArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The value that Connect Customer uses as the audience (aud) claim of the JSON Web Token (JWT) that it issues. You can specify it only when AuthType is CONNECT_JWT. If you don't specify it, the audience is the AccessUrl of the application. The value can't contain connect.amazonaws.com.
+        /// </summary>
         [Input("audienceOverride")]
         public Input<string>? AudienceOverride { get; set; }
 
+        /// <summary>
+        /// The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
+        /// </summary>
         [Input("authType", required: true)]
         public Input<Pulumi.AwsNative.AppIntegrations.ApplicationAuthConfigAuthType> AuthType { get; set; } = null!;
 
+        /// <summary>
+        /// The ARN of the AWS Secrets Manager secret that stores the credentials. The secret must be accessible to Connect Customer. Required when AuthType is API_KEY. Don't specify it when AuthType is CONNECT_JWT.
+        /// </summary>
         [Input("credentialProviderIdentifier")]
         public Input<string>? CredentialProviderIdentifier { get; set; }
 

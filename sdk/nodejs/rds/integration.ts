@@ -60,6 +60,7 @@ export class Integration extends pulumi.CustomResource {
      * Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse.
      */
     declare public readonly dataFilter: pulumi.Output<string | undefined>;
+    declare public readonly dataRules: pulumi.Output<string | undefined>;
     /**
      * A description of the integration.
      */
@@ -80,8 +81,9 @@ export class Integration extends pulumi.CustomResource {
      * The Amazon Resource Name (ARN) of the database to use as the source for replication.
      */
     declare public readonly sourceArn: pulumi.Output<string>;
+    declare public /*out*/ readonly statistics: pulumi.Output<outputs.rds.IntegrationStatistics>;
     /**
-     * A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+     * An optional array of key-value pairs to apply to this integration.
      */
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
     /**
@@ -108,6 +110,7 @@ export class Integration extends pulumi.CustomResource {
             }
             resourceInputs["additionalEncryptionContext"] = args?.additionalEncryptionContext;
             resourceInputs["dataFilter"] = args?.dataFilter;
+            resourceInputs["dataRules"] = args?.dataRules;
             resourceInputs["description"] = args?.description;
             resourceInputs["integrationName"] = args?.integrationName;
             resourceInputs["kmsKeyId"] = args?.kmsKeyId;
@@ -116,15 +119,18 @@ export class Integration extends pulumi.CustomResource {
             resourceInputs["targetArn"] = args?.targetArn;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["integrationArn"] = undefined /*out*/;
+            resourceInputs["statistics"] = undefined /*out*/;
         } else {
             resourceInputs["additionalEncryptionContext"] = undefined /*out*/;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["dataFilter"] = undefined /*out*/;
+            resourceInputs["dataRules"] = undefined /*out*/;
             resourceInputs["description"] = undefined /*out*/;
             resourceInputs["integrationArn"] = undefined /*out*/;
             resourceInputs["integrationName"] = undefined /*out*/;
             resourceInputs["kmsKeyId"] = undefined /*out*/;
             resourceInputs["sourceArn"] = undefined /*out*/;
+            resourceInputs["statistics"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["targetArn"] = undefined /*out*/;
         }
@@ -148,6 +154,7 @@ export interface IntegrationArgs {
      * Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse.
      */
     dataFilter?: pulumi.Input<string | undefined>;
+    dataRules?: pulumi.Input<string | undefined>;
     /**
      * A description of the integration.
      */
@@ -165,7 +172,7 @@ export interface IntegrationArgs {
      */
     sourceArn: pulumi.Input<string>;
     /**
-     * A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+     * An optional array of key-value pairs to apply to this integration.
      */
     tags?: pulumi.Input<pulumi.Input<inputs.TagArgs>[] | undefined>;
     /**

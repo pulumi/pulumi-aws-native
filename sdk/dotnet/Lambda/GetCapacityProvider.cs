@@ -12,19 +12,19 @@ namespace Pulumi.AwsNative.Lambda
     public static class GetCapacityProvider
     {
         /// <summary>
-        /// Creates a capacity provider that manages compute resources for Lambda functions
+        /// Creates a capacity provider that manages compute resources for Lambda Event Functions
         /// </summary>
         public static Task<GetCapacityProviderResult> InvokeAsync(GetCapacityProviderArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetCapacityProviderResult>("aws-native:lambda:getCapacityProvider", args ?? new GetCapacityProviderArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Creates a capacity provider that manages compute resources for Lambda functions
+        /// Creates a capacity provider that manages compute resources for Lambda Event Functions
         /// </summary>
         public static Output<GetCapacityProviderResult> Invoke(GetCapacityProviderInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetCapacityProviderResult>("aws-native:lambda:getCapacityProvider", args ?? new GetCapacityProviderInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Creates a capacity provider that manages compute resources for Lambda functions
+        /// Creates a capacity provider that manages compute resources for Lambda Event Functions
         /// </summary>
         public static Output<GetCapacityProviderResult> Invoke(GetCapacityProviderInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetCapacityProviderResult>("aws-native:lambda:getCapacityProvider", args ?? new GetCapacityProviderInvokeArgs(), options.WithDefaults());

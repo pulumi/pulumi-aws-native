@@ -120,6 +120,13 @@ export const BucketDefaultRetentionMode = {
  */
 export type BucketDefaultRetentionMode = (typeof BucketDefaultRetentionMode)[keyof typeof BucketDefaultRetentionMode];
 
+export const BucketDefaultStorageClass = {
+    Standard: "STANDARD",
+    IntelligentTiering: "INTELLIGENT_TIERING",
+} as const;
+
+export type BucketDefaultStorageClass = (typeof BucketDefaultStorageClass)[keyof typeof BucketDefaultStorageClass];
+
 export const BucketDeleteMarkerReplicationStatus = {
     Disabled: "Disabled",
     Enabled: "Enabled",

@@ -25,7 +25,8 @@ type ProjectMembership struct {
 	MemberIdentifier     pulumi.StringOutput                         `pulumi:"memberIdentifier"`
 	MemberIdentifierType ProjectMembershipMemberIdentifierTypeOutput `pulumi:"memberIdentifierType"`
 	// The ID of the project for which this project membership was created.
-	ProjectIdentifier pulumi.StringOutput `pulumi:"projectIdentifier"`
+	ProjectIdentifier        pulumi.StringOutput    `pulumi:"projectIdentifier"`
+	UserCreatedDesignationId pulumi.StringPtrOutput `pulumi:"userCreatedDesignationId"`
 }
 
 // NewProjectMembership registers a new resource with the given unique name, arguments, and options.
@@ -99,7 +100,8 @@ type projectMembershipArgs struct {
 	// The details about a project member.
 	Member interface{} `pulumi:"member"`
 	// The ID of the project for which this project membership was created.
-	ProjectIdentifier string `pulumi:"projectIdentifier"`
+	ProjectIdentifier        string  `pulumi:"projectIdentifier"`
+	UserCreatedDesignationId *string `pulumi:"userCreatedDesignationId"`
 }
 
 // The set of arguments for constructing a ProjectMembership resource.
@@ -111,7 +113,8 @@ type ProjectMembershipArgs struct {
 	// The details about a project member.
 	Member pulumi.Input
 	// The ID of the project for which this project membership was created.
-	ProjectIdentifier pulumi.StringInput
+	ProjectIdentifier        pulumi.StringInput
+	UserCreatedDesignationId pulumi.StringPtrInput
 }
 
 func (ProjectMembershipArgs) ElementType() reflect.Type {
@@ -177,6 +180,10 @@ func (o ProjectMembershipOutput) MemberIdentifierType() ProjectMembershipMemberI
 // The ID of the project for which this project membership was created.
 func (o ProjectMembershipOutput) ProjectIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProjectMembership) pulumi.StringOutput { return v.ProjectIdentifier }).(pulumi.StringOutput)
+}
+
+func (o ProjectMembershipOutput) UserCreatedDesignationId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProjectMembership) pulumi.StringPtrOutput { return v.UserCreatedDesignationId }).(pulumi.StringPtrOutput)
 }
 
 func init() {

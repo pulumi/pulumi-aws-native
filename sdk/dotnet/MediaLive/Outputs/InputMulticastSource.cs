@@ -17,6 +17,14 @@ namespace Pulumi.AwsNative.MediaLive.Outputs
     public sealed class InputMulticastSource
     {
         /// <summary>
+        /// This represents the ip address of the device sending the secondary multicast stream.
+        /// </summary>
+        public readonly string? SecondarySourceIp;
+        /// <summary>
+        /// This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
+        /// </summary>
+        public readonly string? SecondaryUrl;
+        /// <summary>
         /// This represents the ip address of the device sending the multicast stream.
         /// </summary>
         public readonly string? SourceIp;
@@ -27,10 +35,16 @@ namespace Pulumi.AwsNative.MediaLive.Outputs
 
         [OutputConstructor]
         private InputMulticastSource(
+            string? secondarySourceIp,
+
+            string? secondaryUrl,
+
             string? sourceIp,
 
             string url)
         {
+            SecondarySourceIp = secondarySourceIp;
+            SecondaryUrl = secondaryUrl;
             SourceIp = sourceIp;
             Url = url;
         }

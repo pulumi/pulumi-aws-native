@@ -63,6 +63,9 @@ namespace Pulumi.AwsNative.Pcs
         [Output("instanceConfigs")]
         public Output<ImmutableArray<Outputs.ComputeNodeGroupInstanceConfig>> InstanceConfigs { get; private set; } = null!;
 
+        [Output("instanceHealthChecks")]
+        public Output<Outputs.ComputeNodeGroupInstanceHealthChecks?> InstanceHealthChecks { get; private set; } = null!;
+
         /// <summary>
         /// How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.
         /// </summary>
@@ -218,6 +221,9 @@ namespace Pulumi.AwsNative.Pcs
             get => _instanceConfigs ?? (_instanceConfigs = new InputList<Inputs.ComputeNodeGroupInstanceConfigArgs>());
             set => _instanceConfigs = value;
         }
+
+        [Input("instanceHealthChecks")]
+        public Input<Inputs.ComputeNodeGroupInstanceHealthChecksArgs>? InstanceHealthChecks { get; set; }
 
         /// <summary>
         /// How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.

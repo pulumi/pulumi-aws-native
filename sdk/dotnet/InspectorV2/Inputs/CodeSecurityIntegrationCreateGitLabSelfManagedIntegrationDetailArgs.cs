@@ -24,6 +24,9 @@ namespace Pulumi.AwsNative.InspectorV2.Inputs
         [Input("instanceUrl", required: true)]
         public Input<string> InstanceUrl { get; set; } = null!;
 
+        [Input("vpcConfiguration")]
+        public Input<Inputs.CodeSecurityIntegrationVpcConfigurationArgs>? VpcConfiguration { get; set; }
+
         public CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs()
         {
         }

@@ -143,6 +143,7 @@ __all__ = [
     'GatewayTargetCredentialProvider0Properties',
     'GatewayTargetCredentialProvider1Properties',
     'GatewayTargetCredentialProvider2Properties',
+    'GatewayTargetCredentialProvider3Properties',
     'GatewayTargetCredentialProviderConfiguration',
     'GatewayTargetHttpApiSchemaConfiguration',
     'GatewayTargetHttpConnectorSource',
@@ -185,6 +186,7 @@ __all__ = [
     'GatewayTargetSecretsManagerCertificateConfiguration',
     'GatewayTargetSelfManagedLatticeResourceProperties',
     'GatewayTargetStickinessConfiguration',
+    'GatewayTargetSvidCredentialProvider',
     'GatewayTargetTargetConfiguration0Properties',
     'GatewayTargetTargetConfiguration1Properties',
     'GatewayTargetTargetConfiguration2Properties',
@@ -5685,6 +5687,35 @@ class GatewayTargetCredentialProvider2Properties(dict):
 
 
 @pulumi.output_type
+class GatewayTargetCredentialProvider3Properties(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "svidCredentialProvider":
+            suggest = "svid_credential_provider"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewayTargetCredentialProvider3Properties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewayTargetCredentialProvider3Properties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewayTargetCredentialProvider3Properties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 svid_credential_provider: 'outputs.GatewayTargetSvidCredentialProvider'):
+        pulumi.set(__self__, "svid_credential_provider", svid_credential_provider)
+
+    @_builtins.property
+    @pulumi.getter(name="svidCredentialProvider")
+    def svid_credential_provider(self) -> 'outputs.GatewayTargetSvidCredentialProvider':
+        return pulumi.get(self, "svid_credential_provider")
+
+
+@pulumi.output_type
 class GatewayTargetCredentialProviderConfiguration(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -5707,10 +5738,10 @@ class GatewayTargetCredentialProviderConfiguration(dict):
 
     def __init__(__self__, *,
                  credential_provider_type: 'GatewayTargetCredentialProviderType',
-                 credential_provider: Optional[Union['outputs.GatewayTargetCredentialProvider0Properties', 'outputs.GatewayTargetCredentialProvider1Properties', 'outputs.GatewayTargetCredentialProvider2Properties']] = None):
+                 credential_provider: Optional[Union['outputs.GatewayTargetCredentialProvider0Properties', 'outputs.GatewayTargetCredentialProvider1Properties', 'outputs.GatewayTargetCredentialProvider2Properties', 'outputs.GatewayTargetCredentialProvider3Properties']] = None):
         """
         :param 'GatewayTargetCredentialProviderType' credential_provider_type: The credential provider type for the gateway target.
-        :param Union['GatewayTargetCredentialProvider0Properties', 'GatewayTargetCredentialProvider1Properties', 'GatewayTargetCredentialProvider2Properties'] credential_provider: The credential provider for the gateway target.
+        :param Union['GatewayTargetCredentialProvider0Properties', 'GatewayTargetCredentialProvider1Properties', 'GatewayTargetCredentialProvider2Properties', 'GatewayTargetCredentialProvider3Properties'] credential_provider: The credential provider for the gateway target.
         """
         pulumi.set(__self__, "credential_provider_type", credential_provider_type)
         if credential_provider is not None:
@@ -5726,7 +5757,7 @@ class GatewayTargetCredentialProviderConfiguration(dict):
 
     @_builtins.property
     @pulumi.getter(name="credentialProvider")
-    def credential_provider(self) -> Optional[Union['outputs.GatewayTargetCredentialProvider0Properties', 'outputs.GatewayTargetCredentialProvider1Properties', 'outputs.GatewayTargetCredentialProvider2Properties']]:
+    def credential_provider(self) -> Optional[Union['outputs.GatewayTargetCredentialProvider0Properties', 'outputs.GatewayTargetCredentialProvider1Properties', 'outputs.GatewayTargetCredentialProvider2Properties', 'outputs.GatewayTargetCredentialProvider3Properties']]:
         """
         The credential provider for the gateway target.
         """
@@ -6991,6 +7022,44 @@ class GatewayTargetStickinessConfiguration(dict):
     @pulumi.getter
     def timeout(self) -> Optional[_builtins.float]:
         return pulumi.get(self, "timeout")
+
+
+@pulumi.output_type
+class GatewayTargetSvidCredentialProvider(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "signingAlgorithm":
+            suggest = "signing_algorithm"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in GatewayTargetSvidCredentialProvider. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        GatewayTargetSvidCredentialProvider.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        GatewayTargetSvidCredentialProvider.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 audiences: Optional[Sequence[_builtins.str]] = None,
+                 signing_algorithm: Optional['GatewayTargetSvidSigningAlgorithm'] = None):
+        if audiences is not None:
+            pulumi.set(__self__, "audiences", audiences)
+        if signing_algorithm is not None:
+            pulumi.set(__self__, "signing_algorithm", signing_algorithm)
+
+    @_builtins.property
+    @pulumi.getter
+    def audiences(self) -> Optional[Sequence[_builtins.str]]:
+        return pulumi.get(self, "audiences")
+
+    @_builtins.property
+    @pulumi.getter(name="signingAlgorithm")
+    def signing_algorithm(self) -> Optional['GatewayTargetSvidSigningAlgorithm']:
+        return pulumi.get(self, "signing_algorithm")
 
 
 @pulumi.output_type

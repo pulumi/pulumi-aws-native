@@ -10,6 +10,9 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.AppIntegrations.Inputs
 {
 
+    /// <summary>
+    /// The configuration settings for the application.
+    /// </summary>
     public sealed class ApplicationConfigArgs : global::Pulumi.ResourceArgs
     {
         [Input("contactHandling")]

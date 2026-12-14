@@ -25,10 +25,13 @@ __all__ = [
 
 @pulumi.output_type
 class GetOTelEnrichmentResult:
-    def __init__(__self__, account_id=None, exclude_filters=None, include_filters=None, status=None):
+    def __init__(__self__, account_id=None, enable_tag_enrichment=None, exclude_filters=None, include_filters=None, status=None):
         if account_id and not isinstance(account_id, str):
             raise TypeError("Expected argument 'account_id' to be a str")
         pulumi.set(__self__, "account_id", account_id)
+        if enable_tag_enrichment and not isinstance(enable_tag_enrichment, bool):
+            raise TypeError("Expected argument 'enable_tag_enrichment' to be a bool")
+        pulumi.set(__self__, "enable_tag_enrichment", enable_tag_enrichment)
         if exclude_filters and not isinstance(exclude_filters, list):
             raise TypeError("Expected argument 'exclude_filters' to be a list")
         pulumi.set(__self__, "exclude_filters", exclude_filters)
@@ -46,6 +49,14 @@ class GetOTelEnrichmentResult:
         The AWS account ID. This is the primary identifier for this singleton resource.
         """
         return pulumi.get(self, "account_id")
+
+    @_builtins.property
+    @pulumi.getter(name="enableTagEnrichment")
+    def enable_tag_enrichment(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource ARN and resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this property when you create the resource, the default is true. Removing this property from the template does not change the stored value; to change it, set it to true or false.
+        """
+        return pulumi.get(self, "enable_tag_enrichment")
 
     @_builtins.property
     @pulumi.getter(name="excludeFilters")
@@ -76,6 +87,7 @@ class AwaitableGetOTelEnrichmentResult(GetOTelEnrichmentResult):
             yield self
         return GetOTelEnrichmentResult(
             account_id=self.account_id,
+            enable_tag_enrichment=self.enable_tag_enrichment,
             exclude_filters=self.exclude_filters,
             include_filters=self.include_filters,
             status=self.status)
@@ -95,6 +107,7 @@ def get_o_tel_enrichment(account_id: Optional[_builtins.str] = None,
 
     return AwaitableGetOTelEnrichmentResult(
         account_id=pulumi.get(__ret__, 'account_id'),
+        enable_tag_enrichment=pulumi.get(__ret__, 'enable_tag_enrichment'),
         exclude_filters=pulumi.get(__ret__, 'exclude_filters'),
         include_filters=pulumi.get(__ret__, 'include_filters'),
         status=pulumi.get(__ret__, 'status'))
@@ -111,6 +124,7 @@ def get_o_tel_enrichment_output(account_id: pulumi.Input[Optional[_builtins.str]
     __ret__ = pulumi.runtime.invoke_output('aws-native:cloudwatch:getOTelEnrichment', __args__, opts=opts, typ=GetOTelEnrichmentResult)
     return __ret__.apply(lambda __response__: GetOTelEnrichmentResult(
         account_id=pulumi.get(__response__, 'account_id'),
+        enable_tag_enrichment=pulumi.get(__response__, 'enable_tag_enrichment'),
         exclude_filters=pulumi.get(__response__, 'exclude_filters'),
         include_filters=pulumi.get(__response__, 'include_filters'),
         status=pulumi.get(__response__, 'status')))

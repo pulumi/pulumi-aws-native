@@ -36,6 +36,7 @@ export const EnvironmentHostInfoForCreateInstanceType = {
     I7iMetal48xl: "i7i.metal-48xl",
     R7iMetal24xl: "r7i.metal-24xl",
     R7iMetal48xl: "r7i.metal-48xl",
+    I7ieMetal24xl: "i7ie.metal-24xl",
 } as const;
 
 /**

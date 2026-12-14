@@ -33,6 +33,7 @@ class BucketArgs:
                  bucket_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket_namespace: pulumi.Input[Optional['BucketNamespace']] = None,
                  cors_configuration: pulumi.Input[Optional['BucketCorsConfigurationArgs']] = None,
+                 default_storage_class: pulumi.Input[Optional['BucketDefaultStorageClass']] = None,
                  intelligent_tiering_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['BucketIntelligentTieringConfigurationArgs']]]] = None,
                  inventory_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['BucketInventoryConfigurationArgs']]]] = None,
                  lifecycle_configuration: pulumi.Input[Optional['BucketLifecycleConfigurationArgs']] = None,
@@ -106,6 +107,8 @@ class BucketArgs:
             pulumi.set(__self__, "bucket_namespace", bucket_namespace)
         if cors_configuration is not None:
             pulumi.set(__self__, "cors_configuration", cors_configuration)
+        if default_storage_class is not None:
+            pulumi.set(__self__, "default_storage_class", default_storage_class)
         if intelligent_tiering_configurations is not None:
             pulumi.set(__self__, "intelligent_tiering_configurations", intelligent_tiering_configurations)
         if inventory_configurations is not None:
@@ -244,6 +247,15 @@ class BucketArgs:
     @cors_configuration.setter
     def cors_configuration(self, value: pulumi.Input[Optional['BucketCorsConfigurationArgs']]):
         pulumi.set(self, "cors_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultStorageClass")
+    def default_storage_class(self) -> pulumi.Input[Optional['BucketDefaultStorageClass']]:
+        return pulumi.get(self, "default_storage_class")
+
+    @default_storage_class.setter
+    def default_storage_class(self, value: pulumi.Input[Optional['BucketDefaultStorageClass']]):
+        pulumi.set(self, "default_storage_class", value)
 
     @_builtins.property
     @pulumi.getter(name="intelligentTieringConfigurations")
@@ -461,6 +473,7 @@ class Bucket(pulumi.CustomResource):
                  bucket_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket_namespace: pulumi.Input[Optional['BucketNamespace']] = None,
                  cors_configuration: pulumi.Input[Optional[Union['BucketCorsConfigurationArgs', 'BucketCorsConfigurationArgsDict', 'outputs.BucketCorsConfiguration']]] = None,
+                 default_storage_class: pulumi.Input[Optional['BucketDefaultStorageClass']] = None,
                  intelligent_tiering_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BucketIntelligentTieringConfigurationArgs', 'BucketIntelligentTieringConfigurationArgsDict', 'outputs.BucketIntelligentTieringConfiguration']]]]] = None,
                  inventory_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BucketInventoryConfigurationArgs', 'BucketInventoryConfigurationArgsDict', 'outputs.BucketInventoryConfiguration']]]]] = None,
                  lifecycle_configuration: pulumi.Input[Optional[Union['BucketLifecycleConfigurationArgs', 'BucketLifecycleConfigurationArgsDict', 'outputs.BucketLifecycleConfiguration']]] = None,
@@ -1528,6 +1541,7 @@ class Bucket(pulumi.CustomResource):
                  bucket_name_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  bucket_namespace: pulumi.Input[Optional['BucketNamespace']] = None,
                  cors_configuration: pulumi.Input[Optional[Union['BucketCorsConfigurationArgs', 'BucketCorsConfigurationArgsDict', 'outputs.BucketCorsConfiguration']]] = None,
+                 default_storage_class: pulumi.Input[Optional['BucketDefaultStorageClass']] = None,
                  intelligent_tiering_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BucketIntelligentTieringConfigurationArgs', 'BucketIntelligentTieringConfigurationArgsDict', 'outputs.BucketIntelligentTieringConfiguration']]]]] = None,
                  inventory_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['BucketInventoryConfigurationArgs', 'BucketInventoryConfigurationArgsDict', 'outputs.BucketInventoryConfiguration']]]]] = None,
                  lifecycle_configuration: pulumi.Input[Optional[Union['BucketLifecycleConfigurationArgs', 'BucketLifecycleConfigurationArgsDict', 'outputs.BucketLifecycleConfiguration']]] = None,
@@ -1562,6 +1576,7 @@ class Bucket(pulumi.CustomResource):
             __props__.__dict__["bucket_name_prefix"] = bucket_name_prefix
             __props__.__dict__["bucket_namespace"] = bucket_namespace
             __props__.__dict__["cors_configuration"] = cors_configuration
+            __props__.__dict__["default_storage_class"] = default_storage_class
             __props__.__dict__["intelligent_tiering_configurations"] = intelligent_tiering_configurations
             __props__.__dict__["inventory_configurations"] = inventory_configurations
             __props__.__dict__["lifecycle_configuration"] = lifecycle_configuration
@@ -1617,6 +1632,7 @@ class Bucket(pulumi.CustomResource):
         __props__.__dict__["bucket_name_prefix"] = None
         __props__.__dict__["bucket_namespace"] = None
         __props__.__dict__["cors_configuration"] = None
+        __props__.__dict__["default_storage_class"] = None
         __props__.__dict__["domain_name"] = None
         __props__.__dict__["dual_stack_domain_name"] = None
         __props__.__dict__["intelligent_tiering_configurations"] = None
@@ -1724,6 +1740,11 @@ class Bucket(pulumi.CustomResource):
         Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.
         """
         return pulumi.get(self, "cors_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultStorageClass")
+    def default_storage_class(self) -> pulumi.Output[Optional['BucketDefaultStorageClass']]:
+        return pulumi.get(self, "default_storage_class")
 
     @_builtins.property
     @pulumi.getter(name="domainName")

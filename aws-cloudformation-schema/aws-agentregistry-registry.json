@@ -15,7 +15,7 @@
       "permissions" : [ "agent-registry:CreateRegistry", "agent-registry:GetRegistry", "agent-registry:TagResource", "agent-registry:ListTagsForResource", "bedrock-agentcore:CreateWorkloadIdentity", "iam:CreateServiceLinkedRole", "kms:DescribeKey", "kms:CreateGrant", "kms:GenerateDataKeyWithoutPlaintext", "kms:ReEncryptFrom", "kms:ReEncryptTo", "kms:Decrypt", "kms:GenerateDataKey" ]
     },
     "update" : {
-      "permissions" : [ "agent-registry:UpdateRegistry", "agent-registry:GetRegistry", "agent-registry:TagResource", "agent-registry:UntagResource", "agent-registry:ListTagsForResource", "kms:Decrypt", "kms:GenerateDataKey" ]
+      "permissions" : [ "agent-registry:UpdateRegistry", "agent-registry:GetRegistry", "agent-registry:TagResource", "agent-registry:UntagResource", "agent-registry:ListTagsForResource", "kms:Decrypt", "iam:CreateServiceLinkedRole", "kms:GenerateDataKey" ]
     },
     "list" : {
       "permissions" : [ "agent-registry:ListRegistries" ]
@@ -155,9 +155,9 @@
       }
     },
     "AutoDetectionScope" : {
-      "description" : "The source from which resources are detected. ORGANIZATION sources resources from all member accounts of an AWS Organization.",
+      "description" : "The source from which resources are detected. ORGANIZATION sources resources from the management account and all member accounts of an AWS Organization. ACCOUNT sources resources from only the AWS account that owns the registry, and doesn't require an organization. An account can have one ACCOUNT-scoped registry per Region, including one with auto-detection disabled, so replacing it requires deleting the existing registry first. The scope can't be changed after it is set.",
       "type" : "string",
-      "enum" : [ "ORGANIZATION" ]
+      "enum" : [ "ORGANIZATION", "ACCOUNT" ]
     },
     "CustomJWTAuthorizerConfiguration" : {
       "description" : "Configuration for a custom JWT authorizer that validates inbound bearer tokens against an OpenID Connect identity provider.",

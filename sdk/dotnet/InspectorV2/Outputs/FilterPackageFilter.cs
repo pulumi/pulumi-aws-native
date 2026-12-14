@@ -17,7 +17,10 @@ namespace Pulumi.AwsNative.InspectorV2.Outputs
         public readonly Outputs.FilterNumberFilter? Epoch;
         public readonly Outputs.FilterStringFilter? FilePath;
         public readonly Outputs.FilterStringFilter? Name;
+        public readonly Outputs.FilterPurlQualifierFilter? PurlQualifier;
         public readonly Outputs.FilterStringFilter? Release;
+        public readonly Outputs.FilterRuntimeReachabilityFilter? RuntimeReachability;
+        public readonly Outputs.FilterRuntimeReachabilityReasonFilter? RuntimeReachabilityReason;
         public readonly Outputs.FilterStringFilter? SourceLambdaLayerArn;
         public readonly Outputs.FilterStringFilter? SourceLayerHash;
         public readonly Outputs.FilterStringFilter? Version;
@@ -32,7 +35,13 @@ namespace Pulumi.AwsNative.InspectorV2.Outputs
 
             Outputs.FilterStringFilter? name,
 
+            Outputs.FilterPurlQualifierFilter? purlQualifier,
+
             Outputs.FilterStringFilter? release,
+
+            Outputs.FilterRuntimeReachabilityFilter? runtimeReachability,
+
+            Outputs.FilterRuntimeReachabilityReasonFilter? runtimeReachabilityReason,
 
             Outputs.FilterStringFilter? sourceLambdaLayerArn,
 
@@ -44,7 +53,10 @@ namespace Pulumi.AwsNative.InspectorV2.Outputs
             Epoch = epoch;
             FilePath = filePath;
             Name = name;
+            PurlQualifier = purlQualifier;
             Release = release;
+            RuntimeReachability = runtimeReachability;
+            RuntimeReachabilityReason = runtimeReachabilityReason;
             SourceLambdaLayerArn = sourceLambdaLayerArn;
             SourceLayerHash = sourceLayerHash;
             Version = version;

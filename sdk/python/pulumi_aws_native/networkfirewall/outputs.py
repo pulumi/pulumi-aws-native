@@ -21,6 +21,7 @@ __all__ = [
     'ContainerAssociationContainerMonitoringConfiguration',
     'FirewallAvailabilityZoneMapping',
     'FirewallListenerProperty',
+    'FirewallNatGatewayCreateMapping',
     'FirewallNatGatewayMapping',
     'FirewallPolicy',
     'FirewallPolicyActionDefinition',
@@ -44,6 +45,7 @@ __all__ = [
     'RuleGroup',
     'RuleGroupActionDefinition',
     'RuleGroupAddress',
+    'RuleGroupContextSet',
     'RuleGroupCustomAction',
     'RuleGroupDimension',
     'RuleGroupHeader',
@@ -232,6 +234,73 @@ class FirewallListenerProperty(dict):
         The protocol the proxy listener uses.
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class FirewallNatGatewayCreateMapping(dict):
+    """
+    A request for Network Firewall to create a NAT gateway for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates the NAT gateway in the specified subnet and the firewall proxies egress traffic through it. The NAT subnet must be a different subnet than the firewall endpoint subnet in the same Availability Zone.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allocationIds":
+            suggest = "allocation_ids"
+        elif key == "subnetId":
+            suggest = "subnet_id"
+        elif key == "privateIps":
+            suggest = "private_ips"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FirewallNatGatewayCreateMapping. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FirewallNatGatewayCreateMapping.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FirewallNatGatewayCreateMapping.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allocation_ids: Sequence[_builtins.str],
+                 subnet_id: _builtins.str,
+                 private_ips: Optional[Sequence[_builtins.str]] = None):
+        """
+        A request for Network Firewall to create a NAT gateway for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates the NAT gateway in the specified subnet and the firewall proxies egress traffic through it. The NAT subnet must be a different subnet than the firewall endpoint subnet in the same Availability Zone.
+
+        :param Sequence[_builtins.str] allocation_ids: The allocation IDs of the Elastic IP addresses to assign to the NAT gateway. At least one is required.
+        :param _builtins.str subnet_id: The unique identifier of the subnet that Network Firewall creates the NAT gateway in. This must be a public subnet with a route to an internet gateway.
+        :param Sequence[_builtins.str] private_ips: The private IPv4 addresses for the NAT gateway, from the NAT subnet's range. Specify one for each Elastic IP in AllocationIds.
+        """
+        pulumi.set(__self__, "allocation_ids", allocation_ids)
+        pulumi.set(__self__, "subnet_id", subnet_id)
+        if private_ips is not None:
+            pulumi.set(__self__, "private_ips", private_ips)
+
+    @_builtins.property
+    @pulumi.getter(name="allocationIds")
+    def allocation_ids(self) -> Sequence[_builtins.str]:
+        """
+        The allocation IDs of the Elastic IP addresses to assign to the NAT gateway. At least one is required.
+        """
+        return pulumi.get(self, "allocation_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetId")
+    def subnet_id(self) -> _builtins.str:
+        """
+        The unique identifier of the subnet that Network Firewall creates the NAT gateway in. This must be a public subnet with a route to an internet gateway.
+        """
+        return pulumi.get(self, "subnet_id")
+
+    @_builtins.property
+    @pulumi.getter(name="privateIps")
+    def private_ips(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The private IPv4 addresses for the NAT gateway, from the NAT subnet's range. Specify one for each Elastic IP in AllocationIds.
+        """
+        return pulumi.get(self, "private_ips")
 
 
 @pulumi.output_type
@@ -1091,7 +1160,7 @@ class FirewallSubnetMapping(dict):
 @pulumi.output_type
 class FirewallVpcEndpoint(dict):
     """
-    The VPC and subnets for a proxy-mode firewall's endpoint. Provide this instead of the top-level VpcId and SubnetMappings when NoSourcePreservation is true.
+    The VPC and endpoint subnets for a proxy-mode firewall. To create a proxy-mode firewall, provide this and NatGatewayCreateMappings instead of the top-level VpcId and SubnetMappings. VpcId can't be changed after creation. To add an Availability Zone, add an endpoint subnet in that zone here together with a matching NatGatewayCreateMappings entry; to remove an Availability Zone, remove its endpoint subnet.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -1116,7 +1185,7 @@ class FirewallVpcEndpoint(dict):
                  subnet_mappings: Optional[Sequence['outputs.FirewallSubnetMapping']] = None,
                  vpc_id: Optional[_builtins.str] = None):
         """
-        The VPC and subnets for a proxy-mode firewall's endpoint. Provide this instead of the top-level VpcId and SubnetMappings when NoSourcePreservation is true.
+        The VPC and endpoint subnets for a proxy-mode firewall. To create a proxy-mode firewall, provide this and NatGatewayCreateMappings instead of the top-level VpcId and SubnetMappings. VpcId can't be changed after creation. To add an Availability Zone, add an endpoint subnet in that zone here together with a matching NatGatewayCreateMappings entry; to remove an Availability Zone, remove its endpoint subnet.
 
         :param _builtins.str vpc_id: The unique identifier of the VPC for the firewall endpoint.
         """
@@ -1411,6 +1480,18 @@ class RuleGroupAddress(dict):
         For more information about CIDR notation, see the Wikipedia entry [Classless Inter-Domain Routing](https://docs.aws.amazon.com/https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) .
         """
         return pulumi.get(self, "address_definition")
+
+
+@pulumi.output_type
+class RuleGroupContextSet(dict):
+    def __init__(__self__, *,
+                 definition: Sequence[_builtins.str]):
+        pulumi.set(__self__, "definition", definition)
+
+    @_builtins.property
+    @pulumi.getter
+    def definition(self) -> Sequence[_builtins.str]:
+        return pulumi.get(self, "definition")
 
 
 @pulumi.output_type
@@ -1984,7 +2065,9 @@ class RuleGroupRuleVariables(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "ipSets":
+        if key == "contextSets":
+            suggest = "context_sets"
+        elif key == "ipSets":
             suggest = "ip_sets"
         elif key == "portSets":
             suggest = "port_sets"
@@ -2001,16 +2084,24 @@ class RuleGroupRuleVariables(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 context_sets: Optional[Mapping[str, 'outputs.RuleGroupContextSet']] = None,
                  ip_sets: Optional[Mapping[str, 'outputs.RuleGroupIpSet']] = None,
                  port_sets: Optional[Mapping[str, 'outputs.RuleGroupPortSet']] = None):
         """
         :param Mapping[str, 'RuleGroupIpSet'] ip_sets: A list of IP addresses and address ranges, in CIDR notation.
         :param Mapping[str, 'RuleGroupPortSet'] port_sets: A list of port ranges.
         """
+        if context_sets is not None:
+            pulumi.set(__self__, "context_sets", context_sets)
         if ip_sets is not None:
             pulumi.set(__self__, "ip_sets", ip_sets)
         if port_sets is not None:
             pulumi.set(__self__, "port_sets", port_sets)
+
+    @_builtins.property
+    @pulumi.getter(name="contextSets")
+    def context_sets(self) -> Optional[Mapping[str, 'outputs.RuleGroupContextSet']]:
+        return pulumi.get(self, "context_sets")
 
     @_builtins.property
     @pulumi.getter(name="ipSets")
@@ -2773,7 +2864,9 @@ class TlsInspectionConfigurationServerCertificateScope(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "destinationPorts":
+        if key == "deploymentMode":
+            suggest = "deployment_mode"
+        elif key == "destinationPorts":
             suggest = "destination_ports"
         elif key == "sourcePorts":
             suggest = "source_ports"
@@ -2790,12 +2883,14 @@ class TlsInspectionConfigurationServerCertificateScope(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 deployment_mode: Optional['TlsInspectionConfigurationServerCertificateScopeDeploymentMode'] = None,
                  destination_ports: Optional[Sequence['outputs.TlsInspectionConfigurationPortRange']] = None,
                  destinations: Optional[Sequence['outputs.TlsInspectionConfigurationAddress']] = None,
                  protocols: Optional[Sequence[_builtins.int]] = None,
                  source_ports: Optional[Sequence['outputs.TlsInspectionConfigurationPortRange']] = None,
                  sources: Optional[Sequence['outputs.TlsInspectionConfigurationAddress']] = None):
         """
+        :param 'TlsInspectionConfigurationServerCertificateScopeDeploymentMode' deployment_mode: Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
         :param Sequence['TlsInspectionConfigurationPortRange'] destination_ports: The destination ports to decrypt for inspection, in Transmission Control Protocol (TCP) format. If not specified, this matches with any destination port.
                
                You can specify individual ports, for example `1994` , and you can specify port ranges, such as `1990:1994` .
@@ -2810,6 +2905,8 @@ class TlsInspectionConfigurationServerCertificateScope(dict):
         :param Sequence['TlsInspectionConfigurationAddress'] sources: The source IP addresses and address ranges to decrypt for inspection, in CIDR notation. If not specified, this
                matches with any source address.
         """
+        if deployment_mode is not None:
+            pulumi.set(__self__, "deployment_mode", deployment_mode)
         if destination_ports is not None:
             pulumi.set(__self__, "destination_ports", destination_ports)
         if destinations is not None:
@@ -2820,6 +2917,14 @@ class TlsInspectionConfigurationServerCertificateScope(dict):
             pulumi.set(__self__, "source_ports", source_ports)
         if sources is not None:
             pulumi.set(__self__, "sources", sources)
+
+    @_builtins.property
+    @pulumi.getter(name="deploymentMode")
+    def deployment_mode(self) -> Optional['TlsInspectionConfigurationServerCertificateScopeDeploymentMode']:
+        """
+        Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+        """
+        return pulumi.get(self, "deployment_mode")
 
     @_builtins.property
     @pulumi.getter(name="destinationPorts")

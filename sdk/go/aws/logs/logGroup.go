@@ -39,7 +39,8 @@ type LogGroup struct {
 	//  To associate an KMS key with the log group, specify the ARN of that KMS key here. If you do so, ingested data is encrypted using this key. This association is stored as long as the data encrypted with the KMS key is still within CWL. This enables CWL to decrypt this data whenever it is requested.
 	//  If you attempt to associate a KMS key with the log group but the KMS key doesn't exist or is deactivated, you will receive an ``InvalidParameterException`` error.
 	//  Log group data is always encrypted in CWL. If you omit this key, the encryption does not use KMS. For more information, see [Encrypt log data in using](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.html)
-	KmsKeyId pulumi.StringPtrOutput `pulumi:"kmsKeyId"`
+	KmsKeyId    pulumi.StringPtrOutput `pulumi:"kmsKeyId"`
+	LogGroupArn pulumi.StringOutput    `pulumi:"logGroupArn"`
 	// Specifies the log group class for this log group. There are two classes:
 	//   +  The ``Standard`` log class supports all CWL features.
 	//   +  The ``Infrequent Access`` log class supports a subset of CWL features and incurs lower costs.
@@ -260,6 +261,10 @@ func (o LogGroupOutput) FieldIndexPolicies() pulumi.ArrayOutput {
 //	Log group data is always encrypted in CWL. If you omit this key, the encryption does not use KMS. For more information, see [Encrypt log data in using](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.html)
 func (o LogGroupOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LogGroup) pulumi.StringPtrOutput { return v.KmsKeyId }).(pulumi.StringPtrOutput)
+}
+
+func (o LogGroupOutput) LogGroupArn() pulumi.StringOutput {
+	return o.ApplyT(func(v *LogGroup) pulumi.StringOutput { return v.LogGroupArn }).(pulumi.StringOutput)
 }
 
 // Specifies the log group class for this log group. There are two classes:

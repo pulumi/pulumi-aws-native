@@ -10157,7 +10157,7 @@ func (o RuleCapabilityTiersItemArrayOutput) Index(i pulumi.IntInput) RuleCapabil
 	}).(RuleCapabilityTiersItemOutput)
 }
 
-// The type of the filter.
+// The type of filter to apply. Valid values: “TAG“.
 type RulePreEvaluationFilterFilterType string
 
 const (
@@ -10321,7 +10321,7 @@ func (in *rulePreEvaluationFilterFilterTypePtr) ToRulePreEvaluationFilterFilterT
 	return pulumi.ToOutputWithContext(ctx, in).(RulePreEvaluationFilterFilterTypePtrOutput)
 }
 
-// The comparison operator for the filter.
+// The comparison operator for the filter condition. Valid values: “EQUALS“.
 type RulePreEvaluationFilterOperator string
 
 const (
@@ -10485,7 +10485,9 @@ func (in *rulePreEvaluationFilterOperatorPtr) ToRulePreEvaluationFilterOperatorP
 	return pulumi.ToOutputWithContext(ctx, in).(RulePreEvaluationFilterOperatorPtrOutput)
 }
 
-// The type of resource the filter applies to.
+// The type of resource to filter on. Valid values:
+//   - “CONTACT“ - Filter on attributes of the contact, such as tags assigned to the contact.
+//   - “CONTACT_EVALUATION“ - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the “OnContactEvaluationSubmit“ event source.
 type RulePreEvaluationFilterResourceType string
 
 const (
@@ -10995,7 +10997,6 @@ func (in *ruleReferenceTypePtr) ToRuleReferenceTypePtrOutputWithContext(ctx cont
 	return pulumi.ToOutputWithContext(ctx, in).(RuleReferenceTypePtrOutput)
 }
 
-// The priority of the notification.
 type RuleSendInAppNotificationActionPriority string
 
 const (
@@ -14308,6 +14309,7 @@ type WorkspaceVisibility string
 const (
 	WorkspaceVisibilityAll      = WorkspaceVisibility("ALL")
 	WorkspaceVisibilityAssigned = WorkspaceVisibility("ASSIGNED")
+	WorkspaceVisibilityPublic   = WorkspaceVisibility("PUBLIC")
 	WorkspaceVisibilityNone     = WorkspaceVisibility("NONE")
 )
 
@@ -14435,6 +14437,7 @@ func (o WorkspaceVisibilityPtrOutput) ToStringPtrOutputWithContext(ctx context.C
 //
 //	WorkspaceVisibilityAll
 //	WorkspaceVisibilityAssigned
+//	WorkspaceVisibilityPublic
 //	WorkspaceVisibilityNone
 type WorkspaceVisibilityInput interface {
 	pulumi.Input

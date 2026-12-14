@@ -71,6 +71,10 @@ class RotationScheduleHostedRotationLambda(dict):
             suggest = "master_secret_arn"
         elif key == "masterSecretKmsKeyArn":
             suggest = "master_secret_kms_key_arn"
+        elif key == "permissionsBoundaryArn":
+            suggest = "permissions_boundary_arn"
+        elif key == "roleArn":
+            suggest = "role_arn"
         elif key == "rotationLambdaName":
             suggest = "rotation_lambda_name"
         elif key == "superuserSecretArn":
@@ -99,6 +103,8 @@ class RotationScheduleHostedRotationLambda(dict):
                  kms_key_arn: Optional[_builtins.str] = None,
                  master_secret_arn: Optional[_builtins.str] = None,
                  master_secret_kms_key_arn: Optional[_builtins.str] = None,
+                 permissions_boundary_arn: Optional[_builtins.str] = None,
+                 role_arn: Optional[_builtins.str] = None,
                  rotation_lambda_name: Optional[_builtins.str] = None,
                  runtime: Optional[_builtins.str] = None,
                  superuser_secret_arn: Optional[_builtins.str] = None,
@@ -111,6 +117,8 @@ class RotationScheduleHostedRotationLambda(dict):
         :param _builtins.str kms_key_arn: The ARN of the KMS key that Secrets Manager uses to encrypt the secret. If you don't specify this value, then Secrets Manager uses the key aws/secretsmanager. If aws/secretsmanager doesn't yet exist, then Secrets Manager creates it for you automatically the first time it encrypts the secret value.
         :param _builtins.str master_secret_arn: The ARN of the secret that contains superuser credentials, if you use the alternating users rotation strategy. CloudFormation grants the execution role for the Lambda rotation function GetSecretValue permission to the secret in this property.
         :param _builtins.str master_secret_kms_key_arn: The ARN of the KMS key that Secrets Manager used to encrypt the superuser secret, if you use the alternating users strategy and the superuser secret is encrypted with a customer managed key. You don't need to specify this property if the superuser secret is encrypted using the key aws/secretsmanager. CloudFormation grants the execution role for the Lambda rotation function Decrypt, DescribeKey, and GenerateDataKey permission to the key in this property.
+        :param _builtins.str permissions_boundary_arn: The ARN of an IAM managed policy to use as the permissions boundary for the execution role that CloudFormation creates for the Lambda rotation function.
+        :param _builtins.str role_arn: The ARN of an IAM role to use as this function's execution role. If a role isn't specified, one is created for you automatically. This parameter cannot be used together with PermissionsBoundaryArn.
         :param _builtins.str rotation_lambda_name: The name of the Lambda rotation function.
         :param _builtins.str runtime: The python runtime associated with the Lambda function
         :param _builtins.str superuser_secret_arn: The ARN of the secret that contains superuser credentials, if you use the alternating users rotation strategy. CloudFormation grants the execution role for the Lambda rotation function GetSecretValue permission to the secret in this property.
@@ -127,6 +135,10 @@ class RotationScheduleHostedRotationLambda(dict):
             pulumi.set(__self__, "master_secret_arn", master_secret_arn)
         if master_secret_kms_key_arn is not None:
             pulumi.set(__self__, "master_secret_kms_key_arn", master_secret_kms_key_arn)
+        if permissions_boundary_arn is not None:
+            pulumi.set(__self__, "permissions_boundary_arn", permissions_boundary_arn)
+        if role_arn is not None:
+            pulumi.set(__self__, "role_arn", role_arn)
         if rotation_lambda_name is not None:
             pulumi.set(__self__, "rotation_lambda_name", rotation_lambda_name)
         if runtime is not None:
@@ -179,6 +191,22 @@ class RotationScheduleHostedRotationLambda(dict):
         The ARN of the KMS key that Secrets Manager used to encrypt the superuser secret, if you use the alternating users strategy and the superuser secret is encrypted with a customer managed key. You don't need to specify this property if the superuser secret is encrypted using the key aws/secretsmanager. CloudFormation grants the execution role for the Lambda rotation function Decrypt, DescribeKey, and GenerateDataKey permission to the key in this property.
         """
         return pulumi.get(self, "master_secret_kms_key_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="permissionsBoundaryArn")
+    def permissions_boundary_arn(self) -> Optional[_builtins.str]:
+        """
+        The ARN of an IAM managed policy to use as the permissions boundary for the execution role that CloudFormation creates for the Lambda rotation function.
+        """
+        return pulumi.get(self, "permissions_boundary_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="roleArn")
+    def role_arn(self) -> Optional[_builtins.str]:
+        """
+        The ARN of an IAM role to use as this function's execution role. If a role isn't specified, one is created for you automatically. This parameter cannot be used together with PermissionsBoundaryArn.
+        """
+        return pulumi.get(self, "role_arn")
 
     @_builtins.property
     @pulumi.getter(name="rotationLambdaName")

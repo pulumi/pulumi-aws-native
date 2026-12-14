@@ -79,6 +79,7 @@ export class ComputeNodeGroup extends pulumi.CustomResource {
      * A list of EC2 instance configurations that AWS PCS can provision in the compute node group.
      */
     declare public readonly instanceConfigs: pulumi.Output<outputs.pcs.ComputeNodeGroupInstanceConfig[]>;
+    declare public readonly instanceHealthChecks: pulumi.Output<outputs.pcs.ComputeNodeGroupInstanceHealthChecks | undefined>;
     /**
      * How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.
      */
@@ -156,6 +157,7 @@ export class ComputeNodeGroup extends pulumi.CustomResource {
             resourceInputs["customLaunchTemplate"] = args?.customLaunchTemplate;
             resourceInputs["iamInstanceProfileArn"] = args?.iamInstanceProfileArn;
             resourceInputs["instanceConfigs"] = args?.instanceConfigs;
+            resourceInputs["instanceHealthChecks"] = args?.instanceHealthChecks;
             resourceInputs["launchTemplateMode"] = args?.launchTemplateMode;
             resourceInputs["name"] = args?.name;
             resourceInputs["nodeLifecycleActions"] = args?.nodeLifecycleActions;
@@ -180,6 +182,7 @@ export class ComputeNodeGroup extends pulumi.CustomResource {
             resourceInputs["errorInfo"] = undefined /*out*/;
             resourceInputs["iamInstanceProfileArn"] = undefined /*out*/;
             resourceInputs["instanceConfigs"] = undefined /*out*/;
+            resourceInputs["instanceHealthChecks"] = undefined /*out*/;
             resourceInputs["launchTemplateMode"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["nodeLifecycleActions"] = undefined /*out*/;
@@ -224,6 +227,7 @@ export interface ComputeNodeGroupArgs {
      * A list of EC2 instance configurations that AWS PCS can provision in the compute node group.
      */
     instanceConfigs: pulumi.Input<pulumi.Input<inputs.pcs.ComputeNodeGroupInstanceConfigArgs>[]>;
+    instanceHealthChecks?: pulumi.Input<inputs.pcs.ComputeNodeGroupInstanceHealthChecksArgs | undefined>;
     /**
      * How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.
      */

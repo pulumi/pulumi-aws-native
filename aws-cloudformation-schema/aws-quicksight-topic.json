@@ -90,7 +90,7 @@
       "properties" : {
         "CustomInstructionsString" : {
           "type" : "string",
-          "maxLength" : 10000,
+          "maxLength" : 50000,
           "minLength" : 0,
           "description" : "<p>A text field for providing additional guidance or context for response generation.</p>"
         }

@@ -10,17 +10,32 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Ecs.Inputs
 {
 
+    /// <summary>
+    /// A gateway connector that attaches an Amazon ECS service to a gateway ingress path. The connector specifies the service port that receives gateway-managed ingress traffic, along with the health check and traffic filters that the gateway applies. A service can have at most one gateway connector.
+    /// </summary>
     public sealed class ServiceGatewayConnectorArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The deregistration delay settings for the targets of this connector.
+        /// </summary>
         [Input("deregistrationDelay")]
         public Input<Inputs.ServiceGatewayConnectorDeregistrationDelayArgs>? DeregistrationDelay { get; set; }
 
+        /// <summary>
+        /// The filters that control which gateway ingress paths the connector applies to.
+        /// </summary>
         [Input("filters")]
         public Input<Inputs.ServiceGatewayConnectorFiltersArgs>? Filters { get; set; }
 
+        /// <summary>
+        /// The health check that the gateway uses to determine whether the targets for this connector are healthy.
+        /// </summary>
         [Input("healthCheck")]
         public Input<Inputs.ServiceGatewayConnectorHealthCheckArgs>? HealthCheck { get; set; }
 
+        /// <summary>
+        /// The name of the service port that the gateway routes ingress traffic to.
+        /// </summary>
         [Input("portName", required: true)]
         public Input<string> PortName { get; set; } = null!;
 

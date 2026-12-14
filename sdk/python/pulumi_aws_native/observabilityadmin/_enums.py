@@ -7,6 +7,10 @@ import pulumi
 from enum import Enum
 
 __all__ = [
+    'ConnectorAzureEventHubConfigurationTier',
+    'ConnectorAzureScopeItemTelemetryTypesItem',
+    'ConnectorProvider',
+    'OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection',
     'OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionConflictResolutionStrategy',
     'OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionScope',
     'OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrategy',
@@ -39,6 +43,38 @@ __all__ = [
     'TelemetryRuleTelemetryType',
     'TelemetryRuleWafLogType',
 ]
+
+
+@pulumi.type_token("aws-native:observabilityadmin:ConnectorAzureEventHubConfigurationTier")
+class ConnectorAzureEventHubConfigurationTier(_builtins.str, Enum):
+    """
+    The Event Hubs tier.
+    """
+    STANDARD = "Standard"
+    PREMIUM = "Premium"
+
+
+@pulumi.type_token("aws-native:observabilityadmin:ConnectorAzureScopeItemTelemetryTypesItem")
+class ConnectorAzureScopeItemTelemetryTypesItem(_builtins.str, Enum):
+    RESOURCE_LOGS = "ResourceLogs"
+    METRICS = "Metrics"
+    FLOW_LOGS = "FlowLogs"
+
+
+@pulumi.type_token("aws-native:observabilityadmin:ConnectorProvider")
+class ConnectorProvider(_builtins.str, Enum):
+    """
+    The cloud provider of the connector.
+    """
+    AZURE = "AZURE"
+
+
+@pulumi.type_token("aws-native:observabilityadmin:OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection")
+class OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection(_builtins.str, Enum):
+    """
+    Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+    """
+    ENABLED = "ENABLED"
 
 
 @pulumi.type_token("aws-native:observabilityadmin:OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionConflictResolutionStrategy")

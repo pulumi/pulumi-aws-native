@@ -1,39 +1,29 @@
 {
-  "tagging" : {
-    "permissions" : [ "dsql:UntagResource", "dsql:TagResource", "dsql:ListTagsForResource" ],
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "tagProperty" : "/properties/Tags",
-    "cloudFormationSystemTags" : true
-  },
-  "handlers" : {
-    "read" : {
-      "permissions" : [ "dsql:GetCluster", "dsql:GetClusterPolicy", "dsql:GetVpcEndpointServiceName", "dsql:ListTagsForResource" ]
-    },
-    "create" : {
-      "permissions" : [ "dsql:CreateCluster", "dsql:CreateClusterFromSource", "dsql:UpdateCluster", "dsql:UpdateClusterRecoveryConfiguration", "dsql:GetCluster", "dsql:GetClusterPolicy", "dsql:TagResource", "dsql:UntagResource", "dsql:GetVpcEndpointServiceName", "dsql:ListTagsForResource", "iam:CreateServiceLinkedRole", "dsql:PutMultiRegionProperties", "dsql:AddPeerCluster", "dsql:PutClusterPolicy", "dsql:DeleteClusterPolicy", "dsql:PutWitnessRegion", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey", "kms:DescribeKey" ]
-    },
-    "update" : {
-      "permissions" : [ "dsql:UpdateCluster", "dsql:UpdateClusterRecoveryConfiguration", "dsql:GetCluster", "dsql:GetClusterPolicy", "dsql:UntagResource", "dsql:TagResource", "dsql:GetVpcEndpointServiceName", "dsql:ListTagsForResource", "dsql:PutClusterPolicy", "dsql:PutMultiRegionProperties", "dsql:PutWitnessRegion", "dsql:AddPeerCluster", "dsql:RemovePeerCluster", "dsql:DeleteClusterPolicy", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey", "kms:DescribeKey" ]
-    },
-    "list" : {
-      "permissions" : [ "dsql:ListClusters", "dsql:ListTagsForResource" ]
-    },
-    "delete" : {
-      "permissions" : [ "dsql:DeleteCluster", "dsql:GetCluster", "dsql:ListTagsForResource" ]
-    }
-  },
   "typeName" : "AWS::DSQL::Cluster",
-  "readOnlyProperties" : [ "/properties/ResourceArn", "/properties/Identifier", "/properties/CreationTime", "/properties/Status", "/properties/VpcEndpointServiceName", "/properties/EncryptionDetails", "/properties/PolicyVersion", "/properties/Endpoint", "/properties/VpcEndpoint" ],
   "description" : "Resource Type definition for AWS::DSQL::Cluster",
-  "writeOnlyProperties" : [ "/properties/KmsEncryptionKey" ],
-  "additionalProperties" : false,
-  "primaryIdentifier" : [ "/properties/Identifier" ],
   "definitions" : {
+    "Tag" : {
+      "description" : "A map of key and value pairs to use to tag your cluster.",
+      "type" : "object",
+      "properties" : {
+        "Key" : {
+          "type" : "string",
+          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
+          "minLength" : 1,
+          "maxLength" : 128
+        },
+        "Value" : {
+          "type" : "string",
+          "description" : "The value for the tag. You can specify a value that is 1 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
+          "minLength" : 1,
+          "maxLength" : 256
+        }
+      },
+      "required" : [ "Key", "Value" ],
+      "additionalProperties" : false
+    },
     "MetricGroup" : {
       "description" : "An Advanced monitoring metric group.",
-      "additionalProperties" : false,
       "type" : "object",
       "properties" : {
         "MetricGroup" : {
@@ -42,81 +32,78 @@
           "enum" : [ "STATEMENT_STATISTICS" ]
         }
       },
-      "required" : [ "MetricGroup" ]
+      "required" : [ "MetricGroup" ],
+      "additionalProperties" : false
     },
-    "Tag" : {
-      "description" : "A map of key and value pairs to use to tag your cluster.",
-      "additionalProperties" : false,
+    "PointInTimeSource" : {
+      "description" : "Restores the cluster from a source cluster's data at a point in time.",
       "type" : "object",
       "properties" : {
-        "Value" : {
-          "minLength" : 1,
-          "description" : "The value for the tag. You can specify a value that is 1 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "type" : "string",
-          "maxLength" : 256
+        "SourceClusterIdentifier" : {
+          "description" : "The ID or ARN of the source cluster, in the same account and Region. A deleted cluster that is still inside its recovery window can be a source.",
+          "type" : "string"
         },
-        "Key" : {
-          "minLength" : 1,
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "type" : "string",
-          "maxLength" : 128
+        "Target" : {
+          "$ref" : "#/definitions/PointInTimeTarget"
         }
       },
-      "required" : [ "Key", "Value" ]
+      "required" : [ "SourceClusterIdentifier", "Target" ],
+      "additionalProperties" : false
+    },
+    "PointInTimeTarget" : {
+      "description" : "The point in the source cluster's history to restore. Specify exactly one of Timestamp or Timespec.",
+      "type" : "object",
+      "properties" : {
+        "Timestamp" : {
+          "description" : "An instant in RFC 3339 format, for example 2026-06-13T18:30:00Z. Fractional seconds are kept to the millisecond.",
+          "type" : "string",
+          "format" : "date-time"
+        },
+        "Timespec" : {
+          "$ref" : "#/definitions/Timespec"
+        }
+      },
+      "oneOf" : [ {
+        "required" : [ "Timestamp" ]
+      }, {
+        "required" : [ "Timespec" ]
+      } ],
+      "additionalProperties" : false
+    },
+    "Timespec" : {
+      "description" : "An instant as seconds and nanoseconds since 1970-01-01T00:00:00Z.",
+      "type" : "object",
+      "properties" : {
+        "Seconds" : {
+          "description" : "Whole seconds since 1970-01-01T00:00:00Z.",
+          "type" : "integer",
+          "format" : "int64",
+          "minimum" : 0,
+          "maximum" : 253402300799
+        },
+        "Nanoseconds" : {
+          "description" : "Nanoseconds added to Seconds, from 0 to 999999999. Defaults to 0.",
+          "type" : "integer",
+          "minimum" : 0,
+          "maximum" : 999999999
+        }
+      },
+      "required" : [ "Seconds" ],
+      "additionalProperties" : false
     }
   },
-  "required" : [ ],
   "properties" : {
-    "Status" : {
-      "description" : "The status of the cluster.",
-      "type" : "string"
+    "DeletionProtectionEnabled" : {
+      "description" : "Whether deletion protection is enabled in this cluster.",
+      "type" : "boolean"
     },
-    "PolicyVersion" : {
-      "description" : "The version number of the cluster's resource based policy",
-      "type" : "string"
-    },
-    "EncryptionDetails" : {
-      "description" : "The encryption configuration details for the cluster.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "EncryptionType" : {
-          "description" : "The type of encryption that protects data in the cluster.",
-          "type" : "string"
-        },
-        "EncryptionStatus" : {
-          "description" : "The status of encryption for the cluster.",
-          "type" : "string"
-        },
-        "KmsKeyArn" : {
-          "description" : "The Amazon Resource Name (ARN) of the KMS key that encrypts data in the cluster.",
-          "type" : "string"
-        }
-      }
-    },
-    "KmsEncryptionKey" : {
-      "description" : "The KMS key that encrypts data on the cluster.",
-      "type" : "string"
-    },
-    "MultiRegionProperties" : {
-      "description" : "The Multi-region properties associated to this cluster.",
-      "additionalProperties" : false,
-      "type" : "object",
-      "properties" : {
-        "Clusters" : {
-          "uniqueItems" : true,
-          "insertionOrder" : false,
-          "type" : "array",
-          "items" : {
-            "description" : "The cluster Amazon Resource Name (ARN) in a multi-region cluster.",
-            "type" : "string"
-          }
-        },
-        "WitnessRegion" : {
-          "description" : "The witness region in a multi-region cluster.",
-          "type" : "string"
-        }
-      }
+    "Tags" : {
+      "type" : "array",
+      "items" : {
+        "$ref" : "#/definitions/Tag"
+      },
+      "uniqueItems" : false,
+      "insertionOrder" : false
     },
     "ResourceArn" : {
       "description" : "The Amazon Resource Name (ARN) for the cluster.",
@@ -126,47 +113,134 @@
       "description" : "The ID of the created cluster.",
       "type" : "string"
     },
+    "CreationTime" : {
+      "description" : "The time of when the cluster was created in ISO-8601 format.",
+      "type" : "string"
+    },
+    "Status" : {
+      "description" : "The status of the cluster.",
+      "type" : "string"
+    },
     "VpcEndpointServiceName" : {
       "description" : "The VPC endpoint service name.",
+      "type" : "string"
+    },
+    "MultiRegionProperties" : {
+      "description" : "The Multi-region properties associated to this cluster.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "WitnessRegion" : {
+          "description" : "The witness region in a multi-region cluster.",
+          "type" : "string"
+        },
+        "Clusters" : {
+          "type" : "array",
+          "items" : {
+            "description" : "The cluster Amazon Resource Name (ARN) in a multi-region cluster.",
+            "type" : "string"
+          },
+          "uniqueItems" : true,
+          "insertionOrder" : false
+        }
+      }
+    },
+    "KmsEncryptionKey" : {
+      "description" : "The KMS key that encrypts data on the cluster.",
+      "type" : "string"
+    },
+    "EncryptionDetails" : {
+      "description" : "The encryption configuration details for the cluster.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "EncryptionStatus" : {
+          "description" : "The status of encryption for the cluster.",
+          "type" : "string"
+        },
+        "EncryptionType" : {
+          "description" : "The type of encryption that protects data in the cluster.",
+          "type" : "string"
+        },
+        "KmsKeyArn" : {
+          "description" : "The Amazon Resource Name (ARN) of the KMS key that encrypts data in the cluster.",
+          "type" : "string"
+        }
+      }
+    },
+    "Endpoint" : {
+      "description" : "The DSQL cluster endpoint.",
       "type" : "string"
     },
     "VpcEndpoint" : {
       "description" : "The DSQL cluster VPC endpoint.",
       "type" : "string"
     },
-    "Endpoint" : {
-      "description" : "The DSQL cluster endpoint.",
-      "type" : "string"
-    },
-    "MetricGroups" : {
-      "maxItems" : 20,
-      "uniqueItems" : true,
-      "description" : "The Advanced monitoring metric groups to enable on the cluster. Omit to enable none.",
-      "insertionOrder" : false,
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/MetricGroup"
-      }
-    },
-    "CreationTime" : {
-      "description" : "The time of when the cluster was created in ISO-8601 format.",
+    "PolicyVersion" : {
+      "description" : "The version number of the cluster's resource based policy",
       "type" : "string"
     },
     "PolicyDocument" : {
       "description" : "The IAM policy applied to the cluster resource.",
       "type" : "string"
     },
-    "DeletionProtectionEnabled" : {
-      "description" : "Whether deletion protection is enabled in this cluster.",
-      "type" : "boolean"
-    },
-    "Tags" : {
-      "uniqueItems" : false,
-      "insertionOrder" : false,
+    "MetricGroups" : {
+      "description" : "The Advanced monitoring metric groups to enable on the cluster. Omit to enable none.",
       "type" : "array",
       "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
+        "$ref" : "#/definitions/MetricGroup"
+      },
+      "insertionOrder" : false,
+      "uniqueItems" : true,
+      "maxItems" : 20
+    },
+    "RecoveryPeriodInDays" : {
+      "description" : "The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.",
+      "type" : "integer",
+      "minimum" : 0,
+      "maximum" : 35
+    },
+    "Source" : {
+      "description" : "Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.",
+      "type" : "object",
+      "properties" : {
+        "PointInTime" : {
+          "$ref" : "#/definitions/PointInTimeSource"
+        }
+      },
+      "required" : [ "PointInTime" ],
+      "additionalProperties" : false
+    }
+  },
+  "additionalProperties" : false,
+  "required" : [ ],
+  "tagging" : {
+    "taggable" : true,
+    "tagOnCreate" : true,
+    "tagUpdatable" : true,
+    "cloudFormationSystemTags" : true,
+    "tagProperty" : "/properties/Tags",
+    "permissions" : [ "dsql:UntagResource", "dsql:TagResource", "dsql:ListTagsForResource" ]
+  },
+  "primaryIdentifier" : [ "/properties/Identifier" ],
+  "readOnlyProperties" : [ "/properties/ResourceArn", "/properties/Identifier", "/properties/CreationTime", "/properties/Status", "/properties/VpcEndpointServiceName", "/properties/EncryptionDetails", "/properties/PolicyVersion", "/properties/Endpoint", "/properties/VpcEndpoint" ],
+  "createOnlyProperties" : [ "/properties/Source" ],
+  "writeOnlyProperties" : [ "/properties/KmsEncryptionKey", "/properties/Source" ],
+  "handlers" : {
+    "create" : {
+      "permissions" : [ "dsql:CreateCluster", "dsql:CreateClusterFromSource", "dsql:UpdateCluster", "dsql:UpdateClusterRecoveryConfiguration", "dsql:GetCluster", "dsql:GetClusterPolicy", "dsql:TagResource", "dsql:UntagResource", "dsql:GetVpcEndpointServiceName", "dsql:ListTagsForResource", "iam:CreateServiceLinkedRole", "dsql:PutMultiRegionProperties", "dsql:AddPeerCluster", "dsql:PutClusterPolicy", "dsql:DeleteClusterPolicy", "dsql:PutWitnessRegion", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey", "kms:DescribeKey" ]
+    },
+    "read" : {
+      "permissions" : [ "dsql:GetCluster", "dsql:GetClusterPolicy", "dsql:GetVpcEndpointServiceName", "dsql:ListTagsForResource" ]
+    },
+    "update" : {
+      "permissions" : [ "dsql:UpdateCluster", "dsql:UpdateClusterRecoveryConfiguration", "dsql:GetCluster", "dsql:GetClusterPolicy", "dsql:UntagResource", "dsql:TagResource", "dsql:GetVpcEndpointServiceName", "dsql:ListTagsForResource", "dsql:PutClusterPolicy", "dsql:PutMultiRegionProperties", "dsql:PutWitnessRegion", "dsql:AddPeerCluster", "dsql:RemovePeerCluster", "dsql:DeleteClusterPolicy", "kms:Decrypt", "kms:Encrypt", "kms:GenerateDataKey", "kms:DescribeKey" ]
+    },
+    "delete" : {
+      "permissions" : [ "dsql:DeleteCluster", "dsql:GetCluster", "dsql:ListTagsForResource" ]
+    },
+    "list" : {
+      "permissions" : [ "dsql:ListClusters", "dsql:ListTagsForResource" ]
     }
   }
 }

@@ -95,6 +95,11 @@ export const getTypeActivation: typeof import("./getTypeActivation").getTypeActi
 export const getTypeActivationOutput: typeof import("./getTypeActivation").getTypeActivationOutput = null as any;
 utilities.lazyLoad(exports, ["getTypeActivation","getTypeActivationOutput"], () => require("./getTypeActivation"));
 
+export { GetTypePolicyArgs, GetTypePolicyResult, GetTypePolicyOutputArgs } from "./getTypePolicy";
+export const getTypePolicy: typeof import("./getTypePolicy").getTypePolicy = null as any;
+export const getTypePolicyOutput: typeof import("./getTypePolicy").getTypePolicyOutput = null as any;
+utilities.lazyLoad(exports, ["getTypePolicy","getTypePolicyOutput"], () => require("./getTypePolicy"));
+
 export { GuardHookArgs } from "./guardHook";
 export type GuardHook = import("./guardHook").GuardHook;
 export const GuardHook: typeof import("./guardHook").GuardHook = null as any;
@@ -165,6 +170,11 @@ export type TypeActivation = import("./typeActivation").TypeActivation;
 export const TypeActivation: typeof import("./typeActivation").TypeActivation = null as any;
 utilities.lazyLoad(exports, ["TypeActivation"], () => require("./typeActivation"));
 
+export { TypePolicyArgs } from "./typePolicy";
+export type TypePolicy = import("./typePolicy").TypePolicy;
+export const TypePolicy: typeof import("./typePolicy").TypePolicy = null as any;
+utilities.lazyLoad(exports, ["TypePolicy"], () => require("./typePolicy"));
+
 
 // Export enums:
 export * from "../types/enums/cloudformation";
@@ -207,6 +217,8 @@ const _module = {
                 return new StackSet(name, <any>undefined, { urn })
             case "aws-native:cloudformation:TypeActivation":
                 return new TypeActivation(name, <any>undefined, { urn })
+            case "aws-native:cloudformation:TypePolicy":
+                return new TypePolicy(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

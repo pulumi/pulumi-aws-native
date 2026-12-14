@@ -9154,9 +9154,7 @@ func (o DistributionTenantCustomizationsPtrOutput) WebAcl() DistributionTenantWe
 }
 
 type DistributionTenantDomainMapping struct {
-	// The domain to serve only on the Anycast IP list. Must be lowercase and must also be listed in `Domains`.
-	Domain string `pulumi:"domain"`
-	// Set to `anycast-ip-list-only` to serve the domain only on the Anycast IP list of the tenant's connection group. To serve a domain normally, on all CloudFront IP addresses, omit it from `DomainMappings`.
+	Domain  string                                 `pulumi:"domain"`
 	ServeOn DistributionTenantDomainMappingServeOn `pulumi:"serveOn"`
 }
 
@@ -9172,9 +9170,7 @@ type DistributionTenantDomainMappingInput interface {
 }
 
 type DistributionTenantDomainMappingArgs struct {
-	// The domain to serve only on the Anycast IP list. Must be lowercase and must also be listed in `Domains`.
-	Domain pulumi.StringInput `pulumi:"domain"`
-	// Set to `anycast-ip-list-only` to serve the domain only on the Anycast IP list of the tenant's connection group. To serve a domain normally, on all CloudFront IP addresses, omit it from `DomainMappings`.
+	Domain  pulumi.StringInput                          `pulumi:"domain"`
 	ServeOn DistributionTenantDomainMappingServeOnInput `pulumi:"serveOn"`
 }
 
@@ -9229,12 +9225,10 @@ func (o DistributionTenantDomainMappingOutput) ToDistributionTenantDomainMapping
 	return o
 }
 
-// The domain to serve only on the Anycast IP list. Must be lowercase and must also be listed in `Domains`.
 func (o DistributionTenantDomainMappingOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v DistributionTenantDomainMapping) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// Set to `anycast-ip-list-only` to serve the domain only on the Anycast IP list of the tenant's connection group. To serve a domain normally, on all CloudFront IP addresses, omit it from `DomainMappings`.
 func (o DistributionTenantDomainMappingOutput) ServeOn() DistributionTenantDomainMappingServeOnOutput {
 	return o.ApplyT(func(v DistributionTenantDomainMapping) DistributionTenantDomainMappingServeOn { return v.ServeOn }).(DistributionTenantDomainMappingServeOnOutput)
 }
@@ -12538,8 +12532,9 @@ type OriginAccessControlConfig struct {
 	//   +  ``always`` – CloudFront signs all origin requests, overwriting the ``Authorization`` header from the viewer request if one exists.
 	//   +  ``never`` – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.
 	//   +  ``no-override`` – If the viewer request doesn't contain the ``Authorization`` header, then CloudFront signs the origin request. If the viewer request contains the ``Authorization`` header, then CloudFront doesn't sign the origin request and instead passes along the ``Authorization`` header from the viewer request. *WARNING: To pass along the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
+	//   +  ``always-amz-auth`` – CloudFront signs all origin requests with Amazon authentication headers. If the viewer request contains the ``Authorization`` header, then CloudFront also forwards that header to the origin. This value is only valid with Lambda-Web origins. *WARNING: To forward the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
 	SigningBehavior string `pulumi:"signingBehavior"`
-	// The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid value is ``sigv4``.
+	// The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid values are ``sigv4`` and ``sigv4a``.
 	SigningProtocol string `pulumi:"signingProtocol"`
 }
 
@@ -12570,8 +12565,9 @@ type OriginAccessControlConfigArgs struct {
 	//   +  ``always`` – CloudFront signs all origin requests, overwriting the ``Authorization`` header from the viewer request if one exists.
 	//   +  ``never`` – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.
 	//   +  ``no-override`` – If the viewer request doesn't contain the ``Authorization`` header, then CloudFront signs the origin request. If the viewer request contains the ``Authorization`` header, then CloudFront doesn't sign the origin request and instead passes along the ``Authorization`` header from the viewer request. *WARNING: To pass along the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
+	//   +  ``always-amz-auth`` – CloudFront signs all origin requests with Amazon authentication headers. If the viewer request contains the ``Authorization`` header, then CloudFront also forwards that header to the origin. This value is only valid with Lambda-Web origins. *WARNING: To forward the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
 	SigningBehavior pulumi.StringInput `pulumi:"signingBehavior"`
-	// The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid value is ``sigv4``.
+	// The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid values are ``sigv4`` and ``sigv4a``.
 	SigningProtocol pulumi.StringInput `pulumi:"signingProtocol"`
 }
 
@@ -12626,11 +12622,12 @@ func (o OriginAccessControlConfigOutput) OriginAccessControlOriginType() pulumi.
 //	 +  ``always`` – CloudFront signs all origin requests, overwriting the ``Authorization`` header from the viewer request if one exists.
 //	 +  ``never`` – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.
 //	 +  ``no-override`` – If the viewer request doesn't contain the ``Authorization`` header, then CloudFront signs the origin request. If the viewer request contains the ``Authorization`` header, then CloudFront doesn't sign the origin request and instead passes along the ``Authorization`` header from the viewer request. *WARNING: To pass along the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
+//	 +  ``always-amz-auth`` – CloudFront signs all origin requests with Amazon authentication headers. If the viewer request contains the ``Authorization`` header, then CloudFront also forwards that header to the origin. This value is only valid with Lambda-Web origins. *WARNING: To forward the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
 func (o OriginAccessControlConfigOutput) SigningBehavior() pulumi.StringOutput {
 	return o.ApplyT(func(v OriginAccessControlConfig) string { return v.SigningBehavior }).(pulumi.StringOutput)
 }
 
-// The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid value is “sigv4“.
+// The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid values are “sigv4“ and “sigv4a“.
 func (o OriginAccessControlConfigOutput) SigningProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v OriginAccessControlConfig) string { return v.SigningProtocol }).(pulumi.StringOutput)
 }
@@ -12695,6 +12692,7 @@ func (o OriginAccessControlConfigPtrOutput) OriginAccessControlOriginType() pulu
 //	 +  ``always`` – CloudFront signs all origin requests, overwriting the ``Authorization`` header from the viewer request if one exists.
 //	 +  ``never`` – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.
 //	 +  ``no-override`` – If the viewer request doesn't contain the ``Authorization`` header, then CloudFront signs the origin request. If the viewer request contains the ``Authorization`` header, then CloudFront doesn't sign the origin request and instead passes along the ``Authorization`` header from the viewer request. *WARNING: To pass along the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
+//	 +  ``always-amz-auth`` – CloudFront signs all origin requests with Amazon authentication headers. If the viewer request contains the ``Authorization`` header, then CloudFront also forwards that header to the origin. This value is only valid with Lambda-Web origins. *WARNING: To forward the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
 func (o OriginAccessControlConfigPtrOutput) SigningBehavior() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OriginAccessControlConfig) *string {
 		if v == nil {
@@ -12704,7 +12702,7 @@ func (o OriginAccessControlConfigPtrOutput) SigningBehavior() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid value is “sigv4“.
+// The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid values are “sigv4“ and “sigv4a“.
 func (o OriginAccessControlConfigPtrOutput) SigningProtocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OriginAccessControlConfig) *string {
 		if v == nil {

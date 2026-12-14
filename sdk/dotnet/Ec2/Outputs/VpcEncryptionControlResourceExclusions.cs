@@ -13,6 +13,7 @@ namespace Pulumi.AwsNative.Ec2.Outputs
     [OutputType]
     public sealed class VpcEncryptionControlResourceExclusions
     {
+        public readonly Outputs.VpcEncryptionControlExclusion? ApiGatewayV2;
         /// <summary>
         /// Specifies whether to exclude egress-only internet gateway traffic from encryption enforcement.
         /// </summary>
@@ -21,6 +22,7 @@ namespace Pulumi.AwsNative.Ec2.Outputs
         /// Specifies whether to exclude Elastic File System traffic from encryption enforcement.
         /// </summary>
         public readonly Outputs.VpcEncryptionControlExclusion? ElasticFileSystem;
+        public readonly Outputs.VpcEncryptionControlExclusion? GlobalAccelerator;
         /// <summary>
         /// Specifies whether to exclude internet gateway traffic from encryption enforcement.
         /// </summary>
@@ -48,9 +50,13 @@ namespace Pulumi.AwsNative.Ec2.Outputs
 
         [OutputConstructor]
         private VpcEncryptionControlResourceExclusions(
+            Outputs.VpcEncryptionControlExclusion? apiGatewayV2,
+
             Outputs.VpcEncryptionControlExclusion? egressOnlyInternetGateway,
 
             Outputs.VpcEncryptionControlExclusion? elasticFileSystem,
+
+            Outputs.VpcEncryptionControlExclusion? globalAccelerator,
 
             Outputs.VpcEncryptionControlExclusion? internetGateway,
 
@@ -64,8 +70,10 @@ namespace Pulumi.AwsNative.Ec2.Outputs
 
             Outputs.VpcEncryptionControlExclusion? vpcPeering)
         {
+            ApiGatewayV2 = apiGatewayV2;
             EgressOnlyInternetGateway = egressOnlyInternetGateway;
             ElasticFileSystem = elasticFileSystem;
+            GlobalAccelerator = globalAccelerator;
             InternetGateway = internetGateway;
             Lambda = lambda;
             NatGateway = natGateway;

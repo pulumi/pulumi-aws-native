@@ -7,9 +7,13 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .autonomous_database import *
+from .autonomous_database_backup import *
 from .cloud_autonomous_vm_cluster import *
 from .cloud_exadata_infrastructure import *
 from .cloud_vm_cluster import *
+from .get_autonomous_database import *
+from .get_autonomous_database_backup import *
 from .get_cloud_autonomous_vm_cluster import *
 from .get_cloud_exadata_infrastructure import *
 from .get_cloud_vm_cluster import *

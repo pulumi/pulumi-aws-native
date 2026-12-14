@@ -349,11 +349,24 @@ class EventSourceLogConfigurationArgsDict(TypedDict):
     """
     include_payload: NotRequired[pulumi.Input[Optional['EventSourceLogConfigurationIncludePayload']]]
     """
-    Whether the event payload is included in emitted log records: FULL includes it in every emitted record, and ON_ERROR_ONLY includes it only in error records. The default is ON_ERROR_ONLY.
+    Specifies whether the webhook request payload is included in emitted log records.
+
+    Valid values:
+    - FULL - The payload is included in every emitted record.
+    - ON_ERROR_ONLY - The payload is included only in error records.
+
+    If you do not specify a value, EventBridge uses ON_ERROR_ONLY.
     """
     level: NotRequired[pulumi.Input[Optional['EventSourceLogConfigurationLevel']]]
     """
-    The minimum log level: OFF (no logging), ERROR, or INFO. Records below this level are not emitted. The default is OFF.
+    The minimum level of the log records EventBridge emits.
+
+    Valid values:
+    - OFF - No log records are emitted.
+    - ERROR - Only error records are emitted.
+    - INFO - Error and informational records are emitted.
+
+    If you do not specify a level, EventBridge uses OFF.
     """
 
 @pulumi.input_type
@@ -364,8 +377,21 @@ class EventSourceLogConfigurationArgs:
         """
         Log settings for the webhook requests an event source receives.
 
-        :param pulumi.Input['EventSourceLogConfigurationIncludePayload'] include_payload: Whether the event payload is included in emitted log records: FULL includes it in every emitted record, and ON_ERROR_ONLY includes it only in error records. The default is ON_ERROR_ONLY.
-        :param pulumi.Input['EventSourceLogConfigurationLevel'] level: The minimum log level: OFF (no logging), ERROR, or INFO. Records below this level are not emitted. The default is OFF.
+        :param pulumi.Input['EventSourceLogConfigurationIncludePayload'] include_payload: Specifies whether the webhook request payload is included in emitted log records.
+               
+               Valid values:
+               - FULL - The payload is included in every emitted record.
+               - ON_ERROR_ONLY - The payload is included only in error records.
+               
+               If you do not specify a value, EventBridge uses ON_ERROR_ONLY.
+        :param pulumi.Input['EventSourceLogConfigurationLevel'] level: The minimum level of the log records EventBridge emits.
+               
+               Valid values:
+               - OFF - No log records are emitted.
+               - ERROR - Only error records are emitted.
+               - INFO - Error and informational records are emitted.
+               
+               If you do not specify a level, EventBridge uses OFF.
         """
         if include_payload is not None:
             pulumi.set(__self__, "include_payload", include_payload)
@@ -376,7 +402,13 @@ class EventSourceLogConfigurationArgs:
     @pulumi.getter(name="includePayload")
     def include_payload(self) -> pulumi.Input[Optional['EventSourceLogConfigurationIncludePayload']]:
         """
-        Whether the event payload is included in emitted log records: FULL includes it in every emitted record, and ON_ERROR_ONLY includes it only in error records. The default is ON_ERROR_ONLY.
+        Specifies whether the webhook request payload is included in emitted log records.
+
+        Valid values:
+        - FULL - The payload is included in every emitted record.
+        - ON_ERROR_ONLY - The payload is included only in error records.
+
+        If you do not specify a value, EventBridge uses ON_ERROR_ONLY.
         """
         return pulumi.get(self, "include_payload")
 
@@ -388,7 +420,14 @@ class EventSourceLogConfigurationArgs:
     @pulumi.getter
     def level(self) -> pulumi.Input[Optional['EventSourceLogConfigurationLevel']]:
         """
-        The minimum log level: OFF (no logging), ERROR, or INFO. Records below this level are not emitted. The default is OFF.
+        The minimum level of the log records EventBridge emits.
+
+        Valid values:
+        - OFF - No log records are emitted.
+        - ERROR - Only error records are emitted.
+        - INFO - Error and informational records are emitted.
+
+        If you do not specify a level, EventBridge uses OFF.
         """
         return pulumi.get(self, "level")
 

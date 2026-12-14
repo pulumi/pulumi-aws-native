@@ -35,6 +35,7 @@ __all__ = [
     'DeploymentSwitchoverDetail',
     'DeploymentTask',
     'GlobalClusterGlobalEndpoint',
+    'IntegrationStatistics',
     'OptionGroupOptionConfiguration',
     'OptionGroupOptionSetting',
 ]
@@ -1241,6 +1242,84 @@ class GlobalClusterGlobalEndpoint(dict):
         The writer endpoint for the global database cluster. This endpoint always points to the writer DB instance in the current primary cluster.
         """
         return pulumi.get(self, "address")
+
+
+@pulumi.output_type
+class IntegrationStatistics(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "replicationLagMilliseconds":
+            suggest = "replication_lag_milliseconds"
+        elif key == "tablesDropped":
+            suggest = "tables_dropped"
+        elif key == "tablesErrored":
+            suggest = "tables_errored"
+        elif key == "tablesReplicating":
+            suggest = "tables_replicating"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntegrationStatistics. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntegrationStatistics.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntegrationStatistics.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 replication_lag_milliseconds: Optional[_builtins.int] = None,
+                 tables_dropped: Optional[_builtins.int] = None,
+                 tables_errored: Optional[_builtins.int] = None,
+                 tables_replicating: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int replication_lag_milliseconds: The replication lag of the integration, in milliseconds.
+        :param _builtins.int tables_dropped: The number of tables that have been dropped from replication.
+        :param _builtins.int tables_errored: The number of tables that are in an error state.
+        :param _builtins.int tables_replicating: The number of tables that are replicating.
+        """
+        if replication_lag_milliseconds is not None:
+            pulumi.set(__self__, "replication_lag_milliseconds", replication_lag_milliseconds)
+        if tables_dropped is not None:
+            pulumi.set(__self__, "tables_dropped", tables_dropped)
+        if tables_errored is not None:
+            pulumi.set(__self__, "tables_errored", tables_errored)
+        if tables_replicating is not None:
+            pulumi.set(__self__, "tables_replicating", tables_replicating)
+
+    @_builtins.property
+    @pulumi.getter(name="replicationLagMilliseconds")
+    def replication_lag_milliseconds(self) -> Optional[_builtins.int]:
+        """
+        The replication lag of the integration, in milliseconds.
+        """
+        return pulumi.get(self, "replication_lag_milliseconds")
+
+    @_builtins.property
+    @pulumi.getter(name="tablesDropped")
+    def tables_dropped(self) -> Optional[_builtins.int]:
+        """
+        The number of tables that have been dropped from replication.
+        """
+        return pulumi.get(self, "tables_dropped")
+
+    @_builtins.property
+    @pulumi.getter(name="tablesErrored")
+    def tables_errored(self) -> Optional[_builtins.int]:
+        """
+        The number of tables that are in an error state.
+        """
+        return pulumi.get(self, "tables_errored")
+
+    @_builtins.property
+    @pulumi.getter(name="tablesReplicating")
+    def tables_replicating(self) -> Optional[_builtins.int]:
+        """
+        The number of tables that are replicating.
+        """
+        return pulumi.get(self, "tables_replicating")
 
 
 @pulumi.output_type

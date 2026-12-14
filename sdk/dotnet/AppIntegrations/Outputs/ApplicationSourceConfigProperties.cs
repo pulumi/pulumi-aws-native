@@ -11,7 +11,7 @@ namespace Pulumi.AwsNative.AppIntegrations.Outputs
 {
 
     /// <summary>
-    /// Application source config
+    /// The configuration for where the application should be loaded from.
     /// </summary>
     [OutputType]
     public sealed class ApplicationSourceConfigProperties

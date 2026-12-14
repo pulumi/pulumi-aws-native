@@ -81,6 +81,7 @@ export const LogGroupClass = {
     Standard: "STANDARD",
     InfrequentAccess: "INFREQUENT_ACCESS",
     Delivery: "DELIVERY",
+    Essentials: "ESSENTIALS",
 } as const;
 
 /**

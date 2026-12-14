@@ -12,6 +12,14 @@ namespace Pulumi.AwsNative.NetworkFirewall.Inputs
 
     public sealed class RuleGroupRuleVariablesArgs : global::Pulumi.ResourceArgs
     {
+        [Input("contextSets")]
+        private InputMap<Inputs.RuleGroupContextSetArgs>? _contextSets;
+        public InputMap<Inputs.RuleGroupContextSetArgs> ContextSets
+        {
+            get => _contextSets ?? (_contextSets = new InputMap<Inputs.RuleGroupContextSetArgs>());
+            set => _contextSets = value;
+        }
+
         [Input("ipSets")]
         private InputMap<Inputs.RuleGroupIpSetArgs>? _ipSets;
 

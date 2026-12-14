@@ -583,8 +583,9 @@ type AccessProfileTag struct {
 	Value string `pulumi:"value"`
 }
 
+// Settings that change the content of the notifications and events that the alarm sends when its state changes.
 type AlarmActionConfiguration struct {
-	// Whether the alarm's tags are included in its action notifications and state-change events.
+	// Settings for including the alarm's tags in its action notifications and state-change events.
 	AlarmTagsPropagation *AlarmTagsPropagation `pulumi:"alarmTagsPropagation"`
 }
 
@@ -599,8 +600,9 @@ type AlarmActionConfigurationInput interface {
 	ToAlarmActionConfigurationOutputWithContext(context.Context) AlarmActionConfigurationOutput
 }
 
+// Settings that change the content of the notifications and events that the alarm sends when its state changes.
 type AlarmActionConfigurationArgs struct {
-	// Whether the alarm's tags are included in its action notifications and state-change events.
+	// Settings for including the alarm's tags in its action notifications and state-change events.
 	AlarmTagsPropagation AlarmTagsPropagationPtrInput `pulumi:"alarmTagsPropagation"`
 }
 
@@ -657,6 +659,7 @@ func (i *alarmActionConfigurationPtrType) ToAlarmActionConfigurationPtrOutputWit
 	return pulumi.ToOutputWithContext(ctx, i).(AlarmActionConfigurationPtrOutput)
 }
 
+// Settings that change the content of the notifications and events that the alarm sends when its state changes.
 type AlarmActionConfigurationOutput struct{ *pulumi.OutputState }
 
 func (AlarmActionConfigurationOutput) ElementType() reflect.Type {
@@ -681,7 +684,7 @@ func (o AlarmActionConfigurationOutput) ToAlarmActionConfigurationPtrOutputWithC
 	}).(AlarmActionConfigurationPtrOutput)
 }
 
-// Whether the alarm's tags are included in its action notifications and state-change events.
+// Settings for including the alarm's tags in its action notifications and state-change events.
 func (o AlarmActionConfigurationOutput) AlarmTagsPropagation() AlarmTagsPropagationPtrOutput {
 	return o.ApplyT(func(v AlarmActionConfiguration) *AlarmTagsPropagation { return v.AlarmTagsPropagation }).(AlarmTagsPropagationPtrOutput)
 }
@@ -710,7 +713,7 @@ func (o AlarmActionConfigurationPtrOutput) Elem() AlarmActionConfigurationOutput
 	}).(AlarmActionConfigurationOutput)
 }
 
-// Whether the alarm's tags are included in its action notifications and state-change events.
+// Settings for including the alarm's tags in its action notifications and state-change events.
 func (o AlarmActionConfigurationPtrOutput) AlarmTagsPropagation() AlarmTagsPropagationPtrOutput {
 	return o.ApplyT(func(v *AlarmActionConfiguration) *AlarmTagsPropagation {
 		if v == nil {
@@ -1908,12 +1911,22 @@ type AlarmTag struct {
 	Value string `pulumi:"value"`
 }
 
+// Includes the alarm's tags in the notifications that the alarm sends to SNS topics and LAMlong functions. The tags are also included in the alarm's state-change events in EVlong. Other types of alarm actions don't receive the tags.
+//
+//	By default, the alarm's tags aren't included.
+//	Use this to route or filter notifications and events by tag, such as by team or environment. You can also use it to read the alarm's tags without looking them up separately.
+//	To limit which tags are included, specify either ``IncludedTagKeys`` or ``ExcludedTagKeys``. You can't specify both. If you specify neither, all of the alarm's tags are included. This includes tags that you add to the alarm later.
 type AlarmTagsPropagation struct {
-	// Whether the alarm's tags are included in its action notifications and state-change events.
+	// Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.
+	//  When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
 	Enabled bool `pulumi:"enabled"`
-	// The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+	// The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+	//  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+	//  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 	ExcludedTagKeys []string `pulumi:"excludedTagKeys"`
-	// The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+	// The tag keys to include. Only the alarm's tags with these keys are included.
+	//  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+	//  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 	IncludedTagKeys []string `pulumi:"includedTagKeys"`
 }
 
@@ -1928,12 +1941,22 @@ type AlarmTagsPropagationInput interface {
 	ToAlarmTagsPropagationOutputWithContext(context.Context) AlarmTagsPropagationOutput
 }
 
+// Includes the alarm's tags in the notifications that the alarm sends to SNS topics and LAMlong functions. The tags are also included in the alarm's state-change events in EVlong. Other types of alarm actions don't receive the tags.
+//
+//	By default, the alarm's tags aren't included.
+//	Use this to route or filter notifications and events by tag, such as by team or environment. You can also use it to read the alarm's tags without looking them up separately.
+//	To limit which tags are included, specify either ``IncludedTagKeys`` or ``ExcludedTagKeys``. You can't specify both. If you specify neither, all of the alarm's tags are included. This includes tags that you add to the alarm later.
 type AlarmTagsPropagationArgs struct {
-	// Whether the alarm's tags are included in its action notifications and state-change events.
+	// Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.
+	//  When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+	// The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+	//  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+	//  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 	ExcludedTagKeys pulumi.StringArrayInput `pulumi:"excludedTagKeys"`
-	// The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+	// The tag keys to include. Only the alarm's tags with these keys are included.
+	//  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+	//  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 	IncludedTagKeys pulumi.StringArrayInput `pulumi:"includedTagKeys"`
 }
 
@@ -1990,6 +2013,11 @@ func (i *alarmTagsPropagationPtrType) ToAlarmTagsPropagationPtrOutputWithContext
 	return pulumi.ToOutputWithContext(ctx, i).(AlarmTagsPropagationPtrOutput)
 }
 
+// Includes the alarm's tags in the notifications that the alarm sends to SNS topics and LAMlong functions. The tags are also included in the alarm's state-change events in EVlong. Other types of alarm actions don't receive the tags.
+//
+//	By default, the alarm's tags aren't included.
+//	Use this to route or filter notifications and events by tag, such as by team or environment. You can also use it to read the alarm's tags without looking them up separately.
+//	To limit which tags are included, specify either ``IncludedTagKeys`` or ``ExcludedTagKeys``. You can't specify both. If you specify neither, all of the alarm's tags are included. This includes tags that you add to the alarm later.
 type AlarmTagsPropagationOutput struct{ *pulumi.OutputState }
 
 func (AlarmTagsPropagationOutput) ElementType() reflect.Type {
@@ -2014,17 +2042,25 @@ func (o AlarmTagsPropagationOutput) ToAlarmTagsPropagationPtrOutputWithContext(c
 	}).(AlarmTagsPropagationPtrOutput)
 }
 
-// Whether the alarm's tags are included in its action notifications and state-change events.
+// Set to “true“ to include the alarm's tags. Set to “false“ to stop including them.
+//
+//	When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
 func (o AlarmTagsPropagationOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v AlarmTagsPropagation) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+// The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+//
+//	You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+//	You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 func (o AlarmTagsPropagationOutput) ExcludedTagKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v AlarmTagsPropagation) []string { return v.ExcludedTagKeys }).(pulumi.StringArrayOutput)
 }
 
-// The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+// The tag keys to include. Only the alarm's tags with these keys are included.
+//
+//	You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+//	You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 func (o AlarmTagsPropagationOutput) IncludedTagKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v AlarmTagsPropagation) []string { return v.IncludedTagKeys }).(pulumi.StringArrayOutput)
 }
@@ -2053,7 +2089,9 @@ func (o AlarmTagsPropagationPtrOutput) Elem() AlarmTagsPropagationOutput {
 	}).(AlarmTagsPropagationOutput)
 }
 
-// Whether the alarm's tags are included in its action notifications and state-change events.
+// Set to “true“ to include the alarm's tags. Set to “false“ to stop including them.
+//
+//	When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
 func (o AlarmTagsPropagationPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AlarmTagsPropagation) *bool {
 		if v == nil {
@@ -2063,7 +2101,10 @@ func (o AlarmTagsPropagationPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+// The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+//
+//	You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+//	You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 func (o AlarmTagsPropagationPtrOutput) ExcludedTagKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *AlarmTagsPropagation) []string {
 		if v == nil {
@@ -2073,7 +2114,10 @@ func (o AlarmTagsPropagationPtrOutput) ExcludedTagKeys() pulumi.StringArrayOutpu
 	}).(pulumi.StringArrayOutput)
 }
 
-// The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+// The tag keys to include. Only the alarm's tags with these keys are included.
+//
+//	You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+//	You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 func (o AlarmTagsPropagationPtrOutput) IncludedTagKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *AlarmTagsPropagation) []string {
 		if v == nil {

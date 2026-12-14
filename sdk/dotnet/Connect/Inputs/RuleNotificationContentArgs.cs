@@ -10,6 +10,9 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Connect.Inputs
 {
 
+    /// <summary>
+    /// A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
+    /// </summary>
     public sealed class RuleNotificationContentArgs : global::Pulumi.ResourceArgs
     {
         [Input("deDe")]

@@ -53,6 +53,7 @@ __all__ = [
     'GatewayTargetPassthroughProtocolType',
     'GatewayTargetRestApiMethod',
     'GatewayTargetSchemaType',
+    'GatewayTargetSvidSigningAlgorithm',
     'GatewayTargetTargetProtocolType',
     'GatewayTargetTargetStatus',
     'GatewayWafFailureMode',
@@ -506,6 +507,7 @@ class GatewayTargetCredentialProviderType(_builtins.str, Enum):
     API_KEY = "API_KEY"
     CALLER_IAM_CREDENTIALS = "CALLER_IAM_CREDENTIALS"
     JWT_PASSTHROUGH = "JWT_PASSTHROUGH"
+    JWT_SVID = "JWT_SVID"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:GatewayTargetEndpointIpAddressType")
@@ -547,6 +549,12 @@ class GatewayTargetSchemaType(_builtins.str, Enum):
     ARRAY = "array"
     BOOLEAN = "boolean"
     INTEGER = "integer"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:GatewayTargetSvidSigningAlgorithm")
+class GatewayTargetSvidSigningAlgorithm(_builtins.str, Enum):
+    RS256 = "RS256"
+    ES384 = "ES384"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:GatewayTargetTargetProtocolType")

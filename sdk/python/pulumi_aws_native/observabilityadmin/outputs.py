@@ -17,6 +17,22 @@ from . import outputs
 from ._enums import *
 
 __all__ = [
+    'ConnectorAzureConnectorConfiguration',
+    'ConnectorAzureEventHubConfiguration',
+    'ConnectorAzureFlowLogStorageAccountScope',
+    'ConnectorAzureFlowLogsInfrastructure',
+    'ConnectorAzureFlowLogsInfrastructureAwsManagedProperties',
+    'ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties',
+    'ConnectorAzureInfrastructure',
+    'ConnectorAzureResourceIdScope',
+    'ConnectorAzureScope',
+    'ConnectorAzureScopeItem',
+    'ConnectorAzureSubscriptionScope',
+    'ConnectorConfiguration',
+    'ConnectorTagFilter',
+    'ConnectorTelemetryManifest',
+    'ConnectorTelemetryManifestInfrastructure',
+    'ConnectorTelemetryManifestSource',
     'OrganizationCentralizationRuleCentralizationRule',
     'OrganizationCentralizationRuleCentralizationRuleDestination',
     'OrganizationCentralizationRuleCentralizationRuleSource',
@@ -72,6 +88,704 @@ __all__ = [
     'TelemetryRuleVpcFlowLogParameters',
     'TelemetryRuleWafLoggingParameters',
 ]
+
+@pulumi.output_type
+class ConnectorAzureConnectorConfiguration(dict):
+    """
+    The Azure tenant and application the connector authenticates as.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "clientIdentifier":
+            suggest = "client_identifier"
+        elif key == "tenantIdentifier":
+            suggest = "tenant_identifier"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ConnectorAzureConnectorConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ConnectorAzureConnectorConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ConnectorAzureConnectorConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 client_identifier: _builtins.str,
+                 tenant_identifier: _builtins.str):
+        """
+        The Azure tenant and application the connector authenticates as.
+
+        :param _builtins.str client_identifier: The client ID of the Azure application.
+        :param _builtins.str tenant_identifier: The Azure tenant ID.
+        """
+        pulumi.set(__self__, "client_identifier", client_identifier)
+        pulumi.set(__self__, "tenant_identifier", tenant_identifier)
+
+    @_builtins.property
+    @pulumi.getter(name="clientIdentifier")
+    def client_identifier(self) -> _builtins.str:
+        """
+        The client ID of the Azure application.
+        """
+        return pulumi.get(self, "client_identifier")
+
+    @_builtins.property
+    @pulumi.getter(name="tenantIdentifier")
+    def tenant_identifier(self) -> _builtins.str:
+        """
+        The Azure tenant ID.
+        """
+        return pulumi.get(self, "tenant_identifier")
+
+
+@pulumi.output_type
+class ConnectorAzureEventHubConfiguration(dict):
+    """
+    An Azure Event Hubs namespace configuration.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "partitionCount":
+            suggest = "partition_count"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ConnectorAzureEventHubConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ConnectorAzureEventHubConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ConnectorAzureEventHubConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 partition_count: _builtins.int,
+                 tier: 'ConnectorAzureEventHubConfigurationTier'):
+        """
+        An Azure Event Hubs namespace configuration.
+
+        :param _builtins.int partition_count: The number of partitions.
+        :param 'ConnectorAzureEventHubConfigurationTier' tier: The Event Hubs tier.
+        """
+        pulumi.set(__self__, "partition_count", partition_count)
+        pulumi.set(__self__, "tier", tier)
+
+    @_builtins.property
+    @pulumi.getter(name="partitionCount")
+    def partition_count(self) -> _builtins.int:
+        """
+        The number of partitions.
+        """
+        return pulumi.get(self, "partition_count")
+
+    @_builtins.property
+    @pulumi.getter
+    def tier(self) -> 'ConnectorAzureEventHubConfigurationTier':
+        """
+        The Event Hubs tier.
+        """
+        return pulumi.get(self, "tier")
+
+
+@pulumi.output_type
+class ConnectorAzureFlowLogStorageAccountScope(dict):
+    """
+    Flow log storage accounts in one region.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "storageAccountIds":
+            suggest = "storage_account_ids"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ConnectorAzureFlowLogStorageAccountScope. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ConnectorAzureFlowLogStorageAccountScope.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ConnectorAzureFlowLogStorageAccountScope.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 region: _builtins.str,
+                 storage_account_ids: Sequence[_builtins.str]):
+        """
+        Flow log storage accounts in one region.
+
+        :param _builtins.str region: An Azure region name, for example eastus.
+        :param Sequence[_builtins.str] storage_account_ids: The storage account resource IDs.
+        """
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "storage_account_ids", storage_account_ids)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        An Azure region name, for example eastus.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter(name="storageAccountIds")
+    def storage_account_ids(self) -> Sequence[_builtins.str]:
+        """
+        The storage account resource IDs.
+        """
+        return pulumi.get(self, "storage_account_ids")
+
+
+@pulumi.output_type
+class ConnectorAzureFlowLogsInfrastructure(dict):
+    """
+    Where Azure flow logs are stored.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "awsManaged":
+            suggest = "aws_managed"
+        elif key == "customerManaged":
+            suggest = "customer_managed"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ConnectorAzureFlowLogsInfrastructure. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ConnectorAzureFlowLogsInfrastructure.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ConnectorAzureFlowLogsInfrastructure.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 aws_managed: Optional['outputs.ConnectorAzureFlowLogsInfrastructureAwsManagedProperties'] = None,
+                 customer_managed: Optional['outputs.ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties'] = None):
+        """
+        Where Azure flow logs are stored.
+
+        :param 'ConnectorAzureFlowLogsInfrastructureAwsManagedProperties' aws_managed: Flow logs in storage that AWS manages.
+        :param 'ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties' customer_managed: Flow logs in storage accounts you manage.
+        """
+        if aws_managed is not None:
+            pulumi.set(__self__, "aws_managed", aws_managed)
+        if customer_managed is not None:
+            pulumi.set(__self__, "customer_managed", customer_managed)
+
+    @_builtins.property
+    @pulumi.getter(name="awsManaged")
+    def aws_managed(self) -> Optional['outputs.ConnectorAzureFlowLogsInfrastructureAwsManagedProperties']:
+        """
+        Flow logs in storage that AWS manages.
+        """
+        return pulumi.get(self, "aws_managed")
+
+    @_builtins.property
+    @pulumi.getter(name="customerManaged")
+    def customer_managed(self) -> Optional['outputs.ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties']:
+        """
+        Flow logs in storage accounts you manage.
+        """
+        return pulumi.get(self, "customer_managed")
+
+
+@pulumi.output_type
+class ConnectorAzureFlowLogsInfrastructureAwsManagedProperties(dict):
+    """
+    Flow logs in storage that AWS manages.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "retentionDays":
+            suggest = "retention_days"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ConnectorAzureFlowLogsInfrastructureAwsManagedProperties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ConnectorAzureFlowLogsInfrastructureAwsManagedProperties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ConnectorAzureFlowLogsInfrastructureAwsManagedProperties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 retention_days: _builtins.int):
+        """
+        Flow logs in storage that AWS manages.
+
+        :param _builtins.int retention_days: How many days to keep the flow logs.
+        """
+        pulumi.set(__self__, "retention_days", retention_days)
+
+    @_builtins.property
+    @pulumi.getter(name="retentionDays")
+    def retention_days(self) -> _builtins.int:
+        """
+        How many days to keep the flow logs.
+        """
+        return pulumi.get(self, "retention_days")
+
+
+@pulumi.output_type
+class ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties(dict):
+    """
+    Flow logs in storage accounts you manage.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "storageAccounts":
+            suggest = "storage_accounts"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 storage_accounts: Sequence['outputs.ConnectorAzureFlowLogStorageAccountScope']):
+        """
+        Flow logs in storage accounts you manage.
+
+        :param Sequence['ConnectorAzureFlowLogStorageAccountScope'] storage_accounts: The storage accounts, grouped by region.
+        """
+        pulumi.set(__self__, "storage_accounts", storage_accounts)
+
+    @_builtins.property
+    @pulumi.getter(name="storageAccounts")
+    def storage_accounts(self) -> Sequence['outputs.ConnectorAzureFlowLogStorageAccountScope']:
+        """
+        The storage accounts, grouped by region.
+        """
+        return pulumi.get(self, "storage_accounts")
+
+
+@pulumi.output_type
+class ConnectorAzureInfrastructure(dict):
+    """
+    The Azure infrastructure that carries the telemetry.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "eventHubs":
+            suggest = "event_hubs"
+        elif key == "flowLogs":
+            suggest = "flow_logs"
+        elif key == "subscriptionId":
+            suggest = "subscription_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ConnectorAzureInfrastructure. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ConnectorAzureInfrastructure.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ConnectorAzureInfrastructure.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 event_hubs: Optional[Sequence['outputs.ConnectorAzureEventHubConfiguration']] = None,
+                 flow_logs: Optional['outputs.ConnectorAzureFlowLogsInfrastructure'] = None,
+                 subscription_id: Optional[_builtins.str] = None):
+        """
+        The Azure infrastructure that carries the telemetry.
+
+        :param Sequence['ConnectorAzureEventHubConfiguration'] event_hubs: The Event Hubs configuration.
+        :param _builtins.str subscription_id: An Azure subscription ID.
+        """
+        if event_hubs is not None:
+            pulumi.set(__self__, "event_hubs", event_hubs)
+        if flow_logs is not None:
+            pulumi.set(__self__, "flow_logs", flow_logs)
+        if subscription_id is not None:
+            pulumi.set(__self__, "subscription_id", subscription_id)
+
+    @_builtins.property
+    @pulumi.getter(name="eventHubs")
+    def event_hubs(self) -> Optional[Sequence['outputs.ConnectorAzureEventHubConfiguration']]:
+        """
+        The Event Hubs configuration.
+        """
+        return pulumi.get(self, "event_hubs")
+
+    @_builtins.property
+    @pulumi.getter(name="flowLogs")
+    def flow_logs(self) -> Optional['outputs.ConnectorAzureFlowLogsInfrastructure']:
+        return pulumi.get(self, "flow_logs")
+
+    @_builtins.property
+    @pulumi.getter(name="subscriptionId")
+    def subscription_id(self) -> Optional[_builtins.str]:
+        """
+        An Azure subscription ID.
+        """
+        return pulumi.get(self, "subscription_id")
+
+
+@pulumi.output_type
+class ConnectorAzureResourceIdScope(dict):
+    """
+    Azure resources in one region.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "resourceIds":
+            suggest = "resource_ids"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ConnectorAzureResourceIdScope. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ConnectorAzureResourceIdScope.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ConnectorAzureResourceIdScope.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 region: _builtins.str,
+                 resource_ids: Sequence[_builtins.str]):
+        """
+        Azure resources in one region.
+
+        :param _builtins.str region: An Azure region name, for example eastus.
+        :param Sequence[_builtins.str] resource_ids: The Azure resource IDs.
+        """
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "resource_ids", resource_ids)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        """
+        An Azure region name, for example eastus.
+        """
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceIds")
+    def resource_ids(self) -> Sequence[_builtins.str]:
+        """
+        The Azure resource IDs.
+        """
+        return pulumi.get(self, "resource_ids")
+
+
+@pulumi.output_type
+class ConnectorAzureScope(dict):
+    """
+    The Azure resources to collect telemetry from.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "resourceTypes":
+            suggest = "resource_types"
+        elif key == "tagFilters":
+            suggest = "tag_filters"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ConnectorAzureScope. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ConnectorAzureScope.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ConnectorAzureScope.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 regions: Optional[Sequence[_builtins.str]] = None,
+                 resource_types: Optional[Sequence[_builtins.str]] = None,
+                 resources: Optional[Sequence['outputs.ConnectorAzureResourceIdScope']] = None,
+                 subscriptions: Optional['outputs.ConnectorAzureSubscriptionScope'] = None,
+                 tag_filters: Optional[Sequence['outputs.ConnectorTagFilter']] = None):
+        """
+        The Azure resources to collect telemetry from.
+
+        :param Sequence[_builtins.str] regions: The Azure regions.
+        :param Sequence[_builtins.str] resource_types: The Azure resource types.
+        :param Sequence['ConnectorAzureResourceIdScope'] resources: Specific Azure resources, grouped by region.
+        :param Sequence['ConnectorTagFilter'] tag_filters: Azure resource tag filters.
+        """
+        if regions is not None:
+            pulumi.set(__self__, "regions", regions)
+        if resource_types is not None:
+            pulumi.set(__self__, "resource_types", resource_types)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
+        if subscriptions is not None:
+            pulumi.set(__self__, "subscriptions", subscriptions)
+        if tag_filters is not None:
+            pulumi.set(__self__, "tag_filters", tag_filters)
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The Azure regions.
+        """
+        return pulumi.get(self, "regions")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceTypes")
+    def resource_types(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The Azure resource types.
+        """
+        return pulumi.get(self, "resource_types")
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> Optional[Sequence['outputs.ConnectorAzureResourceIdScope']]:
+        """
+        Specific Azure resources, grouped by region.
+        """
+        return pulumi.get(self, "resources")
+
+    @_builtins.property
+    @pulumi.getter
+    def subscriptions(self) -> Optional['outputs.ConnectorAzureSubscriptionScope']:
+        return pulumi.get(self, "subscriptions")
+
+    @_builtins.property
+    @pulumi.getter(name="tagFilters")
+    def tag_filters(self) -> Optional[Sequence['outputs.ConnectorTagFilter']]:
+        """
+        Azure resource tag filters.
+        """
+        return pulumi.get(self, "tag_filters")
+
+
+@pulumi.output_type
+class ConnectorAzureScopeItem(dict):
+    """
+    A set of Azure telemetry types and the scope to collect them from.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "telemetryTypes":
+            suggest = "telemetry_types"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ConnectorAzureScopeItem. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ConnectorAzureScopeItem.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ConnectorAzureScopeItem.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 scope: 'outputs.ConnectorAzureScope',
+                 telemetry_types: Sequence['ConnectorAzureScopeItemTelemetryTypesItem']):
+        """
+        A set of Azure telemetry types and the scope to collect them from.
+
+        :param Sequence['ConnectorAzureScopeItemTelemetryTypesItem'] telemetry_types: The Azure telemetry types.
+        """
+        pulumi.set(__self__, "scope", scope)
+        pulumi.set(__self__, "telemetry_types", telemetry_types)
+
+    @_builtins.property
+    @pulumi.getter
+    def scope(self) -> 'outputs.ConnectorAzureScope':
+        return pulumi.get(self, "scope")
+
+    @_builtins.property
+    @pulumi.getter(name="telemetryTypes")
+    def telemetry_types(self) -> Sequence['ConnectorAzureScopeItemTelemetryTypesItem']:
+        """
+        The Azure telemetry types.
+        """
+        return pulumi.get(self, "telemetry_types")
+
+
+@pulumi.output_type
+class ConnectorAzureSubscriptionScope(dict):
+    """
+    All subscriptions, or a list of subscription IDs.
+    """
+    def __init__(__self__, *,
+                 all: Optional[Any] = None,
+                 ids: Optional[Sequence[_builtins.str]] = None):
+        """
+        All subscriptions, or a list of subscription IDs.
+
+        :param Any all: Every subscription the connector can access.
+        :param Sequence[_builtins.str] ids: The subscription IDs.
+        """
+        if all is not None:
+            pulumi.set(__self__, "all", all)
+        if ids is not None:
+            pulumi.set(__self__, "ids", ids)
+
+    @_builtins.property
+    @pulumi.getter
+    def all(self) -> Optional[Any]:
+        """
+        Every subscription the connector can access.
+        """
+        return pulumi.get(self, "all")
+
+    @_builtins.property
+    @pulumi.getter
+    def ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The subscription IDs.
+        """
+        return pulumi.get(self, "ids")
+
+
+@pulumi.output_type
+class ConnectorConfiguration(dict):
+    """
+    The provider-specific configuration of the connector.
+    """
+    def __init__(__self__, *,
+                 azure: Optional['outputs.ConnectorAzureConnectorConfiguration'] = None):
+        """
+        The provider-specific configuration of the connector.
+        """
+        if azure is not None:
+            pulumi.set(__self__, "azure", azure)
+
+    @_builtins.property
+    @pulumi.getter
+    def azure(self) -> Optional['outputs.ConnectorAzureConnectorConfiguration']:
+        return pulumi.get(self, "azure")
+
+
+@pulumi.output_type
+class ConnectorTagFilter(dict):
+    """
+    Matches Azure resources that have a tag key with one of the values.
+    """
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 values: Sequence[_builtins.str]):
+        """
+        Matches Azure resources that have a tag key with one of the values.
+
+        :param _builtins.str key: The tag key.
+        :param Sequence[_builtins.str] values: The tag values.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        The tag key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> Sequence[_builtins.str]:
+        """
+        The tag values.
+        """
+        return pulumi.get(self, "values")
+
+
+@pulumi.output_type
+class ConnectorTelemetryManifest(dict):
+    """
+    Which Azure telemetry the connector collects, and the Azure infrastructure that carries it.
+    """
+    def __init__(__self__, *,
+                 source: 'outputs.ConnectorTelemetryManifestSource',
+                 infrastructure: Optional['outputs.ConnectorTelemetryManifestInfrastructure'] = None):
+        """
+        Which Azure telemetry the connector collects, and the Azure infrastructure that carries it.
+        """
+        pulumi.set(__self__, "source", source)
+        if infrastructure is not None:
+            pulumi.set(__self__, "infrastructure", infrastructure)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> 'outputs.ConnectorTelemetryManifestSource':
+        return pulumi.get(self, "source")
+
+    @_builtins.property
+    @pulumi.getter
+    def infrastructure(self) -> Optional['outputs.ConnectorTelemetryManifestInfrastructure']:
+        return pulumi.get(self, "infrastructure")
+
+
+@pulumi.output_type
+class ConnectorTelemetryManifestInfrastructure(dict):
+    """
+    The Azure infrastructure for the telemetry.
+    """
+    def __init__(__self__, *,
+                 azure: Optional['outputs.ConnectorAzureInfrastructure'] = None):
+        """
+        The Azure infrastructure for the telemetry.
+        """
+        if azure is not None:
+            pulumi.set(__self__, "azure", azure)
+
+    @_builtins.property
+    @pulumi.getter
+    def azure(self) -> Optional['outputs.ConnectorAzureInfrastructure']:
+        return pulumi.get(self, "azure")
+
+
+@pulumi.output_type
+class ConnectorTelemetryManifestSource(dict):
+    """
+    The telemetry sources.
+    """
+    def __init__(__self__, *,
+                 azure: Optional[Sequence['outputs.ConnectorAzureScopeItem']] = None):
+        """
+        The telemetry sources.
+
+        :param Sequence['ConnectorAzureScopeItem'] azure: The Azure telemetry types to collect and the scope to collect them from.
+        """
+        if azure is not None:
+            pulumi.set(__self__, "azure", azure)
+
+    @_builtins.property
+    @pulumi.getter
+    def azure(self) -> Optional[Sequence['outputs.ConnectorAzureScopeItem']]:
+        """
+        The Azure telemetry types to collect and the scope to collect them from.
+        """
+        return pulumi.get(self, "azure")
+
 
 @pulumi.output_type
 class OrganizationCentralizationRuleCentralizationRule(dict):
@@ -247,6 +961,8 @@ class OrganizationCentralizationRuleDestinationLogsConfiguration(dict):
         suggest = None
         if key == "backupConfiguration":
             suggest = "backup_configuration"
+        elif key == "logGroupDeletionProtection":
+            suggest = "log_group_deletion_protection"
         elif key == "logGroupNameConfiguration":
             suggest = "log_group_name_configuration"
         elif key == "logsEncryptionConfiguration":
@@ -267,15 +983,19 @@ class OrganizationCentralizationRuleDestinationLogsConfiguration(dict):
 
     def __init__(__self__, *,
                  backup_configuration: Optional['outputs.OrganizationCentralizationRuleLogsBackupConfiguration'] = None,
+                 log_group_deletion_protection: Optional['OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection'] = None,
                  log_group_name_configuration: Optional['outputs.OrganizationCentralizationRuleLogGroupNameConfiguration'] = None,
                  logs_encryption_configuration: Optional['outputs.OrganizationCentralizationRuleLogsEncryptionConfiguration'] = None,
                  tag_propagation_configuration: Optional['outputs.OrganizationCentralizationRuleTagPropagationConfiguration'] = None):
         """
         :param 'OrganizationCentralizationRuleLogsBackupConfiguration' backup_configuration: Configuration defining the backup region and an optional KMS key for the backup destination.
+        :param 'OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection' log_group_deletion_protection: Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
         :param 'OrganizationCentralizationRuleLogsEncryptionConfiguration' logs_encryption_configuration: The encryption configuration for centralization destination log groups.
         """
         if backup_configuration is not None:
             pulumi.set(__self__, "backup_configuration", backup_configuration)
+        if log_group_deletion_protection is not None:
+            pulumi.set(__self__, "log_group_deletion_protection", log_group_deletion_protection)
         if log_group_name_configuration is not None:
             pulumi.set(__self__, "log_group_name_configuration", log_group_name_configuration)
         if logs_encryption_configuration is not None:
@@ -290,6 +1010,14 @@ class OrganizationCentralizationRuleDestinationLogsConfiguration(dict):
         Configuration defining the backup region and an optional KMS key for the backup destination.
         """
         return pulumi.get(self, "backup_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="logGroupDeletionProtection")
+    def log_group_deletion_protection(self) -> Optional['OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection']:
+        """
+        Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+        """
+        return pulumi.get(self, "log_group_deletion_protection")
 
     @_builtins.property
     @pulumi.getter(name="logGroupNameConfiguration")

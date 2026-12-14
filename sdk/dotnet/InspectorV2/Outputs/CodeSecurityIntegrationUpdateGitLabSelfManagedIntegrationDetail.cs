@@ -17,11 +17,16 @@ namespace Pulumi.AwsNative.InspectorV2.Outputs
         /// The authorization code received from the self-managed GitLab instance to update the integration.
         /// </summary>
         public readonly string AuthCode;
+        public readonly string? StateToken;
 
         [OutputConstructor]
-        private CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail(string authCode)
+        private CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail(
+            string authCode,
+
+            string? stateToken)
         {
             AuthCode = authCode;
+            StateToken = stateToken;
         }
     }
 }

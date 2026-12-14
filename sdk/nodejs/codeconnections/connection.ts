@@ -68,6 +68,10 @@ export class Connection extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly ownerAccountId: pulumi.Output<string>;
     /**
+     * The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
+     */
+    declare public readonly providerEndpoint: pulumi.Output<string | undefined>;
+    /**
      * The name of the external provider where your third-party code repository is configured. You must specify either a ProviderType or a HostArn.
      */
     declare public readonly providerType: pulumi.Output<string | undefined>;
@@ -89,6 +93,7 @@ export class Connection extends pulumi.CustomResource {
         if (!opts.id) {
             resourceInputs["connectionName"] = args?.connectionName;
             resourceInputs["hostArn"] = args?.hostArn;
+            resourceInputs["providerEndpoint"] = args?.providerEndpoint;
             resourceInputs["providerType"] = args?.providerType;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["connectionArn"] = undefined /*out*/;
@@ -100,11 +105,12 @@ export class Connection extends pulumi.CustomResource {
             resourceInputs["connectionStatus"] = undefined /*out*/;
             resourceInputs["hostArn"] = undefined /*out*/;
             resourceInputs["ownerAccountId"] = undefined /*out*/;
+            resourceInputs["providerEndpoint"] = undefined /*out*/;
             resourceInputs["providerType"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["connectionName", "hostArn", "providerType"] };
+        const replaceOnChanges = { replaceOnChanges: ["connectionName", "hostArn", "providerEndpoint", "providerType"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(Connection.__pulumiType, name, resourceInputs, opts);
     }
@@ -122,6 +128,10 @@ export interface ConnectionArgs {
      * The host arn configured to represent the infrastructure where your third-party provider is installed. You must specify either a ProviderType or a HostArn.
      */
     hostArn?: pulumi.Input<string | undefined>;
+    /**
+     * The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
+     */
+    providerEndpoint?: pulumi.Input<string | undefined>;
     /**
      * The name of the external provider where your third-party code repository is configured. You must specify either a ProviderType or a HostArn.
      */

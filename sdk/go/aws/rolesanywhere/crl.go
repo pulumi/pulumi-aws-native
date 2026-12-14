@@ -17,6 +17,9 @@ import (
 type Crl struct {
 	pulumi.CustomResourceState
 
+	AliasArn pulumi.StringOutput `pulumi:"aliasArn"`
+	// The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+	AliasName pulumi.StringPtrOutput `pulumi:"aliasName"`
 	// The x509 v3 specified certificate revocation list (CRL).
 	CrlData pulumi.StringOutput `pulumi:"crlData"`
 	// The unique primary identifier of the Crl
@@ -80,6 +83,8 @@ func CrlExists(ctx *pulumi.Context,
 }
 
 type crlArgs struct {
+	// The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+	AliasName *string `pulumi:"aliasName"`
 	// The x509 v3 specified certificate revocation list (CRL).
 	CrlData string `pulumi:"crlData"`
 	// Specifies whether the certificate revocation list (CRL) is enabled.
@@ -94,6 +99,8 @@ type crlArgs struct {
 
 // The set of arguments for constructing a Crl resource.
 type CrlArgs struct {
+	// The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+	AliasName pulumi.StringPtrInput
 	// The x509 v3 specified certificate revocation list (CRL).
 	CrlData pulumi.StringInput
 	// Specifies whether the certificate revocation list (CRL) is enabled.
@@ -141,6 +148,15 @@ func (o CrlOutput) ToCrlOutput() CrlOutput {
 
 func (o CrlOutput) ToCrlOutputWithContext(ctx context.Context) CrlOutput {
 	return o
+}
+
+func (o CrlOutput) AliasArn() pulumi.StringOutput {
+	return o.ApplyT(func(v *Crl) pulumi.StringOutput { return v.AliasArn }).(pulumi.StringOutput)
+}
+
+// The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+func (o CrlOutput) AliasName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Crl) pulumi.StringPtrOutput { return v.AliasName }).(pulumi.StringPtrOutput)
 }
 
 // The x509 v3 specified certificate revocation list (CRL).

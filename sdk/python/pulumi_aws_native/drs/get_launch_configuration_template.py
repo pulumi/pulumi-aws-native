@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetLaunchConfigurationTemplateResult:
-    def __init__(__self__, arn=None, copy_private_ip=None, copy_tags=None, export_bucket_arn=None, launch_configuration_template_id=None, launch_disposition=None, launch_into_source_instance=None, licensing=None, post_launch_enabled=None, target_instance_type_right_sizing_method=None):
+    def __init__(__self__, arn=None, copy_private_ip=None, copy_tags=None, export_bucket_arn=None, launch_configuration_template_id=None, launch_disposition=None, launch_into_source_instance=None, licensing=None, post_launch_enabled=None, recovery_mode=None, target_instance_type_right_sizing_method=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -53,6 +53,9 @@ class GetLaunchConfigurationTemplateResult:
         if post_launch_enabled and not isinstance(post_launch_enabled, bool):
             raise TypeError("Expected argument 'post_launch_enabled' to be a bool")
         pulumi.set(__self__, "post_launch_enabled", post_launch_enabled)
+        if recovery_mode and not isinstance(recovery_mode, str):
+            raise TypeError("Expected argument 'recovery_mode' to be a str")
+        pulumi.set(__self__, "recovery_mode", recovery_mode)
         if target_instance_type_right_sizing_method and not isinstance(target_instance_type_right_sizing_method, str):
             raise TypeError("Expected argument 'target_instance_type_right_sizing_method' to be a str")
         pulumi.set(__self__, "target_instance_type_right_sizing_method", target_instance_type_right_sizing_method)
@@ -127,6 +130,14 @@ class GetLaunchConfigurationTemplateResult:
         return pulumi.get(self, "post_launch_enabled")
 
     @_builtins.property
+    @pulumi.getter(name="recoveryMode")
+    def recovery_mode(self) -> Optional['LaunchConfigurationTemplateRecoveryMode']:
+        """
+        Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+        """
+        return pulumi.get(self, "recovery_mode")
+
+    @_builtins.property
     @pulumi.getter(name="targetInstanceTypeRightSizingMethod")
     def target_instance_type_right_sizing_method(self) -> Optional['LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethod']:
         """
@@ -150,6 +161,7 @@ class AwaitableGetLaunchConfigurationTemplateResult(GetLaunchConfigurationTempla
             launch_into_source_instance=self.launch_into_source_instance,
             licensing=self.licensing,
             post_launch_enabled=self.post_launch_enabled,
+            recovery_mode=self.recovery_mode,
             target_instance_type_right_sizing_method=self.target_instance_type_right_sizing_method)
 
 
@@ -175,6 +187,7 @@ def get_launch_configuration_template(arn: Optional[_builtins.str] = None,
         launch_into_source_instance=pulumi.get(__ret__, 'launch_into_source_instance'),
         licensing=pulumi.get(__ret__, 'licensing'),
         post_launch_enabled=pulumi.get(__ret__, 'post_launch_enabled'),
+        recovery_mode=pulumi.get(__ret__, 'recovery_mode'),
         target_instance_type_right_sizing_method=pulumi.get(__ret__, 'target_instance_type_right_sizing_method'))
 def get_launch_configuration_template_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
                                              opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetLaunchConfigurationTemplateResult]:
@@ -197,4 +210,5 @@ def get_launch_configuration_template_output(arn: pulumi.Input[Optional[_builtin
         launch_into_source_instance=pulumi.get(__response__, 'launch_into_source_instance'),
         licensing=pulumi.get(__response__, 'licensing'),
         post_launch_enabled=pulumi.get(__response__, 'post_launch_enabled'),
+        recovery_mode=pulumi.get(__response__, 'recovery_mode'),
         target_instance_type_right_sizing_method=pulumi.get(__response__, 'target_instance_type_right_sizing_method')))

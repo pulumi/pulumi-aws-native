@@ -30339,10 +30339,10 @@ class AnalysisResourcePermission(dict):
                            following:</p>
                         <ul>
                            <li>
-                              <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                              <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                            </li>
                            <li>
-                              <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                              <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                            </li>
                            <li>
                               <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -30370,10 +30370,10 @@ class AnalysisResourcePermission(dict):
                     following:</p>
                  <ul>
                     <li>
-                       <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                       <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                     </li>
                     <li>
-                       <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                       <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                     </li>
                     <li>
                        <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -31943,7 +31943,7 @@ class AnalysisShapeConditionalFormat(dict):
 class AnalysisSheet(dict):
     """
     <p>A <i>sheet</i>, which is an object that contains a set of visuals that
-                are viewed together on one page in Amazon Quick. Every analysis and dashboard
+                are viewed together on one page in Quick. Every analysis and dashboard
                 contains at least one sheet. Each sheet contains at least one visualization widget, for
                 example a chart, pivot table, or narrative insight. Sheets can be associated with other
                 components, such as controls, filters, and so on.</p>
@@ -31970,7 +31970,7 @@ class AnalysisSheet(dict):
                  sheet_id: Optional[_builtins.str] = None):
         """
         <p>A <i>sheet</i>, which is an object that contains a set of visuals that
-                    are viewed together on one page in Amazon Quick. Every analysis and dashboard
+                    are viewed together on one page in Quick. Every analysis and dashboard
                     contains at least one sheet. Each sheet contains at least one visualization widget, for
                     example a chart, pivot table, or narrative insight. Sheets can be associated with other
                     components, such as controls, filters, and so on.</p>
@@ -72512,10 +72512,10 @@ class DashboardResourcePermission(dict):
                            following:</p>
                         <ul>
                            <li>
-                              <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                              <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                            </li>
                            <li>
-                              <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                              <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                            </li>
                            <li>
                               <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -72543,10 +72543,10 @@ class DashboardResourcePermission(dict):
                     following:</p>
                  <ul>
                     <li>
-                       <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                       <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                     </li>
                     <li>
-                       <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                       <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                     </li>
                     <li>
                        <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -74116,7 +74116,7 @@ class DashboardShapeConditionalFormat(dict):
 class DashboardSheet(dict):
     """
     <p>A <i>sheet</i>, which is an object that contains a set of visuals that
-                are viewed together on one page in Amazon Quick. Every analysis and dashboard
+                are viewed together on one page in Quick. Every analysis and dashboard
                 contains at least one sheet. Each sheet contains at least one visualization widget, for
                 example a chart, pivot table, or narrative insight. Sheets can be associated with other
                 components, such as controls, filters, and so on.</p>
@@ -74143,7 +74143,7 @@ class DashboardSheet(dict):
                  sheet_id: Optional[_builtins.str] = None):
         """
         <p>A <i>sheet</i>, which is an object that contains a set of visuals that
-                    are viewed together on one page in Amazon Quick. Every analysis and dashboard
+                    are viewed together on one page in Quick. Every analysis and dashboard
                     contains at least one sheet. Each sheet contains at least one visualization widget, for
                     example a chart, pivot table, or narrative insight. Sheets can be associated with other
                     components, such as controls, filters, and so on.</p>
@@ -118705,10 +118705,10 @@ class TemplateResourcePermission(dict):
                            following:</p>
                         <ul>
                            <li>
-                              <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                              <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                            </li>
                            <li>
-                              <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                              <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                            </li>
                            <li>
                               <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -118736,10 +118736,10 @@ class TemplateResourcePermission(dict):
                     following:</p>
                  <ul>
                     <li>
-                       <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                       <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                     </li>
                     <li>
-                       <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                       <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                     </li>
                     <li>
                        <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -120309,7 +120309,7 @@ class TemplateShapeConditionalFormat(dict):
 class TemplateSheet(dict):
     """
     <p>A <i>sheet</i>, which is an object that contains a set of visuals that
-                are viewed together on one page in Amazon Quick. Every analysis and dashboard
+                are viewed together on one page in Quick. Every analysis and dashboard
                 contains at least one sheet. Each sheet contains at least one visualization widget, for
                 example a chart, pivot table, or narrative insight. Sheets can be associated with other
                 components, such as controls, filters, and so on.</p>
@@ -120336,7 +120336,7 @@ class TemplateSheet(dict):
                  sheet_id: Optional[_builtins.str] = None):
         """
         <p>A <i>sheet</i>, which is an object that contains a set of visuals that
-                    are viewed together on one page in Amazon Quick. Every analysis and dashboard
+                    are viewed together on one page in Quick. Every analysis and dashboard
                     contains at least one sheet. Each sheet contains at least one visualization widget, for
                     example a chart, pivot table, or narrative insight. Sheets can be associated with other
                     components, such as controls, filters, and so on.</p>
@@ -129088,10 +129088,10 @@ class ThemeResourcePermission(dict):
                            following:</p>
                         <ul>
                            <li>
-                              <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                              <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                            </li>
                            <li>
-                              <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                              <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                            </li>
                            <li>
                               <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -129119,10 +129119,10 @@ class ThemeResourcePermission(dict):
                     following:</p>
                  <ul>
                     <li>
-                       <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                       <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                     </li>
                     <li>
-                       <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                       <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                     </li>
                     <li>
                        <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -129440,7 +129440,7 @@ class ThemeUiColorPalette(dict):
     """
     <p>The theme colors that apply to UI and to charts, excluding data colors. The colors
                 description is a hexadecimal color code that consists of six alphanumerical characters,
-                prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Amazon Quick</a> in the <i>Amazon Quick User
+                prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Quick</a> in the <i>Quick User
                     Guide.</i>
              </p>
     """
@@ -129499,7 +129499,7 @@ class ThemeUiColorPalette(dict):
         """
         <p>The theme colors that apply to UI and to charts, excluding data colors. The colors
                     description is a hexadecimal color code that consists of six alphanumerical characters,
-                    prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Amazon Quick</a> in the <i>Amazon Quick User
+                    prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Quick</a> in the <i>Quick User
                         Guide.</i>
                  </p>
 
@@ -129741,7 +129741,7 @@ class ThemeVersion(dict):
         <p>A version of a theme.</p>
 
         :param _builtins.str arn: <p>The Amazon Resource Name (ARN) of the resource.</p>
-        :param _builtins.str base_theme_id: <p>The Amazon Quick-defined ID of the theme that a custom theme inherits from. All
+        :param _builtins.str base_theme_id: <p>The Quick-defined ID of the theme that a custom theme inherits from. All
                            themes initially inherit from a default Quick theme.</p>
         :param 'ThemeConfiguration' configuration: The theme configuration, which contains all the theme display properties.
         :param _builtins.str created_time: <p>The date and time that this theme version was created.</p>
@@ -129779,7 +129779,7 @@ class ThemeVersion(dict):
     @pulumi.getter(name="baseThemeId")
     def base_theme_id(self) -> Optional[_builtins.str]:
         """
-        <p>The Amazon Quick-defined ID of the theme that a custom theme inherits from. All
+        <p>The Quick-defined ID of the theme that a custom theme inherits from. All
                     themes initially inherit from a default Quick theme.</p>
         """
         return pulumi.get(self, "base_theme_id")

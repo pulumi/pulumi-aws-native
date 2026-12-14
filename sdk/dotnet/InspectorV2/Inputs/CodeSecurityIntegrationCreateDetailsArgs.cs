@@ -12,11 +12,14 @@ namespace Pulumi.AwsNative.InspectorV2.Inputs
 
     public sealed class CodeSecurityIntegrationCreateDetailsArgs : global::Pulumi.ResourceArgs
     {
+        [Input("githubEnterprise")]
+        public Input<Inputs.CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs>? GithubEnterprise { get; set; }
+
         /// <summary>
         /// Details specific to creating an integration with a self-managed GitLab instance.
         /// </summary>
-        [Input("gitlabSelfManaged", required: true)]
-        public Input<Inputs.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs> GitlabSelfManaged { get; set; } = null!;
+        [Input("gitlabSelfManaged")]
+        public Input<Inputs.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs>? GitlabSelfManaged { get; set; }
 
         public CodeSecurityIntegrationCreateDetailsArgs()
         {

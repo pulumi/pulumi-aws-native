@@ -17,18 +17,29 @@ namespace Pulumi.AwsNative.Route53.Inputs
     {
         [Input("changeGuardrails")]
         private InputList<Inputs.HostedZoneChangeGuardrailArgs>? _changeGuardrails;
+
+        /// <summary>
+        /// The Change Guardrail settings for the hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other guardrails are available only on the advanced tier.
+        /// </summary>
         public InputList<Inputs.HostedZoneChangeGuardrailArgs> ChangeGuardrails
         {
             get => _changeGuardrails ?? (_changeGuardrails = new InputList<Inputs.HostedZoneChangeGuardrailArgs>());
             set => _changeGuardrails = value;
         }
 
+        /// <summary>
+        /// The change history setting for the hosted zone. This property is read-only and reports whether change history is enabled for the hosted zone.
+        /// </summary>
         [Input("changeHistory")]
         public Input<Inputs.HostedZoneChangeHistoryArgs>? ChangeHistory { get; set; }
 
         [Input("enableAcceleratedRecovery")]
         public Input<bool>? EnableAcceleratedRecovery { get; set; }
 
+        /// <summary>
+        /// Enables public DNS fallback for a private hosted zone. When a query for a name in the private hosted zone matches no existing name, Route 53 falls back to public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.
+        ///  Supported on private hosted zones only, and only when the hosted zone is on the advanced tier.
+        /// </summary>
         [Input("enablePublicDnsFallback")]
         public Input<bool>? EnablePublicDnsFallback { get; set; }
 

@@ -525,9 +525,12 @@ class AccessGrantScopedActionsArgs:
 
 
 class AlarmActionConfigurationArgsDict(TypedDict):
+    """
+    Settings that change the content of the notifications and events that the alarm sends when its state changes.
+    """
     alarm_tags_propagation: NotRequired[pulumi.Input[Optional['AlarmTagsPropagationArgsDict']]]
     """
-    Whether the alarm's tags are included in its action notifications and state-change events.
+    Settings for including the alarm's tags in its action notifications and state-change events.
     """
 
 @pulumi.input_type
@@ -535,7 +538,9 @@ class AlarmActionConfigurationArgs:
     def __init__(__self__, *,
                  alarm_tags_propagation: pulumi.Input[Optional['AlarmTagsPropagationArgs']] = None):
         """
-        :param pulumi.Input['AlarmTagsPropagationArgs'] alarm_tags_propagation: Whether the alarm's tags are included in its action notifications and state-change events.
+        Settings that change the content of the notifications and events that the alarm sends when its state changes.
+
+        :param pulumi.Input['AlarmTagsPropagationArgs'] alarm_tags_propagation: Settings for including the alarm's tags in its action notifications and state-change events.
         """
         if alarm_tags_propagation is not None:
             pulumi.set(__self__, "alarm_tags_propagation", alarm_tags_propagation)
@@ -544,7 +549,7 @@ class AlarmActionConfigurationArgs:
     @pulumi.getter(name="alarmTagsPropagation")
     def alarm_tags_propagation(self) -> pulumi.Input[Optional['AlarmTagsPropagationArgs']]:
         """
-        Whether the alarm's tags are included in its action notifications and state-change events.
+        Settings for including the alarm's tags in its action notifications and state-change events.
         """
         return pulumi.get(self, "alarm_tags_propagation")
 
@@ -1119,17 +1124,28 @@ class AlarmPromQlCriteriaArgs:
 
 
 class AlarmTagsPropagationArgsDict(TypedDict):
+    """
+    Includes the alarm's tags in the notifications that the alarm sends to SNS topics and LAMlong functions. The tags are also included in the alarm's state-change events in EVlong. Other types of alarm actions don't receive the tags.
+     By default, the alarm's tags aren't included.
+     Use this to route or filter notifications and events by tag, such as by team or environment. You can also use it to read the alarm's tags without looking them up separately.
+     To limit which tags are included, specify either ``IncludedTagKeys`` or ``ExcludedTagKeys``. You can't specify both. If you specify neither, all of the alarm's tags are included. This includes tags that you add to the alarm later.
+    """
     enabled: pulumi.Input[_builtins.bool]
     """
-    Whether the alarm's tags are included in its action notifications and state-change events.
+    Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.
+     When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
     """
     excluded_tag_keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+    The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+     You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+     You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
     """
     included_tag_keys: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+    The tag keys to include. Only the alarm's tags with these keys are included.
+     You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+     You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
     """
 
 @pulumi.input_type
@@ -1139,9 +1155,19 @@ class AlarmTagsPropagationArgs:
                  excluded_tag_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  included_tag_keys: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.bool] enabled: Whether the alarm's tags are included in its action notifications and state-change events.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_tag_keys: The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] included_tag_keys: The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+        Includes the alarm's tags in the notifications that the alarm sends to SNS topics and LAMlong functions. The tags are also included in the alarm's state-change events in EVlong. Other types of alarm actions don't receive the tags.
+         By default, the alarm's tags aren't included.
+         Use this to route or filter notifications and events by tag, such as by team or environment. You can also use it to read the alarm's tags without looking them up separately.
+         To limit which tags are included, specify either ``IncludedTagKeys`` or ``ExcludedTagKeys``. You can't specify both. If you specify neither, all of the alarm's tags are included. This includes tags that you add to the alarm later.
+
+        :param pulumi.Input[_builtins.bool] enabled: Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.
+                When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_tag_keys: The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+                You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+                You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] included_tag_keys: The tag keys to include. Only the alarm's tags with these keys are included.
+                You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+                You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
         """
         pulumi.set(__self__, "enabled", enabled)
         if excluded_tag_keys is not None:
@@ -1153,7 +1179,8 @@ class AlarmTagsPropagationArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[_builtins.bool]:
         """
-        Whether the alarm's tags are included in its action notifications and state-change events.
+        Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.
+         When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
         """
         return pulumi.get(self, "enabled")
 
@@ -1165,7 +1192,9 @@ class AlarmTagsPropagationArgs:
     @pulumi.getter(name="excludedTagKeys")
     def excluded_tag_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+        The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+         You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+         You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
         """
         return pulumi.get(self, "excluded_tag_keys")
 
@@ -1177,7 +1206,9 @@ class AlarmTagsPropagationArgs:
     @pulumi.getter(name="includedTagKeys")
     def included_tag_keys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+        The tag keys to include. Only the alarm's tags with these keys are included.
+         You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+         You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
         """
         return pulumi.get(self, "included_tag_keys")
 

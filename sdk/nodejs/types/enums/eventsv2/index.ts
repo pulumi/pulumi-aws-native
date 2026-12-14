@@ -23,7 +23,13 @@ export const EventSourceLogConfigurationIncludePayload = {
 } as const;
 
 /**
- * Whether the event payload is included in emitted log records: FULL includes it in every emitted record, and ON_ERROR_ONLY includes it only in error records. The default is ON_ERROR_ONLY.
+ * Specifies whether the webhook request payload is included in emitted log records.
+ *
+ * Valid values:
+ * - FULL - The payload is included in every emitted record.
+ * - ON_ERROR_ONLY - The payload is included only in error records.
+ *
+ * If you do not specify a value, EventBridge uses ON_ERROR_ONLY.
  */
 export type EventSourceLogConfigurationIncludePayload = (typeof EventSourceLogConfigurationIncludePayload)[keyof typeof EventSourceLogConfigurationIncludePayload];
 
@@ -34,7 +40,14 @@ export const EventSourceLogConfigurationLevel = {
 } as const;
 
 /**
- * The minimum log level: OFF (no logging), ERROR, or INFO. Records below this level are not emitted. The default is OFF.
+ * The minimum level of the log records EventBridge emits.
+ *
+ * Valid values:
+ * - OFF - No log records are emitted.
+ * - ERROR - Only error records are emitted.
+ * - INFO - Error and informational records are emitted.
+ *
+ * If you do not specify a level, EventBridge uses OFF.
  */
 export type EventSourceLogConfigurationLevel = (typeof EventSourceLogConfigurationLevel)[keyof typeof EventSourceLogConfigurationLevel];
 

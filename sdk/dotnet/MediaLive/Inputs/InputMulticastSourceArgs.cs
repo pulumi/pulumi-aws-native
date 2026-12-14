@@ -16,6 +16,18 @@ namespace Pulumi.AwsNative.MediaLive.Inputs
     public sealed class InputMulticastSourceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// This represents the ip address of the device sending the secondary multicast stream.
+        /// </summary>
+        [Input("secondarySourceIp")]
+        public Input<string>? SecondarySourceIp { get; set; }
+
+        /// <summary>
+        /// This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
+        /// </summary>
+        [Input("secondaryUrl")]
+        public Input<string>? SecondaryUrl { get; set; }
+
+        /// <summary>
         /// This represents the ip address of the device sending the multicast stream.
         /// </summary>
         [Input("sourceIp")]

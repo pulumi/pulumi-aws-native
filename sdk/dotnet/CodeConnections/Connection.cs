@@ -46,6 +46,12 @@ namespace Pulumi.AwsNative.CodeConnections
         public Output<string> OwnerAccountId { get; private set; } = null!;
 
         /// <summary>
+        /// The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
+        /// </summary>
+        [Output("providerEndpoint")]
+        public Output<string?> ProviderEndpoint { get; private set; } = null!;
+
+        /// <summary>
         /// The name of the external provider where your third-party code repository is configured. You must specify either a ProviderType or a HostArn.
         /// </summary>
         [Output("providerType")]
@@ -84,6 +90,7 @@ namespace Pulumi.AwsNative.CodeConnections
                 {
                     "connectionName",
                     "hostArn",
+                    "providerEndpoint",
                     "providerType",
                 },
             };
@@ -119,6 +126,12 @@ namespace Pulumi.AwsNative.CodeConnections
         /// </summary>
         [Input("hostArn")]
         public Input<string>? HostArn { get; set; }
+
+        /// <summary>
+        /// The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
+        /// </summary>
+        [Input("providerEndpoint")]
+        public Input<string>? ProviderEndpoint { get; set; }
 
         /// <summary>
         /// The name of the external provider where your third-party code repository is configured. You must specify either a ProviderType or a HostArn.

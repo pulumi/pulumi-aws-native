@@ -28,6 +28,10 @@ export const CodeSecurityIntegrationIntegrationStatus = {
     Inactive: "INACTIVE",
     Disabling: "DISABLING",
     DeleteInProgress: "DELETE_IN_PROGRESS",
+    EstablishingConnectionInProgress: "ESTABLISHING_CONNECTION_IN_PROGRESS",
+    EstablishingConnectionCompleted: "ESTABLISHING_CONNECTION_COMPLETED",
+    EstablishingConnectionFailed: "ESTABLISHING_CONNECTION_FAILED",
+    PendingManifestCode: "PENDING_MANIFEST_CODE",
     DeleteFailed: "DELETE_FAILED",
 } as const;
 
@@ -36,6 +40,7 @@ export type CodeSecurityIntegrationIntegrationStatus = (typeof CodeSecurityInteg
 export const CodeSecurityIntegrationIntegrationType = {
     GitlabSelfManaged: "GITLAB_SELF_MANAGED",
     Github: "GITHUB",
+    GithubEnterpriseServer: "GITHUB_ENTERPRISE_SERVER",
 } as const;
 
 export type CodeSecurityIntegrationIntegrationType = (typeof CodeSecurityIntegrationIntegrationType)[keyof typeof CodeSecurityIntegrationIntegrationType];
@@ -137,6 +142,51 @@ export const FilterMapComparison = {
 } as const;
 
 export type FilterMapComparison = (typeof FilterMapComparison)[keyof typeof FilterMapComparison];
+
+export const FilterPurlQualifierKey = {
+    Arch: "arch",
+    Collector: "collector",
+    DevDependency: "dev_dependency",
+    Distro: "distro",
+    Epoch: "epoch",
+    GoToolchain: "go_toolchain",
+    Hardened: "hardened",
+    Private: "private",
+    RustToolchain: "rust_toolchain",
+    Scope: "scope",
+    SkipChromiumDownload: "skip_chromium_download",
+    Source: "source",
+    Stream: "stream",
+    TransitiveDependency: "transitive_dependency",
+    Unresolved: "unresolved",
+    Vendor: "vendor",
+} as const;
+
+export type FilterPurlQualifierKey = (typeof FilterPurlQualifierKey)[keyof typeof FilterPurlQualifierKey];
+
+export const FilterRuntimeReachability = {
+    Reachable: "REACHABLE",
+    NotReachable: "NOT_REACHABLE",
+    Unknown: "UNKNOWN",
+} as const;
+
+export type FilterRuntimeReachability = (typeof FilterRuntimeReachability)[keyof typeof FilterRuntimeReachability];
+
+export const FilterRuntimeReachabilityComparison = {
+    Equals: "EQUALS",
+    NotEquals: "NOT_EQUALS",
+} as const;
+
+export type FilterRuntimeReachabilityComparison = (typeof FilterRuntimeReachabilityComparison)[keyof typeof FilterRuntimeReachabilityComparison];
+
+export const FilterRuntimeReachabilityReason = {
+    PackageInDockerfileWorkloadPath: "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH",
+    PackageNotInDockerfileWorkloadPath: "PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH",
+    ProcessObservedInEc2Runtime: "PROCESS_OBSERVED_IN_EC2_RUNTIME",
+    ProcessNotObservedInEc2Runtime: "PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME",
+} as const;
+
+export type FilterRuntimeReachabilityReason = (typeof FilterRuntimeReachabilityReason)[keyof typeof FilterRuntimeReachabilityReason];
 
 export const FilterStringComparison = {
     Equals: "EQUALS",

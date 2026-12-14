@@ -1212,12 +1212,25 @@ func (in *documentUpdateMethodPtr) ToDocumentUpdateMethodPtrOutputWithContext(ct
 	return pulumi.ToOutputWithContext(ctx, in).(DocumentUpdateMethodPtrOutput)
 }
 
-// The data type of the parameter, such as “text“ or “aws:ec2:image“. The default is “text“.
+// The data type of the parameter, such as “text“, “aws:ec2:image“, or “json“. The default is “text“. For the list of data types, see the “DataType“ parameter of “PutParameter“.
 type ParameterDataType string
 
 const (
-	ParameterDataTypeText        = ParameterDataType("text")
-	ParameterDataTypeAwsec2image = ParameterDataType("aws:ec2:image")
+	ParameterDataTypeText         = ParameterDataType("text")
+	ParameterDataTypeAwsec2image  = ParameterDataType("aws:ec2:image")
+	ParameterDataTypeAwsregion    = ParameterDataType("aws:region")
+	ParameterDataTypeAwsaccountid = ParameterDataType("aws:account:id")
+	ParameterDataTypeBoolean      = ParameterDataType("boolean")
+	ParameterDataTypeInteger      = ParameterDataType("integer")
+	ParameterDataTypeFloat        = ParameterDataType("float")
+	ParameterDataTypeBinary       = ParameterDataType("binary")
+	ParameterDataTypeHostname     = ParameterDataType("hostname")
+	ParameterDataTypeEmail        = ParameterDataType("email")
+	ParameterDataTypeIpv4Address  = ParameterDataType("ipv4-address")
+	ParameterDataTypeIpv6Address  = ParameterDataType("ipv6-address")
+	ParameterDataTypeUrl          = ParameterDataType("url")
+	ParameterDataTypeJson         = ParameterDataType("json")
+	ParameterDataTypeJsonc        = ParameterDataType("jsonc")
 )
 
 func (ParameterDataType) ElementType() reflect.Type {
@@ -1344,6 +1357,19 @@ func (o ParameterDataTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Con
 //
 //	ParameterDataTypeText
 //	ParameterDataTypeAwsec2image
+//	ParameterDataTypeAwsregion
+//	ParameterDataTypeAwsaccountid
+//	ParameterDataTypeBoolean
+//	ParameterDataTypeInteger
+//	ParameterDataTypeFloat
+//	ParameterDataTypeBinary
+//	ParameterDataTypeHostname
+//	ParameterDataTypeEmail
+//	ParameterDataTypeIpv4Address
+//	ParameterDataTypeIpv6Address
+//	ParameterDataTypeUrl
+//	ParameterDataTypeJson
+//	ParameterDataTypeJsonc
 type ParameterDataTypeInput interface {
 	pulumi.Input
 

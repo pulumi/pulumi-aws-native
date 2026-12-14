@@ -114,10 +114,23 @@ class DocumentUpdateMethod(_builtins.str, Enum):
 @pulumi.type_token("aws-native:ssm:ParameterDataType")
 class ParameterDataType(_builtins.str, Enum):
     """
-    The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+    The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
     """
     TEXT = "text"
     AWSEC2IMAGE = "aws:ec2:image"
+    AWSREGION = "aws:region"
+    AWSACCOUNTID = "aws:account:id"
+    BOOLEAN = "boolean"
+    INTEGER = "integer"
+    FLOAT = "float"
+    BINARY = "binary"
+    HOSTNAME = "hostname"
+    EMAIL = "email"
+    IPV4_ADDRESS = "ipv4-address"
+    IPV6_ADDRESS = "ipv6-address"
+    URL = "url"
+    JSON = "json"
+    JSONC = "jsonc"
 
 
 @pulumi.type_token("aws-native:ssm:ParameterTier")

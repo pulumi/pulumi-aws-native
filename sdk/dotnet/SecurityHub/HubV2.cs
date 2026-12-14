@@ -24,6 +24,9 @@ namespace Pulumi.AwsNative.SecurityHub
         [Output("networkScanning")]
         public Output<Outputs.HubV2NetworkScanning?> NetworkScanning { get; private set; } = null!;
 
+        [Output("securityHubPlan")]
+        public Output<Pulumi.AwsNative.SecurityHub.HubV2SecurityHubPlan?> SecurityHubPlan { get; private set; } = null!;
+
         /// <summary>
         /// The date and time when the service was enabled in the account.
         /// </summary>
@@ -83,6 +86,9 @@ namespace Pulumi.AwsNative.SecurityHub
     {
         [Input("networkScanning")]
         public Input<Inputs.HubV2NetworkScanningArgs>? NetworkScanning { get; set; }
+
+        [Input("securityHubPlan")]
+        public Input<Pulumi.AwsNative.SecurityHub.HubV2SecurityHubPlan>? SecurityHubPlan { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;

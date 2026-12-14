@@ -1175,6 +1175,10 @@ func (o InputMulticastSettingsPtrOutput) Sources() InputMulticastSourceArrayOutp
 
 // Pair of multicast url and source ip address (optional) that make up a multicast source.
 type InputMulticastSource struct {
+	// This represents the ip address of the device sending the secondary multicast stream.
+	SecondarySourceIp *string `pulumi:"secondarySourceIp"`
+	// This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
+	SecondaryUrl *string `pulumi:"secondaryUrl"`
 	// This represents the ip address of the device sending the multicast stream.
 	SourceIp *string `pulumi:"sourceIp"`
 	// This represents the customer's source URL where multicast stream is pulled from.
@@ -1194,6 +1198,10 @@ type InputMulticastSourceInput interface {
 
 // Pair of multicast url and source ip address (optional) that make up a multicast source.
 type InputMulticastSourceArgs struct {
+	// This represents the ip address of the device sending the secondary multicast stream.
+	SecondarySourceIp pulumi.StringPtrInput `pulumi:"secondarySourceIp"`
+	// This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
+	SecondaryUrl pulumi.StringPtrInput `pulumi:"secondaryUrl"`
 	// This represents the ip address of the device sending the multicast stream.
 	SourceIp pulumi.StringPtrInput `pulumi:"sourceIp"`
 	// This represents the customer's source URL where multicast stream is pulled from.
@@ -1250,6 +1258,16 @@ func (o InputMulticastSourceOutput) ToInputMulticastSourceOutput() InputMulticas
 
 func (o InputMulticastSourceOutput) ToInputMulticastSourceOutputWithContext(ctx context.Context) InputMulticastSourceOutput {
 	return o
+}
+
+// This represents the ip address of the device sending the secondary multicast stream.
+func (o InputMulticastSourceOutput) SecondarySourceIp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InputMulticastSource) *string { return v.SecondarySourceIp }).(pulumi.StringPtrOutput)
+}
+
+// This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
+func (o InputMulticastSourceOutput) SecondaryUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InputMulticastSource) *string { return v.SecondaryUrl }).(pulumi.StringPtrOutput)
 }
 
 // This represents the ip address of the device sending the multicast stream.

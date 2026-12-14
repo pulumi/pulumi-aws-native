@@ -26,6 +26,8 @@ class SamlProviderArgs:
     def __init__(__self__, *,
                  add_private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  assertion_encryption_mode: pulumi.Input[Optional['SamlProviderAssertionEncryptionMode']] = None,
+                 context_provider: pulumi.Input[Optional['SamlProviderContextProviderArgs']] = None,
+                 identity_center_instance_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_list: pulumi.Input[Optional[Sequence[pulumi.Input['SamlProviderSamlPrivateKeyArgs']]]] = None,
                  remove_private_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -36,6 +38,8 @@ class SamlProviderArgs:
 
         :param pulumi.Input[_builtins.str] add_private_key: The private key from your external identity provider
         :param pulumi.Input['SamlProviderAssertionEncryptionMode'] assertion_encryption_mode: The encryption setting for the SAML provider
+        :param pulumi.Input['SamlProviderContextProviderArgs'] context_provider: The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+        :param pulumi.Input[_builtins.str] identity_center_instance_arn: The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
         :param pulumi.Input[_builtins.str] name: The name of the provider to create.
                
                This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) ) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-
@@ -52,6 +56,10 @@ class SamlProviderArgs:
             pulumi.set(__self__, "add_private_key", add_private_key)
         if assertion_encryption_mode is not None:
             pulumi.set(__self__, "assertion_encryption_mode", assertion_encryption_mode)
+        if context_provider is not None:
+            pulumi.set(__self__, "context_provider", context_provider)
+        if identity_center_instance_arn is not None:
+            pulumi.set(__self__, "identity_center_instance_arn", identity_center_instance_arn)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if private_key_list is not None:
@@ -86,6 +94,30 @@ class SamlProviderArgs:
     @assertion_encryption_mode.setter
     def assertion_encryption_mode(self, value: pulumi.Input[Optional['SamlProviderAssertionEncryptionMode']]):
         pulumi.set(self, "assertion_encryption_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="contextProvider")
+    def context_provider(self) -> pulumi.Input[Optional['SamlProviderContextProviderArgs']]:
+        """
+        The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+        """
+        return pulumi.get(self, "context_provider")
+
+    @context_provider.setter
+    def context_provider(self, value: pulumi.Input[Optional['SamlProviderContextProviderArgs']]):
+        pulumi.set(self, "context_provider", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identityCenterInstanceArn")
+    def identity_center_instance_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+        """
+        return pulumi.get(self, "identity_center_instance_arn")
+
+    @identity_center_instance_arn.setter
+    def identity_center_instance_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "identity_center_instance_arn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -162,6 +194,8 @@ class SamlProvider(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  add_private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  assertion_encryption_mode: pulumi.Input[Optional['SamlProviderAssertionEncryptionMode']] = None,
+                 context_provider: pulumi.Input[Optional[Union['SamlProviderContextProviderArgs', 'SamlProviderContextProviderArgsDict', 'outputs.SamlProviderContextProvider']]] = None,
+                 identity_center_instance_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_list: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SamlProviderSamlPrivateKeyArgs', 'SamlProviderSamlPrivateKeyArgsDict', 'outputs.SamlProviderSamlPrivateKey']]]]] = None,
                  remove_private_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -175,6 +209,8 @@ class SamlProvider(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] add_private_key: The private key from your external identity provider
         :param pulumi.Input['SamlProviderAssertionEncryptionMode'] assertion_encryption_mode: The encryption setting for the SAML provider
+        :param pulumi.Input[Union['SamlProviderContextProviderArgs', 'SamlProviderContextProviderArgsDict', 'outputs.SamlProviderContextProvider']] context_provider: The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+        :param pulumi.Input[_builtins.str] identity_center_instance_arn: The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
         :param pulumi.Input[_builtins.str] name: The name of the provider to create.
                
                This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) ) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-
@@ -213,6 +249,8 @@ class SamlProvider(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  add_private_key: pulumi.Input[Optional[_builtins.str]] = None,
                  assertion_encryption_mode: pulumi.Input[Optional['SamlProviderAssertionEncryptionMode']] = None,
+                 context_provider: pulumi.Input[Optional[Union['SamlProviderContextProviderArgs', 'SamlProviderContextProviderArgsDict', 'outputs.SamlProviderContextProvider']]] = None,
+                 identity_center_instance_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_key_list: pulumi.Input[Optional[Sequence[pulumi.Input[Union['SamlProviderSamlPrivateKeyArgs', 'SamlProviderSamlPrivateKeyArgsDict', 'outputs.SamlProviderSamlPrivateKey']]]]] = None,
                  remove_private_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -229,12 +267,15 @@ class SamlProvider(pulumi.CustomResource):
 
             __props__.__dict__["add_private_key"] = add_private_key
             __props__.__dict__["assertion_encryption_mode"] = assertion_encryption_mode
+            __props__.__dict__["context_provider"] = context_provider
+            __props__.__dict__["identity_center_instance_arn"] = identity_center_instance_arn
             __props__.__dict__["name"] = name
             __props__.__dict__["private_key_list"] = private_key_list
             __props__.__dict__["remove_private_key"] = remove_private_key
             __props__.__dict__["saml_metadata_document"] = saml_metadata_document
             __props__.__dict__["tags"] = tags
             __props__.__dict__["arn"] = None
+            __props__.__dict__["identity_store_arn"] = None
             __props__.__dict__["saml_provider_uuid"] = None
         replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["addPrivateKey", "name", "removePrivateKey"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
@@ -263,6 +304,9 @@ class SamlProvider(pulumi.CustomResource):
         __props__.__dict__["add_private_key"] = None
         __props__.__dict__["arn"] = None
         __props__.__dict__["assertion_encryption_mode"] = None
+        __props__.__dict__["context_provider"] = None
+        __props__.__dict__["identity_center_instance_arn"] = None
+        __props__.__dict__["identity_store_arn"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["private_key_list"] = None
         __props__.__dict__["remove_private_key"] = None
@@ -300,6 +344,30 @@ class SamlProvider(pulumi.CustomResource):
         The encryption setting for the SAML provider
         """
         return pulumi.get(self, "assertion_encryption_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="contextProvider")
+    def context_provider(self) -> pulumi.Output[Optional['outputs.SamlProviderContextProvider']]:
+        """
+        The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+        """
+        return pulumi.get(self, "context_provider")
+
+    @_builtins.property
+    @pulumi.getter(name="identityCenterInstanceArn")
+    def identity_center_instance_arn(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+        """
+        return pulumi.get(self, "identity_center_instance_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="identityStoreArn")
+    def identity_store_arn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance. This is derived and read-only.
+        """
+        return pulumi.get(self, "identity_store_arn")
 
     @_builtins.property
     @pulumi.getter

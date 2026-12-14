@@ -127,7 +127,7 @@ class HealthCheckSourceStatus(_builtins.str, Enum):
 @pulumi.type_token("aws-native:route53:HostedZoneChangeGuardrailName")
 class HostedZoneChangeGuardrailName(_builtins.str, Enum):
     """
-    The name of the Change Guardrail.
+    The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
     """
     NS_OCCLUSION_CHECK = "NS_OCCLUSION_CHECK"
     ALIAS_TARGET_CHECK = "ALIAS_TARGET_CHECK"
@@ -138,7 +138,7 @@ class HostedZoneChangeGuardrailName(_builtins.str, Enum):
 @pulumi.type_token("aws-native:route53:HostedZoneChangeGuardrailStatus")
 class HostedZoneChangeGuardrailStatus(_builtins.str, Enum):
     """
-    The status of the Change Guardrail. ENABLED makes Route 53 block the corresponding destructive change; DISABLED turns the guardrail off.
+    The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.
     """
     ENABLED = "ENABLED"
     DISABLED = "DISABLED"
@@ -147,7 +147,7 @@ class HostedZoneChangeGuardrailStatus(_builtins.str, Enum):
 @pulumi.type_token("aws-native:route53:HostedZoneChangeHistoryStatus")
 class HostedZoneChangeHistoryStatus(_builtins.str, Enum):
     """
-    Whether change history is enabled for the hosted zone.
+    Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.
     """
     ENABLED = "ENABLED"
     DISABLED = "DISABLED"
@@ -155,6 +155,9 @@ class HostedZoneChangeHistoryStatus(_builtins.str, Enum):
 
 @pulumi.type_token("aws-native:route53:HostedZoneConfigHostedZoneTier")
 class HostedZoneConfigHostedZoneTier(_builtins.str, Enum):
+    """
+    The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.
+    """
     STANDARD = "STANDARD"
     ADVANCED = "ADVANCED"
 

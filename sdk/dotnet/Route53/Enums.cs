@@ -197,7 +197,7 @@ namespace Pulumi.AwsNative.Route53
     }
 
     /// <summary>
-    /// The name of the Change Guardrail.
+    /// The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
     /// </summary>
     [EnumType]
     public readonly struct HostedZoneChangeGuardrailName : IEquatable<HostedZoneChangeGuardrailName>
@@ -230,7 +230,7 @@ namespace Pulumi.AwsNative.Route53
     }
 
     /// <summary>
-    /// The status of the Change Guardrail. ENABLED makes Route 53 block the corresponding destructive change; DISABLED turns the guardrail off.
+    /// The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.
     /// </summary>
     [EnumType]
     public readonly struct HostedZoneChangeGuardrailStatus : IEquatable<HostedZoneChangeGuardrailStatus>
@@ -261,7 +261,7 @@ namespace Pulumi.AwsNative.Route53
     }
 
     /// <summary>
-    /// Whether change history is enabled for the hosted zone.
+    /// Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.
     /// </summary>
     [EnumType]
     public readonly struct HostedZoneChangeHistoryStatus : IEquatable<HostedZoneChangeHistoryStatus>
@@ -291,6 +291,9 @@ namespace Pulumi.AwsNative.Route53
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.
+    /// </summary>
     [EnumType]
     public readonly struct HostedZoneConfigHostedZoneTier : IEquatable<HostedZoneConfigHostedZoneTier>
     {
