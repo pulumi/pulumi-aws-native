@@ -62,6 +62,10 @@ export interface GetClusterResult {
      */
     readonly policyVersion?: string;
     /**
+     * The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+     */
+    readonly recoveryPeriodInDays?: number;
+    /**
      * The Amazon Resource Name (ARN) for the cluster.
      */
     readonly resourceArn?: string;

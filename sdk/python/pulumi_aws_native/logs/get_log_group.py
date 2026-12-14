@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetLogGroupResult:
-    def __init__(__self__, arn=None, bearer_token_authentication_enabled=None, data_protection_policy=None, deletion_protection_enabled=None, field_index_policies=None, kms_key_id=None, log_group_class=None, resource_policy_document=None, retention_in_days=None, tags=None):
+    def __init__(__self__, arn=None, bearer_token_authentication_enabled=None, data_protection_policy=None, deletion_protection_enabled=None, field_index_policies=None, kms_key_id=None, log_group_arn=None, log_group_class=None, resource_policy_document=None, retention_in_days=None, tags=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -44,6 +44,9 @@ class GetLogGroupResult:
         if kms_key_id and not isinstance(kms_key_id, str):
             raise TypeError("Expected argument 'kms_key_id' to be a str")
         pulumi.set(__self__, "kms_key_id", kms_key_id)
+        if log_group_arn and not isinstance(log_group_arn, str):
+            raise TypeError("Expected argument 'log_group_arn' to be a str")
+        pulumi.set(__self__, "log_group_arn", log_group_arn)
         if log_group_class and not isinstance(log_group_class, str):
             raise TypeError("Expected argument 'log_group_class' to be a str")
         pulumi.set(__self__, "log_group_class", log_group_class)
@@ -113,6 +116,11 @@ class GetLogGroupResult:
         return pulumi.get(self, "kms_key_id")
 
     @_builtins.property
+    @pulumi.getter(name="logGroupArn")
+    def log_group_arn(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "log_group_arn")
+
+    @_builtins.property
     @pulumi.getter(name="logGroupClass")
     def log_group_class(self) -> Optional['LogGroupClass']:
         """
@@ -165,6 +173,7 @@ class AwaitableGetLogGroupResult(GetLogGroupResult):
             deletion_protection_enabled=self.deletion_protection_enabled,
             field_index_policies=self.field_index_policies,
             kms_key_id=self.kms_key_id,
+            log_group_arn=self.log_group_arn,
             log_group_class=self.log_group_class,
             resource_policy_document=self.resource_policy_document,
             retention_in_days=self.retention_in_days,
@@ -194,6 +203,7 @@ def get_log_group(log_group_name: Optional[_builtins.str] = None,
         deletion_protection_enabled=pulumi.get(__ret__, 'deletion_protection_enabled'),
         field_index_policies=pulumi.get(__ret__, 'field_index_policies'),
         kms_key_id=pulumi.get(__ret__, 'kms_key_id'),
+        log_group_arn=pulumi.get(__ret__, 'log_group_arn'),
         log_group_class=pulumi.get(__ret__, 'log_group_class'),
         resource_policy_document=pulumi.get(__ret__, 'resource_policy_document'),
         retention_in_days=pulumi.get(__ret__, 'retention_in_days'),
@@ -220,6 +230,7 @@ def get_log_group_output(log_group_name: pulumi.Input[Optional[_builtins.str]] =
         deletion_protection_enabled=pulumi.get(__response__, 'deletion_protection_enabled'),
         field_index_policies=pulumi.get(__response__, 'field_index_policies'),
         kms_key_id=pulumi.get(__response__, 'kms_key_id'),
+        log_group_arn=pulumi.get(__response__, 'log_group_arn'),
         log_group_class=pulumi.get(__response__, 'log_group_class'),
         resource_policy_document=pulumi.get(__response__, 'resource_policy_document'),
         retention_in_days=pulumi.get(__response__, 'retention_in_days'),

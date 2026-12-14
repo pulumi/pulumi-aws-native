@@ -2297,6 +2297,110 @@ type MediaInsightsPipelineConfigurationTag struct {
 	Value string `pulumi:"value"`
 }
 
+type SipMediaApplicationEndpoint struct {
+	// Valid Amazon Resource Name (ARN) of the Lambda function.
+	LambdaArn string `pulumi:"lambdaArn"`
+}
+
+// SipMediaApplicationEndpointInput is an input type that accepts SipMediaApplicationEndpointArgs and SipMediaApplicationEndpointOutput values.
+// You can construct a concrete instance of `SipMediaApplicationEndpointInput` via:
+//
+//	SipMediaApplicationEndpointArgs{...}
+type SipMediaApplicationEndpointInput interface {
+	pulumi.Input
+
+	ToSipMediaApplicationEndpointOutput() SipMediaApplicationEndpointOutput
+	ToSipMediaApplicationEndpointOutputWithContext(context.Context) SipMediaApplicationEndpointOutput
+}
+
+type SipMediaApplicationEndpointArgs struct {
+	// Valid Amazon Resource Name (ARN) of the Lambda function.
+	LambdaArn pulumi.StringInput `pulumi:"lambdaArn"`
+}
+
+func (SipMediaApplicationEndpointArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SipMediaApplicationEndpoint)(nil)).Elem()
+}
+
+func (i SipMediaApplicationEndpointArgs) ToSipMediaApplicationEndpointOutput() SipMediaApplicationEndpointOutput {
+	return i.ToSipMediaApplicationEndpointOutputWithContext(context.Background())
+}
+
+func (i SipMediaApplicationEndpointArgs) ToSipMediaApplicationEndpointOutputWithContext(ctx context.Context) SipMediaApplicationEndpointOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SipMediaApplicationEndpointOutput)
+}
+
+// SipMediaApplicationEndpointArrayInput is an input type that accepts SipMediaApplicationEndpointArray and SipMediaApplicationEndpointArrayOutput values.
+// You can construct a concrete instance of `SipMediaApplicationEndpointArrayInput` via:
+//
+//	SipMediaApplicationEndpointArray{ SipMediaApplicationEndpointArgs{...} }
+type SipMediaApplicationEndpointArrayInput interface {
+	pulumi.Input
+
+	ToSipMediaApplicationEndpointArrayOutput() SipMediaApplicationEndpointArrayOutput
+	ToSipMediaApplicationEndpointArrayOutputWithContext(context.Context) SipMediaApplicationEndpointArrayOutput
+}
+
+type SipMediaApplicationEndpointArray []SipMediaApplicationEndpointInput
+
+func (SipMediaApplicationEndpointArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SipMediaApplicationEndpoint)(nil)).Elem()
+}
+
+func (i SipMediaApplicationEndpointArray) ToSipMediaApplicationEndpointArrayOutput() SipMediaApplicationEndpointArrayOutput {
+	return i.ToSipMediaApplicationEndpointArrayOutputWithContext(context.Background())
+}
+
+func (i SipMediaApplicationEndpointArray) ToSipMediaApplicationEndpointArrayOutputWithContext(ctx context.Context) SipMediaApplicationEndpointArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SipMediaApplicationEndpointArrayOutput)
+}
+
+type SipMediaApplicationEndpointOutput struct{ *pulumi.OutputState }
+
+func (SipMediaApplicationEndpointOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SipMediaApplicationEndpoint)(nil)).Elem()
+}
+
+func (o SipMediaApplicationEndpointOutput) ToSipMediaApplicationEndpointOutput() SipMediaApplicationEndpointOutput {
+	return o
+}
+
+func (o SipMediaApplicationEndpointOutput) ToSipMediaApplicationEndpointOutputWithContext(ctx context.Context) SipMediaApplicationEndpointOutput {
+	return o
+}
+
+// Valid Amazon Resource Name (ARN) of the Lambda function.
+func (o SipMediaApplicationEndpointOutput) LambdaArn() pulumi.StringOutput {
+	return o.ApplyT(func(v SipMediaApplicationEndpoint) string { return v.LambdaArn }).(pulumi.StringOutput)
+}
+
+type SipMediaApplicationEndpointArrayOutput struct{ *pulumi.OutputState }
+
+func (SipMediaApplicationEndpointArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SipMediaApplicationEndpoint)(nil)).Elem()
+}
+
+func (o SipMediaApplicationEndpointArrayOutput) ToSipMediaApplicationEndpointArrayOutput() SipMediaApplicationEndpointArrayOutput {
+	return o
+}
+
+func (o SipMediaApplicationEndpointArrayOutput) ToSipMediaApplicationEndpointArrayOutputWithContext(ctx context.Context) SipMediaApplicationEndpointArrayOutput {
+	return o
+}
+
+func (o SipMediaApplicationEndpointArrayOutput) Index(i pulumi.IntInput) SipMediaApplicationEndpointOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SipMediaApplicationEndpoint {
+		return vs[0].([]SipMediaApplicationEndpoint)[vs[1].(int)]
+	}).(SipMediaApplicationEndpointOutput)
+}
+
+type SipMediaApplicationTag struct {
+	// The tag key.
+	Key string `pulumi:"key"`
+	// The tag value.
+	Value string `pulumi:"value"`
+}
+
 // The configuration settings for the Kinesis video stream.
 type StreamConfigurationProperties struct {
 	// The amount of time that data is retained, in hours.
@@ -2433,6 +2537,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MediaInsightsPipelineConfigurationS3RecordingSinkConfigurationPtrInput)(nil)).Elem(), MediaInsightsPipelineConfigurationS3RecordingSinkConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MediaInsightsPipelineConfigurationSentimentConfigurationInput)(nil)).Elem(), MediaInsightsPipelineConfigurationSentimentConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MediaInsightsPipelineConfigurationSentimentConfigurationPtrInput)(nil)).Elem(), MediaInsightsPipelineConfigurationSentimentConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SipMediaApplicationEndpointInput)(nil)).Elem(), SipMediaApplicationEndpointArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SipMediaApplicationEndpointArrayInput)(nil)).Elem(), SipMediaApplicationEndpointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamConfigurationPropertiesInput)(nil)).Elem(), StreamConfigurationPropertiesArgs{})
 	pulumi.RegisterOutputType(MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationOutput{})
 	pulumi.RegisterOutputType(MediaInsightsPipelineConfigurationAmazonTranscribeCallAnalyticsProcessorConfigurationPtrOutput{})
@@ -2456,6 +2562,8 @@ func init() {
 	pulumi.RegisterOutputType(MediaInsightsPipelineConfigurationS3RecordingSinkConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(MediaInsightsPipelineConfigurationSentimentConfigurationOutput{})
 	pulumi.RegisterOutputType(MediaInsightsPipelineConfigurationSentimentConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(SipMediaApplicationEndpointOutput{})
+	pulumi.RegisterOutputType(SipMediaApplicationEndpointArrayOutput{})
 	pulumi.RegisterOutputType(StreamConfigurationPropertiesOutput{})
 	pulumi.RegisterOutputType(StreamConfigurationPropertiesPtrOutput{})
 }

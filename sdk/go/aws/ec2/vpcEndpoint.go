@@ -69,6 +69,7 @@ type VpcEndpoint struct {
 	// The tags to associate with the endpoint.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
 	// The type of endpoint.
+	//  For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
 	//  Default: Gateway
 	VpcEndpointType VpcEndpointTypePtrOutput `pulumi:"vpcEndpointType"`
 	// The ID of the VPC.
@@ -167,6 +168,7 @@ type vpcEndpointArgs struct {
 	// The tags to associate with the endpoint.
 	Tags []aws.Tag `pulumi:"tags"`
 	// The type of endpoint.
+	//  For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
 	//  Default: Gateway
 	VpcEndpointType *VpcEndpointType `pulumi:"vpcEndpointType"`
 	// The ID of the VPC.
@@ -207,6 +209,7 @@ type VpcEndpointArgs struct {
 	// The tags to associate with the endpoint.
 	Tags aws.TagArrayInput
 	// The type of endpoint.
+	//  For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
 	//  Default: Gateway
 	VpcEndpointType VpcEndpointTypePtrInput
 	// The ID of the VPC.
@@ -347,6 +350,7 @@ func (o VpcEndpointOutput) Tags() aws.TagArrayOutput {
 
 // The type of endpoint.
 //
+//	For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
 //	Default: Gateway
 func (o VpcEndpointOutput) VpcEndpointType() VpcEndpointTypePtrOutput {
 	return o.ApplyT(func(v *VpcEndpoint) VpcEndpointTypePtrOutput { return v.VpcEndpointType }).(VpcEndpointTypePtrOutput)

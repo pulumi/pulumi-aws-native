@@ -34,6 +34,18 @@ export interface GetSamlProviderResult {
      */
     readonly assertionEncryptionMode?: enums.iam.SamlProviderAssertionEncryptionMode;
     /**
+     * The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+     */
+    readonly contextProvider?: outputs.iam.SamlProviderContextProvider;
+    /**
+     * The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+     */
+    readonly identityCenterInstanceArn?: string;
+    /**
+     * The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance. This is derived and read-only.
+     */
+    readonly identityStoreArn?: string;
+    /**
      * The private key metadata for the SAML provider.
      */
     readonly privateKeyList?: outputs.iam.SamlProviderSamlPrivateKey[];

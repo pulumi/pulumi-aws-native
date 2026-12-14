@@ -42003,6 +42003,289 @@ type VerifiedAccessTrustProviderTag struct {
 	Value string `pulumi:"value"`
 }
 
+type VolumeMultiAvailabilityZoneConfiguration struct {
+	// The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone.
+	ConfigurationType *string `pulumi:"configurationType"`
+	// Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume.
+	ForceDetachStandby *bool `pulumi:"forceDetachStandby"`
+	// The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value.
+	StandbyAvailabilityZones []VolumeStandbyAvailabilityZone `pulumi:"standbyAvailabilityZones"`
+}
+
+// VolumeMultiAvailabilityZoneConfigurationInput is an input type that accepts VolumeMultiAvailabilityZoneConfigurationArgs and VolumeMultiAvailabilityZoneConfigurationOutput values.
+// You can construct a concrete instance of `VolumeMultiAvailabilityZoneConfigurationInput` via:
+//
+//	VolumeMultiAvailabilityZoneConfigurationArgs{...}
+type VolumeMultiAvailabilityZoneConfigurationInput interface {
+	pulumi.Input
+
+	ToVolumeMultiAvailabilityZoneConfigurationOutput() VolumeMultiAvailabilityZoneConfigurationOutput
+	ToVolumeMultiAvailabilityZoneConfigurationOutputWithContext(context.Context) VolumeMultiAvailabilityZoneConfigurationOutput
+}
+
+type VolumeMultiAvailabilityZoneConfigurationArgs struct {
+	// The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone.
+	ConfigurationType pulumi.StringPtrInput `pulumi:"configurationType"`
+	// Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume.
+	ForceDetachStandby pulumi.BoolPtrInput `pulumi:"forceDetachStandby"`
+	// The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value.
+	StandbyAvailabilityZones VolumeStandbyAvailabilityZoneArrayInput `pulumi:"standbyAvailabilityZones"`
+}
+
+func (VolumeMultiAvailabilityZoneConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeMultiAvailabilityZoneConfiguration)(nil)).Elem()
+}
+
+func (i VolumeMultiAvailabilityZoneConfigurationArgs) ToVolumeMultiAvailabilityZoneConfigurationOutput() VolumeMultiAvailabilityZoneConfigurationOutput {
+	return i.ToVolumeMultiAvailabilityZoneConfigurationOutputWithContext(context.Background())
+}
+
+func (i VolumeMultiAvailabilityZoneConfigurationArgs) ToVolumeMultiAvailabilityZoneConfigurationOutputWithContext(ctx context.Context) VolumeMultiAvailabilityZoneConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumeMultiAvailabilityZoneConfigurationOutput)
+}
+
+func (i VolumeMultiAvailabilityZoneConfigurationArgs) ToVolumeMultiAvailabilityZoneConfigurationPtrOutput() VolumeMultiAvailabilityZoneConfigurationPtrOutput {
+	return i.ToVolumeMultiAvailabilityZoneConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i VolumeMultiAvailabilityZoneConfigurationArgs) ToVolumeMultiAvailabilityZoneConfigurationPtrOutputWithContext(ctx context.Context) VolumeMultiAvailabilityZoneConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumeMultiAvailabilityZoneConfigurationOutput).ToVolumeMultiAvailabilityZoneConfigurationPtrOutputWithContext(ctx)
+}
+
+// VolumeMultiAvailabilityZoneConfigurationPtrInput is an input type that accepts VolumeMultiAvailabilityZoneConfigurationArgs, VolumeMultiAvailabilityZoneConfigurationPtr and VolumeMultiAvailabilityZoneConfigurationPtrOutput values.
+// You can construct a concrete instance of `VolumeMultiAvailabilityZoneConfigurationPtrInput` via:
+//
+//	        VolumeMultiAvailabilityZoneConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type VolumeMultiAvailabilityZoneConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToVolumeMultiAvailabilityZoneConfigurationPtrOutput() VolumeMultiAvailabilityZoneConfigurationPtrOutput
+	ToVolumeMultiAvailabilityZoneConfigurationPtrOutputWithContext(context.Context) VolumeMultiAvailabilityZoneConfigurationPtrOutput
+}
+
+type volumeMultiAvailabilityZoneConfigurationPtrType VolumeMultiAvailabilityZoneConfigurationArgs
+
+func VolumeMultiAvailabilityZoneConfigurationPtr(v *VolumeMultiAvailabilityZoneConfigurationArgs) VolumeMultiAvailabilityZoneConfigurationPtrInput {
+	return (*volumeMultiAvailabilityZoneConfigurationPtrType)(v)
+}
+
+func (*volumeMultiAvailabilityZoneConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumeMultiAvailabilityZoneConfiguration)(nil)).Elem()
+}
+
+func (i *volumeMultiAvailabilityZoneConfigurationPtrType) ToVolumeMultiAvailabilityZoneConfigurationPtrOutput() VolumeMultiAvailabilityZoneConfigurationPtrOutput {
+	return i.ToVolumeMultiAvailabilityZoneConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *volumeMultiAvailabilityZoneConfigurationPtrType) ToVolumeMultiAvailabilityZoneConfigurationPtrOutputWithContext(ctx context.Context) VolumeMultiAvailabilityZoneConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumeMultiAvailabilityZoneConfigurationPtrOutput)
+}
+
+type VolumeMultiAvailabilityZoneConfigurationOutput struct{ *pulumi.OutputState }
+
+func (VolumeMultiAvailabilityZoneConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeMultiAvailabilityZoneConfiguration)(nil)).Elem()
+}
+
+func (o VolumeMultiAvailabilityZoneConfigurationOutput) ToVolumeMultiAvailabilityZoneConfigurationOutput() VolumeMultiAvailabilityZoneConfigurationOutput {
+	return o
+}
+
+func (o VolumeMultiAvailabilityZoneConfigurationOutput) ToVolumeMultiAvailabilityZoneConfigurationOutputWithContext(ctx context.Context) VolumeMultiAvailabilityZoneConfigurationOutput {
+	return o
+}
+
+func (o VolumeMultiAvailabilityZoneConfigurationOutput) ToVolumeMultiAvailabilityZoneConfigurationPtrOutput() VolumeMultiAvailabilityZoneConfigurationPtrOutput {
+	return o.ToVolumeMultiAvailabilityZoneConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o VolumeMultiAvailabilityZoneConfigurationOutput) ToVolumeMultiAvailabilityZoneConfigurationPtrOutputWithContext(ctx context.Context) VolumeMultiAvailabilityZoneConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VolumeMultiAvailabilityZoneConfiguration) *VolumeMultiAvailabilityZoneConfiguration {
+		return &v
+	}).(VolumeMultiAvailabilityZoneConfigurationPtrOutput)
+}
+
+// The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone.
+func (o VolumeMultiAvailabilityZoneConfigurationOutput) ConfigurationType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VolumeMultiAvailabilityZoneConfiguration) *string { return v.ConfigurationType }).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume.
+func (o VolumeMultiAvailabilityZoneConfigurationOutput) ForceDetachStandby() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v VolumeMultiAvailabilityZoneConfiguration) *bool { return v.ForceDetachStandby }).(pulumi.BoolPtrOutput)
+}
+
+// The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value.
+func (o VolumeMultiAvailabilityZoneConfigurationOutput) StandbyAvailabilityZones() VolumeStandbyAvailabilityZoneArrayOutput {
+	return o.ApplyT(func(v VolumeMultiAvailabilityZoneConfiguration) []VolumeStandbyAvailabilityZone {
+		return v.StandbyAvailabilityZones
+	}).(VolumeStandbyAvailabilityZoneArrayOutput)
+}
+
+type VolumeMultiAvailabilityZoneConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (VolumeMultiAvailabilityZoneConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VolumeMultiAvailabilityZoneConfiguration)(nil)).Elem()
+}
+
+func (o VolumeMultiAvailabilityZoneConfigurationPtrOutput) ToVolumeMultiAvailabilityZoneConfigurationPtrOutput() VolumeMultiAvailabilityZoneConfigurationPtrOutput {
+	return o
+}
+
+func (o VolumeMultiAvailabilityZoneConfigurationPtrOutput) ToVolumeMultiAvailabilityZoneConfigurationPtrOutputWithContext(ctx context.Context) VolumeMultiAvailabilityZoneConfigurationPtrOutput {
+	return o
+}
+
+func (o VolumeMultiAvailabilityZoneConfigurationPtrOutput) Elem() VolumeMultiAvailabilityZoneConfigurationOutput {
+	return o.ApplyT(func(v *VolumeMultiAvailabilityZoneConfiguration) VolumeMultiAvailabilityZoneConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret VolumeMultiAvailabilityZoneConfiguration
+		return ret
+	}).(VolumeMultiAvailabilityZoneConfigurationOutput)
+}
+
+// The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone.
+func (o VolumeMultiAvailabilityZoneConfigurationPtrOutput) ConfigurationType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VolumeMultiAvailabilityZoneConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ConfigurationType
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume.
+func (o VolumeMultiAvailabilityZoneConfigurationPtrOutput) ForceDetachStandby() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *VolumeMultiAvailabilityZoneConfiguration) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.ForceDetachStandby
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value.
+func (o VolumeMultiAvailabilityZoneConfigurationPtrOutput) StandbyAvailabilityZones() VolumeStandbyAvailabilityZoneArrayOutput {
+	return o.ApplyT(func(v *VolumeMultiAvailabilityZoneConfiguration) []VolumeStandbyAvailabilityZone {
+		if v == nil {
+			return nil
+		}
+		return v.StandbyAvailabilityZones
+	}).(VolumeStandbyAvailabilityZoneArrayOutput)
+}
+
+type VolumeStandbyAvailabilityZone struct {
+	// The name of the standby Availability Zone. For example, us-east-1a.
+	AvailabilityZone *string `pulumi:"availabilityZone"`
+	// The ID of the standby Availability Zone. For example, use1-az1.
+	AvailabilityZoneId *string `pulumi:"availabilityZoneId"`
+}
+
+// VolumeStandbyAvailabilityZoneInput is an input type that accepts VolumeStandbyAvailabilityZoneArgs and VolumeStandbyAvailabilityZoneOutput values.
+// You can construct a concrete instance of `VolumeStandbyAvailabilityZoneInput` via:
+//
+//	VolumeStandbyAvailabilityZoneArgs{...}
+type VolumeStandbyAvailabilityZoneInput interface {
+	pulumi.Input
+
+	ToVolumeStandbyAvailabilityZoneOutput() VolumeStandbyAvailabilityZoneOutput
+	ToVolumeStandbyAvailabilityZoneOutputWithContext(context.Context) VolumeStandbyAvailabilityZoneOutput
+}
+
+type VolumeStandbyAvailabilityZoneArgs struct {
+	// The name of the standby Availability Zone. For example, us-east-1a.
+	AvailabilityZone pulumi.StringPtrInput `pulumi:"availabilityZone"`
+	// The ID of the standby Availability Zone. For example, use1-az1.
+	AvailabilityZoneId pulumi.StringPtrInput `pulumi:"availabilityZoneId"`
+}
+
+func (VolumeStandbyAvailabilityZoneArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeStandbyAvailabilityZone)(nil)).Elem()
+}
+
+func (i VolumeStandbyAvailabilityZoneArgs) ToVolumeStandbyAvailabilityZoneOutput() VolumeStandbyAvailabilityZoneOutput {
+	return i.ToVolumeStandbyAvailabilityZoneOutputWithContext(context.Background())
+}
+
+func (i VolumeStandbyAvailabilityZoneArgs) ToVolumeStandbyAvailabilityZoneOutputWithContext(ctx context.Context) VolumeStandbyAvailabilityZoneOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumeStandbyAvailabilityZoneOutput)
+}
+
+// VolumeStandbyAvailabilityZoneArrayInput is an input type that accepts VolumeStandbyAvailabilityZoneArray and VolumeStandbyAvailabilityZoneArrayOutput values.
+// You can construct a concrete instance of `VolumeStandbyAvailabilityZoneArrayInput` via:
+//
+//	VolumeStandbyAvailabilityZoneArray{ VolumeStandbyAvailabilityZoneArgs{...} }
+type VolumeStandbyAvailabilityZoneArrayInput interface {
+	pulumi.Input
+
+	ToVolumeStandbyAvailabilityZoneArrayOutput() VolumeStandbyAvailabilityZoneArrayOutput
+	ToVolumeStandbyAvailabilityZoneArrayOutputWithContext(context.Context) VolumeStandbyAvailabilityZoneArrayOutput
+}
+
+type VolumeStandbyAvailabilityZoneArray []VolumeStandbyAvailabilityZoneInput
+
+func (VolumeStandbyAvailabilityZoneArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VolumeStandbyAvailabilityZone)(nil)).Elem()
+}
+
+func (i VolumeStandbyAvailabilityZoneArray) ToVolumeStandbyAvailabilityZoneArrayOutput() VolumeStandbyAvailabilityZoneArrayOutput {
+	return i.ToVolumeStandbyAvailabilityZoneArrayOutputWithContext(context.Background())
+}
+
+func (i VolumeStandbyAvailabilityZoneArray) ToVolumeStandbyAvailabilityZoneArrayOutputWithContext(ctx context.Context) VolumeStandbyAvailabilityZoneArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VolumeStandbyAvailabilityZoneArrayOutput)
+}
+
+type VolumeStandbyAvailabilityZoneOutput struct{ *pulumi.OutputState }
+
+func (VolumeStandbyAvailabilityZoneOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VolumeStandbyAvailabilityZone)(nil)).Elem()
+}
+
+func (o VolumeStandbyAvailabilityZoneOutput) ToVolumeStandbyAvailabilityZoneOutput() VolumeStandbyAvailabilityZoneOutput {
+	return o
+}
+
+func (o VolumeStandbyAvailabilityZoneOutput) ToVolumeStandbyAvailabilityZoneOutputWithContext(ctx context.Context) VolumeStandbyAvailabilityZoneOutput {
+	return o
+}
+
+// The name of the standby Availability Zone. For example, us-east-1a.
+func (o VolumeStandbyAvailabilityZoneOutput) AvailabilityZone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VolumeStandbyAvailabilityZone) *string { return v.AvailabilityZone }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the standby Availability Zone. For example, use1-az1.
+func (o VolumeStandbyAvailabilityZoneOutput) AvailabilityZoneId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VolumeStandbyAvailabilityZone) *string { return v.AvailabilityZoneId }).(pulumi.StringPtrOutput)
+}
+
+type VolumeStandbyAvailabilityZoneArrayOutput struct{ *pulumi.OutputState }
+
+func (VolumeStandbyAvailabilityZoneArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VolumeStandbyAvailabilityZone)(nil)).Elem()
+}
+
+func (o VolumeStandbyAvailabilityZoneArrayOutput) ToVolumeStandbyAvailabilityZoneArrayOutput() VolumeStandbyAvailabilityZoneArrayOutput {
+	return o
+}
+
+func (o VolumeStandbyAvailabilityZoneArrayOutput) ToVolumeStandbyAvailabilityZoneArrayOutputWithContext(ctx context.Context) VolumeStandbyAvailabilityZoneArrayOutput {
+	return o
+}
+
+func (o VolumeStandbyAvailabilityZoneArrayOutput) Index(i pulumi.IntInput) VolumeStandbyAvailabilityZoneOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VolumeStandbyAvailabilityZone {
+		return vs[0].([]VolumeStandbyAvailabilityZone)[vs[1].(int)]
+	}).(VolumeStandbyAvailabilityZoneOutput)
+}
+
 // Specifies a tag. For more information, see [Resource tags](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html).
 type VolumeTag struct {
 	// The tag key.
@@ -42832,10 +43115,12 @@ func (o VpcEncryptionControlExclusionsPtrOutput) VpcPeering() VpcEncryptionContr
 }
 
 type VpcEncryptionControlResourceExclusions struct {
+	ApiGatewayV2 *VpcEncryptionControlExclusion `pulumi:"apiGatewayV2"`
 	// Specifies whether to exclude egress-only internet gateway traffic from encryption enforcement.
 	EgressOnlyInternetGateway *VpcEncryptionControlExclusion `pulumi:"egressOnlyInternetGateway"`
 	// Specifies whether to exclude Elastic File System traffic from encryption enforcement.
 	ElasticFileSystem *VpcEncryptionControlExclusion `pulumi:"elasticFileSystem"`
+	GlobalAccelerator *VpcEncryptionControlExclusion `pulumi:"globalAccelerator"`
 	// Specifies whether to exclude internet gateway traffic from encryption enforcement.
 	InternetGateway *VpcEncryptionControlExclusion `pulumi:"internetGateway"`
 	// Specifies whether to exclude Lambda function traffic from encryption enforcement.
@@ -42864,6 +43149,10 @@ func (o VpcEncryptionControlResourceExclusionsOutput) ToVpcEncryptionControlReso
 	return o
 }
 
+func (o VpcEncryptionControlResourceExclusionsOutput) ApiGatewayV2() VpcEncryptionControlExclusionPtrOutput {
+	return o.ApplyT(func(v VpcEncryptionControlResourceExclusions) *VpcEncryptionControlExclusion { return v.ApiGatewayV2 }).(VpcEncryptionControlExclusionPtrOutput)
+}
+
 // Specifies whether to exclude egress-only internet gateway traffic from encryption enforcement.
 func (o VpcEncryptionControlResourceExclusionsOutput) EgressOnlyInternetGateway() VpcEncryptionControlExclusionPtrOutput {
 	return o.ApplyT(func(v VpcEncryptionControlResourceExclusions) *VpcEncryptionControlExclusion {
@@ -42875,6 +43164,12 @@ func (o VpcEncryptionControlResourceExclusionsOutput) EgressOnlyInternetGateway(
 func (o VpcEncryptionControlResourceExclusionsOutput) ElasticFileSystem() VpcEncryptionControlExclusionPtrOutput {
 	return o.ApplyT(func(v VpcEncryptionControlResourceExclusions) *VpcEncryptionControlExclusion {
 		return v.ElasticFileSystem
+	}).(VpcEncryptionControlExclusionPtrOutput)
+}
+
+func (o VpcEncryptionControlResourceExclusionsOutput) GlobalAccelerator() VpcEncryptionControlExclusionPtrOutput {
+	return o.ApplyT(func(v VpcEncryptionControlResourceExclusions) *VpcEncryptionControlExclusion {
+		return v.GlobalAccelerator
 	}).(VpcEncryptionControlExclusionPtrOutput)
 }
 
@@ -42936,6 +43231,15 @@ func (o VpcEncryptionControlResourceExclusionsPtrOutput) Elem() VpcEncryptionCon
 	}).(VpcEncryptionControlResourceExclusionsOutput)
 }
 
+func (o VpcEncryptionControlResourceExclusionsPtrOutput) ApiGatewayV2() VpcEncryptionControlExclusionPtrOutput {
+	return o.ApplyT(func(v *VpcEncryptionControlResourceExclusions) *VpcEncryptionControlExclusion {
+		if v == nil {
+			return nil
+		}
+		return v.ApiGatewayV2
+	}).(VpcEncryptionControlExclusionPtrOutput)
+}
+
 // Specifies whether to exclude egress-only internet gateway traffic from encryption enforcement.
 func (o VpcEncryptionControlResourceExclusionsPtrOutput) EgressOnlyInternetGateway() VpcEncryptionControlExclusionPtrOutput {
 	return o.ApplyT(func(v *VpcEncryptionControlResourceExclusions) *VpcEncryptionControlExclusion {
@@ -42953,6 +43257,15 @@ func (o VpcEncryptionControlResourceExclusionsPtrOutput) ElasticFileSystem() Vpc
 			return nil
 		}
 		return v.ElasticFileSystem
+	}).(VpcEncryptionControlExclusionPtrOutput)
+}
+
+func (o VpcEncryptionControlResourceExclusionsPtrOutput) GlobalAccelerator() VpcEncryptionControlExclusionPtrOutput {
+	return o.ApplyT(func(v *VpcEncryptionControlResourceExclusions) *VpcEncryptionControlExclusion {
+		if v == nil {
+			return nil
+		}
+		return v.GlobalAccelerator
 	}).(VpcEncryptionControlExclusionPtrOutput)
 }
 
@@ -45621,6 +45934,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*VerifiedAccessTrustProviderNativeApplicationOidcOptionsPtrInput)(nil)).Elem(), VerifiedAccessTrustProviderNativeApplicationOidcOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VerifiedAccessTrustProviderOidcOptionsInput)(nil)).Elem(), VerifiedAccessTrustProviderOidcOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VerifiedAccessTrustProviderOidcOptionsPtrInput)(nil)).Elem(), VerifiedAccessTrustProviderOidcOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumeMultiAvailabilityZoneConfigurationInput)(nil)).Elem(), VolumeMultiAvailabilityZoneConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumeMultiAvailabilityZoneConfigurationPtrInput)(nil)).Elem(), VolumeMultiAvailabilityZoneConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumeStandbyAvailabilityZoneInput)(nil)).Elem(), VolumeStandbyAvailabilityZoneArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VolumeStandbyAvailabilityZoneArrayInput)(nil)).Elem(), VolumeStandbyAvailabilityZoneArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlTypeInput)(nil)).Elem(), VpcEncryptionControlTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlTypePtrInput)(nil)).Elem(), VpcEncryptionControlTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VpcEncryptionControlExclusionInput)(nil)).Elem(), VpcEncryptionControlExclusionArgs{})
@@ -46141,6 +46458,10 @@ func init() {
 	pulumi.RegisterOutputType(VerifiedAccessTrustProviderNativeApplicationOidcOptionsPtrOutput{})
 	pulumi.RegisterOutputType(VerifiedAccessTrustProviderOidcOptionsOutput{})
 	pulumi.RegisterOutputType(VerifiedAccessTrustProviderOidcOptionsPtrOutput{})
+	pulumi.RegisterOutputType(VolumeMultiAvailabilityZoneConfigurationOutput{})
+	pulumi.RegisterOutputType(VolumeMultiAvailabilityZoneConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(VolumeStandbyAvailabilityZoneOutput{})
+	pulumi.RegisterOutputType(VolumeStandbyAvailabilityZoneArrayOutput{})
 	pulumi.RegisterOutputType(VpcEncryptionControlTypeOutput{})
 	pulumi.RegisterOutputType(VpcEncryptionControlTypePtrOutput{})
 	pulumi.RegisterOutputType(VpcEncryptionControlExclusionOutput{})

@@ -13,14 +13,19 @@ namespace Pulumi.AwsNative.InspectorV2.Outputs
     [OutputType]
     public sealed class CodeSecurityIntegrationCreateDetails
     {
+        public readonly Outputs.CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail? GithubEnterprise;
         /// <summary>
         /// Details specific to creating an integration with a self-managed GitLab instance.
         /// </summary>
-        public readonly Outputs.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail GitlabSelfManaged;
+        public readonly Outputs.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail? GitlabSelfManaged;
 
         [OutputConstructor]
-        private CodeSecurityIntegrationCreateDetails(Outputs.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail gitlabSelfManaged)
+        private CodeSecurityIntegrationCreateDetails(
+            Outputs.CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail? githubEnterprise,
+
+            Outputs.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail? gitlabSelfManaged)
         {
+            GithubEnterprise = githubEnterprise;
             GitlabSelfManaged = gitlabSelfManaged;
         }
     }

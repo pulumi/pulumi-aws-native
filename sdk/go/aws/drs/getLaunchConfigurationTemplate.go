@@ -45,6 +45,8 @@ type LookupLaunchConfigurationTemplateResult struct {
 	Licensing                *LaunchConfigurationTemplateLicensing `pulumi:"licensing"`
 	// Whether we want to activate post-launch actions.
 	PostLaunchEnabled *bool `pulumi:"postLaunchEnabled"`
+	// Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+	RecoveryMode *LaunchConfigurationTemplateRecoveryMode `pulumi:"recoveryMode"`
 	// Target instance type right-sizing method.
 	TargetInstanceTypeRightSizingMethod *LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethod `pulumi:"targetInstanceTypeRightSizingMethod"`
 }
@@ -123,6 +125,13 @@ func (o LookupLaunchConfigurationTemplateResultOutput) Licensing() LaunchConfigu
 // Whether we want to activate post-launch actions.
 func (o LookupLaunchConfigurationTemplateResultOutput) PostLaunchEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LookupLaunchConfigurationTemplateResult) *bool { return v.PostLaunchEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+func (o LookupLaunchConfigurationTemplateResultOutput) RecoveryMode() LaunchConfigurationTemplateRecoveryModePtrOutput {
+	return o.ApplyT(func(v LookupLaunchConfigurationTemplateResult) *LaunchConfigurationTemplateRecoveryMode {
+		return v.RecoveryMode
+	}).(LaunchConfigurationTemplateRecoveryModePtrOutput)
 }
 
 // Target instance type right-sizing method.

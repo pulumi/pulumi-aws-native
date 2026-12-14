@@ -13,6 +13,2060 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// The Azure tenant and application the connector authenticates as.
+type ConnectorAzureConnectorConfiguration struct {
+	// The client ID of the Azure application.
+	ClientIdentifier string `pulumi:"clientIdentifier"`
+	// The Azure tenant ID.
+	TenantIdentifier string `pulumi:"tenantIdentifier"`
+}
+
+// ConnectorAzureConnectorConfigurationInput is an input type that accepts ConnectorAzureConnectorConfigurationArgs and ConnectorAzureConnectorConfigurationOutput values.
+// You can construct a concrete instance of `ConnectorAzureConnectorConfigurationInput` via:
+//
+//	ConnectorAzureConnectorConfigurationArgs{...}
+type ConnectorAzureConnectorConfigurationInput interface {
+	pulumi.Input
+
+	ToConnectorAzureConnectorConfigurationOutput() ConnectorAzureConnectorConfigurationOutput
+	ToConnectorAzureConnectorConfigurationOutputWithContext(context.Context) ConnectorAzureConnectorConfigurationOutput
+}
+
+// The Azure tenant and application the connector authenticates as.
+type ConnectorAzureConnectorConfigurationArgs struct {
+	// The client ID of the Azure application.
+	ClientIdentifier pulumi.StringInput `pulumi:"clientIdentifier"`
+	// The Azure tenant ID.
+	TenantIdentifier pulumi.StringInput `pulumi:"tenantIdentifier"`
+}
+
+func (ConnectorAzureConnectorConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureConnectorConfiguration)(nil)).Elem()
+}
+
+func (i ConnectorAzureConnectorConfigurationArgs) ToConnectorAzureConnectorConfigurationOutput() ConnectorAzureConnectorConfigurationOutput {
+	return i.ToConnectorAzureConnectorConfigurationOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureConnectorConfigurationArgs) ToConnectorAzureConnectorConfigurationOutputWithContext(ctx context.Context) ConnectorAzureConnectorConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureConnectorConfigurationOutput)
+}
+
+func (i ConnectorAzureConnectorConfigurationArgs) ToConnectorAzureConnectorConfigurationPtrOutput() ConnectorAzureConnectorConfigurationPtrOutput {
+	return i.ToConnectorAzureConnectorConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureConnectorConfigurationArgs) ToConnectorAzureConnectorConfigurationPtrOutputWithContext(ctx context.Context) ConnectorAzureConnectorConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureConnectorConfigurationOutput).ToConnectorAzureConnectorConfigurationPtrOutputWithContext(ctx)
+}
+
+// ConnectorAzureConnectorConfigurationPtrInput is an input type that accepts ConnectorAzureConnectorConfigurationArgs, ConnectorAzureConnectorConfigurationPtr and ConnectorAzureConnectorConfigurationPtrOutput values.
+// You can construct a concrete instance of `ConnectorAzureConnectorConfigurationPtrInput` via:
+//
+//	        ConnectorAzureConnectorConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorAzureConnectorConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToConnectorAzureConnectorConfigurationPtrOutput() ConnectorAzureConnectorConfigurationPtrOutput
+	ToConnectorAzureConnectorConfigurationPtrOutputWithContext(context.Context) ConnectorAzureConnectorConfigurationPtrOutput
+}
+
+type connectorAzureConnectorConfigurationPtrType ConnectorAzureConnectorConfigurationArgs
+
+func ConnectorAzureConnectorConfigurationPtr(v *ConnectorAzureConnectorConfigurationArgs) ConnectorAzureConnectorConfigurationPtrInput {
+	return (*connectorAzureConnectorConfigurationPtrType)(v)
+}
+
+func (*connectorAzureConnectorConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureConnectorConfiguration)(nil)).Elem()
+}
+
+func (i *connectorAzureConnectorConfigurationPtrType) ToConnectorAzureConnectorConfigurationPtrOutput() ConnectorAzureConnectorConfigurationPtrOutput {
+	return i.ToConnectorAzureConnectorConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *connectorAzureConnectorConfigurationPtrType) ToConnectorAzureConnectorConfigurationPtrOutputWithContext(ctx context.Context) ConnectorAzureConnectorConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureConnectorConfigurationPtrOutput)
+}
+
+// The Azure tenant and application the connector authenticates as.
+type ConnectorAzureConnectorConfigurationOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureConnectorConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureConnectorConfiguration)(nil)).Elem()
+}
+
+func (o ConnectorAzureConnectorConfigurationOutput) ToConnectorAzureConnectorConfigurationOutput() ConnectorAzureConnectorConfigurationOutput {
+	return o
+}
+
+func (o ConnectorAzureConnectorConfigurationOutput) ToConnectorAzureConnectorConfigurationOutputWithContext(ctx context.Context) ConnectorAzureConnectorConfigurationOutput {
+	return o
+}
+
+func (o ConnectorAzureConnectorConfigurationOutput) ToConnectorAzureConnectorConfigurationPtrOutput() ConnectorAzureConnectorConfigurationPtrOutput {
+	return o.ToConnectorAzureConnectorConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureConnectorConfigurationOutput) ToConnectorAzureConnectorConfigurationPtrOutputWithContext(ctx context.Context) ConnectorAzureConnectorConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorAzureConnectorConfiguration) *ConnectorAzureConnectorConfiguration {
+		return &v
+	}).(ConnectorAzureConnectorConfigurationPtrOutput)
+}
+
+// The client ID of the Azure application.
+func (o ConnectorAzureConnectorConfigurationOutput) ClientIdentifier() pulumi.StringOutput {
+	return o.ApplyT(func(v ConnectorAzureConnectorConfiguration) string { return v.ClientIdentifier }).(pulumi.StringOutput)
+}
+
+// The Azure tenant ID.
+func (o ConnectorAzureConnectorConfigurationOutput) TenantIdentifier() pulumi.StringOutput {
+	return o.ApplyT(func(v ConnectorAzureConnectorConfiguration) string { return v.TenantIdentifier }).(pulumi.StringOutput)
+}
+
+type ConnectorAzureConnectorConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureConnectorConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureConnectorConfiguration)(nil)).Elem()
+}
+
+func (o ConnectorAzureConnectorConfigurationPtrOutput) ToConnectorAzureConnectorConfigurationPtrOutput() ConnectorAzureConnectorConfigurationPtrOutput {
+	return o
+}
+
+func (o ConnectorAzureConnectorConfigurationPtrOutput) ToConnectorAzureConnectorConfigurationPtrOutputWithContext(ctx context.Context) ConnectorAzureConnectorConfigurationPtrOutput {
+	return o
+}
+
+func (o ConnectorAzureConnectorConfigurationPtrOutput) Elem() ConnectorAzureConnectorConfigurationOutput {
+	return o.ApplyT(func(v *ConnectorAzureConnectorConfiguration) ConnectorAzureConnectorConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorAzureConnectorConfiguration
+		return ret
+	}).(ConnectorAzureConnectorConfigurationOutput)
+}
+
+// The client ID of the Azure application.
+func (o ConnectorAzureConnectorConfigurationPtrOutput) ClientIdentifier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ConnectorAzureConnectorConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ClientIdentifier
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Azure tenant ID.
+func (o ConnectorAzureConnectorConfigurationPtrOutput) TenantIdentifier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ConnectorAzureConnectorConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.TenantIdentifier
+	}).(pulumi.StringPtrOutput)
+}
+
+// An Azure Event Hubs namespace configuration.
+type ConnectorAzureEventHubConfiguration struct {
+	// The number of partitions.
+	PartitionCount int `pulumi:"partitionCount"`
+	// The Event Hubs tier.
+	Tier ConnectorAzureEventHubConfigurationTier `pulumi:"tier"`
+}
+
+// ConnectorAzureEventHubConfigurationInput is an input type that accepts ConnectorAzureEventHubConfigurationArgs and ConnectorAzureEventHubConfigurationOutput values.
+// You can construct a concrete instance of `ConnectorAzureEventHubConfigurationInput` via:
+//
+//	ConnectorAzureEventHubConfigurationArgs{...}
+type ConnectorAzureEventHubConfigurationInput interface {
+	pulumi.Input
+
+	ToConnectorAzureEventHubConfigurationOutput() ConnectorAzureEventHubConfigurationOutput
+	ToConnectorAzureEventHubConfigurationOutputWithContext(context.Context) ConnectorAzureEventHubConfigurationOutput
+}
+
+// An Azure Event Hubs namespace configuration.
+type ConnectorAzureEventHubConfigurationArgs struct {
+	// The number of partitions.
+	PartitionCount pulumi.IntInput `pulumi:"partitionCount"`
+	// The Event Hubs tier.
+	Tier ConnectorAzureEventHubConfigurationTierInput `pulumi:"tier"`
+}
+
+func (ConnectorAzureEventHubConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureEventHubConfiguration)(nil)).Elem()
+}
+
+func (i ConnectorAzureEventHubConfigurationArgs) ToConnectorAzureEventHubConfigurationOutput() ConnectorAzureEventHubConfigurationOutput {
+	return i.ToConnectorAzureEventHubConfigurationOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureEventHubConfigurationArgs) ToConnectorAzureEventHubConfigurationOutputWithContext(ctx context.Context) ConnectorAzureEventHubConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureEventHubConfigurationOutput)
+}
+
+// ConnectorAzureEventHubConfigurationArrayInput is an input type that accepts ConnectorAzureEventHubConfigurationArray and ConnectorAzureEventHubConfigurationArrayOutput values.
+// You can construct a concrete instance of `ConnectorAzureEventHubConfigurationArrayInput` via:
+//
+//	ConnectorAzureEventHubConfigurationArray{ ConnectorAzureEventHubConfigurationArgs{...} }
+type ConnectorAzureEventHubConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToConnectorAzureEventHubConfigurationArrayOutput() ConnectorAzureEventHubConfigurationArrayOutput
+	ToConnectorAzureEventHubConfigurationArrayOutputWithContext(context.Context) ConnectorAzureEventHubConfigurationArrayOutput
+}
+
+type ConnectorAzureEventHubConfigurationArray []ConnectorAzureEventHubConfigurationInput
+
+func (ConnectorAzureEventHubConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConnectorAzureEventHubConfiguration)(nil)).Elem()
+}
+
+func (i ConnectorAzureEventHubConfigurationArray) ToConnectorAzureEventHubConfigurationArrayOutput() ConnectorAzureEventHubConfigurationArrayOutput {
+	return i.ToConnectorAzureEventHubConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureEventHubConfigurationArray) ToConnectorAzureEventHubConfigurationArrayOutputWithContext(ctx context.Context) ConnectorAzureEventHubConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureEventHubConfigurationArrayOutput)
+}
+
+// An Azure Event Hubs namespace configuration.
+type ConnectorAzureEventHubConfigurationOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureEventHubConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureEventHubConfiguration)(nil)).Elem()
+}
+
+func (o ConnectorAzureEventHubConfigurationOutput) ToConnectorAzureEventHubConfigurationOutput() ConnectorAzureEventHubConfigurationOutput {
+	return o
+}
+
+func (o ConnectorAzureEventHubConfigurationOutput) ToConnectorAzureEventHubConfigurationOutputWithContext(ctx context.Context) ConnectorAzureEventHubConfigurationOutput {
+	return o
+}
+
+// The number of partitions.
+func (o ConnectorAzureEventHubConfigurationOutput) PartitionCount() pulumi.IntOutput {
+	return o.ApplyT(func(v ConnectorAzureEventHubConfiguration) int { return v.PartitionCount }).(pulumi.IntOutput)
+}
+
+// The Event Hubs tier.
+func (o ConnectorAzureEventHubConfigurationOutput) Tier() ConnectorAzureEventHubConfigurationTierOutput {
+	return o.ApplyT(func(v ConnectorAzureEventHubConfiguration) ConnectorAzureEventHubConfigurationTier { return v.Tier }).(ConnectorAzureEventHubConfigurationTierOutput)
+}
+
+type ConnectorAzureEventHubConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureEventHubConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConnectorAzureEventHubConfiguration)(nil)).Elem()
+}
+
+func (o ConnectorAzureEventHubConfigurationArrayOutput) ToConnectorAzureEventHubConfigurationArrayOutput() ConnectorAzureEventHubConfigurationArrayOutput {
+	return o
+}
+
+func (o ConnectorAzureEventHubConfigurationArrayOutput) ToConnectorAzureEventHubConfigurationArrayOutputWithContext(ctx context.Context) ConnectorAzureEventHubConfigurationArrayOutput {
+	return o
+}
+
+func (o ConnectorAzureEventHubConfigurationArrayOutput) Index(i pulumi.IntInput) ConnectorAzureEventHubConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ConnectorAzureEventHubConfiguration {
+		return vs[0].([]ConnectorAzureEventHubConfiguration)[vs[1].(int)]
+	}).(ConnectorAzureEventHubConfigurationOutput)
+}
+
+// Flow log storage accounts in one region.
+type ConnectorAzureFlowLogStorageAccountScope struct {
+	// An Azure region name, for example eastus.
+	Region string `pulumi:"region"`
+	// The storage account resource IDs.
+	StorageAccountIds []string `pulumi:"storageAccountIds"`
+}
+
+// ConnectorAzureFlowLogStorageAccountScopeInput is an input type that accepts ConnectorAzureFlowLogStorageAccountScopeArgs and ConnectorAzureFlowLogStorageAccountScopeOutput values.
+// You can construct a concrete instance of `ConnectorAzureFlowLogStorageAccountScopeInput` via:
+//
+//	ConnectorAzureFlowLogStorageAccountScopeArgs{...}
+type ConnectorAzureFlowLogStorageAccountScopeInput interface {
+	pulumi.Input
+
+	ToConnectorAzureFlowLogStorageAccountScopeOutput() ConnectorAzureFlowLogStorageAccountScopeOutput
+	ToConnectorAzureFlowLogStorageAccountScopeOutputWithContext(context.Context) ConnectorAzureFlowLogStorageAccountScopeOutput
+}
+
+// Flow log storage accounts in one region.
+type ConnectorAzureFlowLogStorageAccountScopeArgs struct {
+	// An Azure region name, for example eastus.
+	Region pulumi.StringInput `pulumi:"region"`
+	// The storage account resource IDs.
+	StorageAccountIds pulumi.StringArrayInput `pulumi:"storageAccountIds"`
+}
+
+func (ConnectorAzureFlowLogStorageAccountScopeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureFlowLogStorageAccountScope)(nil)).Elem()
+}
+
+func (i ConnectorAzureFlowLogStorageAccountScopeArgs) ToConnectorAzureFlowLogStorageAccountScopeOutput() ConnectorAzureFlowLogStorageAccountScopeOutput {
+	return i.ToConnectorAzureFlowLogStorageAccountScopeOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureFlowLogStorageAccountScopeArgs) ToConnectorAzureFlowLogStorageAccountScopeOutputWithContext(ctx context.Context) ConnectorAzureFlowLogStorageAccountScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureFlowLogStorageAccountScopeOutput)
+}
+
+// ConnectorAzureFlowLogStorageAccountScopeArrayInput is an input type that accepts ConnectorAzureFlowLogStorageAccountScopeArray and ConnectorAzureFlowLogStorageAccountScopeArrayOutput values.
+// You can construct a concrete instance of `ConnectorAzureFlowLogStorageAccountScopeArrayInput` via:
+//
+//	ConnectorAzureFlowLogStorageAccountScopeArray{ ConnectorAzureFlowLogStorageAccountScopeArgs{...} }
+type ConnectorAzureFlowLogStorageAccountScopeArrayInput interface {
+	pulumi.Input
+
+	ToConnectorAzureFlowLogStorageAccountScopeArrayOutput() ConnectorAzureFlowLogStorageAccountScopeArrayOutput
+	ToConnectorAzureFlowLogStorageAccountScopeArrayOutputWithContext(context.Context) ConnectorAzureFlowLogStorageAccountScopeArrayOutput
+}
+
+type ConnectorAzureFlowLogStorageAccountScopeArray []ConnectorAzureFlowLogStorageAccountScopeInput
+
+func (ConnectorAzureFlowLogStorageAccountScopeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConnectorAzureFlowLogStorageAccountScope)(nil)).Elem()
+}
+
+func (i ConnectorAzureFlowLogStorageAccountScopeArray) ToConnectorAzureFlowLogStorageAccountScopeArrayOutput() ConnectorAzureFlowLogStorageAccountScopeArrayOutput {
+	return i.ToConnectorAzureFlowLogStorageAccountScopeArrayOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureFlowLogStorageAccountScopeArray) ToConnectorAzureFlowLogStorageAccountScopeArrayOutputWithContext(ctx context.Context) ConnectorAzureFlowLogStorageAccountScopeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureFlowLogStorageAccountScopeArrayOutput)
+}
+
+// Flow log storage accounts in one region.
+type ConnectorAzureFlowLogStorageAccountScopeOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureFlowLogStorageAccountScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureFlowLogStorageAccountScope)(nil)).Elem()
+}
+
+func (o ConnectorAzureFlowLogStorageAccountScopeOutput) ToConnectorAzureFlowLogStorageAccountScopeOutput() ConnectorAzureFlowLogStorageAccountScopeOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogStorageAccountScopeOutput) ToConnectorAzureFlowLogStorageAccountScopeOutputWithContext(ctx context.Context) ConnectorAzureFlowLogStorageAccountScopeOutput {
+	return o
+}
+
+// An Azure region name, for example eastus.
+func (o ConnectorAzureFlowLogStorageAccountScopeOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v ConnectorAzureFlowLogStorageAccountScope) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The storage account resource IDs.
+func (o ConnectorAzureFlowLogStorageAccountScopeOutput) StorageAccountIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ConnectorAzureFlowLogStorageAccountScope) []string { return v.StorageAccountIds }).(pulumi.StringArrayOutput)
+}
+
+type ConnectorAzureFlowLogStorageAccountScopeArrayOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureFlowLogStorageAccountScopeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConnectorAzureFlowLogStorageAccountScope)(nil)).Elem()
+}
+
+func (o ConnectorAzureFlowLogStorageAccountScopeArrayOutput) ToConnectorAzureFlowLogStorageAccountScopeArrayOutput() ConnectorAzureFlowLogStorageAccountScopeArrayOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogStorageAccountScopeArrayOutput) ToConnectorAzureFlowLogStorageAccountScopeArrayOutputWithContext(ctx context.Context) ConnectorAzureFlowLogStorageAccountScopeArrayOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogStorageAccountScopeArrayOutput) Index(i pulumi.IntInput) ConnectorAzureFlowLogStorageAccountScopeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ConnectorAzureFlowLogStorageAccountScope {
+		return vs[0].([]ConnectorAzureFlowLogStorageAccountScope)[vs[1].(int)]
+	}).(ConnectorAzureFlowLogStorageAccountScopeOutput)
+}
+
+// Where Azure flow logs are stored.
+type ConnectorAzureFlowLogsInfrastructure struct {
+	// Flow logs in storage that AWS manages.
+	AwsManaged *ConnectorAzureFlowLogsInfrastructureAwsManagedProperties `pulumi:"awsManaged"`
+	// Flow logs in storage accounts you manage.
+	CustomerManaged *ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties `pulumi:"customerManaged"`
+}
+
+// ConnectorAzureFlowLogsInfrastructureInput is an input type that accepts ConnectorAzureFlowLogsInfrastructureArgs and ConnectorAzureFlowLogsInfrastructureOutput values.
+// You can construct a concrete instance of `ConnectorAzureFlowLogsInfrastructureInput` via:
+//
+//	ConnectorAzureFlowLogsInfrastructureArgs{...}
+type ConnectorAzureFlowLogsInfrastructureInput interface {
+	pulumi.Input
+
+	ToConnectorAzureFlowLogsInfrastructureOutput() ConnectorAzureFlowLogsInfrastructureOutput
+	ToConnectorAzureFlowLogsInfrastructureOutputWithContext(context.Context) ConnectorAzureFlowLogsInfrastructureOutput
+}
+
+// Where Azure flow logs are stored.
+type ConnectorAzureFlowLogsInfrastructureArgs struct {
+	// Flow logs in storage that AWS manages.
+	AwsManaged ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrInput `pulumi:"awsManaged"`
+	// Flow logs in storage accounts you manage.
+	CustomerManaged ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrInput `pulumi:"customerManaged"`
+}
+
+func (ConnectorAzureFlowLogsInfrastructureArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureFlowLogsInfrastructure)(nil)).Elem()
+}
+
+func (i ConnectorAzureFlowLogsInfrastructureArgs) ToConnectorAzureFlowLogsInfrastructureOutput() ConnectorAzureFlowLogsInfrastructureOutput {
+	return i.ToConnectorAzureFlowLogsInfrastructureOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureFlowLogsInfrastructureArgs) ToConnectorAzureFlowLogsInfrastructureOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureFlowLogsInfrastructureOutput)
+}
+
+func (i ConnectorAzureFlowLogsInfrastructureArgs) ToConnectorAzureFlowLogsInfrastructurePtrOutput() ConnectorAzureFlowLogsInfrastructurePtrOutput {
+	return i.ToConnectorAzureFlowLogsInfrastructurePtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureFlowLogsInfrastructureArgs) ToConnectorAzureFlowLogsInfrastructurePtrOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructurePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureFlowLogsInfrastructureOutput).ToConnectorAzureFlowLogsInfrastructurePtrOutputWithContext(ctx)
+}
+
+// ConnectorAzureFlowLogsInfrastructurePtrInput is an input type that accepts ConnectorAzureFlowLogsInfrastructureArgs, ConnectorAzureFlowLogsInfrastructurePtr and ConnectorAzureFlowLogsInfrastructurePtrOutput values.
+// You can construct a concrete instance of `ConnectorAzureFlowLogsInfrastructurePtrInput` via:
+//
+//	        ConnectorAzureFlowLogsInfrastructureArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorAzureFlowLogsInfrastructurePtrInput interface {
+	pulumi.Input
+
+	ToConnectorAzureFlowLogsInfrastructurePtrOutput() ConnectorAzureFlowLogsInfrastructurePtrOutput
+	ToConnectorAzureFlowLogsInfrastructurePtrOutputWithContext(context.Context) ConnectorAzureFlowLogsInfrastructurePtrOutput
+}
+
+type connectorAzureFlowLogsInfrastructurePtrType ConnectorAzureFlowLogsInfrastructureArgs
+
+func ConnectorAzureFlowLogsInfrastructurePtr(v *ConnectorAzureFlowLogsInfrastructureArgs) ConnectorAzureFlowLogsInfrastructurePtrInput {
+	return (*connectorAzureFlowLogsInfrastructurePtrType)(v)
+}
+
+func (*connectorAzureFlowLogsInfrastructurePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureFlowLogsInfrastructure)(nil)).Elem()
+}
+
+func (i *connectorAzureFlowLogsInfrastructurePtrType) ToConnectorAzureFlowLogsInfrastructurePtrOutput() ConnectorAzureFlowLogsInfrastructurePtrOutput {
+	return i.ToConnectorAzureFlowLogsInfrastructurePtrOutputWithContext(context.Background())
+}
+
+func (i *connectorAzureFlowLogsInfrastructurePtrType) ToConnectorAzureFlowLogsInfrastructurePtrOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructurePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureFlowLogsInfrastructurePtrOutput)
+}
+
+// Where Azure flow logs are stored.
+type ConnectorAzureFlowLogsInfrastructureOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureFlowLogsInfrastructureOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureFlowLogsInfrastructure)(nil)).Elem()
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureOutput) ToConnectorAzureFlowLogsInfrastructureOutput() ConnectorAzureFlowLogsInfrastructureOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureOutput) ToConnectorAzureFlowLogsInfrastructureOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureOutput) ToConnectorAzureFlowLogsInfrastructurePtrOutput() ConnectorAzureFlowLogsInfrastructurePtrOutput {
+	return o.ToConnectorAzureFlowLogsInfrastructurePtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureOutput) ToConnectorAzureFlowLogsInfrastructurePtrOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructurePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorAzureFlowLogsInfrastructure) *ConnectorAzureFlowLogsInfrastructure {
+		return &v
+	}).(ConnectorAzureFlowLogsInfrastructurePtrOutput)
+}
+
+// Flow logs in storage that AWS manages.
+func (o ConnectorAzureFlowLogsInfrastructureOutput) AwsManaged() ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput {
+	return o.ApplyT(func(v ConnectorAzureFlowLogsInfrastructure) *ConnectorAzureFlowLogsInfrastructureAwsManagedProperties {
+		return v.AwsManaged
+	}).(ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput)
+}
+
+// Flow logs in storage accounts you manage.
+func (o ConnectorAzureFlowLogsInfrastructureOutput) CustomerManaged() ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput {
+	return o.ApplyT(func(v ConnectorAzureFlowLogsInfrastructure) *ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties {
+		return v.CustomerManaged
+	}).(ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput)
+}
+
+type ConnectorAzureFlowLogsInfrastructurePtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureFlowLogsInfrastructurePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureFlowLogsInfrastructure)(nil)).Elem()
+}
+
+func (o ConnectorAzureFlowLogsInfrastructurePtrOutput) ToConnectorAzureFlowLogsInfrastructurePtrOutput() ConnectorAzureFlowLogsInfrastructurePtrOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogsInfrastructurePtrOutput) ToConnectorAzureFlowLogsInfrastructurePtrOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructurePtrOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogsInfrastructurePtrOutput) Elem() ConnectorAzureFlowLogsInfrastructureOutput {
+	return o.ApplyT(func(v *ConnectorAzureFlowLogsInfrastructure) ConnectorAzureFlowLogsInfrastructure {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorAzureFlowLogsInfrastructure
+		return ret
+	}).(ConnectorAzureFlowLogsInfrastructureOutput)
+}
+
+// Flow logs in storage that AWS manages.
+func (o ConnectorAzureFlowLogsInfrastructurePtrOutput) AwsManaged() ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput {
+	return o.ApplyT(func(v *ConnectorAzureFlowLogsInfrastructure) *ConnectorAzureFlowLogsInfrastructureAwsManagedProperties {
+		if v == nil {
+			return nil
+		}
+		return v.AwsManaged
+	}).(ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput)
+}
+
+// Flow logs in storage accounts you manage.
+func (o ConnectorAzureFlowLogsInfrastructurePtrOutput) CustomerManaged() ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput {
+	return o.ApplyT(func(v *ConnectorAzureFlowLogsInfrastructure) *ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties {
+		if v == nil {
+			return nil
+		}
+		return v.CustomerManaged
+	}).(ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput)
+}
+
+// Flow logs in storage that AWS manages.
+type ConnectorAzureFlowLogsInfrastructureAwsManagedProperties struct {
+	// How many days to keep the flow logs.
+	RetentionDays int `pulumi:"retentionDays"`
+}
+
+// ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesInput is an input type that accepts ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs and ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput values.
+// You can construct a concrete instance of `ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesInput` via:
+//
+//	ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs{...}
+type ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesInput interface {
+	pulumi.Input
+
+	ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput() ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput
+	ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutputWithContext(context.Context) ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput
+}
+
+// Flow logs in storage that AWS manages.
+type ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs struct {
+	// How many days to keep the flow logs.
+	RetentionDays pulumi.IntInput `pulumi:"retentionDays"`
+}
+
+func (ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureFlowLogsInfrastructureAwsManagedProperties)(nil)).Elem()
+}
+
+func (i ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs) ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput() ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput {
+	return i.ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs) ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput)
+}
+
+func (i ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs) ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput() ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput {
+	return i.ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs) ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput).ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutputWithContext(ctx)
+}
+
+// ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrInput is an input type that accepts ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs, ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtr and ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput values.
+// You can construct a concrete instance of `ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrInput` via:
+//
+//	        ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput() ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput
+	ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutputWithContext(context.Context) ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput
+}
+
+type connectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrType ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs
+
+func ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtr(v *ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs) ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrInput {
+	return (*connectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrType)(v)
+}
+
+func (*connectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureFlowLogsInfrastructureAwsManagedProperties)(nil)).Elem()
+}
+
+func (i *connectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrType) ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput() ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput {
+	return i.ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *connectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrType) ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput)
+}
+
+// Flow logs in storage that AWS manages.
+type ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureFlowLogsInfrastructureAwsManagedProperties)(nil)).Elem()
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput) ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput() ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput) ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput) ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput() ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput {
+	return o.ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput) ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorAzureFlowLogsInfrastructureAwsManagedProperties) *ConnectorAzureFlowLogsInfrastructureAwsManagedProperties {
+		return &v
+	}).(ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput)
+}
+
+// How many days to keep the flow logs.
+func (o ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput) RetentionDays() pulumi.IntOutput {
+	return o.ApplyT(func(v ConnectorAzureFlowLogsInfrastructureAwsManagedProperties) int { return v.RetentionDays }).(pulumi.IntOutput)
+}
+
+type ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureFlowLogsInfrastructureAwsManagedProperties)(nil)).Elem()
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput) ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput() ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput) ToConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput) Elem() ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput {
+	return o.ApplyT(func(v *ConnectorAzureFlowLogsInfrastructureAwsManagedProperties) ConnectorAzureFlowLogsInfrastructureAwsManagedProperties {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorAzureFlowLogsInfrastructureAwsManagedProperties
+		return ret
+	}).(ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput)
+}
+
+// How many days to keep the flow logs.
+func (o ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput) RetentionDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ConnectorAzureFlowLogsInfrastructureAwsManagedProperties) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.RetentionDays
+	}).(pulumi.IntPtrOutput)
+}
+
+// Flow logs in storage accounts you manage.
+type ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties struct {
+	// The storage accounts, grouped by region.
+	StorageAccounts []ConnectorAzureFlowLogStorageAccountScope `pulumi:"storageAccounts"`
+}
+
+// ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesInput is an input type that accepts ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs and ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput values.
+// You can construct a concrete instance of `ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesInput` via:
+//
+//	ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs{...}
+type ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesInput interface {
+	pulumi.Input
+
+	ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput() ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput
+	ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutputWithContext(context.Context) ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput
+}
+
+// Flow logs in storage accounts you manage.
+type ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs struct {
+	// The storage accounts, grouped by region.
+	StorageAccounts ConnectorAzureFlowLogStorageAccountScopeArrayInput `pulumi:"storageAccounts"`
+}
+
+func (ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties)(nil)).Elem()
+}
+
+func (i ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs) ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput() ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput {
+	return i.ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs) ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput)
+}
+
+func (i ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs) ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput() ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput {
+	return i.ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs) ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput).ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutputWithContext(ctx)
+}
+
+// ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrInput is an input type that accepts ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs, ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtr and ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput values.
+// You can construct a concrete instance of `ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrInput` via:
+//
+//	        ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput() ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput
+	ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutputWithContext(context.Context) ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput
+}
+
+type connectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrType ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs
+
+func ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtr(v *ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs) ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrInput {
+	return (*connectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrType)(v)
+}
+
+func (*connectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties)(nil)).Elem()
+}
+
+func (i *connectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrType) ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput() ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput {
+	return i.ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *connectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrType) ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput)
+}
+
+// Flow logs in storage accounts you manage.
+type ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties)(nil)).Elem()
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput) ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput() ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput) ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput) ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput() ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput {
+	return o.ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput) ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties) *ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties {
+		return &v
+	}).(ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput)
+}
+
+// The storage accounts, grouped by region.
+func (o ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput) StorageAccounts() ConnectorAzureFlowLogStorageAccountScopeArrayOutput {
+	return o.ApplyT(func(v ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties) []ConnectorAzureFlowLogStorageAccountScope {
+		return v.StorageAccounts
+	}).(ConnectorAzureFlowLogStorageAccountScopeArrayOutput)
+}
+
+type ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties)(nil)).Elem()
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput) ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput() ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput) ToConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutputWithContext(ctx context.Context) ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput {
+	return o
+}
+
+func (o ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput) Elem() ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput {
+	return o.ApplyT(func(v *ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties) ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties
+		return ret
+	}).(ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput)
+}
+
+// The storage accounts, grouped by region.
+func (o ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput) StorageAccounts() ConnectorAzureFlowLogStorageAccountScopeArrayOutput {
+	return o.ApplyT(func(v *ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties) []ConnectorAzureFlowLogStorageAccountScope {
+		if v == nil {
+			return nil
+		}
+		return v.StorageAccounts
+	}).(ConnectorAzureFlowLogStorageAccountScopeArrayOutput)
+}
+
+// The Azure infrastructure that carries the telemetry.
+type ConnectorAzureInfrastructure struct {
+	// The Event Hubs configuration.
+	EventHubs []ConnectorAzureEventHubConfiguration `pulumi:"eventHubs"`
+	FlowLogs  *ConnectorAzureFlowLogsInfrastructure `pulumi:"flowLogs"`
+	// An Azure subscription ID.
+	SubscriptionId *string `pulumi:"subscriptionId"`
+}
+
+// ConnectorAzureInfrastructureInput is an input type that accepts ConnectorAzureInfrastructureArgs and ConnectorAzureInfrastructureOutput values.
+// You can construct a concrete instance of `ConnectorAzureInfrastructureInput` via:
+//
+//	ConnectorAzureInfrastructureArgs{...}
+type ConnectorAzureInfrastructureInput interface {
+	pulumi.Input
+
+	ToConnectorAzureInfrastructureOutput() ConnectorAzureInfrastructureOutput
+	ToConnectorAzureInfrastructureOutputWithContext(context.Context) ConnectorAzureInfrastructureOutput
+}
+
+// The Azure infrastructure that carries the telemetry.
+type ConnectorAzureInfrastructureArgs struct {
+	// The Event Hubs configuration.
+	EventHubs ConnectorAzureEventHubConfigurationArrayInput `pulumi:"eventHubs"`
+	FlowLogs  ConnectorAzureFlowLogsInfrastructurePtrInput  `pulumi:"flowLogs"`
+	// An Azure subscription ID.
+	SubscriptionId pulumi.StringPtrInput `pulumi:"subscriptionId"`
+}
+
+func (ConnectorAzureInfrastructureArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureInfrastructure)(nil)).Elem()
+}
+
+func (i ConnectorAzureInfrastructureArgs) ToConnectorAzureInfrastructureOutput() ConnectorAzureInfrastructureOutput {
+	return i.ToConnectorAzureInfrastructureOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureInfrastructureArgs) ToConnectorAzureInfrastructureOutputWithContext(ctx context.Context) ConnectorAzureInfrastructureOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureInfrastructureOutput)
+}
+
+func (i ConnectorAzureInfrastructureArgs) ToConnectorAzureInfrastructurePtrOutput() ConnectorAzureInfrastructurePtrOutput {
+	return i.ToConnectorAzureInfrastructurePtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureInfrastructureArgs) ToConnectorAzureInfrastructurePtrOutputWithContext(ctx context.Context) ConnectorAzureInfrastructurePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureInfrastructureOutput).ToConnectorAzureInfrastructurePtrOutputWithContext(ctx)
+}
+
+// ConnectorAzureInfrastructurePtrInput is an input type that accepts ConnectorAzureInfrastructureArgs, ConnectorAzureInfrastructurePtr and ConnectorAzureInfrastructurePtrOutput values.
+// You can construct a concrete instance of `ConnectorAzureInfrastructurePtrInput` via:
+//
+//	        ConnectorAzureInfrastructureArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorAzureInfrastructurePtrInput interface {
+	pulumi.Input
+
+	ToConnectorAzureInfrastructurePtrOutput() ConnectorAzureInfrastructurePtrOutput
+	ToConnectorAzureInfrastructurePtrOutputWithContext(context.Context) ConnectorAzureInfrastructurePtrOutput
+}
+
+type connectorAzureInfrastructurePtrType ConnectorAzureInfrastructureArgs
+
+func ConnectorAzureInfrastructurePtr(v *ConnectorAzureInfrastructureArgs) ConnectorAzureInfrastructurePtrInput {
+	return (*connectorAzureInfrastructurePtrType)(v)
+}
+
+func (*connectorAzureInfrastructurePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureInfrastructure)(nil)).Elem()
+}
+
+func (i *connectorAzureInfrastructurePtrType) ToConnectorAzureInfrastructurePtrOutput() ConnectorAzureInfrastructurePtrOutput {
+	return i.ToConnectorAzureInfrastructurePtrOutputWithContext(context.Background())
+}
+
+func (i *connectorAzureInfrastructurePtrType) ToConnectorAzureInfrastructurePtrOutputWithContext(ctx context.Context) ConnectorAzureInfrastructurePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureInfrastructurePtrOutput)
+}
+
+// The Azure infrastructure that carries the telemetry.
+type ConnectorAzureInfrastructureOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureInfrastructureOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureInfrastructure)(nil)).Elem()
+}
+
+func (o ConnectorAzureInfrastructureOutput) ToConnectorAzureInfrastructureOutput() ConnectorAzureInfrastructureOutput {
+	return o
+}
+
+func (o ConnectorAzureInfrastructureOutput) ToConnectorAzureInfrastructureOutputWithContext(ctx context.Context) ConnectorAzureInfrastructureOutput {
+	return o
+}
+
+func (o ConnectorAzureInfrastructureOutput) ToConnectorAzureInfrastructurePtrOutput() ConnectorAzureInfrastructurePtrOutput {
+	return o.ToConnectorAzureInfrastructurePtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureInfrastructureOutput) ToConnectorAzureInfrastructurePtrOutputWithContext(ctx context.Context) ConnectorAzureInfrastructurePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorAzureInfrastructure) *ConnectorAzureInfrastructure {
+		return &v
+	}).(ConnectorAzureInfrastructurePtrOutput)
+}
+
+// The Event Hubs configuration.
+func (o ConnectorAzureInfrastructureOutput) EventHubs() ConnectorAzureEventHubConfigurationArrayOutput {
+	return o.ApplyT(func(v ConnectorAzureInfrastructure) []ConnectorAzureEventHubConfiguration { return v.EventHubs }).(ConnectorAzureEventHubConfigurationArrayOutput)
+}
+
+func (o ConnectorAzureInfrastructureOutput) FlowLogs() ConnectorAzureFlowLogsInfrastructurePtrOutput {
+	return o.ApplyT(func(v ConnectorAzureInfrastructure) *ConnectorAzureFlowLogsInfrastructure { return v.FlowLogs }).(ConnectorAzureFlowLogsInfrastructurePtrOutput)
+}
+
+// An Azure subscription ID.
+func (o ConnectorAzureInfrastructureOutput) SubscriptionId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ConnectorAzureInfrastructure) *string { return v.SubscriptionId }).(pulumi.StringPtrOutput)
+}
+
+type ConnectorAzureInfrastructurePtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureInfrastructurePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureInfrastructure)(nil)).Elem()
+}
+
+func (o ConnectorAzureInfrastructurePtrOutput) ToConnectorAzureInfrastructurePtrOutput() ConnectorAzureInfrastructurePtrOutput {
+	return o
+}
+
+func (o ConnectorAzureInfrastructurePtrOutput) ToConnectorAzureInfrastructurePtrOutputWithContext(ctx context.Context) ConnectorAzureInfrastructurePtrOutput {
+	return o
+}
+
+func (o ConnectorAzureInfrastructurePtrOutput) Elem() ConnectorAzureInfrastructureOutput {
+	return o.ApplyT(func(v *ConnectorAzureInfrastructure) ConnectorAzureInfrastructure {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorAzureInfrastructure
+		return ret
+	}).(ConnectorAzureInfrastructureOutput)
+}
+
+// The Event Hubs configuration.
+func (o ConnectorAzureInfrastructurePtrOutput) EventHubs() ConnectorAzureEventHubConfigurationArrayOutput {
+	return o.ApplyT(func(v *ConnectorAzureInfrastructure) []ConnectorAzureEventHubConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.EventHubs
+	}).(ConnectorAzureEventHubConfigurationArrayOutput)
+}
+
+func (o ConnectorAzureInfrastructurePtrOutput) FlowLogs() ConnectorAzureFlowLogsInfrastructurePtrOutput {
+	return o.ApplyT(func(v *ConnectorAzureInfrastructure) *ConnectorAzureFlowLogsInfrastructure {
+		if v == nil {
+			return nil
+		}
+		return v.FlowLogs
+	}).(ConnectorAzureFlowLogsInfrastructurePtrOutput)
+}
+
+// An Azure subscription ID.
+func (o ConnectorAzureInfrastructurePtrOutput) SubscriptionId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ConnectorAzureInfrastructure) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubscriptionId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Azure resources in one region.
+type ConnectorAzureResourceIdScope struct {
+	// An Azure region name, for example eastus.
+	Region string `pulumi:"region"`
+	// The Azure resource IDs.
+	ResourceIds []string `pulumi:"resourceIds"`
+}
+
+// ConnectorAzureResourceIdScopeInput is an input type that accepts ConnectorAzureResourceIdScopeArgs and ConnectorAzureResourceIdScopeOutput values.
+// You can construct a concrete instance of `ConnectorAzureResourceIdScopeInput` via:
+//
+//	ConnectorAzureResourceIdScopeArgs{...}
+type ConnectorAzureResourceIdScopeInput interface {
+	pulumi.Input
+
+	ToConnectorAzureResourceIdScopeOutput() ConnectorAzureResourceIdScopeOutput
+	ToConnectorAzureResourceIdScopeOutputWithContext(context.Context) ConnectorAzureResourceIdScopeOutput
+}
+
+// Azure resources in one region.
+type ConnectorAzureResourceIdScopeArgs struct {
+	// An Azure region name, for example eastus.
+	Region pulumi.StringInput `pulumi:"region"`
+	// The Azure resource IDs.
+	ResourceIds pulumi.StringArrayInput `pulumi:"resourceIds"`
+}
+
+func (ConnectorAzureResourceIdScopeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureResourceIdScope)(nil)).Elem()
+}
+
+func (i ConnectorAzureResourceIdScopeArgs) ToConnectorAzureResourceIdScopeOutput() ConnectorAzureResourceIdScopeOutput {
+	return i.ToConnectorAzureResourceIdScopeOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureResourceIdScopeArgs) ToConnectorAzureResourceIdScopeOutputWithContext(ctx context.Context) ConnectorAzureResourceIdScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureResourceIdScopeOutput)
+}
+
+// ConnectorAzureResourceIdScopeArrayInput is an input type that accepts ConnectorAzureResourceIdScopeArray and ConnectorAzureResourceIdScopeArrayOutput values.
+// You can construct a concrete instance of `ConnectorAzureResourceIdScopeArrayInput` via:
+//
+//	ConnectorAzureResourceIdScopeArray{ ConnectorAzureResourceIdScopeArgs{...} }
+type ConnectorAzureResourceIdScopeArrayInput interface {
+	pulumi.Input
+
+	ToConnectorAzureResourceIdScopeArrayOutput() ConnectorAzureResourceIdScopeArrayOutput
+	ToConnectorAzureResourceIdScopeArrayOutputWithContext(context.Context) ConnectorAzureResourceIdScopeArrayOutput
+}
+
+type ConnectorAzureResourceIdScopeArray []ConnectorAzureResourceIdScopeInput
+
+func (ConnectorAzureResourceIdScopeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConnectorAzureResourceIdScope)(nil)).Elem()
+}
+
+func (i ConnectorAzureResourceIdScopeArray) ToConnectorAzureResourceIdScopeArrayOutput() ConnectorAzureResourceIdScopeArrayOutput {
+	return i.ToConnectorAzureResourceIdScopeArrayOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureResourceIdScopeArray) ToConnectorAzureResourceIdScopeArrayOutputWithContext(ctx context.Context) ConnectorAzureResourceIdScopeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureResourceIdScopeArrayOutput)
+}
+
+// Azure resources in one region.
+type ConnectorAzureResourceIdScopeOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureResourceIdScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureResourceIdScope)(nil)).Elem()
+}
+
+func (o ConnectorAzureResourceIdScopeOutput) ToConnectorAzureResourceIdScopeOutput() ConnectorAzureResourceIdScopeOutput {
+	return o
+}
+
+func (o ConnectorAzureResourceIdScopeOutput) ToConnectorAzureResourceIdScopeOutputWithContext(ctx context.Context) ConnectorAzureResourceIdScopeOutput {
+	return o
+}
+
+// An Azure region name, for example eastus.
+func (o ConnectorAzureResourceIdScopeOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v ConnectorAzureResourceIdScope) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// The Azure resource IDs.
+func (o ConnectorAzureResourceIdScopeOutput) ResourceIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ConnectorAzureResourceIdScope) []string { return v.ResourceIds }).(pulumi.StringArrayOutput)
+}
+
+type ConnectorAzureResourceIdScopeArrayOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureResourceIdScopeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConnectorAzureResourceIdScope)(nil)).Elem()
+}
+
+func (o ConnectorAzureResourceIdScopeArrayOutput) ToConnectorAzureResourceIdScopeArrayOutput() ConnectorAzureResourceIdScopeArrayOutput {
+	return o
+}
+
+func (o ConnectorAzureResourceIdScopeArrayOutput) ToConnectorAzureResourceIdScopeArrayOutputWithContext(ctx context.Context) ConnectorAzureResourceIdScopeArrayOutput {
+	return o
+}
+
+func (o ConnectorAzureResourceIdScopeArrayOutput) Index(i pulumi.IntInput) ConnectorAzureResourceIdScopeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ConnectorAzureResourceIdScope {
+		return vs[0].([]ConnectorAzureResourceIdScope)[vs[1].(int)]
+	}).(ConnectorAzureResourceIdScopeOutput)
+}
+
+// The Azure resources to collect telemetry from.
+type ConnectorAzureScope struct {
+	// The Azure regions.
+	Regions []string `pulumi:"regions"`
+	// The Azure resource types.
+	ResourceTypes []string `pulumi:"resourceTypes"`
+	// Specific Azure resources, grouped by region.
+	Resources     []ConnectorAzureResourceIdScope  `pulumi:"resources"`
+	Subscriptions *ConnectorAzureSubscriptionScope `pulumi:"subscriptions"`
+	// Azure resource tag filters.
+	TagFilters []ConnectorTagFilter `pulumi:"tagFilters"`
+}
+
+// ConnectorAzureScopeInput is an input type that accepts ConnectorAzureScopeArgs and ConnectorAzureScopeOutput values.
+// You can construct a concrete instance of `ConnectorAzureScopeInput` via:
+//
+//	ConnectorAzureScopeArgs{...}
+type ConnectorAzureScopeInput interface {
+	pulumi.Input
+
+	ToConnectorAzureScopeOutput() ConnectorAzureScopeOutput
+	ToConnectorAzureScopeOutputWithContext(context.Context) ConnectorAzureScopeOutput
+}
+
+// The Azure resources to collect telemetry from.
+type ConnectorAzureScopeArgs struct {
+	// The Azure regions.
+	Regions pulumi.StringArrayInput `pulumi:"regions"`
+	// The Azure resource types.
+	ResourceTypes pulumi.StringArrayInput `pulumi:"resourceTypes"`
+	// Specific Azure resources, grouped by region.
+	Resources     ConnectorAzureResourceIdScopeArrayInput `pulumi:"resources"`
+	Subscriptions ConnectorAzureSubscriptionScopePtrInput `pulumi:"subscriptions"`
+	// Azure resource tag filters.
+	TagFilters ConnectorTagFilterArrayInput `pulumi:"tagFilters"`
+}
+
+func (ConnectorAzureScopeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureScope)(nil)).Elem()
+}
+
+func (i ConnectorAzureScopeArgs) ToConnectorAzureScopeOutput() ConnectorAzureScopeOutput {
+	return i.ToConnectorAzureScopeOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureScopeArgs) ToConnectorAzureScopeOutputWithContext(ctx context.Context) ConnectorAzureScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureScopeOutput)
+}
+
+// The Azure resources to collect telemetry from.
+type ConnectorAzureScopeOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureScope)(nil)).Elem()
+}
+
+func (o ConnectorAzureScopeOutput) ToConnectorAzureScopeOutput() ConnectorAzureScopeOutput {
+	return o
+}
+
+func (o ConnectorAzureScopeOutput) ToConnectorAzureScopeOutputWithContext(ctx context.Context) ConnectorAzureScopeOutput {
+	return o
+}
+
+// The Azure regions.
+func (o ConnectorAzureScopeOutput) Regions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ConnectorAzureScope) []string { return v.Regions }).(pulumi.StringArrayOutput)
+}
+
+// The Azure resource types.
+func (o ConnectorAzureScopeOutput) ResourceTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ConnectorAzureScope) []string { return v.ResourceTypes }).(pulumi.StringArrayOutput)
+}
+
+// Specific Azure resources, grouped by region.
+func (o ConnectorAzureScopeOutput) Resources() ConnectorAzureResourceIdScopeArrayOutput {
+	return o.ApplyT(func(v ConnectorAzureScope) []ConnectorAzureResourceIdScope { return v.Resources }).(ConnectorAzureResourceIdScopeArrayOutput)
+}
+
+func (o ConnectorAzureScopeOutput) Subscriptions() ConnectorAzureSubscriptionScopePtrOutput {
+	return o.ApplyT(func(v ConnectorAzureScope) *ConnectorAzureSubscriptionScope { return v.Subscriptions }).(ConnectorAzureSubscriptionScopePtrOutput)
+}
+
+// Azure resource tag filters.
+func (o ConnectorAzureScopeOutput) TagFilters() ConnectorTagFilterArrayOutput {
+	return o.ApplyT(func(v ConnectorAzureScope) []ConnectorTagFilter { return v.TagFilters }).(ConnectorTagFilterArrayOutput)
+}
+
+// A set of Azure telemetry types and the scope to collect them from.
+type ConnectorAzureScopeItem struct {
+	Scope ConnectorAzureScope `pulumi:"scope"`
+	// The Azure telemetry types.
+	TelemetryTypes []ConnectorAzureScopeItemTelemetryTypesItem `pulumi:"telemetryTypes"`
+}
+
+// ConnectorAzureScopeItemInput is an input type that accepts ConnectorAzureScopeItemArgs and ConnectorAzureScopeItemOutput values.
+// You can construct a concrete instance of `ConnectorAzureScopeItemInput` via:
+//
+//	ConnectorAzureScopeItemArgs{...}
+type ConnectorAzureScopeItemInput interface {
+	pulumi.Input
+
+	ToConnectorAzureScopeItemOutput() ConnectorAzureScopeItemOutput
+	ToConnectorAzureScopeItemOutputWithContext(context.Context) ConnectorAzureScopeItemOutput
+}
+
+// A set of Azure telemetry types and the scope to collect them from.
+type ConnectorAzureScopeItemArgs struct {
+	Scope ConnectorAzureScopeInput `pulumi:"scope"`
+	// The Azure telemetry types.
+	TelemetryTypes ConnectorAzureScopeItemTelemetryTypesItemArrayInput `pulumi:"telemetryTypes"`
+}
+
+func (ConnectorAzureScopeItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureScopeItem)(nil)).Elem()
+}
+
+func (i ConnectorAzureScopeItemArgs) ToConnectorAzureScopeItemOutput() ConnectorAzureScopeItemOutput {
+	return i.ToConnectorAzureScopeItemOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureScopeItemArgs) ToConnectorAzureScopeItemOutputWithContext(ctx context.Context) ConnectorAzureScopeItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureScopeItemOutput)
+}
+
+// ConnectorAzureScopeItemArrayInput is an input type that accepts ConnectorAzureScopeItemArray and ConnectorAzureScopeItemArrayOutput values.
+// You can construct a concrete instance of `ConnectorAzureScopeItemArrayInput` via:
+//
+//	ConnectorAzureScopeItemArray{ ConnectorAzureScopeItemArgs{...} }
+type ConnectorAzureScopeItemArrayInput interface {
+	pulumi.Input
+
+	ToConnectorAzureScopeItemArrayOutput() ConnectorAzureScopeItemArrayOutput
+	ToConnectorAzureScopeItemArrayOutputWithContext(context.Context) ConnectorAzureScopeItemArrayOutput
+}
+
+type ConnectorAzureScopeItemArray []ConnectorAzureScopeItemInput
+
+func (ConnectorAzureScopeItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConnectorAzureScopeItem)(nil)).Elem()
+}
+
+func (i ConnectorAzureScopeItemArray) ToConnectorAzureScopeItemArrayOutput() ConnectorAzureScopeItemArrayOutput {
+	return i.ToConnectorAzureScopeItemArrayOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureScopeItemArray) ToConnectorAzureScopeItemArrayOutputWithContext(ctx context.Context) ConnectorAzureScopeItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureScopeItemArrayOutput)
+}
+
+// A set of Azure telemetry types and the scope to collect them from.
+type ConnectorAzureScopeItemOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureScopeItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureScopeItem)(nil)).Elem()
+}
+
+func (o ConnectorAzureScopeItemOutput) ToConnectorAzureScopeItemOutput() ConnectorAzureScopeItemOutput {
+	return o
+}
+
+func (o ConnectorAzureScopeItemOutput) ToConnectorAzureScopeItemOutputWithContext(ctx context.Context) ConnectorAzureScopeItemOutput {
+	return o
+}
+
+func (o ConnectorAzureScopeItemOutput) Scope() ConnectorAzureScopeOutput {
+	return o.ApplyT(func(v ConnectorAzureScopeItem) ConnectorAzureScope { return v.Scope }).(ConnectorAzureScopeOutput)
+}
+
+// The Azure telemetry types.
+func (o ConnectorAzureScopeItemOutput) TelemetryTypes() ConnectorAzureScopeItemTelemetryTypesItemArrayOutput {
+	return o.ApplyT(func(v ConnectorAzureScopeItem) []ConnectorAzureScopeItemTelemetryTypesItem { return v.TelemetryTypes }).(ConnectorAzureScopeItemTelemetryTypesItemArrayOutput)
+}
+
+type ConnectorAzureScopeItemArrayOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureScopeItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConnectorAzureScopeItem)(nil)).Elem()
+}
+
+func (o ConnectorAzureScopeItemArrayOutput) ToConnectorAzureScopeItemArrayOutput() ConnectorAzureScopeItemArrayOutput {
+	return o
+}
+
+func (o ConnectorAzureScopeItemArrayOutput) ToConnectorAzureScopeItemArrayOutputWithContext(ctx context.Context) ConnectorAzureScopeItemArrayOutput {
+	return o
+}
+
+func (o ConnectorAzureScopeItemArrayOutput) Index(i pulumi.IntInput) ConnectorAzureScopeItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ConnectorAzureScopeItem {
+		return vs[0].([]ConnectorAzureScopeItem)[vs[1].(int)]
+	}).(ConnectorAzureScopeItemOutput)
+}
+
+// All subscriptions, or a list of subscription IDs.
+type ConnectorAzureSubscriptionScope struct {
+	// Every subscription the connector can access.
+	All interface{} `pulumi:"all"`
+	// The subscription IDs.
+	Ids []string `pulumi:"ids"`
+}
+
+// ConnectorAzureSubscriptionScopeInput is an input type that accepts ConnectorAzureSubscriptionScopeArgs and ConnectorAzureSubscriptionScopeOutput values.
+// You can construct a concrete instance of `ConnectorAzureSubscriptionScopeInput` via:
+//
+//	ConnectorAzureSubscriptionScopeArgs{...}
+type ConnectorAzureSubscriptionScopeInput interface {
+	pulumi.Input
+
+	ToConnectorAzureSubscriptionScopeOutput() ConnectorAzureSubscriptionScopeOutput
+	ToConnectorAzureSubscriptionScopeOutputWithContext(context.Context) ConnectorAzureSubscriptionScopeOutput
+}
+
+// All subscriptions, or a list of subscription IDs.
+type ConnectorAzureSubscriptionScopeArgs struct {
+	// Every subscription the connector can access.
+	All pulumi.Input `pulumi:"all"`
+	// The subscription IDs.
+	Ids pulumi.StringArrayInput `pulumi:"ids"`
+}
+
+func (ConnectorAzureSubscriptionScopeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureSubscriptionScope)(nil)).Elem()
+}
+
+func (i ConnectorAzureSubscriptionScopeArgs) ToConnectorAzureSubscriptionScopeOutput() ConnectorAzureSubscriptionScopeOutput {
+	return i.ToConnectorAzureSubscriptionScopeOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureSubscriptionScopeArgs) ToConnectorAzureSubscriptionScopeOutputWithContext(ctx context.Context) ConnectorAzureSubscriptionScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureSubscriptionScopeOutput)
+}
+
+func (i ConnectorAzureSubscriptionScopeArgs) ToConnectorAzureSubscriptionScopePtrOutput() ConnectorAzureSubscriptionScopePtrOutput {
+	return i.ToConnectorAzureSubscriptionScopePtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureSubscriptionScopeArgs) ToConnectorAzureSubscriptionScopePtrOutputWithContext(ctx context.Context) ConnectorAzureSubscriptionScopePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureSubscriptionScopeOutput).ToConnectorAzureSubscriptionScopePtrOutputWithContext(ctx)
+}
+
+// ConnectorAzureSubscriptionScopePtrInput is an input type that accepts ConnectorAzureSubscriptionScopeArgs, ConnectorAzureSubscriptionScopePtr and ConnectorAzureSubscriptionScopePtrOutput values.
+// You can construct a concrete instance of `ConnectorAzureSubscriptionScopePtrInput` via:
+//
+//	        ConnectorAzureSubscriptionScopeArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorAzureSubscriptionScopePtrInput interface {
+	pulumi.Input
+
+	ToConnectorAzureSubscriptionScopePtrOutput() ConnectorAzureSubscriptionScopePtrOutput
+	ToConnectorAzureSubscriptionScopePtrOutputWithContext(context.Context) ConnectorAzureSubscriptionScopePtrOutput
+}
+
+type connectorAzureSubscriptionScopePtrType ConnectorAzureSubscriptionScopeArgs
+
+func ConnectorAzureSubscriptionScopePtr(v *ConnectorAzureSubscriptionScopeArgs) ConnectorAzureSubscriptionScopePtrInput {
+	return (*connectorAzureSubscriptionScopePtrType)(v)
+}
+
+func (*connectorAzureSubscriptionScopePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureSubscriptionScope)(nil)).Elem()
+}
+
+func (i *connectorAzureSubscriptionScopePtrType) ToConnectorAzureSubscriptionScopePtrOutput() ConnectorAzureSubscriptionScopePtrOutput {
+	return i.ToConnectorAzureSubscriptionScopePtrOutputWithContext(context.Background())
+}
+
+func (i *connectorAzureSubscriptionScopePtrType) ToConnectorAzureSubscriptionScopePtrOutputWithContext(ctx context.Context) ConnectorAzureSubscriptionScopePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureSubscriptionScopePtrOutput)
+}
+
+// All subscriptions, or a list of subscription IDs.
+type ConnectorAzureSubscriptionScopeOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureSubscriptionScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureSubscriptionScope)(nil)).Elem()
+}
+
+func (o ConnectorAzureSubscriptionScopeOutput) ToConnectorAzureSubscriptionScopeOutput() ConnectorAzureSubscriptionScopeOutput {
+	return o
+}
+
+func (o ConnectorAzureSubscriptionScopeOutput) ToConnectorAzureSubscriptionScopeOutputWithContext(ctx context.Context) ConnectorAzureSubscriptionScopeOutput {
+	return o
+}
+
+func (o ConnectorAzureSubscriptionScopeOutput) ToConnectorAzureSubscriptionScopePtrOutput() ConnectorAzureSubscriptionScopePtrOutput {
+	return o.ToConnectorAzureSubscriptionScopePtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureSubscriptionScopeOutput) ToConnectorAzureSubscriptionScopePtrOutputWithContext(ctx context.Context) ConnectorAzureSubscriptionScopePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorAzureSubscriptionScope) *ConnectorAzureSubscriptionScope {
+		return &v
+	}).(ConnectorAzureSubscriptionScopePtrOutput)
+}
+
+// Every subscription the connector can access.
+func (o ConnectorAzureSubscriptionScopeOutput) All() pulumi.AnyOutput {
+	return o.ApplyT(func(v ConnectorAzureSubscriptionScope) interface{} { return v.All }).(pulumi.AnyOutput)
+}
+
+// The subscription IDs.
+func (o ConnectorAzureSubscriptionScopeOutput) Ids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ConnectorAzureSubscriptionScope) []string { return v.Ids }).(pulumi.StringArrayOutput)
+}
+
+type ConnectorAzureSubscriptionScopePtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureSubscriptionScopePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureSubscriptionScope)(nil)).Elem()
+}
+
+func (o ConnectorAzureSubscriptionScopePtrOutput) ToConnectorAzureSubscriptionScopePtrOutput() ConnectorAzureSubscriptionScopePtrOutput {
+	return o
+}
+
+func (o ConnectorAzureSubscriptionScopePtrOutput) ToConnectorAzureSubscriptionScopePtrOutputWithContext(ctx context.Context) ConnectorAzureSubscriptionScopePtrOutput {
+	return o
+}
+
+func (o ConnectorAzureSubscriptionScopePtrOutput) Elem() ConnectorAzureSubscriptionScopeOutput {
+	return o.ApplyT(func(v *ConnectorAzureSubscriptionScope) ConnectorAzureSubscriptionScope {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorAzureSubscriptionScope
+		return ret
+	}).(ConnectorAzureSubscriptionScopeOutput)
+}
+
+// Every subscription the connector can access.
+func (o ConnectorAzureSubscriptionScopePtrOutput) All() pulumi.AnyOutput {
+	return o.ApplyT(func(v *ConnectorAzureSubscriptionScope) interface{} {
+		if v == nil {
+			return nil
+		}
+		return v.All
+	}).(pulumi.AnyOutput)
+}
+
+// The subscription IDs.
+func (o ConnectorAzureSubscriptionScopePtrOutput) Ids() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ConnectorAzureSubscriptionScope) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Ids
+	}).(pulumi.StringArrayOutput)
+}
+
+// The provider-specific configuration of the connector.
+type ConnectorConfiguration struct {
+	Azure *ConnectorAzureConnectorConfiguration `pulumi:"azure"`
+}
+
+// ConnectorConfigurationInput is an input type that accepts ConnectorConfigurationArgs and ConnectorConfigurationOutput values.
+// You can construct a concrete instance of `ConnectorConfigurationInput` via:
+//
+//	ConnectorConfigurationArgs{...}
+type ConnectorConfigurationInput interface {
+	pulumi.Input
+
+	ToConnectorConfigurationOutput() ConnectorConfigurationOutput
+	ToConnectorConfigurationOutputWithContext(context.Context) ConnectorConfigurationOutput
+}
+
+// The provider-specific configuration of the connector.
+type ConnectorConfigurationArgs struct {
+	Azure ConnectorAzureConnectorConfigurationPtrInput `pulumi:"azure"`
+}
+
+func (ConnectorConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorConfiguration)(nil)).Elem()
+}
+
+func (i ConnectorConfigurationArgs) ToConnectorConfigurationOutput() ConnectorConfigurationOutput {
+	return i.ToConnectorConfigurationOutputWithContext(context.Background())
+}
+
+func (i ConnectorConfigurationArgs) ToConnectorConfigurationOutputWithContext(ctx context.Context) ConnectorConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorConfigurationOutput)
+}
+
+// The provider-specific configuration of the connector.
+type ConnectorConfigurationOutput struct{ *pulumi.OutputState }
+
+func (ConnectorConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorConfiguration)(nil)).Elem()
+}
+
+func (o ConnectorConfigurationOutput) ToConnectorConfigurationOutput() ConnectorConfigurationOutput {
+	return o
+}
+
+func (o ConnectorConfigurationOutput) ToConnectorConfigurationOutputWithContext(ctx context.Context) ConnectorConfigurationOutput {
+	return o
+}
+
+func (o ConnectorConfigurationOutput) Azure() ConnectorAzureConnectorConfigurationPtrOutput {
+	return o.ApplyT(func(v ConnectorConfiguration) *ConnectorAzureConnectorConfiguration { return v.Azure }).(ConnectorAzureConnectorConfigurationPtrOutput)
+}
+
+// A key-value pair to associate with a resource
+type ConnectorTag struct {
+	// The key name of the tag.
+	Key string `pulumi:"key"`
+	// The value for the tag.
+	Value string `pulumi:"value"`
+}
+
+// Matches Azure resources that have a tag key with one of the values.
+type ConnectorTagFilter struct {
+	// The tag key.
+	Key string `pulumi:"key"`
+	// The tag values.
+	Values []string `pulumi:"values"`
+}
+
+// ConnectorTagFilterInput is an input type that accepts ConnectorTagFilterArgs and ConnectorTagFilterOutput values.
+// You can construct a concrete instance of `ConnectorTagFilterInput` via:
+//
+//	ConnectorTagFilterArgs{...}
+type ConnectorTagFilterInput interface {
+	pulumi.Input
+
+	ToConnectorTagFilterOutput() ConnectorTagFilterOutput
+	ToConnectorTagFilterOutputWithContext(context.Context) ConnectorTagFilterOutput
+}
+
+// Matches Azure resources that have a tag key with one of the values.
+type ConnectorTagFilterArgs struct {
+	// The tag key.
+	Key pulumi.StringInput `pulumi:"key"`
+	// The tag values.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (ConnectorTagFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorTagFilter)(nil)).Elem()
+}
+
+func (i ConnectorTagFilterArgs) ToConnectorTagFilterOutput() ConnectorTagFilterOutput {
+	return i.ToConnectorTagFilterOutputWithContext(context.Background())
+}
+
+func (i ConnectorTagFilterArgs) ToConnectorTagFilterOutputWithContext(ctx context.Context) ConnectorTagFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorTagFilterOutput)
+}
+
+// ConnectorTagFilterArrayInput is an input type that accepts ConnectorTagFilterArray and ConnectorTagFilterArrayOutput values.
+// You can construct a concrete instance of `ConnectorTagFilterArrayInput` via:
+//
+//	ConnectorTagFilterArray{ ConnectorTagFilterArgs{...} }
+type ConnectorTagFilterArrayInput interface {
+	pulumi.Input
+
+	ToConnectorTagFilterArrayOutput() ConnectorTagFilterArrayOutput
+	ToConnectorTagFilterArrayOutputWithContext(context.Context) ConnectorTagFilterArrayOutput
+}
+
+type ConnectorTagFilterArray []ConnectorTagFilterInput
+
+func (ConnectorTagFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConnectorTagFilter)(nil)).Elem()
+}
+
+func (i ConnectorTagFilterArray) ToConnectorTagFilterArrayOutput() ConnectorTagFilterArrayOutput {
+	return i.ToConnectorTagFilterArrayOutputWithContext(context.Background())
+}
+
+func (i ConnectorTagFilterArray) ToConnectorTagFilterArrayOutputWithContext(ctx context.Context) ConnectorTagFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorTagFilterArrayOutput)
+}
+
+// Matches Azure resources that have a tag key with one of the values.
+type ConnectorTagFilterOutput struct{ *pulumi.OutputState }
+
+func (ConnectorTagFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorTagFilter)(nil)).Elem()
+}
+
+func (o ConnectorTagFilterOutput) ToConnectorTagFilterOutput() ConnectorTagFilterOutput {
+	return o
+}
+
+func (o ConnectorTagFilterOutput) ToConnectorTagFilterOutputWithContext(ctx context.Context) ConnectorTagFilterOutput {
+	return o
+}
+
+// The tag key.
+func (o ConnectorTagFilterOutput) Key() pulumi.StringOutput {
+	return o.ApplyT(func(v ConnectorTagFilter) string { return v.Key }).(pulumi.StringOutput)
+}
+
+// The tag values.
+func (o ConnectorTagFilterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ConnectorTagFilter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type ConnectorTagFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (ConnectorTagFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConnectorTagFilter)(nil)).Elem()
+}
+
+func (o ConnectorTagFilterArrayOutput) ToConnectorTagFilterArrayOutput() ConnectorTagFilterArrayOutput {
+	return o
+}
+
+func (o ConnectorTagFilterArrayOutput) ToConnectorTagFilterArrayOutputWithContext(ctx context.Context) ConnectorTagFilterArrayOutput {
+	return o
+}
+
+func (o ConnectorTagFilterArrayOutput) Index(i pulumi.IntInput) ConnectorTagFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ConnectorTagFilter {
+		return vs[0].([]ConnectorTagFilter)[vs[1].(int)]
+	}).(ConnectorTagFilterOutput)
+}
+
+// Which Azure telemetry the connector collects, and the Azure infrastructure that carries it.
+type ConnectorTelemetryManifest struct {
+	Infrastructure *ConnectorTelemetryManifestInfrastructure `pulumi:"infrastructure"`
+	Source         ConnectorTelemetryManifestSource          `pulumi:"source"`
+}
+
+// ConnectorTelemetryManifestInput is an input type that accepts ConnectorTelemetryManifestArgs and ConnectorTelemetryManifestOutput values.
+// You can construct a concrete instance of `ConnectorTelemetryManifestInput` via:
+//
+//	ConnectorTelemetryManifestArgs{...}
+type ConnectorTelemetryManifestInput interface {
+	pulumi.Input
+
+	ToConnectorTelemetryManifestOutput() ConnectorTelemetryManifestOutput
+	ToConnectorTelemetryManifestOutputWithContext(context.Context) ConnectorTelemetryManifestOutput
+}
+
+// Which Azure telemetry the connector collects, and the Azure infrastructure that carries it.
+type ConnectorTelemetryManifestArgs struct {
+	Infrastructure ConnectorTelemetryManifestInfrastructurePtrInput `pulumi:"infrastructure"`
+	Source         ConnectorTelemetryManifestSourceInput            `pulumi:"source"`
+}
+
+func (ConnectorTelemetryManifestArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorTelemetryManifest)(nil)).Elem()
+}
+
+func (i ConnectorTelemetryManifestArgs) ToConnectorTelemetryManifestOutput() ConnectorTelemetryManifestOutput {
+	return i.ToConnectorTelemetryManifestOutputWithContext(context.Background())
+}
+
+func (i ConnectorTelemetryManifestArgs) ToConnectorTelemetryManifestOutputWithContext(ctx context.Context) ConnectorTelemetryManifestOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorTelemetryManifestOutput)
+}
+
+func (i ConnectorTelemetryManifestArgs) ToConnectorTelemetryManifestPtrOutput() ConnectorTelemetryManifestPtrOutput {
+	return i.ToConnectorTelemetryManifestPtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorTelemetryManifestArgs) ToConnectorTelemetryManifestPtrOutputWithContext(ctx context.Context) ConnectorTelemetryManifestPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorTelemetryManifestOutput).ToConnectorTelemetryManifestPtrOutputWithContext(ctx)
+}
+
+// ConnectorTelemetryManifestPtrInput is an input type that accepts ConnectorTelemetryManifestArgs, ConnectorTelemetryManifestPtr and ConnectorTelemetryManifestPtrOutput values.
+// You can construct a concrete instance of `ConnectorTelemetryManifestPtrInput` via:
+//
+//	        ConnectorTelemetryManifestArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorTelemetryManifestPtrInput interface {
+	pulumi.Input
+
+	ToConnectorTelemetryManifestPtrOutput() ConnectorTelemetryManifestPtrOutput
+	ToConnectorTelemetryManifestPtrOutputWithContext(context.Context) ConnectorTelemetryManifestPtrOutput
+}
+
+type connectorTelemetryManifestPtrType ConnectorTelemetryManifestArgs
+
+func ConnectorTelemetryManifestPtr(v *ConnectorTelemetryManifestArgs) ConnectorTelemetryManifestPtrInput {
+	return (*connectorTelemetryManifestPtrType)(v)
+}
+
+func (*connectorTelemetryManifestPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorTelemetryManifest)(nil)).Elem()
+}
+
+func (i *connectorTelemetryManifestPtrType) ToConnectorTelemetryManifestPtrOutput() ConnectorTelemetryManifestPtrOutput {
+	return i.ToConnectorTelemetryManifestPtrOutputWithContext(context.Background())
+}
+
+func (i *connectorTelemetryManifestPtrType) ToConnectorTelemetryManifestPtrOutputWithContext(ctx context.Context) ConnectorTelemetryManifestPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorTelemetryManifestPtrOutput)
+}
+
+// Which Azure telemetry the connector collects, and the Azure infrastructure that carries it.
+type ConnectorTelemetryManifestOutput struct{ *pulumi.OutputState }
+
+func (ConnectorTelemetryManifestOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorTelemetryManifest)(nil)).Elem()
+}
+
+func (o ConnectorTelemetryManifestOutput) ToConnectorTelemetryManifestOutput() ConnectorTelemetryManifestOutput {
+	return o
+}
+
+func (o ConnectorTelemetryManifestOutput) ToConnectorTelemetryManifestOutputWithContext(ctx context.Context) ConnectorTelemetryManifestOutput {
+	return o
+}
+
+func (o ConnectorTelemetryManifestOutput) ToConnectorTelemetryManifestPtrOutput() ConnectorTelemetryManifestPtrOutput {
+	return o.ToConnectorTelemetryManifestPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorTelemetryManifestOutput) ToConnectorTelemetryManifestPtrOutputWithContext(ctx context.Context) ConnectorTelemetryManifestPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorTelemetryManifest) *ConnectorTelemetryManifest {
+		return &v
+	}).(ConnectorTelemetryManifestPtrOutput)
+}
+
+func (o ConnectorTelemetryManifestOutput) Infrastructure() ConnectorTelemetryManifestInfrastructurePtrOutput {
+	return o.ApplyT(func(v ConnectorTelemetryManifest) *ConnectorTelemetryManifestInfrastructure { return v.Infrastructure }).(ConnectorTelemetryManifestInfrastructurePtrOutput)
+}
+
+func (o ConnectorTelemetryManifestOutput) Source() ConnectorTelemetryManifestSourceOutput {
+	return o.ApplyT(func(v ConnectorTelemetryManifest) ConnectorTelemetryManifestSource { return v.Source }).(ConnectorTelemetryManifestSourceOutput)
+}
+
+type ConnectorTelemetryManifestPtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorTelemetryManifestPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorTelemetryManifest)(nil)).Elem()
+}
+
+func (o ConnectorTelemetryManifestPtrOutput) ToConnectorTelemetryManifestPtrOutput() ConnectorTelemetryManifestPtrOutput {
+	return o
+}
+
+func (o ConnectorTelemetryManifestPtrOutput) ToConnectorTelemetryManifestPtrOutputWithContext(ctx context.Context) ConnectorTelemetryManifestPtrOutput {
+	return o
+}
+
+func (o ConnectorTelemetryManifestPtrOutput) Elem() ConnectorTelemetryManifestOutput {
+	return o.ApplyT(func(v *ConnectorTelemetryManifest) ConnectorTelemetryManifest {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorTelemetryManifest
+		return ret
+	}).(ConnectorTelemetryManifestOutput)
+}
+
+func (o ConnectorTelemetryManifestPtrOutput) Infrastructure() ConnectorTelemetryManifestInfrastructurePtrOutput {
+	return o.ApplyT(func(v *ConnectorTelemetryManifest) *ConnectorTelemetryManifestInfrastructure {
+		if v == nil {
+			return nil
+		}
+		return v.Infrastructure
+	}).(ConnectorTelemetryManifestInfrastructurePtrOutput)
+}
+
+func (o ConnectorTelemetryManifestPtrOutput) Source() ConnectorTelemetryManifestSourcePtrOutput {
+	return o.ApplyT(func(v *ConnectorTelemetryManifest) *ConnectorTelemetryManifestSource {
+		if v == nil {
+			return nil
+		}
+		return &v.Source
+	}).(ConnectorTelemetryManifestSourcePtrOutput)
+}
+
+// The Azure infrastructure for the telemetry.
+type ConnectorTelemetryManifestInfrastructure struct {
+	Azure *ConnectorAzureInfrastructure `pulumi:"azure"`
+}
+
+// ConnectorTelemetryManifestInfrastructureInput is an input type that accepts ConnectorTelemetryManifestInfrastructureArgs and ConnectorTelemetryManifestInfrastructureOutput values.
+// You can construct a concrete instance of `ConnectorTelemetryManifestInfrastructureInput` via:
+//
+//	ConnectorTelemetryManifestInfrastructureArgs{...}
+type ConnectorTelemetryManifestInfrastructureInput interface {
+	pulumi.Input
+
+	ToConnectorTelemetryManifestInfrastructureOutput() ConnectorTelemetryManifestInfrastructureOutput
+	ToConnectorTelemetryManifestInfrastructureOutputWithContext(context.Context) ConnectorTelemetryManifestInfrastructureOutput
+}
+
+// The Azure infrastructure for the telemetry.
+type ConnectorTelemetryManifestInfrastructureArgs struct {
+	Azure ConnectorAzureInfrastructurePtrInput `pulumi:"azure"`
+}
+
+func (ConnectorTelemetryManifestInfrastructureArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorTelemetryManifestInfrastructure)(nil)).Elem()
+}
+
+func (i ConnectorTelemetryManifestInfrastructureArgs) ToConnectorTelemetryManifestInfrastructureOutput() ConnectorTelemetryManifestInfrastructureOutput {
+	return i.ToConnectorTelemetryManifestInfrastructureOutputWithContext(context.Background())
+}
+
+func (i ConnectorTelemetryManifestInfrastructureArgs) ToConnectorTelemetryManifestInfrastructureOutputWithContext(ctx context.Context) ConnectorTelemetryManifestInfrastructureOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorTelemetryManifestInfrastructureOutput)
+}
+
+func (i ConnectorTelemetryManifestInfrastructureArgs) ToConnectorTelemetryManifestInfrastructurePtrOutput() ConnectorTelemetryManifestInfrastructurePtrOutput {
+	return i.ToConnectorTelemetryManifestInfrastructurePtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorTelemetryManifestInfrastructureArgs) ToConnectorTelemetryManifestInfrastructurePtrOutputWithContext(ctx context.Context) ConnectorTelemetryManifestInfrastructurePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorTelemetryManifestInfrastructureOutput).ToConnectorTelemetryManifestInfrastructurePtrOutputWithContext(ctx)
+}
+
+// ConnectorTelemetryManifestInfrastructurePtrInput is an input type that accepts ConnectorTelemetryManifestInfrastructureArgs, ConnectorTelemetryManifestInfrastructurePtr and ConnectorTelemetryManifestInfrastructurePtrOutput values.
+// You can construct a concrete instance of `ConnectorTelemetryManifestInfrastructurePtrInput` via:
+//
+//	        ConnectorTelemetryManifestInfrastructureArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorTelemetryManifestInfrastructurePtrInput interface {
+	pulumi.Input
+
+	ToConnectorTelemetryManifestInfrastructurePtrOutput() ConnectorTelemetryManifestInfrastructurePtrOutput
+	ToConnectorTelemetryManifestInfrastructurePtrOutputWithContext(context.Context) ConnectorTelemetryManifestInfrastructurePtrOutput
+}
+
+type connectorTelemetryManifestInfrastructurePtrType ConnectorTelemetryManifestInfrastructureArgs
+
+func ConnectorTelemetryManifestInfrastructurePtr(v *ConnectorTelemetryManifestInfrastructureArgs) ConnectorTelemetryManifestInfrastructurePtrInput {
+	return (*connectorTelemetryManifestInfrastructurePtrType)(v)
+}
+
+func (*connectorTelemetryManifestInfrastructurePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorTelemetryManifestInfrastructure)(nil)).Elem()
+}
+
+func (i *connectorTelemetryManifestInfrastructurePtrType) ToConnectorTelemetryManifestInfrastructurePtrOutput() ConnectorTelemetryManifestInfrastructurePtrOutput {
+	return i.ToConnectorTelemetryManifestInfrastructurePtrOutputWithContext(context.Background())
+}
+
+func (i *connectorTelemetryManifestInfrastructurePtrType) ToConnectorTelemetryManifestInfrastructurePtrOutputWithContext(ctx context.Context) ConnectorTelemetryManifestInfrastructurePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorTelemetryManifestInfrastructurePtrOutput)
+}
+
+// The Azure infrastructure for the telemetry.
+type ConnectorTelemetryManifestInfrastructureOutput struct{ *pulumi.OutputState }
+
+func (ConnectorTelemetryManifestInfrastructureOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorTelemetryManifestInfrastructure)(nil)).Elem()
+}
+
+func (o ConnectorTelemetryManifestInfrastructureOutput) ToConnectorTelemetryManifestInfrastructureOutput() ConnectorTelemetryManifestInfrastructureOutput {
+	return o
+}
+
+func (o ConnectorTelemetryManifestInfrastructureOutput) ToConnectorTelemetryManifestInfrastructureOutputWithContext(ctx context.Context) ConnectorTelemetryManifestInfrastructureOutput {
+	return o
+}
+
+func (o ConnectorTelemetryManifestInfrastructureOutput) ToConnectorTelemetryManifestInfrastructurePtrOutput() ConnectorTelemetryManifestInfrastructurePtrOutput {
+	return o.ToConnectorTelemetryManifestInfrastructurePtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorTelemetryManifestInfrastructureOutput) ToConnectorTelemetryManifestInfrastructurePtrOutputWithContext(ctx context.Context) ConnectorTelemetryManifestInfrastructurePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorTelemetryManifestInfrastructure) *ConnectorTelemetryManifestInfrastructure {
+		return &v
+	}).(ConnectorTelemetryManifestInfrastructurePtrOutput)
+}
+
+func (o ConnectorTelemetryManifestInfrastructureOutput) Azure() ConnectorAzureInfrastructurePtrOutput {
+	return o.ApplyT(func(v ConnectorTelemetryManifestInfrastructure) *ConnectorAzureInfrastructure { return v.Azure }).(ConnectorAzureInfrastructurePtrOutput)
+}
+
+type ConnectorTelemetryManifestInfrastructurePtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorTelemetryManifestInfrastructurePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorTelemetryManifestInfrastructure)(nil)).Elem()
+}
+
+func (o ConnectorTelemetryManifestInfrastructurePtrOutput) ToConnectorTelemetryManifestInfrastructurePtrOutput() ConnectorTelemetryManifestInfrastructurePtrOutput {
+	return o
+}
+
+func (o ConnectorTelemetryManifestInfrastructurePtrOutput) ToConnectorTelemetryManifestInfrastructurePtrOutputWithContext(ctx context.Context) ConnectorTelemetryManifestInfrastructurePtrOutput {
+	return o
+}
+
+func (o ConnectorTelemetryManifestInfrastructurePtrOutput) Elem() ConnectorTelemetryManifestInfrastructureOutput {
+	return o.ApplyT(func(v *ConnectorTelemetryManifestInfrastructure) ConnectorTelemetryManifestInfrastructure {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorTelemetryManifestInfrastructure
+		return ret
+	}).(ConnectorTelemetryManifestInfrastructureOutput)
+}
+
+func (o ConnectorTelemetryManifestInfrastructurePtrOutput) Azure() ConnectorAzureInfrastructurePtrOutput {
+	return o.ApplyT(func(v *ConnectorTelemetryManifestInfrastructure) *ConnectorAzureInfrastructure {
+		if v == nil {
+			return nil
+		}
+		return v.Azure
+	}).(ConnectorAzureInfrastructurePtrOutput)
+}
+
+// The telemetry sources.
+type ConnectorTelemetryManifestSource struct {
+	// The Azure telemetry types to collect and the scope to collect them from.
+	Azure []ConnectorAzureScopeItem `pulumi:"azure"`
+}
+
+// ConnectorTelemetryManifestSourceInput is an input type that accepts ConnectorTelemetryManifestSourceArgs and ConnectorTelemetryManifestSourceOutput values.
+// You can construct a concrete instance of `ConnectorTelemetryManifestSourceInput` via:
+//
+//	ConnectorTelemetryManifestSourceArgs{...}
+type ConnectorTelemetryManifestSourceInput interface {
+	pulumi.Input
+
+	ToConnectorTelemetryManifestSourceOutput() ConnectorTelemetryManifestSourceOutput
+	ToConnectorTelemetryManifestSourceOutputWithContext(context.Context) ConnectorTelemetryManifestSourceOutput
+}
+
+// The telemetry sources.
+type ConnectorTelemetryManifestSourceArgs struct {
+	// The Azure telemetry types to collect and the scope to collect them from.
+	Azure ConnectorAzureScopeItemArrayInput `pulumi:"azure"`
+}
+
+func (ConnectorTelemetryManifestSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorTelemetryManifestSource)(nil)).Elem()
+}
+
+func (i ConnectorTelemetryManifestSourceArgs) ToConnectorTelemetryManifestSourceOutput() ConnectorTelemetryManifestSourceOutput {
+	return i.ToConnectorTelemetryManifestSourceOutputWithContext(context.Background())
+}
+
+func (i ConnectorTelemetryManifestSourceArgs) ToConnectorTelemetryManifestSourceOutputWithContext(ctx context.Context) ConnectorTelemetryManifestSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorTelemetryManifestSourceOutput)
+}
+
+func (i ConnectorTelemetryManifestSourceArgs) ToConnectorTelemetryManifestSourcePtrOutput() ConnectorTelemetryManifestSourcePtrOutput {
+	return i.ToConnectorTelemetryManifestSourcePtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorTelemetryManifestSourceArgs) ToConnectorTelemetryManifestSourcePtrOutputWithContext(ctx context.Context) ConnectorTelemetryManifestSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorTelemetryManifestSourceOutput).ToConnectorTelemetryManifestSourcePtrOutputWithContext(ctx)
+}
+
+// ConnectorTelemetryManifestSourcePtrInput is an input type that accepts ConnectorTelemetryManifestSourceArgs, ConnectorTelemetryManifestSourcePtr and ConnectorTelemetryManifestSourcePtrOutput values.
+// You can construct a concrete instance of `ConnectorTelemetryManifestSourcePtrInput` via:
+//
+//	        ConnectorTelemetryManifestSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorTelemetryManifestSourcePtrInput interface {
+	pulumi.Input
+
+	ToConnectorTelemetryManifestSourcePtrOutput() ConnectorTelemetryManifestSourcePtrOutput
+	ToConnectorTelemetryManifestSourcePtrOutputWithContext(context.Context) ConnectorTelemetryManifestSourcePtrOutput
+}
+
+type connectorTelemetryManifestSourcePtrType ConnectorTelemetryManifestSourceArgs
+
+func ConnectorTelemetryManifestSourcePtr(v *ConnectorTelemetryManifestSourceArgs) ConnectorTelemetryManifestSourcePtrInput {
+	return (*connectorTelemetryManifestSourcePtrType)(v)
+}
+
+func (*connectorTelemetryManifestSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorTelemetryManifestSource)(nil)).Elem()
+}
+
+func (i *connectorTelemetryManifestSourcePtrType) ToConnectorTelemetryManifestSourcePtrOutput() ConnectorTelemetryManifestSourcePtrOutput {
+	return i.ToConnectorTelemetryManifestSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *connectorTelemetryManifestSourcePtrType) ToConnectorTelemetryManifestSourcePtrOutputWithContext(ctx context.Context) ConnectorTelemetryManifestSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorTelemetryManifestSourcePtrOutput)
+}
+
+// The telemetry sources.
+type ConnectorTelemetryManifestSourceOutput struct{ *pulumi.OutputState }
+
+func (ConnectorTelemetryManifestSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorTelemetryManifestSource)(nil)).Elem()
+}
+
+func (o ConnectorTelemetryManifestSourceOutput) ToConnectorTelemetryManifestSourceOutput() ConnectorTelemetryManifestSourceOutput {
+	return o
+}
+
+func (o ConnectorTelemetryManifestSourceOutput) ToConnectorTelemetryManifestSourceOutputWithContext(ctx context.Context) ConnectorTelemetryManifestSourceOutput {
+	return o
+}
+
+func (o ConnectorTelemetryManifestSourceOutput) ToConnectorTelemetryManifestSourcePtrOutput() ConnectorTelemetryManifestSourcePtrOutput {
+	return o.ToConnectorTelemetryManifestSourcePtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorTelemetryManifestSourceOutput) ToConnectorTelemetryManifestSourcePtrOutputWithContext(ctx context.Context) ConnectorTelemetryManifestSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorTelemetryManifestSource) *ConnectorTelemetryManifestSource {
+		return &v
+	}).(ConnectorTelemetryManifestSourcePtrOutput)
+}
+
+// The Azure telemetry types to collect and the scope to collect them from.
+func (o ConnectorTelemetryManifestSourceOutput) Azure() ConnectorAzureScopeItemArrayOutput {
+	return o.ApplyT(func(v ConnectorTelemetryManifestSource) []ConnectorAzureScopeItem { return v.Azure }).(ConnectorAzureScopeItemArrayOutput)
+}
+
+type ConnectorTelemetryManifestSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorTelemetryManifestSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorTelemetryManifestSource)(nil)).Elem()
+}
+
+func (o ConnectorTelemetryManifestSourcePtrOutput) ToConnectorTelemetryManifestSourcePtrOutput() ConnectorTelemetryManifestSourcePtrOutput {
+	return o
+}
+
+func (o ConnectorTelemetryManifestSourcePtrOutput) ToConnectorTelemetryManifestSourcePtrOutputWithContext(ctx context.Context) ConnectorTelemetryManifestSourcePtrOutput {
+	return o
+}
+
+func (o ConnectorTelemetryManifestSourcePtrOutput) Elem() ConnectorTelemetryManifestSourceOutput {
+	return o.ApplyT(func(v *ConnectorTelemetryManifestSource) ConnectorTelemetryManifestSource {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorTelemetryManifestSource
+		return ret
+	}).(ConnectorTelemetryManifestSourceOutput)
+}
+
+// The Azure telemetry types to collect and the scope to collect them from.
+func (o ConnectorTelemetryManifestSourcePtrOutput) Azure() ConnectorAzureScopeItemArrayOutput {
+	return o.ApplyT(func(v *ConnectorTelemetryManifestSource) []ConnectorAzureScopeItem {
+		if v == nil {
+			return nil
+		}
+		return v.Azure
+	}).(ConnectorAzureScopeItemArrayOutput)
+}
+
 // A key-value pair to associate with a resource.
 type DatasetIntegrationTag struct {
 	// The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
@@ -418,8 +2472,10 @@ func (o OrganizationCentralizationRuleCentralizationRuleSourcePtrOutput) SourceM
 
 type OrganizationCentralizationRuleDestinationLogsConfiguration struct {
 	// Configuration defining the backup region and an optional KMS key for the backup destination.
-	BackupConfiguration       *OrganizationCentralizationRuleLogsBackupConfiguration   `pulumi:"backupConfiguration"`
-	LogGroupNameConfiguration *OrganizationCentralizationRuleLogGroupNameConfiguration `pulumi:"logGroupNameConfiguration"`
+	BackupConfiguration *OrganizationCentralizationRuleLogsBackupConfiguration `pulumi:"backupConfiguration"`
+	// Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+	LogGroupDeletionProtection *OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection `pulumi:"logGroupDeletionProtection"`
+	LogGroupNameConfiguration  *OrganizationCentralizationRuleLogGroupNameConfiguration                              `pulumi:"logGroupNameConfiguration"`
 	// The encryption configuration for centralization destination log groups.
 	LogsEncryptionConfiguration *OrganizationCentralizationRuleLogsEncryptionConfiguration `pulumi:"logsEncryptionConfiguration"`
 	TagPropagationConfiguration *OrganizationCentralizationRuleTagPropagationConfiguration `pulumi:"tagPropagationConfiguration"`
@@ -438,8 +2494,10 @@ type OrganizationCentralizationRuleDestinationLogsConfigurationInput interface {
 
 type OrganizationCentralizationRuleDestinationLogsConfigurationArgs struct {
 	// Configuration defining the backup region and an optional KMS key for the backup destination.
-	BackupConfiguration       OrganizationCentralizationRuleLogsBackupConfigurationPtrInput   `pulumi:"backupConfiguration"`
-	LogGroupNameConfiguration OrganizationCentralizationRuleLogGroupNameConfigurationPtrInput `pulumi:"logGroupNameConfiguration"`
+	BackupConfiguration OrganizationCentralizationRuleLogsBackupConfigurationPtrInput `pulumi:"backupConfiguration"`
+	// Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+	LogGroupDeletionProtection OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrInput `pulumi:"logGroupDeletionProtection"`
+	LogGroupNameConfiguration  OrganizationCentralizationRuleLogGroupNameConfigurationPtrInput                              `pulumi:"logGroupNameConfiguration"`
 	// The encryption configuration for centralization destination log groups.
 	LogsEncryptionConfiguration OrganizationCentralizationRuleLogsEncryptionConfigurationPtrInput `pulumi:"logsEncryptionConfiguration"`
 	TagPropagationConfiguration OrganizationCentralizationRuleTagPropagationConfigurationPtrInput `pulumi:"tagPropagationConfiguration"`
@@ -529,6 +2587,13 @@ func (o OrganizationCentralizationRuleDestinationLogsConfigurationOutput) Backup
 	}).(OrganizationCentralizationRuleLogsBackupConfigurationPtrOutput)
 }
 
+// Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationOutput) LogGroupDeletionProtection() OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput {
+	return o.ApplyT(func(v OrganizationCentralizationRuleDestinationLogsConfiguration) *OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection {
+		return v.LogGroupDeletionProtection
+	}).(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput)
+}
+
 func (o OrganizationCentralizationRuleDestinationLogsConfigurationOutput) LogGroupNameConfiguration() OrganizationCentralizationRuleLogGroupNameConfigurationPtrOutput {
 	return o.ApplyT(func(v OrganizationCentralizationRuleDestinationLogsConfiguration) *OrganizationCentralizationRuleLogGroupNameConfiguration {
 		return v.LogGroupNameConfiguration
@@ -580,6 +2645,16 @@ func (o OrganizationCentralizationRuleDestinationLogsConfigurationPtrOutput) Bac
 		}
 		return v.BackupConfiguration
 	}).(OrganizationCentralizationRuleLogsBackupConfigurationPtrOutput)
+}
+
+// Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationPtrOutput) LogGroupDeletionProtection() OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput {
+	return o.ApplyT(func(v *OrganizationCentralizationRuleDestinationLogsConfiguration) *OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection {
+		if v == nil {
+			return nil
+		}
+		return v.LogGroupDeletionProtection
+	}).(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput)
 }
 
 func (o OrganizationCentralizationRuleDestinationLogsConfigurationPtrOutput) LogGroupNameConfiguration() OrganizationCentralizationRuleLogGroupNameConfigurationPtrOutput {
@@ -7905,6 +9980,36 @@ func (o TelemetryRuleWafLoggingParametersPtrOutput) RedactedFields() TelemetryRu
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureConnectorConfigurationInput)(nil)).Elem(), ConnectorAzureConnectorConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureConnectorConfigurationPtrInput)(nil)).Elem(), ConnectorAzureConnectorConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureEventHubConfigurationInput)(nil)).Elem(), ConnectorAzureEventHubConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureEventHubConfigurationArrayInput)(nil)).Elem(), ConnectorAzureEventHubConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureFlowLogStorageAccountScopeInput)(nil)).Elem(), ConnectorAzureFlowLogStorageAccountScopeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureFlowLogStorageAccountScopeArrayInput)(nil)).Elem(), ConnectorAzureFlowLogStorageAccountScopeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureFlowLogsInfrastructureInput)(nil)).Elem(), ConnectorAzureFlowLogsInfrastructureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureFlowLogsInfrastructurePtrInput)(nil)).Elem(), ConnectorAzureFlowLogsInfrastructureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesInput)(nil)).Elem(), ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrInput)(nil)).Elem(), ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesInput)(nil)).Elem(), ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrInput)(nil)).Elem(), ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureInfrastructureInput)(nil)).Elem(), ConnectorAzureInfrastructureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureInfrastructurePtrInput)(nil)).Elem(), ConnectorAzureInfrastructureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureResourceIdScopeInput)(nil)).Elem(), ConnectorAzureResourceIdScopeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureResourceIdScopeArrayInput)(nil)).Elem(), ConnectorAzureResourceIdScopeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureScopeInput)(nil)).Elem(), ConnectorAzureScopeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureScopeItemInput)(nil)).Elem(), ConnectorAzureScopeItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureScopeItemArrayInput)(nil)).Elem(), ConnectorAzureScopeItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureSubscriptionScopeInput)(nil)).Elem(), ConnectorAzureSubscriptionScopeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureSubscriptionScopePtrInput)(nil)).Elem(), ConnectorAzureSubscriptionScopeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorConfigurationInput)(nil)).Elem(), ConnectorConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorTagFilterInput)(nil)).Elem(), ConnectorTagFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorTagFilterArrayInput)(nil)).Elem(), ConnectorTagFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorTelemetryManifestInput)(nil)).Elem(), ConnectorTelemetryManifestArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorTelemetryManifestPtrInput)(nil)).Elem(), ConnectorTelemetryManifestArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorTelemetryManifestInfrastructureInput)(nil)).Elem(), ConnectorTelemetryManifestInfrastructureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorTelemetryManifestInfrastructurePtrInput)(nil)).Elem(), ConnectorTelemetryManifestInfrastructureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorTelemetryManifestSourceInput)(nil)).Elem(), ConnectorTelemetryManifestSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorTelemetryManifestSourcePtrInput)(nil)).Elem(), ConnectorTelemetryManifestSourceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleCentralizationRuleInput)(nil)).Elem(), OrganizationCentralizationRuleCentralizationRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleCentralizationRuleDestinationInput)(nil)).Elem(), OrganizationCentralizationRuleCentralizationRuleDestinationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleCentralizationRuleSourceInput)(nil)).Elem(), OrganizationCentralizationRuleCentralizationRuleSourceArgs{})
@@ -7996,6 +10101,36 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryRuleVpcFlowLogParametersPtrInput)(nil)).Elem(), TelemetryRuleVpcFlowLogParametersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryRuleWafLoggingParametersInput)(nil)).Elem(), TelemetryRuleWafLoggingParametersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryRuleWafLoggingParametersPtrInput)(nil)).Elem(), TelemetryRuleWafLoggingParametersArgs{})
+	pulumi.RegisterOutputType(ConnectorAzureConnectorConfigurationOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureConnectorConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureEventHubConfigurationOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureEventHubConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureFlowLogStorageAccountScopeOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureFlowLogStorageAccountScopeArrayOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureFlowLogsInfrastructureOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureFlowLogsInfrastructurePtrOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureInfrastructureOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureInfrastructurePtrOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureResourceIdScopeOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureResourceIdScopeArrayOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureScopeOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureScopeItemOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureScopeItemArrayOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureSubscriptionScopeOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureSubscriptionScopePtrOutput{})
+	pulumi.RegisterOutputType(ConnectorConfigurationOutput{})
+	pulumi.RegisterOutputType(ConnectorTagFilterOutput{})
+	pulumi.RegisterOutputType(ConnectorTagFilterArrayOutput{})
+	pulumi.RegisterOutputType(ConnectorTelemetryManifestOutput{})
+	pulumi.RegisterOutputType(ConnectorTelemetryManifestPtrOutput{})
+	pulumi.RegisterOutputType(ConnectorTelemetryManifestInfrastructureOutput{})
+	pulumi.RegisterOutputType(ConnectorTelemetryManifestInfrastructurePtrOutput{})
+	pulumi.RegisterOutputType(ConnectorTelemetryManifestSourceOutput{})
+	pulumi.RegisterOutputType(ConnectorTelemetryManifestSourcePtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleCentralizationRuleOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleCentralizationRulePtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleCentralizationRuleDestinationOutput{})

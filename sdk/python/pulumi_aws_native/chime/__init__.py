@@ -9,7 +9,9 @@ import typing
 from ._enums import *
 from .get_media_insights_pipeline_configuration import *
 from .get_media_pipeline_kinesis_video_stream_pool import *
+from .get_sip_media_application import *
 from .media_insights_pipeline_configuration import *
 from .media_pipeline_kinesis_video_stream_pool import *
+from .sip_media_application import *
 from ._inputs import *
 from . import outputs

@@ -12,6 +12,9 @@ namespace Pulumi.AwsNative.Deadline.Inputs
 
     public sealed class QueueJobAttachmentSettingsArgs : global::Pulumi.ResourceArgs
     {
+        [Input("multiRegionSettings")]
+        public Input<Inputs.QueueMultiRegionJobAttachmentSettingsArgs>? MultiRegionSettings { get; set; }
+
         /// <summary>
         /// The root prefix.
         /// </summary>

@@ -26,10 +26,16 @@ __all__ = [
 
 @pulumi.output_type
 class GetProfileResult:
-    def __init__(__self__, accept_role_session_name=None, attribute_mappings=None, duration_seconds=None, enabled=None, managed_policy_arns=None, name=None, profile_arn=None, profile_id=None, role_arns=None, session_policy=None, tags=None):
+    def __init__(__self__, accept_role_session_name=None, alias_arn=None, alias_name=None, attribute_mappings=None, duration_seconds=None, enabled=None, managed_policy_arns=None, name=None, profile_arn=None, profile_id=None, role_arns=None, session_policy=None, tags=None):
         if accept_role_session_name and not isinstance(accept_role_session_name, bool):
             raise TypeError("Expected argument 'accept_role_session_name' to be a bool")
         pulumi.set(__self__, "accept_role_session_name", accept_role_session_name)
+        if alias_arn and not isinstance(alias_arn, str):
+            raise TypeError("Expected argument 'alias_arn' to be a str")
+        pulumi.set(__self__, "alias_arn", alias_arn)
+        if alias_name and not isinstance(alias_name, str):
+            raise TypeError("Expected argument 'alias_name' to be a str")
+        pulumi.set(__self__, "alias_name", alias_name)
         if attribute_mappings and not isinstance(attribute_mappings, list):
             raise TypeError("Expected argument 'attribute_mappings' to be a list")
         pulumi.set(__self__, "attribute_mappings", attribute_mappings)
@@ -68,6 +74,19 @@ class GetProfileResult:
         Used to determine if a custom role session name will be accepted in a temporary credential request.
         """
         return pulumi.get(self, "accept_role_session_name")
+
+    @_builtins.property
+    @pulumi.getter(name="aliasArn")
+    def alias_arn(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "alias_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="aliasName")
+    def alias_name(self) -> Optional[_builtins.str]:
+        """
+        The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        """
+        return pulumi.get(self, "alias_name")
 
     @_builtins.property
     @pulumi.getter(name="attributeMappings")
@@ -157,6 +176,8 @@ class AwaitableGetProfileResult(GetProfileResult):
             yield self
         return GetProfileResult(
             accept_role_session_name=self.accept_role_session_name,
+            alias_arn=self.alias_arn,
+            alias_name=self.alias_name,
             attribute_mappings=self.attribute_mappings,
             duration_seconds=self.duration_seconds,
             enabled=self.enabled,
@@ -183,6 +204,8 @@ def get_profile(profile_id: Optional[_builtins.str] = None,
 
     return AwaitableGetProfileResult(
         accept_role_session_name=pulumi.get(__ret__, 'accept_role_session_name'),
+        alias_arn=pulumi.get(__ret__, 'alias_arn'),
+        alias_name=pulumi.get(__ret__, 'alias_name'),
         attribute_mappings=pulumi.get(__ret__, 'attribute_mappings'),
         duration_seconds=pulumi.get(__ret__, 'duration_seconds'),
         enabled=pulumi.get(__ret__, 'enabled'),
@@ -206,6 +229,8 @@ def get_profile_output(profile_id: pulumi.Input[Optional[_builtins.str]] = None,
     __ret__ = pulumi.runtime.invoke_output('aws-native:rolesanywhere:getProfile', __args__, opts=opts, typ=GetProfileResult)
     return __ret__.apply(lambda __response__: GetProfileResult(
         accept_role_session_name=pulumi.get(__response__, 'accept_role_session_name'),
+        alias_arn=pulumi.get(__response__, 'alias_arn'),
+        alias_name=pulumi.get(__response__, 'alias_name'),
         attribute_mappings=pulumi.get(__response__, 'attribute_mappings'),
         duration_seconds=pulumi.get(__response__, 'duration_seconds'),
         enabled=pulumi.get(__response__, 'enabled'),

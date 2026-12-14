@@ -385,7 +385,7 @@
     "taggable" : true,
     "tagOnCreate" : true,
     "tagUpdatable" : true,
-    "cloudFormationSystemTags" : false,
+    "cloudFormationSystemTags" : true,
     "tagProperty" : "/properties/Tags",
     "permissions" : [ "grafana:TagResource", "grafana:UntagResource", "grafana:ListTagsForResource" ]
   },

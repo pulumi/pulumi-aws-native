@@ -267,6 +267,10 @@ export class CertificateAuthority extends pulumi.CustomResource {
      */
     declare public readonly revocationConfiguration: pulumi.Output<outputs.acmpca.CertificateAuthorityRevocationConfiguration | undefined>;
     /**
+     * The service affiliation of a service-affiliated certificate authority (SACA).
+     */
+    declare public readonly serviceAffiliation: pulumi.Output<outputs.acmpca.CertificateAuthorityServiceAffiliation | undefined>;
+    /**
      * Algorithm your CA uses to sign certificate requests.
      */
     declare public readonly signingAlgorithm: pulumi.Output<string>;
@@ -283,7 +287,7 @@ export class CertificateAuthority extends pulumi.CustomResource {
      */
     declare public readonly type: pulumi.Output<string>;
     /**
-     * Usage mode of the ceritificate authority.
+     * Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
      */
     declare public readonly usageMode: pulumi.Output<string | undefined>;
 
@@ -314,6 +318,7 @@ export class CertificateAuthority extends pulumi.CustomResource {
             resourceInputs["keyAlgorithm"] = args?.keyAlgorithm;
             resourceInputs["keyStorageSecurityStandard"] = args?.keyStorageSecurityStandard;
             resourceInputs["revocationConfiguration"] = args?.revocationConfiguration;
+            resourceInputs["serviceAffiliation"] = args?.serviceAffiliation;
             resourceInputs["signingAlgorithm"] = args?.signingAlgorithm;
             resourceInputs["subject"] = args?.subject;
             resourceInputs["tags"] = args?.tags;
@@ -328,6 +333,7 @@ export class CertificateAuthority extends pulumi.CustomResource {
             resourceInputs["keyAlgorithm"] = undefined /*out*/;
             resourceInputs["keyStorageSecurityStandard"] = undefined /*out*/;
             resourceInputs["revocationConfiguration"] = undefined /*out*/;
+            resourceInputs["serviceAffiliation"] = undefined /*out*/;
             resourceInputs["signingAlgorithm"] = undefined /*out*/;
             resourceInputs["subject"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
@@ -335,7 +341,7 @@ export class CertificateAuthority extends pulumi.CustomResource {
             resourceInputs["usageMode"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["csrExtensions", "keyAlgorithm", "keyStorageSecurityStandard", "signingAlgorithm", "subject", "type", "usageMode"] };
+        const replaceOnChanges = { replaceOnChanges: ["csrExtensions", "keyAlgorithm", "keyStorageSecurityStandard", "serviceAffiliation", "signingAlgorithm", "subject", "type", "usageMode"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(CertificateAuthority.__pulumiType, name, resourceInputs, opts);
     }
@@ -362,6 +368,10 @@ export interface CertificateAuthorityArgs {
      */
     revocationConfiguration?: pulumi.Input<inputs.acmpca.CertificateAuthorityRevocationConfigurationArgs | undefined>;
     /**
+     * The service affiliation of a service-affiliated certificate authority (SACA).
+     */
+    serviceAffiliation?: pulumi.Input<inputs.acmpca.CertificateAuthorityServiceAffiliationArgs | undefined>;
+    /**
      * Algorithm your CA uses to sign certificate requests.
      */
     signingAlgorithm: pulumi.Input<string>;
@@ -378,7 +388,7 @@ export interface CertificateAuthorityArgs {
      */
     type: pulumi.Input<string>;
     /**
-     * Usage mode of the ceritificate authority.
+     * Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
      */
     usageMode?: pulumi.Input<string | undefined>;
 }

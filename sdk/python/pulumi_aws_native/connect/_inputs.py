@@ -6199,23 +6199,13 @@ class RuleFieldValueArgs:
 
 class RuleInAppNotificationRecipientTypeArgsDict(TypedDict):
     user_arns: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    """
-    The list of recipients by user arns.
-    """
     user_tags: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    The collection of recipients who are identified by user tags
-    """
 
 @pulumi.input_type
 class RuleInAppNotificationRecipientTypeArgs:
     def __init__(__self__, *,
                  user_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  user_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
-        """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_arns: The list of recipients by user arns.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] user_tags: The collection of recipients who are identified by user tags
-        """
         if user_arns is not None:
             pulumi.set(__self__, "user_arns", user_arns)
         if user_tags is not None:
@@ -6224,9 +6214,6 @@ class RuleInAppNotificationRecipientTypeArgs:
     @_builtins.property
     @pulumi.getter(name="userArns")
     def user_arns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        The list of recipients by user arns.
-        """
         return pulumi.get(self, "user_arns")
 
     @user_arns.setter
@@ -6236,9 +6223,6 @@ class RuleInAppNotificationRecipientTypeArgs:
     @_builtins.property
     @pulumi.getter(name="userTags")
     def user_tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        The collection of recipients who are identified by user tags
-        """
         return pulumi.get(self, "user_tags")
 
     @user_tags.setter
@@ -6247,6 +6231,9 @@ class RuleInAppNotificationRecipientTypeArgs:
 
 
 class RuleNotificationContentArgsDict(TypedDict):
+    """
+    A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
+    """
     de_de: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     en_us: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     es_es: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -6273,6 +6260,9 @@ class RuleNotificationContentArgs:
                  pt_br: pulumi.Input[Optional[_builtins.str]] = None,
                  zh_cn: pulumi.Input[Optional[_builtins.str]] = None,
                  zh_tw: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
+        """
         if de_de is not None:
             pulumi.set(__self__, "de_de", de_de)
         if en_us is not None:
@@ -6451,25 +6441,30 @@ class RuleNotificationRecipientTypeArgs:
 
 
 class RulePreEvaluationFilterArgsDict(TypedDict):
+    """
+    A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
+    """
     filter_key: pulumi.Input[_builtins.str]
     """
-    The key of the filter.
+    The key of the attribute to filter on. For tag filters, this is the tag key.
     """
     filter_type: pulumi.Input['RulePreEvaluationFilterFilterType']
     """
-    The type of the filter.
+    The type of filter to apply. Valid values: ``TAG``.
     """
     filter_value: pulumi.Input[_builtins.str]
     """
-    The value of the filter.
+    The value to match against. For tag filters, this is the tag value.
     """
     operator: pulumi.Input['RulePreEvaluationFilterOperator']
     """
-    The comparison operator for the filter.
+    The comparison operator for the filter condition. Valid values: ``EQUALS``.
     """
     resource_type: pulumi.Input['RulePreEvaluationFilterResourceType']
     """
-    The type of resource the filter applies to.
+    The type of resource to filter on. Valid values:
+      +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+      +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
     """
 
 @pulumi.input_type
@@ -6481,11 +6476,15 @@ class RulePreEvaluationFilterArgs:
                  operator: pulumi.Input['RulePreEvaluationFilterOperator'],
                  resource_type: pulumi.Input['RulePreEvaluationFilterResourceType']):
         """
-        :param pulumi.Input[_builtins.str] filter_key: The key of the filter.
-        :param pulumi.Input['RulePreEvaluationFilterFilterType'] filter_type: The type of the filter.
-        :param pulumi.Input[_builtins.str] filter_value: The value of the filter.
-        :param pulumi.Input['RulePreEvaluationFilterOperator'] operator: The comparison operator for the filter.
-        :param pulumi.Input['RulePreEvaluationFilterResourceType'] resource_type: The type of resource the filter applies to.
+        A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
+
+        :param pulumi.Input[_builtins.str] filter_key: The key of the attribute to filter on. For tag filters, this is the tag key.
+        :param pulumi.Input['RulePreEvaluationFilterFilterType'] filter_type: The type of filter to apply. Valid values: ``TAG``.
+        :param pulumi.Input[_builtins.str] filter_value: The value to match against. For tag filters, this is the tag value.
+        :param pulumi.Input['RulePreEvaluationFilterOperator'] operator: The comparison operator for the filter condition. Valid values: ``EQUALS``.
+        :param pulumi.Input['RulePreEvaluationFilterResourceType'] resource_type: The type of resource to filter on. Valid values:
+                 +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+                 +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
         """
         pulumi.set(__self__, "filter_key", filter_key)
         pulumi.set(__self__, "filter_type", filter_type)
@@ -6497,7 +6496,7 @@ class RulePreEvaluationFilterArgs:
     @pulumi.getter(name="filterKey")
     def filter_key(self) -> pulumi.Input[_builtins.str]:
         """
-        The key of the filter.
+        The key of the attribute to filter on. For tag filters, this is the tag key.
         """
         return pulumi.get(self, "filter_key")
 
@@ -6509,7 +6508,7 @@ class RulePreEvaluationFilterArgs:
     @pulumi.getter(name="filterType")
     def filter_type(self) -> pulumi.Input['RulePreEvaluationFilterFilterType']:
         """
-        The type of the filter.
+        The type of filter to apply. Valid values: ``TAG``.
         """
         return pulumi.get(self, "filter_type")
 
@@ -6521,7 +6520,7 @@ class RulePreEvaluationFilterArgs:
     @pulumi.getter(name="filterValue")
     def filter_value(self) -> pulumi.Input[_builtins.str]:
         """
-        The value of the filter.
+        The value to match against. For tag filters, this is the tag value.
         """
         return pulumi.get(self, "filter_value")
 
@@ -6533,7 +6532,7 @@ class RulePreEvaluationFilterArgs:
     @pulumi.getter
     def operator(self) -> pulumi.Input['RulePreEvaluationFilterOperator']:
         """
-        The comparison operator for the filter.
+        The comparison operator for the filter condition. Valid values: ``EQUALS``.
         """
         return pulumi.get(self, "operator")
 
@@ -6545,7 +6544,9 @@ class RulePreEvaluationFilterArgs:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Input['RulePreEvaluationFilterResourceType']:
         """
-        The type of resource the filter applies to.
+        The type of resource to filter on. Valid values:
+          +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+          +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
         """
         return pulumi.get(self, "resource_type")
 
@@ -6555,9 +6556,12 @@ class RulePreEvaluationFilterArgs:
 
 
 class RulePreEvaluationFiltersArgsDict(TypedDict):
+    """
+    The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+    """
     and_conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RulePreEvaluationFilterArgsDict']]]]]
     """
-    A list of filter conditions that are combined with AND logic.
+    A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
     """
 
 @pulumi.input_type
@@ -6565,7 +6569,9 @@ class RulePreEvaluationFiltersArgs:
     def __init__(__self__, *,
                  and_conditions: pulumi.Input[Optional[Sequence[pulumi.Input['RulePreEvaluationFilterArgs']]]] = None):
         """
-        :param pulumi.Input[Sequence[pulumi.Input['RulePreEvaluationFilterArgs']]] and_conditions: A list of filter conditions that are combined with AND logic.
+        The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+
+        :param pulumi.Input[Sequence[pulumi.Input['RulePreEvaluationFilterArgs']]] and_conditions: A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
         """
         if and_conditions is not None:
             pulumi.set(__self__, "and_conditions", and_conditions)
@@ -6574,7 +6580,7 @@ class RulePreEvaluationFiltersArgs:
     @pulumi.getter(name="andConditions")
     def and_conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RulePreEvaluationFilterArgs']]]]:
         """
-        A list of filter conditions that are combined with AND logic.
+        A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
         """
         return pulumi.get(self, "and_conditions")
 
@@ -6643,9 +6649,6 @@ class RuleSendInAppNotificationActionArgsDict(TypedDict):
     recipient: pulumi.Input['RuleInAppNotificationRecipientTypeArgsDict']
     exclusion: NotRequired[pulumi.Input[Optional['RuleInAppNotificationRecipientTypeArgsDict']]]
     priority: NotRequired[pulumi.Input[Optional['RuleSendInAppNotificationActionPriority']]]
-    """
-    The priority of the notification.
-    """
 
 @pulumi.input_type
 class RuleSendInAppNotificationActionArgs:
@@ -6654,9 +6657,6 @@ class RuleSendInAppNotificationActionArgs:
                  recipient: pulumi.Input['RuleInAppNotificationRecipientTypeArgs'],
                  exclusion: pulumi.Input[Optional['RuleInAppNotificationRecipientTypeArgs']] = None,
                  priority: pulumi.Input[Optional['RuleSendInAppNotificationActionPriority']] = None):
-        """
-        :param pulumi.Input['RuleSendInAppNotificationActionPriority'] priority: The priority of the notification.
-        """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "recipient", recipient)
         if exclusion is not None:
@@ -6694,9 +6694,6 @@ class RuleSendInAppNotificationActionArgs:
     @_builtins.property
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional['RuleSendInAppNotificationActionPriority']]:
-        """
-        The priority of the notification.
-        """
         return pulumi.get(self, "priority")
 
     @priority.setter

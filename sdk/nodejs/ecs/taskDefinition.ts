@@ -342,6 +342,10 @@ export class TaskDefinition extends pulumi.CustomResource {
      *   String validation is done on the ECS side. If an invalid string value is given for ``TaskRoleArn``, it may cause the Cloudformation job to hang.
      */
     declare public readonly taskRoleArn: pulumi.Output<string | undefined>;
+    /**
+     * The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+     *   Trusted execution is supported only for Amazon ECS Managed Instances.
+     */
     declare public readonly trustedExecutionConfiguration: pulumi.Output<outputs.ecs.TaskDefinitionTrustedExecutionConfiguration | undefined>;
     /**
      * The list of data volume definitions for the task. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon Elastic Container Service Developer Guide*.
@@ -522,6 +526,10 @@ export interface TaskDefinitionArgs {
      *   String validation is done on the ECS side. If an invalid string value is given for ``TaskRoleArn``, it may cause the Cloudformation job to hang.
      */
     taskRoleArn?: pulumi.Input<string | undefined>;
+    /**
+     * The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+     *   Trusted execution is supported only for Amazon ECS Managed Instances.
+     */
     trustedExecutionConfiguration?: pulumi.Input<inputs.ecs.TaskDefinitionTrustedExecutionConfigurationArgs | undefined>;
     /**
      * The list of data volume definitions for the task. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon Elastic Container Service Developer Guide*.

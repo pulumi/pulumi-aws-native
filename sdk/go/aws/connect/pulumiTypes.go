@@ -13772,9 +13772,7 @@ func (o RuleFieldValueOutput) StringValue() pulumi.StringPtrOutput {
 }
 
 type RuleInAppNotificationRecipientType struct {
-	// The list of recipients by user arns.
-	UserArns []string `pulumi:"userArns"`
-	// The collection of recipients who are identified by user tags
+	UserArns []string          `pulumi:"userArns"`
 	UserTags map[string]string `pulumi:"userTags"`
 }
 
@@ -13790,10 +13788,8 @@ type RuleInAppNotificationRecipientTypeInput interface {
 }
 
 type RuleInAppNotificationRecipientTypeArgs struct {
-	// The list of recipients by user arns.
 	UserArns pulumi.StringArrayInput `pulumi:"userArns"`
-	// The collection of recipients who are identified by user tags
-	UserTags pulumi.StringMapInput `pulumi:"userTags"`
+	UserTags pulumi.StringMapInput   `pulumi:"userTags"`
 }
 
 func (RuleInAppNotificationRecipientTypeArgs) ElementType() reflect.Type {
@@ -13873,12 +13869,10 @@ func (o RuleInAppNotificationRecipientTypeOutput) ToRuleInAppNotificationRecipie
 	}).(RuleInAppNotificationRecipientTypePtrOutput)
 }
 
-// The list of recipients by user arns.
 func (o RuleInAppNotificationRecipientTypeOutput) UserArns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v RuleInAppNotificationRecipientType) []string { return v.UserArns }).(pulumi.StringArrayOutput)
 }
 
-// The collection of recipients who are identified by user tags
 func (o RuleInAppNotificationRecipientTypeOutput) UserTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v RuleInAppNotificationRecipientType) map[string]string { return v.UserTags }).(pulumi.StringMapOutput)
 }
@@ -13907,7 +13901,6 @@ func (o RuleInAppNotificationRecipientTypePtrOutput) Elem() RuleInAppNotificatio
 	}).(RuleInAppNotificationRecipientTypeOutput)
 }
 
-// The list of recipients by user arns.
 func (o RuleInAppNotificationRecipientTypePtrOutput) UserArns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *RuleInAppNotificationRecipientType) []string {
 		if v == nil {
@@ -13917,7 +13910,6 @@ func (o RuleInAppNotificationRecipientTypePtrOutput) UserArns() pulumi.StringArr
 	}).(pulumi.StringArrayOutput)
 }
 
-// The collection of recipients who are identified by user tags
 func (o RuleInAppNotificationRecipientTypePtrOutput) UserTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *RuleInAppNotificationRecipientType) map[string]string {
 		if v == nil {
@@ -13927,6 +13919,7 @@ func (o RuleInAppNotificationRecipientTypePtrOutput) UserTags() pulumi.StringMap
 	}).(pulumi.StringMapOutput)
 }
 
+// A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
 type RuleNotificationContent struct {
 	DeDe *string `pulumi:"deDe"`
 	EnUs *string `pulumi:"enUs"`
@@ -13952,6 +13945,7 @@ type RuleNotificationContentInput interface {
 	ToRuleNotificationContentOutputWithContext(context.Context) RuleNotificationContentOutput
 }
 
+// A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
 type RuleNotificationContentArgs struct {
 	DeDe pulumi.StringPtrInput `pulumi:"deDe"`
 	EnUs pulumi.StringPtrInput `pulumi:"enUs"`
@@ -13978,6 +13972,7 @@ func (i RuleNotificationContentArgs) ToRuleNotificationContentOutputWithContext(
 	return pulumi.ToOutputWithContext(ctx, i).(RuleNotificationContentOutput)
 }
 
+// A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
 type RuleNotificationContentOutput struct{ *pulumi.OutputState }
 
 func (RuleNotificationContentOutput) ElementType() reflect.Type {
@@ -14195,16 +14190,19 @@ func (o RuleNotificationRecipientTypePtrOutput) UserTags() pulumi.StringMapOutpu
 	}).(pulumi.StringMapOutput)
 }
 
+// A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
 type RulePreEvaluationFilter struct {
-	// The key of the filter.
+	// The key of the attribute to filter on. For tag filters, this is the tag key.
 	FilterKey string `pulumi:"filterKey"`
-	// The type of the filter.
+	// The type of filter to apply. Valid values: ``TAG``.
 	FilterType RulePreEvaluationFilterFilterType `pulumi:"filterType"`
-	// The value of the filter.
+	// The value to match against. For tag filters, this is the tag value.
 	FilterValue string `pulumi:"filterValue"`
-	// The comparison operator for the filter.
+	// The comparison operator for the filter condition. Valid values: ``EQUALS``.
 	Operator RulePreEvaluationFilterOperator `pulumi:"operator"`
-	// The type of resource the filter applies to.
+	// The type of resource to filter on. Valid values:
+	//   +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+	//   +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
 	ResourceType RulePreEvaluationFilterResourceType `pulumi:"resourceType"`
 }
 
@@ -14219,16 +14217,19 @@ type RulePreEvaluationFilterInput interface {
 	ToRulePreEvaluationFilterOutputWithContext(context.Context) RulePreEvaluationFilterOutput
 }
 
+// A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
 type RulePreEvaluationFilterArgs struct {
-	// The key of the filter.
+	// The key of the attribute to filter on. For tag filters, this is the tag key.
 	FilterKey pulumi.StringInput `pulumi:"filterKey"`
-	// The type of the filter.
+	// The type of filter to apply. Valid values: ``TAG``.
 	FilterType RulePreEvaluationFilterFilterTypeInput `pulumi:"filterType"`
-	// The value of the filter.
+	// The value to match against. For tag filters, this is the tag value.
 	FilterValue pulumi.StringInput `pulumi:"filterValue"`
-	// The comparison operator for the filter.
+	// The comparison operator for the filter condition. Valid values: ``EQUALS``.
 	Operator RulePreEvaluationFilterOperatorInput `pulumi:"operator"`
-	// The type of resource the filter applies to.
+	// The type of resource to filter on. Valid values:
+	//   +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+	//   +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
 	ResourceType RulePreEvaluationFilterResourceTypeInput `pulumi:"resourceType"`
 }
 
@@ -14269,6 +14270,7 @@ func (i RulePreEvaluationFilterArray) ToRulePreEvaluationFilterArrayOutputWithCo
 	return pulumi.ToOutputWithContext(ctx, i).(RulePreEvaluationFilterArrayOutput)
 }
 
+// A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
 type RulePreEvaluationFilterOutput struct{ *pulumi.OutputState }
 
 func (RulePreEvaluationFilterOutput) ElementType() reflect.Type {
@@ -14283,27 +14285,29 @@ func (o RulePreEvaluationFilterOutput) ToRulePreEvaluationFilterOutputWithContex
 	return o
 }
 
-// The key of the filter.
+// The key of the attribute to filter on. For tag filters, this is the tag key.
 func (o RulePreEvaluationFilterOutput) FilterKey() pulumi.StringOutput {
 	return o.ApplyT(func(v RulePreEvaluationFilter) string { return v.FilterKey }).(pulumi.StringOutput)
 }
 
-// The type of the filter.
+// The type of filter to apply. Valid values: “TAG“.
 func (o RulePreEvaluationFilterOutput) FilterType() RulePreEvaluationFilterFilterTypeOutput {
 	return o.ApplyT(func(v RulePreEvaluationFilter) RulePreEvaluationFilterFilterType { return v.FilterType }).(RulePreEvaluationFilterFilterTypeOutput)
 }
 
-// The value of the filter.
+// The value to match against. For tag filters, this is the tag value.
 func (o RulePreEvaluationFilterOutput) FilterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v RulePreEvaluationFilter) string { return v.FilterValue }).(pulumi.StringOutput)
 }
 
-// The comparison operator for the filter.
+// The comparison operator for the filter condition. Valid values: “EQUALS“.
 func (o RulePreEvaluationFilterOutput) Operator() RulePreEvaluationFilterOperatorOutput {
 	return o.ApplyT(func(v RulePreEvaluationFilter) RulePreEvaluationFilterOperator { return v.Operator }).(RulePreEvaluationFilterOperatorOutput)
 }
 
-// The type of resource the filter applies to.
+// The type of resource to filter on. Valid values:
+//   - “CONTACT“ - Filter on attributes of the contact, such as tags assigned to the contact.
+//   - “CONTACT_EVALUATION“ - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the “OnContactEvaluationSubmit“ event source.
 func (o RulePreEvaluationFilterOutput) ResourceType() RulePreEvaluationFilterResourceTypeOutput {
 	return o.ApplyT(func(v RulePreEvaluationFilter) RulePreEvaluationFilterResourceType { return v.ResourceType }).(RulePreEvaluationFilterResourceTypeOutput)
 }
@@ -14328,8 +14332,9 @@ func (o RulePreEvaluationFilterArrayOutput) Index(i pulumi.IntInput) RulePreEval
 	}).(RulePreEvaluationFilterOutput)
 }
 
+// The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
 type RulePreEvaluationFilters struct {
-	// A list of filter conditions that are combined with AND logic.
+	// A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
 	AndConditions []RulePreEvaluationFilter `pulumi:"andConditions"`
 }
 
@@ -14344,8 +14349,9 @@ type RulePreEvaluationFiltersInput interface {
 	ToRulePreEvaluationFiltersOutputWithContext(context.Context) RulePreEvaluationFiltersOutput
 }
 
+// The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
 type RulePreEvaluationFiltersArgs struct {
-	// A list of filter conditions that are combined with AND logic.
+	// A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
 	AndConditions RulePreEvaluationFilterArrayInput `pulumi:"andConditions"`
 }
 
@@ -14402,6 +14408,7 @@ func (i *rulePreEvaluationFiltersPtrType) ToRulePreEvaluationFiltersPtrOutputWit
 	return pulumi.ToOutputWithContext(ctx, i).(RulePreEvaluationFiltersPtrOutput)
 }
 
+// The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
 type RulePreEvaluationFiltersOutput struct{ *pulumi.OutputState }
 
 func (RulePreEvaluationFiltersOutput) ElementType() reflect.Type {
@@ -14426,7 +14433,7 @@ func (o RulePreEvaluationFiltersOutput) ToRulePreEvaluationFiltersPtrOutputWithC
 	}).(RulePreEvaluationFiltersPtrOutput)
 }
 
-// A list of filter conditions that are combined with AND logic.
+// A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
 func (o RulePreEvaluationFiltersOutput) AndConditions() RulePreEvaluationFilterArrayOutput {
 	return o.ApplyT(func(v RulePreEvaluationFilters) []RulePreEvaluationFilter { return v.AndConditions }).(RulePreEvaluationFilterArrayOutput)
 }
@@ -14455,7 +14462,7 @@ func (o RulePreEvaluationFiltersPtrOutput) Elem() RulePreEvaluationFiltersOutput
 	}).(RulePreEvaluationFiltersOutput)
 }
 
-// A list of filter conditions that are combined with AND logic.
+// A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
 func (o RulePreEvaluationFiltersPtrOutput) AndConditions() RulePreEvaluationFilterArrayOutput {
 	return o.ApplyT(func(v *RulePreEvaluationFilters) []RulePreEvaluationFilter {
 		if v == nil {
@@ -14579,9 +14586,8 @@ func (o RuleReferenceMapOutput) MapIndex(k pulumi.StringInput) RuleReferenceOutp
 }
 
 type RuleSendInAppNotificationAction struct {
-	Content   RuleNotificationContent             `pulumi:"content"`
-	Exclusion *RuleInAppNotificationRecipientType `pulumi:"exclusion"`
-	// The priority of the notification.
+	Content   RuleNotificationContent                  `pulumi:"content"`
+	Exclusion *RuleInAppNotificationRecipientType      `pulumi:"exclusion"`
 	Priority  *RuleSendInAppNotificationActionPriority `pulumi:"priority"`
 	Recipient RuleInAppNotificationRecipientType       `pulumi:"recipient"`
 }
@@ -14598,9 +14604,8 @@ type RuleSendInAppNotificationActionInput interface {
 }
 
 type RuleSendInAppNotificationActionArgs struct {
-	Content   RuleNotificationContentInput               `pulumi:"content"`
-	Exclusion RuleInAppNotificationRecipientTypePtrInput `pulumi:"exclusion"`
-	// The priority of the notification.
+	Content   RuleNotificationContentInput                    `pulumi:"content"`
+	Exclusion RuleInAppNotificationRecipientTypePtrInput      `pulumi:"exclusion"`
 	Priority  RuleSendInAppNotificationActionPriorityPtrInput `pulumi:"priority"`
 	Recipient RuleInAppNotificationRecipientTypeInput         `pulumi:"recipient"`
 }
@@ -14664,7 +14669,6 @@ func (o RuleSendInAppNotificationActionOutput) Exclusion() RuleInAppNotification
 	return o.ApplyT(func(v RuleSendInAppNotificationAction) *RuleInAppNotificationRecipientType { return v.Exclusion }).(RuleInAppNotificationRecipientTypePtrOutput)
 }
 
-// The priority of the notification.
 func (o RuleSendInAppNotificationActionOutput) Priority() RuleSendInAppNotificationActionPriorityPtrOutput {
 	return o.ApplyT(func(v RuleSendInAppNotificationAction) *RuleSendInAppNotificationActionPriority { return v.Priority }).(RuleSendInAppNotificationActionPriorityPtrOutput)
 }

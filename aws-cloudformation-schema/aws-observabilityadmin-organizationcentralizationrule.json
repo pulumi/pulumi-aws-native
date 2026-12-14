@@ -147,6 +147,11 @@
         },
         "TagPropagationConfiguration" : {
           "$ref" : "#/definitions/TagPropagationConfiguration"
+        },
+        "LogGroupDeletionProtection" : {
+          "type" : "string",
+          "description" : "Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.",
+          "enum" : [ "ENABLED" ]
         }
       },
       "additionalProperties" : false

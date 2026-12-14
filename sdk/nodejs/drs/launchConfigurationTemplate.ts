@@ -81,6 +81,10 @@ export class LaunchConfigurationTemplate extends pulumi.CustomResource {
      */
     declare public readonly postLaunchEnabled: pulumi.Output<boolean | undefined>;
     /**
+     * Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+     */
+    declare public readonly recoveryMode: pulumi.Output<enums.drs.LaunchConfigurationTemplateRecoveryMode | undefined>;
+    /**
      * A set of tags associated with the Launch Configuration Template.
      */
     declare public readonly tags: pulumi.Output<outputs.CreateOnlyTag[] | undefined>;
@@ -107,6 +111,7 @@ export class LaunchConfigurationTemplate extends pulumi.CustomResource {
             resourceInputs["launchIntoSourceInstance"] = args?.launchIntoSourceInstance;
             resourceInputs["licensing"] = args?.licensing;
             resourceInputs["postLaunchEnabled"] = args?.postLaunchEnabled;
+            resourceInputs["recoveryMode"] = args?.recoveryMode;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["targetInstanceTypeRightSizingMethod"] = args?.targetInstanceTypeRightSizingMethod;
             resourceInputs["arn"] = undefined /*out*/;
@@ -121,6 +126,7 @@ export class LaunchConfigurationTemplate extends pulumi.CustomResource {
             resourceInputs["launchIntoSourceInstance"] = undefined /*out*/;
             resourceInputs["licensing"] = undefined /*out*/;
             resourceInputs["postLaunchEnabled"] = undefined /*out*/;
+            resourceInputs["recoveryMode"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["targetInstanceTypeRightSizingMethod"] = undefined /*out*/;
         }
@@ -160,6 +166,10 @@ export interface LaunchConfigurationTemplateArgs {
      * Whether we want to activate post-launch actions.
      */
     postLaunchEnabled?: pulumi.Input<boolean | undefined>;
+    /**
+     * Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+     */
+    recoveryMode?: pulumi.Input<enums.drs.LaunchConfigurationTemplateRecoveryMode | undefined>;
     /**
      * A set of tags associated with the Launch Configuration Template.
      */

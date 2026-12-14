@@ -40,6 +40,26 @@
       },
       "required" : [ "StepAlias", "StepId" ],
       "additionalProperties" : false
+    },
+    "FlowTag" : {
+      "type" : "object",
+      "description" : "A key-value pair to associate with the flow resource.",
+      "properties" : {
+        "Key" : {
+          "type" : "string",
+          "description" : "The key name of the tag.",
+          "minLength" : 1,
+          "maxLength" : 128
+        },
+        "Value" : {
+          "type" : "string",
+          "description" : "The value for the tag.",
+          "minLength" : 0,
+          "maxLength" : 256
+        }
+      },
+      "required" : [ "Key", "Value" ],
+      "additionalProperties" : false
     }
   },
   "properties" : {
@@ -91,6 +111,15 @@
       "items" : {
         "$ref" : "#/definitions/StepAliasMapping"
       }
+    },
+    "Tags" : {
+      "type" : "array",
+      "description" : "A list of key-value pairs to associate with the flow resource.",
+      "insertionOrder" : false,
+      "items" : {
+        "$ref" : "#/definitions/FlowTag"
+      },
+      "maxItems" : 200
     }
   },
   "required" : [ "AwsAccountId", "Name", "FlowDefinition" ],
@@ -98,13 +127,13 @@
   "primaryIdentifier" : [ "/properties/Arn" ],
   "handlers" : {
     "create" : {
-      "permissions" : [ "quicksight:CreateFlow", "quicksight:DescribeFlow" ]
+      "permissions" : [ "quicksight:CreateFlow", "quicksight:DescribeFlow", "quicksight:TagResource", "quicksight:ListTagsForResource" ]
     },
     "read" : {
-      "permissions" : [ "quicksight:DescribeFlow", "quicksight:GetFlowPermissions" ]
+      "permissions" : [ "quicksight:DescribeFlow", "quicksight:GetFlowPermissions", "quicksight:ListTagsForResource" ]
     },
     "update" : {
-      "permissions" : [ "quicksight:UpdateFlow", "quicksight:UpdateFlowPermissions", "quicksight:DescribeFlow" ]
+      "permissions" : [ "quicksight:UpdateFlow", "quicksight:UpdateFlowPermissions", "quicksight:DescribeFlow", "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource" ]
     },
     "delete" : {
       "permissions" : [ "quicksight:DescribeFlow", "quicksight:DeleteFlow" ]
@@ -117,9 +146,11 @@
   "createOnlyProperties" : [ "/properties/AwsAccountId" ],
   "writeOnlyProperties" : [ "/properties/Permissions" ],
   "tagging" : {
-    "taggable" : false,
-    "tagOnCreate" : false,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false
+    "taggable" : true,
+    "tagOnCreate" : true,
+    "tagUpdatable" : true,
+    "tagProperty" : "/properties/Tags",
+    "cloudFormationSystemTags" : false,
+    "permissions" : [ "quicksight:TagResource", "quicksight:UntagResource", "quicksight:ListTagsForResource" ]
   }
 }

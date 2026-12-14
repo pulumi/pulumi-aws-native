@@ -36906,10 +36906,10 @@ class AnalysisResourcePermissionArgsDict(TypedDict):
                 following:</p>
              <ul>
                 <li>
-                   <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                   <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                 </li>
                 <li>
-                   <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                   <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                 </li>
                 <li>
                    <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -36932,10 +36932,10 @@ class AnalysisResourcePermissionArgs:
                            following:</p>
                         <ul>
                            <li>
-                              <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                              <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                            </li>
                            <li>
-                              <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                              <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                            </li>
                            <li>
                               <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -36967,10 +36967,10 @@ class AnalysisResourcePermissionArgs:
                     following:</p>
                  <ul>
                     <li>
-                       <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                       <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                     </li>
                     <li>
-                       <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                       <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                     </li>
                     <li>
                        <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -38796,7 +38796,7 @@ class AnalysisShapeConditionalFormatArgs:
 class AnalysisSheetArgsDict(TypedDict):
     """
     <p>A <i>sheet</i>, which is an object that contains a set of visuals that
-                are viewed together on one page in Amazon Quick. Every analysis and dashboard
+                are viewed together on one page in Quick. Every analysis and dashboard
                 contains at least one sheet. Each sheet contains at least one visualization widget, for
                 example a chart, pivot table, or narrative insight. Sheets can be associated with other
                 components, such as controls, filters, and so on.</p>
@@ -38818,7 +38818,7 @@ class AnalysisSheetArgs:
                  sheet_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         <p>A <i>sheet</i>, which is an object that contains a set of visuals that
-                    are viewed together on one page in Amazon Quick. Every analysis and dashboard
+                    are viewed together on one page in Quick. Every analysis and dashboard
                     contains at least one sheet. Each sheet contains at least one visualization widget, for
                     example a chart, pivot table, or narrative insight. Sheets can be associated with other
                     components, such as controls, filters, and so on.</p>
@@ -86975,10 +86975,10 @@ class DashboardResourcePermissionArgsDict(TypedDict):
                 following:</p>
              <ul>
                 <li>
-                   <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                   <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                 </li>
                 <li>
-                   <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                   <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                 </li>
                 <li>
                    <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -87001,10 +87001,10 @@ class DashboardResourcePermissionArgs:
                            following:</p>
                         <ul>
                            <li>
-                              <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                              <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                            </li>
                            <li>
-                              <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                              <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                            </li>
                            <li>
                               <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -87036,10 +87036,10 @@ class DashboardResourcePermissionArgs:
                     following:</p>
                  <ul>
                     <li>
-                       <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                       <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                     </li>
                     <li>
-                       <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                       <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                     </li>
                     <li>
                        <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -140226,10 +140226,10 @@ class TemplateResourcePermissionArgsDict(TypedDict):
                 following:</p>
              <ul>
                 <li>
-                   <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                   <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                 </li>
                 <li>
-                   <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                   <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                 </li>
                 <li>
                    <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -140252,10 +140252,10 @@ class TemplateResourcePermissionArgs:
                            following:</p>
                         <ul>
                            <li>
-                              <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                              <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                            </li>
                            <li>
-                              <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                              <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                            </li>
                            <li>
                               <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -140287,10 +140287,10 @@ class TemplateResourcePermissionArgs:
                     following:</p>
                  <ul>
                     <li>
-                       <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                       <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                     </li>
                     <li>
-                       <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                       <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                     </li>
                     <li>
                        <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -152166,10 +152166,10 @@ class ThemeResourcePermissionArgsDict(TypedDict):
                 following:</p>
              <ul>
                 <li>
-                   <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                   <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                 </li>
                 <li>
-                   <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                   <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                 </li>
                 <li>
                    <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -152192,10 +152192,10 @@ class ThemeResourcePermissionArgs:
                            following:</p>
                         <ul>
                            <li>
-                              <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                              <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                            </li>
                            <li>
-                              <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                              <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                            </li>
                            <li>
                               <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -152227,10 +152227,10 @@ class ThemeResourcePermissionArgs:
                     following:</p>
                  <ul>
                     <li>
-                       <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+                       <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
                     </li>
                     <li>
-                       <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+                       <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
                     </li>
                     <li>
                        <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -152613,7 +152613,7 @@ class ThemeUiColorPaletteArgsDict(TypedDict):
     """
     <p>The theme colors that apply to UI and to charts, excluding data colors. The colors
                 description is a hexadecimal color code that consists of six alphanumerical characters,
-                prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Amazon Quick</a> in the <i>Amazon Quick User
+                prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Quick</a> in the <i>Quick User
                     Guide.</i>
              </p>
     """
@@ -152714,7 +152714,7 @@ class ThemeUiColorPaletteArgs:
         """
         <p>The theme colors that apply to UI and to charts, excluding data colors. The colors
                     description is a hexadecimal color code that consists of six alphanumerical characters,
-                    prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Amazon Quick</a> in the <i>Amazon Quick User
+                    prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Quick</a> in the <i>Quick User
                         Guide.</i>
                  </p>
 

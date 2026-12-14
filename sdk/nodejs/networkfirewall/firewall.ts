@@ -56,6 +56,10 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public readonly availabilityZoneMappings: pulumi.Output<outputs.networkfirewall.FirewallAvailabilityZoneMapping[] | undefined>;
     /**
+     * Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only.
+     */
+    declare public readonly deleteAssociatedNatGateways: pulumi.Output<boolean | undefined>;
+    /**
      * A flag indicating whether it is possible to delete the firewall. A setting of `TRUE` indicates that the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. When you create a firewall, the operation initializes this flag to `TRUE` .
      */
     declare public readonly deleteProtection: pulumi.Output<boolean | undefined>;
@@ -94,11 +98,15 @@ export class Firewall extends pulumi.CustomResource {
      */
     declare public readonly firewallPolicyChangeProtection: pulumi.Output<boolean | undefined>;
     /**
-     * The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true.
+     * NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it.
+     */
+    declare public readonly natGatewayCreateMappings: pulumi.Output<outputs.networkfirewall.FirewallNatGatewayCreateMapping[] | undefined>;
+    /**
+     * Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
      */
     declare public readonly natGatewayMappings: pulumi.Output<outputs.networkfirewall.FirewallNatGatewayMapping[] | undefined>;
     /**
-     * Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
+     * Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall.
      */
     declare public readonly noSourcePreservation: pulumi.Output<boolean | undefined>;
     /**
@@ -132,6 +140,10 @@ export class Firewall extends pulumi.CustomResource {
      * The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
      */
     declare public readonly transitGatewayId: pulumi.Output<string | undefined>;
+    /**
+     * For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
+     */
+    declare public readonly transparentFilteringNatScope: pulumi.Output<enums.networkfirewall.FirewallTransparentFilteringNatScope | undefined>;
     declare public readonly vpcEndpoint: pulumi.Output<outputs.networkfirewall.FirewallVpcEndpoint | undefined>;
     /**
      * The unique identifier of the VPC where the firewall is in use. You can't change the VPC of a firewall after you create the firewall.
@@ -154,12 +166,14 @@ export class Firewall extends pulumi.CustomResource {
             }
             resourceInputs["availabilityZoneChangeProtection"] = args?.availabilityZoneChangeProtection;
             resourceInputs["availabilityZoneMappings"] = args?.availabilityZoneMappings;
+            resourceInputs["deleteAssociatedNatGateways"] = args?.deleteAssociatedNatGateways;
             resourceInputs["deleteProtection"] = args?.deleteProtection;
             resourceInputs["description"] = args?.description;
             resourceInputs["enabledAnalysisTypes"] = args?.enabledAnalysisTypes;
             resourceInputs["firewallName"] = args?.firewallName;
             resourceInputs["firewallPolicyArn"] = args?.firewallPolicyArn;
             resourceInputs["firewallPolicyChangeProtection"] = args?.firewallPolicyChangeProtection;
+            resourceInputs["natGatewayCreateMappings"] = args?.natGatewayCreateMappings;
             resourceInputs["natGatewayMappings"] = args?.natGatewayMappings;
             resourceInputs["noSourcePreservation"] = args?.noSourcePreservation;
             resourceInputs["proxySettings"] = args?.proxySettings;
@@ -167,6 +181,7 @@ export class Firewall extends pulumi.CustomResource {
             resourceInputs["subnetMappings"] = args?.subnetMappings;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["transitGatewayId"] = args?.transitGatewayId;
+            resourceInputs["transparentFilteringNatScope"] = args?.transparentFilteringNatScope;
             resourceInputs["vpcEndpoint"] = args?.vpcEndpoint;
             resourceInputs["vpcId"] = args?.vpcId;
             resourceInputs["endpointIds"] = undefined /*out*/;
@@ -177,6 +192,7 @@ export class Firewall extends pulumi.CustomResource {
         } else {
             resourceInputs["availabilityZoneChangeProtection"] = undefined /*out*/;
             resourceInputs["availabilityZoneMappings"] = undefined /*out*/;
+            resourceInputs["deleteAssociatedNatGateways"] = undefined /*out*/;
             resourceInputs["deleteProtection"] = undefined /*out*/;
             resourceInputs["description"] = undefined /*out*/;
             resourceInputs["enabledAnalysisTypes"] = undefined /*out*/;
@@ -186,6 +202,7 @@ export class Firewall extends pulumi.CustomResource {
             resourceInputs["firewallName"] = undefined /*out*/;
             resourceInputs["firewallPolicyArn"] = undefined /*out*/;
             resourceInputs["firewallPolicyChangeProtection"] = undefined /*out*/;
+            resourceInputs["natGatewayCreateMappings"] = undefined /*out*/;
             resourceInputs["natGatewayMappings"] = undefined /*out*/;
             resourceInputs["noSourcePreservation"] = undefined /*out*/;
             resourceInputs["numberOfAssociations"] = undefined /*out*/;
@@ -195,11 +212,12 @@ export class Firewall extends pulumi.CustomResource {
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["transitGatewayAttachmentId"] = undefined /*out*/;
             resourceInputs["transitGatewayId"] = undefined /*out*/;
+            resourceInputs["transparentFilteringNatScope"] = undefined /*out*/;
             resourceInputs["vpcEndpoint"] = undefined /*out*/;
             resourceInputs["vpcId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["firewallName", "natGatewayMappings[*]", "noSourcePreservation", "vpcEndpoint", "vpcId"] };
+        const replaceOnChanges = { replaceOnChanges: ["firewallName", "noSourcePreservation", "transparentFilteringNatScope", "vpcId"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(Firewall.__pulumiType, name, resourceInputs, opts);
     }
@@ -217,6 +235,10 @@ export interface FirewallArgs {
      * The Availability Zones where the firewall endpoints are created for a transit gateway-attached firewall. Each mapping specifies an Availability Zone where the firewall processes traffic.
      */
     availabilityZoneMappings?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallAvailabilityZoneMappingArgs>[] | undefined>;
+    /**
+     * Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only.
+     */
+    deleteAssociatedNatGateways?: pulumi.Input<boolean | undefined>;
     /**
      * A flag indicating whether it is possible to delete the firewall. A setting of `TRUE` indicates that the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. When you create a firewall, the operation initializes this flag to `TRUE` .
      */
@@ -244,11 +266,15 @@ export interface FirewallArgs {
      */
     firewallPolicyChangeProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true.
+     * NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it.
+     */
+    natGatewayCreateMappings?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallNatGatewayCreateMappingArgs>[] | undefined>;
+    /**
+     * Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
      */
     natGatewayMappings?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallNatGatewayMappingArgs>[] | undefined>;
     /**
-     * Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
+     * Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall.
      */
     noSourcePreservation?: pulumi.Input<boolean | undefined>;
     proxySettings?: pulumi.Input<inputs.networkfirewall.FirewallProxySettingsArgs | undefined>;
@@ -274,6 +300,10 @@ export interface FirewallArgs {
      * The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
      */
     transitGatewayId?: pulumi.Input<string | undefined>;
+    /**
+     * For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
+     */
+    transparentFilteringNatScope?: pulumi.Input<enums.networkfirewall.FirewallTransparentFilteringNatScope | undefined>;
     vpcEndpoint?: pulumi.Input<inputs.networkfirewall.FirewallVpcEndpointArgs | undefined>;
     /**
      * The unique identifier of the VPC where the firewall is in use. You can't change the VPC of a firewall after you create the firewall.

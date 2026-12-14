@@ -36,18 +36,18 @@
   "primaryIdentifier" : [ "/properties/Id" ],
   "definitions" : {
     "ChangeHistory" : {
-      "description" : "",
+      "description" : "The change history feature of a hosted zone. This complex type is read-only and reports whether change history is enabled and, when enabled, the earliest time the hosted zone's change history can be read from.",
       "additionalProperties" : false,
       "type" : "object",
       "properties" : {
         "Status" : {
-          "description" : "Whether change history is enabled for the hosted zone.",
+          "description" : "Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.",
           "type" : "string",
           "enum" : [ "ENABLED", "DISABLED" ]
         },
         "RetentionStartsAt" : {
           "format" : "date-time",
-          "description" : "The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when Status is ENABLED.",
+          "description" : "The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when ``Status`` is ``ENABLED``.",
           "type" : "string"
         }
       }
@@ -58,7 +58,7 @@
       "type" : "object",
       "properties" : {
         "ChangeHistory" : {
-          "description" : "",
+          "description" : "The change history setting for the hosted zone. This property is read-only and reports whether change history is enabled for the hosted zone.",
           "$ref" : "#/definitions/ChangeHistory"
         },
         "EnableAcceleratedRecovery" : {
@@ -66,12 +66,12 @@
           "type" : "boolean"
         },
         "EnablePublicDNSFallback" : {
-          "description" : "",
+          "description" : "Enables public DNS fallback for a private hosted zone. When a query for a name in the private hosted zone matches no existing name, Route 53 falls back to public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.\n Supported on private hosted zones only, and only when the hosted zone is on the advanced tier.",
           "type" : "boolean"
         },
         "ChangeGuardrails" : {
           "uniqueItems" : true,
-          "description" : "",
+          "description" : "The Change Guardrail settings for the hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other guardrails are available only on the advanced tier.",
           "insertionOrder" : false,
           "type" : "array",
           "items" : {
@@ -115,17 +115,17 @@
       "required" : [ "VPCId", "VPCRegion" ]
     },
     "ChangeGuardrail" : {
-      "description" : "",
+      "description" : "A Change Guardrail setting for a hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change.",
       "additionalProperties" : false,
       "type" : "object",
       "properties" : {
         "Status" : {
-          "description" : "The status of the Change Guardrail. ENABLED makes Route 53 block the corresponding destructive change; DISABLED turns the guardrail off.",
+          "description" : "The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.",
           "type" : "string",
           "enum" : [ "ENABLED", "DISABLED" ]
         },
         "Name" : {
-          "description" : "The name of the Change Guardrail.",
+          "description" : "The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.",
           "type" : "string",
           "enum" : [ "NS_OCCLUSION_CHECK", "ALIAS_TARGET_CHECK", "ACTIVE_RECORD_CHECK", "ACTIVE_DELEGATION_CHECK" ]
         }
@@ -133,7 +133,7 @@
       "required" : [ "Name", "Status" ]
     },
     "HostedZoneConfig" : {
-      "description" : "A complex type that contains an optional comment about your hosted zone. If you don't want to specify a comment, omit both the ``HostedZoneConfig`` and ``Comment`` elements.",
+      "description" : "A complex type that contains an optional comment about your hosted zone and the hosted zone's service tier. If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.",
       "additionalProperties" : false,
       "type" : "object",
       "properties" : {
@@ -143,7 +143,7 @@
           "maxLength" : 256
         },
         "HostedZoneTier" : {
-          "description" : "",
+          "description" : "The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.",
           "type" : "string",
           "enum" : [ "STANDARD", "ADVANCED" ]
         }
@@ -164,7 +164,7 @@
   },
   "properties" : {
     "DelegationSetId" : {
-      "description" : "",
+      "description" : "If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).\n If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a ``ConflictingDomainsExist`` error.",
       "type" : "string"
     },
     "HostedZoneTags" : {
@@ -190,7 +190,7 @@
       "$ref" : "#/definitions/HostedZoneFeatures"
     },
     "HostedZoneConfig" : {
-      "description" : "A complex type that contains an optional comment.\n If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.",
+      "description" : "A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.\n If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.",
       "$ref" : "#/definitions/HostedZoneConfig"
     },
     "Id" : {

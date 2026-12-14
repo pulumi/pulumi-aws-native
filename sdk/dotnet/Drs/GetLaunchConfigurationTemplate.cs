@@ -97,6 +97,10 @@ namespace Pulumi.AwsNative.Drs
         /// </summary>
         public readonly bool? PostLaunchEnabled;
         /// <summary>
+        /// Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+        /// </summary>
+        public readonly Pulumi.AwsNative.Drs.LaunchConfigurationTemplateRecoveryMode? RecoveryMode;
+        /// <summary>
         /// Target instance type right-sizing method.
         /// </summary>
         public readonly Pulumi.AwsNative.Drs.LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethod? TargetInstanceTypeRightSizingMethod;
@@ -121,6 +125,8 @@ namespace Pulumi.AwsNative.Drs
 
             bool? postLaunchEnabled,
 
+            Pulumi.AwsNative.Drs.LaunchConfigurationTemplateRecoveryMode? recoveryMode,
+
             Pulumi.AwsNative.Drs.LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethod? targetInstanceTypeRightSizingMethod)
         {
             Arn = arn;
@@ -132,6 +138,7 @@ namespace Pulumi.AwsNative.Drs
             LaunchIntoSourceInstance = launchIntoSourceInstance;
             Licensing = licensing;
             PostLaunchEnabled = postLaunchEnabled;
+            RecoveryMode = recoveryMode;
             TargetInstanceTypeRightSizingMethod = targetInstanceTypeRightSizingMethod;
         }
     }

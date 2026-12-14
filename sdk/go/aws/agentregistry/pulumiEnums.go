@@ -646,11 +646,12 @@ func (o RegistryAutoApprovalRuleArrayOutput) Index(i pulumi.IntInput) RegistryAu
 	}).(RegistryAutoApprovalRuleOutput)
 }
 
-// The source from which resources are detected. ORGANIZATION sources resources from all member accounts of an AWS Organization.
+// The source from which resources are detected. ORGANIZATION sources resources from the management account and all member accounts of an AWS Organization. ACCOUNT sources resources from only the AWS account that owns the registry, and doesn't require an organization. An account can have one ACCOUNT-scoped registry per Region, including one with auto-detection disabled, so replacing it requires deleting the existing registry first. The scope can't be changed after it is set.
 type RegistryAutoDetectionScope string
 
 const (
 	RegistryAutoDetectionScopeOrganization = RegistryAutoDetectionScope("ORGANIZATION")
+	RegistryAutoDetectionScopeAccount      = RegistryAutoDetectionScope("ACCOUNT")
 )
 
 func (RegistryAutoDetectionScope) ElementType() reflect.Type {
@@ -776,6 +777,7 @@ func (o RegistryAutoDetectionScopePtrOutput) ToStringPtrOutputWithContext(ctx co
 // A concrete instance of `RegistryAutoDetectionScopeInput` can be one of the following:
 //
 //	RegistryAutoDetectionScopeOrganization
+//	RegistryAutoDetectionScopeAccount
 type RegistryAutoDetectionScopeInput interface {
 	pulumi.Input
 

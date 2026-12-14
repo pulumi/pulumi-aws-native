@@ -13,6 +13,143 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type TemplateDecimalPlacesConfiguration struct {
+	// The values of the decimal places.
+	DecimalPlaces float64 `pulumi:"decimalPlaces"`
+}
+
+// TemplateDecimalPlacesConfigurationInput is an input type that accepts TemplateDecimalPlacesConfigurationArgs and TemplateDecimalPlacesConfigurationOutput values.
+// You can construct a concrete instance of `TemplateDecimalPlacesConfigurationInput` via:
+//
+//	TemplateDecimalPlacesConfigurationArgs{...}
+type TemplateDecimalPlacesConfigurationInput interface {
+	pulumi.Input
+
+	ToTemplateDecimalPlacesConfigurationOutput() TemplateDecimalPlacesConfigurationOutput
+	ToTemplateDecimalPlacesConfigurationOutputWithContext(context.Context) TemplateDecimalPlacesConfigurationOutput
+}
+
+type TemplateDecimalPlacesConfigurationArgs struct {
+	// The values of the decimal places.
+	DecimalPlaces pulumi.Float64Input `pulumi:"decimalPlaces"`
+}
+
+func (TemplateDecimalPlacesConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TemplateDecimalPlacesConfiguration)(nil)).Elem()
+}
+
+func (i TemplateDecimalPlacesConfigurationArgs) ToTemplateDecimalPlacesConfigurationOutput() TemplateDecimalPlacesConfigurationOutput {
+	return i.ToTemplateDecimalPlacesConfigurationOutputWithContext(context.Background())
+}
+
+func (i TemplateDecimalPlacesConfigurationArgs) ToTemplateDecimalPlacesConfigurationOutputWithContext(ctx context.Context) TemplateDecimalPlacesConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TemplateDecimalPlacesConfigurationOutput)
+}
+
+func (i TemplateDecimalPlacesConfigurationArgs) ToTemplateDecimalPlacesConfigurationPtrOutput() TemplateDecimalPlacesConfigurationPtrOutput {
+	return i.ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i TemplateDecimalPlacesConfigurationArgs) ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(ctx context.Context) TemplateDecimalPlacesConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TemplateDecimalPlacesConfigurationOutput).ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(ctx)
+}
+
+// TemplateDecimalPlacesConfigurationPtrInput is an input type that accepts TemplateDecimalPlacesConfigurationArgs, TemplateDecimalPlacesConfigurationPtr and TemplateDecimalPlacesConfigurationPtrOutput values.
+// You can construct a concrete instance of `TemplateDecimalPlacesConfigurationPtrInput` via:
+//
+//	        TemplateDecimalPlacesConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type TemplateDecimalPlacesConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToTemplateDecimalPlacesConfigurationPtrOutput() TemplateDecimalPlacesConfigurationPtrOutput
+	ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(context.Context) TemplateDecimalPlacesConfigurationPtrOutput
+}
+
+type templateDecimalPlacesConfigurationPtrType TemplateDecimalPlacesConfigurationArgs
+
+func TemplateDecimalPlacesConfigurationPtr(v *TemplateDecimalPlacesConfigurationArgs) TemplateDecimalPlacesConfigurationPtrInput {
+	return (*templateDecimalPlacesConfigurationPtrType)(v)
+}
+
+func (*templateDecimalPlacesConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TemplateDecimalPlacesConfiguration)(nil)).Elem()
+}
+
+func (i *templateDecimalPlacesConfigurationPtrType) ToTemplateDecimalPlacesConfigurationPtrOutput() TemplateDecimalPlacesConfigurationPtrOutput {
+	return i.ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *templateDecimalPlacesConfigurationPtrType) ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(ctx context.Context) TemplateDecimalPlacesConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TemplateDecimalPlacesConfigurationPtrOutput)
+}
+
+type TemplateDecimalPlacesConfigurationOutput struct{ *pulumi.OutputState }
+
+func (TemplateDecimalPlacesConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TemplateDecimalPlacesConfiguration)(nil)).Elem()
+}
+
+func (o TemplateDecimalPlacesConfigurationOutput) ToTemplateDecimalPlacesConfigurationOutput() TemplateDecimalPlacesConfigurationOutput {
+	return o
+}
+
+func (o TemplateDecimalPlacesConfigurationOutput) ToTemplateDecimalPlacesConfigurationOutputWithContext(ctx context.Context) TemplateDecimalPlacesConfigurationOutput {
+	return o
+}
+
+func (o TemplateDecimalPlacesConfigurationOutput) ToTemplateDecimalPlacesConfigurationPtrOutput() TemplateDecimalPlacesConfigurationPtrOutput {
+	return o.ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o TemplateDecimalPlacesConfigurationOutput) ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(ctx context.Context) TemplateDecimalPlacesConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TemplateDecimalPlacesConfiguration) *TemplateDecimalPlacesConfiguration {
+		return &v
+	}).(TemplateDecimalPlacesConfigurationPtrOutput)
+}
+
+// The values of the decimal places.
+func (o TemplateDecimalPlacesConfigurationOutput) DecimalPlaces() pulumi.Float64Output {
+	return o.ApplyT(func(v TemplateDecimalPlacesConfiguration) float64 { return v.DecimalPlaces }).(pulumi.Float64Output)
+}
+
+type TemplateDecimalPlacesConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (TemplateDecimalPlacesConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TemplateDecimalPlacesConfiguration)(nil)).Elem()
+}
+
+func (o TemplateDecimalPlacesConfigurationPtrOutput) ToTemplateDecimalPlacesConfigurationPtrOutput() TemplateDecimalPlacesConfigurationPtrOutput {
+	return o
+}
+
+func (o TemplateDecimalPlacesConfigurationPtrOutput) ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(ctx context.Context) TemplateDecimalPlacesConfigurationPtrOutput {
+	return o
+}
+
+func (o TemplateDecimalPlacesConfigurationPtrOutput) Elem() TemplateDecimalPlacesConfigurationOutput {
+	return o.ApplyT(func(v *TemplateDecimalPlacesConfiguration) TemplateDecimalPlacesConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret TemplateDecimalPlacesConfiguration
+		return ret
+	}).(TemplateDecimalPlacesConfigurationOutput)
+}
+
+// The values of the decimal places.
+func (o TemplateDecimalPlacesConfigurationPtrOutput) DecimalPlaces() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *TemplateDecimalPlacesConfiguration) *float64 {
+		if v == nil {
+			return nil
+		}
+		return &v.DecimalPlaces
+	}).(pulumi.Float64PtrOutput)
+}
+
 type TemplateDecimalValueWhenUnsetConfiguration struct {
 	// A custom value that's used when the value of a parameter isn't set.
 	CustomValue *float64 `pulumi:"customValue"`
@@ -50745,10 +50882,10 @@ type TemplateResourcePermission struct {
 	//             following:</p>
 	//          <ul>
 	//             <li>
-	//                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+	//                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
 	//             </li>
 	//             <li>
-	//                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+	//                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
 	//             </li>
 	//             <li>
 	//                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -50778,10 +50915,10 @@ type TemplateResourcePermissionArgs struct {
 	//             following:</p>
 	//          <ul>
 	//             <li>
-	//                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+	//                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
 	//             </li>
 	//             <li>
-	//                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+	//                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
 	//             </li>
 	//             <li>
 	//                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -50854,10 +50991,10 @@ func (o TemplateResourcePermissionOutput) Actions() pulumi.StringArrayOutput {
 //	   following:</p>
 //	<ul>
 //	   <li>
-//	      <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+//	      <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
 //	   </li>
 //	   <li>
-//	      <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+//	      <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
 //	   </li>
 //	   <li>
 //	      <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -55543,7 +55680,7 @@ func (o TemplateShapeConditionalFormatPtrOutput) BackgroundColor() TemplateCondi
 
 // <p>A <i>sheet</i>, which is an object that contains a set of visuals that
 //
-//	are viewed together on one page in Amazon Quick. Every analysis and dashboard
+//	are viewed together on one page in Quick. Every analysis and dashboard
 //	contains at least one sheet. Each sheet contains at least one visualization widget, for
 //	example a chart, pivot table, or narrative insight. Sheets can be associated with other
 //	components, such as controls, filters, and so on.</p>
@@ -55557,7 +55694,7 @@ type TemplateSheet struct {
 
 // <p>A <i>sheet</i>, which is an object that contains a set of visuals that
 //
-//	are viewed together on one page in Amazon Quick. Every analysis and dashboard
+//	are viewed together on one page in Quick. Every analysis and dashboard
 //	contains at least one sheet. Each sheet contains at least one visualization widget, for
 //	example a chart, pivot table, or narrative insight. Sheets can be associated with other
 //	components, such as controls, filters, and so on.</p>
@@ -78733,10 +78870,10 @@ type ThemeResourcePermission struct {
 	//             following:</p>
 	//          <ul>
 	//             <li>
-	//                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+	//                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
 	//             </li>
 	//             <li>
-	//                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+	//                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
 	//             </li>
 	//             <li>
 	//                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -78766,10 +78903,10 @@ type ThemeResourcePermissionArgs struct {
 	//             following:</p>
 	//          <ul>
 	//             <li>
-	//                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+	//                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
 	//             </li>
 	//             <li>
-	//                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+	//                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
 	//             </li>
 	//             <li>
 	//                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -78842,10 +78979,10 @@ func (o ThemeResourcePermissionOutput) Actions() pulumi.StringArrayOutput {
 //	   following:</p>
 //	<ul>
 //	   <li>
-//	      <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+//	      <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
 //	   </li>
 //	   <li>
-//	      <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+//	      <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
 //	   </li>
 //	   <li>
 //	      <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -79808,7 +79945,7 @@ func (o ThemeTypographyPtrOutput) VisualTitleFontConfiguration() ThemeVisualTitl
 // <p>The theme colors that apply to UI and to charts, excluding data colors. The colors
 //
 //	   description is a hexadecimal color code that consists of six alphanumerical characters,
-//	   prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Amazon Quick</a> in the <i>Amazon Quick User
+//	   prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Quick</a> in the <i>Quick User
 //	       Guide.</i>
 //	</p>
 type ThemeUiColorPalette struct {
@@ -79870,7 +80007,7 @@ type ThemeUiColorPaletteInput interface {
 // <p>The theme colors that apply to UI and to charts, excluding data colors. The colors
 //
 //	   description is a hexadecimal color code that consists of six alphanumerical characters,
-//	   prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Amazon Quick</a> in the <i>Amazon Quick User
+//	   prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Quick</a> in the <i>Quick User
 //	       Guide.</i>
 //	</p>
 type ThemeUiColorPaletteArgs struct {
@@ -79974,7 +80111,7 @@ func (i *themeUiColorPalettePtrType) ToThemeUiColorPalettePtrOutputWithContext(c
 // <p>The theme colors that apply to UI and to charts, excluding data colors. The colors
 //
 //	   description is a hexadecimal color code that consists of six alphanumerical characters,
-//	   prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Amazon Quick</a> in the <i>Amazon Quick User
+//	   prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Quick</a> in the <i>Quick User
 //	       Guide.</i>
 //	</p>
 type ThemeUiColorPaletteOutput struct{ *pulumi.OutputState }
@@ -80309,7 +80446,7 @@ func (o ThemeUiColorPalettePtrOutput) WarningForeground() pulumi.StringPtrOutput
 type ThemeVersion struct {
 	// <p>The Amazon Resource Name (ARN) of the resource.</p>
 	Arn *string `pulumi:"arn"`
-	// <p>The Amazon Quick-defined ID of the theme that a custom theme inherits from. All
+	// <p>The Quick-defined ID of the theme that a custom theme inherits from. All
 	//             themes initially inherit from a default Quick theme.</p>
 	BaseThemeId *string `pulumi:"baseThemeId"`
 	// The theme configuration, which contains all the theme display properties.
@@ -80346,7 +80483,7 @@ func (o ThemeVersionOutput) Arn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ThemeVersion) *string { return v.Arn }).(pulumi.StringPtrOutput)
 }
 
-// <p>The Amazon Quick-defined ID of the theme that a custom theme inherits from. All
+// <p>The Quick-defined ID of the theme that a custom theme inherits from. All
 //
 //	themes initially inherit from a default Quick theme.</p>
 func (o ThemeVersionOutput) BaseThemeId() pulumi.StringPtrOutput {
@@ -80417,7 +80554,7 @@ func (o ThemeVersionPtrOutput) Arn() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// <p>The Amazon Quick-defined ID of the theme that a custom theme inherits from. All
+// <p>The Quick-defined ID of the theme that a custom theme inherits from. All
 //
 //	themes initially inherit from a default Quick theme.</p>
 func (o ThemeVersionPtrOutput) BaseThemeId() pulumi.StringPtrOutput {
@@ -85748,110 +85885,9 @@ func (o TopicV2DataSetReferenceArrayOutput) Index(i pulumi.IntInput) TopicV2Data
 	}).(TopicV2DataSetReferenceOutput)
 }
 
-// A relation between two datasets referenced by a V2 (SEMANTIC_VIEW) topic.
-type TopicV2DataSetRelation struct {
-	Left  TopicV2DataSetRelationEndpoint `pulumi:"left"`
-	Right TopicV2DataSetRelationEndpoint `pulumi:"right"`
-}
-
-// TopicV2DataSetRelationInput is an input type that accepts TopicV2DataSetRelationArgs and TopicV2DataSetRelationOutput values.
-// You can construct a concrete instance of `TopicV2DataSetRelationInput` via:
-//
-//	TopicV2DataSetRelationArgs{...}
-type TopicV2DataSetRelationInput interface {
-	pulumi.Input
-
-	ToTopicV2DataSetRelationOutput() TopicV2DataSetRelationOutput
-	ToTopicV2DataSetRelationOutputWithContext(context.Context) TopicV2DataSetRelationOutput
-}
-
-// A relation between two datasets referenced by a V2 (SEMANTIC_VIEW) topic.
-type TopicV2DataSetRelationArgs struct {
-	Left  TopicV2DataSetRelationEndpointInput `pulumi:"left"`
-	Right TopicV2DataSetRelationEndpointInput `pulumi:"right"`
-}
-
-func (TopicV2DataSetRelationArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*TopicV2DataSetRelation)(nil)).Elem()
-}
-
-func (i TopicV2DataSetRelationArgs) ToTopicV2DataSetRelationOutput() TopicV2DataSetRelationOutput {
-	return i.ToTopicV2DataSetRelationOutputWithContext(context.Background())
-}
-
-func (i TopicV2DataSetRelationArgs) ToTopicV2DataSetRelationOutputWithContext(ctx context.Context) TopicV2DataSetRelationOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(TopicV2DataSetRelationOutput)
-}
-
-// TopicV2DataSetRelationArrayInput is an input type that accepts TopicV2DataSetRelationArray and TopicV2DataSetRelationArrayOutput values.
-// You can construct a concrete instance of `TopicV2DataSetRelationArrayInput` via:
-//
-//	TopicV2DataSetRelationArray{ TopicV2DataSetRelationArgs{...} }
-type TopicV2DataSetRelationArrayInput interface {
-	pulumi.Input
-
-	ToTopicV2DataSetRelationArrayOutput() TopicV2DataSetRelationArrayOutput
-	ToTopicV2DataSetRelationArrayOutputWithContext(context.Context) TopicV2DataSetRelationArrayOutput
-}
-
-type TopicV2DataSetRelationArray []TopicV2DataSetRelationInput
-
-func (TopicV2DataSetRelationArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]TopicV2DataSetRelation)(nil)).Elem()
-}
-
-func (i TopicV2DataSetRelationArray) ToTopicV2DataSetRelationArrayOutput() TopicV2DataSetRelationArrayOutput {
-	return i.ToTopicV2DataSetRelationArrayOutputWithContext(context.Background())
-}
-
-func (i TopicV2DataSetRelationArray) ToTopicV2DataSetRelationArrayOutputWithContext(ctx context.Context) TopicV2DataSetRelationArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(TopicV2DataSetRelationArrayOutput)
-}
-
-// A relation between two datasets referenced by a V2 (SEMANTIC_VIEW) topic.
-type TopicV2DataSetRelationOutput struct{ *pulumi.OutputState }
-
-func (TopicV2DataSetRelationOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*TopicV2DataSetRelation)(nil)).Elem()
-}
-
-func (o TopicV2DataSetRelationOutput) ToTopicV2DataSetRelationOutput() TopicV2DataSetRelationOutput {
-	return o
-}
-
-func (o TopicV2DataSetRelationOutput) ToTopicV2DataSetRelationOutputWithContext(ctx context.Context) TopicV2DataSetRelationOutput {
-	return o
-}
-
-func (o TopicV2DataSetRelationOutput) Left() TopicV2DataSetRelationEndpointOutput {
-	return o.ApplyT(func(v TopicV2DataSetRelation) TopicV2DataSetRelationEndpoint { return v.Left }).(TopicV2DataSetRelationEndpointOutput)
-}
-
-func (o TopicV2DataSetRelationOutput) Right() TopicV2DataSetRelationEndpointOutput {
-	return o.ApplyT(func(v TopicV2DataSetRelation) TopicV2DataSetRelationEndpoint { return v.Right }).(TopicV2DataSetRelationEndpointOutput)
-}
-
-type TopicV2DataSetRelationArrayOutput struct{ *pulumi.OutputState }
-
-func (TopicV2DataSetRelationArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]TopicV2DataSetRelation)(nil)).Elem()
-}
-
-func (o TopicV2DataSetRelationArrayOutput) ToTopicV2DataSetRelationArrayOutput() TopicV2DataSetRelationArrayOutput {
-	return o
-}
-
-func (o TopicV2DataSetRelationArrayOutput) ToTopicV2DataSetRelationArrayOutputWithContext(ctx context.Context) TopicV2DataSetRelationArrayOutput {
-	return o
-}
-
-func (o TopicV2DataSetRelationArrayOutput) Index(i pulumi.IntInput) TopicV2DataSetRelationOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TopicV2DataSetRelation {
-		return vs[0].([]TopicV2DataSetRelation)[vs[1].(int)]
-	}).(TopicV2DataSetRelationOutput)
-}
-
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDecimalPlacesConfigurationInput)(nil)).Elem(), TemplateDecimalPlacesConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDecimalPlacesConfigurationPtrInput)(nil)).Elem(), TemplateDecimalPlacesConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDecimalValueWhenUnsetConfigurationInput)(nil)).Elem(), TemplateDecimalValueWhenUnsetConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDecimalValueWhenUnsetConfigurationPtrInput)(nil)).Elem(), TemplateDecimalValueWhenUnsetConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDefaultDateTimePickerControlOptionsInput)(nil)).Elem(), TemplateDefaultDateTimePickerControlOptionsArgs{})
@@ -86824,8 +86860,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TopicV2CustomInstructionsPtrInput)(nil)).Elem(), TopicV2CustomInstructionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TopicV2DataSetReferenceInput)(nil)).Elem(), TopicV2DataSetReferenceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TopicV2DataSetReferenceArrayInput)(nil)).Elem(), TopicV2DataSetReferenceArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*TopicV2DataSetRelationInput)(nil)).Elem(), TopicV2DataSetRelationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*TopicV2DataSetRelationArrayInput)(nil)).Elem(), TopicV2DataSetRelationArray{})
+	pulumi.RegisterOutputType(TemplateDecimalPlacesConfigurationOutput{})
+	pulumi.RegisterOutputType(TemplateDecimalPlacesConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(TemplateDecimalValueWhenUnsetConfigurationOutput{})
 	pulumi.RegisterOutputType(TemplateDecimalValueWhenUnsetConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(TemplateDefaultDateTimePickerControlOptionsOutput{})
@@ -87811,6 +87847,4 @@ func init() {
 	pulumi.RegisterOutputType(TopicV2CustomInstructionsPtrOutput{})
 	pulumi.RegisterOutputType(TopicV2DataSetReferenceOutput{})
 	pulumi.RegisterOutputType(TopicV2DataSetReferenceArrayOutput{})
-	pulumi.RegisterOutputType(TopicV2DataSetRelationOutput{})
-	pulumi.RegisterOutputType(TopicV2DataSetRelationArrayOutput{})
 }

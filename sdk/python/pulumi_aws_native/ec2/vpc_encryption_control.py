@@ -23,8 +23,10 @@ __all__ = ['VpcEncryptionControlInitArgs', 'VpcEncryptionControl']
 @pulumi.input_type
 class VpcEncryptionControlInitArgs:
     def __init__(__self__, *,
+                 api_gateway_v2_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlApiGatewayV2ExclusionInput']] = None,
                  egress_only_internet_gateway_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlEgressOnlyInternetGatewayExclusionInput']] = None,
                  elastic_file_system_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlElasticFileSystemExclusionInput']] = None,
+                 global_accelerator_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlGlobalAcceleratorExclusionInput']] = None,
                  internet_gateway_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlInternetGatewayExclusionInput']] = None,
                  lambda_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlLambdaExclusionInput']] = None,
                  mode: pulumi.Input[Optional['VpcEncryptionControlMode']] = None,
@@ -37,8 +39,10 @@ class VpcEncryptionControlInitArgs:
         """
         The set of arguments for constructing a VpcEncryptionControl resource.
 
+        :param pulumi.Input['VpcEncryptionControlApiGatewayV2ExclusionInput'] api_gateway_v2_exclusion_input: Used to enable or disable API Gateway V2 exclusion
         :param pulumi.Input['VpcEncryptionControlEgressOnlyInternetGatewayExclusionInput'] egress_only_internet_gateway_exclusion_input: Used to enable or disable EIGW exclusion
         :param pulumi.Input['VpcEncryptionControlElasticFileSystemExclusionInput'] elastic_file_system_exclusion_input: Used to enable or disable EFS exclusion
+        :param pulumi.Input['VpcEncryptionControlGlobalAcceleratorExclusionInput'] global_accelerator_exclusion_input: Used to enable or disable Global Accelerator exclusion
         :param pulumi.Input['VpcEncryptionControlInternetGatewayExclusionInput'] internet_gateway_exclusion_input: Used to enable or disable IGW exclusion
         :param pulumi.Input['VpcEncryptionControlLambdaExclusionInput'] lambda_exclusion_input: Used to enable or disable Lambda exclusion
         :param pulumi.Input['VpcEncryptionControlMode'] mode: The VPC encryption control mode, either monitor or enforce.
@@ -49,10 +53,14 @@ class VpcEncryptionControlInitArgs:
         :param pulumi.Input['VpcEncryptionControlVpcLatticeExclusionInput'] vpc_lattice_exclusion_input: Used to enable or disable Vpc Lattice exclusion
         :param pulumi.Input['VpcEncryptionControlVpcPeeringExclusionInput'] vpc_peering_exclusion_input: Used to enable or disable VPC peering exclusion
         """
+        if api_gateway_v2_exclusion_input is not None:
+            pulumi.set(__self__, "api_gateway_v2_exclusion_input", api_gateway_v2_exclusion_input)
         if egress_only_internet_gateway_exclusion_input is not None:
             pulumi.set(__self__, "egress_only_internet_gateway_exclusion_input", egress_only_internet_gateway_exclusion_input)
         if elastic_file_system_exclusion_input is not None:
             pulumi.set(__self__, "elastic_file_system_exclusion_input", elastic_file_system_exclusion_input)
+        if global_accelerator_exclusion_input is not None:
+            pulumi.set(__self__, "global_accelerator_exclusion_input", global_accelerator_exclusion_input)
         if internet_gateway_exclusion_input is not None:
             pulumi.set(__self__, "internet_gateway_exclusion_input", internet_gateway_exclusion_input)
         if lambda_exclusion_input is not None:
@@ -71,6 +79,18 @@ class VpcEncryptionControlInitArgs:
             pulumi.set(__self__, "vpc_lattice_exclusion_input", vpc_lattice_exclusion_input)
         if vpc_peering_exclusion_input is not None:
             pulumi.set(__self__, "vpc_peering_exclusion_input", vpc_peering_exclusion_input)
+
+    @_builtins.property
+    @pulumi.getter(name="apiGatewayV2ExclusionInput")
+    def api_gateway_v2_exclusion_input(self) -> pulumi.Input[Optional['VpcEncryptionControlApiGatewayV2ExclusionInput']]:
+        """
+        Used to enable or disable API Gateway V2 exclusion
+        """
+        return pulumi.get(self, "api_gateway_v2_exclusion_input")
+
+    @api_gateway_v2_exclusion_input.setter
+    def api_gateway_v2_exclusion_input(self, value: pulumi.Input[Optional['VpcEncryptionControlApiGatewayV2ExclusionInput']]):
+        pulumi.set(self, "api_gateway_v2_exclusion_input", value)
 
     @_builtins.property
     @pulumi.getter(name="egressOnlyInternetGatewayExclusionInput")
@@ -95,6 +115,18 @@ class VpcEncryptionControlInitArgs:
     @elastic_file_system_exclusion_input.setter
     def elastic_file_system_exclusion_input(self, value: pulumi.Input[Optional['VpcEncryptionControlElasticFileSystemExclusionInput']]):
         pulumi.set(self, "elastic_file_system_exclusion_input", value)
+
+    @_builtins.property
+    @pulumi.getter(name="globalAcceleratorExclusionInput")
+    def global_accelerator_exclusion_input(self) -> pulumi.Input[Optional['VpcEncryptionControlGlobalAcceleratorExclusionInput']]:
+        """
+        Used to enable or disable Global Accelerator exclusion
+        """
+        return pulumi.get(self, "global_accelerator_exclusion_input")
+
+    @global_accelerator_exclusion_input.setter
+    def global_accelerator_exclusion_input(self, value: pulumi.Input[Optional['VpcEncryptionControlGlobalAcceleratorExclusionInput']]):
+        pulumi.set(self, "global_accelerator_exclusion_input", value)
 
     @_builtins.property
     @pulumi.getter(name="internetGatewayExclusionInput")
@@ -211,8 +243,10 @@ class VpcEncryptionControl(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 api_gateway_v2_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlApiGatewayV2ExclusionInput']] = None,
                  egress_only_internet_gateway_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlEgressOnlyInternetGatewayExclusionInput']] = None,
                  elastic_file_system_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlElasticFileSystemExclusionInput']] = None,
+                 global_accelerator_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlGlobalAcceleratorExclusionInput']] = None,
                  internet_gateway_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlInternetGatewayExclusionInput']] = None,
                  lambda_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlLambdaExclusionInput']] = None,
                  mode: pulumi.Input[Optional['VpcEncryptionControlMode']] = None,
@@ -228,8 +262,10 @@ class VpcEncryptionControl(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input['VpcEncryptionControlApiGatewayV2ExclusionInput'] api_gateway_v2_exclusion_input: Used to enable or disable API Gateway V2 exclusion
         :param pulumi.Input['VpcEncryptionControlEgressOnlyInternetGatewayExclusionInput'] egress_only_internet_gateway_exclusion_input: Used to enable or disable EIGW exclusion
         :param pulumi.Input['VpcEncryptionControlElasticFileSystemExclusionInput'] elastic_file_system_exclusion_input: Used to enable or disable EFS exclusion
+        :param pulumi.Input['VpcEncryptionControlGlobalAcceleratorExclusionInput'] global_accelerator_exclusion_input: Used to enable or disable Global Accelerator exclusion
         :param pulumi.Input['VpcEncryptionControlInternetGatewayExclusionInput'] internet_gateway_exclusion_input: Used to enable or disable IGW exclusion
         :param pulumi.Input['VpcEncryptionControlLambdaExclusionInput'] lambda_exclusion_input: Used to enable or disable Lambda exclusion
         :param pulumi.Input['VpcEncryptionControlMode'] mode: The VPC encryption control mode, either monitor or enforce.
@@ -264,8 +300,10 @@ class VpcEncryptionControl(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 api_gateway_v2_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlApiGatewayV2ExclusionInput']] = None,
                  egress_only_internet_gateway_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlEgressOnlyInternetGatewayExclusionInput']] = None,
                  elastic_file_system_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlElasticFileSystemExclusionInput']] = None,
+                 global_accelerator_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlGlobalAcceleratorExclusionInput']] = None,
                  internet_gateway_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlInternetGatewayExclusionInput']] = None,
                  lambda_exclusion_input: pulumi.Input[Optional['VpcEncryptionControlLambdaExclusionInput']] = None,
                  mode: pulumi.Input[Optional['VpcEncryptionControlMode']] = None,
@@ -284,8 +322,10 @@ class VpcEncryptionControl(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = VpcEncryptionControlInitArgs.__new__(VpcEncryptionControlInitArgs)
 
+            __props__.__dict__["api_gateway_v2_exclusion_input"] = api_gateway_v2_exclusion_input
             __props__.__dict__["egress_only_internet_gateway_exclusion_input"] = egress_only_internet_gateway_exclusion_input
             __props__.__dict__["elastic_file_system_exclusion_input"] = elastic_file_system_exclusion_input
+            __props__.__dict__["global_accelerator_exclusion_input"] = global_accelerator_exclusion_input
             __props__.__dict__["internet_gateway_exclusion_input"] = internet_gateway_exclusion_input
             __props__.__dict__["lambda_exclusion_input"] = lambda_exclusion_input
             __props__.__dict__["mode"] = mode
@@ -323,8 +363,10 @@ class VpcEncryptionControl(pulumi.CustomResource):
 
         __props__ = VpcEncryptionControlInitArgs.__new__(VpcEncryptionControlInitArgs)
 
+        __props__.__dict__["api_gateway_v2_exclusion_input"] = None
         __props__.__dict__["egress_only_internet_gateway_exclusion_input"] = None
         __props__.__dict__["elastic_file_system_exclusion_input"] = None
+        __props__.__dict__["global_accelerator_exclusion_input"] = None
         __props__.__dict__["internet_gateway_exclusion_input"] = None
         __props__.__dict__["lambda_exclusion_input"] = None
         __props__.__dict__["mode"] = None
@@ -347,6 +389,14 @@ class VpcEncryptionControl(pulumi.CustomResource):
         return pulumi.runtime.exists_resource(None, 'aws-native:ec2:VpcEncryptionControl', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
+    @pulumi.getter(name="apiGatewayV2ExclusionInput")
+    def api_gateway_v2_exclusion_input(self) -> pulumi.Output[Optional['VpcEncryptionControlApiGatewayV2ExclusionInput']]:
+        """
+        Used to enable or disable API Gateway V2 exclusion
+        """
+        return pulumi.get(self, "api_gateway_v2_exclusion_input")
+
+    @_builtins.property
     @pulumi.getter(name="egressOnlyInternetGatewayExclusionInput")
     def egress_only_internet_gateway_exclusion_input(self) -> pulumi.Output[Optional['VpcEncryptionControlEgressOnlyInternetGatewayExclusionInput']]:
         """
@@ -361,6 +411,14 @@ class VpcEncryptionControl(pulumi.CustomResource):
         Used to enable or disable EFS exclusion
         """
         return pulumi.get(self, "elastic_file_system_exclusion_input")
+
+    @_builtins.property
+    @pulumi.getter(name="globalAcceleratorExclusionInput")
+    def global_accelerator_exclusion_input(self) -> pulumi.Output[Optional['VpcEncryptionControlGlobalAcceleratorExclusionInput']]:
+        """
+        Used to enable or disable Global Accelerator exclusion
+        """
+        return pulumi.get(self, "global_accelerator_exclusion_input")
 
     @_builtins.property
     @pulumi.getter(name="internetGatewayExclusionInput")

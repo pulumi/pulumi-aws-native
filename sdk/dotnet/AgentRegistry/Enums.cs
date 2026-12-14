@@ -132,7 +132,7 @@ namespace Pulumi.AwsNative.AgentRegistry
     }
 
     /// <summary>
-    /// The source from which resources are detected. ORGANIZATION sources resources from all member accounts of an AWS Organization.
+    /// The source from which resources are detected. ORGANIZATION sources resources from the management account and all member accounts of an AWS Organization. ACCOUNT sources resources from only the AWS account that owns the registry, and doesn't require an organization. An account can have one ACCOUNT-scoped registry per Region, including one with auto-detection disabled, so replacing it requires deleting the existing registry first. The scope can't be changed after it is set.
     /// </summary>
     [EnumType]
     public readonly struct RegistryAutoDetectionScope : IEquatable<RegistryAutoDetectionScope>
@@ -145,6 +145,7 @@ namespace Pulumi.AwsNative.AgentRegistry
         }
 
         public static RegistryAutoDetectionScope Organization { get; } = new RegistryAutoDetectionScope("ORGANIZATION");
+        public static RegistryAutoDetectionScope Account { get; } = new RegistryAutoDetectionScope("ACCOUNT");
 
         public static bool operator ==(RegistryAutoDetectionScope left, RegistryAutoDetectionScope right) => left.Equals(right);
         public static bool operator !=(RegistryAutoDetectionScope left, RegistryAutoDetectionScope right) => !left.Equals(right);

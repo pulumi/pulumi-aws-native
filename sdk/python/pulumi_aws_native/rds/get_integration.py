@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from .. import outputs as _root_outputs
 
 __all__ = [
@@ -24,13 +25,16 @@ __all__ = [
 
 @pulumi.output_type
 class GetIntegrationResult:
-    def __init__(__self__, create_time=None, data_filter=None, description=None, integration_arn=None, integration_name=None, tags=None):
+    def __init__(__self__, create_time=None, data_filter=None, data_rules=None, description=None, integration_arn=None, integration_name=None, statistics=None, tags=None):
         if create_time and not isinstance(create_time, str):
             raise TypeError("Expected argument 'create_time' to be a str")
         pulumi.set(__self__, "create_time", create_time)
         if data_filter and not isinstance(data_filter, str):
             raise TypeError("Expected argument 'data_filter' to be a str")
         pulumi.set(__self__, "data_filter", data_filter)
+        if data_rules and not isinstance(data_rules, str):
+            raise TypeError("Expected argument 'data_rules' to be a str")
+        pulumi.set(__self__, "data_rules", data_rules)
         if description and not isinstance(description, str):
             raise TypeError("Expected argument 'description' to be a str")
         pulumi.set(__self__, "description", description)
@@ -40,6 +44,9 @@ class GetIntegrationResult:
         if integration_name and not isinstance(integration_name, str):
             raise TypeError("Expected argument 'integration_name' to be a str")
         pulumi.set(__self__, "integration_name", integration_name)
+        if statistics and not isinstance(statistics, dict):
+            raise TypeError("Expected argument 'statistics' to be a dict")
+        pulumi.set(__self__, "statistics", statistics)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -59,6 +66,11 @@ class GetIntegrationResult:
         Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse.
         """
         return pulumi.get(self, "data_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="dataRules")
+    def data_rules(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "data_rules")
 
     @_builtins.property
     @pulumi.getter
@@ -86,9 +98,14 @@ class GetIntegrationResult:
 
     @_builtins.property
     @pulumi.getter
+    def statistics(self) -> Optional['outputs.IntegrationStatistics']:
+        return pulumi.get(self, "statistics")
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> Optional[Sequence['_root_outputs.Tag']]:
         """
-        A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+        An optional array of key-value pairs to apply to this integration.
         """
         return pulumi.get(self, "tags")
 
@@ -101,9 +118,11 @@ class AwaitableGetIntegrationResult(GetIntegrationResult):
         return GetIntegrationResult(
             create_time=self.create_time,
             data_filter=self.data_filter,
+            data_rules=self.data_rules,
             description=self.description,
             integration_arn=self.integration_arn,
             integration_name=self.integration_name,
+            statistics=self.statistics,
             tags=self.tags)
 
 
@@ -122,9 +141,11 @@ def get_integration(integration_arn: Optional[_builtins.str] = None,
     return AwaitableGetIntegrationResult(
         create_time=pulumi.get(__ret__, 'create_time'),
         data_filter=pulumi.get(__ret__, 'data_filter'),
+        data_rules=pulumi.get(__ret__, 'data_rules'),
         description=pulumi.get(__ret__, 'description'),
         integration_arn=pulumi.get(__ret__, 'integration_arn'),
         integration_name=pulumi.get(__ret__, 'integration_name'),
+        statistics=pulumi.get(__ret__, 'statistics'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_integration_output(integration_arn: pulumi.Input[Optional[_builtins.str]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetIntegrationResult]:
@@ -140,7 +161,9 @@ def get_integration_output(integration_arn: pulumi.Input[Optional[_builtins.str]
     return __ret__.apply(lambda __response__: GetIntegrationResult(
         create_time=pulumi.get(__response__, 'create_time'),
         data_filter=pulumi.get(__response__, 'data_filter'),
+        data_rules=pulumi.get(__response__, 'data_rules'),
         description=pulumi.get(__response__, 'description'),
         integration_arn=pulumi.get(__response__, 'integration_arn'),
         integration_name=pulumi.get(__response__, 'integration_name'),
+        statistics=pulumi.get(__response__, 'statistics'),
         tags=pulumi.get(__response__, 'tags')))

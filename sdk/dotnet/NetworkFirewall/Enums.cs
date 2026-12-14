@@ -276,6 +276,37 @@ namespace Pulumi.AwsNative.NetworkFirewall
     }
 
     /// <summary>
+    /// For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
+    /// </summary>
+    [EnumType]
+    public readonly struct FirewallTransparentFilteringNatScope : IEquatable<FirewallTransparentFilteringNatScope>
+    {
+        private readonly string _value;
+
+        private FirewallTransparentFilteringNatScope(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static FirewallTransparentFilteringNatScope NatAll { get; } = new FirewallTransparentFilteringNatScope("NAT_ALL");
+        public static FirewallTransparentFilteringNatScope NatNone { get; } = new FirewallTransparentFilteringNatScope("NAT_NONE");
+
+        public static bool operator ==(FirewallTransparentFilteringNatScope left, FirewallTransparentFilteringNatScope right) => left.Equals(right);
+        public static bool operator !=(FirewallTransparentFilteringNatScope left, FirewallTransparentFilteringNatScope right) => !left.Equals(right);
+
+        public static explicit operator string(FirewallTransparentFilteringNatScope value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is FirewallTransparentFilteringNatScope other && Equals(other);
+        public bool Equals(FirewallTransparentFilteringNatScope other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The type of storage destination to send these logs to. You can send logs to an Amazon S3 bucket, a CloudWatch log group, or a Firehose delivery stream.
     /// </summary>
     [EnumType]
@@ -671,6 +702,38 @@ namespace Pulumi.AwsNative.NetworkFirewall
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is TlsInspectionConfigurationRevokedStatusAction other && Equals(other);
         public bool Equals(TlsInspectionConfigurationRevokedStatusAction other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+    /// </summary>
+    [EnumType]
+    public readonly struct TlsInspectionConfigurationServerCertificateScopeDeploymentMode : IEquatable<TlsInspectionConfigurationServerCertificateScopeDeploymentMode>
+    {
+        private readonly string _value;
+
+        private TlsInspectionConfigurationServerCertificateScopeDeploymentMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static TlsInspectionConfigurationServerCertificateScopeDeploymentMode TransparentFirewallOnly { get; } = new TlsInspectionConfigurationServerCertificateScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY");
+        public static TlsInspectionConfigurationServerCertificateScopeDeploymentMode ExplicitProxyOnly { get; } = new TlsInspectionConfigurationServerCertificateScopeDeploymentMode("EXPLICIT_PROXY_ONLY");
+        public static TlsInspectionConfigurationServerCertificateScopeDeploymentMode All { get; } = new TlsInspectionConfigurationServerCertificateScopeDeploymentMode("ALL");
+
+        public static bool operator ==(TlsInspectionConfigurationServerCertificateScopeDeploymentMode left, TlsInspectionConfigurationServerCertificateScopeDeploymentMode right) => left.Equals(right);
+        public static bool operator !=(TlsInspectionConfigurationServerCertificateScopeDeploymentMode left, TlsInspectionConfigurationServerCertificateScopeDeploymentMode right) => !left.Equals(right);
+
+        public static explicit operator string(TlsInspectionConfigurationServerCertificateScopeDeploymentMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is TlsInspectionConfigurationServerCertificateScopeDeploymentMode other && Equals(other);
+        public bool Equals(TlsInspectionConfigurationServerCertificateScopeDeploymentMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

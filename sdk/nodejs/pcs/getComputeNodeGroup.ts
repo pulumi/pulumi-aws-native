@@ -49,6 +49,7 @@ export interface GetComputeNodeGroupResult {
      * The generated unique ID of the compute node group.
      */
     readonly id?: string;
+    readonly instanceHealthChecks?: outputs.pcs.ComputeNodeGroupInstanceHealthChecks;
     /**
      * How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.
      */

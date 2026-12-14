@@ -153,6 +153,7 @@ namespace Pulumi.AwsNative.Ec2
         ///  CFNlong does not currently support updating a single-attach volume to be multi-attach enabled, updating a multi-attach enabled volume to be single-attach, or updating the size or number of I/O operations per second (IOPS) of a multi-attach enabled volume.
         /// </summary>
         public readonly bool? MultiAttachEnabled;
+        public readonly Outputs.VolumeMultiAvailabilityZoneConfiguration? MultiAvailabilityZoneConfiguration;
         /// <summary>
         /// The size of the volume, in GiBs.
         ///   +  Required for new empty volumes.
@@ -186,6 +187,7 @@ namespace Pulumi.AwsNative.Ec2
         ///  The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).
         /// </summary>
         public readonly int? Throughput;
+        public readonly string? TrimOnAttach;
         /// <summary>
         /// The ID of the volume.
         /// </summary>
@@ -231,6 +233,8 @@ namespace Pulumi.AwsNative.Ec2
 
             bool? multiAttachEnabled,
 
+            Outputs.VolumeMultiAvailabilityZoneConfiguration? multiAvailabilityZoneConfiguration,
+
             int? size,
 
             string? snapshotId,
@@ -240,6 +244,8 @@ namespace Pulumi.AwsNative.Ec2
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags,
 
             int? throughput,
+
+            string? trimOnAttach,
 
             string? volumeId,
 
@@ -254,11 +260,13 @@ namespace Pulumi.AwsNative.Ec2
             Iops = iops;
             KmsKeyId = kmsKeyId;
             MultiAttachEnabled = multiAttachEnabled;
+            MultiAvailabilityZoneConfiguration = multiAvailabilityZoneConfiguration;
             Size = size;
             SnapshotId = snapshotId;
             SourceVolumeId = sourceVolumeId;
             Tags = tags;
             Throughput = throughput;
+            TrimOnAttach = trimOnAttach;
             VolumeId = volumeId;
             VolumeInitializationRate = volumeInitializationRate;
             VolumeType = volumeType;

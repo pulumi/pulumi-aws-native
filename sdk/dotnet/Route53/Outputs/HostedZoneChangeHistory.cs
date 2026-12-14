@@ -10,15 +10,18 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Route53.Outputs
 {
 
+    /// <summary>
+    /// The change history feature of a hosted zone. This complex type is read-only and reports whether change history is enabled and, when enabled, the earliest time the hosted zone's change history can be read from.
+    /// </summary>
     [OutputType]
     public sealed class HostedZoneChangeHistory
     {
         /// <summary>
-        /// The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when Status is ENABLED.
+        /// The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when ``Status`` is ``ENABLED``.
         /// </summary>
         public readonly string? RetentionStartsAt;
         /// <summary>
-        /// Whether change history is enabled for the hosted zone.
+        /// Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.
         /// </summary>
         public readonly Pulumi.AwsNative.Route53.HostedZoneChangeHistoryStatus? Status;
 

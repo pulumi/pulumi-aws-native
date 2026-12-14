@@ -24,6 +24,9 @@ namespace Pulumi.AwsNative.InspectorV2.Inputs
         [Input("installationId", required: true)]
         public Input<string> InstallationId { get; set; } = null!;
 
+        [Input("stateToken")]
+        public Input<string>? StateToken { get; set; }
+
         public CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs()
         {
         }

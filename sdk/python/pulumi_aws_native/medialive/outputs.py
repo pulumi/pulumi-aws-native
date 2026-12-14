@@ -516,7 +516,11 @@ class InputMulticastSource(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "sourceIp":
+        if key == "secondarySourceIp":
+            suggest = "secondary_source_ip"
+        elif key == "secondaryUrl":
+            suggest = "secondary_url"
+        elif key == "sourceIp":
             suggest = "source_ip"
 
         if suggest:
@@ -532,14 +536,22 @@ class InputMulticastSource(dict):
 
     def __init__(__self__, *,
                  url: _builtins.str,
+                 secondary_source_ip: Optional[_builtins.str] = None,
+                 secondary_url: Optional[_builtins.str] = None,
                  source_ip: Optional[_builtins.str] = None):
         """
         Pair of multicast url and source ip address (optional) that make up a multicast source.
 
         :param _builtins.str url: This represents the customer's source URL where multicast stream is pulled from.
+        :param _builtins.str secondary_source_ip: This represents the ip address of the device sending the secondary multicast stream.
+        :param _builtins.str secondary_url: This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
         :param _builtins.str source_ip: This represents the ip address of the device sending the multicast stream.
         """
         pulumi.set(__self__, "url", url)
+        if secondary_source_ip is not None:
+            pulumi.set(__self__, "secondary_source_ip", secondary_source_ip)
+        if secondary_url is not None:
+            pulumi.set(__self__, "secondary_url", secondary_url)
         if source_ip is not None:
             pulumi.set(__self__, "source_ip", source_ip)
 
@@ -550,6 +562,22 @@ class InputMulticastSource(dict):
         This represents the customer's source URL where multicast stream is pulled from.
         """
         return pulumi.get(self, "url")
+
+    @_builtins.property
+    @pulumi.getter(name="secondarySourceIp")
+    def secondary_source_ip(self) -> Optional[_builtins.str]:
+        """
+        This represents the ip address of the device sending the secondary multicast stream.
+        """
+        return pulumi.get(self, "secondary_source_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="secondaryUrl")
+    def secondary_url(self) -> Optional[_builtins.str]:
+        """
+        This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
+        """
+        return pulumi.get(self, "secondary_url")
 
     @_builtins.property
     @pulumi.getter(name="sourceIp")

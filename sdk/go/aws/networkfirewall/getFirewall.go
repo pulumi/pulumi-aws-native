@@ -51,6 +51,8 @@ type LookupFirewallResult struct {
 	FirewallPolicyArn *string `pulumi:"firewallPolicyArn"`
 	// A setting indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. When you create a firewall, the operation initializes this setting to `TRUE` .
 	FirewallPolicyChangeProtection *bool `pulumi:"firewallPolicyChangeProtection"`
+	// Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
+	NatGatewayMappings []FirewallNatGatewayMapping `pulumi:"natGatewayMappings"`
 	// The number of VPC endpoint associations attached to the firewall.
 	NumberOfAssociations *int                   `pulumi:"numberOfAssociations"`
 	ProxySettings        *FirewallProxySettings `pulumi:"proxySettings"`
@@ -69,7 +71,8 @@ type LookupFirewallResult struct {
 	// The unique identifier of the transit gateway attachment associated with this firewall. This field is only present for transit gateway-attached firewalls.
 	TransitGatewayAttachmentId *string `pulumi:"transitGatewayAttachmentId"`
 	// The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
-	TransitGatewayId *string `pulumi:"transitGatewayId"`
+	TransitGatewayId *string              `pulumi:"transitGatewayId"`
+	VpcEndpoint      *FirewallVpcEndpoint `pulumi:"vpcEndpoint"`
 }
 
 func LookupFirewallOutput(ctx *pulumi.Context, args LookupFirewallOutputArgs, opts ...pulumi.InvokeOption) LookupFirewallResultOutput {
@@ -152,6 +155,11 @@ func (o LookupFirewallResultOutput) FirewallPolicyChangeProtection() pulumi.Bool
 	return o.ApplyT(func(v LookupFirewallResult) *bool { return v.FirewallPolicyChangeProtection }).(pulumi.BoolPtrOutput)
 }
 
+// Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
+func (o LookupFirewallResultOutput) NatGatewayMappings() FirewallNatGatewayMappingArrayOutput {
+	return o.ApplyT(func(v LookupFirewallResult) []FirewallNatGatewayMapping { return v.NatGatewayMappings }).(FirewallNatGatewayMappingArrayOutput)
+}
+
 // The number of VPC endpoint associations attached to the firewall.
 func (o LookupFirewallResultOutput) NumberOfAssociations() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LookupFirewallResult) *int { return v.NumberOfAssociations }).(pulumi.IntPtrOutput)
@@ -190,6 +198,10 @@ func (o LookupFirewallResultOutput) TransitGatewayAttachmentId() pulumi.StringPt
 // The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
 func (o LookupFirewallResultOutput) TransitGatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupFirewallResult) *string { return v.TransitGatewayId }).(pulumi.StringPtrOutput)
+}
+
+func (o LookupFirewallResultOutput) VpcEndpoint() FirewallVpcEndpointPtrOutput {
+	return o.ApplyT(func(v LookupFirewallResult) *FirewallVpcEndpoint { return v.VpcEndpoint }).(FirewallVpcEndpointPtrOutput)
 }
 
 func init() {

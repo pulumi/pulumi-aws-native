@@ -20,6 +20,12 @@ type OidcProvider struct {
 	Arn pulumi.StringOutput `pulumi:"arn"`
 	// A list of client IDs (also known as audiences) that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
 	ClientIdList pulumi.StringArrayOutput `pulumi:"clientIdList"`
+	// The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+	ContextProvider OidcProviderContextProviderPtrOutput `pulumi:"contextProvider"`
+	// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+	IdentityCenterInstanceArn pulumi.StringPtrOutput `pulumi:"identityCenterInstanceArn"`
+	// The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance.
+	IdentityStoreArn pulumi.StringOutput `pulumi:"identityStoreArn"`
 	// A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide* .
 	Tags aws.TagArrayOutput `pulumi:"tags"`
 	// A list of certificate thumbprints that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
@@ -82,6 +88,10 @@ func OidcProviderExists(ctx *pulumi.Context,
 type oidcProviderArgs struct {
 	// A list of client IDs (also known as audiences) that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
 	ClientIdList []string `pulumi:"clientIdList"`
+	// The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+	ContextProvider *OidcProviderContextProvider `pulumi:"contextProvider"`
+	// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+	IdentityCenterInstanceArn *string `pulumi:"identityCenterInstanceArn"`
 	// A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide* .
 	Tags []aws.Tag `pulumi:"tags"`
 	// A list of certificate thumbprints that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
@@ -96,6 +106,10 @@ type oidcProviderArgs struct {
 type OidcProviderArgs struct {
 	// A list of client IDs (also known as audiences) that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
 	ClientIdList pulumi.StringArrayInput
+	// The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+	ContextProvider OidcProviderContextProviderPtrInput
+	// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+	IdentityCenterInstanceArn pulumi.StringPtrInput
 	// A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide* .
 	Tags aws.TagArrayInput
 	// A list of certificate thumbprints that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
@@ -151,6 +165,21 @@ func (o OidcProviderOutput) Arn() pulumi.StringOutput {
 // A list of client IDs (also known as audiences) that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
 func (o OidcProviderOutput) ClientIdList() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OidcProvider) pulumi.StringArrayOutput { return v.ClientIdList }).(pulumi.StringArrayOutput)
+}
+
+// The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+func (o OidcProviderOutput) ContextProvider() OidcProviderContextProviderPtrOutput {
+	return o.ApplyT(func(v *OidcProvider) OidcProviderContextProviderPtrOutput { return v.ContextProvider }).(OidcProviderContextProviderPtrOutput)
+}
+
+// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+func (o OidcProviderOutput) IdentityCenterInstanceArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OidcProvider) pulumi.StringPtrOutput { return v.IdentityCenterInstanceArn }).(pulumi.StringPtrOutput)
+}
+
+// The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance.
+func (o OidcProviderOutput) IdentityStoreArn() pulumi.StringOutput {
+	return o.ApplyT(func(v *OidcProvider) pulumi.StringOutput { return v.IdentityStoreArn }).(pulumi.StringOutput)
 }
 
 // A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide* .

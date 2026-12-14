@@ -860,7 +860,7 @@ class RuleCapabilityTiersItem(_builtins.str, Enum):
 @pulumi.type_token("aws-native:connect:RulePreEvaluationFilterFilterType")
 class RulePreEvaluationFilterFilterType(_builtins.str, Enum):
     """
-    The type of the filter.
+    The type of filter to apply. Valid values: ``TAG``.
     """
     TAG = "TAG"
 
@@ -868,7 +868,7 @@ class RulePreEvaluationFilterFilterType(_builtins.str, Enum):
 @pulumi.type_token("aws-native:connect:RulePreEvaluationFilterOperator")
 class RulePreEvaluationFilterOperator(_builtins.str, Enum):
     """
-    The comparison operator for the filter.
+    The comparison operator for the filter condition. Valid values: ``EQUALS``.
     """
     EQUALS = "EQUALS"
 
@@ -876,7 +876,9 @@ class RulePreEvaluationFilterOperator(_builtins.str, Enum):
 @pulumi.type_token("aws-native:connect:RulePreEvaluationFilterResourceType")
 class RulePreEvaluationFilterResourceType(_builtins.str, Enum):
     """
-    The type of resource the filter applies to.
+    The type of resource to filter on. Valid values:
+      +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+      +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
     """
     CONTACT = "CONTACT"
     CONTACT_EVALUATION = "CONTACT_EVALUATION"
@@ -908,9 +910,6 @@ class RuleReferenceType(_builtins.str, Enum):
 
 @pulumi.type_token("aws-native:connect:RuleSendInAppNotificationActionPriority")
 class RuleSendInAppNotificationActionPriority(_builtins.str, Enum):
-    """
-    The priority of the notification.
-    """
     HIGH = "HIGH"
     LOW = "LOW"
 
@@ -1162,4 +1161,5 @@ class WorkspaceVisibility(_builtins.str, Enum):
     """
     ALL = "ALL"
     ASSIGNED = "ASSIGNED"
+    PUBLIC = "PUBLIC"
     NONE = "NONE"

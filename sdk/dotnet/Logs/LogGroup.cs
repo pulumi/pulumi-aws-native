@@ -62,6 +62,9 @@ namespace Pulumi.AwsNative.Logs
         [Output("kmsKeyId")]
         public Output<string?> KmsKeyId { get; private set; } = null!;
 
+        [Output("logGroupArn")]
+        public Output<string> LogGroupArn { get; private set; } = null!;
+
         /// <summary>
         /// Specifies the log group class for this log group. There are two classes:
         ///   +  The ``Standard`` log class supports all CWL features.

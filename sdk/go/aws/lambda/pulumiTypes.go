@@ -578,11 +578,11 @@ func (o BuildConfigPropertiesRuntimeConfigPropertiesOutput) Runtime() pulumi.Str
 
 // Specifications that define the characteristics and constraints for compute instances used by the capacity provider.
 type CapacityProviderInstanceRequirements struct {
-	// A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+	// A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
 	AllowedInstanceTypes []string `pulumi:"allowedInstanceTypes"`
 	// A list of supported CPU architectures for compute instances. Valid values include ``x86_64`` and ``arm64``.
 	Architectures []CapacityProviderArchitecture `pulumi:"architectures"`
-	// A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+	// A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
 	ExcludedInstanceTypes []string `pulumi:"excludedInstanceTypes"`
 }
 
@@ -599,11 +599,11 @@ type CapacityProviderInstanceRequirementsInput interface {
 
 // Specifications that define the characteristics and constraints for compute instances used by the capacity provider.
 type CapacityProviderInstanceRequirementsArgs struct {
-	// A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+	// A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
 	AllowedInstanceTypes pulumi.StringArrayInput `pulumi:"allowedInstanceTypes"`
 	// A list of supported CPU architectures for compute instances. Valid values include ``x86_64`` and ``arm64``.
 	Architectures CapacityProviderArchitectureArrayInput `pulumi:"architectures"`
-	// A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+	// A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
 	ExcludedInstanceTypes pulumi.StringArrayInput `pulumi:"excludedInstanceTypes"`
 }
 
@@ -685,7 +685,7 @@ func (o CapacityProviderInstanceRequirementsOutput) ToCapacityProviderInstanceRe
 	}).(CapacityProviderInstanceRequirementsPtrOutput)
 }
 
-// A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+// A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example “g6.*“. If not specified, all compatible instance types are allowed.
 func (o CapacityProviderInstanceRequirementsOutput) AllowedInstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v CapacityProviderInstanceRequirements) []string { return v.AllowedInstanceTypes }).(pulumi.StringArrayOutput)
 }
@@ -695,7 +695,7 @@ func (o CapacityProviderInstanceRequirementsOutput) Architectures() CapacityProv
 	return o.ApplyT(func(v CapacityProviderInstanceRequirements) []CapacityProviderArchitecture { return v.Architectures }).(CapacityProviderArchitectureArrayOutput)
 }
 
-// A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+// A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example “g6.*“.
 func (o CapacityProviderInstanceRequirementsOutput) ExcludedInstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v CapacityProviderInstanceRequirements) []string { return v.ExcludedInstanceTypes }).(pulumi.StringArrayOutput)
 }
@@ -724,7 +724,7 @@ func (o CapacityProviderInstanceRequirementsPtrOutput) Elem() CapacityProviderIn
 	}).(CapacityProviderInstanceRequirementsOutput)
 }
 
-// A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+// A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example “g6.*“. If not specified, all compatible instance types are allowed.
 func (o CapacityProviderInstanceRequirementsPtrOutput) AllowedInstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *CapacityProviderInstanceRequirements) []string {
 		if v == nil {
@@ -744,7 +744,7 @@ func (o CapacityProviderInstanceRequirementsPtrOutput) Architectures() CapacityP
 	}).(CapacityProviderArchitectureArrayOutput)
 }
 
-// A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+// A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example “g6.*“.
 func (o CapacityProviderInstanceRequirementsPtrOutput) ExcludedInstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *CapacityProviderInstanceRequirements) []string {
 		if v == nil {
@@ -1420,7 +1420,7 @@ func (o CapacityProviderTagArrayOutput) Index(i pulumi.IntInput) CapacityProvide
 
 // A scaling policy for the capacity provider that automatically adjusts capacity to maintain a target value for a specific metric.
 type CapacityProviderTargetTrackingScalingPolicy struct {
-	// The predefined metric type to track for scaling decisions.
+	// The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances.
 	PredefinedMetricType CapacityProviderPredefinedMetricType `pulumi:"predefinedMetricType"`
 	// The target value for the metric that the scaling policy attempts to maintain through scaling actions.
 	TargetValue float64 `pulumi:"targetValue"`
@@ -1439,7 +1439,7 @@ type CapacityProviderTargetTrackingScalingPolicyInput interface {
 
 // A scaling policy for the capacity provider that automatically adjusts capacity to maintain a target value for a specific metric.
 type CapacityProviderTargetTrackingScalingPolicyArgs struct {
-	// The predefined metric type to track for scaling decisions.
+	// The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances.
 	PredefinedMetricType CapacityProviderPredefinedMetricTypeInput `pulumi:"predefinedMetricType"`
 	// The target value for the metric that the scaling policy attempts to maintain through scaling actions.
 	TargetValue pulumi.Float64Input `pulumi:"targetValue"`
@@ -1497,7 +1497,7 @@ func (o CapacityProviderTargetTrackingScalingPolicyOutput) ToCapacityProviderTar
 	return o
 }
 
-// The predefined metric type to track for scaling decisions.
+// The predefined metric type to track for scaling decisions. Use “LambdaCapacityProviderAverageCPUUtilization“ to scale on the average CPU utilization of compute instances, or “LambdaCapacityProviderAverageGPUUtilization“ to scale on the average GPU utilization of GPU instances.
 func (o CapacityProviderTargetTrackingScalingPolicyOutput) PredefinedMetricType() CapacityProviderPredefinedMetricTypeOutput {
 	return o.ApplyT(func(v CapacityProviderTargetTrackingScalingPolicy) CapacityProviderPredefinedMetricType {
 		return v.PredefinedMetricType
@@ -4663,7 +4663,14 @@ func (o EventSourceMappingSelfManagedEventSourcePtrOutput) Endpoints() EventSour
 // Specific configuration settings for a self-managed Apache Kafka event source.
 type EventSourceMappingSelfManagedKafkaEventSourceConfig struct {
 	// The identifier for the Kafka consumer group to join. The consumer group ID must be unique among all your Kafka event sources. After creating a Kafka event source mapping with the consumer group ID specified, you cannot update this value. For more information, see [Customizable consumer group ID](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-process.html#services-smaa-topic-add).
-	ConsumerGroupId *string                            `pulumi:"consumerGroupId"`
+	ConsumerGroupId *string `pulumi:"consumerGroupId"`
+	// The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+	//   +  ``Stream`` (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+	//   +  ``Queue`` – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+	//
+	//  If you omit this parameter, Lambda uses ``Stream``.
+	//  You cannot change ``ConsumptionMode`` after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+	//  When ``ConsumptionMode`` is ``Queue``, the ``StartingPosition``, ``StartingPositionTimestamp``, and ``MaximumBatchingWindowInSeconds`` parameters are not supported.
 	ConsumptionMode *EventSourceMappingConsumptionMode `pulumi:"consumptionMode"`
 	// Specific configuration settings for a Kafka schema registry.
 	SchemaRegistryConfig *EventSourceMappingSchemaRegistryConfig `pulumi:"schemaRegistryConfig"`
@@ -4683,7 +4690,14 @@ type EventSourceMappingSelfManagedKafkaEventSourceConfigInput interface {
 // Specific configuration settings for a self-managed Apache Kafka event source.
 type EventSourceMappingSelfManagedKafkaEventSourceConfigArgs struct {
 	// The identifier for the Kafka consumer group to join. The consumer group ID must be unique among all your Kafka event sources. After creating a Kafka event source mapping with the consumer group ID specified, you cannot update this value. For more information, see [Customizable consumer group ID](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-process.html#services-smaa-topic-add).
-	ConsumerGroupId pulumi.StringPtrInput                     `pulumi:"consumerGroupId"`
+	ConsumerGroupId pulumi.StringPtrInput `pulumi:"consumerGroupId"`
+	// The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+	//   +  ``Stream`` (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+	//   +  ``Queue`` – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+	//
+	//  If you omit this parameter, Lambda uses ``Stream``.
+	//  You cannot change ``ConsumptionMode`` after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+	//  When ``ConsumptionMode`` is ``Queue``, the ``StartingPosition``, ``StartingPositionTimestamp``, and ``MaximumBatchingWindowInSeconds`` parameters are not supported.
 	ConsumptionMode EventSourceMappingConsumptionModePtrInput `pulumi:"consumptionMode"`
 	// Specific configuration settings for a Kafka schema registry.
 	SchemaRegistryConfig EventSourceMappingSchemaRegistryConfigPtrInput `pulumi:"schemaRegistryConfig"`
@@ -4772,6 +4786,15 @@ func (o EventSourceMappingSelfManagedKafkaEventSourceConfigOutput) ConsumerGroup
 	return o.ApplyT(func(v EventSourceMappingSelfManagedKafkaEventSourceConfig) *string { return v.ConsumerGroupId }).(pulumi.StringPtrOutput)
 }
 
+// The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+//
+//   - “Stream“ (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+//
+//   - “Queue“ – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+//
+//     If you omit this parameter, Lambda uses “Stream“.
+//     You cannot change “ConsumptionMode“ after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+//     When “ConsumptionMode“ is “Queue“, the “StartingPosition“, “StartingPositionTimestamp“, and “MaximumBatchingWindowInSeconds“ parameters are not supported.
 func (o EventSourceMappingSelfManagedKafkaEventSourceConfigOutput) ConsumptionMode() EventSourceMappingConsumptionModePtrOutput {
 	return o.ApplyT(func(v EventSourceMappingSelfManagedKafkaEventSourceConfig) *EventSourceMappingConsumptionMode {
 		return v.ConsumptionMode
@@ -4819,6 +4842,15 @@ func (o EventSourceMappingSelfManagedKafkaEventSourceConfigPtrOutput) ConsumerGr
 	}).(pulumi.StringPtrOutput)
 }
 
+// The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+//
+//   - “Stream“ (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+//
+//   - “Queue“ – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+//
+//     If you omit this parameter, Lambda uses “Stream“.
+//     You cannot change “ConsumptionMode“ after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+//     When “ConsumptionMode“ is “Queue“, the “StartingPosition“, “StartingPositionTimestamp“, and “MaximumBatchingWindowInSeconds“ parameters are not supported.
 func (o EventSourceMappingSelfManagedKafkaEventSourceConfigPtrOutput) ConsumptionMode() EventSourceMappingConsumptionModePtrOutput {
 	return o.ApplyT(func(v *EventSourceMappingSelfManagedKafkaEventSourceConfig) *EventSourceMappingConsumptionMode {
 		if v == nil {
@@ -8220,6 +8252,14 @@ func (o HooksOutput) MicrovmImageHooks() MicrovmImageHooksPtrOutput {
 
 func (o HooksOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v Hooks) *int { return v.Port }).(pulumi.IntPtrOutput)
+}
+
+// A key-value pair to associate with the layer.
+type LayerTag struct {
+	// The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, numbers, spaces, _, ., :, /, =, +, -, and @.
+	Key string `pulumi:"key"`
+	// The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length. You can use any of the following characters: the set of Unicode letters, numbers, spaces, _, ., :, /, =, +, -, and @.
+	Value string `pulumi:"value"`
 }
 
 type LayerVersionContent struct {

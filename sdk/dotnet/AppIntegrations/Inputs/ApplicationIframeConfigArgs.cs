@@ -10,10 +10,17 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.AppIntegrations.Inputs
 {
 
+    /// <summary>
+    /// The iframe configuration for the application.
+    /// </summary>
     public sealed class ApplicationIframeConfigArgs : global::Pulumi.ResourceArgs
     {
         [Input("allow")]
         private InputList<string>? _allow;
+
+        /// <summary>
+        /// The list of features that are allowed in the iframe.
+        /// </summary>
         public InputList<string> Allow
         {
             get => _allow ?? (_allow = new InputList<string>());
@@ -22,6 +29,10 @@ namespace Pulumi.AwsNative.AppIntegrations.Inputs
 
         [Input("sandbox")]
         private InputList<string>? _sandbox;
+
+        /// <summary>
+        /// The list of sandbox attributes for the iframe.
+        /// </summary>
         public InputList<string> Sandbox
         {
             get => _sandbox ?? (_sandbox = new InputList<string>());

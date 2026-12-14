@@ -52,6 +52,7 @@ export class HubV2 extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly hubV2Arn: pulumi.Output<string>;
     declare public readonly networkScanning: pulumi.Output<outputs.securityhub.HubV2NetworkScanning | undefined>;
+    declare public readonly securityHubPlan: pulumi.Output<enums.securityhub.HubV2SecurityHubPlan | undefined>;
     /**
      * The date and time when the service was enabled in the account.
      */
@@ -73,12 +74,14 @@ export class HubV2 extends pulumi.CustomResource {
         opts = opts || {};
         if (!opts.id) {
             resourceInputs["networkScanning"] = args?.networkScanning;
+            resourceInputs["securityHubPlan"] = args?.securityHubPlan;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["hubV2Arn"] = undefined /*out*/;
             resourceInputs["subscribedAt"] = undefined /*out*/;
         } else {
             resourceInputs["hubV2Arn"] = undefined /*out*/;
             resourceInputs["networkScanning"] = undefined /*out*/;
+            resourceInputs["securityHubPlan"] = undefined /*out*/;
             resourceInputs["subscribedAt"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
         }
@@ -92,6 +95,7 @@ export class HubV2 extends pulumi.CustomResource {
  */
 export interface HubV2Args {
     networkScanning?: pulumi.Input<inputs.securityhub.HubV2NetworkScanningArgs | undefined>;
+    securityHubPlan?: pulumi.Input<enums.securityhub.HubV2SecurityHubPlan | undefined>;
     /**
      * The tags to add to the hub V2 resource when you enable Security Hub CSPM.
      */

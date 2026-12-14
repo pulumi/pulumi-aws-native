@@ -61,9 +61,80 @@
       "maxLength" : 64,
       "pattern" : "[A-Z0-9]+",
       "type" : "string"
+    },
+    "ContextProvider" : {
+      "description" : "The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.",
+      "$ref" : "#/definitions/ContextProvider"
+    },
+    "IdentityCenterInstanceArn" : {
+      "description" : "The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.",
+      "minLength" : 10,
+      "maxLength" : 1224,
+      "type" : "string"
+    },
+    "IdentityStoreArn" : {
+      "description" : "The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance. This is derived and read-only.",
+      "minLength" : 62,
+      "maxLength" : 93,
+      "type" : "string"
     }
   },
   "definitions" : {
+    "ContextProvider" : {
+      "description" : "The context provider configuration for the SAML provider (Trusted Context Injection).",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "SubjectSourceKey" : {
+          "description" : "The source key from the identity provider assertion used to derive the subject.",
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 128
+        },
+        "SubjectTypeValue" : {
+          "description" : "The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.",
+          "type" : "string",
+          "minLength" : 0,
+          "maxLength" : 128
+        },
+        "SubjectTypeSourceKey" : {
+          "description" : "The source key from the identity provider assertion used to derive the subject type. Mutually exclusive with SubjectTypeValue.",
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 128
+        },
+        "KeyDefinitionList" : {
+          "description" : "A list of source-to-target key mappings, up to 10. Order is not significant.",
+          "type" : "array",
+          "insertionOrder" : false,
+          "items" : {
+            "$ref" : "#/definitions/ContextProviderKeyDefinition"
+          },
+          "maxItems" : 10
+        }
+      },
+      "required" : [ "SubjectSourceKey" ]
+    },
+    "ContextProviderKeyDefinition" : {
+      "description" : "A source-to-target key mapping for the context provider.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "SourceKey" : {
+          "description" : "The source key in the identity provider assertion.",
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 128
+        },
+        "TargetKey" : {
+          "description" : "The target key to map the source key to.",
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 128
+        }
+      },
+      "required" : [ "SourceKey" ]
+    },
     "Tag" : {
       "description" : "A key-value pair to associate with a resource.",
       "type" : "object",
@@ -106,18 +177,18 @@
     }
   },
   "createOnlyProperties" : [ "/properties/Name", "/properties/AddPrivateKey", "/properties/RemovePrivateKey" ],
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/SamlProviderUUID" ],
+  "readOnlyProperties" : [ "/properties/Arn", "/properties/SamlProviderUUID", "/properties/IdentityStoreArn" ],
   "writeOnlyProperties" : [ "/properties/AddPrivateKey", "/properties/RemovePrivateKey" ],
   "primaryIdentifier" : [ "/properties/Arn" ],
   "handlers" : {
     "create" : {
-      "permissions" : [ "iam:CreateSAMLProvider", "iam:GetSAMLProvider", "iam:TagSAMLProvider" ]
+      "permissions" : [ "iam:CreateSAMLProvider", "iam:GetSAMLProvider", "iam:TagSAMLProvider", "sso:ListInstances" ]
     },
     "read" : {
       "permissions" : [ "iam:GetSAMLProvider" ]
     },
     "update" : {
-      "permissions" : [ "iam:UpdateSAMLProvider", "iam:GetSAMLProvider", "iam:TagSAMLProvider", "iam:ListSAMLProviderTags", "iam:UntagSAMLProvider" ]
+      "permissions" : [ "iam:UpdateSAMLProvider", "iam:GetSAMLProvider", "iam:TagSAMLProvider", "iam:ListSAMLProviderTags", "iam:UntagSAMLProvider", "sso:ListInstances" ]
     },
     "delete" : {
       "permissions" : [ "iam:DeleteSAMLProvider" ]

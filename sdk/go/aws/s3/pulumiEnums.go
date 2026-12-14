@@ -1875,6 +1875,171 @@ func (in *bucketDefaultRetentionModePtr) ToBucketDefaultRetentionModePtrOutputWi
 	return pulumi.ToOutputWithContext(ctx, in).(BucketDefaultRetentionModePtrOutput)
 }
 
+type BucketDefaultStorageClass string
+
+const (
+	BucketDefaultStorageClassStandard           = BucketDefaultStorageClass("STANDARD")
+	BucketDefaultStorageClassIntelligentTiering = BucketDefaultStorageClass("INTELLIGENT_TIERING")
+)
+
+func (BucketDefaultStorageClass) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketDefaultStorageClass)(nil)).Elem()
+}
+
+func (e BucketDefaultStorageClass) ToBucketDefaultStorageClassOutput() BucketDefaultStorageClassOutput {
+	return pulumi.ToOutput(e).(BucketDefaultStorageClassOutput)
+}
+
+func (e BucketDefaultStorageClass) ToBucketDefaultStorageClassOutputWithContext(ctx context.Context) BucketDefaultStorageClassOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(BucketDefaultStorageClassOutput)
+}
+
+func (e BucketDefaultStorageClass) ToBucketDefaultStorageClassPtrOutput() BucketDefaultStorageClassPtrOutput {
+	return e.ToBucketDefaultStorageClassPtrOutputWithContext(context.Background())
+}
+
+func (e BucketDefaultStorageClass) ToBucketDefaultStorageClassPtrOutputWithContext(ctx context.Context) BucketDefaultStorageClassPtrOutput {
+	return BucketDefaultStorageClass(e).ToBucketDefaultStorageClassOutputWithContext(ctx).ToBucketDefaultStorageClassPtrOutputWithContext(ctx)
+}
+
+func (e BucketDefaultStorageClass) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e BucketDefaultStorageClass) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e BucketDefaultStorageClass) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e BucketDefaultStorageClass) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type BucketDefaultStorageClassOutput struct{ *pulumi.OutputState }
+
+func (BucketDefaultStorageClassOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BucketDefaultStorageClass)(nil)).Elem()
+}
+
+func (o BucketDefaultStorageClassOutput) ToBucketDefaultStorageClassOutput() BucketDefaultStorageClassOutput {
+	return o
+}
+
+func (o BucketDefaultStorageClassOutput) ToBucketDefaultStorageClassOutputWithContext(ctx context.Context) BucketDefaultStorageClassOutput {
+	return o
+}
+
+func (o BucketDefaultStorageClassOutput) ToBucketDefaultStorageClassPtrOutput() BucketDefaultStorageClassPtrOutput {
+	return o.ToBucketDefaultStorageClassPtrOutputWithContext(context.Background())
+}
+
+func (o BucketDefaultStorageClassOutput) ToBucketDefaultStorageClassPtrOutputWithContext(ctx context.Context) BucketDefaultStorageClassPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BucketDefaultStorageClass) *BucketDefaultStorageClass {
+		return &v
+	}).(BucketDefaultStorageClassPtrOutput)
+}
+
+func (o BucketDefaultStorageClassOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o BucketDefaultStorageClassOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e BucketDefaultStorageClass) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o BucketDefaultStorageClassOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o BucketDefaultStorageClassOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e BucketDefaultStorageClass) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type BucketDefaultStorageClassPtrOutput struct{ *pulumi.OutputState }
+
+func (BucketDefaultStorageClassPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BucketDefaultStorageClass)(nil)).Elem()
+}
+
+func (o BucketDefaultStorageClassPtrOutput) ToBucketDefaultStorageClassPtrOutput() BucketDefaultStorageClassPtrOutput {
+	return o
+}
+
+func (o BucketDefaultStorageClassPtrOutput) ToBucketDefaultStorageClassPtrOutputWithContext(ctx context.Context) BucketDefaultStorageClassPtrOutput {
+	return o
+}
+
+func (o BucketDefaultStorageClassPtrOutput) Elem() BucketDefaultStorageClassOutput {
+	return o.ApplyT(func(v *BucketDefaultStorageClass) BucketDefaultStorageClass {
+		if v != nil {
+			return *v
+		}
+		var ret BucketDefaultStorageClass
+		return ret
+	}).(BucketDefaultStorageClassOutput)
+}
+
+func (o BucketDefaultStorageClassPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o BucketDefaultStorageClassPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *BucketDefaultStorageClass) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// BucketDefaultStorageClassInput is an input type that accepts values of the BucketDefaultStorageClass enum
+// A concrete instance of `BucketDefaultStorageClassInput` can be one of the following:
+//
+//	BucketDefaultStorageClassStandard
+//	BucketDefaultStorageClassIntelligentTiering
+type BucketDefaultStorageClassInput interface {
+	pulumi.Input
+
+	ToBucketDefaultStorageClassOutput() BucketDefaultStorageClassOutput
+	ToBucketDefaultStorageClassOutputWithContext(context.Context) BucketDefaultStorageClassOutput
+}
+
+var bucketDefaultStorageClassPtrType = reflect.TypeOf((**BucketDefaultStorageClass)(nil)).Elem()
+
+type BucketDefaultStorageClassPtrInput interface {
+	pulumi.Input
+
+	ToBucketDefaultStorageClassPtrOutput() BucketDefaultStorageClassPtrOutput
+	ToBucketDefaultStorageClassPtrOutputWithContext(context.Context) BucketDefaultStorageClassPtrOutput
+}
+
+type bucketDefaultStorageClassPtr string
+
+func BucketDefaultStorageClassPtr(v string) BucketDefaultStorageClassPtrInput {
+	return (*bucketDefaultStorageClassPtr)(&v)
+}
+
+func (*bucketDefaultStorageClassPtr) ElementType() reflect.Type {
+	return bucketDefaultStorageClassPtrType
+}
+
+func (in *bucketDefaultStorageClassPtr) ToBucketDefaultStorageClassPtrOutput() BucketDefaultStorageClassPtrOutput {
+	return pulumi.ToOutput(in).(BucketDefaultStorageClassPtrOutput)
+}
+
+func (in *bucketDefaultStorageClassPtr) ToBucketDefaultStorageClassPtrOutputWithContext(ctx context.Context) BucketDefaultStorageClassPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(BucketDefaultStorageClassPtrOutput)
+}
+
 // Indicates whether to replicate delete markers.
 type BucketDeleteMarkerReplicationStatus string
 
@@ -7096,6 +7261,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketCorsRuleAllowedMethodsItemArrayInput)(nil)).Elem(), BucketCorsRuleAllowedMethodsItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketDefaultRetentionModeInput)(nil)).Elem(), BucketDefaultRetentionMode("COMPLIANCE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketDefaultRetentionModePtrInput)(nil)).Elem(), BucketDefaultRetentionMode("COMPLIANCE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketDefaultStorageClassInput)(nil)).Elem(), BucketDefaultStorageClass("STANDARD"))
+	pulumi.RegisterInputType(reflect.TypeOf((*BucketDefaultStorageClassPtrInput)(nil)).Elem(), BucketDefaultStorageClass("STANDARD"))
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketDeleteMarkerReplicationStatusInput)(nil)).Elem(), BucketDeleteMarkerReplicationStatus("Disabled"))
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketDeleteMarkerReplicationStatusPtrInput)(nil)).Elem(), BucketDeleteMarkerReplicationStatus("Disabled"))
 	pulumi.RegisterInputType(reflect.TypeOf((*BucketDestinationFormatInput)(nil)).Elem(), BucketDestinationFormat("CSV"))
@@ -7181,6 +7348,8 @@ func init() {
 	pulumi.RegisterOutputType(BucketCorsRuleAllowedMethodsItemArrayOutput{})
 	pulumi.RegisterOutputType(BucketDefaultRetentionModeOutput{})
 	pulumi.RegisterOutputType(BucketDefaultRetentionModePtrOutput{})
+	pulumi.RegisterOutputType(BucketDefaultStorageClassOutput{})
+	pulumi.RegisterOutputType(BucketDefaultStorageClassPtrOutput{})
 	pulumi.RegisterOutputType(BucketDeleteMarkerReplicationStatusOutput{})
 	pulumi.RegisterOutputType(BucketDeleteMarkerReplicationStatusPtrOutput{})
 	pulumi.RegisterOutputType(BucketDestinationFormatOutput{})

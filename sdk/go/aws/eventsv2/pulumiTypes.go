@@ -756,9 +756,22 @@ func (o EventSourceDetailsPtrOutput) WebhookDetails() EventSourceWebhookDetailsP
 
 // Log settings for the webhook requests an event source receives.
 type EventSourceLogConfiguration struct {
-	// Whether the event payload is included in emitted log records: FULL includes it in every emitted record, and ON_ERROR_ONLY includes it only in error records. The default is ON_ERROR_ONLY.
+	// Specifies whether the webhook request payload is included in emitted log records.
+	//
+	// Valid values:
+	// - FULL - The payload is included in every emitted record.
+	// - ON_ERROR_ONLY - The payload is included only in error records.
+	//
+	// If you do not specify a value, EventBridge uses ON_ERROR_ONLY.
 	IncludePayload *EventSourceLogConfigurationIncludePayload `pulumi:"includePayload"`
-	// The minimum log level: OFF (no logging), ERROR, or INFO. Records below this level are not emitted. The default is OFF.
+	// The minimum level of the log records EventBridge emits.
+	//
+	// Valid values:
+	// - OFF - No log records are emitted.
+	// - ERROR - Only error records are emitted.
+	// - INFO - Error and informational records are emitted.
+	//
+	// If you do not specify a level, EventBridge uses OFF.
 	Level *EventSourceLogConfigurationLevel `pulumi:"level"`
 }
 
@@ -775,9 +788,22 @@ type EventSourceLogConfigurationInput interface {
 
 // Log settings for the webhook requests an event source receives.
 type EventSourceLogConfigurationArgs struct {
-	// Whether the event payload is included in emitted log records: FULL includes it in every emitted record, and ON_ERROR_ONLY includes it only in error records. The default is ON_ERROR_ONLY.
+	// Specifies whether the webhook request payload is included in emitted log records.
+	//
+	// Valid values:
+	// - FULL - The payload is included in every emitted record.
+	// - ON_ERROR_ONLY - The payload is included only in error records.
+	//
+	// If you do not specify a value, EventBridge uses ON_ERROR_ONLY.
 	IncludePayload EventSourceLogConfigurationIncludePayloadPtrInput `pulumi:"includePayload"`
-	// The minimum log level: OFF (no logging), ERROR, or INFO. Records below this level are not emitted. The default is OFF.
+	// The minimum level of the log records EventBridge emits.
+	//
+	// Valid values:
+	// - OFF - No log records are emitted.
+	// - ERROR - Only error records are emitted.
+	// - INFO - Error and informational records are emitted.
+	//
+	// If you do not specify a level, EventBridge uses OFF.
 	Level EventSourceLogConfigurationLevelPtrInput `pulumi:"level"`
 }
 
@@ -859,14 +885,27 @@ func (o EventSourceLogConfigurationOutput) ToEventSourceLogConfigurationPtrOutpu
 	}).(EventSourceLogConfigurationPtrOutput)
 }
 
-// Whether the event payload is included in emitted log records: FULL includes it in every emitted record, and ON_ERROR_ONLY includes it only in error records. The default is ON_ERROR_ONLY.
+// Specifies whether the webhook request payload is included in emitted log records.
+//
+// Valid values:
+// - FULL - The payload is included in every emitted record.
+// - ON_ERROR_ONLY - The payload is included only in error records.
+//
+// If you do not specify a value, EventBridge uses ON_ERROR_ONLY.
 func (o EventSourceLogConfigurationOutput) IncludePayload() EventSourceLogConfigurationIncludePayloadPtrOutput {
 	return o.ApplyT(func(v EventSourceLogConfiguration) *EventSourceLogConfigurationIncludePayload {
 		return v.IncludePayload
 	}).(EventSourceLogConfigurationIncludePayloadPtrOutput)
 }
 
-// The minimum log level: OFF (no logging), ERROR, or INFO. Records below this level are not emitted. The default is OFF.
+// The minimum level of the log records EventBridge emits.
+//
+// Valid values:
+// - OFF - No log records are emitted.
+// - ERROR - Only error records are emitted.
+// - INFO - Error and informational records are emitted.
+//
+// If you do not specify a level, EventBridge uses OFF.
 func (o EventSourceLogConfigurationOutput) Level() EventSourceLogConfigurationLevelPtrOutput {
 	return o.ApplyT(func(v EventSourceLogConfiguration) *EventSourceLogConfigurationLevel { return v.Level }).(EventSourceLogConfigurationLevelPtrOutput)
 }
@@ -895,7 +934,13 @@ func (o EventSourceLogConfigurationPtrOutput) Elem() EventSourceLogConfiguration
 	}).(EventSourceLogConfigurationOutput)
 }
 
-// Whether the event payload is included in emitted log records: FULL includes it in every emitted record, and ON_ERROR_ONLY includes it only in error records. The default is ON_ERROR_ONLY.
+// Specifies whether the webhook request payload is included in emitted log records.
+//
+// Valid values:
+// - FULL - The payload is included in every emitted record.
+// - ON_ERROR_ONLY - The payload is included only in error records.
+//
+// If you do not specify a value, EventBridge uses ON_ERROR_ONLY.
 func (o EventSourceLogConfigurationPtrOutput) IncludePayload() EventSourceLogConfigurationIncludePayloadPtrOutput {
 	return o.ApplyT(func(v *EventSourceLogConfiguration) *EventSourceLogConfigurationIncludePayload {
 		if v == nil {
@@ -905,7 +950,14 @@ func (o EventSourceLogConfigurationPtrOutput) IncludePayload() EventSourceLogCon
 	}).(EventSourceLogConfigurationIncludePayloadPtrOutput)
 }
 
-// The minimum log level: OFF (no logging), ERROR, or INFO. Records below this level are not emitted. The default is OFF.
+// The minimum level of the log records EventBridge emits.
+//
+// Valid values:
+// - OFF - No log records are emitted.
+// - ERROR - Only error records are emitted.
+// - INFO - Error and informational records are emitted.
+//
+// If you do not specify a level, EventBridge uses OFF.
 func (o EventSourceLogConfigurationPtrOutput) Level() EventSourceLogConfigurationLevelPtrOutput {
 	return o.ApplyT(func(v *EventSourceLogConfiguration) *EventSourceLogConfigurationLevel {
 		if v == nil {

@@ -122,10 +122,12 @@ __all__ = [
     'TransitGatewayPeeringAttachmentOptionsMultipathResilienceMode',
     'VpcBlockPublicAccessExclusionInternetGatewayExclusionMode',
     'VpcBlockPublicAccessOptionsInternetGatewayBlockMode',
+    'VpcEncryptionControlApiGatewayV2ExclusionInput',
     'VpcEncryptionControlEgressOnlyInternetGatewayExclusion',
     'VpcEncryptionControlEgressOnlyInternetGatewayExclusionInput',
     'VpcEncryptionControlElasticFileSystemExclusion',
     'VpcEncryptionControlElasticFileSystemExclusionInput',
+    'VpcEncryptionControlGlobalAcceleratorExclusionInput',
     'VpcEncryptionControlInternetGatewayExclusion',
     'VpcEncryptionControlInternetGatewayExclusionInput',
     'VpcEncryptionControlLambdaExclusion',
@@ -1439,6 +1441,15 @@ class VpcBlockPublicAccessOptionsInternetGatewayBlockMode(_builtins.str, Enum):
     BLOCK_INGRESS = "block-ingress"
 
 
+@pulumi.type_token("aws-native:ec2:VpcEncryptionControlApiGatewayV2ExclusionInput")
+class VpcEncryptionControlApiGatewayV2ExclusionInput(_builtins.str, Enum):
+    """
+    Used to enable or disable API Gateway V2 exclusion
+    """
+    ENABLE = "enable"
+    DISABLE = "disable"
+
+
 @pulumi.type_token("aws-native:ec2:VpcEncryptionControlEgressOnlyInternetGatewayExclusion")
 class VpcEncryptionControlEgressOnlyInternetGatewayExclusion(_builtins.str, Enum):
     ENABLE = "enable"
@@ -1464,6 +1475,15 @@ class VpcEncryptionControlElasticFileSystemExclusion(_builtins.str, Enum):
 class VpcEncryptionControlElasticFileSystemExclusionInput(_builtins.str, Enum):
     """
     Used to enable or disable EFS exclusion
+    """
+    ENABLE = "enable"
+    DISABLE = "disable"
+
+
+@pulumi.type_token("aws-native:ec2:VpcEncryptionControlGlobalAcceleratorExclusionInput")
+class VpcEncryptionControlGlobalAcceleratorExclusionInput(_builtins.str, Enum):
+    """
+    Used to enable or disable Global Accelerator exclusion
     """
     ENABLE = "enable"
     DISABLE = "disable"
@@ -1638,6 +1658,7 @@ class VpcEndpointServiceIpAddressType(_builtins.str, Enum):
 class VpcEndpointType(_builtins.str, Enum):
     """
     The type of endpoint.
+     For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
      Default: Gateway
     """
     INTERFACE = "Interface"

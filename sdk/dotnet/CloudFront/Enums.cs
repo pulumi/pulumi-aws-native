@@ -280,9 +280,6 @@ namespace Pulumi.AwsNative.CloudFront
         public override string ToString() => _value;
     }
 
-    /// <summary>
-    /// Set to `anycast-ip-list-only` to serve the domain only on the Anycast IP list of the tenant's connection group. To serve a domain normally, on all CloudFront IP addresses, omit it from `DomainMappings`.
-    /// </summary>
     [EnumType]
     public readonly struct DistributionTenantDomainMappingServeOn : IEquatable<DistributionTenantDomainMappingServeOn>
     {

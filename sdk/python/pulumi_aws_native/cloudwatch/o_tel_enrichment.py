@@ -22,18 +22,34 @@ __all__ = ['OTelEnrichmentArgs', 'OTelEnrichment']
 @pulumi.input_type
 class OTelEnrichmentArgs:
     def __init__(__self__, *,
+                 enable_tag_enrichment: pulumi.Input[Optional[_builtins.bool]] = None,
                  exclude_filters: pulumi.Input[Optional[Sequence[pulumi.Input['OTelEnrichmentMetricSelectorArgs']]]] = None,
                  include_filters: pulumi.Input[Optional[Sequence[pulumi.Input['OTelEnrichmentMetricSelectorArgs']]]] = None):
         """
         The set of arguments for constructing a OTelEnrichment resource.
 
+        :param pulumi.Input[_builtins.bool] enable_tag_enrichment: Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource ARN and resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this property when you create the resource, the default is true. Removing this property from the template does not change the stored value; to change it, set it to true or false.
         :param pulumi.Input[Sequence[pulumi.Input['OTelEnrichmentMetricSelectorArgs']]] exclude_filters: Removes metrics from the include set. Absent or empty means nothing is removed. Evaluated after IncludeFilters, so ExcludeFilters always wins.
         :param pulumi.Input[Sequence[pulumi.Input['OTelEnrichmentMetricSelectorArgs']]] include_filters: Scopes enrichment to a subset of the account's telemetry. Absent or empty means all namespaces are in scope. Present means only these are. The service enforces a combined cap of 100 selectors across IncludeFilters and ExcludeFilters, and rejects more than one selector for the same namespace within a direction.
         """
+        if enable_tag_enrichment is not None:
+            pulumi.set(__self__, "enable_tag_enrichment", enable_tag_enrichment)
         if exclude_filters is not None:
             pulumi.set(__self__, "exclude_filters", exclude_filters)
         if include_filters is not None:
             pulumi.set(__self__, "include_filters", include_filters)
+
+    @_builtins.property
+    @pulumi.getter(name="enableTagEnrichment")
+    def enable_tag_enrichment(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource ARN and resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this property when you create the resource, the default is true. Removing this property from the template does not change the stored value; to change it, set it to true or false.
+        """
+        return pulumi.get(self, "enable_tag_enrichment")
+
+    @enable_tag_enrichment.setter
+    def enable_tag_enrichment(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable_tag_enrichment", value)
 
     @_builtins.property
     @pulumi.getter(name="excludeFilters")
@@ -66,6 +82,7 @@ class OTelEnrichment(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 enable_tag_enrichment: pulumi.Input[Optional[_builtins.bool]] = None,
                  exclude_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OTelEnrichmentMetricSelectorArgs', 'OTelEnrichmentMetricSelectorArgsDict', 'outputs.OTelEnrichmentMetricSelector']]]]] = None,
                  include_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OTelEnrichmentMetricSelectorArgs', 'OTelEnrichmentMetricSelectorArgsDict', 'outputs.OTelEnrichmentMetricSelector']]]]] = None,
                  __props__=None):
@@ -74,6 +91,7 @@ class OTelEnrichment(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.bool] enable_tag_enrichment: Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource ARN and resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this property when you create the resource, the default is true. Removing this property from the template does not change the stored value; to change it, set it to true or false.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OTelEnrichmentMetricSelectorArgs', 'OTelEnrichmentMetricSelectorArgsDict', 'outputs.OTelEnrichmentMetricSelector']]]] exclude_filters: Removes metrics from the include set. Absent or empty means nothing is removed. Evaluated after IncludeFilters, so ExcludeFilters always wins.
         :param pulumi.Input[Sequence[pulumi.Input[Union['OTelEnrichmentMetricSelectorArgs', 'OTelEnrichmentMetricSelectorArgsDict', 'outputs.OTelEnrichmentMetricSelector']]]] include_filters: Scopes enrichment to a subset of the account's telemetry. Absent or empty means all namespaces are in scope. Present means only these are. The service enforces a combined cap of 100 selectors across IncludeFilters and ExcludeFilters, and rejects more than one selector for the same namespace within a direction.
         """
@@ -101,6 +119,7 @@ class OTelEnrichment(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 enable_tag_enrichment: pulumi.Input[Optional[_builtins.bool]] = None,
                  exclude_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OTelEnrichmentMetricSelectorArgs', 'OTelEnrichmentMetricSelectorArgsDict', 'outputs.OTelEnrichmentMetricSelector']]]]] = None,
                  include_filters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['OTelEnrichmentMetricSelectorArgs', 'OTelEnrichmentMetricSelectorArgsDict', 'outputs.OTelEnrichmentMetricSelector']]]]] = None,
                  __props__=None):
@@ -112,6 +131,7 @@ class OTelEnrichment(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = OTelEnrichmentArgs.__new__(OTelEnrichmentArgs)
 
+            __props__.__dict__["enable_tag_enrichment"] = enable_tag_enrichment
             __props__.__dict__["exclude_filters"] = exclude_filters
             __props__.__dict__["include_filters"] = include_filters
             __props__.__dict__["account_id"] = None
@@ -139,6 +159,7 @@ class OTelEnrichment(pulumi.CustomResource):
         __props__ = OTelEnrichmentArgs.__new__(OTelEnrichmentArgs)
 
         __props__.__dict__["account_id"] = None
+        __props__.__dict__["enable_tag_enrichment"] = None
         __props__.__dict__["exclude_filters"] = None
         __props__.__dict__["include_filters"] = None
         __props__.__dict__["status"] = None
@@ -157,6 +178,14 @@ class OTelEnrichment(pulumi.CustomResource):
         The AWS account ID. This is the primary identifier for this singleton resource.
         """
         return pulumi.get(self, "account_id")
+
+    @_builtins.property
+    @pulumi.getter(name="enableTagEnrichment")
+    def enable_tag_enrichment(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource ARN and resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this property when you create the resource, the default is true. Removing this property from the template does not change the stored value; to change it, set it to true or false.
+        """
+        return pulumi.get(self, "enable_tag_enrichment")
 
     @_builtins.property
     @pulumi.getter(name="excludeFilters")

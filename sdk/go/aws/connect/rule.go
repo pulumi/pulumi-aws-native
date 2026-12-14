@@ -24,7 +24,8 @@ type Rule struct {
 	// The Amazon Resource Name (ARN) of the instance.
 	InstanceArn pulumi.StringOutput `pulumi:"instanceArn"`
 	// The name of the rule.
-	Name                 pulumi.StringOutput               `pulumi:"name"`
+	Name pulumi.StringOutput `pulumi:"name"`
+	// The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
 	PreEvaluationFilters RulePreEvaluationFiltersPtrOutput `pulumi:"preEvaluationFilters"`
 	// The publish status of the rule.
 	//  *Allowed values*: ``DRAFT`` | ``PUBLISHED``
@@ -111,7 +112,8 @@ type ruleArgs struct {
 	// The Amazon Resource Name (ARN) of the instance.
 	InstanceArn string `pulumi:"instanceArn"`
 	// The name of the rule.
-	Name                 *string                   `pulumi:"name"`
+	Name *string `pulumi:"name"`
+	// The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
 	PreEvaluationFilters *RulePreEvaluationFilters `pulumi:"preEvaluationFilters"`
 	// The publish status of the rule.
 	//  *Allowed values*: ``DRAFT`` | ``PUBLISHED``
@@ -131,7 +133,8 @@ type RuleArgs struct {
 	// The Amazon Resource Name (ARN) of the instance.
 	InstanceArn pulumi.StringInput
 	// The name of the rule.
-	Name                 pulumi.StringPtrInput
+	Name pulumi.StringPtrInput
+	// The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
 	PreEvaluationFilters RulePreEvaluationFiltersPtrInput
 	// The publish status of the rule.
 	//  *Allowed values*: ``DRAFT`` | ``PUBLISHED``
@@ -199,6 +202,7 @@ func (o RuleOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
+// The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
 func (o RuleOutput) PreEvaluationFilters() RulePreEvaluationFiltersPtrOutput {
 	return o.ApplyT(func(v *Rule) RulePreEvaluationFiltersPtrOutput { return v.PreEvaluationFilters }).(RulePreEvaluationFiltersPtrOutput)
 }

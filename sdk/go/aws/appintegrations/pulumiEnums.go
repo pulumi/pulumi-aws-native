@@ -10,6 +10,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
 type ApplicationAuthConfigAuthType string
 
 const (
@@ -175,6 +176,7 @@ func (in *applicationAuthConfigAuthTypePtr) ToApplicationAuthConfigAuthTypePtrOu
 	return pulumi.ToOutputWithContext(ctx, in).(ApplicationAuthConfigAuthTypePtrOutput)
 }
 
+// Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
 type ApplicationContactHandlingScope string
 
 const (
@@ -340,7 +342,7 @@ func (in *applicationContactHandlingScopePtr) ToApplicationContactHandlingScopeP
 	return pulumi.ToOutputWithContext(ctx, in).(ApplicationContactHandlingScopePtrOutput)
 }
 
-// The type of application
+// The type of application.
 type ApplicationType string
 
 const (

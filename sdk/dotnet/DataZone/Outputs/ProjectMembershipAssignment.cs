@@ -18,15 +18,19 @@ namespace Pulumi.AwsNative.DataZone.Outputs
     {
         public readonly string Designation;
         public readonly Outputs.ProjectMember Member;
+        public readonly string? UserCreatedDesignationId;
 
         [OutputConstructor]
         private ProjectMembershipAssignment(
             string designation,
 
-            Outputs.ProjectMember member)
+            Outputs.ProjectMember member,
+
+            string? userCreatedDesignationId)
         {
             Designation = designation;
             Member = member;
+            UserCreatedDesignationId = userCreatedDesignationId;
         }
     }
 }

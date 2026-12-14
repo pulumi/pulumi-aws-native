@@ -39,6 +39,9 @@ namespace Pulumi.AwsNative.Connect
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
+        /// <summary>
+        /// The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+        /// </summary>
         [Output("preEvaluationFilters")]
         public Output<Outputs.RulePreEvaluationFilters?> PreEvaluationFilters { get; private set; } = null!;
 
@@ -144,6 +147,9 @@ namespace Pulumi.AwsNative.Connect
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+        /// </summary>
         [Input("preEvaluationFilters")]
         public Input<Inputs.RulePreEvaluationFiltersArgs>? PreEvaluationFilters { get; set; }
 

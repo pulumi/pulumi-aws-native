@@ -14,6 +14,10 @@ namespace Pulumi.AwsNative.NetworkFirewall.Outputs
     public sealed class TlsInspectionConfigurationServerCertificateScope
     {
         /// <summary>
+        /// Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+        /// </summary>
+        public readonly Pulumi.AwsNative.NetworkFirewall.TlsInspectionConfigurationServerCertificateScopeDeploymentMode? DeploymentMode;
+        /// <summary>
         /// The destination ports to decrypt for inspection, in Transmission Control Protocol (TCP) format. If not specified, this matches with any destination port.
         /// 
         /// You can specify individual ports, for example `1994` , and you can specify port ranges, such as `1990:1994` .
@@ -44,6 +48,8 @@ namespace Pulumi.AwsNative.NetworkFirewall.Outputs
 
         [OutputConstructor]
         private TlsInspectionConfigurationServerCertificateScope(
+            Pulumi.AwsNative.NetworkFirewall.TlsInspectionConfigurationServerCertificateScopeDeploymentMode? deploymentMode,
+
             ImmutableArray<Outputs.TlsInspectionConfigurationPortRange> destinationPorts,
 
             ImmutableArray<Outputs.TlsInspectionConfigurationAddress> destinations,
@@ -54,6 +60,7 @@ namespace Pulumi.AwsNative.NetworkFirewall.Outputs
 
             ImmutableArray<Outputs.TlsInspectionConfigurationAddress> sources)
         {
+            DeploymentMode = deploymentMode;
             DestinationPorts = destinationPorts;
             Destinations = destinations;
             Protocols = protocols;

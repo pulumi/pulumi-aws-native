@@ -11,7 +11,7 @@ namespace Pulumi.AwsNative.AppIntegrations.Inputs
 {
 
     /// <summary>
-    /// Application source config
+    /// The configuration for where the application should be loaded from.
     /// </summary>
     public sealed class ApplicationSourceConfigPropertiesArgs : global::Pulumi.ResourceArgs
     {

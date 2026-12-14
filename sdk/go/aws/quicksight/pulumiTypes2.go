@@ -6781,10 +6781,10 @@ type DashboardResourcePermission struct {
 	//             following:</p>
 	//          <ul>
 	//             <li>
-	//                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+	//                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
 	//             </li>
 	//             <li>
-	//                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+	//                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
 	//             </li>
 	//             <li>
 	//                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -6814,10 +6814,10 @@ type DashboardResourcePermissionArgs struct {
 	//             following:</p>
 	//          <ul>
 	//             <li>
-	//                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+	//                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
 	//             </li>
 	//             <li>
-	//                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+	//                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
 	//             </li>
 	//             <li>
 	//                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -6890,10 +6890,10 @@ func (o DashboardResourcePermissionOutput) Actions() pulumi.StringArrayOutput {
 //	   following:</p>
 //	<ul>
 //	   <li>
-//	      <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+//	      <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
 //	   </li>
 //	   <li>
-//	      <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+//	      <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
 //	   </li>
 //	   <li>
 //	      <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -11583,7 +11583,7 @@ func (o DashboardShapeConditionalFormatPtrOutput) BackgroundColor() DashboardCon
 
 // <p>A <i>sheet</i>, which is an object that contains a set of visuals that
 //
-//	are viewed together on one page in Amazon Quick. Every analysis and dashboard
+//	are viewed together on one page in Quick. Every analysis and dashboard
 //	contains at least one sheet. Each sheet contains at least one visualization widget, for
 //	example a chart, pivot table, or narrative insight. Sheets can be associated with other
 //	components, such as controls, filters, and so on.</p>
@@ -11597,7 +11597,7 @@ type DashboardSheet struct {
 
 // <p>A <i>sheet</i>, which is an object that contains a set of visuals that
 //
-//	are viewed together on one page in Amazon Quick. Every analysis and dashboard
+//	are viewed together on one page in Quick. Every analysis and dashboard
 //	contains at least one sheet. Each sheet contains at least one visualization widget, for
 //	example a chart, pivot table, or narrative insight. Sheets can be associated with other
 //	components, such as controls, filters, and so on.</p>
@@ -57804,6 +57804,14 @@ func (o FlowStepAliasMappingArrayOutput) Index(i pulumi.IntInput) FlowStepAliasM
 	}).(FlowStepAliasMappingOutput)
 }
 
+// A key-value pair to associate with the flow resource.
+type FlowTag struct {
+	// The key name of the tag.
+	Key string `pulumi:"key"`
+	// The value for the tag.
+	Value string `pulumi:"value"`
+}
+
 // <p>Permission for the resource.</p>
 type FolderResourcePermission struct {
 	// <p>The IAM action to grant or revoke permissions on.</p>
@@ -82054,143 +82062,6 @@ func (o TemplateDecimalParameterDeclarationPtrOutput) ValueWhenUnset() TemplateD
 	}).(TemplateDecimalValueWhenUnsetConfigurationPtrOutput)
 }
 
-type TemplateDecimalPlacesConfiguration struct {
-	// The values of the decimal places.
-	DecimalPlaces float64 `pulumi:"decimalPlaces"`
-}
-
-// TemplateDecimalPlacesConfigurationInput is an input type that accepts TemplateDecimalPlacesConfigurationArgs and TemplateDecimalPlacesConfigurationOutput values.
-// You can construct a concrete instance of `TemplateDecimalPlacesConfigurationInput` via:
-//
-//	TemplateDecimalPlacesConfigurationArgs{...}
-type TemplateDecimalPlacesConfigurationInput interface {
-	pulumi.Input
-
-	ToTemplateDecimalPlacesConfigurationOutput() TemplateDecimalPlacesConfigurationOutput
-	ToTemplateDecimalPlacesConfigurationOutputWithContext(context.Context) TemplateDecimalPlacesConfigurationOutput
-}
-
-type TemplateDecimalPlacesConfigurationArgs struct {
-	// The values of the decimal places.
-	DecimalPlaces pulumi.Float64Input `pulumi:"decimalPlaces"`
-}
-
-func (TemplateDecimalPlacesConfigurationArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*TemplateDecimalPlacesConfiguration)(nil)).Elem()
-}
-
-func (i TemplateDecimalPlacesConfigurationArgs) ToTemplateDecimalPlacesConfigurationOutput() TemplateDecimalPlacesConfigurationOutput {
-	return i.ToTemplateDecimalPlacesConfigurationOutputWithContext(context.Background())
-}
-
-func (i TemplateDecimalPlacesConfigurationArgs) ToTemplateDecimalPlacesConfigurationOutputWithContext(ctx context.Context) TemplateDecimalPlacesConfigurationOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(TemplateDecimalPlacesConfigurationOutput)
-}
-
-func (i TemplateDecimalPlacesConfigurationArgs) ToTemplateDecimalPlacesConfigurationPtrOutput() TemplateDecimalPlacesConfigurationPtrOutput {
-	return i.ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(context.Background())
-}
-
-func (i TemplateDecimalPlacesConfigurationArgs) ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(ctx context.Context) TemplateDecimalPlacesConfigurationPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(TemplateDecimalPlacesConfigurationOutput).ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(ctx)
-}
-
-// TemplateDecimalPlacesConfigurationPtrInput is an input type that accepts TemplateDecimalPlacesConfigurationArgs, TemplateDecimalPlacesConfigurationPtr and TemplateDecimalPlacesConfigurationPtrOutput values.
-// You can construct a concrete instance of `TemplateDecimalPlacesConfigurationPtrInput` via:
-//
-//	        TemplateDecimalPlacesConfigurationArgs{...}
-//
-//	or:
-//
-//	        nil
-type TemplateDecimalPlacesConfigurationPtrInput interface {
-	pulumi.Input
-
-	ToTemplateDecimalPlacesConfigurationPtrOutput() TemplateDecimalPlacesConfigurationPtrOutput
-	ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(context.Context) TemplateDecimalPlacesConfigurationPtrOutput
-}
-
-type templateDecimalPlacesConfigurationPtrType TemplateDecimalPlacesConfigurationArgs
-
-func TemplateDecimalPlacesConfigurationPtr(v *TemplateDecimalPlacesConfigurationArgs) TemplateDecimalPlacesConfigurationPtrInput {
-	return (*templateDecimalPlacesConfigurationPtrType)(v)
-}
-
-func (*templateDecimalPlacesConfigurationPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**TemplateDecimalPlacesConfiguration)(nil)).Elem()
-}
-
-func (i *templateDecimalPlacesConfigurationPtrType) ToTemplateDecimalPlacesConfigurationPtrOutput() TemplateDecimalPlacesConfigurationPtrOutput {
-	return i.ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(context.Background())
-}
-
-func (i *templateDecimalPlacesConfigurationPtrType) ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(ctx context.Context) TemplateDecimalPlacesConfigurationPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(TemplateDecimalPlacesConfigurationPtrOutput)
-}
-
-type TemplateDecimalPlacesConfigurationOutput struct{ *pulumi.OutputState }
-
-func (TemplateDecimalPlacesConfigurationOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*TemplateDecimalPlacesConfiguration)(nil)).Elem()
-}
-
-func (o TemplateDecimalPlacesConfigurationOutput) ToTemplateDecimalPlacesConfigurationOutput() TemplateDecimalPlacesConfigurationOutput {
-	return o
-}
-
-func (o TemplateDecimalPlacesConfigurationOutput) ToTemplateDecimalPlacesConfigurationOutputWithContext(ctx context.Context) TemplateDecimalPlacesConfigurationOutput {
-	return o
-}
-
-func (o TemplateDecimalPlacesConfigurationOutput) ToTemplateDecimalPlacesConfigurationPtrOutput() TemplateDecimalPlacesConfigurationPtrOutput {
-	return o.ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(context.Background())
-}
-
-func (o TemplateDecimalPlacesConfigurationOutput) ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(ctx context.Context) TemplateDecimalPlacesConfigurationPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v TemplateDecimalPlacesConfiguration) *TemplateDecimalPlacesConfiguration {
-		return &v
-	}).(TemplateDecimalPlacesConfigurationPtrOutput)
-}
-
-// The values of the decimal places.
-func (o TemplateDecimalPlacesConfigurationOutput) DecimalPlaces() pulumi.Float64Output {
-	return o.ApplyT(func(v TemplateDecimalPlacesConfiguration) float64 { return v.DecimalPlaces }).(pulumi.Float64Output)
-}
-
-type TemplateDecimalPlacesConfigurationPtrOutput struct{ *pulumi.OutputState }
-
-func (TemplateDecimalPlacesConfigurationPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**TemplateDecimalPlacesConfiguration)(nil)).Elem()
-}
-
-func (o TemplateDecimalPlacesConfigurationPtrOutput) ToTemplateDecimalPlacesConfigurationPtrOutput() TemplateDecimalPlacesConfigurationPtrOutput {
-	return o
-}
-
-func (o TemplateDecimalPlacesConfigurationPtrOutput) ToTemplateDecimalPlacesConfigurationPtrOutputWithContext(ctx context.Context) TemplateDecimalPlacesConfigurationPtrOutput {
-	return o
-}
-
-func (o TemplateDecimalPlacesConfigurationPtrOutput) Elem() TemplateDecimalPlacesConfigurationOutput {
-	return o.ApplyT(func(v *TemplateDecimalPlacesConfiguration) TemplateDecimalPlacesConfiguration {
-		if v != nil {
-			return *v
-		}
-		var ret TemplateDecimalPlacesConfiguration
-		return ret
-	}).(TemplateDecimalPlacesConfigurationOutput)
-}
-
-// The values of the decimal places.
-func (o TemplateDecimalPlacesConfigurationPtrOutput) DecimalPlaces() pulumi.Float64PtrOutput {
-	return o.ApplyT(func(v *TemplateDecimalPlacesConfiguration) *float64 {
-		if v == nil {
-			return nil
-		}
-		return &v.DecimalPlaces
-	}).(pulumi.Float64PtrOutput)
-}
-
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardPivotTablePaginatedReportOptionsInput)(nil)).Elem(), DashboardPivotTablePaginatedReportOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DashboardPivotTablePaginatedReportOptionsPtrInput)(nil)).Elem(), DashboardPivotTablePaginatedReportOptionsArgs{})
@@ -83160,8 +83031,6 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDecimalDefaultValuesPtrInput)(nil)).Elem(), TemplateDecimalDefaultValuesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDecimalParameterDeclarationInput)(nil)).Elem(), TemplateDecimalParameterDeclarationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDecimalParameterDeclarationPtrInput)(nil)).Elem(), TemplateDecimalParameterDeclarationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDecimalPlacesConfigurationInput)(nil)).Elem(), TemplateDecimalPlacesConfigurationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDecimalPlacesConfigurationPtrInput)(nil)).Elem(), TemplateDecimalPlacesConfigurationArgs{})
 	pulumi.RegisterOutputType(DashboardPivotTablePaginatedReportOptionsOutput{})
 	pulumi.RegisterOutputType(DashboardPivotTablePaginatedReportOptionsPtrOutput{})
 	pulumi.RegisterOutputType(DashboardPivotTableRowsLabelOptionsOutput{})
@@ -84142,6 +84011,4 @@ func init() {
 	pulumi.RegisterOutputType(TemplateDecimalDefaultValuesPtrOutput{})
 	pulumi.RegisterOutputType(TemplateDecimalParameterDeclarationOutput{})
 	pulumi.RegisterOutputType(TemplateDecimalParameterDeclarationPtrOutput{})
-	pulumi.RegisterOutputType(TemplateDecimalPlacesConfigurationOutput{})
-	pulumi.RegisterOutputType(TemplateDecimalPlacesConfigurationPtrOutput{})
 }

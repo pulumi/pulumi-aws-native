@@ -10,8 +10,15 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Ecs.Inputs
 {
 
+    /// <summary>
+    /// The configuration for a log driver volume in a daemon task definition. The volume contains the log files for each container on the container instance that uses the specified log driver in its ``logConfiguration``. Containers that use a different log driver don't write log files to the volume.
+    ///  For the ``json-file`` log driver, the volume has one directory for each container, named with the container ID. Each directory contains the container's log file, ``&lt;container-id&gt;-json.log``, and any rotated log files. After a container stops and Amazon ECS removes it, Amazon ECS deletes the container's directory. Read the log files before the container is removed.
+    /// </summary>
     public sealed class DaemonTaskDefinitionLogDriverVolumeConfigurationArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The log driver whose log files the volume contains. The only supported value is ``json-file``.
+        /// </summary>
         [Input("driver", required: true)]
         public Input<string> Driver { get; set; } = null!;
 

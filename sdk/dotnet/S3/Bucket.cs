@@ -918,6 +918,9 @@ namespace Pulumi.AwsNative.S3
         [Output("corsConfiguration")]
         public Output<Outputs.BucketCorsConfiguration?> CorsConfiguration { get; private set; } = null!;
 
+        [Output("defaultStorageClass")]
+        public Output<Pulumi.AwsNative.S3.BucketDefaultStorageClass?> DefaultStorageClass { get; private set; } = null!;
+
         /// <summary>
         /// Returns the IPv4 DNS name of the specified bucket.
         /// 
@@ -1166,6 +1169,9 @@ namespace Pulumi.AwsNative.S3
         /// </summary>
         [Input("corsConfiguration")]
         public Input<Inputs.BucketCorsConfigurationArgs>? CorsConfiguration { get; set; }
+
+        [Input("defaultStorageClass")]
+        public Input<Pulumi.AwsNative.S3.BucketDefaultStorageClass>? DefaultStorageClass { get; set; }
 
         [Input("intelligentTieringConfigurations")]
         private InputList<Inputs.BucketIntelligentTieringConfigurationArgs>? _intelligentTieringConfigurations;

@@ -53,8 +53,8 @@ class GetHostedZoneResult:
     @pulumi.getter(name="hostedZoneConfig")
     def hosted_zone_config(self) -> Optional['outputs.HostedZoneConfig']:
         """
-        A complex type that contains an optional comment.
-         If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.
+        A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.
+         If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
         """
         return pulumi.get(self, "hosted_zone_config")
 

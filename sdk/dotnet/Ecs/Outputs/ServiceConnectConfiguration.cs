@@ -22,6 +22,10 @@ namespace Pulumi.AwsNative.Ecs.Outputs
         ///   To enable access logs, you must also specify a ``logConfiguration`` in the ``serviceConnectConfiguration``.
         /// </summary>
         public readonly Outputs.ServiceConnectAccessLogConfiguration? AccessLogConfiguration;
+        /// <summary>
+        /// The settings for the Service Connect proxy container that Amazon ECS adds to each task in this service. Each object in the list sets exactly one setting, and each setting can appear only once in the list.
+        ///  Your changes to these settings apply only to tasks that Amazon ECS launches after you update the service. Your running tasks keep their existing settings until Amazon ECS replaces them. If you update the ``serviceConnectConfiguration`` of your service and don't include ``containerConfigurations``, the proxy container settings return to their defaults.
+        /// </summary>
         public readonly ImmutableArray<Outputs.ServiceConnectContainerConfiguration> ContainerConfigurations;
         /// <summary>
         /// Specifies whether to use Service Connect with this service.
@@ -34,6 +38,7 @@ namespace Pulumi.AwsNative.Ecs.Outputs
         ///   +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
         ///       For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
         ///       For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+        ///       For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
         ///   +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
         ///   +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
         ///   +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.

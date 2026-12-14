@@ -34,7 +34,8 @@ type LookupRuleResult struct {
 	// The conditions of the rule.
 	Function *string `pulumi:"function"`
 	// The name of the rule.
-	Name                 *string                   `pulumi:"name"`
+	Name *string `pulumi:"name"`
+	// The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
 	PreEvaluationFilters *RulePreEvaluationFilters `pulumi:"preEvaluationFilters"`
 	// The publish status of the rule.
 	//  *Allowed values*: ``DRAFT`` | ``PUBLISHED``
@@ -89,6 +90,7 @@ func (o LookupRuleResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupRuleResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
+// The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
 func (o LookupRuleResultOutput) PreEvaluationFilters() RulePreEvaluationFiltersPtrOutput {
 	return o.ApplyT(func(v LookupRuleResult) *RulePreEvaluationFilters { return v.PreEvaluationFilters }).(RulePreEvaluationFiltersPtrOutput)
 }

@@ -33,6 +33,8 @@ type LaunchConfigurationTemplate struct {
 	Licensing                LaunchConfigurationTemplateLicensingPtrOutput `pulumi:"licensing"`
 	// Whether we want to activate post-launch actions.
 	PostLaunchEnabled pulumi.BoolPtrOutput `pulumi:"postLaunchEnabled"`
+	// Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+	RecoveryMode LaunchConfigurationTemplateRecoveryModePtrOutput `pulumi:"recoveryMode"`
 	// A set of tags associated with the Launch Configuration Template.
 	Tags aws.CreateOnlyTagArrayOutput `pulumi:"tags"`
 	// Target instance type right-sizing method.
@@ -102,6 +104,8 @@ type launchConfigurationTemplateArgs struct {
 	Licensing                *LaunchConfigurationTemplateLicensing `pulumi:"licensing"`
 	// Whether we want to activate post-launch actions.
 	PostLaunchEnabled *bool `pulumi:"postLaunchEnabled"`
+	// Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+	RecoveryMode *LaunchConfigurationTemplateRecoveryMode `pulumi:"recoveryMode"`
 	// A set of tags associated with the Launch Configuration Template.
 	Tags []aws.CreateOnlyTag `pulumi:"tags"`
 	// Target instance type right-sizing method.
@@ -123,6 +127,8 @@ type LaunchConfigurationTemplateArgs struct {
 	Licensing                LaunchConfigurationTemplateLicensingPtrInput
 	// Whether we want to activate post-launch actions.
 	PostLaunchEnabled pulumi.BoolPtrInput
+	// Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+	RecoveryMode LaunchConfigurationTemplateRecoveryModePtrInput
 	// A set of tags associated with the Launch Configuration Template.
 	Tags aws.CreateOnlyTagArrayInput
 	// Target instance type right-sizing method.
@@ -210,6 +216,13 @@ func (o LaunchConfigurationTemplateOutput) Licensing() LaunchConfigurationTempla
 // Whether we want to activate post-launch actions.
 func (o LaunchConfigurationTemplateOutput) PostLaunchEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *LaunchConfigurationTemplate) pulumi.BoolPtrOutput { return v.PostLaunchEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+func (o LaunchConfigurationTemplateOutput) RecoveryMode() LaunchConfigurationTemplateRecoveryModePtrOutput {
+	return o.ApplyT(func(v *LaunchConfigurationTemplate) LaunchConfigurationTemplateRecoveryModePtrOutput {
+		return v.RecoveryMode
+	}).(LaunchConfigurationTemplateRecoveryModePtrOutput)
 }
 
 // A set of tags associated with the Launch Configuration Template.

@@ -60,6 +60,7 @@ export interface GetLogGroupResult {
      *  Log group data is always encrypted in CWL. If you omit this key, the encryption does not use KMS. For more information, see [Encrypt log data in using](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.html)
      */
     readonly kmsKeyId?: string;
+    readonly logGroupArn?: string;
     /**
      * Specifies the log group class for this log group. There are two classes:
      *   +  The ``Standard`` log class supports all CWL features.

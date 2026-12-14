@@ -328,6 +328,7 @@ class LogGroup(pulumi.CustomResource):
             __props__.__dict__["retention_in_days"] = retention_in_days
             __props__.__dict__["tags"] = tags
             __props__.__dict__["arn"] = None
+            __props__.__dict__["log_group_arn"] = None
         replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["logGroupName"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(LogGroup, __self__).__init__(
@@ -358,6 +359,7 @@ class LogGroup(pulumi.CustomResource):
         __props__.__dict__["deletion_protection_enabled"] = None
         __props__.__dict__["field_index_policies"] = None
         __props__.__dict__["kms_key_id"] = None
+        __props__.__dict__["log_group_arn"] = None
         __props__.__dict__["log_group_class"] = None
         __props__.__dict__["log_group_name"] = None
         __props__.__dict__["resource_policy_document"] = None
@@ -425,6 +427,11 @@ class LogGroup(pulumi.CustomResource):
          Log group data is always encrypted in CWL. If you omit this key, the encryption does not use KMS. For more information, see [Encrypt log data in using](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.html)
         """
         return pulumi.get(self, "kms_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="logGroupArn")
+    def log_group_arn(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "log_group_arn")
 
     @_builtins.property
     @pulumi.getter(name="logGroupClass")

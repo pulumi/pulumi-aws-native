@@ -152,6 +152,10 @@ class Region(_builtins.str, Enum):
     """
     South America (Sao Paulo)
     """
+    SA_WEST1 = "sa-west-1"
+    """
+    South America (Chile)
+    """
     US_EAST1 = "us-east-1"
     """
     US East (N. Virginia)

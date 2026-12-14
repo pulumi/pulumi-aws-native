@@ -79,6 +79,9 @@ class GetRuleResult:
     @_builtins.property
     @pulumi.getter(name="preEvaluationFilters")
     def pre_evaluation_filters(self) -> Optional['outputs.RulePreEvaluationFilters']:
+        """
+        The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+        """
         return pulumi.get(self, "pre_evaluation_filters")
 
     @_builtins.property

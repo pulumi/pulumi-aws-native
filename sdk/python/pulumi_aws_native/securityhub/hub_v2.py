@@ -23,6 +23,7 @@ __all__ = ['HubV2Args', 'HubV2']
 class HubV2Args:
     def __init__(__self__, *,
                  network_scanning: pulumi.Input[Optional['HubV2NetworkScanningArgs']] = None,
+                 security_hub_plan: pulumi.Input[Optional['HubV2SecurityHubPlan']] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         The set of arguments for constructing a HubV2 resource.
@@ -31,6 +32,8 @@ class HubV2Args:
         """
         if network_scanning is not None:
             pulumi.set(__self__, "network_scanning", network_scanning)
+        if security_hub_plan is not None:
+            pulumi.set(__self__, "security_hub_plan", security_hub_plan)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -42,6 +45,15 @@ class HubV2Args:
     @network_scanning.setter
     def network_scanning(self, value: pulumi.Input[Optional['HubV2NetworkScanningArgs']]):
         pulumi.set(self, "network_scanning", value)
+
+    @_builtins.property
+    @pulumi.getter(name="securityHubPlan")
+    def security_hub_plan(self) -> pulumi.Input[Optional['HubV2SecurityHubPlan']]:
+        return pulumi.get(self, "security_hub_plan")
+
+    @security_hub_plan.setter
+    def security_hub_plan(self, value: pulumi.Input[Optional['HubV2SecurityHubPlan']]):
+        pulumi.set(self, "security_hub_plan", value)
 
     @_builtins.property
     @pulumi.getter
@@ -63,6 +75,7 @@ class HubV2(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  network_scanning: pulumi.Input[Optional[Union['HubV2NetworkScanningArgs', 'HubV2NetworkScanningArgsDict', 'outputs.HubV2NetworkScanning']]] = None,
+                 security_hub_plan: pulumi.Input[Optional['HubV2SecurityHubPlan']] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         """
@@ -97,6 +110,7 @@ class HubV2(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  network_scanning: pulumi.Input[Optional[Union['HubV2NetworkScanningArgs', 'HubV2NetworkScanningArgsDict', 'outputs.HubV2NetworkScanning']]] = None,
+                 security_hub_plan: pulumi.Input[Optional['HubV2SecurityHubPlan']] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -108,6 +122,7 @@ class HubV2(pulumi.CustomResource):
             __props__ = HubV2Args.__new__(HubV2Args)
 
             __props__.__dict__["network_scanning"] = network_scanning
+            __props__.__dict__["security_hub_plan"] = security_hub_plan
             __props__.__dict__["tags"] = tags
             __props__.__dict__["hub_v2_arn"] = None
             __props__.__dict__["subscribed_at"] = None
@@ -135,6 +150,7 @@ class HubV2(pulumi.CustomResource):
 
         __props__.__dict__["hub_v2_arn"] = None
         __props__.__dict__["network_scanning"] = None
+        __props__.__dict__["security_hub_plan"] = None
         __props__.__dict__["subscribed_at"] = None
         __props__.__dict__["tags"] = None
         return HubV2(resource_name, opts=opts, __props__=__props__)
@@ -157,6 +173,11 @@ class HubV2(pulumi.CustomResource):
     @pulumi.getter(name="networkScanning")
     def network_scanning(self) -> pulumi.Output[Optional['outputs.HubV2NetworkScanning']]:
         return pulumi.get(self, "network_scanning")
+
+    @_builtins.property
+    @pulumi.getter(name="securityHubPlan")
+    def security_hub_plan(self) -> pulumi.Output[Optional['HubV2SecurityHubPlan']]:
+        return pulumi.get(self, "security_hub_plan")
 
     @_builtins.property
     @pulumi.getter(name="subscribedAt")

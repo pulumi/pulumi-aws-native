@@ -5819,11 +5819,9 @@ func (o ConnectorAzureScopeConfigurationPtrOutput) ScopeValues() pulumi.StringAr
 }
 
 type ConnectorGcpProviderConfiguration struct {
-	// The ARN of the AWS Config connector used for the GCP integration
-	AwsConfigConnectorArn string `pulumi:"awsConfigConnectorArn"`
-	// The list of GCP regions to include in the connector scope
-	GcpRegions         []string                       `pulumi:"gcpRegions"`
-	ScopeConfiguration ConnectorGcpScopeConfiguration `pulumi:"scopeConfiguration"`
+	AwsConfigConnectorArn string                         `pulumi:"awsConfigConnectorArn"`
+	GcpRegions            []string                       `pulumi:"gcpRegions"`
+	ScopeConfiguration    ConnectorGcpScopeConfiguration `pulumi:"scopeConfiguration"`
 }
 
 // ConnectorGcpProviderConfigurationInput is an input type that accepts ConnectorGcpProviderConfigurationArgs and ConnectorGcpProviderConfigurationOutput values.
@@ -5838,11 +5836,9 @@ type ConnectorGcpProviderConfigurationInput interface {
 }
 
 type ConnectorGcpProviderConfigurationArgs struct {
-	// The ARN of the AWS Config connector used for the GCP integration
-	AwsConfigConnectorArn pulumi.StringInput `pulumi:"awsConfigConnectorArn"`
-	// The list of GCP regions to include in the connector scope
-	GcpRegions         pulumi.StringArrayInput             `pulumi:"gcpRegions"`
-	ScopeConfiguration ConnectorGcpScopeConfigurationInput `pulumi:"scopeConfiguration"`
+	AwsConfigConnectorArn pulumi.StringInput                  `pulumi:"awsConfigConnectorArn"`
+	GcpRegions            pulumi.StringArrayInput             `pulumi:"gcpRegions"`
+	ScopeConfiguration    ConnectorGcpScopeConfigurationInput `pulumi:"scopeConfiguration"`
 }
 
 func (ConnectorGcpProviderConfigurationArgs) ElementType() reflect.Type {
@@ -5922,12 +5918,10 @@ func (o ConnectorGcpProviderConfigurationOutput) ToConnectorGcpProviderConfigura
 	}).(ConnectorGcpProviderConfigurationPtrOutput)
 }
 
-// The ARN of the AWS Config connector used for the GCP integration
 func (o ConnectorGcpProviderConfigurationOutput) AwsConfigConnectorArn() pulumi.StringOutput {
 	return o.ApplyT(func(v ConnectorGcpProviderConfiguration) string { return v.AwsConfigConnectorArn }).(pulumi.StringOutput)
 }
 
-// The list of GCP regions to include in the connector scope
 func (o ConnectorGcpProviderConfigurationOutput) GcpRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ConnectorGcpProviderConfiguration) []string { return v.GcpRegions }).(pulumi.StringArrayOutput)
 }
@@ -5960,7 +5954,6 @@ func (o ConnectorGcpProviderConfigurationPtrOutput) Elem() ConnectorGcpProviderC
 	}).(ConnectorGcpProviderConfigurationOutput)
 }
 
-// The ARN of the AWS Config connector used for the GCP integration
 func (o ConnectorGcpProviderConfigurationPtrOutput) AwsConfigConnectorArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ConnectorGcpProviderConfiguration) *string {
 		if v == nil {
@@ -5970,7 +5963,6 @@ func (o ConnectorGcpProviderConfigurationPtrOutput) AwsConfigConnectorArn() pulu
 	}).(pulumi.StringPtrOutput)
 }
 
-// The list of GCP regions to include in the connector scope
 func (o ConnectorGcpProviderConfigurationPtrOutput) GcpRegions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ConnectorGcpProviderConfiguration) []string {
 		if v == nil {
@@ -5990,10 +5982,8 @@ func (o ConnectorGcpProviderConfigurationPtrOutput) ScopeConfiguration() Connect
 }
 
 type ConnectorGcpScopeConfiguration struct {
-	// The scope type for the GCP connector
-	ScopeType ConnectorGcpScopeConfigurationScopeType `pulumi:"scopeType"`
-	// The list of scope values for the GCP connector
-	ScopeValues []string `pulumi:"scopeValues"`
+	ScopeType   ConnectorGcpScopeConfigurationScopeType `pulumi:"scopeType"`
+	ScopeValues []string                                `pulumi:"scopeValues"`
 }
 
 // ConnectorGcpScopeConfigurationInput is an input type that accepts ConnectorGcpScopeConfigurationArgs and ConnectorGcpScopeConfigurationOutput values.
@@ -6008,10 +5998,8 @@ type ConnectorGcpScopeConfigurationInput interface {
 }
 
 type ConnectorGcpScopeConfigurationArgs struct {
-	// The scope type for the GCP connector
-	ScopeType ConnectorGcpScopeConfigurationScopeTypeInput `pulumi:"scopeType"`
-	// The list of scope values for the GCP connector
-	ScopeValues pulumi.StringArrayInput `pulumi:"scopeValues"`
+	ScopeType   ConnectorGcpScopeConfigurationScopeTypeInput `pulumi:"scopeType"`
+	ScopeValues pulumi.StringArrayInput                      `pulumi:"scopeValues"`
 }
 
 func (ConnectorGcpScopeConfigurationArgs) ElementType() reflect.Type {
@@ -6091,12 +6079,10 @@ func (o ConnectorGcpScopeConfigurationOutput) ToConnectorGcpScopeConfigurationPt
 	}).(ConnectorGcpScopeConfigurationPtrOutput)
 }
 
-// The scope type for the GCP connector
 func (o ConnectorGcpScopeConfigurationOutput) ScopeType() ConnectorGcpScopeConfigurationScopeTypeOutput {
 	return o.ApplyT(func(v ConnectorGcpScopeConfiguration) ConnectorGcpScopeConfigurationScopeType { return v.ScopeType }).(ConnectorGcpScopeConfigurationScopeTypeOutput)
 }
 
-// The list of scope values for the GCP connector
 func (o ConnectorGcpScopeConfigurationOutput) ScopeValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ConnectorGcpScopeConfiguration) []string { return v.ScopeValues }).(pulumi.StringArrayOutput)
 }
@@ -6125,7 +6111,6 @@ func (o ConnectorGcpScopeConfigurationPtrOutput) Elem() ConnectorGcpScopeConfigu
 	}).(ConnectorGcpScopeConfigurationOutput)
 }
 
-// The scope type for the GCP connector
 func (o ConnectorGcpScopeConfigurationPtrOutput) ScopeType() ConnectorGcpScopeConfigurationScopeTypePtrOutput {
 	return o.ApplyT(func(v *ConnectorGcpScopeConfiguration) *ConnectorGcpScopeConfigurationScopeType {
 		if v == nil {
@@ -6135,7 +6120,6 @@ func (o ConnectorGcpScopeConfigurationPtrOutput) ScopeType() ConnectorGcpScopeCo
 	}).(ConnectorGcpScopeConfigurationScopeTypePtrOutput)
 }
 
-// The list of scope values for the GCP connector
 func (o ConnectorGcpScopeConfigurationPtrOutput) ScopeValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ConnectorGcpScopeConfiguration) []string {
 		if v == nil {

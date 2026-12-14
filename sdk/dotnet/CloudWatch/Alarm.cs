@@ -17,6 +17,10 @@ namespace Pulumi.AwsNative.CloudWatch
     [AwsNativeResourceType("aws-native:cloudwatch:Alarm")]
     public partial class Alarm : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// Settings that change the content of the notifications and events that the alarm sends when its state changes.
+        ///  These settings apply to the alarm's actions, whichever state triggers them.
+        /// </summary>
         [Output("actionConfiguration")]
         public Output<Outputs.AlarmActionConfiguration?> ActionConfiguration { get; private set; } = null!;
 
@@ -246,6 +250,10 @@ namespace Pulumi.AwsNative.CloudWatch
 
     public sealed class AlarmArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Settings that change the content of the notifications and events that the alarm sends when its state changes.
+        ///  These settings apply to the alarm's actions, whichever state triggers them.
+        /// </summary>
         [Input("actionConfiguration")]
         public Input<Inputs.AlarmActionConfigurationArgs>? ActionConfiguration { get; set; }
 

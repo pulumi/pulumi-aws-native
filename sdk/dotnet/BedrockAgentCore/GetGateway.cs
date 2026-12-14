@@ -121,6 +121,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         public readonly Outputs.GatewayWafConfiguration? WafConfiguration;
         public readonly string? WebAclArn;
         public readonly Outputs.GatewayWorkloadIdentityDetails? WorkloadIdentityDetails;
+        public readonly string? WorkloadIdentityTemplateArn;
 
         [OutputConstructor]
         private GetGatewayResult(
@@ -168,7 +169,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
             string? webAclArn,
 
-            Outputs.GatewayWorkloadIdentityDetails? workloadIdentityDetails)
+            Outputs.GatewayWorkloadIdentityDetails? workloadIdentityDetails,
+
+            string? workloadIdentityTemplateArn)
         {
             AuthorizerConfiguration = authorizerConfiguration;
             AuthorizerType = authorizerType;
@@ -193,6 +196,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
             WafConfiguration = wafConfiguration;
             WebAclArn = webAclArn;
             WorkloadIdentityDetails = workloadIdentityDetails;
+            WorkloadIdentityTemplateArn = workloadIdentityTemplateArn;
         }
     }
 }

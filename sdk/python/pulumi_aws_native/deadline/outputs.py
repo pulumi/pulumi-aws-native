@@ -36,7 +36,10 @@ __all__ = [
     'FleetEc2EbsVolume',
     'FleetHostConfiguration',
     'FleetMemoryMiBRange',
+    'FleetMultiRegionConfiguration',
     'FleetPersistentVolumeConfiguration',
+    'FleetRegionConfiguration',
+    'FleetRegionSelectionConfiguration',
     'FleetServiceManagedEc2AutoScalingConfiguration',
     'FleetServiceManagedEc2FleetConfiguration',
     'FleetServiceManagedEc2InstanceCapabilities',
@@ -46,9 +49,11 @@ __all__ = [
     'FleetVpcConfiguration',
     'QueueJobAttachmentSettings',
     'QueueJobRunAsUser',
+    'QueueMultiRegionJobAttachmentSettings',
     'QueuePosixUser',
     'QueuePriorityBalancedSchedulingConfiguration',
     'QueuePriorityFifoSchedulingConfiguration',
+    'QueueRegionalJobAttachmentSetting',
     'QueueSchedulingConfiguration',
     'QueueSchedulingMaxPriorityOverrideAlwaysScheduleFirst',
     'QueueSchedulingMaxPriorityOverrideProperties',
@@ -830,6 +835,35 @@ class FleetMemoryMiBRange(dict):
 
 
 @pulumi.output_type
+class FleetMultiRegionConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "regionSelection":
+            suggest = "region_selection"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in FleetMultiRegionConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        FleetMultiRegionConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        FleetMultiRegionConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 region_selection: 'outputs.FleetRegionSelectionConfiguration'):
+        pulumi.set(__self__, "region_selection", region_selection)
+
+    @_builtins.property
+    @pulumi.getter(name="regionSelection")
+    def region_selection(self) -> 'outputs.FleetRegionSelectionConfiguration':
+        return pulumi.get(self, "region_selection")
+
+
+@pulumi.output_type
 class FleetPersistentVolumeConfiguration(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -897,6 +931,30 @@ class FleetPersistentVolumeConfiguration(dict):
 
 
 @pulumi.output_type
+class FleetRegionConfiguration(dict):
+    def __init__(__self__, *,
+                 region: _builtins.str):
+        pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+
+@pulumi.output_type
+class FleetRegionSelectionConfiguration(dict):
+    def __init__(__self__, *,
+                 regions: Sequence['outputs.FleetRegionConfiguration']):
+        pulumi.set(__self__, "regions", regions)
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Sequence['outputs.FleetRegionConfiguration']:
+        return pulumi.get(self, "regions")
+
+
+@pulumi.output_type
 class FleetServiceManagedEc2AutoScalingConfiguration(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -957,6 +1015,8 @@ class FleetServiceManagedEc2FleetConfiguration(dict):
             suggest = "instance_market_options"
         elif key == "autoScalingConfiguration":
             suggest = "auto_scaling_configuration"
+        elif key == "multiRegionConfiguration":
+            suggest = "multi_region_configuration"
         elif key == "persistentVolumeConfiguration":
             suggest = "persistent_volume_configuration"
         elif key == "storageProfileId":
@@ -979,6 +1039,7 @@ class FleetServiceManagedEc2FleetConfiguration(dict):
                  instance_capabilities: 'outputs.FleetServiceManagedEc2InstanceCapabilities',
                  instance_market_options: 'outputs.FleetServiceManagedEc2InstanceMarketOptions',
                  auto_scaling_configuration: Optional['outputs.FleetServiceManagedEc2AutoScalingConfiguration'] = None,
+                 multi_region_configuration: Optional['outputs.FleetMultiRegionConfiguration'] = None,
                  persistent_volume_configuration: Optional['outputs.FleetPersistentVolumeConfiguration'] = None,
                  storage_profile_id: Optional[_builtins.str] = None,
                  vpc_configuration: Optional['outputs.FleetVpcConfiguration'] = None):
@@ -986,6 +1047,8 @@ class FleetServiceManagedEc2FleetConfiguration(dict):
         pulumi.set(__self__, "instance_market_options", instance_market_options)
         if auto_scaling_configuration is not None:
             pulumi.set(__self__, "auto_scaling_configuration", auto_scaling_configuration)
+        if multi_region_configuration is not None:
+            pulumi.set(__self__, "multi_region_configuration", multi_region_configuration)
         if persistent_volume_configuration is not None:
             pulumi.set(__self__, "persistent_volume_configuration", persistent_volume_configuration)
         if storage_profile_id is not None:
@@ -1007,6 +1070,11 @@ class FleetServiceManagedEc2FleetConfiguration(dict):
     @pulumi.getter(name="autoScalingConfiguration")
     def auto_scaling_configuration(self) -> Optional['outputs.FleetServiceManagedEc2AutoScalingConfiguration']:
         return pulumi.get(self, "auto_scaling_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="multiRegionConfiguration")
+    def multi_region_configuration(self) -> Optional['outputs.FleetMultiRegionConfiguration']:
+        return pulumi.get(self, "multi_region_configuration")
 
     @_builtins.property
     @pulumi.getter(name="persistentVolumeConfiguration")
@@ -1233,6 +1301,8 @@ class QueueJobAttachmentSettings(dict):
             suggest = "root_prefix"
         elif key == "s3BucketName":
             suggest = "s3_bucket_name"
+        elif key == "multiRegionSettings":
+            suggest = "multi_region_settings"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in QueueJobAttachmentSettings. Access the value via the '{suggest}' property getter instead.")
@@ -1247,13 +1317,16 @@ class QueueJobAttachmentSettings(dict):
 
     def __init__(__self__, *,
                  root_prefix: _builtins.str,
-                 s3_bucket_name: _builtins.str):
+                 s3_bucket_name: _builtins.str,
+                 multi_region_settings: Optional['outputs.QueueMultiRegionJobAttachmentSettings'] = None):
         """
         :param _builtins.str root_prefix: The root prefix.
         :param _builtins.str s3_bucket_name: The Amazon S3 bucket name.
         """
         pulumi.set(__self__, "root_prefix", root_prefix)
         pulumi.set(__self__, "s3_bucket_name", s3_bucket_name)
+        if multi_region_settings is not None:
+            pulumi.set(__self__, "multi_region_settings", multi_region_settings)
 
     @_builtins.property
     @pulumi.getter(name="rootPrefix")
@@ -1270,6 +1343,11 @@ class QueueJobAttachmentSettings(dict):
         The Amazon S3 bucket name.
         """
         return pulumi.get(self, "s3_bucket_name")
+
+    @_builtins.property
+    @pulumi.getter(name="multiRegionSettings")
+    def multi_region_settings(self) -> Optional['outputs.QueueMultiRegionJobAttachmentSettings']:
+        return pulumi.get(self, "multi_region_settings")
 
 
 @pulumi.output_type
@@ -1329,6 +1407,18 @@ class QueueJobRunAsUser(dict):
         Identifies a Microsoft Windows user.
         """
         return pulumi.get(self, "windows")
+
+
+@pulumi.output_type
+class QueueMultiRegionJobAttachmentSettings(dict):
+    def __init__(__self__, *,
+                 regions: Sequence['outputs.QueueRegionalJobAttachmentSetting']):
+        pulumi.set(__self__, "regions", regions)
+
+    @_builtins.property
+    @pulumi.getter
+    def regions(self) -> Sequence['outputs.QueueRegionalJobAttachmentSetting']:
+        return pulumi.get(self, "regions")
 
 
 @pulumi.output_type
@@ -1394,6 +1484,51 @@ class QueuePriorityBalancedSchedulingConfiguration(dict):
 class QueuePriorityFifoSchedulingConfiguration(dict):
     def __init__(__self__):
         pass
+
+
+@pulumi.output_type
+class QueueRegionalJobAttachmentSetting(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "rootPrefix":
+            suggest = "root_prefix"
+        elif key == "s3BucketName":
+            suggest = "s3_bucket_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in QueueRegionalJobAttachmentSetting. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        QueueRegionalJobAttachmentSetting.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        QueueRegionalJobAttachmentSetting.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 region: _builtins.str,
+                 root_prefix: _builtins.str,
+                 s3_bucket_name: _builtins.str):
+        pulumi.set(__self__, "region", region)
+        pulumi.set(__self__, "root_prefix", root_prefix)
+        pulumi.set(__self__, "s3_bucket_name", s3_bucket_name)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+    @_builtins.property
+    @pulumi.getter(name="rootPrefix")
+    def root_prefix(self) -> _builtins.str:
+        return pulumi.get(self, "root_prefix")
+
+    @_builtins.property
+    @pulumi.getter(name="s3BucketName")
+    def s3_bucket_name(self) -> _builtins.str:
+        return pulumi.get(self, "s3_bucket_name")
 
 
 @pulumi.output_type

@@ -38,6 +38,8 @@ __all__ = [
     'MediaInsightsPipelineConfigurationS3RecordingSinkConfigurationArgsDict',
     'MediaInsightsPipelineConfigurationSentimentConfigurationArgs',
     'MediaInsightsPipelineConfigurationSentimentConfigurationArgsDict',
+    'SipMediaApplicationEndpointArgs',
+    'SipMediaApplicationEndpointArgsDict',
     'StreamConfigurationPropertiesArgs',
     'StreamConfigurationPropertiesArgsDict',
 ]
@@ -1192,6 +1194,34 @@ class MediaInsightsPipelineConfigurationSentimentConfigurationArgs:
     @time_period.setter
     def time_period(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "time_period", value)
+
+
+class SipMediaApplicationEndpointArgsDict(TypedDict):
+    lambda_arn: pulumi.Input[_builtins.str]
+    """
+    Valid Amazon Resource Name (ARN) of the Lambda function.
+    """
+
+@pulumi.input_type
+class SipMediaApplicationEndpointArgs:
+    def __init__(__self__, *,
+                 lambda_arn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] lambda_arn: Valid Amazon Resource Name (ARN) of the Lambda function.
+        """
+        pulumi.set(__self__, "lambda_arn", lambda_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="lambdaArn")
+    def lambda_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        Valid Amazon Resource Name (ARN) of the Lambda function.
+        """
+        return pulumi.get(self, "lambda_arn")
+
+    @lambda_arn.setter
+    def lambda_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "lambda_arn", value)
 
 
 class StreamConfigurationPropertiesArgsDict(TypedDict):

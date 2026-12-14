@@ -18,6 +18,9 @@ namespace Pulumi.AwsNative.InspectorV2.Inputs
         [Input("authCode", required: true)]
         public Input<string> AuthCode { get; set; } = null!;
 
+        [Input("stateToken")]
+        public Input<string>? StateToken { get; set; }
+
         public CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs()
         {
         }

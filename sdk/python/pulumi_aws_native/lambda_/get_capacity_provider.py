@@ -109,7 +109,7 @@ class AwaitableGetCapacityProviderResult(GetCapacityProviderResult):
 def get_capacity_provider(capacity_provider_name: Optional[_builtins.str] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetCapacityProviderResult:
     """
-    Creates a capacity provider that manages compute resources for Lambda functions
+    Creates a capacity provider that manages compute resources for Lambda Event Functions
     """
     __args__ = dict()
     __args__['capacityProviderName'] = capacity_provider_name
@@ -126,7 +126,7 @@ def get_capacity_provider(capacity_provider_name: Optional[_builtins.str] = None
 def get_capacity_provider_output(capacity_provider_name: pulumi.Input[Optional[_builtins.str]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCapacityProviderResult]:
     """
-    Creates a capacity provider that manages compute resources for Lambda functions
+    Creates a capacity provider that manages compute resources for Lambda Event Functions
     """
     __args__ = dict()
     __args__['capacityProviderName'] = capacity_provider_name

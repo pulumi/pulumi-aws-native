@@ -1,5 +1,9 @@
 {
   "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-servicediscovery-service",
+  "propertyTransform" : {
+    "/properties/NamespaceId" : "$split(NamespaceId, \"/\")[-1] $OR NamespaceId",
+    "/properties/DnsConfig/NamespaceId" : "$split(DnsConfig.NamespaceId, \"/\")[-1] $OR DnsConfig.NamespaceId"
+  },
   "tagging" : {
     "permissions" : [ "servicediscovery:TagResource", "servicediscovery:UntagResource", "servicediscovery:ListTagsForResource" ],
     "taggable" : true,

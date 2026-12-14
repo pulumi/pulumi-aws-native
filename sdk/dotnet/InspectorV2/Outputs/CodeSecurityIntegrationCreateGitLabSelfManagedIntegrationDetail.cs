@@ -21,15 +21,19 @@ namespace Pulumi.AwsNative.InspectorV2.Outputs
         /// The URL of the self-managed GitLab instance.
         /// </summary>
         public readonly string InstanceUrl;
+        public readonly Outputs.CodeSecurityIntegrationVpcConfiguration? VpcConfiguration;
 
         [OutputConstructor]
         private CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail(
             string accessToken,
 
-            string instanceUrl)
+            string instanceUrl,
+
+            Outputs.CodeSecurityIntegrationVpcConfiguration? vpcConfiguration)
         {
             AccessToken = accessToken;
             InstanceUrl = instanceUrl;
+            VpcConfiguration = vpcConfiguration;
         }
     }
 }

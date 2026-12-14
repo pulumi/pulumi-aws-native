@@ -10,11 +10,14 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Connect.Outputs
 {
 
+    /// <summary>
+    /// The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+    /// </summary>
     [OutputType]
     public sealed class RulePreEvaluationFilters
     {
         /// <summary>
-        /// A list of filter conditions that are combined with AND logic.
+        /// A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
         /// </summary>
         public readonly ImmutableArray<Outputs.RulePreEvaluationFilter> AndConditions;
 

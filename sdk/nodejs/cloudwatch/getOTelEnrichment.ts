@@ -30,6 +30,10 @@ export interface GetOTelEnrichmentResult {
      */
     readonly accountId?: string;
     /**
+     * Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource ARN and resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this property when you create the resource, the default is true. Removing this property from the template does not change the stored value; to change it, set it to true or false.
+     */
+    readonly enableTagEnrichment?: boolean;
+    /**
      * Removes metrics from the include set. Absent or empty means nothing is removed. Evaluated after IncludeFilters, so ExcludeFilters always wins.
      */
     readonly excludeFilters?: outputs.cloudwatch.OTelEnrichmentMetricSelector[];

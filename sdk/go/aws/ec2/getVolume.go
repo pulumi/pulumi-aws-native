@@ -76,7 +76,8 @@ type LookupVolumeResult struct {
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// Indicates whether Amazon EBS Multi-Attach is enabled.
 	//  CFNlong does not currently support updating a single-attach volume to be multi-attach enabled, updating a multi-attach enabled volume to be single-attach, or updating the size or number of I/O operations per second (IOPS) of a multi-attach enabled volume.
-	MultiAttachEnabled *bool `pulumi:"multiAttachEnabled"`
+	MultiAttachEnabled                 *bool                                     `pulumi:"multiAttachEnabled"`
+	MultiAvailabilityZoneConfiguration *VolumeMultiAvailabilityZoneConfiguration `pulumi:"multiAvailabilityZoneConfiguration"`
 	// The size of the volume, in GiBs.
 	//   +  Required for new empty volumes.
 	//   +  Optional for volumes created from snapshots and volume copies. In this case, the size defaults to the size of the snapshot or source volume. You can optionally specify a size that is equal to or larger than the size of the source snapshot or volume.
@@ -99,7 +100,8 @@ type LookupVolumeResult struct {
 	//  This parameter is valid only for ``gp3`` volumes. The default value is 125.
 	//  Valid Range: Minimum value of 125. Maximum value of 2000.
 	//  The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).
-	Throughput *int `pulumi:"throughput"`
+	Throughput   *int    `pulumi:"throughput"`
+	TrimOnAttach *string `pulumi:"trimOnAttach"`
 	// The ID of the volume.
 	VolumeId *string `pulumi:"volumeId"`
 	// Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as *volume initialization*. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.
@@ -213,6 +215,12 @@ func (o LookupVolumeResultOutput) MultiAttachEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LookupVolumeResult) *bool { return v.MultiAttachEnabled }).(pulumi.BoolPtrOutput)
 }
 
+func (o LookupVolumeResultOutput) MultiAvailabilityZoneConfiguration() VolumeMultiAvailabilityZoneConfigurationPtrOutput {
+	return o.ApplyT(func(v LookupVolumeResult) *VolumeMultiAvailabilityZoneConfiguration {
+		return v.MultiAvailabilityZoneConfiguration
+	}).(VolumeMultiAvailabilityZoneConfigurationPtrOutput)
+}
+
 // The size of the volume, in GiBs.
 //
 //   - Required for new empty volumes.
@@ -258,6 +266,10 @@ func (o LookupVolumeResultOutput) Tags() aws.TagArrayOutput {
 //	The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).
 func (o LookupVolumeResultOutput) Throughput() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LookupVolumeResult) *int { return v.Throughput }).(pulumi.IntPtrOutput)
+}
+
+func (o LookupVolumeResultOutput) TrimOnAttach() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupVolumeResult) *string { return v.TrimOnAttach }).(pulumi.StringPtrOutput)
 }
 
 // The ID of the volume.

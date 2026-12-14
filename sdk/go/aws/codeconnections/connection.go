@@ -26,6 +26,8 @@ type Connection struct {
 	HostArn pulumi.StringPtrOutput `pulumi:"hostArn"`
 	// The name of the external provider where your third-party code repository is configured. For Bitbucket, this is the account ID of the owner of the Bitbucket repository.
 	OwnerAccountId pulumi.StringOutput `pulumi:"ownerAccountId"`
+	// The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
+	ProviderEndpoint pulumi.StringPtrOutput `pulumi:"providerEndpoint"`
 	// The name of the external provider where your third-party code repository is configured. You must specify either a ProviderType or a HostArn.
 	ProviderType pulumi.StringPtrOutput `pulumi:"providerType"`
 	// Specifies the tags applied to a connection.
@@ -42,6 +44,7 @@ func NewConnection(ctx *pulumi.Context,
 	replaceOnChanges := pulumi.ReplaceOnChanges([]string{
 		"connectionName",
 		"hostArn",
+		"providerEndpoint",
 		"providerType",
 	})
 	opts = append(opts, replaceOnChanges)
@@ -88,6 +91,8 @@ type connectionArgs struct {
 	ConnectionName *string `pulumi:"connectionName"`
 	// The host arn configured to represent the infrastructure where your third-party provider is installed. You must specify either a ProviderType or a HostArn.
 	HostArn *string `pulumi:"hostArn"`
+	// The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
+	ProviderEndpoint *string `pulumi:"providerEndpoint"`
 	// The name of the external provider where your third-party code repository is configured. You must specify either a ProviderType or a HostArn.
 	ProviderType *string `pulumi:"providerType"`
 	// Specifies the tags applied to a connection.
@@ -100,6 +105,8 @@ type ConnectionArgs struct {
 	ConnectionName pulumi.StringPtrInput
 	// The host arn configured to represent the infrastructure where your third-party provider is installed. You must specify either a ProviderType or a HostArn.
 	HostArn pulumi.StringPtrInput
+	// The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
+	ProviderEndpoint pulumi.StringPtrInput
 	// The name of the external provider where your third-party code repository is configured. You must specify either a ProviderType or a HostArn.
 	ProviderType pulumi.StringPtrInput
 	// Specifies the tags applied to a connection.
@@ -166,6 +173,11 @@ func (o ConnectionOutput) HostArn() pulumi.StringPtrOutput {
 // The name of the external provider where your third-party code repository is configured. For Bitbucket, this is the account ID of the owner of the Bitbucket repository.
 func (o ConnectionOutput) OwnerAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.OwnerAccountId }).(pulumi.StringOutput)
+}
+
+// The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
+func (o ConnectionOutput) ProviderEndpoint() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Connection) pulumi.StringPtrOutput { return v.ProviderEndpoint }).(pulumi.StringPtrOutput)
 }
 
 // The name of the external provider where your third-party code repository is configured. You must specify either a ProviderType or a HostArn.

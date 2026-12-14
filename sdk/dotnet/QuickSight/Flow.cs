@@ -51,6 +51,12 @@ namespace Pulumi.AwsNative.QuickSight
         [Output("stepAliases")]
         public Output<ImmutableArray<Outputs.FlowStepAliasMapping>> StepAliases { get; private set; } = null!;
 
+        /// <summary>
+        /// A list of key-value pairs to associate with the flow resource.
+        /// </summary>
+        [Output("tags")]
+        public Output<ImmutableArray<Pulumi.AwsNative.Outputs.Tag>> Tags { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a Flow resource with the given unique name, arguments, and options.
@@ -121,6 +127,18 @@ namespace Pulumi.AwsNative.QuickSight
         {
             get => _permissions ?? (_permissions = new InputList<Inputs.FlowPermissionArgs>());
             set => _permissions = value;
+        }
+
+        [Input("tags")]
+        private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;
+
+        /// <summary>
+        /// A list of key-value pairs to associate with the flow resource.
+        /// </summary>
+        public InputList<Pulumi.AwsNative.Inputs.TagArgs> Tags
+        {
+            get => _tags ?? (_tags = new InputList<Pulumi.AwsNative.Inputs.TagArgs>());
+            set => _tags = value;
         }
 
         public FlowArgs()

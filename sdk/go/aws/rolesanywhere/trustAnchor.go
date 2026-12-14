@@ -17,7 +17,10 @@ import (
 type TrustAnchor struct {
 	pulumi.CustomResourceState
 
-	CrlDpRevocationEnabled pulumi.BoolPtrOutput `pulumi:"crlDpRevocationEnabled"`
+	AliasArn pulumi.StringOutput `pulumi:"aliasArn"`
+	// The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+	AliasName              pulumi.StringPtrOutput `pulumi:"aliasName"`
+	CrlDpRevocationEnabled pulumi.BoolPtrOutput   `pulumi:"crlDpRevocationEnabled"`
 	// Indicates whether the trust anchor is enabled.
 	Enabled pulumi.BoolPtrOutput `pulumi:"enabled"`
 	// The name of the trust anchor.
@@ -83,7 +86,9 @@ func TrustAnchorExists(ctx *pulumi.Context,
 }
 
 type trustAnchorArgs struct {
-	CrlDpRevocationEnabled *bool `pulumi:"crlDpRevocationEnabled"`
+	// The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+	AliasName              *string `pulumi:"aliasName"`
+	CrlDpRevocationEnabled *bool   `pulumi:"crlDpRevocationEnabled"`
 	// Indicates whether the trust anchor is enabled.
 	Enabled *bool `pulumi:"enabled"`
 	// The name of the trust anchor.
@@ -98,6 +103,8 @@ type trustAnchorArgs struct {
 
 // The set of arguments for constructing a TrustAnchor resource.
 type TrustAnchorArgs struct {
+	// The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+	AliasName              pulumi.StringPtrInput
 	CrlDpRevocationEnabled pulumi.BoolPtrInput
 	// Indicates whether the trust anchor is enabled.
 	Enabled pulumi.BoolPtrInput
@@ -146,6 +153,15 @@ func (o TrustAnchorOutput) ToTrustAnchorOutput() TrustAnchorOutput {
 
 func (o TrustAnchorOutput) ToTrustAnchorOutputWithContext(ctx context.Context) TrustAnchorOutput {
 	return o
+}
+
+func (o TrustAnchorOutput) AliasArn() pulumi.StringOutput {
+	return o.ApplyT(func(v *TrustAnchor) pulumi.StringOutput { return v.AliasArn }).(pulumi.StringOutput)
+}
+
+// The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+func (o TrustAnchorOutput) AliasName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TrustAnchor) pulumi.StringPtrOutput { return v.AliasName }).(pulumi.StringPtrOutput)
 }
 
 func (o TrustAnchorOutput) CrlDpRevocationEnabled() pulumi.BoolPtrOutput {

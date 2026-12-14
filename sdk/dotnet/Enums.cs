@@ -157,6 +157,10 @@ namespace Pulumi.AwsNative
         /// </summary>
         public static Region SaEast1 { get; } = new Region("sa-east-1");
         /// <summary>
+        /// South America (Chile)
+        /// </summary>
+        public static Region SaWest1 { get; } = new Region("sa-west-1");
+        /// <summary>
         /// US East (N. Virginia)
         /// </summary>
         public static Region UsEast1 { get; } = new Region("us-east-1");

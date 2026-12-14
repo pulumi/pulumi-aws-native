@@ -15,6 +15,15 @@ namespace Pulumi.AwsNative.RolesAnywhere
     [AwsNativeResourceType("aws-native:rolesanywhere:Crl")]
     public partial class Crl : global::Pulumi.CustomResource
     {
+        [Output("aliasArn")]
+        public Output<string> AliasArn { get; private set; } = null!;
+
+        /// <summary>
+        /// The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        /// </summary>
+        [Output("aliasName")]
+        public Output<string?> AliasName { get; private set; } = null!;
+
         /// <summary>
         /// The x509 v3 specified certificate revocation list (CRL).
         /// </summary>
@@ -96,6 +105,12 @@ namespace Pulumi.AwsNative.RolesAnywhere
 
     public sealed class CrlArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        /// </summary>
+        [Input("aliasName")]
+        public Input<string>? AliasName { get; set; }
+
         /// <summary>
         /// The x509 v3 specified certificate revocation list (CRL).
         /// </summary>

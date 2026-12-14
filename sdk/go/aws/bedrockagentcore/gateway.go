@@ -49,11 +49,12 @@ type Gateway struct {
 	// The status reasons for the gateway.
 	StatusReasons pulumi.StringArrayOutput `pulumi:"statusReasons"`
 	// The tags for the gateway.
-	Tags                    pulumi.StringMapOutput               `pulumi:"tags"`
-	UpdatedAt               pulumi.StringOutput                  `pulumi:"updatedAt"`
-	WafConfiguration        GatewayWafConfigurationPtrOutput     `pulumi:"wafConfiguration"`
-	WebAclArn               pulumi.StringOutput                  `pulumi:"webAclArn"`
-	WorkloadIdentityDetails GatewayWorkloadIdentityDetailsOutput `pulumi:"workloadIdentityDetails"`
+	Tags                        pulumi.StringMapOutput               `pulumi:"tags"`
+	UpdatedAt                   pulumi.StringOutput                  `pulumi:"updatedAt"`
+	WafConfiguration            GatewayWafConfigurationPtrOutput     `pulumi:"wafConfiguration"`
+	WebAclArn                   pulumi.StringOutput                  `pulumi:"webAclArn"`
+	WorkloadIdentityDetails     GatewayWorkloadIdentityDetailsOutput `pulumi:"workloadIdentityDetails"`
+	WorkloadIdentityTemplateArn pulumi.StringPtrOutput               `pulumi:"workloadIdentityTemplateArn"`
 }
 
 // NewGateway registers a new resource with the given unique name, arguments, and options.
@@ -130,8 +131,9 @@ type gatewayArgs struct {
 	ProtocolType interface{} `pulumi:"protocolType"`
 	RoleArn      string      `pulumi:"roleArn"`
 	// The tags for the gateway.
-	Tags             map[string]string        `pulumi:"tags"`
-	WafConfiguration *GatewayWafConfiguration `pulumi:"wafConfiguration"`
+	Tags                        map[string]string        `pulumi:"tags"`
+	WafConfiguration            *GatewayWafConfiguration `pulumi:"wafConfiguration"`
+	WorkloadIdentityTemplateArn *string                  `pulumi:"workloadIdentityTemplateArn"`
 }
 
 // The set of arguments for constructing a Gateway resource.
@@ -158,8 +160,9 @@ type GatewayArgs struct {
 	ProtocolType pulumi.Input
 	RoleArn      pulumi.StringInput
 	// The tags for the gateway.
-	Tags             pulumi.StringMapInput
-	WafConfiguration GatewayWafConfigurationPtrInput
+	Tags                        pulumi.StringMapInput
+	WafConfiguration            GatewayWafConfigurationPtrInput
+	WorkloadIdentityTemplateArn pulumi.StringPtrInput
 }
 
 func (GatewayArgs) ElementType() reflect.Type {
@@ -304,6 +307,10 @@ func (o GatewayOutput) WebAclArn() pulumi.StringOutput {
 
 func (o GatewayOutput) WorkloadIdentityDetails() GatewayWorkloadIdentityDetailsOutput {
 	return o.ApplyT(func(v *Gateway) GatewayWorkloadIdentityDetailsOutput { return v.WorkloadIdentityDetails }).(GatewayWorkloadIdentityDetailsOutput)
+}
+
+func (o GatewayOutput) WorkloadIdentityTemplateArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.WorkloadIdentityTemplateArn }).(pulumi.StringPtrOutput)
 }
 
 func init() {

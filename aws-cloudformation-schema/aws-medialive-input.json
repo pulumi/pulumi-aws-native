@@ -225,6 +225,14 @@
         "Url" : {
           "type" : "string",
           "description" : "This represents the customer's source URL where multicast stream is pulled from."
+        },
+        "SecondarySourceIp" : {
+          "type" : "string",
+          "description" : "This represents the ip address of the device sending the secondary multicast stream."
+        },
+        "SecondaryUrl" : {
+          "type" : "string",
+          "description" : "This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from."
         }
       },
       "required" : [ "Url" ],
@@ -241,6 +249,14 @@
         "Url" : {
           "type" : "string",
           "description" : "This represents the customer's source URL where multicast stream is pulled from."
+        },
+        "SecondarySourceIp" : {
+          "type" : "string",
+          "description" : "This represents the ip address of the device sending the secondary multicast stream."
+        },
+        "SecondaryUrl" : {
+          "type" : "string",
+          "description" : "This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from."
         }
       },
       "required" : [ "Url" ],
@@ -257,6 +273,14 @@
         "Url" : {
           "type" : "string",
           "description" : "This represents the customer's source URL where multicast stream is pulled from."
+        },
+        "SecondarySourceIp" : {
+          "type" : "string",
+          "description" : "This represents the ip address of the device sending the secondary multicast stream."
+        },
+        "SecondaryUrl" : {
+          "type" : "string",
+          "description" : "This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from."
         }
       },
       "required" : [ "Url" ],

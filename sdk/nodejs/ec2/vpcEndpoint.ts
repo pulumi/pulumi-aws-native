@@ -132,6 +132,7 @@ export class VpcEndpoint extends pulumi.CustomResource {
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
     /**
      * The type of endpoint.
+     *  For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
      *  Default: Gateway
      */
     declare public readonly vpcEndpointType: pulumi.Output<enums.ec2.VpcEndpointType | undefined>;
@@ -260,6 +261,7 @@ export interface VpcEndpointArgs {
     tags?: pulumi.Input<pulumi.Input<inputs.TagArgs>[] | undefined>;
     /**
      * The type of endpoint.
+     *  For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
      *  Default: Gateway
      */
     vpcEndpointType?: pulumi.Input<enums.ec2.VpcEndpointType | undefined>;

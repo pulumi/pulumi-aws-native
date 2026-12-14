@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Creates a capacity provider that manages compute resources for Lambda functions
+ * Creates a capacity provider that manages compute resources for Lambda Event Functions
  */
 export class CapacityProvider extends pulumi.CustomResource {
     /**

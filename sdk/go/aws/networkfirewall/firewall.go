@@ -21,6 +21,8 @@ type Firewall struct {
 	AvailabilityZoneChangeProtection pulumi.BoolPtrOutput `pulumi:"availabilityZoneChangeProtection"`
 	// The Availability Zones where the firewall endpoints are created for a transit gateway-attached firewall. Each mapping specifies an Availability Zone where the firewall processes traffic.
 	AvailabilityZoneMappings FirewallAvailabilityZoneMappingArrayOutput `pulumi:"availabilityZoneMappings"`
+	// Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only.
+	DeleteAssociatedNatGateways pulumi.BoolPtrOutput `pulumi:"deleteAssociatedNatGateways"`
 	// A flag indicating whether it is possible to delete the firewall. A setting of `TRUE` indicates that the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. When you create a firewall, the operation initializes this flag to `TRUE` .
 	DeleteProtection pulumi.BoolPtrOutput `pulumi:"deleteProtection"`
 	// A description of the firewall.
@@ -41,9 +43,11 @@ type Firewall struct {
 	FirewallPolicyArn pulumi.StringOutput `pulumi:"firewallPolicyArn"`
 	// A setting indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. When you create a firewall, the operation initializes this setting to `TRUE` .
 	FirewallPolicyChangeProtection pulumi.BoolPtrOutput `pulumi:"firewallPolicyChangeProtection"`
-	// The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true.
+	// NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it.
+	NatGatewayCreateMappings FirewallNatGatewayCreateMappingArrayOutput `pulumi:"natGatewayCreateMappings"`
+	// Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
 	NatGatewayMappings FirewallNatGatewayMappingArrayOutput `pulumi:"natGatewayMappings"`
-	// Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
+	// Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall.
 	NoSourcePreservation pulumi.BoolPtrOutput `pulumi:"noSourcePreservation"`
 	// The number of VPC endpoint associations attached to the firewall.
 	NumberOfAssociations pulumi.IntOutput               `pulumi:"numberOfAssociations"`
@@ -63,8 +67,10 @@ type Firewall struct {
 	// The unique identifier of the transit gateway attachment associated with this firewall. This field is only present for transit gateway-attached firewalls.
 	TransitGatewayAttachmentId pulumi.StringOutput `pulumi:"transitGatewayAttachmentId"`
 	// The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
-	TransitGatewayId pulumi.StringPtrOutput       `pulumi:"transitGatewayId"`
-	VpcEndpoint      FirewallVpcEndpointPtrOutput `pulumi:"vpcEndpoint"`
+	TransitGatewayId pulumi.StringPtrOutput `pulumi:"transitGatewayId"`
+	// For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
+	TransparentFilteringNatScope FirewallTransparentFilteringNatScopePtrOutput `pulumi:"transparentFilteringNatScope"`
+	VpcEndpoint                  FirewallVpcEndpointPtrOutput                  `pulumi:"vpcEndpoint"`
 	// The unique identifier of the VPC where the firewall is in use. You can't change the VPC of a firewall after you create the firewall.
 	VpcId pulumi.StringPtrOutput `pulumi:"vpcId"`
 }
@@ -81,9 +87,8 @@ func NewFirewall(ctx *pulumi.Context,
 	}
 	replaceOnChanges := pulumi.ReplaceOnChanges([]string{
 		"firewallName",
-		"natGatewayMappings[*]",
 		"noSourcePreservation",
-		"vpcEndpoint",
+		"transparentFilteringNatScope",
 		"vpcId",
 	})
 	opts = append(opts, replaceOnChanges)
@@ -130,6 +135,8 @@ type firewallArgs struct {
 	AvailabilityZoneChangeProtection *bool `pulumi:"availabilityZoneChangeProtection"`
 	// The Availability Zones where the firewall endpoints are created for a transit gateway-attached firewall. Each mapping specifies an Availability Zone where the firewall processes traffic.
 	AvailabilityZoneMappings []FirewallAvailabilityZoneMapping `pulumi:"availabilityZoneMappings"`
+	// Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only.
+	DeleteAssociatedNatGateways *bool `pulumi:"deleteAssociatedNatGateways"`
 	// A flag indicating whether it is possible to delete the firewall. A setting of `TRUE` indicates that the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. When you create a firewall, the operation initializes this flag to `TRUE` .
 	DeleteProtection *bool `pulumi:"deleteProtection"`
 	// A description of the firewall.
@@ -144,9 +151,11 @@ type firewallArgs struct {
 	FirewallPolicyArn string `pulumi:"firewallPolicyArn"`
 	// A setting indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. When you create a firewall, the operation initializes this setting to `TRUE` .
 	FirewallPolicyChangeProtection *bool `pulumi:"firewallPolicyChangeProtection"`
-	// The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true.
+	// NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it.
+	NatGatewayCreateMappings []FirewallNatGatewayCreateMapping `pulumi:"natGatewayCreateMappings"`
+	// Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
 	NatGatewayMappings []FirewallNatGatewayMapping `pulumi:"natGatewayMappings"`
-	// Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
+	// Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall.
 	NoSourcePreservation *bool                  `pulumi:"noSourcePreservation"`
 	ProxySettings        *FirewallProxySettings `pulumi:"proxySettings"`
 	// A setting indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. When you create a firewall, the operation initializes this setting to `TRUE` .
@@ -162,8 +171,10 @@ type firewallArgs struct {
 	// For more information, see [Tag](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-resource-tags.html) .
 	Tags []aws.Tag `pulumi:"tags"`
 	// The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
-	TransitGatewayId *string              `pulumi:"transitGatewayId"`
-	VpcEndpoint      *FirewallVpcEndpoint `pulumi:"vpcEndpoint"`
+	TransitGatewayId *string `pulumi:"transitGatewayId"`
+	// For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
+	TransparentFilteringNatScope *FirewallTransparentFilteringNatScope `pulumi:"transparentFilteringNatScope"`
+	VpcEndpoint                  *FirewallVpcEndpoint                  `pulumi:"vpcEndpoint"`
 	// The unique identifier of the VPC where the firewall is in use. You can't change the VPC of a firewall after you create the firewall.
 	VpcId *string `pulumi:"vpcId"`
 }
@@ -174,6 +185,8 @@ type FirewallArgs struct {
 	AvailabilityZoneChangeProtection pulumi.BoolPtrInput
 	// The Availability Zones where the firewall endpoints are created for a transit gateway-attached firewall. Each mapping specifies an Availability Zone where the firewall processes traffic.
 	AvailabilityZoneMappings FirewallAvailabilityZoneMappingArrayInput
+	// Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only.
+	DeleteAssociatedNatGateways pulumi.BoolPtrInput
 	// A flag indicating whether it is possible to delete the firewall. A setting of `TRUE` indicates that the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. When you create a firewall, the operation initializes this flag to `TRUE` .
 	DeleteProtection pulumi.BoolPtrInput
 	// A description of the firewall.
@@ -188,9 +201,11 @@ type FirewallArgs struct {
 	FirewallPolicyArn pulumi.StringInput
 	// A setting indicating whether the firewall is protected against a change to the firewall policy association. Use this setting to protect against accidentally modifying the firewall policy for a firewall that is in use. When you create a firewall, the operation initializes this setting to `TRUE` .
 	FirewallPolicyChangeProtection pulumi.BoolPtrInput
-	// The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true.
+	// NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it.
+	NatGatewayCreateMappings FirewallNatGatewayCreateMappingArrayInput
+	// Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
 	NatGatewayMappings FirewallNatGatewayMappingArrayInput
-	// Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
+	// Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall.
 	NoSourcePreservation pulumi.BoolPtrInput
 	ProxySettings        FirewallProxySettingsPtrInput
 	// A setting indicating whether the firewall is protected against changes to the subnet associations. Use this setting to protect against accidentally modifying the subnet associations for a firewall that is in use. When you create a firewall, the operation initializes this setting to `TRUE` .
@@ -207,7 +222,9 @@ type FirewallArgs struct {
 	Tags aws.TagArrayInput
 	// The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
 	TransitGatewayId pulumi.StringPtrInput
-	VpcEndpoint      FirewallVpcEndpointPtrInput
+	// For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
+	TransparentFilteringNatScope FirewallTransparentFilteringNatScopePtrInput
+	VpcEndpoint                  FirewallVpcEndpointPtrInput
 	// The unique identifier of the VPC where the firewall is in use. You can't change the VPC of a firewall after you create the firewall.
 	VpcId pulumi.StringPtrInput
 }
@@ -259,6 +276,11 @@ func (o FirewallOutput) AvailabilityZoneMappings() FirewallAvailabilityZoneMappi
 	return o.ApplyT(func(v *Firewall) FirewallAvailabilityZoneMappingArrayOutput { return v.AvailabilityZoneMappings }).(FirewallAvailabilityZoneMappingArrayOutput)
 }
 
+// Whether deleting a proxy-mode firewall also deletes the NAT gateways that Network Firewall created for it from NatGatewayCreateMappings. Defaults to true. Set to false to keep the NAT gateways; they are released from the firewall and keep working as regular NAT gateways. Elastic IP addresses are never released. NAT gateways that Network Firewall did not create are never deleted. Ignored for a firewall that preserves source IP addresses. This property is write-only.
+func (o FirewallOutput) DeleteAssociatedNatGateways() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Firewall) pulumi.BoolPtrOutput { return v.DeleteAssociatedNatGateways }).(pulumi.BoolPtrOutput)
+}
+
 // A flag indicating whether it is possible to delete the firewall. A setting of `TRUE` indicates that the firewall is protected against deletion. Use this setting to protect against accidentally deleting a firewall that is in use. When you create a firewall, the operation initializes this flag to `TRUE` .
 func (o FirewallOutput) DeleteProtection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.BoolPtrOutput { return v.DeleteProtection }).(pulumi.BoolPtrOutput)
@@ -306,12 +328,17 @@ func (o FirewallOutput) FirewallPolicyChangeProtection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.BoolPtrOutput { return v.FirewallPolicyChangeProtection }).(pulumi.BoolPtrOutput)
 }
 
-// The NAT gateways that the firewall proxies egress traffic through when NoSourcePreservation is true.
+// NAT gateways for Network Firewall to create and manage for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates each NAT gateway in the given subnet with the given Elastic IPs. To expand the firewall into a new Availability Zone, add an endpoint subnet in that zone to VpcEndpoint.SubnetMappings and a matching entry here. This property is write-only: Network Firewall does not return it.
+func (o FirewallOutput) NatGatewayCreateMappings() FirewallNatGatewayCreateMappingArrayOutput {
+	return o.ApplyT(func(v *Firewall) FirewallNatGatewayCreateMappingArrayOutput { return v.NatGatewayCreateMappings }).(FirewallNatGatewayCreateMappingArrayOutput)
+}
+
+// Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
 func (o FirewallOutput) NatGatewayMappings() FirewallNatGatewayMappingArrayOutput {
 	return o.ApplyT(func(v *Firewall) FirewallNatGatewayMappingArrayOutput { return v.NatGatewayMappings }).(FirewallNatGatewayMappingArrayOutput)
 }
 
-// Indicates whether the firewall operates in proxy mode, where the source IP address of traffic is not preserved. When true, specify NatGatewayMappings and VpcEndpoint instead of the top-level VpcId and SubnetMappings. You can't change this setting after you create the firewall.
+// Deprecated. You don't need to specify this property: a firewall that you create with VpcEndpoint and NatGatewayCreateMappings is a proxy-mode firewall. Network Firewall still accepts true, and returns true for a proxy-mode firewall. You can't change this setting after you create the firewall.
 func (o FirewallOutput) NoSourcePreservation() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.BoolPtrOutput { return v.NoSourcePreservation }).(pulumi.BoolPtrOutput)
 }
@@ -354,6 +381,11 @@ func (o FirewallOutput) TransitGatewayAttachmentId() pulumi.StringOutput {
 // The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
 func (o FirewallOutput) TransitGatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Firewall) pulumi.StringPtrOutput { return v.TransitGatewayId }).(pulumi.StringPtrOutput)
+}
+
+// For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
+func (o FirewallOutput) TransparentFilteringNatScope() FirewallTransparentFilteringNatScopePtrOutput {
+	return o.ApplyT(func(v *Firewall) FirewallTransparentFilteringNatScopePtrOutput { return v.TransparentFilteringNatScope }).(FirewallTransparentFilteringNatScopePtrOutput)
 }
 
 func (o FirewallOutput) VpcEndpoint() FirewallVpcEndpointPtrOutput {

@@ -234,7 +234,7 @@ class HealthCheckConfigPropertiesArgsDict(TypedDict):
     """
     health_check_source_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
+    The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
     """
     health_threshold: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -412,7 +412,7 @@ class HealthCheckConfigPropertiesArgs:
                > In this configuration, if you create a health check for which the value of `FullyQualifiedDomainName` matches the name of the records and you then associate the health check with those records, health check results will be unpredictable.
                
                In addition, if the value that you specify for `Type` is `HTTP` , `HTTPS` , `HTTP_STR_MATCH` , or `HTTPS_STR_MATCH` , Route 53 passes the value of `FullyQualifiedDomainName` in the `Host` header, as it does when you specify a value for `IPAddress` . If the value of `Type` is `TCP` , Route 53 doesn't pass a `Host` header.
-        :param pulumi.Input[_builtins.str] health_check_source_id: The ID of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
+        :param pulumi.Input[_builtins.str] health_check_source_id: The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
         :param pulumi.Input[_builtins.int] health_threshold: The number of child health checks that are associated with a `CALCULATED` health check that Amazon Route 53 must consider healthy for the `CALCULATED` health check to be considered healthy. To specify the child health checks that you want to associate with a `CALCULATED` health check, use the [ChildHealthChecks](https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHealthCheck.html#Route53-UpdateHealthCheck-request-ChildHealthChecks) element.
                
                Note the following:
@@ -650,7 +650,7 @@ class HealthCheckConfigPropertiesArgs:
     @pulumi.getter(name="healthCheckSourceId")
     def health_check_source_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
+        The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
         """
         return pulumi.get(self, "health_check_source_id")
 
@@ -961,13 +961,16 @@ class HealthCheckSourceSubnetConfigurationArgs:
 
 
 class HostedZoneChangeGuardrailArgsDict(TypedDict):
+    """
+    A Change Guardrail setting for a hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change.
+    """
     name: pulumi.Input['HostedZoneChangeGuardrailName']
     """
-    The name of the Change Guardrail.
+    The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
     """
     status: pulumi.Input['HostedZoneChangeGuardrailStatus']
     """
-    The status of the Change Guardrail. ENABLED makes Route 53 block the corresponding destructive change; DISABLED turns the guardrail off.
+    The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.
     """
 
 @pulumi.input_type
@@ -976,8 +979,10 @@ class HostedZoneChangeGuardrailArgs:
                  name: pulumi.Input['HostedZoneChangeGuardrailName'],
                  status: pulumi.Input['HostedZoneChangeGuardrailStatus']):
         """
-        :param pulumi.Input['HostedZoneChangeGuardrailName'] name: The name of the Change Guardrail.
-        :param pulumi.Input['HostedZoneChangeGuardrailStatus'] status: The status of the Change Guardrail. ENABLED makes Route 53 block the corresponding destructive change; DISABLED turns the guardrail off.
+        A Change Guardrail setting for a hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change.
+
+        :param pulumi.Input['HostedZoneChangeGuardrailName'] name: The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
+        :param pulumi.Input['HostedZoneChangeGuardrailStatus'] status: The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "status", status)
@@ -986,7 +991,7 @@ class HostedZoneChangeGuardrailArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input['HostedZoneChangeGuardrailName']:
         """
-        The name of the Change Guardrail.
+        The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
         """
         return pulumi.get(self, "name")
 
@@ -998,7 +1003,7 @@ class HostedZoneChangeGuardrailArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input['HostedZoneChangeGuardrailStatus']:
         """
-        The status of the Change Guardrail. ENABLED makes Route 53 block the corresponding destructive change; DISABLED turns the guardrail off.
+        The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.
         """
         return pulumi.get(self, "status")
 
@@ -1008,13 +1013,16 @@ class HostedZoneChangeGuardrailArgs:
 
 
 class HostedZoneChangeHistoryArgsDict(TypedDict):
+    """
+    The change history feature of a hosted zone. This complex type is read-only and reports whether change history is enabled and, when enabled, the earliest time the hosted zone's change history can be read from.
+    """
     retention_starts_at: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when Status is ENABLED.
+    The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when ``Status`` is ``ENABLED``.
     """
     status: NotRequired[pulumi.Input[Optional['HostedZoneChangeHistoryStatus']]]
     """
-    Whether change history is enabled for the hosted zone.
+    Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.
     """
 
 @pulumi.input_type
@@ -1023,8 +1031,10 @@ class HostedZoneChangeHistoryArgs:
                  retention_starts_at: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional['HostedZoneChangeHistoryStatus']] = None):
         """
-        :param pulumi.Input[_builtins.str] retention_starts_at: The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when Status is ENABLED.
-        :param pulumi.Input['HostedZoneChangeHistoryStatus'] status: Whether change history is enabled for the hosted zone.
+        The change history feature of a hosted zone. This complex type is read-only and reports whether change history is enabled and, when enabled, the earliest time the hosted zone's change history can be read from.
+
+        :param pulumi.Input[_builtins.str] retention_starts_at: The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when ``Status`` is ``ENABLED``.
+        :param pulumi.Input['HostedZoneChangeHistoryStatus'] status: Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.
         """
         if retention_starts_at is not None:
             pulumi.set(__self__, "retention_starts_at", retention_starts_at)
@@ -1035,7 +1045,7 @@ class HostedZoneChangeHistoryArgs:
     @pulumi.getter(name="retentionStartsAt")
     def retention_starts_at(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when Status is ENABLED.
+        The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when ``Status`` is ``ENABLED``.
         """
         return pulumi.get(self, "retention_starts_at")
 
@@ -1047,7 +1057,7 @@ class HostedZoneChangeHistoryArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional['HostedZoneChangeHistoryStatus']]:
         """
-        Whether change history is enabled for the hosted zone.
+        Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.
         """
         return pulumi.get(self, "status")
 
@@ -1058,13 +1068,16 @@ class HostedZoneChangeHistoryArgs:
 
 class HostedZoneConfigArgsDict(TypedDict):
     """
-    A complex type that contains an optional comment about your hosted zone. If you don't want to specify a comment, omit both the ``HostedZoneConfig`` and ``Comment`` elements.
+    A complex type that contains an optional comment about your hosted zone and the hosted zone's service tier. If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
     """
     comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Any comments that you want to include about the hosted zone.
     """
     hosted_zone_tier: NotRequired[pulumi.Input[Optional['HostedZoneConfigHostedZoneTier']]]
+    """
+    The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.
+    """
 
 @pulumi.input_type
 class HostedZoneConfigArgs:
@@ -1072,9 +1085,10 @@ class HostedZoneConfigArgs:
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  hosted_zone_tier: pulumi.Input[Optional['HostedZoneConfigHostedZoneTier']] = None):
         """
-        A complex type that contains an optional comment about your hosted zone. If you don't want to specify a comment, omit both the ``HostedZoneConfig`` and ``Comment`` elements.
+        A complex type that contains an optional comment about your hosted zone and the hosted zone's service tier. If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
 
         :param pulumi.Input[_builtins.str] comment: Any comments that you want to include about the hosted zone.
+        :param pulumi.Input['HostedZoneConfigHostedZoneTier'] hosted_zone_tier: The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.
         """
         if comment is not None:
             pulumi.set(__self__, "comment", comment)
@@ -1096,6 +1110,9 @@ class HostedZoneConfigArgs:
     @_builtins.property
     @pulumi.getter(name="hostedZoneTier")
     def hosted_zone_tier(self) -> pulumi.Input[Optional['HostedZoneConfigHostedZoneTier']]:
+        """
+        The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.
+        """
         return pulumi.get(self, "hosted_zone_tier")
 
     @hosted_zone_tier.setter
@@ -1108,9 +1125,19 @@ class HostedZoneFeaturesArgsDict(TypedDict):
     Represents the features configuration for a hosted zone, including the status of various features and any associated failure reasons.
     """
     change_guardrails: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['HostedZoneChangeGuardrailArgsDict']]]]]
+    """
+    The Change Guardrail settings for the hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other guardrails are available only on the advanced tier.
+    """
     change_history: NotRequired[pulumi.Input[Optional['HostedZoneChangeHistoryArgsDict']]]
+    """
+    The change history setting for the hosted zone. This property is read-only and reports whether change history is enabled for the hosted zone.
+    """
     enable_accelerated_recovery: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     enable_public_dns_fallback: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Enables public DNS fallback for a private hosted zone. When a query for a name in the private hosted zone matches no existing name, Route 53 falls back to public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.
+     Supported on private hosted zones only, and only when the hosted zone is on the advanced tier.
+    """
 
 @pulumi.input_type
 class HostedZoneFeaturesArgs:
@@ -1121,6 +1148,11 @@ class HostedZoneFeaturesArgs:
                  enable_public_dns_fallback: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Represents the features configuration for a hosted zone, including the status of various features and any associated failure reasons.
+
+        :param pulumi.Input[Sequence[pulumi.Input['HostedZoneChangeGuardrailArgs']]] change_guardrails: The Change Guardrail settings for the hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other guardrails are available only on the advanced tier.
+        :param pulumi.Input['HostedZoneChangeHistoryArgs'] change_history: The change history setting for the hosted zone. This property is read-only and reports whether change history is enabled for the hosted zone.
+        :param pulumi.Input[_builtins.bool] enable_public_dns_fallback: Enables public DNS fallback for a private hosted zone. When a query for a name in the private hosted zone matches no existing name, Route 53 falls back to public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.
+                Supported on private hosted zones only, and only when the hosted zone is on the advanced tier.
         """
         if change_guardrails is not None:
             pulumi.set(__self__, "change_guardrails", change_guardrails)
@@ -1134,6 +1166,9 @@ class HostedZoneFeaturesArgs:
     @_builtins.property
     @pulumi.getter(name="changeGuardrails")
     def change_guardrails(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['HostedZoneChangeGuardrailArgs']]]]:
+        """
+        The Change Guardrail settings for the hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other guardrails are available only on the advanced tier.
+        """
         return pulumi.get(self, "change_guardrails")
 
     @change_guardrails.setter
@@ -1143,6 +1178,9 @@ class HostedZoneFeaturesArgs:
     @_builtins.property
     @pulumi.getter(name="changeHistory")
     def change_history(self) -> pulumi.Input[Optional['HostedZoneChangeHistoryArgs']]:
+        """
+        The change history setting for the hosted zone. This property is read-only and reports whether change history is enabled for the hosted zone.
+        """
         return pulumi.get(self, "change_history")
 
     @change_history.setter
@@ -1161,6 +1199,10 @@ class HostedZoneFeaturesArgs:
     @_builtins.property
     @pulumi.getter(name="enablePublicDnsFallback")
     def enable_public_dns_fallback(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Enables public DNS fallback for a private hosted zone. When a query for a name in the private hosted zone matches no existing name, Route 53 falls back to public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.
+         Supported on private hosted zones only, and only when the hosted zone is on the advanced tier.
+        """
         return pulumi.get(self, "enable_public_dns_fallback")
 
     @enable_public_dns_fallback.setter

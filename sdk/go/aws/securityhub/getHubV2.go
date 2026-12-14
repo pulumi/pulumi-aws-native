@@ -31,6 +31,7 @@ type LookupHubV2Result struct {
 	// The Amazon Resource Name of the Security Hub V2 resource.
 	HubV2Arn        *string               `pulumi:"hubV2Arn"`
 	NetworkScanning *HubV2NetworkScanning `pulumi:"networkScanning"`
+	SecurityHubPlan *HubV2SecurityHubPlan `pulumi:"securityHubPlan"`
 	// The date and time when the service was enabled in the account.
 	SubscribedAt *string `pulumi:"subscribedAt"`
 	// The tags to add to the hub V2 resource when you enable Security Hub CSPM.
@@ -72,6 +73,10 @@ func (o LookupHubV2ResultOutput) HubV2Arn() pulumi.StringPtrOutput {
 
 func (o LookupHubV2ResultOutput) NetworkScanning() HubV2NetworkScanningPtrOutput {
 	return o.ApplyT(func(v LookupHubV2Result) *HubV2NetworkScanning { return v.NetworkScanning }).(HubV2NetworkScanningPtrOutput)
+}
+
+func (o LookupHubV2ResultOutput) SecurityHubPlan() HubV2SecurityHubPlanPtrOutput {
+	return o.ApplyT(func(v LookupHubV2Result) *HubV2SecurityHubPlan { return v.SecurityHubPlan }).(HubV2SecurityHubPlanPtrOutput)
 }
 
 // The date and time when the service was enabled in the account.

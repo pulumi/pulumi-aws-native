@@ -23,6 +23,7 @@ class ConnectionArgs:
     def __init__(__self__, *,
                  connection_name: pulumi.Input[Optional[_builtins.str]] = None,
                  host_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_type: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None):
         """
@@ -30,6 +31,7 @@ class ConnectionArgs:
 
         :param pulumi.Input[_builtins.str] connection_name: The name of the connection. Connection names must be unique in an AWS user account.
         :param pulumi.Input[_builtins.str] host_arn: The host arn configured to represent the infrastructure where your third-party provider is installed. You must specify either a ProviderType or a HostArn.
+        :param pulumi.Input[_builtins.str] provider_endpoint: The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
         :param pulumi.Input[_builtins.str] provider_type: The name of the external provider where your third-party code repository is configured. You must specify either a ProviderType or a HostArn.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: Specifies the tags applied to a connection.
         """
@@ -37,6 +39,8 @@ class ConnectionArgs:
             pulumi.set(__self__, "connection_name", connection_name)
         if host_arn is not None:
             pulumi.set(__self__, "host_arn", host_arn)
+        if provider_endpoint is not None:
+            pulumi.set(__self__, "provider_endpoint", provider_endpoint)
         if provider_type is not None:
             pulumi.set(__self__, "provider_type", provider_type)
         if tags is not None:
@@ -65,6 +69,18 @@ class ConnectionArgs:
     @host_arn.setter
     def host_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "host_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="providerEndpoint")
+    def provider_endpoint(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
+        """
+        return pulumi.get(self, "provider_endpoint")
+
+    @provider_endpoint.setter
+    def provider_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "provider_endpoint", value)
 
     @_builtins.property
     @pulumi.getter(name="providerType")
@@ -99,6 +115,7 @@ class Connection(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  connection_name: pulumi.Input[Optional[_builtins.str]] = None,
                  host_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_type: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
@@ -109,6 +126,7 @@ class Connection(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] connection_name: The name of the connection. Connection names must be unique in an AWS user account.
         :param pulumi.Input[_builtins.str] host_arn: The host arn configured to represent the infrastructure where your third-party provider is installed. You must specify either a ProviderType or a HostArn.
+        :param pulumi.Input[_builtins.str] provider_endpoint: The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
         :param pulumi.Input[_builtins.str] provider_type: The name of the external provider where your third-party code repository is configured. You must specify either a ProviderType or a HostArn.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: Specifies the tags applied to a connection.
         """
@@ -138,6 +156,7 @@ class Connection(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  connection_name: pulumi.Input[Optional[_builtins.str]] = None,
                  host_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 provider_endpoint: pulumi.Input[Optional[_builtins.str]] = None,
                  provider_type: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
@@ -151,12 +170,13 @@ class Connection(pulumi.CustomResource):
 
             __props__.__dict__["connection_name"] = connection_name
             __props__.__dict__["host_arn"] = host_arn
+            __props__.__dict__["provider_endpoint"] = provider_endpoint
             __props__.__dict__["provider_type"] = provider_type
             __props__.__dict__["tags"] = tags
             __props__.__dict__["connection_arn"] = None
             __props__.__dict__["connection_status"] = None
             __props__.__dict__["owner_account_id"] = None
-        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["connectionName", "hostArn", "providerType"])
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["connectionName", "hostArn", "providerEndpoint", "providerType"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(Connection, __self__).__init__(
             'aws-native:codeconnections:Connection',
@@ -185,6 +205,7 @@ class Connection(pulumi.CustomResource):
         __props__.__dict__["connection_status"] = None
         __props__.__dict__["host_arn"] = None
         __props__.__dict__["owner_account_id"] = None
+        __props__.__dict__["provider_endpoint"] = None
         __props__.__dict__["provider_type"] = None
         __props__.__dict__["tags"] = None
         return Connection(resource_name, opts=opts, __props__=__props__)
@@ -234,6 +255,14 @@ class Connection(pulumi.CustomResource):
         The name of the external provider where your third-party code repository is configured. For Bitbucket, this is the account ID of the owner of the Bitbucket repository.
         """
         return pulumi.get(self, "owner_account_id")
+
+    @_builtins.property
+    @pulumi.getter(name="providerEndpoint")
+    def provider_endpoint(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.
+        """
+        return pulumi.get(self, "provider_endpoint")
 
     @_builtins.property
     @pulumi.getter(name="providerType")

@@ -48,6 +48,10 @@ export class VpcEncryptionControl extends pulumi.CustomResource {
     }
 
     /**
+     * Used to enable or disable API Gateway V2 exclusion
+     */
+    declare public readonly apiGatewayV2ExclusionInput: pulumi.Output<enums.ec2.VpcEncryptionControlApiGatewayV2ExclusionInput | undefined>;
+    /**
      * Used to enable or disable EIGW exclusion
      */
     declare public readonly egressOnlyInternetGatewayExclusionInput: pulumi.Output<enums.ec2.VpcEncryptionControlEgressOnlyInternetGatewayExclusionInput | undefined>;
@@ -55,6 +59,10 @@ export class VpcEncryptionControl extends pulumi.CustomResource {
      * Used to enable or disable EFS exclusion
      */
     declare public readonly elasticFileSystemExclusionInput: pulumi.Output<enums.ec2.VpcEncryptionControlElasticFileSystemExclusionInput | undefined>;
+    /**
+     * Used to enable or disable Global Accelerator exclusion
+     */
+    declare public readonly globalAcceleratorExclusionInput: pulumi.Output<enums.ec2.VpcEncryptionControlGlobalAcceleratorExclusionInput | undefined>;
     /**
      * Used to enable or disable IGW exclusion
      */
@@ -119,8 +127,10 @@ export class VpcEncryptionControl extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
+            resourceInputs["apiGatewayV2ExclusionInput"] = args?.apiGatewayV2ExclusionInput;
             resourceInputs["egressOnlyInternetGatewayExclusionInput"] = args?.egressOnlyInternetGatewayExclusionInput;
             resourceInputs["elasticFileSystemExclusionInput"] = args?.elasticFileSystemExclusionInput;
+            resourceInputs["globalAcceleratorExclusionInput"] = args?.globalAcceleratorExclusionInput;
             resourceInputs["internetGatewayExclusionInput"] = args?.internetGatewayExclusionInput;
             resourceInputs["lambdaExclusionInput"] = args?.lambdaExclusionInput;
             resourceInputs["mode"] = args?.mode;
@@ -135,8 +145,10 @@ export class VpcEncryptionControl extends pulumi.CustomResource {
             resourceInputs["stateMessage"] = undefined /*out*/;
             resourceInputs["vpcEncryptionControlId"] = undefined /*out*/;
         } else {
+            resourceInputs["apiGatewayV2ExclusionInput"] = undefined /*out*/;
             resourceInputs["egressOnlyInternetGatewayExclusionInput"] = undefined /*out*/;
             resourceInputs["elasticFileSystemExclusionInput"] = undefined /*out*/;
+            resourceInputs["globalAcceleratorExclusionInput"] = undefined /*out*/;
             resourceInputs["internetGatewayExclusionInput"] = undefined /*out*/;
             resourceInputs["lambdaExclusionInput"] = undefined /*out*/;
             resourceInputs["mode"] = undefined /*out*/;
@@ -163,6 +175,10 @@ export class VpcEncryptionControl extends pulumi.CustomResource {
  */
 export interface VpcEncryptionControlArgs {
     /**
+     * Used to enable or disable API Gateway V2 exclusion
+     */
+    apiGatewayV2ExclusionInput?: pulumi.Input<enums.ec2.VpcEncryptionControlApiGatewayV2ExclusionInput | undefined>;
+    /**
      * Used to enable or disable EIGW exclusion
      */
     egressOnlyInternetGatewayExclusionInput?: pulumi.Input<enums.ec2.VpcEncryptionControlEgressOnlyInternetGatewayExclusionInput | undefined>;
@@ -170,6 +186,10 @@ export interface VpcEncryptionControlArgs {
      * Used to enable or disable EFS exclusion
      */
     elasticFileSystemExclusionInput?: pulumi.Input<enums.ec2.VpcEncryptionControlElasticFileSystemExclusionInput | undefined>;
+    /**
+     * Used to enable or disable Global Accelerator exclusion
+     */
+    globalAcceleratorExclusionInput?: pulumi.Input<enums.ec2.VpcEncryptionControlGlobalAcceleratorExclusionInput | undefined>;
     /**
      * Used to enable or disable IGW exclusion
      */

@@ -16,10 +16,14 @@ import (
 type VpcEncryptionControl struct {
 	pulumi.CustomResourceState
 
+	// Used to enable or disable API Gateway V2 exclusion
+	ApiGatewayV2ExclusionInput VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput `pulumi:"apiGatewayV2ExclusionInput"`
 	// Used to enable or disable EIGW exclusion
 	EgressOnlyInternetGatewayExclusionInput VpcEncryptionControlEgressOnlyInternetGatewayExclusionInputEnumPtrOutput `pulumi:"egressOnlyInternetGatewayExclusionInput"`
 	// Used to enable or disable EFS exclusion
 	ElasticFileSystemExclusionInput VpcEncryptionControlElasticFileSystemExclusionInputEnumPtrOutput `pulumi:"elasticFileSystemExclusionInput"`
+	// Used to enable or disable Global Accelerator exclusion
+	GlobalAcceleratorExclusionInput VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput `pulumi:"globalAcceleratorExclusionInput"`
 	// Used to enable or disable IGW exclusion
 	InternetGatewayExclusionInput VpcEncryptionControlInternetGatewayExclusionInputEnumPtrOutput `pulumi:"internetGatewayExclusionInput"`
 	// Used to enable or disable Lambda exclusion
@@ -98,10 +102,14 @@ func VpcEncryptionControlExists(ctx *pulumi.Context,
 }
 
 type vpcEncryptionControlArgs struct {
+	// Used to enable or disable API Gateway V2 exclusion
+	ApiGatewayV2ExclusionInput *VpcEncryptionControlApiGatewayV2ExclusionInput `pulumi:"apiGatewayV2ExclusionInput"`
 	// Used to enable or disable EIGW exclusion
 	EgressOnlyInternetGatewayExclusionInput *VpcEncryptionControlEgressOnlyInternetGatewayExclusionInputEnum `pulumi:"egressOnlyInternetGatewayExclusionInput"`
 	// Used to enable or disable EFS exclusion
 	ElasticFileSystemExclusionInput *VpcEncryptionControlElasticFileSystemExclusionInputEnum `pulumi:"elasticFileSystemExclusionInput"`
+	// Used to enable or disable Global Accelerator exclusion
+	GlobalAcceleratorExclusionInput *VpcEncryptionControlGlobalAcceleratorExclusionInput `pulumi:"globalAcceleratorExclusionInput"`
 	// Used to enable or disable IGW exclusion
 	InternetGatewayExclusionInput *VpcEncryptionControlInternetGatewayExclusionInputEnum `pulumi:"internetGatewayExclusionInput"`
 	// Used to enable or disable Lambda exclusion
@@ -124,10 +132,14 @@ type vpcEncryptionControlArgs struct {
 
 // The set of arguments for constructing a VpcEncryptionControl resource.
 type VpcEncryptionControlArgs struct {
+	// Used to enable or disable API Gateway V2 exclusion
+	ApiGatewayV2ExclusionInput VpcEncryptionControlApiGatewayV2ExclusionInputPtrInput
 	// Used to enable or disable EIGW exclusion
 	EgressOnlyInternetGatewayExclusionInput VpcEncryptionControlEgressOnlyInternetGatewayExclusionInputEnumPtrInput
 	// Used to enable or disable EFS exclusion
 	ElasticFileSystemExclusionInput VpcEncryptionControlElasticFileSystemExclusionInputEnumPtrInput
+	// Used to enable or disable Global Accelerator exclusion
+	GlobalAcceleratorExclusionInput VpcEncryptionControlGlobalAcceleratorExclusionInputPtrInput
 	// Used to enable or disable IGW exclusion
 	InternetGatewayExclusionInput VpcEncryptionControlInternetGatewayExclusionInputEnumPtrInput
 	// Used to enable or disable Lambda exclusion
@@ -185,6 +197,13 @@ func (o VpcEncryptionControlOutput) ToVpcEncryptionControlOutputWithContext(ctx 
 	return o
 }
 
+// Used to enable or disable API Gateway V2 exclusion
+func (o VpcEncryptionControlOutput) ApiGatewayV2ExclusionInput() VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput {
+	return o.ApplyT(func(v *VpcEncryptionControl) VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput {
+		return v.ApiGatewayV2ExclusionInput
+	}).(VpcEncryptionControlApiGatewayV2ExclusionInputPtrOutput)
+}
+
 // Used to enable or disable EIGW exclusion
 func (o VpcEncryptionControlOutput) EgressOnlyInternetGatewayExclusionInput() VpcEncryptionControlEgressOnlyInternetGatewayExclusionInputEnumPtrOutput {
 	return o.ApplyT(func(v *VpcEncryptionControl) VpcEncryptionControlEgressOnlyInternetGatewayExclusionInputEnumPtrOutput {
@@ -197,6 +216,13 @@ func (o VpcEncryptionControlOutput) ElasticFileSystemExclusionInput() VpcEncrypt
 	return o.ApplyT(func(v *VpcEncryptionControl) VpcEncryptionControlElasticFileSystemExclusionInputEnumPtrOutput {
 		return v.ElasticFileSystemExclusionInput
 	}).(VpcEncryptionControlElasticFileSystemExclusionInputEnumPtrOutput)
+}
+
+// Used to enable or disable Global Accelerator exclusion
+func (o VpcEncryptionControlOutput) GlobalAcceleratorExclusionInput() VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput {
+	return o.ApplyT(func(v *VpcEncryptionControl) VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput {
+		return v.GlobalAcceleratorExclusionInput
+	}).(VpcEncryptionControlGlobalAcceleratorExclusionInputPtrOutput)
 }
 
 // Used to enable or disable IGW exclusion

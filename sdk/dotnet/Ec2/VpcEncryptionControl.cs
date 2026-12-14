@@ -16,6 +16,12 @@ namespace Pulumi.AwsNative.Ec2
     public partial class VpcEncryptionControl : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// Used to enable or disable API Gateway V2 exclusion
+        /// </summary>
+        [Output("apiGatewayV2ExclusionInput")]
+        public Output<Pulumi.AwsNative.Ec2.VpcEncryptionControlApiGatewayV2ExclusionInput?> ApiGatewayV2ExclusionInput { get; private set; } = null!;
+
+        /// <summary>
         /// Used to enable or disable EIGW exclusion
         /// </summary>
         [Output("egressOnlyInternetGatewayExclusionInput")]
@@ -26,6 +32,12 @@ namespace Pulumi.AwsNative.Ec2
         /// </summary>
         [Output("elasticFileSystemExclusionInput")]
         public Output<Pulumi.AwsNative.Ec2.VpcEncryptionControlElasticFileSystemExclusionInput?> ElasticFileSystemExclusionInput { get; private set; } = null!;
+
+        /// <summary>
+        /// Used to enable or disable Global Accelerator exclusion
+        /// </summary>
+        [Output("globalAcceleratorExclusionInput")]
+        public Output<Pulumi.AwsNative.Ec2.VpcEncryptionControlGlobalAcceleratorExclusionInput?> GlobalAcceleratorExclusionInput { get; private set; } = null!;
 
         /// <summary>
         /// Used to enable or disable IGW exclusion
@@ -155,6 +167,12 @@ namespace Pulumi.AwsNative.Ec2
     public sealed class VpcEncryptionControlArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Used to enable or disable API Gateway V2 exclusion
+        /// </summary>
+        [Input("apiGatewayV2ExclusionInput")]
+        public Input<Pulumi.AwsNative.Ec2.VpcEncryptionControlApiGatewayV2ExclusionInput>? ApiGatewayV2ExclusionInput { get; set; }
+
+        /// <summary>
         /// Used to enable or disable EIGW exclusion
         /// </summary>
         [Input("egressOnlyInternetGatewayExclusionInput")]
@@ -165,6 +183,12 @@ namespace Pulumi.AwsNative.Ec2
         /// </summary>
         [Input("elasticFileSystemExclusionInput")]
         public Input<Pulumi.AwsNative.Ec2.VpcEncryptionControlElasticFileSystemExclusionInput>? ElasticFileSystemExclusionInput { get; set; }
+
+        /// <summary>
+        /// Used to enable or disable Global Accelerator exclusion
+        /// </summary>
+        [Input("globalAcceleratorExclusionInput")]
+        public Input<Pulumi.AwsNative.Ec2.VpcEncryptionControlGlobalAcceleratorExclusionInput>? GlobalAcceleratorExclusionInput { get; set; }
 
         /// <summary>
         /// Used to enable or disable IGW exclusion

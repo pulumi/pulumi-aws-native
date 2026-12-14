@@ -52,6 +52,10 @@ export class OTelEnrichment extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly accountId: pulumi.Output<string>;
     /**
+     * Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource ARN and resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this property when you create the resource, the default is true. Removing this property from the template does not change the stored value; to change it, set it to true or false.
+     */
+    declare public readonly enableTagEnrichment: pulumi.Output<boolean | undefined>;
+    /**
      * Removes metrics from the include set. Absent or empty means nothing is removed. Evaluated after IncludeFilters, so ExcludeFilters always wins.
      */
     declare public readonly excludeFilters: pulumi.Output<outputs.cloudwatch.OTelEnrichmentMetricSelector[] | undefined>;
@@ -72,12 +76,14 @@ export class OTelEnrichment extends pulumi.CustomResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         if (!opts.id) {
+            resourceInputs["enableTagEnrichment"] = args?.enableTagEnrichment;
             resourceInputs["excludeFilters"] = args?.excludeFilters;
             resourceInputs["includeFilters"] = args?.includeFilters;
             resourceInputs["accountId"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
         } else {
             resourceInputs["accountId"] = undefined /*out*/;
+            resourceInputs["enableTagEnrichment"] = undefined /*out*/;
             resourceInputs["excludeFilters"] = undefined /*out*/;
             resourceInputs["includeFilters"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
@@ -91,6 +97,10 @@ export class OTelEnrichment extends pulumi.CustomResource {
  * The set of arguments for constructing a OTelEnrichment resource.
  */
 export interface OTelEnrichmentArgs {
+    /**
+     * Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource ARN and resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this property when you create the resource, the default is true. Removing this property from the template does not change the stored value; to change it, set it to true or false.
+     */
+    enableTagEnrichment?: pulumi.Input<boolean | undefined>;
     /**
      * Removes metrics from the include set. Absent or empty means nothing is removed. Evaluated after IncludeFilters, so ExcludeFilters always wins.
      */

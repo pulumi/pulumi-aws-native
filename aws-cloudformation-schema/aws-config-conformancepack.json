@@ -155,7 +155,7 @@
         "$ref" : "#/definitions/ConformancePackInputParameter"
       },
       "minItems" : 0,
-      "maxItems" : 60
+      "maxItems" : 330
     },
     "ConformancePackArn" : {
       "description" : "Amazon Resource Name (ARN) of the conformance pack.",
@@ -182,6 +182,15 @@
   },
   "additionalProperties" : false,
   "required" : [ "ConformancePackName" ],
+  "anyOf" : [ {
+    "required" : [ "Source" ]
+  }, {
+    "properties" : {
+      "ConformancePackInputParameters" : {
+        "maxItems" : 60
+      }
+    }
+  } ],
   "readOnlyProperties" : [ "/properties/ConformancePackArn", "/properties/Type" ],
   "writeOnlyProperties" : [ "/properties/TemplateBody", "/properties/TemplateS3Uri", "/properties/TemplateSSMDocumentDetails" ],
   "createOnlyProperties" : [ "/properties/ConformancePackName", "/properties/Source" ],

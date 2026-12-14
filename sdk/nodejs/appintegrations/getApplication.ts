@@ -8,7 +8,7 @@ import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
- * Resource Type definition for AWS:AppIntegrations::Application
+ * Resource Type definition for AWS::AppIntegrations::Application
  */
 export function getApplication(args: GetApplicationArgs, opts?: pulumi.InvokeOptions): Promise<GetApplicationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -30,39 +30,39 @@ export interface GetApplicationResult {
      */
     readonly applicationArn?: string;
     /**
-     * The application configuration. Cannot be used when IsService is true.
+     * The configuration settings for the application. Can't be used when IsService is true.
      */
     readonly applicationConfig?: outputs.appintegrations.ApplicationConfig;
     /**
-     * Application source config
+     * The configuration for where the application should be loaded from.
      */
     readonly applicationSourceConfig?: outputs.appintegrations.ApplicationSourceConfigProperties;
     /**
-     * The type of application
+     * The type of application.
      */
     readonly applicationType?: enums.appintegrations.ApplicationType;
     /**
-     * The authentication configuration. Required when ApplicationType is A2A_SERVER.
+     * The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
      */
     readonly authConfig?: outputs.appintegrations.ApplicationAuthConfig;
     /**
-     * The application description.
+     * The description of the application.
      */
     readonly description?: string;
     /**
-     * The id of the application.
+     * A unique identifier for the application.
      */
     readonly id?: string;
     /**
-     * The iframe configuration
+     * The iframe configuration for the application.
      */
     readonly iframeConfig?: outputs.appintegrations.ApplicationIframeConfig;
     /**
-     * The initialization timeout in milliseconds. Required when IsService is true.
+     * The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
      */
     readonly initializationTimeout?: number;
     /**
-     * Indicates if the application is a service
+     * Indicates whether the application is a service.
      */
     readonly isService?: boolean;
     /**
@@ -70,7 +70,7 @@ export interface GetApplicationResult {
      */
     readonly lastModifiedRegion?: string;
     /**
-     * The time when the application was last modified.
+     * The last modified time of the application.
      */
     readonly lastModifiedTime?: string;
     /**
@@ -86,12 +86,12 @@ export interface GetApplicationResult {
      */
     readonly permissions?: string[];
     /**
-     * The tags (keys and values) associated with the application.
+     * The tags used to organize, track, or control access for this resource.
      */
     readonly tags?: outputs.Tag[];
 }
 /**
- * Resource Type definition for AWS:AppIntegrations::Application
+ * Resource Type definition for AWS::AppIntegrations::Application
  */
 export function getApplicationOutput(args: GetApplicationOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetApplicationResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});

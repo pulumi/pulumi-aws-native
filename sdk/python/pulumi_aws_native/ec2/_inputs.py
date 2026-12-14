@@ -460,6 +460,10 @@ __all__ = [
     'VerifiedAccessTrustProviderNativeApplicationOidcOptionsArgsDict',
     'VerifiedAccessTrustProviderOidcOptionsArgs',
     'VerifiedAccessTrustProviderOidcOptionsArgsDict',
+    'VolumeMultiAvailabilityZoneConfigurationArgs',
+    'VolumeMultiAvailabilityZoneConfigurationArgsDict',
+    'VolumeStandbyAvailabilityZoneArgs',
+    'VolumeStandbyAvailabilityZoneArgsDict',
     'VpcEncryptionControlArgs',
     'VpcEncryptionControlArgsDict',
     'VpcEncryptionControlExclusionArgs',
@@ -20423,6 +20427,124 @@ class VerifiedAccessTrustProviderOidcOptionsArgs:
     @user_info_endpoint.setter
     def user_info_endpoint(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "user_info_endpoint", value)
+
+
+class VolumeMultiAvailabilityZoneConfigurationArgsDict(TypedDict):
+    configuration_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone.
+    """
+    force_detach_standby: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume.
+    """
+    standby_availability_zones: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['VolumeStandbyAvailabilityZoneArgsDict']]]]]
+    """
+    The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value.
+    """
+
+@pulumi.input_type
+class VolumeMultiAvailabilityZoneConfigurationArgs:
+    def __init__(__self__, *,
+                 configuration_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 force_detach_standby: pulumi.Input[Optional[_builtins.bool]] = None,
+                 standby_availability_zones: pulumi.Input[Optional[Sequence[pulumi.Input['VolumeStandbyAvailabilityZoneArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] configuration_type: The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone.
+        :param pulumi.Input[_builtins.bool] force_detach_standby: Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume.
+        :param pulumi.Input[Sequence[pulumi.Input['VolumeStandbyAvailabilityZoneArgs']]] standby_availability_zones: The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value.
+        """
+        if configuration_type is not None:
+            pulumi.set(__self__, "configuration_type", configuration_type)
+        if force_detach_standby is not None:
+            pulumi.set(__self__, "force_detach_standby", force_detach_standby)
+        if standby_availability_zones is not None:
+            pulumi.set(__self__, "standby_availability_zones", standby_availability_zones)
+
+    @_builtins.property
+    @pulumi.getter(name="configurationType")
+    def configuration_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone.
+        """
+        return pulumi.get(self, "configuration_type")
+
+    @configuration_type.setter
+    def configuration_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "configuration_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="forceDetachStandby")
+    def force_detach_standby(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume.
+        """
+        return pulumi.get(self, "force_detach_standby")
+
+    @force_detach_standby.setter
+    def force_detach_standby(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "force_detach_standby", value)
+
+    @_builtins.property
+    @pulumi.getter(name="standbyAvailabilityZones")
+    def standby_availability_zones(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['VolumeStandbyAvailabilityZoneArgs']]]]:
+        """
+        The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value.
+        """
+        return pulumi.get(self, "standby_availability_zones")
+
+    @standby_availability_zones.setter
+    def standby_availability_zones(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['VolumeStandbyAvailabilityZoneArgs']]]]):
+        pulumi.set(self, "standby_availability_zones", value)
+
+
+class VolumeStandbyAvailabilityZoneArgsDict(TypedDict):
+    availability_zone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the standby Availability Zone. For example, us-east-1a.
+    """
+    availability_zone_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the standby Availability Zone. For example, use1-az1.
+    """
+
+@pulumi.input_type
+class VolumeStandbyAvailabilityZoneArgs:
+    def __init__(__self__, *,
+                 availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                 availability_zone_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] availability_zone: The name of the standby Availability Zone. For example, us-east-1a.
+        :param pulumi.Input[_builtins.str] availability_zone_id: The ID of the standby Availability Zone. For example, use1-az1.
+        """
+        if availability_zone is not None:
+            pulumi.set(__self__, "availability_zone", availability_zone)
+        if availability_zone_id is not None:
+            pulumi.set(__self__, "availability_zone_id", availability_zone_id)
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityZone")
+    def availability_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the standby Availability Zone. For example, us-east-1a.
+        """
+        return pulumi.get(self, "availability_zone")
+
+    @availability_zone.setter
+    def availability_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "availability_zone", value)
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityZoneId")
+    def availability_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the standby Availability Zone. For example, use1-az1.
+        """
+        return pulumi.get(self, "availability_zone_id")
+
+    @availability_zone_id.setter
+    def availability_zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "availability_zone_id", value)
 
 
 class VpcEncryptionControlArgsDict(TypedDict):

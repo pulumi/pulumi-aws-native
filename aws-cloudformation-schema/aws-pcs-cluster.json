@@ -175,6 +175,56 @@
       "additionalProperties" : false,
       "required" : [ "ParameterName", "ParameterValue" ]
     },
+    "JobSubmitScriptSource" : {
+      "type" : "object",
+      "description" : "The source location and integrity information for the plugin script.",
+      "additionalProperties" : false,
+      "properties" : {
+        "ScriptLocation" : {
+          "type" : "string",
+          "description" : "The Amazon S3 URI of the plugin script, in the form `s3://bucket/key`. The identity that calls AWS PCS must be able to read this object.",
+          "minLength" : 1,
+          "maxLength" : 1024,
+          "pattern" : "^s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/.+$"
+        },
+        "S3VersionId" : {
+          "type" : "string",
+          "description" : "The version ID of the Amazon S3 object that contains the plugin script.",
+          "maxLength" : 1024
+        },
+        "Checksum" : {
+          "type" : "string",
+          "description" : "The SHA-256 checksum of the plugin script, as a 64-character hexadecimal string.",
+          "minLength" : 64,
+          "maxLength" : 64,
+          "pattern" : "^[a-fA-F0-9]{64}$"
+        }
+      },
+      "required" : [ "ScriptLocation" ]
+    },
+    "JobSubmitPlugin" : {
+      "type" : "object",
+      "description" : "A job submit plugin attached to the cluster. The Slurm controller runs the plugin script each time a job is submitted, and the script can accept, modify, or reject the job.",
+      "additionalProperties" : false,
+      "properties" : {
+        "Name" : {
+          "type" : "string",
+          "description" : "The name of the plugin. The name must be unique within the cluster, and is also the script's filename on the controller.",
+          "minLength" : 1,
+          "maxLength" : 64,
+          "pattern" : "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "Type" : {
+          "type" : "string",
+          "description" : "The runtime that runs the plugin script. The only supported value is `STARLARK`.",
+          "enum" : [ "STARLARK" ]
+        },
+        "ScriptSource" : {
+          "$ref" : "#/definitions/JobSubmitScriptSource"
+        }
+      },
+      "required" : [ "Name", "Type", "ScriptSource" ]
+    },
     "SubnetId" : {
       "type" : "string",
       "description" : "A VPC subnet ID."
@@ -325,6 +375,15 @@
           "items" : {
             "$ref" : "#/definitions/SlurmdbdCustomSetting"
           }
+        },
+        "JobSubmitPlugins" : {
+          "type" : "array",
+          "description" : "Job submit plugins that run at job-submission time.",
+          "insertionOrder" : true,
+          "maxItems" : 1,
+          "items" : {
+            "$ref" : "#/definitions/JobSubmitPlugin"
+          }
         }
       },
       "additionalProperties" : false
@@ -351,14 +410,14 @@
   "readOnlyProperties" : [ "/properties/Arn", "/properties/Endpoints", "/properties/ErrorInfo", "/properties/Id", "/properties/Status" ],
   "handlers" : {
     "create" : {
-      "permissions" : [ "ec2:CreateNetworkInterface", "ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:GetSecurityGroupsForVpc", "iam:CreateServiceLinkedRole", "secretsmanager:CreateSecret", "secretsmanager:TagResource", "pcs:CreateCluster", "pcs:GetCluster", "pcs:ListTagsForResource", "pcs:TagResource" ],
+      "permissions" : [ "ec2:CreateNetworkInterface", "ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:GetSecurityGroupsForVpc", "iam:CreateServiceLinkedRole", "secretsmanager:CreateSecret", "secretsmanager:TagResource", "pcs:CreateCluster", "pcs:GetCluster", "pcs:ListTagsForResource", "pcs:TagResource", "s3:GetObject", "s3:GetObjectVersion" ],
       "timeoutInMinutes" : 130
     },
     "read" : {
       "permissions" : [ "pcs:GetCluster", "pcs:ListTagsForResource" ]
     },
     "update" : {
-      "permissions" : [ "pcs:GetCluster", "pcs:UpdateCluster", "pcs:ListTagsForResource", "pcs:TagResource", "pcs:UntagResource" ],
+      "permissions" : [ "pcs:GetCluster", "pcs:UpdateCluster", "pcs:ListTagsForResource", "pcs:TagResource", "pcs:UntagResource", "s3:GetObject", "s3:GetObjectVersion" ],
       "timeoutInMinutes" : 130
     },
     "delete" : {

@@ -37,7 +37,7 @@ class ParameterArgs:
         :param pulumi.Input[_builtins.str] value: The parameter value.
                  If type is ``StringList``, the system returns a comma-separated string with no spaces between commas in the ``Value`` field.
         :param pulumi.Input[_builtins.str] allowed_pattern: A regular expression used to validate the parameter value. For example, for ``String`` types with values restricted to numbers, you can specify the following: ``AllowedPattern=^\\d+$``
-        :param pulumi.Input['ParameterDataType'] data_type: The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+        :param pulumi.Input['ParameterDataType'] data_type: The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
         :param pulumi.Input[_builtins.str] description: Information about the parameter.
         :param pulumi.Input[_builtins.str] name: The name of the parameter.
                  The reported maximum length of 2048 characters for a parameter name includes 1037 characters that are reserved for internal use by SYS. The maximum length for a parameter name that you specify is 1011 characters.
@@ -106,7 +106,7 @@ class ParameterArgs:
     @pulumi.getter(name="dataType")
     def data_type(self) -> pulumi.Input[Optional['ParameterDataType']]:
         """
-        The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+        The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
         """
         return pulumi.get(self, "data_type")
 
@@ -306,7 +306,7 @@ class Parameter(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] allowed_pattern: A regular expression used to validate the parameter value. For example, for ``String`` types with values restricted to numbers, you can specify the following: ``AllowedPattern=^\\d+$``
-        :param pulumi.Input['ParameterDataType'] data_type: The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+        :param pulumi.Input['ParameterDataType'] data_type: The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
         :param pulumi.Input[_builtins.str] description: Information about the parameter.
         :param pulumi.Input[_builtins.str] name: The name of the parameter.
                  The reported maximum length of 2048 characters for a parameter name includes 1037 characters that are reserved for internal use by SYS. The maximum length for a parameter name that you specify is 1011 characters.
@@ -541,7 +541,7 @@ class Parameter(pulumi.CustomResource):
     @pulumi.getter(name="dataType")
     def data_type(self) -> pulumi.Output[Optional['ParameterDataType']]:
         """
-        The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+        The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
         """
         return pulumi.get(self, "data_type")
 

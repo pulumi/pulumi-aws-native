@@ -19,7 +19,7 @@ namespace Pulumi.AwsNative.Lambda.Inputs
         private InputList<string>? _allowedInstanceTypes;
 
         /// <summary>
-        /// A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+        /// A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
         /// </summary>
         public InputList<string> AllowedInstanceTypes
         {
@@ -43,7 +43,7 @@ namespace Pulumi.AwsNative.Lambda.Inputs
         private InputList<string>? _excludedInstanceTypes;
 
         /// <summary>
-        /// A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+        /// A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
         /// </summary>
         public InputList<string> ExcludedInstanceTypes
         {

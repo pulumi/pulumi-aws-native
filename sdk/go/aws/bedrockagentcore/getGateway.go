@@ -60,11 +60,12 @@ type LookupGatewayResult struct {
 	// The status reasons for the gateway.
 	StatusReasons []string `pulumi:"statusReasons"`
 	// The tags for the gateway.
-	Tags                    map[string]string               `pulumi:"tags"`
-	UpdatedAt               *string                         `pulumi:"updatedAt"`
-	WafConfiguration        *GatewayWafConfiguration        `pulumi:"wafConfiguration"`
-	WebAclArn               *string                         `pulumi:"webAclArn"`
-	WorkloadIdentityDetails *GatewayWorkloadIdentityDetails `pulumi:"workloadIdentityDetails"`
+	Tags                        map[string]string               `pulumi:"tags"`
+	UpdatedAt                   *string                         `pulumi:"updatedAt"`
+	WafConfiguration            *GatewayWafConfiguration        `pulumi:"wafConfiguration"`
+	WebAclArn                   *string                         `pulumi:"webAclArn"`
+	WorkloadIdentityDetails     *GatewayWorkloadIdentityDetails `pulumi:"workloadIdentityDetails"`
+	WorkloadIdentityTemplateArn *string                         `pulumi:"workloadIdentityTemplateArn"`
 }
 
 func LookupGatewayOutput(ctx *pulumi.Context, args LookupGatewayOutputArgs, opts ...pulumi.InvokeOption) LookupGatewayResultOutput {
@@ -201,6 +202,10 @@ func (o LookupGatewayResultOutput) WebAclArn() pulumi.StringPtrOutput {
 
 func (o LookupGatewayResultOutput) WorkloadIdentityDetails() GatewayWorkloadIdentityDetailsPtrOutput {
 	return o.ApplyT(func(v LookupGatewayResult) *GatewayWorkloadIdentityDetails { return v.WorkloadIdentityDetails }).(GatewayWorkloadIdentityDetailsPtrOutput)
+}
+
+func (o LookupGatewayResultOutput) WorkloadIdentityTemplateArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupGatewayResult) *string { return v.WorkloadIdentityTemplateArn }).(pulumi.StringPtrOutput)
 }
 
 func init() {

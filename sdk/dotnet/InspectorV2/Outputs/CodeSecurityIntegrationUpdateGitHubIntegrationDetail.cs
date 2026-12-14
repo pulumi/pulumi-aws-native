@@ -21,15 +21,19 @@ namespace Pulumi.AwsNative.InspectorV2.Outputs
         /// The installation ID of the GitHub App associated with the integration.
         /// </summary>
         public readonly string InstallationId;
+        public readonly string? StateToken;
 
         [OutputConstructor]
         private CodeSecurityIntegrationUpdateGitHubIntegrationDetail(
             string code,
 
-            string installationId)
+            string installationId,
+
+            string? stateToken)
         {
             Code = code;
             InstallationId = installationId;
+            StateToken = stateToken;
         }
     }
 }

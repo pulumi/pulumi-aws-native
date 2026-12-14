@@ -7,6 +7,9 @@ using Pulumi;
 
 namespace Pulumi.AwsNative.AppIntegrations
 {
+    /// <summary>
+    /// The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
+    /// </summary>
     [EnumType]
     public readonly struct ApplicationAuthConfigAuthType : IEquatable<ApplicationAuthConfigAuthType>
     {
@@ -35,6 +38,9 @@ namespace Pulumi.AwsNative.AppIntegrations
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
+    /// </summary>
     [EnumType]
     public readonly struct ApplicationContactHandlingScope : IEquatable<ApplicationContactHandlingScope>
     {
@@ -64,7 +70,7 @@ namespace Pulumi.AwsNative.AppIntegrations
     }
 
     /// <summary>
-    /// The type of application
+    /// The type of application.
     /// </summary>
     [EnumType]
     public readonly struct ApplicationType : IEquatable<ApplicationType>

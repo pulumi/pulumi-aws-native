@@ -111,6 +111,7 @@ export class Gateway extends pulumi.CustomResource {
     declare public readonly wafConfiguration: pulumi.Output<outputs.bedrockagentcore.GatewayWafConfiguration | undefined>;
     declare public /*out*/ readonly webAclArn: pulumi.Output<string>;
     declare public /*out*/ readonly workloadIdentityDetails: pulumi.Output<outputs.bedrockagentcore.GatewayWorkloadIdentityDetails>;
+    declare public readonly workloadIdentityTemplateArn: pulumi.Output<string | undefined>;
 
     /**
      * Create a Gateway resource with the given unique name, arguments, and options.
@@ -143,6 +144,7 @@ export class Gateway extends pulumi.CustomResource {
             resourceInputs["roleArn"] = args?.roleArn;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["wafConfiguration"] = args?.wafConfiguration;
+            resourceInputs["workloadIdentityTemplateArn"] = args?.workloadIdentityTemplateArn;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["gatewayArn"] = undefined /*out*/;
             resourceInputs["gatewayIdentifier"] = undefined /*out*/;
@@ -176,6 +178,7 @@ export class Gateway extends pulumi.CustomResource {
             resourceInputs["wafConfiguration"] = undefined /*out*/;
             resourceInputs["webAclArn"] = undefined /*out*/;
             resourceInputs["workloadIdentityDetails"] = undefined /*out*/;
+            resourceInputs["workloadIdentityTemplateArn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Gateway.__pulumiType, name, resourceInputs, opts);
@@ -226,4 +229,5 @@ export interface GatewayArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     wafConfiguration?: pulumi.Input<inputs.bedrockagentcore.GatewayWafConfigurationArgs | undefined>;
+    workloadIdentityTemplateArn?: pulumi.Input<string | undefined>;
 }

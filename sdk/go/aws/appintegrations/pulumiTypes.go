@@ -13,10 +13,14 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// The authentication settings that Connect Customer uses to call an external application endpoint.
 type ApplicationAuthConfig struct {
-	AudienceOverride             *string                       `pulumi:"audienceOverride"`
-	AuthType                     ApplicationAuthConfigAuthType `pulumi:"authType"`
-	CredentialProviderIdentifier *string                       `pulumi:"credentialProviderIdentifier"`
+	// The value that Connect Customer uses as the audience (aud) claim of the JSON Web Token (JWT) that it issues. You can specify it only when AuthType is CONNECT_JWT. If you don't specify it, the audience is the AccessUrl of the application. The value can't contain connect.amazonaws.com.
+	AudienceOverride *string `pulumi:"audienceOverride"`
+	// The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
+	AuthType ApplicationAuthConfigAuthType `pulumi:"authType"`
+	// The ARN of the AWS Secrets Manager secret that stores the credentials. The secret must be accessible to Connect Customer. Required when AuthType is API_KEY. Don't specify it when AuthType is CONNECT_JWT.
+	CredentialProviderIdentifier *string `pulumi:"credentialProviderIdentifier"`
 }
 
 // ApplicationAuthConfigInput is an input type that accepts ApplicationAuthConfigArgs and ApplicationAuthConfigOutput values.
@@ -30,10 +34,14 @@ type ApplicationAuthConfigInput interface {
 	ToApplicationAuthConfigOutputWithContext(context.Context) ApplicationAuthConfigOutput
 }
 
+// The authentication settings that Connect Customer uses to call an external application endpoint.
 type ApplicationAuthConfigArgs struct {
-	AudienceOverride             pulumi.StringPtrInput              `pulumi:"audienceOverride"`
-	AuthType                     ApplicationAuthConfigAuthTypeInput `pulumi:"authType"`
-	CredentialProviderIdentifier pulumi.StringPtrInput              `pulumi:"credentialProviderIdentifier"`
+	// The value that Connect Customer uses as the audience (aud) claim of the JSON Web Token (JWT) that it issues. You can specify it only when AuthType is CONNECT_JWT. If you don't specify it, the audience is the AccessUrl of the application. The value can't contain connect.amazonaws.com.
+	AudienceOverride pulumi.StringPtrInput `pulumi:"audienceOverride"`
+	// The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
+	AuthType ApplicationAuthConfigAuthTypeInput `pulumi:"authType"`
+	// The ARN of the AWS Secrets Manager secret that stores the credentials. The secret must be accessible to Connect Customer. Required when AuthType is API_KEY. Don't specify it when AuthType is CONNECT_JWT.
+	CredentialProviderIdentifier pulumi.StringPtrInput `pulumi:"credentialProviderIdentifier"`
 }
 
 func (ApplicationAuthConfigArgs) ElementType() reflect.Type {
@@ -89,6 +97,7 @@ func (i *applicationAuthConfigPtrType) ToApplicationAuthConfigPtrOutputWithConte
 	return pulumi.ToOutputWithContext(ctx, i).(ApplicationAuthConfigPtrOutput)
 }
 
+// The authentication settings that Connect Customer uses to call an external application endpoint.
 type ApplicationAuthConfigOutput struct{ *pulumi.OutputState }
 
 func (ApplicationAuthConfigOutput) ElementType() reflect.Type {
@@ -113,14 +122,17 @@ func (o ApplicationAuthConfigOutput) ToApplicationAuthConfigPtrOutputWithContext
 	}).(ApplicationAuthConfigPtrOutput)
 }
 
+// The value that Connect Customer uses as the audience (aud) claim of the JSON Web Token (JWT) that it issues. You can specify it only when AuthType is CONNECT_JWT. If you don't specify it, the audience is the AccessUrl of the application. The value can't contain connect.amazonaws.com.
 func (o ApplicationAuthConfigOutput) AudienceOverride() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationAuthConfig) *string { return v.AudienceOverride }).(pulumi.StringPtrOutput)
 }
 
+// The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
 func (o ApplicationAuthConfigOutput) AuthType() ApplicationAuthConfigAuthTypeOutput {
 	return o.ApplyT(func(v ApplicationAuthConfig) ApplicationAuthConfigAuthType { return v.AuthType }).(ApplicationAuthConfigAuthTypeOutput)
 }
 
+// The ARN of the AWS Secrets Manager secret that stores the credentials. The secret must be accessible to Connect Customer. Required when AuthType is API_KEY. Don't specify it when AuthType is CONNECT_JWT.
 func (o ApplicationAuthConfigOutput) CredentialProviderIdentifier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApplicationAuthConfig) *string { return v.CredentialProviderIdentifier }).(pulumi.StringPtrOutput)
 }
@@ -149,6 +161,7 @@ func (o ApplicationAuthConfigPtrOutput) Elem() ApplicationAuthConfigOutput {
 	}).(ApplicationAuthConfigOutput)
 }
 
+// The value that Connect Customer uses as the audience (aud) claim of the JSON Web Token (JWT) that it issues. You can specify it only when AuthType is CONNECT_JWT. If you don't specify it, the audience is the AccessUrl of the application. The value can't contain connect.amazonaws.com.
 func (o ApplicationAuthConfigPtrOutput) AudienceOverride() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationAuthConfig) *string {
 		if v == nil {
@@ -158,6 +171,7 @@ func (o ApplicationAuthConfigPtrOutput) AudienceOverride() pulumi.StringPtrOutpu
 	}).(pulumi.StringPtrOutput)
 }
 
+// The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
 func (o ApplicationAuthConfigPtrOutput) AuthType() ApplicationAuthConfigAuthTypePtrOutput {
 	return o.ApplyT(func(v *ApplicationAuthConfig) *ApplicationAuthConfigAuthType {
 		if v == nil {
@@ -167,6 +181,7 @@ func (o ApplicationAuthConfigPtrOutput) AuthType() ApplicationAuthConfigAuthType
 	}).(ApplicationAuthConfigAuthTypePtrOutput)
 }
 
+// The ARN of the AWS Secrets Manager secret that stores the credentials. The secret must be accessible to Connect Customer. Required when AuthType is API_KEY. Don't specify it when AuthType is CONNECT_JWT.
 func (o ApplicationAuthConfigPtrOutput) CredentialProviderIdentifier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApplicationAuthConfig) *string {
 		if v == nil {
@@ -176,6 +191,7 @@ func (o ApplicationAuthConfigPtrOutput) CredentialProviderIdentifier() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
+// The configuration settings for the application.
 type ApplicationConfig struct {
 	ContactHandling *ApplicationContactHandling `pulumi:"contactHandling"`
 }
@@ -191,6 +207,7 @@ type ApplicationConfigInput interface {
 	ToApplicationConfigOutputWithContext(context.Context) ApplicationConfigOutput
 }
 
+// The configuration settings for the application.
 type ApplicationConfigArgs struct {
 	ContactHandling ApplicationContactHandlingPtrInput `pulumi:"contactHandling"`
 }
@@ -248,6 +265,7 @@ func (i *applicationConfigPtrType) ToApplicationConfigPtrOutputWithContext(ctx c
 	return pulumi.ToOutputWithContext(ctx, i).(ApplicationConfigPtrOutput)
 }
 
+// The configuration settings for the application.
 type ApplicationConfigOutput struct{ *pulumi.OutputState }
 
 func (ApplicationConfigOutput) ElementType() reflect.Type {
@@ -309,7 +327,9 @@ func (o ApplicationConfigPtrOutput) ContactHandling() ApplicationContactHandling
 	}).(ApplicationContactHandlingPtrOutput)
 }
 
+// The contact handling configuration for the application.
 type ApplicationContactHandling struct {
+	// Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
 	Scope *ApplicationContactHandlingScope `pulumi:"scope"`
 }
 
@@ -324,7 +344,9 @@ type ApplicationContactHandlingInput interface {
 	ToApplicationContactHandlingOutputWithContext(context.Context) ApplicationContactHandlingOutput
 }
 
+// The contact handling configuration for the application.
 type ApplicationContactHandlingArgs struct {
+	// Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
 	Scope ApplicationContactHandlingScopePtrInput `pulumi:"scope"`
 }
 
@@ -381,6 +403,7 @@ func (i *applicationContactHandlingPtrType) ToApplicationContactHandlingPtrOutpu
 	return pulumi.ToOutputWithContext(ctx, i).(ApplicationContactHandlingPtrOutput)
 }
 
+// The contact handling configuration for the application.
 type ApplicationContactHandlingOutput struct{ *pulumi.OutputState }
 
 func (ApplicationContactHandlingOutput) ElementType() reflect.Type {
@@ -405,6 +428,7 @@ func (o ApplicationContactHandlingOutput) ToApplicationContactHandlingPtrOutputW
 	}).(ApplicationContactHandlingPtrOutput)
 }
 
+// Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
 func (o ApplicationContactHandlingOutput) Scope() ApplicationContactHandlingScopePtrOutput {
 	return o.ApplyT(func(v ApplicationContactHandling) *ApplicationContactHandlingScope { return v.Scope }).(ApplicationContactHandlingScopePtrOutput)
 }
@@ -433,6 +457,7 @@ func (o ApplicationContactHandlingPtrOutput) Elem() ApplicationContactHandlingOu
 	}).(ApplicationContactHandlingOutput)
 }
 
+// Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
 func (o ApplicationContactHandlingPtrOutput) Scope() ApplicationContactHandlingScopePtrOutput {
 	return o.ApplyT(func(v *ApplicationContactHandling) *ApplicationContactHandlingScope {
 		if v == nil {
@@ -442,6 +467,7 @@ func (o ApplicationContactHandlingPtrOutput) Scope() ApplicationContactHandlingS
 	}).(ApplicationContactHandlingScopePtrOutput)
 }
 
+// The external URL source for the application.
 type ApplicationExternalUrlConfig struct {
 	// The URL to access the application.
 	AccessUrl string `pulumi:"accessUrl"`
@@ -460,6 +486,7 @@ type ApplicationExternalUrlConfigInput interface {
 	ToApplicationExternalUrlConfigOutputWithContext(context.Context) ApplicationExternalUrlConfigOutput
 }
 
+// The external URL source for the application.
 type ApplicationExternalUrlConfigArgs struct {
 	// The URL to access the application.
 	AccessUrl pulumi.StringInput `pulumi:"accessUrl"`
@@ -520,6 +547,7 @@ func (i *applicationExternalUrlConfigPtrType) ToApplicationExternalUrlConfigPtrO
 	return pulumi.ToOutputWithContext(ctx, i).(ApplicationExternalUrlConfigPtrOutput)
 }
 
+// The external URL source for the application.
 type ApplicationExternalUrlConfigOutput struct{ *pulumi.OutputState }
 
 func (ApplicationExternalUrlConfigOutput) ElementType() reflect.Type {
@@ -598,8 +626,11 @@ func (o ApplicationExternalUrlConfigPtrOutput) ApprovedOrigins() pulumi.StringAr
 	}).(pulumi.StringArrayOutput)
 }
 
+// The iframe configuration for the application.
 type ApplicationIframeConfig struct {
-	Allow   []string `pulumi:"allow"`
+	// The list of features that are allowed in the iframe.
+	Allow []string `pulumi:"allow"`
+	// The list of sandbox attributes for the iframe.
 	Sandbox []string `pulumi:"sandbox"`
 }
 
@@ -614,8 +645,11 @@ type ApplicationIframeConfigInput interface {
 	ToApplicationIframeConfigOutputWithContext(context.Context) ApplicationIframeConfigOutput
 }
 
+// The iframe configuration for the application.
 type ApplicationIframeConfigArgs struct {
-	Allow   pulumi.StringArrayInput `pulumi:"allow"`
+	// The list of features that are allowed in the iframe.
+	Allow pulumi.StringArrayInput `pulumi:"allow"`
+	// The list of sandbox attributes for the iframe.
 	Sandbox pulumi.StringArrayInput `pulumi:"sandbox"`
 }
 
@@ -672,6 +706,7 @@ func (i *applicationIframeConfigPtrType) ToApplicationIframeConfigPtrOutputWithC
 	return pulumi.ToOutputWithContext(ctx, i).(ApplicationIframeConfigPtrOutput)
 }
 
+// The iframe configuration for the application.
 type ApplicationIframeConfigOutput struct{ *pulumi.OutputState }
 
 func (ApplicationIframeConfigOutput) ElementType() reflect.Type {
@@ -696,10 +731,12 @@ func (o ApplicationIframeConfigOutput) ToApplicationIframeConfigPtrOutputWithCon
 	}).(ApplicationIframeConfigPtrOutput)
 }
 
+// The list of features that are allowed in the iframe.
 func (o ApplicationIframeConfigOutput) Allow() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ApplicationIframeConfig) []string { return v.Allow }).(pulumi.StringArrayOutput)
 }
 
+// The list of sandbox attributes for the iframe.
 func (o ApplicationIframeConfigOutput) Sandbox() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ApplicationIframeConfig) []string { return v.Sandbox }).(pulumi.StringArrayOutput)
 }
@@ -728,6 +765,7 @@ func (o ApplicationIframeConfigPtrOutput) Elem() ApplicationIframeConfigOutput {
 	}).(ApplicationIframeConfigOutput)
 }
 
+// The list of features that are allowed in the iframe.
 func (o ApplicationIframeConfigPtrOutput) Allow() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ApplicationIframeConfig) []string {
 		if v == nil {
@@ -737,6 +775,7 @@ func (o ApplicationIframeConfigPtrOutput) Allow() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
+// The list of sandbox attributes for the iframe.
 func (o ApplicationIframeConfigPtrOutput) Sandbox() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ApplicationIframeConfig) []string {
 		if v == nil {
@@ -746,7 +785,7 @@ func (o ApplicationIframeConfigPtrOutput) Sandbox() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
-// Application source config
+// The configuration for where the application should be loaded from.
 type ApplicationSourceConfigProperties struct {
 	// The external URL source for the application.
 	ExternalUrlConfig *ApplicationExternalUrlConfig `pulumi:"externalUrlConfig"`
@@ -763,7 +802,7 @@ type ApplicationSourceConfigPropertiesInput interface {
 	ToApplicationSourceConfigPropertiesOutputWithContext(context.Context) ApplicationSourceConfigPropertiesOutput
 }
 
-// Application source config
+// The configuration for where the application should be loaded from.
 type ApplicationSourceConfigPropertiesArgs struct {
 	// The external URL source for the application.
 	ExternalUrlConfig ApplicationExternalUrlConfigPtrInput `pulumi:"externalUrlConfig"`
@@ -781,7 +820,7 @@ func (i ApplicationSourceConfigPropertiesArgs) ToApplicationSourceConfigProperti
 	return pulumi.ToOutputWithContext(ctx, i).(ApplicationSourceConfigPropertiesOutput)
 }
 
-// Application source config
+// The configuration for where the application should be loaded from.
 type ApplicationSourceConfigPropertiesOutput struct{ *pulumi.OutputState }
 
 func (ApplicationSourceConfigPropertiesOutput) ElementType() reflect.Type {

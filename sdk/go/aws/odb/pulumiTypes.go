@@ -13,6 +13,3147 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// The AWS Secrets Manager configuration for the ADMIN password.
+type AutonomousDatabaseAdminPasswordSourceConfiguration struct {
+	// The type of external ID used for the role assumption.
+	ExternalIdType *AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType `pulumi:"externalIdType"`
+	// The ARN of the IAM role that grants access to the secret.
+	IamRoleArn *string `pulumi:"iamRoleArn"`
+	// The ARN of the AWS Secrets Manager secret that contains the ADMIN password.
+	SecretArn string `pulumi:"secretArn"`
+}
+
+// AutonomousDatabaseAdminPasswordSourceConfigurationInput is an input type that accepts AutonomousDatabaseAdminPasswordSourceConfigurationArgs and AutonomousDatabaseAdminPasswordSourceConfigurationOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseAdminPasswordSourceConfigurationInput` via:
+//
+//	AutonomousDatabaseAdminPasswordSourceConfigurationArgs{...}
+type AutonomousDatabaseAdminPasswordSourceConfigurationInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseAdminPasswordSourceConfigurationOutput() AutonomousDatabaseAdminPasswordSourceConfigurationOutput
+	ToAutonomousDatabaseAdminPasswordSourceConfigurationOutputWithContext(context.Context) AutonomousDatabaseAdminPasswordSourceConfigurationOutput
+}
+
+// The AWS Secrets Manager configuration for the ADMIN password.
+type AutonomousDatabaseAdminPasswordSourceConfigurationArgs struct {
+	// The type of external ID used for the role assumption.
+	ExternalIdType AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdTypePtrInput `pulumi:"externalIdType"`
+	// The ARN of the IAM role that grants access to the secret.
+	IamRoleArn pulumi.StringPtrInput `pulumi:"iamRoleArn"`
+	// The ARN of the AWS Secrets Manager secret that contains the ADMIN password.
+	SecretArn pulumi.StringInput `pulumi:"secretArn"`
+}
+
+func (AutonomousDatabaseAdminPasswordSourceConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseAdminPasswordSourceConfiguration)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseAdminPasswordSourceConfigurationArgs) ToAutonomousDatabaseAdminPasswordSourceConfigurationOutput() AutonomousDatabaseAdminPasswordSourceConfigurationOutput {
+	return i.ToAutonomousDatabaseAdminPasswordSourceConfigurationOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseAdminPasswordSourceConfigurationArgs) ToAutonomousDatabaseAdminPasswordSourceConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseAdminPasswordSourceConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseAdminPasswordSourceConfigurationOutput)
+}
+
+func (i AutonomousDatabaseAdminPasswordSourceConfigurationArgs) ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput() AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseAdminPasswordSourceConfigurationArgs) ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseAdminPasswordSourceConfigurationOutput).ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabaseAdminPasswordSourceConfigurationPtrInput is an input type that accepts AutonomousDatabaseAdminPasswordSourceConfigurationArgs, AutonomousDatabaseAdminPasswordSourceConfigurationPtr and AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseAdminPasswordSourceConfigurationPtrInput` via:
+//
+//	        AutonomousDatabaseAdminPasswordSourceConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabaseAdminPasswordSourceConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput() AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput
+	ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutputWithContext(context.Context) AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput
+}
+
+type autonomousDatabaseAdminPasswordSourceConfigurationPtrType AutonomousDatabaseAdminPasswordSourceConfigurationArgs
+
+func AutonomousDatabaseAdminPasswordSourceConfigurationPtr(v *AutonomousDatabaseAdminPasswordSourceConfigurationArgs) AutonomousDatabaseAdminPasswordSourceConfigurationPtrInput {
+	return (*autonomousDatabaseAdminPasswordSourceConfigurationPtrType)(v)
+}
+
+func (*autonomousDatabaseAdminPasswordSourceConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseAdminPasswordSourceConfiguration)(nil)).Elem()
+}
+
+func (i *autonomousDatabaseAdminPasswordSourceConfigurationPtrType) ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput() AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabaseAdminPasswordSourceConfigurationPtrType) ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput)
+}
+
+// The AWS Secrets Manager configuration for the ADMIN password.
+type AutonomousDatabaseAdminPasswordSourceConfigurationOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseAdminPasswordSourceConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseAdminPasswordSourceConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationOutput) ToAutonomousDatabaseAdminPasswordSourceConfigurationOutput() AutonomousDatabaseAdminPasswordSourceConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationOutput) ToAutonomousDatabaseAdminPasswordSourceConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseAdminPasswordSourceConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationOutput) ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput() AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput {
+	return o.ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationOutput) ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabaseAdminPasswordSourceConfiguration) *AutonomousDatabaseAdminPasswordSourceConfiguration {
+		return &v
+	}).(AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput)
+}
+
+// The type of external ID used for the role assumption.
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationOutput) ExternalIdType() AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdTypePtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseAdminPasswordSourceConfiguration) *AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType {
+		return v.ExternalIdType
+	}).(AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdTypePtrOutput)
+}
+
+// The ARN of the IAM role that grants access to the secret.
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationOutput) IamRoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseAdminPasswordSourceConfiguration) *string { return v.IamRoleArn }).(pulumi.StringPtrOutput)
+}
+
+// The ARN of the AWS Secrets Manager secret that contains the ADMIN password.
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationOutput) SecretArn() pulumi.StringOutput {
+	return o.ApplyT(func(v AutonomousDatabaseAdminPasswordSourceConfiguration) string { return v.SecretArn }).(pulumi.StringOutput)
+}
+
+type AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseAdminPasswordSourceConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput) ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput() AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput) ToAutonomousDatabaseAdminPasswordSourceConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput) Elem() AutonomousDatabaseAdminPasswordSourceConfigurationOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseAdminPasswordSourceConfiguration) AutonomousDatabaseAdminPasswordSourceConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseAdminPasswordSourceConfiguration
+		return ret
+	}).(AutonomousDatabaseAdminPasswordSourceConfigurationOutput)
+}
+
+// The type of external ID used for the role assumption.
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput) ExternalIdType() AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdTypePtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseAdminPasswordSourceConfiguration) *AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType {
+		if v == nil {
+			return nil
+		}
+		return v.ExternalIdType
+	}).(AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdTypePtrOutput)
+}
+
+// The ARN of the IAM role that grants access to the secret.
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput) IamRoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseAdminPasswordSourceConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IamRoleArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// The ARN of the AWS Secrets Manager secret that contains the ADMIN password.
+func (o AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput) SecretArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseAdminPasswordSourceConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SecretArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// Oracle APEX Application Development details.
+type AutonomousDatabaseApex struct {
+	// The Oracle APEX version.
+	ApexVersion *string `pulumi:"apexVersion"`
+	// The Oracle REST Data Services (ORDS) version.
+	OrdsVersion *string `pulumi:"ordsVersion"`
+}
+
+// Oracle APEX Application Development details.
+type AutonomousDatabaseApexOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseApexOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseApex)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseApexOutput) ToAutonomousDatabaseApexOutput() AutonomousDatabaseApexOutput {
+	return o
+}
+
+func (o AutonomousDatabaseApexOutput) ToAutonomousDatabaseApexOutputWithContext(ctx context.Context) AutonomousDatabaseApexOutput {
+	return o
+}
+
+// The Oracle APEX version.
+func (o AutonomousDatabaseApexOutput) ApexVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseApex) *string { return v.ApexVersion }).(pulumi.StringPtrOutput)
+}
+
+// The Oracle REST Data Services (ORDS) version.
+func (o AutonomousDatabaseApexOutput) OrdsVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseApex) *string { return v.OrdsVersion }).(pulumi.StringPtrOutput)
+}
+
+type AutonomousDatabaseApexPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseApexPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseApex)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseApexPtrOutput) ToAutonomousDatabaseApexPtrOutput() AutonomousDatabaseApexPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseApexPtrOutput) ToAutonomousDatabaseApexPtrOutputWithContext(ctx context.Context) AutonomousDatabaseApexPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseApexPtrOutput) Elem() AutonomousDatabaseApexOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseApex) AutonomousDatabaseApex {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseApex
+		return ret
+	}).(AutonomousDatabaseApexOutput)
+}
+
+// The Oracle APEX version.
+func (o AutonomousDatabaseApexPtrOutput) ApexVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseApex) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ApexVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Oracle REST Data Services (ORDS) version.
+func (o AutonomousDatabaseApexPtrOutput) OrdsVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseApex) *string {
+		if v == nil {
+			return nil
+		}
+		return v.OrdsVersion
+	}).(pulumi.StringPtrOutput)
+}
+
+// The AWS KMS encryption key configuration for the Autonomous Database.
+type AutonomousDatabaseAwsEncryptionKeyConfiguration struct {
+	// The type of external ID used for the role assumption.
+	ExternalIdType *AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType `pulumi:"externalIdType"`
+	// The ARN of the IAM role that grants access to the AWS KMS key.
+	IamRoleArn *string `pulumi:"iamRoleArn"`
+	// The ID or ARN of the AWS KMS key.
+	KmsKeyId *string `pulumi:"kmsKeyId"`
+}
+
+// AutonomousDatabaseAwsEncryptionKeyConfigurationInput is an input type that accepts AutonomousDatabaseAwsEncryptionKeyConfigurationArgs and AutonomousDatabaseAwsEncryptionKeyConfigurationOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseAwsEncryptionKeyConfigurationInput` via:
+//
+//	AutonomousDatabaseAwsEncryptionKeyConfigurationArgs{...}
+type AutonomousDatabaseAwsEncryptionKeyConfigurationInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseAwsEncryptionKeyConfigurationOutput() AutonomousDatabaseAwsEncryptionKeyConfigurationOutput
+	ToAutonomousDatabaseAwsEncryptionKeyConfigurationOutputWithContext(context.Context) AutonomousDatabaseAwsEncryptionKeyConfigurationOutput
+}
+
+// The AWS KMS encryption key configuration for the Autonomous Database.
+type AutonomousDatabaseAwsEncryptionKeyConfigurationArgs struct {
+	// The type of external ID used for the role assumption.
+	ExternalIdType AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdTypePtrInput `pulumi:"externalIdType"`
+	// The ARN of the IAM role that grants access to the AWS KMS key.
+	IamRoleArn pulumi.StringPtrInput `pulumi:"iamRoleArn"`
+	// The ID or ARN of the AWS KMS key.
+	KmsKeyId pulumi.StringPtrInput `pulumi:"kmsKeyId"`
+}
+
+func (AutonomousDatabaseAwsEncryptionKeyConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseAwsEncryptionKeyConfiguration)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseAwsEncryptionKeyConfigurationArgs) ToAutonomousDatabaseAwsEncryptionKeyConfigurationOutput() AutonomousDatabaseAwsEncryptionKeyConfigurationOutput {
+	return i.ToAutonomousDatabaseAwsEncryptionKeyConfigurationOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseAwsEncryptionKeyConfigurationArgs) ToAutonomousDatabaseAwsEncryptionKeyConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseAwsEncryptionKeyConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseAwsEncryptionKeyConfigurationOutput)
+}
+
+func (i AutonomousDatabaseAwsEncryptionKeyConfigurationArgs) ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput() AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseAwsEncryptionKeyConfigurationArgs) ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseAwsEncryptionKeyConfigurationOutput).ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabaseAwsEncryptionKeyConfigurationPtrInput is an input type that accepts AutonomousDatabaseAwsEncryptionKeyConfigurationArgs, AutonomousDatabaseAwsEncryptionKeyConfigurationPtr and AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseAwsEncryptionKeyConfigurationPtrInput` via:
+//
+//	        AutonomousDatabaseAwsEncryptionKeyConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabaseAwsEncryptionKeyConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput() AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput
+	ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutputWithContext(context.Context) AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput
+}
+
+type autonomousDatabaseAwsEncryptionKeyConfigurationPtrType AutonomousDatabaseAwsEncryptionKeyConfigurationArgs
+
+func AutonomousDatabaseAwsEncryptionKeyConfigurationPtr(v *AutonomousDatabaseAwsEncryptionKeyConfigurationArgs) AutonomousDatabaseAwsEncryptionKeyConfigurationPtrInput {
+	return (*autonomousDatabaseAwsEncryptionKeyConfigurationPtrType)(v)
+}
+
+func (*autonomousDatabaseAwsEncryptionKeyConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseAwsEncryptionKeyConfiguration)(nil)).Elem()
+}
+
+func (i *autonomousDatabaseAwsEncryptionKeyConfigurationPtrType) ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput() AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabaseAwsEncryptionKeyConfigurationPtrType) ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput)
+}
+
+// The AWS KMS encryption key configuration for the Autonomous Database.
+type AutonomousDatabaseAwsEncryptionKeyConfigurationOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseAwsEncryptionKeyConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseAwsEncryptionKeyConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationOutput) ToAutonomousDatabaseAwsEncryptionKeyConfigurationOutput() AutonomousDatabaseAwsEncryptionKeyConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationOutput) ToAutonomousDatabaseAwsEncryptionKeyConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseAwsEncryptionKeyConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationOutput) ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput() AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput {
+	return o.ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationOutput) ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabaseAwsEncryptionKeyConfiguration) *AutonomousDatabaseAwsEncryptionKeyConfiguration {
+		return &v
+	}).(AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput)
+}
+
+// The type of external ID used for the role assumption.
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationOutput) ExternalIdType() AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdTypePtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseAwsEncryptionKeyConfiguration) *AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType {
+		return v.ExternalIdType
+	}).(AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdTypePtrOutput)
+}
+
+// The ARN of the IAM role that grants access to the AWS KMS key.
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationOutput) IamRoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseAwsEncryptionKeyConfiguration) *string { return v.IamRoleArn }).(pulumi.StringPtrOutput)
+}
+
+// The ID or ARN of the AWS KMS key.
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationOutput) KmsKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseAwsEncryptionKeyConfiguration) *string { return v.KmsKeyId }).(pulumi.StringPtrOutput)
+}
+
+type AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseAwsEncryptionKeyConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput) ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput() AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput) ToAutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput) Elem() AutonomousDatabaseAwsEncryptionKeyConfigurationOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseAwsEncryptionKeyConfiguration) AutonomousDatabaseAwsEncryptionKeyConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseAwsEncryptionKeyConfiguration
+		return ret
+	}).(AutonomousDatabaseAwsEncryptionKeyConfigurationOutput)
+}
+
+// The type of external ID used for the role assumption.
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput) ExternalIdType() AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdTypePtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseAwsEncryptionKeyConfiguration) *AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType {
+		if v == nil {
+			return nil
+		}
+		return v.ExternalIdType
+	}).(AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdTypePtrOutput)
+}
+
+// The ARN of the IAM role that grants access to the AWS KMS key.
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput) IamRoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseAwsEncryptionKeyConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.IamRoleArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// The ID or ARN of the AWS KMS key.
+func (o AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput) KmsKeyId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseAwsEncryptionKeyConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KmsKeyId
+	}).(pulumi.StringPtrOutput)
+}
+
+type AutonomousDatabaseBackupTag struct {
+	// The key of the tag.
+	Key string `pulumi:"key"`
+	// The value of the tag.
+	Value string `pulumi:"value"`
+}
+
+// Configuration for creating a refreshable clone.
+type AutonomousDatabaseCloneToRefreshableConfiguration struct {
+	// The frequency of automatic refresh, in seconds.
+	AutoRefreshFrequencyInSeconds *int `pulumi:"autoRefreshFrequencyInSeconds"`
+	// The maximum lag for automatic refresh, in seconds.
+	AutoRefreshPointLagInSeconds *int `pulumi:"autoRefreshPointLagInSeconds"`
+	// The type of clone to create.
+	CloneType *AutonomousDatabaseCloneToRefreshableConfigurationCloneType `pulumi:"cloneType"`
+	// The open mode of the clone.
+	OpenMode *AutonomousDatabaseCloneToRefreshableConfigurationOpenMode `pulumi:"openMode"`
+	// The refresh mode of the clone.
+	RefreshableMode *AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode `pulumi:"refreshableMode"`
+	// The ID or ARN of the source Autonomous Database.
+	SourceAutonomousDatabaseId string `pulumi:"sourceAutonomousDatabaseId"`
+	// The time at which automatic refresh starts.
+	TimeOfAutoRefreshStart *string `pulumi:"timeOfAutoRefreshStart"`
+}
+
+// AutonomousDatabaseCloneToRefreshableConfigurationInput is an input type that accepts AutonomousDatabaseCloneToRefreshableConfigurationArgs and AutonomousDatabaseCloneToRefreshableConfigurationOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseCloneToRefreshableConfigurationInput` via:
+//
+//	AutonomousDatabaseCloneToRefreshableConfigurationArgs{...}
+type AutonomousDatabaseCloneToRefreshableConfigurationInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseCloneToRefreshableConfigurationOutput() AutonomousDatabaseCloneToRefreshableConfigurationOutput
+	ToAutonomousDatabaseCloneToRefreshableConfigurationOutputWithContext(context.Context) AutonomousDatabaseCloneToRefreshableConfigurationOutput
+}
+
+// Configuration for creating a refreshable clone.
+type AutonomousDatabaseCloneToRefreshableConfigurationArgs struct {
+	// The frequency of automatic refresh, in seconds.
+	AutoRefreshFrequencyInSeconds pulumi.IntPtrInput `pulumi:"autoRefreshFrequencyInSeconds"`
+	// The maximum lag for automatic refresh, in seconds.
+	AutoRefreshPointLagInSeconds pulumi.IntPtrInput `pulumi:"autoRefreshPointLagInSeconds"`
+	// The type of clone to create.
+	CloneType AutonomousDatabaseCloneToRefreshableConfigurationCloneTypePtrInput `pulumi:"cloneType"`
+	// The open mode of the clone.
+	OpenMode AutonomousDatabaseCloneToRefreshableConfigurationOpenModePtrInput `pulumi:"openMode"`
+	// The refresh mode of the clone.
+	RefreshableMode AutonomousDatabaseCloneToRefreshableConfigurationRefreshableModePtrInput `pulumi:"refreshableMode"`
+	// The ID or ARN of the source Autonomous Database.
+	SourceAutonomousDatabaseId pulumi.StringInput `pulumi:"sourceAutonomousDatabaseId"`
+	// The time at which automatic refresh starts.
+	TimeOfAutoRefreshStart pulumi.StringPtrInput `pulumi:"timeOfAutoRefreshStart"`
+}
+
+func (AutonomousDatabaseCloneToRefreshableConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseCloneToRefreshableConfiguration)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseCloneToRefreshableConfigurationArgs) ToAutonomousDatabaseCloneToRefreshableConfigurationOutput() AutonomousDatabaseCloneToRefreshableConfigurationOutput {
+	return i.ToAutonomousDatabaseCloneToRefreshableConfigurationOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseCloneToRefreshableConfigurationArgs) ToAutonomousDatabaseCloneToRefreshableConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseCloneToRefreshableConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseCloneToRefreshableConfigurationOutput)
+}
+
+func (i AutonomousDatabaseCloneToRefreshableConfigurationArgs) ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutput() AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseCloneToRefreshableConfigurationArgs) ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseCloneToRefreshableConfigurationOutput).ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabaseCloneToRefreshableConfigurationPtrInput is an input type that accepts AutonomousDatabaseCloneToRefreshableConfigurationArgs, AutonomousDatabaseCloneToRefreshableConfigurationPtr and AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseCloneToRefreshableConfigurationPtrInput` via:
+//
+//	        AutonomousDatabaseCloneToRefreshableConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabaseCloneToRefreshableConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutput() AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput
+	ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutputWithContext(context.Context) AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput
+}
+
+type autonomousDatabaseCloneToRefreshableConfigurationPtrType AutonomousDatabaseCloneToRefreshableConfigurationArgs
+
+func AutonomousDatabaseCloneToRefreshableConfigurationPtr(v *AutonomousDatabaseCloneToRefreshableConfigurationArgs) AutonomousDatabaseCloneToRefreshableConfigurationPtrInput {
+	return (*autonomousDatabaseCloneToRefreshableConfigurationPtrType)(v)
+}
+
+func (*autonomousDatabaseCloneToRefreshableConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseCloneToRefreshableConfiguration)(nil)).Elem()
+}
+
+func (i *autonomousDatabaseCloneToRefreshableConfigurationPtrType) ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutput() AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabaseCloneToRefreshableConfigurationPtrType) ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput)
+}
+
+// Configuration for creating a refreshable clone.
+type AutonomousDatabaseCloneToRefreshableConfigurationOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseCloneToRefreshableConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseCloneToRefreshableConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseCloneToRefreshableConfigurationOutput) ToAutonomousDatabaseCloneToRefreshableConfigurationOutput() AutonomousDatabaseCloneToRefreshableConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCloneToRefreshableConfigurationOutput) ToAutonomousDatabaseCloneToRefreshableConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseCloneToRefreshableConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCloneToRefreshableConfigurationOutput) ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutput() AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput {
+	return o.ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabaseCloneToRefreshableConfigurationOutput) ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabaseCloneToRefreshableConfiguration) *AutonomousDatabaseCloneToRefreshableConfiguration {
+		return &v
+	}).(AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput)
+}
+
+// The frequency of automatic refresh, in seconds.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationOutput) AutoRefreshFrequencyInSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseCloneToRefreshableConfiguration) *int { return v.AutoRefreshFrequencyInSeconds }).(pulumi.IntPtrOutput)
+}
+
+// The maximum lag for automatic refresh, in seconds.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationOutput) AutoRefreshPointLagInSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseCloneToRefreshableConfiguration) *int { return v.AutoRefreshPointLagInSeconds }).(pulumi.IntPtrOutput)
+}
+
+// The type of clone to create.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationOutput) CloneType() AutonomousDatabaseCloneToRefreshableConfigurationCloneTypePtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseCloneToRefreshableConfiguration) *AutonomousDatabaseCloneToRefreshableConfigurationCloneType {
+		return v.CloneType
+	}).(AutonomousDatabaseCloneToRefreshableConfigurationCloneTypePtrOutput)
+}
+
+// The open mode of the clone.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationOutput) OpenMode() AutonomousDatabaseCloneToRefreshableConfigurationOpenModePtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseCloneToRefreshableConfiguration) *AutonomousDatabaseCloneToRefreshableConfigurationOpenMode {
+		return v.OpenMode
+	}).(AutonomousDatabaseCloneToRefreshableConfigurationOpenModePtrOutput)
+}
+
+// The refresh mode of the clone.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationOutput) RefreshableMode() AutonomousDatabaseCloneToRefreshableConfigurationRefreshableModePtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseCloneToRefreshableConfiguration) *AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode {
+		return v.RefreshableMode
+	}).(AutonomousDatabaseCloneToRefreshableConfigurationRefreshableModePtrOutput)
+}
+
+// The ID or ARN of the source Autonomous Database.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationOutput) SourceAutonomousDatabaseId() pulumi.StringOutput {
+	return o.ApplyT(func(v AutonomousDatabaseCloneToRefreshableConfiguration) string { return v.SourceAutonomousDatabaseId }).(pulumi.StringOutput)
+}
+
+// The time at which automatic refresh starts.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationOutput) TimeOfAutoRefreshStart() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseCloneToRefreshableConfiguration) *string { return v.TimeOfAutoRefreshStart }).(pulumi.StringPtrOutput)
+}
+
+type AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseCloneToRefreshableConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput) ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutput() AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput) ToAutonomousDatabaseCloneToRefreshableConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput) Elem() AutonomousDatabaseCloneToRefreshableConfigurationOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCloneToRefreshableConfiguration) AutonomousDatabaseCloneToRefreshableConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseCloneToRefreshableConfiguration
+		return ret
+	}).(AutonomousDatabaseCloneToRefreshableConfigurationOutput)
+}
+
+// The frequency of automatic refresh, in seconds.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput) AutoRefreshFrequencyInSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCloneToRefreshableConfiguration) *int {
+		if v == nil {
+			return nil
+		}
+		return v.AutoRefreshFrequencyInSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// The maximum lag for automatic refresh, in seconds.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput) AutoRefreshPointLagInSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCloneToRefreshableConfiguration) *int {
+		if v == nil {
+			return nil
+		}
+		return v.AutoRefreshPointLagInSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// The type of clone to create.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput) CloneType() AutonomousDatabaseCloneToRefreshableConfigurationCloneTypePtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCloneToRefreshableConfiguration) *AutonomousDatabaseCloneToRefreshableConfigurationCloneType {
+		if v == nil {
+			return nil
+		}
+		return v.CloneType
+	}).(AutonomousDatabaseCloneToRefreshableConfigurationCloneTypePtrOutput)
+}
+
+// The open mode of the clone.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput) OpenMode() AutonomousDatabaseCloneToRefreshableConfigurationOpenModePtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCloneToRefreshableConfiguration) *AutonomousDatabaseCloneToRefreshableConfigurationOpenMode {
+		if v == nil {
+			return nil
+		}
+		return v.OpenMode
+	}).(AutonomousDatabaseCloneToRefreshableConfigurationOpenModePtrOutput)
+}
+
+// The refresh mode of the clone.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput) RefreshableMode() AutonomousDatabaseCloneToRefreshableConfigurationRefreshableModePtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCloneToRefreshableConfiguration) *AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode {
+		if v == nil {
+			return nil
+		}
+		return v.RefreshableMode
+	}).(AutonomousDatabaseCloneToRefreshableConfigurationRefreshableModePtrOutput)
+}
+
+// The ID or ARN of the source Autonomous Database.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput) SourceAutonomousDatabaseId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCloneToRefreshableConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SourceAutonomousDatabaseId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The time at which automatic refresh starts.
+func (o AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput) TimeOfAutoRefreshStart() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCloneToRefreshableConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TimeOfAutoRefreshStart
+	}).(pulumi.StringPtrOutput)
+}
+
+// The connection strings for the Autonomous Database.
+type AutonomousDatabaseConnectionStrings struct {
+	// The dedicated connection string.
+	Dedicated *string `pulumi:"dedicated"`
+	// The high connection string.
+	High *string `pulumi:"high"`
+	// The low connection string.
+	Low *string `pulumi:"low"`
+	// The medium connection string.
+	Medium *string `pulumi:"medium"`
+}
+
+// The connection strings for the Autonomous Database.
+type AutonomousDatabaseConnectionStringsOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseConnectionStringsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseConnectionStrings)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseConnectionStringsOutput) ToAutonomousDatabaseConnectionStringsOutput() AutonomousDatabaseConnectionStringsOutput {
+	return o
+}
+
+func (o AutonomousDatabaseConnectionStringsOutput) ToAutonomousDatabaseConnectionStringsOutputWithContext(ctx context.Context) AutonomousDatabaseConnectionStringsOutput {
+	return o
+}
+
+// The dedicated connection string.
+func (o AutonomousDatabaseConnectionStringsOutput) Dedicated() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseConnectionStrings) *string { return v.Dedicated }).(pulumi.StringPtrOutput)
+}
+
+// The high connection string.
+func (o AutonomousDatabaseConnectionStringsOutput) High() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseConnectionStrings) *string { return v.High }).(pulumi.StringPtrOutput)
+}
+
+// The low connection string.
+func (o AutonomousDatabaseConnectionStringsOutput) Low() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseConnectionStrings) *string { return v.Low }).(pulumi.StringPtrOutput)
+}
+
+// The medium connection string.
+func (o AutonomousDatabaseConnectionStringsOutput) Medium() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseConnectionStrings) *string { return v.Medium }).(pulumi.StringPtrOutput)
+}
+
+type AutonomousDatabaseConnectionStringsPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseConnectionStringsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseConnectionStrings)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseConnectionStringsPtrOutput) ToAutonomousDatabaseConnectionStringsPtrOutput() AutonomousDatabaseConnectionStringsPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseConnectionStringsPtrOutput) ToAutonomousDatabaseConnectionStringsPtrOutputWithContext(ctx context.Context) AutonomousDatabaseConnectionStringsPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseConnectionStringsPtrOutput) Elem() AutonomousDatabaseConnectionStringsOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseConnectionStrings) AutonomousDatabaseConnectionStrings {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseConnectionStrings
+		return ret
+	}).(AutonomousDatabaseConnectionStringsOutput)
+}
+
+// The dedicated connection string.
+func (o AutonomousDatabaseConnectionStringsPtrOutput) Dedicated() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseConnectionStrings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Dedicated
+	}).(pulumi.StringPtrOutput)
+}
+
+// The high connection string.
+func (o AutonomousDatabaseConnectionStringsPtrOutput) High() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseConnectionStrings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.High
+	}).(pulumi.StringPtrOutput)
+}
+
+// The low connection string.
+func (o AutonomousDatabaseConnectionStringsPtrOutput) Low() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseConnectionStrings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Low
+	}).(pulumi.StringPtrOutput)
+}
+
+// The medium connection string.
+func (o AutonomousDatabaseConnectionStringsPtrOutput) Medium() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseConnectionStrings) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Medium
+	}).(pulumi.StringPtrOutput)
+}
+
+// The connection URLs for the Autonomous Database.
+type AutonomousDatabaseConnectionUrls struct {
+	// The Oracle Application Express (APEX) URL.
+	ApexUrl *string `pulumi:"apexUrl"`
+	// The Graph Studio URL.
+	GraphStudioUrl *string `pulumi:"graphStudioUrl"`
+	// The Machine Learning Notebook URL.
+	MachineLearningNotebookUrl *string `pulumi:"machineLearningNotebookUrl"`
+	// The MongoDB API URL.
+	MongoDbUrl *string `pulumi:"mongoDbUrl"`
+	// The Oracle REST Data Services (ORDS) URL.
+	OrdsUrl *string `pulumi:"ordsUrl"`
+	// The SQL Developer Web URL.
+	SqlDevWebUrl *string `pulumi:"sqlDevWebUrl"`
+}
+
+// The connection URLs for the Autonomous Database.
+type AutonomousDatabaseConnectionUrlsOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseConnectionUrlsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseConnectionUrls)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseConnectionUrlsOutput) ToAutonomousDatabaseConnectionUrlsOutput() AutonomousDatabaseConnectionUrlsOutput {
+	return o
+}
+
+func (o AutonomousDatabaseConnectionUrlsOutput) ToAutonomousDatabaseConnectionUrlsOutputWithContext(ctx context.Context) AutonomousDatabaseConnectionUrlsOutput {
+	return o
+}
+
+// The Oracle Application Express (APEX) URL.
+func (o AutonomousDatabaseConnectionUrlsOutput) ApexUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseConnectionUrls) *string { return v.ApexUrl }).(pulumi.StringPtrOutput)
+}
+
+// The Graph Studio URL.
+func (o AutonomousDatabaseConnectionUrlsOutput) GraphStudioUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseConnectionUrls) *string { return v.GraphStudioUrl }).(pulumi.StringPtrOutput)
+}
+
+// The Machine Learning Notebook URL.
+func (o AutonomousDatabaseConnectionUrlsOutput) MachineLearningNotebookUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseConnectionUrls) *string { return v.MachineLearningNotebookUrl }).(pulumi.StringPtrOutput)
+}
+
+// The MongoDB API URL.
+func (o AutonomousDatabaseConnectionUrlsOutput) MongoDbUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseConnectionUrls) *string { return v.MongoDbUrl }).(pulumi.StringPtrOutput)
+}
+
+// The Oracle REST Data Services (ORDS) URL.
+func (o AutonomousDatabaseConnectionUrlsOutput) OrdsUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseConnectionUrls) *string { return v.OrdsUrl }).(pulumi.StringPtrOutput)
+}
+
+// The SQL Developer Web URL.
+func (o AutonomousDatabaseConnectionUrlsOutput) SqlDevWebUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseConnectionUrls) *string { return v.SqlDevWebUrl }).(pulumi.StringPtrOutput)
+}
+
+type AutonomousDatabaseConnectionUrlsPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseConnectionUrlsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseConnectionUrls)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseConnectionUrlsPtrOutput) ToAutonomousDatabaseConnectionUrlsPtrOutput() AutonomousDatabaseConnectionUrlsPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseConnectionUrlsPtrOutput) ToAutonomousDatabaseConnectionUrlsPtrOutputWithContext(ctx context.Context) AutonomousDatabaseConnectionUrlsPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseConnectionUrlsPtrOutput) Elem() AutonomousDatabaseConnectionUrlsOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseConnectionUrls) AutonomousDatabaseConnectionUrls {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseConnectionUrls
+		return ret
+	}).(AutonomousDatabaseConnectionUrlsOutput)
+}
+
+// The Oracle Application Express (APEX) URL.
+func (o AutonomousDatabaseConnectionUrlsPtrOutput) ApexUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseConnectionUrls) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ApexUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Graph Studio URL.
+func (o AutonomousDatabaseConnectionUrlsPtrOutput) GraphStudioUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseConnectionUrls) *string {
+		if v == nil {
+			return nil
+		}
+		return v.GraphStudioUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Machine Learning Notebook URL.
+func (o AutonomousDatabaseConnectionUrlsPtrOutput) MachineLearningNotebookUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseConnectionUrls) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MachineLearningNotebookUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// The MongoDB API URL.
+func (o AutonomousDatabaseConnectionUrlsPtrOutput) MongoDbUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseConnectionUrls) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MongoDbUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// The Oracle REST Data Services (ORDS) URL.
+func (o AutonomousDatabaseConnectionUrlsPtrOutput) OrdsUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseConnectionUrls) *string {
+		if v == nil {
+			return nil
+		}
+		return v.OrdsUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// The SQL Developer Web URL.
+func (o AutonomousDatabaseConnectionUrlsPtrOutput) SqlDevWebUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseConnectionUrls) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SqlDevWebUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// Configuration for creating a cross-Region Autonomous Data Guard standby.
+type AutonomousDatabaseCrossRegionDataGuardConfiguration struct {
+	// The ARN of the source Autonomous Database.
+	SourceAutonomousDatabaseArn string `pulumi:"sourceAutonomousDatabaseArn"`
+}
+
+// AutonomousDatabaseCrossRegionDataGuardConfigurationInput is an input type that accepts AutonomousDatabaseCrossRegionDataGuardConfigurationArgs and AutonomousDatabaseCrossRegionDataGuardConfigurationOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseCrossRegionDataGuardConfigurationInput` via:
+//
+//	AutonomousDatabaseCrossRegionDataGuardConfigurationArgs{...}
+type AutonomousDatabaseCrossRegionDataGuardConfigurationInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseCrossRegionDataGuardConfigurationOutput() AutonomousDatabaseCrossRegionDataGuardConfigurationOutput
+	ToAutonomousDatabaseCrossRegionDataGuardConfigurationOutputWithContext(context.Context) AutonomousDatabaseCrossRegionDataGuardConfigurationOutput
+}
+
+// Configuration for creating a cross-Region Autonomous Data Guard standby.
+type AutonomousDatabaseCrossRegionDataGuardConfigurationArgs struct {
+	// The ARN of the source Autonomous Database.
+	SourceAutonomousDatabaseArn pulumi.StringInput `pulumi:"sourceAutonomousDatabaseArn"`
+}
+
+func (AutonomousDatabaseCrossRegionDataGuardConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseCrossRegionDataGuardConfiguration)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseCrossRegionDataGuardConfigurationArgs) ToAutonomousDatabaseCrossRegionDataGuardConfigurationOutput() AutonomousDatabaseCrossRegionDataGuardConfigurationOutput {
+	return i.ToAutonomousDatabaseCrossRegionDataGuardConfigurationOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseCrossRegionDataGuardConfigurationArgs) ToAutonomousDatabaseCrossRegionDataGuardConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseCrossRegionDataGuardConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseCrossRegionDataGuardConfigurationOutput)
+}
+
+func (i AutonomousDatabaseCrossRegionDataGuardConfigurationArgs) ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput() AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseCrossRegionDataGuardConfigurationArgs) ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseCrossRegionDataGuardConfigurationOutput).ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabaseCrossRegionDataGuardConfigurationPtrInput is an input type that accepts AutonomousDatabaseCrossRegionDataGuardConfigurationArgs, AutonomousDatabaseCrossRegionDataGuardConfigurationPtr and AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseCrossRegionDataGuardConfigurationPtrInput` via:
+//
+//	        AutonomousDatabaseCrossRegionDataGuardConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabaseCrossRegionDataGuardConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput() AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput
+	ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutputWithContext(context.Context) AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput
+}
+
+type autonomousDatabaseCrossRegionDataGuardConfigurationPtrType AutonomousDatabaseCrossRegionDataGuardConfigurationArgs
+
+func AutonomousDatabaseCrossRegionDataGuardConfigurationPtr(v *AutonomousDatabaseCrossRegionDataGuardConfigurationArgs) AutonomousDatabaseCrossRegionDataGuardConfigurationPtrInput {
+	return (*autonomousDatabaseCrossRegionDataGuardConfigurationPtrType)(v)
+}
+
+func (*autonomousDatabaseCrossRegionDataGuardConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseCrossRegionDataGuardConfiguration)(nil)).Elem()
+}
+
+func (i *autonomousDatabaseCrossRegionDataGuardConfigurationPtrType) ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput() AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabaseCrossRegionDataGuardConfigurationPtrType) ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput)
+}
+
+// Configuration for creating a cross-Region Autonomous Data Guard standby.
+type AutonomousDatabaseCrossRegionDataGuardConfigurationOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseCrossRegionDataGuardConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseCrossRegionDataGuardConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseCrossRegionDataGuardConfigurationOutput) ToAutonomousDatabaseCrossRegionDataGuardConfigurationOutput() AutonomousDatabaseCrossRegionDataGuardConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCrossRegionDataGuardConfigurationOutput) ToAutonomousDatabaseCrossRegionDataGuardConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseCrossRegionDataGuardConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCrossRegionDataGuardConfigurationOutput) ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput() AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput {
+	return o.ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabaseCrossRegionDataGuardConfigurationOutput) ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabaseCrossRegionDataGuardConfiguration) *AutonomousDatabaseCrossRegionDataGuardConfiguration {
+		return &v
+	}).(AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput)
+}
+
+// The ARN of the source Autonomous Database.
+func (o AutonomousDatabaseCrossRegionDataGuardConfigurationOutput) SourceAutonomousDatabaseArn() pulumi.StringOutput {
+	return o.ApplyT(func(v AutonomousDatabaseCrossRegionDataGuardConfiguration) string {
+		return v.SourceAutonomousDatabaseArn
+	}).(pulumi.StringOutput)
+}
+
+type AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseCrossRegionDataGuardConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput) ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput() AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput) ToAutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput) Elem() AutonomousDatabaseCrossRegionDataGuardConfigurationOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCrossRegionDataGuardConfiguration) AutonomousDatabaseCrossRegionDataGuardConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseCrossRegionDataGuardConfiguration
+		return ret
+	}).(AutonomousDatabaseCrossRegionDataGuardConfigurationOutput)
+}
+
+// The ARN of the source Autonomous Database.
+func (o AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput) SourceAutonomousDatabaseArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCrossRegionDataGuardConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SourceAutonomousDatabaseArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// Configuration for creating a cross-Region disaster recovery peer.
+type AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration struct {
+	// Indicates whether automatic backups are replicated to the peer.
+	IsReplicateAutomaticBackups *bool `pulumi:"isReplicateAutomaticBackups"`
+	// The type of disaster recovery.
+	RemoteDisasterRecoveryType AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType `pulumi:"remoteDisasterRecoveryType"`
+	// The ARN of the source Autonomous Database.
+	SourceAutonomousDatabaseArn string `pulumi:"sourceAutonomousDatabaseArn"`
+}
+
+// AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationInput is an input type that accepts AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs and AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationInput` via:
+//
+//	AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs{...}
+type AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput
+	ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutputWithContext(context.Context) AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput
+}
+
+// Configuration for creating a cross-Region disaster recovery peer.
+type AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs struct {
+	// Indicates whether automatic backups are replicated to the peer.
+	IsReplicateAutomaticBackups pulumi.BoolPtrInput `pulumi:"isReplicateAutomaticBackups"`
+	// The type of disaster recovery.
+	RemoteDisasterRecoveryType AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryTypeInput `pulumi:"remoteDisasterRecoveryType"`
+	// The ARN of the source Autonomous Database.
+	SourceAutonomousDatabaseArn pulumi.StringInput `pulumi:"sourceAutonomousDatabaseArn"`
+}
+
+func (AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs) ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput {
+	return i.ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs) ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput)
+}
+
+func (i AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs) ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs) ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput).ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrInput is an input type that accepts AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs, AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtr and AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrInput` via:
+//
+//	        AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput
+	ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutputWithContext(context.Context) AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput
+}
+
+type autonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrType AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs
+
+func AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtr(v *AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs) AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrInput {
+	return (*autonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrType)(v)
+}
+
+func (*autonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration)(nil)).Elem()
+}
+
+func (i *autonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrType) ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrType) ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput)
+}
+
+// Configuration for creating a cross-Region disaster recovery peer.
+type AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput) ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput) ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput) ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput {
+	return o.ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput) ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration) *AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration {
+		return &v
+	}).(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput)
+}
+
+// Indicates whether automatic backups are replicated to the peer.
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput) IsReplicateAutomaticBackups() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration) *bool {
+		return v.IsReplicateAutomaticBackups
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The type of disaster recovery.
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput) RemoteDisasterRecoveryType() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryTypeOutput {
+	return o.ApplyT(func(v AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration) AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType {
+		return v.RemoteDisasterRecoveryType
+	}).(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryTypeOutput)
+}
+
+// The ARN of the source Autonomous Database.
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput) SourceAutonomousDatabaseArn() pulumi.StringOutput {
+	return o.ApplyT(func(v AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration) string {
+		return v.SourceAutonomousDatabaseArn
+	}).(pulumi.StringOutput)
+}
+
+type AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput) ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput) ToAutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput) Elem() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration) AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration
+		return ret
+	}).(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput)
+}
+
+// Indicates whether automatic backups are replicated to the peer.
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput) IsReplicateAutomaticBackups() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsReplicateAutomaticBackups
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The type of disaster recovery.
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput) RemoteDisasterRecoveryType() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryTypePtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration) *AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType {
+		if v == nil {
+			return nil
+		}
+		return &v.RemoteDisasterRecoveryType
+	}).(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryTypePtrOutput)
+}
+
+// The ARN of the source Autonomous Database.
+func (o AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput) SourceAutonomousDatabaseArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SourceAutonomousDatabaseArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// A contact to receive notification from Oracle about maintenance updates.
+type AutonomousDatabaseCustomerContact struct {
+	// The email address of the contact.
+	Email *string `pulumi:"email"`
+}
+
+// AutonomousDatabaseCustomerContactInput is an input type that accepts AutonomousDatabaseCustomerContactArgs and AutonomousDatabaseCustomerContactOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseCustomerContactInput` via:
+//
+//	AutonomousDatabaseCustomerContactArgs{...}
+type AutonomousDatabaseCustomerContactInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseCustomerContactOutput() AutonomousDatabaseCustomerContactOutput
+	ToAutonomousDatabaseCustomerContactOutputWithContext(context.Context) AutonomousDatabaseCustomerContactOutput
+}
+
+// A contact to receive notification from Oracle about maintenance updates.
+type AutonomousDatabaseCustomerContactArgs struct {
+	// The email address of the contact.
+	Email pulumi.StringPtrInput `pulumi:"email"`
+}
+
+func (AutonomousDatabaseCustomerContactArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseCustomerContact)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseCustomerContactArgs) ToAutonomousDatabaseCustomerContactOutput() AutonomousDatabaseCustomerContactOutput {
+	return i.ToAutonomousDatabaseCustomerContactOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseCustomerContactArgs) ToAutonomousDatabaseCustomerContactOutputWithContext(ctx context.Context) AutonomousDatabaseCustomerContactOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseCustomerContactOutput)
+}
+
+// AutonomousDatabaseCustomerContactArrayInput is an input type that accepts AutonomousDatabaseCustomerContactArray and AutonomousDatabaseCustomerContactArrayOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseCustomerContactArrayInput` via:
+//
+//	AutonomousDatabaseCustomerContactArray{ AutonomousDatabaseCustomerContactArgs{...} }
+type AutonomousDatabaseCustomerContactArrayInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseCustomerContactArrayOutput() AutonomousDatabaseCustomerContactArrayOutput
+	ToAutonomousDatabaseCustomerContactArrayOutputWithContext(context.Context) AutonomousDatabaseCustomerContactArrayOutput
+}
+
+type AutonomousDatabaseCustomerContactArray []AutonomousDatabaseCustomerContactInput
+
+func (AutonomousDatabaseCustomerContactArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AutonomousDatabaseCustomerContact)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseCustomerContactArray) ToAutonomousDatabaseCustomerContactArrayOutput() AutonomousDatabaseCustomerContactArrayOutput {
+	return i.ToAutonomousDatabaseCustomerContactArrayOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseCustomerContactArray) ToAutonomousDatabaseCustomerContactArrayOutputWithContext(ctx context.Context) AutonomousDatabaseCustomerContactArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseCustomerContactArrayOutput)
+}
+
+// A contact to receive notification from Oracle about maintenance updates.
+type AutonomousDatabaseCustomerContactOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseCustomerContactOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseCustomerContact)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseCustomerContactOutput) ToAutonomousDatabaseCustomerContactOutput() AutonomousDatabaseCustomerContactOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCustomerContactOutput) ToAutonomousDatabaseCustomerContactOutputWithContext(ctx context.Context) AutonomousDatabaseCustomerContactOutput {
+	return o
+}
+
+// The email address of the contact.
+func (o AutonomousDatabaseCustomerContactOutput) Email() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseCustomerContact) *string { return v.Email }).(pulumi.StringPtrOutput)
+}
+
+type AutonomousDatabaseCustomerContactArrayOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseCustomerContactArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AutonomousDatabaseCustomerContact)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseCustomerContactArrayOutput) ToAutonomousDatabaseCustomerContactArrayOutput() AutonomousDatabaseCustomerContactArrayOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCustomerContactArrayOutput) ToAutonomousDatabaseCustomerContactArrayOutputWithContext(ctx context.Context) AutonomousDatabaseCustomerContactArrayOutput {
+	return o
+}
+
+func (o AutonomousDatabaseCustomerContactArrayOutput) Index(i pulumi.IntInput) AutonomousDatabaseCustomerContactOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AutonomousDatabaseCustomerContact {
+		return vs[0].([]AutonomousDatabaseCustomerContact)[vs[1].(int)]
+	}).(AutonomousDatabaseCustomerContactOutput)
+}
+
+// Configuration for cloning an existing Autonomous Database.
+type AutonomousDatabaseDatabaseCloneConfiguration struct {
+	// The type of clone to create.
+	CloneType AutonomousDatabaseDatabaseCloneConfigurationCloneType `pulumi:"cloneType"`
+	// The ID or ARN of the source Autonomous Database to clone from.
+	SourceAutonomousDatabaseId string `pulumi:"sourceAutonomousDatabaseId"`
+}
+
+// AutonomousDatabaseDatabaseCloneConfigurationInput is an input type that accepts AutonomousDatabaseDatabaseCloneConfigurationArgs and AutonomousDatabaseDatabaseCloneConfigurationOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseDatabaseCloneConfigurationInput` via:
+//
+//	AutonomousDatabaseDatabaseCloneConfigurationArgs{...}
+type AutonomousDatabaseDatabaseCloneConfigurationInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseDatabaseCloneConfigurationOutput() AutonomousDatabaseDatabaseCloneConfigurationOutput
+	ToAutonomousDatabaseDatabaseCloneConfigurationOutputWithContext(context.Context) AutonomousDatabaseDatabaseCloneConfigurationOutput
+}
+
+// Configuration for cloning an existing Autonomous Database.
+type AutonomousDatabaseDatabaseCloneConfigurationArgs struct {
+	// The type of clone to create.
+	CloneType AutonomousDatabaseDatabaseCloneConfigurationCloneTypeInput `pulumi:"cloneType"`
+	// The ID or ARN of the source Autonomous Database to clone from.
+	SourceAutonomousDatabaseId pulumi.StringInput `pulumi:"sourceAutonomousDatabaseId"`
+}
+
+func (AutonomousDatabaseDatabaseCloneConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseDatabaseCloneConfiguration)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseDatabaseCloneConfigurationArgs) ToAutonomousDatabaseDatabaseCloneConfigurationOutput() AutonomousDatabaseDatabaseCloneConfigurationOutput {
+	return i.ToAutonomousDatabaseDatabaseCloneConfigurationOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseDatabaseCloneConfigurationArgs) ToAutonomousDatabaseDatabaseCloneConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseDatabaseCloneConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseDatabaseCloneConfigurationOutput)
+}
+
+func (i AutonomousDatabaseDatabaseCloneConfigurationArgs) ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutput() AutonomousDatabaseDatabaseCloneConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseDatabaseCloneConfigurationArgs) ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseDatabaseCloneConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseDatabaseCloneConfigurationOutput).ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabaseDatabaseCloneConfigurationPtrInput is an input type that accepts AutonomousDatabaseDatabaseCloneConfigurationArgs, AutonomousDatabaseDatabaseCloneConfigurationPtr and AutonomousDatabaseDatabaseCloneConfigurationPtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseDatabaseCloneConfigurationPtrInput` via:
+//
+//	        AutonomousDatabaseDatabaseCloneConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabaseDatabaseCloneConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutput() AutonomousDatabaseDatabaseCloneConfigurationPtrOutput
+	ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutputWithContext(context.Context) AutonomousDatabaseDatabaseCloneConfigurationPtrOutput
+}
+
+type autonomousDatabaseDatabaseCloneConfigurationPtrType AutonomousDatabaseDatabaseCloneConfigurationArgs
+
+func AutonomousDatabaseDatabaseCloneConfigurationPtr(v *AutonomousDatabaseDatabaseCloneConfigurationArgs) AutonomousDatabaseDatabaseCloneConfigurationPtrInput {
+	return (*autonomousDatabaseDatabaseCloneConfigurationPtrType)(v)
+}
+
+func (*autonomousDatabaseDatabaseCloneConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseDatabaseCloneConfiguration)(nil)).Elem()
+}
+
+func (i *autonomousDatabaseDatabaseCloneConfigurationPtrType) ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutput() AutonomousDatabaseDatabaseCloneConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabaseDatabaseCloneConfigurationPtrType) ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseDatabaseCloneConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseDatabaseCloneConfigurationPtrOutput)
+}
+
+// Configuration for cloning an existing Autonomous Database.
+type AutonomousDatabaseDatabaseCloneConfigurationOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseDatabaseCloneConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseDatabaseCloneConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseDatabaseCloneConfigurationOutput) ToAutonomousDatabaseDatabaseCloneConfigurationOutput() AutonomousDatabaseDatabaseCloneConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDatabaseCloneConfigurationOutput) ToAutonomousDatabaseDatabaseCloneConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseDatabaseCloneConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDatabaseCloneConfigurationOutput) ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutput() AutonomousDatabaseDatabaseCloneConfigurationPtrOutput {
+	return o.ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabaseDatabaseCloneConfigurationOutput) ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseDatabaseCloneConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabaseDatabaseCloneConfiguration) *AutonomousDatabaseDatabaseCloneConfiguration {
+		return &v
+	}).(AutonomousDatabaseDatabaseCloneConfigurationPtrOutput)
+}
+
+// The type of clone to create.
+func (o AutonomousDatabaseDatabaseCloneConfigurationOutput) CloneType() AutonomousDatabaseDatabaseCloneConfigurationCloneTypeOutput {
+	return o.ApplyT(func(v AutonomousDatabaseDatabaseCloneConfiguration) AutonomousDatabaseDatabaseCloneConfigurationCloneType {
+		return v.CloneType
+	}).(AutonomousDatabaseDatabaseCloneConfigurationCloneTypeOutput)
+}
+
+// The ID or ARN of the source Autonomous Database to clone from.
+func (o AutonomousDatabaseDatabaseCloneConfigurationOutput) SourceAutonomousDatabaseId() pulumi.StringOutput {
+	return o.ApplyT(func(v AutonomousDatabaseDatabaseCloneConfiguration) string { return v.SourceAutonomousDatabaseId }).(pulumi.StringOutput)
+}
+
+type AutonomousDatabaseDatabaseCloneConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseDatabaseCloneConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseDatabaseCloneConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseDatabaseCloneConfigurationPtrOutput) ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutput() AutonomousDatabaseDatabaseCloneConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDatabaseCloneConfigurationPtrOutput) ToAutonomousDatabaseDatabaseCloneConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseDatabaseCloneConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDatabaseCloneConfigurationPtrOutput) Elem() AutonomousDatabaseDatabaseCloneConfigurationOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseDatabaseCloneConfiguration) AutonomousDatabaseDatabaseCloneConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseDatabaseCloneConfiguration
+		return ret
+	}).(AutonomousDatabaseDatabaseCloneConfigurationOutput)
+}
+
+// The type of clone to create.
+func (o AutonomousDatabaseDatabaseCloneConfigurationPtrOutput) CloneType() AutonomousDatabaseDatabaseCloneConfigurationCloneTypePtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseDatabaseCloneConfiguration) *AutonomousDatabaseDatabaseCloneConfigurationCloneType {
+		if v == nil {
+			return nil
+		}
+		return &v.CloneType
+	}).(AutonomousDatabaseDatabaseCloneConfigurationCloneTypePtrOutput)
+}
+
+// The ID or ARN of the source Autonomous Database to clone from.
+func (o AutonomousDatabaseDatabaseCloneConfigurationPtrOutput) SourceAutonomousDatabaseId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseDatabaseCloneConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SourceAutonomousDatabaseId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Summary information about the standby database.
+type AutonomousDatabaseDatabaseStandbySummary struct {
+	// The lag time, in seconds.
+	LagTimeInSeconds *int `pulumi:"lagTimeInSeconds"`
+	// The current status of the standby database.
+	Status *AutonomousDatabaseDatabaseStandbySummaryStatus `pulumi:"status"`
+	// Additional information about the status.
+	StatusReason *string `pulumi:"statusReason"`
+}
+
+// Summary information about the standby database.
+type AutonomousDatabaseDatabaseStandbySummaryOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseDatabaseStandbySummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseDatabaseStandbySummary)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseDatabaseStandbySummaryOutput) ToAutonomousDatabaseDatabaseStandbySummaryOutput() AutonomousDatabaseDatabaseStandbySummaryOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDatabaseStandbySummaryOutput) ToAutonomousDatabaseDatabaseStandbySummaryOutputWithContext(ctx context.Context) AutonomousDatabaseDatabaseStandbySummaryOutput {
+	return o
+}
+
+// The lag time, in seconds.
+func (o AutonomousDatabaseDatabaseStandbySummaryOutput) LagTimeInSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseDatabaseStandbySummary) *int { return v.LagTimeInSeconds }).(pulumi.IntPtrOutput)
+}
+
+// The current status of the standby database.
+func (o AutonomousDatabaseDatabaseStandbySummaryOutput) Status() AutonomousDatabaseDatabaseStandbySummaryStatusPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseDatabaseStandbySummary) *AutonomousDatabaseDatabaseStandbySummaryStatus {
+		return v.Status
+	}).(AutonomousDatabaseDatabaseStandbySummaryStatusPtrOutput)
+}
+
+// Additional information about the status.
+func (o AutonomousDatabaseDatabaseStandbySummaryOutput) StatusReason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseDatabaseStandbySummary) *string { return v.StatusReason }).(pulumi.StringPtrOutput)
+}
+
+type AutonomousDatabaseDatabaseStandbySummaryPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseDatabaseStandbySummaryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseDatabaseStandbySummary)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseDatabaseStandbySummaryPtrOutput) ToAutonomousDatabaseDatabaseStandbySummaryPtrOutput() AutonomousDatabaseDatabaseStandbySummaryPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDatabaseStandbySummaryPtrOutput) ToAutonomousDatabaseDatabaseStandbySummaryPtrOutputWithContext(ctx context.Context) AutonomousDatabaseDatabaseStandbySummaryPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDatabaseStandbySummaryPtrOutput) Elem() AutonomousDatabaseDatabaseStandbySummaryOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseDatabaseStandbySummary) AutonomousDatabaseDatabaseStandbySummary {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseDatabaseStandbySummary
+		return ret
+	}).(AutonomousDatabaseDatabaseStandbySummaryOutput)
+}
+
+// The lag time, in seconds.
+func (o AutonomousDatabaseDatabaseStandbySummaryPtrOutput) LagTimeInSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseDatabaseStandbySummary) *int {
+		if v == nil {
+			return nil
+		}
+		return v.LagTimeInSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// The current status of the standby database.
+func (o AutonomousDatabaseDatabaseStandbySummaryPtrOutput) Status() AutonomousDatabaseDatabaseStandbySummaryStatusPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseDatabaseStandbySummary) *AutonomousDatabaseDatabaseStandbySummaryStatus {
+		if v == nil {
+			return nil
+		}
+		return v.Status
+	}).(AutonomousDatabaseDatabaseStandbySummaryStatusPtrOutput)
+}
+
+// Additional information about the status.
+func (o AutonomousDatabaseDatabaseStandbySummaryPtrOutput) StatusReason() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseDatabaseStandbySummary) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StatusReason
+	}).(pulumi.StringPtrOutput)
+}
+
+// Information about a database tool.
+type AutonomousDatabaseDatabaseTool struct {
+	// The compute count for the tool.
+	ComputeCount *float64 `pulumi:"computeCount"`
+	// Indicates whether the tool is enabled.
+	IsEnabled *bool `pulumi:"isEnabled"`
+	// The maximum idle time, in minutes.
+	MaxIdleTimeInMinutes *int `pulumi:"maxIdleTimeInMinutes"`
+	// The name of the database tool.
+	Name *string `pulumi:"name"`
+}
+
+// AutonomousDatabaseDatabaseToolInput is an input type that accepts AutonomousDatabaseDatabaseToolArgs and AutonomousDatabaseDatabaseToolOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseDatabaseToolInput` via:
+//
+//	AutonomousDatabaseDatabaseToolArgs{...}
+type AutonomousDatabaseDatabaseToolInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseDatabaseToolOutput() AutonomousDatabaseDatabaseToolOutput
+	ToAutonomousDatabaseDatabaseToolOutputWithContext(context.Context) AutonomousDatabaseDatabaseToolOutput
+}
+
+// Information about a database tool.
+type AutonomousDatabaseDatabaseToolArgs struct {
+	// The compute count for the tool.
+	ComputeCount pulumi.Float64PtrInput `pulumi:"computeCount"`
+	// Indicates whether the tool is enabled.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+	// The maximum idle time, in minutes.
+	MaxIdleTimeInMinutes pulumi.IntPtrInput `pulumi:"maxIdleTimeInMinutes"`
+	// The name of the database tool.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+}
+
+func (AutonomousDatabaseDatabaseToolArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseDatabaseTool)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseDatabaseToolArgs) ToAutonomousDatabaseDatabaseToolOutput() AutonomousDatabaseDatabaseToolOutput {
+	return i.ToAutonomousDatabaseDatabaseToolOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseDatabaseToolArgs) ToAutonomousDatabaseDatabaseToolOutputWithContext(ctx context.Context) AutonomousDatabaseDatabaseToolOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseDatabaseToolOutput)
+}
+
+// AutonomousDatabaseDatabaseToolArrayInput is an input type that accepts AutonomousDatabaseDatabaseToolArray and AutonomousDatabaseDatabaseToolArrayOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseDatabaseToolArrayInput` via:
+//
+//	AutonomousDatabaseDatabaseToolArray{ AutonomousDatabaseDatabaseToolArgs{...} }
+type AutonomousDatabaseDatabaseToolArrayInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseDatabaseToolArrayOutput() AutonomousDatabaseDatabaseToolArrayOutput
+	ToAutonomousDatabaseDatabaseToolArrayOutputWithContext(context.Context) AutonomousDatabaseDatabaseToolArrayOutput
+}
+
+type AutonomousDatabaseDatabaseToolArray []AutonomousDatabaseDatabaseToolInput
+
+func (AutonomousDatabaseDatabaseToolArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AutonomousDatabaseDatabaseTool)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseDatabaseToolArray) ToAutonomousDatabaseDatabaseToolArrayOutput() AutonomousDatabaseDatabaseToolArrayOutput {
+	return i.ToAutonomousDatabaseDatabaseToolArrayOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseDatabaseToolArray) ToAutonomousDatabaseDatabaseToolArrayOutputWithContext(ctx context.Context) AutonomousDatabaseDatabaseToolArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseDatabaseToolArrayOutput)
+}
+
+// Information about a database tool.
+type AutonomousDatabaseDatabaseToolOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseDatabaseToolOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseDatabaseTool)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseDatabaseToolOutput) ToAutonomousDatabaseDatabaseToolOutput() AutonomousDatabaseDatabaseToolOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDatabaseToolOutput) ToAutonomousDatabaseDatabaseToolOutputWithContext(ctx context.Context) AutonomousDatabaseDatabaseToolOutput {
+	return o
+}
+
+// The compute count for the tool.
+func (o AutonomousDatabaseDatabaseToolOutput) ComputeCount() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseDatabaseTool) *float64 { return v.ComputeCount }).(pulumi.Float64PtrOutput)
+}
+
+// Indicates whether the tool is enabled.
+func (o AutonomousDatabaseDatabaseToolOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseDatabaseTool) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+// The maximum idle time, in minutes.
+func (o AutonomousDatabaseDatabaseToolOutput) MaxIdleTimeInMinutes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseDatabaseTool) *int { return v.MaxIdleTimeInMinutes }).(pulumi.IntPtrOutput)
+}
+
+// The name of the database tool.
+func (o AutonomousDatabaseDatabaseToolOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseDatabaseTool) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+type AutonomousDatabaseDatabaseToolArrayOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseDatabaseToolArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AutonomousDatabaseDatabaseTool)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseDatabaseToolArrayOutput) ToAutonomousDatabaseDatabaseToolArrayOutput() AutonomousDatabaseDatabaseToolArrayOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDatabaseToolArrayOutput) ToAutonomousDatabaseDatabaseToolArrayOutputWithContext(ctx context.Context) AutonomousDatabaseDatabaseToolArrayOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDatabaseToolArrayOutput) Index(i pulumi.IntInput) AutonomousDatabaseDatabaseToolOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AutonomousDatabaseDatabaseTool {
+		return vs[0].([]AutonomousDatabaseDatabaseTool)[vs[1].(int)]
+	}).(AutonomousDatabaseDatabaseToolOutput)
+}
+
+// The disaster recovery configuration.
+type AutonomousDatabaseDisasterRecoveryConfiguration struct {
+	// The type of disaster recovery.
+	DisasterRecoveryType *AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType `pulumi:"disasterRecoveryType"`
+	// Indicates whether automatic backups are replicated.
+	IsReplicateAutomaticBackups *bool `pulumi:"isReplicateAutomaticBackups"`
+	// Indicates whether the standby is a snapshot standby.
+	IsSnapshotStandby *bool `pulumi:"isSnapshotStandby"`
+}
+
+// The disaster recovery configuration.
+type AutonomousDatabaseDisasterRecoveryConfigurationOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseDisasterRecoveryConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseDisasterRecoveryConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseDisasterRecoveryConfigurationOutput) ToAutonomousDatabaseDisasterRecoveryConfigurationOutput() AutonomousDatabaseDisasterRecoveryConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDisasterRecoveryConfigurationOutput) ToAutonomousDatabaseDisasterRecoveryConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseDisasterRecoveryConfigurationOutput {
+	return o
+}
+
+// The type of disaster recovery.
+func (o AutonomousDatabaseDisasterRecoveryConfigurationOutput) DisasterRecoveryType() AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryTypePtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseDisasterRecoveryConfiguration) *AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType {
+		return v.DisasterRecoveryType
+	}).(AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryTypePtrOutput)
+}
+
+// Indicates whether automatic backups are replicated.
+func (o AutonomousDatabaseDisasterRecoveryConfigurationOutput) IsReplicateAutomaticBackups() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseDisasterRecoveryConfiguration) *bool { return v.IsReplicateAutomaticBackups }).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the standby is a snapshot standby.
+func (o AutonomousDatabaseDisasterRecoveryConfigurationOutput) IsSnapshotStandby() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseDisasterRecoveryConfiguration) *bool { return v.IsSnapshotStandby }).(pulumi.BoolPtrOutput)
+}
+
+type AutonomousDatabaseDisasterRecoveryConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseDisasterRecoveryConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseDisasterRecoveryConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseDisasterRecoveryConfigurationPtrOutput) ToAutonomousDatabaseDisasterRecoveryConfigurationPtrOutput() AutonomousDatabaseDisasterRecoveryConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDisasterRecoveryConfigurationPtrOutput) ToAutonomousDatabaseDisasterRecoveryConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseDisasterRecoveryConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseDisasterRecoveryConfigurationPtrOutput) Elem() AutonomousDatabaseDisasterRecoveryConfigurationOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseDisasterRecoveryConfiguration) AutonomousDatabaseDisasterRecoveryConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseDisasterRecoveryConfiguration
+		return ret
+	}).(AutonomousDatabaseDisasterRecoveryConfigurationOutput)
+}
+
+// The type of disaster recovery.
+func (o AutonomousDatabaseDisasterRecoveryConfigurationPtrOutput) DisasterRecoveryType() AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryTypePtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseDisasterRecoveryConfiguration) *AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType {
+		if v == nil {
+			return nil
+		}
+		return v.DisasterRecoveryType
+	}).(AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryTypePtrOutput)
+}
+
+// Indicates whether automatic backups are replicated.
+func (o AutonomousDatabaseDisasterRecoveryConfigurationPtrOutput) IsReplicateAutomaticBackups() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseDisasterRecoveryConfiguration) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsReplicateAutomaticBackups
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Indicates whether the standby is a snapshot standby.
+func (o AutonomousDatabaseDisasterRecoveryConfigurationPtrOutput) IsSnapshotStandby() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseDisasterRecoveryConfiguration) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsSnapshotStandby
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The customer-managed encryption key configuration for the Autonomous Database.
+type AutonomousDatabaseEncryptionKeyConfiguration struct {
+	// The AWS KMS encryption key configuration.
+	AwsEncryptionKey *AutonomousDatabaseAwsEncryptionKeyConfiguration `pulumi:"awsEncryptionKey"`
+}
+
+// AutonomousDatabaseEncryptionKeyConfigurationInput is an input type that accepts AutonomousDatabaseEncryptionKeyConfigurationArgs and AutonomousDatabaseEncryptionKeyConfigurationOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseEncryptionKeyConfigurationInput` via:
+//
+//	AutonomousDatabaseEncryptionKeyConfigurationArgs{...}
+type AutonomousDatabaseEncryptionKeyConfigurationInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseEncryptionKeyConfigurationOutput() AutonomousDatabaseEncryptionKeyConfigurationOutput
+	ToAutonomousDatabaseEncryptionKeyConfigurationOutputWithContext(context.Context) AutonomousDatabaseEncryptionKeyConfigurationOutput
+}
+
+// The customer-managed encryption key configuration for the Autonomous Database.
+type AutonomousDatabaseEncryptionKeyConfigurationArgs struct {
+	// The AWS KMS encryption key configuration.
+	AwsEncryptionKey AutonomousDatabaseAwsEncryptionKeyConfigurationPtrInput `pulumi:"awsEncryptionKey"`
+}
+
+func (AutonomousDatabaseEncryptionKeyConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseEncryptionKeyConfiguration)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseEncryptionKeyConfigurationArgs) ToAutonomousDatabaseEncryptionKeyConfigurationOutput() AutonomousDatabaseEncryptionKeyConfigurationOutput {
+	return i.ToAutonomousDatabaseEncryptionKeyConfigurationOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseEncryptionKeyConfigurationArgs) ToAutonomousDatabaseEncryptionKeyConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseEncryptionKeyConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseEncryptionKeyConfigurationOutput)
+}
+
+func (i AutonomousDatabaseEncryptionKeyConfigurationArgs) ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutput() AutonomousDatabaseEncryptionKeyConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseEncryptionKeyConfigurationArgs) ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseEncryptionKeyConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseEncryptionKeyConfigurationOutput).ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabaseEncryptionKeyConfigurationPtrInput is an input type that accepts AutonomousDatabaseEncryptionKeyConfigurationArgs, AutonomousDatabaseEncryptionKeyConfigurationPtr and AutonomousDatabaseEncryptionKeyConfigurationPtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseEncryptionKeyConfigurationPtrInput` via:
+//
+//	        AutonomousDatabaseEncryptionKeyConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabaseEncryptionKeyConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutput() AutonomousDatabaseEncryptionKeyConfigurationPtrOutput
+	ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutputWithContext(context.Context) AutonomousDatabaseEncryptionKeyConfigurationPtrOutput
+}
+
+type autonomousDatabaseEncryptionKeyConfigurationPtrType AutonomousDatabaseEncryptionKeyConfigurationArgs
+
+func AutonomousDatabaseEncryptionKeyConfigurationPtr(v *AutonomousDatabaseEncryptionKeyConfigurationArgs) AutonomousDatabaseEncryptionKeyConfigurationPtrInput {
+	return (*autonomousDatabaseEncryptionKeyConfigurationPtrType)(v)
+}
+
+func (*autonomousDatabaseEncryptionKeyConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseEncryptionKeyConfiguration)(nil)).Elem()
+}
+
+func (i *autonomousDatabaseEncryptionKeyConfigurationPtrType) ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutput() AutonomousDatabaseEncryptionKeyConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabaseEncryptionKeyConfigurationPtrType) ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseEncryptionKeyConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseEncryptionKeyConfigurationPtrOutput)
+}
+
+// The customer-managed encryption key configuration for the Autonomous Database.
+type AutonomousDatabaseEncryptionKeyConfigurationOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseEncryptionKeyConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseEncryptionKeyConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseEncryptionKeyConfigurationOutput) ToAutonomousDatabaseEncryptionKeyConfigurationOutput() AutonomousDatabaseEncryptionKeyConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseEncryptionKeyConfigurationOutput) ToAutonomousDatabaseEncryptionKeyConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseEncryptionKeyConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseEncryptionKeyConfigurationOutput) ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutput() AutonomousDatabaseEncryptionKeyConfigurationPtrOutput {
+	return o.ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabaseEncryptionKeyConfigurationOutput) ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseEncryptionKeyConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabaseEncryptionKeyConfiguration) *AutonomousDatabaseEncryptionKeyConfiguration {
+		return &v
+	}).(AutonomousDatabaseEncryptionKeyConfigurationPtrOutput)
+}
+
+// The AWS KMS encryption key configuration.
+func (o AutonomousDatabaseEncryptionKeyConfigurationOutput) AwsEncryptionKey() AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseEncryptionKeyConfiguration) *AutonomousDatabaseAwsEncryptionKeyConfiguration {
+		return v.AwsEncryptionKey
+	}).(AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput)
+}
+
+type AutonomousDatabaseEncryptionKeyConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseEncryptionKeyConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseEncryptionKeyConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseEncryptionKeyConfigurationPtrOutput) ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutput() AutonomousDatabaseEncryptionKeyConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseEncryptionKeyConfigurationPtrOutput) ToAutonomousDatabaseEncryptionKeyConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseEncryptionKeyConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseEncryptionKeyConfigurationPtrOutput) Elem() AutonomousDatabaseEncryptionKeyConfigurationOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseEncryptionKeyConfiguration) AutonomousDatabaseEncryptionKeyConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseEncryptionKeyConfiguration
+		return ret
+	}).(AutonomousDatabaseEncryptionKeyConfigurationOutput)
+}
+
+// The AWS KMS encryption key configuration.
+func (o AutonomousDatabaseEncryptionKeyConfigurationPtrOutput) AwsEncryptionKey() AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseEncryptionKeyConfiguration) *AutonomousDatabaseAwsEncryptionKeyConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.AwsEncryptionKey
+	}).(AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput)
+}
+
+// The long-term backup schedule configuration.
+type AutonomousDatabaseLongTermBackupSchedule struct {
+	// Indicates whether the long-term backup schedule is disabled.
+	IsDisabled *bool `pulumi:"isDisabled"`
+	// The repeat cadence of the long-term backup schedule.
+	RepeatCadence *AutonomousDatabaseLongTermBackupScheduleRepeatCadence `pulumi:"repeatCadence"`
+	// The retention period, in days, for long-term backups.
+	RetentionPeriodInDays *int `pulumi:"retentionPeriodInDays"`
+	// The time of the backup.
+	TimeOfBackup *string `pulumi:"timeOfBackup"`
+}
+
+// AutonomousDatabaseLongTermBackupScheduleInput is an input type that accepts AutonomousDatabaseLongTermBackupScheduleArgs and AutonomousDatabaseLongTermBackupScheduleOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseLongTermBackupScheduleInput` via:
+//
+//	AutonomousDatabaseLongTermBackupScheduleArgs{...}
+type AutonomousDatabaseLongTermBackupScheduleInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseLongTermBackupScheduleOutput() AutonomousDatabaseLongTermBackupScheduleOutput
+	ToAutonomousDatabaseLongTermBackupScheduleOutputWithContext(context.Context) AutonomousDatabaseLongTermBackupScheduleOutput
+}
+
+// The long-term backup schedule configuration.
+type AutonomousDatabaseLongTermBackupScheduleArgs struct {
+	// Indicates whether the long-term backup schedule is disabled.
+	IsDisabled pulumi.BoolPtrInput `pulumi:"isDisabled"`
+	// The repeat cadence of the long-term backup schedule.
+	RepeatCadence AutonomousDatabaseLongTermBackupScheduleRepeatCadencePtrInput `pulumi:"repeatCadence"`
+	// The retention period, in days, for long-term backups.
+	RetentionPeriodInDays pulumi.IntPtrInput `pulumi:"retentionPeriodInDays"`
+	// The time of the backup.
+	TimeOfBackup pulumi.StringPtrInput `pulumi:"timeOfBackup"`
+}
+
+func (AutonomousDatabaseLongTermBackupScheduleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseLongTermBackupSchedule)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseLongTermBackupScheduleArgs) ToAutonomousDatabaseLongTermBackupScheduleOutput() AutonomousDatabaseLongTermBackupScheduleOutput {
+	return i.ToAutonomousDatabaseLongTermBackupScheduleOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseLongTermBackupScheduleArgs) ToAutonomousDatabaseLongTermBackupScheduleOutputWithContext(ctx context.Context) AutonomousDatabaseLongTermBackupScheduleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseLongTermBackupScheduleOutput)
+}
+
+func (i AutonomousDatabaseLongTermBackupScheduleArgs) ToAutonomousDatabaseLongTermBackupSchedulePtrOutput() AutonomousDatabaseLongTermBackupSchedulePtrOutput {
+	return i.ToAutonomousDatabaseLongTermBackupSchedulePtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseLongTermBackupScheduleArgs) ToAutonomousDatabaseLongTermBackupSchedulePtrOutputWithContext(ctx context.Context) AutonomousDatabaseLongTermBackupSchedulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseLongTermBackupScheduleOutput).ToAutonomousDatabaseLongTermBackupSchedulePtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabaseLongTermBackupSchedulePtrInput is an input type that accepts AutonomousDatabaseLongTermBackupScheduleArgs, AutonomousDatabaseLongTermBackupSchedulePtr and AutonomousDatabaseLongTermBackupSchedulePtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseLongTermBackupSchedulePtrInput` via:
+//
+//	        AutonomousDatabaseLongTermBackupScheduleArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabaseLongTermBackupSchedulePtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseLongTermBackupSchedulePtrOutput() AutonomousDatabaseLongTermBackupSchedulePtrOutput
+	ToAutonomousDatabaseLongTermBackupSchedulePtrOutputWithContext(context.Context) AutonomousDatabaseLongTermBackupSchedulePtrOutput
+}
+
+type autonomousDatabaseLongTermBackupSchedulePtrType AutonomousDatabaseLongTermBackupScheduleArgs
+
+func AutonomousDatabaseLongTermBackupSchedulePtr(v *AutonomousDatabaseLongTermBackupScheduleArgs) AutonomousDatabaseLongTermBackupSchedulePtrInput {
+	return (*autonomousDatabaseLongTermBackupSchedulePtrType)(v)
+}
+
+func (*autonomousDatabaseLongTermBackupSchedulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseLongTermBackupSchedule)(nil)).Elem()
+}
+
+func (i *autonomousDatabaseLongTermBackupSchedulePtrType) ToAutonomousDatabaseLongTermBackupSchedulePtrOutput() AutonomousDatabaseLongTermBackupSchedulePtrOutput {
+	return i.ToAutonomousDatabaseLongTermBackupSchedulePtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabaseLongTermBackupSchedulePtrType) ToAutonomousDatabaseLongTermBackupSchedulePtrOutputWithContext(ctx context.Context) AutonomousDatabaseLongTermBackupSchedulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseLongTermBackupSchedulePtrOutput)
+}
+
+// The long-term backup schedule configuration.
+type AutonomousDatabaseLongTermBackupScheduleOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseLongTermBackupScheduleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseLongTermBackupSchedule)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseLongTermBackupScheduleOutput) ToAutonomousDatabaseLongTermBackupScheduleOutput() AutonomousDatabaseLongTermBackupScheduleOutput {
+	return o
+}
+
+func (o AutonomousDatabaseLongTermBackupScheduleOutput) ToAutonomousDatabaseLongTermBackupScheduleOutputWithContext(ctx context.Context) AutonomousDatabaseLongTermBackupScheduleOutput {
+	return o
+}
+
+func (o AutonomousDatabaseLongTermBackupScheduleOutput) ToAutonomousDatabaseLongTermBackupSchedulePtrOutput() AutonomousDatabaseLongTermBackupSchedulePtrOutput {
+	return o.ToAutonomousDatabaseLongTermBackupSchedulePtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabaseLongTermBackupScheduleOutput) ToAutonomousDatabaseLongTermBackupSchedulePtrOutputWithContext(ctx context.Context) AutonomousDatabaseLongTermBackupSchedulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabaseLongTermBackupSchedule) *AutonomousDatabaseLongTermBackupSchedule {
+		return &v
+	}).(AutonomousDatabaseLongTermBackupSchedulePtrOutput)
+}
+
+// Indicates whether the long-term backup schedule is disabled.
+func (o AutonomousDatabaseLongTermBackupScheduleOutput) IsDisabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseLongTermBackupSchedule) *bool { return v.IsDisabled }).(pulumi.BoolPtrOutput)
+}
+
+// The repeat cadence of the long-term backup schedule.
+func (o AutonomousDatabaseLongTermBackupScheduleOutput) RepeatCadence() AutonomousDatabaseLongTermBackupScheduleRepeatCadencePtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseLongTermBackupSchedule) *AutonomousDatabaseLongTermBackupScheduleRepeatCadence {
+		return v.RepeatCadence
+	}).(AutonomousDatabaseLongTermBackupScheduleRepeatCadencePtrOutput)
+}
+
+// The retention period, in days, for long-term backups.
+func (o AutonomousDatabaseLongTermBackupScheduleOutput) RetentionPeriodInDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseLongTermBackupSchedule) *int { return v.RetentionPeriodInDays }).(pulumi.IntPtrOutput)
+}
+
+// The time of the backup.
+func (o AutonomousDatabaseLongTermBackupScheduleOutput) TimeOfBackup() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseLongTermBackupSchedule) *string { return v.TimeOfBackup }).(pulumi.StringPtrOutput)
+}
+
+type AutonomousDatabaseLongTermBackupSchedulePtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseLongTermBackupSchedulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseLongTermBackupSchedule)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseLongTermBackupSchedulePtrOutput) ToAutonomousDatabaseLongTermBackupSchedulePtrOutput() AutonomousDatabaseLongTermBackupSchedulePtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseLongTermBackupSchedulePtrOutput) ToAutonomousDatabaseLongTermBackupSchedulePtrOutputWithContext(ctx context.Context) AutonomousDatabaseLongTermBackupSchedulePtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseLongTermBackupSchedulePtrOutput) Elem() AutonomousDatabaseLongTermBackupScheduleOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseLongTermBackupSchedule) AutonomousDatabaseLongTermBackupSchedule {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseLongTermBackupSchedule
+		return ret
+	}).(AutonomousDatabaseLongTermBackupScheduleOutput)
+}
+
+// Indicates whether the long-term backup schedule is disabled.
+func (o AutonomousDatabaseLongTermBackupSchedulePtrOutput) IsDisabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseLongTermBackupSchedule) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsDisabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The repeat cadence of the long-term backup schedule.
+func (o AutonomousDatabaseLongTermBackupSchedulePtrOutput) RepeatCadence() AutonomousDatabaseLongTermBackupScheduleRepeatCadencePtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseLongTermBackupSchedule) *AutonomousDatabaseLongTermBackupScheduleRepeatCadence {
+		if v == nil {
+			return nil
+		}
+		return v.RepeatCadence
+	}).(AutonomousDatabaseLongTermBackupScheduleRepeatCadencePtrOutput)
+}
+
+// The retention period, in days, for long-term backups.
+func (o AutonomousDatabaseLongTermBackupSchedulePtrOutput) RetentionPeriodInDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseLongTermBackupSchedule) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RetentionPeriodInDays
+	}).(pulumi.IntPtrOutput)
+}
+
+// The time of the backup.
+func (o AutonomousDatabaseLongTermBackupSchedulePtrOutput) TimeOfBackup() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseLongTermBackupSchedule) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TimeOfBackup
+	}).(pulumi.StringPtrOutput)
+}
+
+// Configuration for creating an Autonomous Database from a point in time.
+type AutonomousDatabasePointInTimeRestoreConfiguration struct {
+	// The list of tablespace numbers to clone.
+	CloneTableSpaceList []int `pulumi:"cloneTableSpaceList"`
+	// The type of clone to create.
+	CloneType AutonomousDatabasePointInTimeRestoreConfigurationCloneType `pulumi:"cloneType"`
+	// The ID or ARN of the source Autonomous Database.
+	SourceAutonomousDatabaseId string `pulumi:"sourceAutonomousDatabaseId"`
+	// The point in time to which the Autonomous Database is restored.
+	Timestamp *string `pulumi:"timestamp"`
+	// Indicates whether to restore to the latest available backup timestamp.
+	UseLatestAvailableBackupTimestamp *bool `pulumi:"useLatestAvailableBackupTimestamp"`
+}
+
+// AutonomousDatabasePointInTimeRestoreConfigurationInput is an input type that accepts AutonomousDatabasePointInTimeRestoreConfigurationArgs and AutonomousDatabasePointInTimeRestoreConfigurationOutput values.
+// You can construct a concrete instance of `AutonomousDatabasePointInTimeRestoreConfigurationInput` via:
+//
+//	AutonomousDatabasePointInTimeRestoreConfigurationArgs{...}
+type AutonomousDatabasePointInTimeRestoreConfigurationInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabasePointInTimeRestoreConfigurationOutput() AutonomousDatabasePointInTimeRestoreConfigurationOutput
+	ToAutonomousDatabasePointInTimeRestoreConfigurationOutputWithContext(context.Context) AutonomousDatabasePointInTimeRestoreConfigurationOutput
+}
+
+// Configuration for creating an Autonomous Database from a point in time.
+type AutonomousDatabasePointInTimeRestoreConfigurationArgs struct {
+	// The list of tablespace numbers to clone.
+	CloneTableSpaceList pulumi.IntArrayInput `pulumi:"cloneTableSpaceList"`
+	// The type of clone to create.
+	CloneType AutonomousDatabasePointInTimeRestoreConfigurationCloneTypeInput `pulumi:"cloneType"`
+	// The ID or ARN of the source Autonomous Database.
+	SourceAutonomousDatabaseId pulumi.StringInput `pulumi:"sourceAutonomousDatabaseId"`
+	// The point in time to which the Autonomous Database is restored.
+	Timestamp pulumi.StringPtrInput `pulumi:"timestamp"`
+	// Indicates whether to restore to the latest available backup timestamp.
+	UseLatestAvailableBackupTimestamp pulumi.BoolPtrInput `pulumi:"useLatestAvailableBackupTimestamp"`
+}
+
+func (AutonomousDatabasePointInTimeRestoreConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabasePointInTimeRestoreConfiguration)(nil)).Elem()
+}
+
+func (i AutonomousDatabasePointInTimeRestoreConfigurationArgs) ToAutonomousDatabasePointInTimeRestoreConfigurationOutput() AutonomousDatabasePointInTimeRestoreConfigurationOutput {
+	return i.ToAutonomousDatabasePointInTimeRestoreConfigurationOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabasePointInTimeRestoreConfigurationArgs) ToAutonomousDatabasePointInTimeRestoreConfigurationOutputWithContext(ctx context.Context) AutonomousDatabasePointInTimeRestoreConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabasePointInTimeRestoreConfigurationOutput)
+}
+
+func (i AutonomousDatabasePointInTimeRestoreConfigurationArgs) ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutput() AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput {
+	return i.ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabasePointInTimeRestoreConfigurationArgs) ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabasePointInTimeRestoreConfigurationOutput).ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabasePointInTimeRestoreConfigurationPtrInput is an input type that accepts AutonomousDatabasePointInTimeRestoreConfigurationArgs, AutonomousDatabasePointInTimeRestoreConfigurationPtr and AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabasePointInTimeRestoreConfigurationPtrInput` via:
+//
+//	        AutonomousDatabasePointInTimeRestoreConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabasePointInTimeRestoreConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutput() AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput
+	ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutputWithContext(context.Context) AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput
+}
+
+type autonomousDatabasePointInTimeRestoreConfigurationPtrType AutonomousDatabasePointInTimeRestoreConfigurationArgs
+
+func AutonomousDatabasePointInTimeRestoreConfigurationPtr(v *AutonomousDatabasePointInTimeRestoreConfigurationArgs) AutonomousDatabasePointInTimeRestoreConfigurationPtrInput {
+	return (*autonomousDatabasePointInTimeRestoreConfigurationPtrType)(v)
+}
+
+func (*autonomousDatabasePointInTimeRestoreConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabasePointInTimeRestoreConfiguration)(nil)).Elem()
+}
+
+func (i *autonomousDatabasePointInTimeRestoreConfigurationPtrType) ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutput() AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput {
+	return i.ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabasePointInTimeRestoreConfigurationPtrType) ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput)
+}
+
+// Configuration for creating an Autonomous Database from a point in time.
+type AutonomousDatabasePointInTimeRestoreConfigurationOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabasePointInTimeRestoreConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabasePointInTimeRestoreConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabasePointInTimeRestoreConfigurationOutput) ToAutonomousDatabasePointInTimeRestoreConfigurationOutput() AutonomousDatabasePointInTimeRestoreConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabasePointInTimeRestoreConfigurationOutput) ToAutonomousDatabasePointInTimeRestoreConfigurationOutputWithContext(ctx context.Context) AutonomousDatabasePointInTimeRestoreConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabasePointInTimeRestoreConfigurationOutput) ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutput() AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput {
+	return o.ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabasePointInTimeRestoreConfigurationOutput) ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabasePointInTimeRestoreConfiguration) *AutonomousDatabasePointInTimeRestoreConfiguration {
+		return &v
+	}).(AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput)
+}
+
+// The list of tablespace numbers to clone.
+func (o AutonomousDatabasePointInTimeRestoreConfigurationOutput) CloneTableSpaceList() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v AutonomousDatabasePointInTimeRestoreConfiguration) []int { return v.CloneTableSpaceList }).(pulumi.IntArrayOutput)
+}
+
+// The type of clone to create.
+func (o AutonomousDatabasePointInTimeRestoreConfigurationOutput) CloneType() AutonomousDatabasePointInTimeRestoreConfigurationCloneTypeOutput {
+	return o.ApplyT(func(v AutonomousDatabasePointInTimeRestoreConfiguration) AutonomousDatabasePointInTimeRestoreConfigurationCloneType {
+		return v.CloneType
+	}).(AutonomousDatabasePointInTimeRestoreConfigurationCloneTypeOutput)
+}
+
+// The ID or ARN of the source Autonomous Database.
+func (o AutonomousDatabasePointInTimeRestoreConfigurationOutput) SourceAutonomousDatabaseId() pulumi.StringOutput {
+	return o.ApplyT(func(v AutonomousDatabasePointInTimeRestoreConfiguration) string { return v.SourceAutonomousDatabaseId }).(pulumi.StringOutput)
+}
+
+// The point in time to which the Autonomous Database is restored.
+func (o AutonomousDatabasePointInTimeRestoreConfigurationOutput) Timestamp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabasePointInTimeRestoreConfiguration) *string { return v.Timestamp }).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether to restore to the latest available backup timestamp.
+func (o AutonomousDatabasePointInTimeRestoreConfigurationOutput) UseLatestAvailableBackupTimestamp() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabasePointInTimeRestoreConfiguration) *bool {
+		return v.UseLatestAvailableBackupTimestamp
+	}).(pulumi.BoolPtrOutput)
+}
+
+type AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabasePointInTimeRestoreConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput) ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutput() AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput) ToAutonomousDatabasePointInTimeRestoreConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput) Elem() AutonomousDatabasePointInTimeRestoreConfigurationOutput {
+	return o.ApplyT(func(v *AutonomousDatabasePointInTimeRestoreConfiguration) AutonomousDatabasePointInTimeRestoreConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabasePointInTimeRestoreConfiguration
+		return ret
+	}).(AutonomousDatabasePointInTimeRestoreConfigurationOutput)
+}
+
+// The list of tablespace numbers to clone.
+func (o AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput) CloneTableSpaceList() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v *AutonomousDatabasePointInTimeRestoreConfiguration) []int {
+		if v == nil {
+			return nil
+		}
+		return v.CloneTableSpaceList
+	}).(pulumi.IntArrayOutput)
+}
+
+// The type of clone to create.
+func (o AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput) CloneType() AutonomousDatabasePointInTimeRestoreConfigurationCloneTypePtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabasePointInTimeRestoreConfiguration) *AutonomousDatabasePointInTimeRestoreConfigurationCloneType {
+		if v == nil {
+			return nil
+		}
+		return &v.CloneType
+	}).(AutonomousDatabasePointInTimeRestoreConfigurationCloneTypePtrOutput)
+}
+
+// The ID or ARN of the source Autonomous Database.
+func (o AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput) SourceAutonomousDatabaseId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabasePointInTimeRestoreConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SourceAutonomousDatabaseId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The point in time to which the Autonomous Database is restored.
+func (o AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput) Timestamp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabasePointInTimeRestoreConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Timestamp
+	}).(pulumi.StringPtrOutput)
+}
+
+// Indicates whether to restore to the latest available backup timestamp.
+func (o AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput) UseLatestAvailableBackupTimestamp() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabasePointInTimeRestoreConfiguration) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.UseLatestAvailableBackupTimestamp
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Summary information about the elastic resource pool.
+type AutonomousDatabaseResourcePoolSummary struct {
+	// Indicates whether the resource pool is disabled.
+	IsDisabled *bool `pulumi:"isDisabled"`
+	// The size of the resource pool.
+	PoolSize *int `pulumi:"poolSize"`
+}
+
+// AutonomousDatabaseResourcePoolSummaryInput is an input type that accepts AutonomousDatabaseResourcePoolSummaryArgs and AutonomousDatabaseResourcePoolSummaryOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseResourcePoolSummaryInput` via:
+//
+//	AutonomousDatabaseResourcePoolSummaryArgs{...}
+type AutonomousDatabaseResourcePoolSummaryInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseResourcePoolSummaryOutput() AutonomousDatabaseResourcePoolSummaryOutput
+	ToAutonomousDatabaseResourcePoolSummaryOutputWithContext(context.Context) AutonomousDatabaseResourcePoolSummaryOutput
+}
+
+// Summary information about the elastic resource pool.
+type AutonomousDatabaseResourcePoolSummaryArgs struct {
+	// Indicates whether the resource pool is disabled.
+	IsDisabled pulumi.BoolPtrInput `pulumi:"isDisabled"`
+	// The size of the resource pool.
+	PoolSize pulumi.IntPtrInput `pulumi:"poolSize"`
+}
+
+func (AutonomousDatabaseResourcePoolSummaryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseResourcePoolSummary)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseResourcePoolSummaryArgs) ToAutonomousDatabaseResourcePoolSummaryOutput() AutonomousDatabaseResourcePoolSummaryOutput {
+	return i.ToAutonomousDatabaseResourcePoolSummaryOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseResourcePoolSummaryArgs) ToAutonomousDatabaseResourcePoolSummaryOutputWithContext(ctx context.Context) AutonomousDatabaseResourcePoolSummaryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseResourcePoolSummaryOutput)
+}
+
+func (i AutonomousDatabaseResourcePoolSummaryArgs) ToAutonomousDatabaseResourcePoolSummaryPtrOutput() AutonomousDatabaseResourcePoolSummaryPtrOutput {
+	return i.ToAutonomousDatabaseResourcePoolSummaryPtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseResourcePoolSummaryArgs) ToAutonomousDatabaseResourcePoolSummaryPtrOutputWithContext(ctx context.Context) AutonomousDatabaseResourcePoolSummaryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseResourcePoolSummaryOutput).ToAutonomousDatabaseResourcePoolSummaryPtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabaseResourcePoolSummaryPtrInput is an input type that accepts AutonomousDatabaseResourcePoolSummaryArgs, AutonomousDatabaseResourcePoolSummaryPtr and AutonomousDatabaseResourcePoolSummaryPtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseResourcePoolSummaryPtrInput` via:
+//
+//	        AutonomousDatabaseResourcePoolSummaryArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabaseResourcePoolSummaryPtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseResourcePoolSummaryPtrOutput() AutonomousDatabaseResourcePoolSummaryPtrOutput
+	ToAutonomousDatabaseResourcePoolSummaryPtrOutputWithContext(context.Context) AutonomousDatabaseResourcePoolSummaryPtrOutput
+}
+
+type autonomousDatabaseResourcePoolSummaryPtrType AutonomousDatabaseResourcePoolSummaryArgs
+
+func AutonomousDatabaseResourcePoolSummaryPtr(v *AutonomousDatabaseResourcePoolSummaryArgs) AutonomousDatabaseResourcePoolSummaryPtrInput {
+	return (*autonomousDatabaseResourcePoolSummaryPtrType)(v)
+}
+
+func (*autonomousDatabaseResourcePoolSummaryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseResourcePoolSummary)(nil)).Elem()
+}
+
+func (i *autonomousDatabaseResourcePoolSummaryPtrType) ToAutonomousDatabaseResourcePoolSummaryPtrOutput() AutonomousDatabaseResourcePoolSummaryPtrOutput {
+	return i.ToAutonomousDatabaseResourcePoolSummaryPtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabaseResourcePoolSummaryPtrType) ToAutonomousDatabaseResourcePoolSummaryPtrOutputWithContext(ctx context.Context) AutonomousDatabaseResourcePoolSummaryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseResourcePoolSummaryPtrOutput)
+}
+
+// Summary information about the elastic resource pool.
+type AutonomousDatabaseResourcePoolSummaryOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseResourcePoolSummaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseResourcePoolSummary)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseResourcePoolSummaryOutput) ToAutonomousDatabaseResourcePoolSummaryOutput() AutonomousDatabaseResourcePoolSummaryOutput {
+	return o
+}
+
+func (o AutonomousDatabaseResourcePoolSummaryOutput) ToAutonomousDatabaseResourcePoolSummaryOutputWithContext(ctx context.Context) AutonomousDatabaseResourcePoolSummaryOutput {
+	return o
+}
+
+func (o AutonomousDatabaseResourcePoolSummaryOutput) ToAutonomousDatabaseResourcePoolSummaryPtrOutput() AutonomousDatabaseResourcePoolSummaryPtrOutput {
+	return o.ToAutonomousDatabaseResourcePoolSummaryPtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabaseResourcePoolSummaryOutput) ToAutonomousDatabaseResourcePoolSummaryPtrOutputWithContext(ctx context.Context) AutonomousDatabaseResourcePoolSummaryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabaseResourcePoolSummary) *AutonomousDatabaseResourcePoolSummary {
+		return &v
+	}).(AutonomousDatabaseResourcePoolSummaryPtrOutput)
+}
+
+// Indicates whether the resource pool is disabled.
+func (o AutonomousDatabaseResourcePoolSummaryOutput) IsDisabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseResourcePoolSummary) *bool { return v.IsDisabled }).(pulumi.BoolPtrOutput)
+}
+
+// The size of the resource pool.
+func (o AutonomousDatabaseResourcePoolSummaryOutput) PoolSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseResourcePoolSummary) *int { return v.PoolSize }).(pulumi.IntPtrOutput)
+}
+
+type AutonomousDatabaseResourcePoolSummaryPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseResourcePoolSummaryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseResourcePoolSummary)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseResourcePoolSummaryPtrOutput) ToAutonomousDatabaseResourcePoolSummaryPtrOutput() AutonomousDatabaseResourcePoolSummaryPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseResourcePoolSummaryPtrOutput) ToAutonomousDatabaseResourcePoolSummaryPtrOutputWithContext(ctx context.Context) AutonomousDatabaseResourcePoolSummaryPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseResourcePoolSummaryPtrOutput) Elem() AutonomousDatabaseResourcePoolSummaryOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseResourcePoolSummary) AutonomousDatabaseResourcePoolSummary {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseResourcePoolSummary
+		return ret
+	}).(AutonomousDatabaseResourcePoolSummaryOutput)
+}
+
+// Indicates whether the resource pool is disabled.
+func (o AutonomousDatabaseResourcePoolSummaryPtrOutput) IsDisabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseResourcePoolSummary) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsDisabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The size of the resource pool.
+func (o AutonomousDatabaseResourcePoolSummaryPtrOutput) PoolSize() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseResourcePoolSummary) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PoolSize
+	}).(pulumi.IntPtrOutput)
+}
+
+// Configuration for creating an Autonomous Database from a backup.
+type AutonomousDatabaseRestoreFromBackupConfiguration struct {
+	// The ID or ARN of the Autonomous Database backup to restore from.
+	AutonomousDatabaseBackupId string `pulumi:"autonomousDatabaseBackupId"`
+	// The list of tablespace numbers to clone.
+	CloneTableSpaceList []int `pulumi:"cloneTableSpaceList"`
+	// The type of clone to create.
+	CloneType AutonomousDatabaseRestoreFromBackupConfigurationCloneType `pulumi:"cloneType"`
+}
+
+// AutonomousDatabaseRestoreFromBackupConfigurationInput is an input type that accepts AutonomousDatabaseRestoreFromBackupConfigurationArgs and AutonomousDatabaseRestoreFromBackupConfigurationOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseRestoreFromBackupConfigurationInput` via:
+//
+//	AutonomousDatabaseRestoreFromBackupConfigurationArgs{...}
+type AutonomousDatabaseRestoreFromBackupConfigurationInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseRestoreFromBackupConfigurationOutput() AutonomousDatabaseRestoreFromBackupConfigurationOutput
+	ToAutonomousDatabaseRestoreFromBackupConfigurationOutputWithContext(context.Context) AutonomousDatabaseRestoreFromBackupConfigurationOutput
+}
+
+// Configuration for creating an Autonomous Database from a backup.
+type AutonomousDatabaseRestoreFromBackupConfigurationArgs struct {
+	// The ID or ARN of the Autonomous Database backup to restore from.
+	AutonomousDatabaseBackupId pulumi.StringInput `pulumi:"autonomousDatabaseBackupId"`
+	// The list of tablespace numbers to clone.
+	CloneTableSpaceList pulumi.IntArrayInput `pulumi:"cloneTableSpaceList"`
+	// The type of clone to create.
+	CloneType AutonomousDatabaseRestoreFromBackupConfigurationCloneTypeInput `pulumi:"cloneType"`
+}
+
+func (AutonomousDatabaseRestoreFromBackupConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseRestoreFromBackupConfiguration)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseRestoreFromBackupConfigurationArgs) ToAutonomousDatabaseRestoreFromBackupConfigurationOutput() AutonomousDatabaseRestoreFromBackupConfigurationOutput {
+	return i.ToAutonomousDatabaseRestoreFromBackupConfigurationOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseRestoreFromBackupConfigurationArgs) ToAutonomousDatabaseRestoreFromBackupConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseRestoreFromBackupConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseRestoreFromBackupConfigurationOutput)
+}
+
+func (i AutonomousDatabaseRestoreFromBackupConfigurationArgs) ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutput() AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseRestoreFromBackupConfigurationArgs) ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseRestoreFromBackupConfigurationOutput).ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabaseRestoreFromBackupConfigurationPtrInput is an input type that accepts AutonomousDatabaseRestoreFromBackupConfigurationArgs, AutonomousDatabaseRestoreFromBackupConfigurationPtr and AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseRestoreFromBackupConfigurationPtrInput` via:
+//
+//	        AutonomousDatabaseRestoreFromBackupConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabaseRestoreFromBackupConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutput() AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput
+	ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutputWithContext(context.Context) AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput
+}
+
+type autonomousDatabaseRestoreFromBackupConfigurationPtrType AutonomousDatabaseRestoreFromBackupConfigurationArgs
+
+func AutonomousDatabaseRestoreFromBackupConfigurationPtr(v *AutonomousDatabaseRestoreFromBackupConfigurationArgs) AutonomousDatabaseRestoreFromBackupConfigurationPtrInput {
+	return (*autonomousDatabaseRestoreFromBackupConfigurationPtrType)(v)
+}
+
+func (*autonomousDatabaseRestoreFromBackupConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseRestoreFromBackupConfiguration)(nil)).Elem()
+}
+
+func (i *autonomousDatabaseRestoreFromBackupConfigurationPtrType) ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutput() AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabaseRestoreFromBackupConfigurationPtrType) ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput)
+}
+
+// Configuration for creating an Autonomous Database from a backup.
+type AutonomousDatabaseRestoreFromBackupConfigurationOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseRestoreFromBackupConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseRestoreFromBackupConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseRestoreFromBackupConfigurationOutput) ToAutonomousDatabaseRestoreFromBackupConfigurationOutput() AutonomousDatabaseRestoreFromBackupConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseRestoreFromBackupConfigurationOutput) ToAutonomousDatabaseRestoreFromBackupConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseRestoreFromBackupConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseRestoreFromBackupConfigurationOutput) ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutput() AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput {
+	return o.ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabaseRestoreFromBackupConfigurationOutput) ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabaseRestoreFromBackupConfiguration) *AutonomousDatabaseRestoreFromBackupConfiguration {
+		return &v
+	}).(AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput)
+}
+
+// The ID or ARN of the Autonomous Database backup to restore from.
+func (o AutonomousDatabaseRestoreFromBackupConfigurationOutput) AutonomousDatabaseBackupId() pulumi.StringOutput {
+	return o.ApplyT(func(v AutonomousDatabaseRestoreFromBackupConfiguration) string { return v.AutonomousDatabaseBackupId }).(pulumi.StringOutput)
+}
+
+// The list of tablespace numbers to clone.
+func (o AutonomousDatabaseRestoreFromBackupConfigurationOutput) CloneTableSpaceList() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v AutonomousDatabaseRestoreFromBackupConfiguration) []int { return v.CloneTableSpaceList }).(pulumi.IntArrayOutput)
+}
+
+// The type of clone to create.
+func (o AutonomousDatabaseRestoreFromBackupConfigurationOutput) CloneType() AutonomousDatabaseRestoreFromBackupConfigurationCloneTypeOutput {
+	return o.ApplyT(func(v AutonomousDatabaseRestoreFromBackupConfiguration) AutonomousDatabaseRestoreFromBackupConfigurationCloneType {
+		return v.CloneType
+	}).(AutonomousDatabaseRestoreFromBackupConfigurationCloneTypeOutput)
+}
+
+type AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseRestoreFromBackupConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput) ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutput() AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput) ToAutonomousDatabaseRestoreFromBackupConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput) Elem() AutonomousDatabaseRestoreFromBackupConfigurationOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseRestoreFromBackupConfiguration) AutonomousDatabaseRestoreFromBackupConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseRestoreFromBackupConfiguration
+		return ret
+	}).(AutonomousDatabaseRestoreFromBackupConfigurationOutput)
+}
+
+// The ID or ARN of the Autonomous Database backup to restore from.
+func (o AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput) AutonomousDatabaseBackupId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseRestoreFromBackupConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AutonomousDatabaseBackupId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The list of tablespace numbers to clone.
+func (o AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput) CloneTableSpaceList() pulumi.IntArrayOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseRestoreFromBackupConfiguration) []int {
+		if v == nil {
+			return nil
+		}
+		return v.CloneTableSpaceList
+	}).(pulumi.IntArrayOutput)
+}
+
+// The type of clone to create.
+func (o AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput) CloneType() AutonomousDatabaseRestoreFromBackupConfigurationCloneTypePtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseRestoreFromBackupConfiguration) *AutonomousDatabaseRestoreFromBackupConfigurationCloneType {
+		if v == nil {
+			return nil
+		}
+		return &v.CloneType
+	}).(AutonomousDatabaseRestoreFromBackupConfigurationCloneTypePtrOutput)
+}
+
+// The scheduling details for a scheduled start or stop of the Autonomous Database.
+type AutonomousDatabaseScheduledOperationDetails struct {
+	// The day of the week for the scheduled operation.
+	DayOfWeek AutonomousDatabaseScheduledOperationDetailsDayOfWeek `pulumi:"dayOfWeek"`
+	// The scheduled start time, in hh:mm format.
+	ScheduledStartTime *string `pulumi:"scheduledStartTime"`
+	// The scheduled stop time, in hh:mm format.
+	ScheduledStopTime *string `pulumi:"scheduledStopTime"`
+}
+
+// AutonomousDatabaseScheduledOperationDetailsInput is an input type that accepts AutonomousDatabaseScheduledOperationDetailsArgs and AutonomousDatabaseScheduledOperationDetailsOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseScheduledOperationDetailsInput` via:
+//
+//	AutonomousDatabaseScheduledOperationDetailsArgs{...}
+type AutonomousDatabaseScheduledOperationDetailsInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseScheduledOperationDetailsOutput() AutonomousDatabaseScheduledOperationDetailsOutput
+	ToAutonomousDatabaseScheduledOperationDetailsOutputWithContext(context.Context) AutonomousDatabaseScheduledOperationDetailsOutput
+}
+
+// The scheduling details for a scheduled start or stop of the Autonomous Database.
+type AutonomousDatabaseScheduledOperationDetailsArgs struct {
+	// The day of the week for the scheduled operation.
+	DayOfWeek AutonomousDatabaseScheduledOperationDetailsDayOfWeekInput `pulumi:"dayOfWeek"`
+	// The scheduled start time, in hh:mm format.
+	ScheduledStartTime pulumi.StringPtrInput `pulumi:"scheduledStartTime"`
+	// The scheduled stop time, in hh:mm format.
+	ScheduledStopTime pulumi.StringPtrInput `pulumi:"scheduledStopTime"`
+}
+
+func (AutonomousDatabaseScheduledOperationDetailsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseScheduledOperationDetails)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseScheduledOperationDetailsArgs) ToAutonomousDatabaseScheduledOperationDetailsOutput() AutonomousDatabaseScheduledOperationDetailsOutput {
+	return i.ToAutonomousDatabaseScheduledOperationDetailsOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseScheduledOperationDetailsArgs) ToAutonomousDatabaseScheduledOperationDetailsOutputWithContext(ctx context.Context) AutonomousDatabaseScheduledOperationDetailsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseScheduledOperationDetailsOutput)
+}
+
+// AutonomousDatabaseScheduledOperationDetailsArrayInput is an input type that accepts AutonomousDatabaseScheduledOperationDetailsArray and AutonomousDatabaseScheduledOperationDetailsArrayOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseScheduledOperationDetailsArrayInput` via:
+//
+//	AutonomousDatabaseScheduledOperationDetailsArray{ AutonomousDatabaseScheduledOperationDetailsArgs{...} }
+type AutonomousDatabaseScheduledOperationDetailsArrayInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseScheduledOperationDetailsArrayOutput() AutonomousDatabaseScheduledOperationDetailsArrayOutput
+	ToAutonomousDatabaseScheduledOperationDetailsArrayOutputWithContext(context.Context) AutonomousDatabaseScheduledOperationDetailsArrayOutput
+}
+
+type AutonomousDatabaseScheduledOperationDetailsArray []AutonomousDatabaseScheduledOperationDetailsInput
+
+func (AutonomousDatabaseScheduledOperationDetailsArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AutonomousDatabaseScheduledOperationDetails)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseScheduledOperationDetailsArray) ToAutonomousDatabaseScheduledOperationDetailsArrayOutput() AutonomousDatabaseScheduledOperationDetailsArrayOutput {
+	return i.ToAutonomousDatabaseScheduledOperationDetailsArrayOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseScheduledOperationDetailsArray) ToAutonomousDatabaseScheduledOperationDetailsArrayOutputWithContext(ctx context.Context) AutonomousDatabaseScheduledOperationDetailsArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseScheduledOperationDetailsArrayOutput)
+}
+
+// The scheduling details for a scheduled start or stop of the Autonomous Database.
+type AutonomousDatabaseScheduledOperationDetailsOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseScheduledOperationDetailsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseScheduledOperationDetails)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseScheduledOperationDetailsOutput) ToAutonomousDatabaseScheduledOperationDetailsOutput() AutonomousDatabaseScheduledOperationDetailsOutput {
+	return o
+}
+
+func (o AutonomousDatabaseScheduledOperationDetailsOutput) ToAutonomousDatabaseScheduledOperationDetailsOutputWithContext(ctx context.Context) AutonomousDatabaseScheduledOperationDetailsOutput {
+	return o
+}
+
+// The day of the week for the scheduled operation.
+func (o AutonomousDatabaseScheduledOperationDetailsOutput) DayOfWeek() AutonomousDatabaseScheduledOperationDetailsDayOfWeekOutput {
+	return o.ApplyT(func(v AutonomousDatabaseScheduledOperationDetails) AutonomousDatabaseScheduledOperationDetailsDayOfWeek {
+		return v.DayOfWeek
+	}).(AutonomousDatabaseScheduledOperationDetailsDayOfWeekOutput)
+}
+
+// The scheduled start time, in hh:mm format.
+func (o AutonomousDatabaseScheduledOperationDetailsOutput) ScheduledStartTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseScheduledOperationDetails) *string { return v.ScheduledStartTime }).(pulumi.StringPtrOutput)
+}
+
+// The scheduled stop time, in hh:mm format.
+func (o AutonomousDatabaseScheduledOperationDetailsOutput) ScheduledStopTime() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseScheduledOperationDetails) *string { return v.ScheduledStopTime }).(pulumi.StringPtrOutput)
+}
+
+type AutonomousDatabaseScheduledOperationDetailsArrayOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseScheduledOperationDetailsArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AutonomousDatabaseScheduledOperationDetails)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseScheduledOperationDetailsArrayOutput) ToAutonomousDatabaseScheduledOperationDetailsArrayOutput() AutonomousDatabaseScheduledOperationDetailsArrayOutput {
+	return o
+}
+
+func (o AutonomousDatabaseScheduledOperationDetailsArrayOutput) ToAutonomousDatabaseScheduledOperationDetailsArrayOutputWithContext(ctx context.Context) AutonomousDatabaseScheduledOperationDetailsArrayOutput {
+	return o
+}
+
+func (o AutonomousDatabaseScheduledOperationDetailsArrayOutput) Index(i pulumi.IntInput) AutonomousDatabaseScheduledOperationDetailsOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AutonomousDatabaseScheduledOperationDetails {
+		return vs[0].([]AutonomousDatabaseScheduledOperationDetails)[vs[1].(int)]
+	}).(AutonomousDatabaseScheduledOperationDetailsOutput)
+}
+
+// The source configuration used to create the Autonomous Database from an existing database, a backup, or a cross-Region peer. Specify exactly one member, matching the Source property.
+type AutonomousDatabaseSourceConfiguration struct {
+	// Configuration for creating a refreshable clone.
+	CloneToRefreshable *AutonomousDatabaseCloneToRefreshableConfiguration `pulumi:"cloneToRefreshable"`
+	// Configuration for creating a cross-Region Autonomous Data Guard standby.
+	CrossRegionDataGuard *AutonomousDatabaseCrossRegionDataGuardConfiguration `pulumi:"crossRegionDataGuard"`
+	// Configuration for creating a cross-Region disaster recovery peer.
+	CrossRegionDisasterRecovery *AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration `pulumi:"crossRegionDisasterRecovery"`
+	// Configuration for cloning an existing Autonomous Database.
+	DatabaseClone *AutonomousDatabaseDatabaseCloneConfiguration `pulumi:"databaseClone"`
+	// Configuration for creating an Autonomous Database from a point in time.
+	PointInTimeRestore *AutonomousDatabasePointInTimeRestoreConfiguration `pulumi:"pointInTimeRestore"`
+	// Configuration for creating an Autonomous Database from a backup.
+	RestoreFromBackup *AutonomousDatabaseRestoreFromBackupConfiguration `pulumi:"restoreFromBackup"`
+}
+
+// AutonomousDatabaseSourceConfigurationInput is an input type that accepts AutonomousDatabaseSourceConfigurationArgs and AutonomousDatabaseSourceConfigurationOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseSourceConfigurationInput` via:
+//
+//	AutonomousDatabaseSourceConfigurationArgs{...}
+type AutonomousDatabaseSourceConfigurationInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseSourceConfigurationOutput() AutonomousDatabaseSourceConfigurationOutput
+	ToAutonomousDatabaseSourceConfigurationOutputWithContext(context.Context) AutonomousDatabaseSourceConfigurationOutput
+}
+
+// The source configuration used to create the Autonomous Database from an existing database, a backup, or a cross-Region peer. Specify exactly one member, matching the Source property.
+type AutonomousDatabaseSourceConfigurationArgs struct {
+	// Configuration for creating a refreshable clone.
+	CloneToRefreshable AutonomousDatabaseCloneToRefreshableConfigurationPtrInput `pulumi:"cloneToRefreshable"`
+	// Configuration for creating a cross-Region Autonomous Data Guard standby.
+	CrossRegionDataGuard AutonomousDatabaseCrossRegionDataGuardConfigurationPtrInput `pulumi:"crossRegionDataGuard"`
+	// Configuration for creating a cross-Region disaster recovery peer.
+	CrossRegionDisasterRecovery AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrInput `pulumi:"crossRegionDisasterRecovery"`
+	// Configuration for cloning an existing Autonomous Database.
+	DatabaseClone AutonomousDatabaseDatabaseCloneConfigurationPtrInput `pulumi:"databaseClone"`
+	// Configuration for creating an Autonomous Database from a point in time.
+	PointInTimeRestore AutonomousDatabasePointInTimeRestoreConfigurationPtrInput `pulumi:"pointInTimeRestore"`
+	// Configuration for creating an Autonomous Database from a backup.
+	RestoreFromBackup AutonomousDatabaseRestoreFromBackupConfigurationPtrInput `pulumi:"restoreFromBackup"`
+}
+
+func (AutonomousDatabaseSourceConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseSourceConfiguration)(nil)).Elem()
+}
+
+func (i AutonomousDatabaseSourceConfigurationArgs) ToAutonomousDatabaseSourceConfigurationOutput() AutonomousDatabaseSourceConfigurationOutput {
+	return i.ToAutonomousDatabaseSourceConfigurationOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseSourceConfigurationArgs) ToAutonomousDatabaseSourceConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseSourceConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseSourceConfigurationOutput)
+}
+
+func (i AutonomousDatabaseSourceConfigurationArgs) ToAutonomousDatabaseSourceConfigurationPtrOutput() AutonomousDatabaseSourceConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseSourceConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i AutonomousDatabaseSourceConfigurationArgs) ToAutonomousDatabaseSourceConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseSourceConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseSourceConfigurationOutput).ToAutonomousDatabaseSourceConfigurationPtrOutputWithContext(ctx)
+}
+
+// AutonomousDatabaseSourceConfigurationPtrInput is an input type that accepts AutonomousDatabaseSourceConfigurationArgs, AutonomousDatabaseSourceConfigurationPtr and AutonomousDatabaseSourceConfigurationPtrOutput values.
+// You can construct a concrete instance of `AutonomousDatabaseSourceConfigurationPtrInput` via:
+//
+//	        AutonomousDatabaseSourceConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AutonomousDatabaseSourceConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToAutonomousDatabaseSourceConfigurationPtrOutput() AutonomousDatabaseSourceConfigurationPtrOutput
+	ToAutonomousDatabaseSourceConfigurationPtrOutputWithContext(context.Context) AutonomousDatabaseSourceConfigurationPtrOutput
+}
+
+type autonomousDatabaseSourceConfigurationPtrType AutonomousDatabaseSourceConfigurationArgs
+
+func AutonomousDatabaseSourceConfigurationPtr(v *AutonomousDatabaseSourceConfigurationArgs) AutonomousDatabaseSourceConfigurationPtrInput {
+	return (*autonomousDatabaseSourceConfigurationPtrType)(v)
+}
+
+func (*autonomousDatabaseSourceConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseSourceConfiguration)(nil)).Elem()
+}
+
+func (i *autonomousDatabaseSourceConfigurationPtrType) ToAutonomousDatabaseSourceConfigurationPtrOutput() AutonomousDatabaseSourceConfigurationPtrOutput {
+	return i.ToAutonomousDatabaseSourceConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *autonomousDatabaseSourceConfigurationPtrType) ToAutonomousDatabaseSourceConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseSourceConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AutonomousDatabaseSourceConfigurationPtrOutput)
+}
+
+// The source configuration used to create the Autonomous Database from an existing database, a backup, or a cross-Region peer. Specify exactly one member, matching the Source property.
+type AutonomousDatabaseSourceConfigurationOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseSourceConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AutonomousDatabaseSourceConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseSourceConfigurationOutput) ToAutonomousDatabaseSourceConfigurationOutput() AutonomousDatabaseSourceConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseSourceConfigurationOutput) ToAutonomousDatabaseSourceConfigurationOutputWithContext(ctx context.Context) AutonomousDatabaseSourceConfigurationOutput {
+	return o
+}
+
+func (o AutonomousDatabaseSourceConfigurationOutput) ToAutonomousDatabaseSourceConfigurationPtrOutput() AutonomousDatabaseSourceConfigurationPtrOutput {
+	return o.ToAutonomousDatabaseSourceConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o AutonomousDatabaseSourceConfigurationOutput) ToAutonomousDatabaseSourceConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseSourceConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AutonomousDatabaseSourceConfiguration) *AutonomousDatabaseSourceConfiguration {
+		return &v
+	}).(AutonomousDatabaseSourceConfigurationPtrOutput)
+}
+
+// Configuration for creating a refreshable clone.
+func (o AutonomousDatabaseSourceConfigurationOutput) CloneToRefreshable() AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseSourceConfiguration) *AutonomousDatabaseCloneToRefreshableConfiguration {
+		return v.CloneToRefreshable
+	}).(AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput)
+}
+
+// Configuration for creating a cross-Region Autonomous Data Guard standby.
+func (o AutonomousDatabaseSourceConfigurationOutput) CrossRegionDataGuard() AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseSourceConfiguration) *AutonomousDatabaseCrossRegionDataGuardConfiguration {
+		return v.CrossRegionDataGuard
+	}).(AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput)
+}
+
+// Configuration for creating a cross-Region disaster recovery peer.
+func (o AutonomousDatabaseSourceConfigurationOutput) CrossRegionDisasterRecovery() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseSourceConfiguration) *AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration {
+		return v.CrossRegionDisasterRecovery
+	}).(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput)
+}
+
+// Configuration for cloning an existing Autonomous Database.
+func (o AutonomousDatabaseSourceConfigurationOutput) DatabaseClone() AutonomousDatabaseDatabaseCloneConfigurationPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseSourceConfiguration) *AutonomousDatabaseDatabaseCloneConfiguration {
+		return v.DatabaseClone
+	}).(AutonomousDatabaseDatabaseCloneConfigurationPtrOutput)
+}
+
+// Configuration for creating an Autonomous Database from a point in time.
+func (o AutonomousDatabaseSourceConfigurationOutput) PointInTimeRestore() AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseSourceConfiguration) *AutonomousDatabasePointInTimeRestoreConfiguration {
+		return v.PointInTimeRestore
+	}).(AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput)
+}
+
+// Configuration for creating an Autonomous Database from a backup.
+func (o AutonomousDatabaseSourceConfigurationOutput) RestoreFromBackup() AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput {
+	return o.ApplyT(func(v AutonomousDatabaseSourceConfiguration) *AutonomousDatabaseRestoreFromBackupConfiguration {
+		return v.RestoreFromBackup
+	}).(AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput)
+}
+
+type AutonomousDatabaseSourceConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (AutonomousDatabaseSourceConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AutonomousDatabaseSourceConfiguration)(nil)).Elem()
+}
+
+func (o AutonomousDatabaseSourceConfigurationPtrOutput) ToAutonomousDatabaseSourceConfigurationPtrOutput() AutonomousDatabaseSourceConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseSourceConfigurationPtrOutput) ToAutonomousDatabaseSourceConfigurationPtrOutputWithContext(ctx context.Context) AutonomousDatabaseSourceConfigurationPtrOutput {
+	return o
+}
+
+func (o AutonomousDatabaseSourceConfigurationPtrOutput) Elem() AutonomousDatabaseSourceConfigurationOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseSourceConfiguration) AutonomousDatabaseSourceConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret AutonomousDatabaseSourceConfiguration
+		return ret
+	}).(AutonomousDatabaseSourceConfigurationOutput)
+}
+
+// Configuration for creating a refreshable clone.
+func (o AutonomousDatabaseSourceConfigurationPtrOutput) CloneToRefreshable() AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseSourceConfiguration) *AutonomousDatabaseCloneToRefreshableConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.CloneToRefreshable
+	}).(AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput)
+}
+
+// Configuration for creating a cross-Region Autonomous Data Guard standby.
+func (o AutonomousDatabaseSourceConfigurationPtrOutput) CrossRegionDataGuard() AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseSourceConfiguration) *AutonomousDatabaseCrossRegionDataGuardConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.CrossRegionDataGuard
+	}).(AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput)
+}
+
+// Configuration for creating a cross-Region disaster recovery peer.
+func (o AutonomousDatabaseSourceConfigurationPtrOutput) CrossRegionDisasterRecovery() AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseSourceConfiguration) *AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.CrossRegionDisasterRecovery
+	}).(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput)
+}
+
+// Configuration for cloning an existing Autonomous Database.
+func (o AutonomousDatabaseSourceConfigurationPtrOutput) DatabaseClone() AutonomousDatabaseDatabaseCloneConfigurationPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseSourceConfiguration) *AutonomousDatabaseDatabaseCloneConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.DatabaseClone
+	}).(AutonomousDatabaseDatabaseCloneConfigurationPtrOutput)
+}
+
+// Configuration for creating an Autonomous Database from a point in time.
+func (o AutonomousDatabaseSourceConfigurationPtrOutput) PointInTimeRestore() AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseSourceConfiguration) *AutonomousDatabasePointInTimeRestoreConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.PointInTimeRestore
+	}).(AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput)
+}
+
+// Configuration for creating an Autonomous Database from a backup.
+func (o AutonomousDatabaseSourceConfigurationPtrOutput) RestoreFromBackup() AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput {
+	return o.ApplyT(func(v *AutonomousDatabaseSourceConfiguration) *AutonomousDatabaseRestoreFromBackupConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.RestoreFromBackup
+	}).(AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput)
+}
+
+// A key-value pair to associate with a resource.
+type AutonomousDatabaseTag struct {
+	// The key of the tag.
+	Key string `pulumi:"key"`
+	// The value of the tag.
+	Value string `pulumi:"value"`
+}
+
 // An AWS Identity and Access Management (IAM) service role associated with the Autonomous VM cluster.
 type CloudAutonomousVmClusterIamRole struct {
 	// The AWS integration configuration settings for the AWS Identity and Access Management (IAM) service role.
@@ -2289,6 +5430,36 @@ type OdbPeeringConnectionTag struct {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseAdminPasswordSourceConfigurationInput)(nil)).Elem(), AutonomousDatabaseAdminPasswordSourceConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseAdminPasswordSourceConfigurationPtrInput)(nil)).Elem(), AutonomousDatabaseAdminPasswordSourceConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseAwsEncryptionKeyConfigurationInput)(nil)).Elem(), AutonomousDatabaseAwsEncryptionKeyConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseAwsEncryptionKeyConfigurationPtrInput)(nil)).Elem(), AutonomousDatabaseAwsEncryptionKeyConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseCloneToRefreshableConfigurationInput)(nil)).Elem(), AutonomousDatabaseCloneToRefreshableConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseCloneToRefreshableConfigurationPtrInput)(nil)).Elem(), AutonomousDatabaseCloneToRefreshableConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseCrossRegionDataGuardConfigurationInput)(nil)).Elem(), AutonomousDatabaseCrossRegionDataGuardConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseCrossRegionDataGuardConfigurationPtrInput)(nil)).Elem(), AutonomousDatabaseCrossRegionDataGuardConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationInput)(nil)).Elem(), AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrInput)(nil)).Elem(), AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseCustomerContactInput)(nil)).Elem(), AutonomousDatabaseCustomerContactArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseCustomerContactArrayInput)(nil)).Elem(), AutonomousDatabaseCustomerContactArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseDatabaseCloneConfigurationInput)(nil)).Elem(), AutonomousDatabaseDatabaseCloneConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseDatabaseCloneConfigurationPtrInput)(nil)).Elem(), AutonomousDatabaseDatabaseCloneConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseDatabaseToolInput)(nil)).Elem(), AutonomousDatabaseDatabaseToolArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseDatabaseToolArrayInput)(nil)).Elem(), AutonomousDatabaseDatabaseToolArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseEncryptionKeyConfigurationInput)(nil)).Elem(), AutonomousDatabaseEncryptionKeyConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseEncryptionKeyConfigurationPtrInput)(nil)).Elem(), AutonomousDatabaseEncryptionKeyConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseLongTermBackupScheduleInput)(nil)).Elem(), AutonomousDatabaseLongTermBackupScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseLongTermBackupSchedulePtrInput)(nil)).Elem(), AutonomousDatabaseLongTermBackupScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabasePointInTimeRestoreConfigurationInput)(nil)).Elem(), AutonomousDatabasePointInTimeRestoreConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabasePointInTimeRestoreConfigurationPtrInput)(nil)).Elem(), AutonomousDatabasePointInTimeRestoreConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseResourcePoolSummaryInput)(nil)).Elem(), AutonomousDatabaseResourcePoolSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseResourcePoolSummaryPtrInput)(nil)).Elem(), AutonomousDatabaseResourcePoolSummaryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseRestoreFromBackupConfigurationInput)(nil)).Elem(), AutonomousDatabaseRestoreFromBackupConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseRestoreFromBackupConfigurationPtrInput)(nil)).Elem(), AutonomousDatabaseRestoreFromBackupConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseScheduledOperationDetailsInput)(nil)).Elem(), AutonomousDatabaseScheduledOperationDetailsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseScheduledOperationDetailsArrayInput)(nil)).Elem(), AutonomousDatabaseScheduledOperationDetailsArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseSourceConfigurationInput)(nil)).Elem(), AutonomousDatabaseSourceConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AutonomousDatabaseSourceConfigurationPtrInput)(nil)).Elem(), AutonomousDatabaseSourceConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CloudAutonomousVmClusterIamRoleInput)(nil)).Elem(), CloudAutonomousVmClusterIamRoleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CloudAutonomousVmClusterIamRoleArrayInput)(nil)).Elem(), CloudAutonomousVmClusterIamRoleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CloudAutonomousVmClusterMaintenanceWindowInput)(nil)).Elem(), CloudAutonomousVmClusterMaintenanceWindowArgs{})
@@ -2305,6 +5476,46 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CloudVmClusterIamRoleArrayInput)(nil)).Elem(), CloudVmClusterIamRoleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CloudVmClusterTagInput)(nil)).Elem(), CloudVmClusterTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CloudVmClusterTagArrayInput)(nil)).Elem(), CloudVmClusterTagArray{})
+	pulumi.RegisterOutputType(AutonomousDatabaseAdminPasswordSourceConfigurationOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseAdminPasswordSourceConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseApexOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseApexPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseAwsEncryptionKeyConfigurationOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseAwsEncryptionKeyConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseCloneToRefreshableConfigurationOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseCloneToRefreshableConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseConnectionStringsOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseConnectionStringsPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseConnectionUrlsOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseConnectionUrlsPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseCrossRegionDataGuardConfigurationOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseCrossRegionDataGuardConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseCustomerContactOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseCustomerContactArrayOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseDatabaseCloneConfigurationOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseDatabaseCloneConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseDatabaseStandbySummaryOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseDatabaseStandbySummaryPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseDatabaseToolOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseDatabaseToolArrayOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseDisasterRecoveryConfigurationOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseDisasterRecoveryConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseEncryptionKeyConfigurationOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseEncryptionKeyConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseLongTermBackupScheduleOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseLongTermBackupSchedulePtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabasePointInTimeRestoreConfigurationOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabasePointInTimeRestoreConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseResourcePoolSummaryOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseResourcePoolSummaryPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseRestoreFromBackupConfigurationOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseRestoreFromBackupConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseScheduledOperationDetailsOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseScheduledOperationDetailsArrayOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseSourceConfigurationOutput{})
+	pulumi.RegisterOutputType(AutonomousDatabaseSourceConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(CloudAutonomousVmClusterIamRoleOutput{})
 	pulumi.RegisterOutputType(CloudAutonomousVmClusterIamRoleArrayOutput{})
 	pulumi.RegisterOutputType(CloudAutonomousVmClusterMaintenanceWindowOutput{})

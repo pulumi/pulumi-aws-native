@@ -18,9 +18,6 @@ namespace Pulumi.AwsNative.Connect.Inputs
         [Input("exclusion")]
         public Input<Inputs.RuleInAppNotificationRecipientTypeArgs>? Exclusion { get; set; }
 
-        /// <summary>
-        /// The priority of the notification.
-        /// </summary>
         [Input("priority")]
         public Input<Pulumi.AwsNative.Connect.RuleSendInAppNotificationActionPriority>? Priority { get; set; }
 

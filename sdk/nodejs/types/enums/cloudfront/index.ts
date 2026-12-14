@@ -90,9 +90,6 @@ export const DistributionTenantDomainMappingServeOn = {
     AnycastIpListOnly: "anycast-ip-list-only",
 } as const;
 
-/**
- * Set to `anycast-ip-list-only` to serve the domain only on the Anycast IP list of the tenant's connection group. To serve a domain normally, on all CloudFront IP addresses, omit it from `DomainMappings`.
- */
 export type DistributionTenantDomainMappingServeOn = (typeof DistributionTenantDomainMappingServeOn)[keyof typeof DistributionTenantDomainMappingServeOn];
 
 export const DistributionTenantDomainResultStatus = {

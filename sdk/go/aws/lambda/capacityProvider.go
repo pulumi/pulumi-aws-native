@@ -13,7 +13,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Creates a capacity provider that manages compute resources for Lambda functions
+// Creates a capacity provider that manages compute resources for Lambda Event Functions
 type CapacityProvider struct {
 	pulumi.CustomResourceState
 

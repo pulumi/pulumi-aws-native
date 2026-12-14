@@ -10,11 +10,14 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.CloudWatch.Outputs
 {
 
+    /// <summary>
+    /// Settings that change the content of the notifications and events that the alarm sends when its state changes.
+    /// </summary>
     [OutputType]
     public sealed class AlarmActionConfiguration
     {
         /// <summary>
-        /// Whether the alarm's tags are included in its action notifications and state-change events.
+        /// Settings for including the alarm's tags in its action notifications and state-change events.
         /// </summary>
         public readonly Outputs.AlarmTagsPropagation? AlarmTagsPropagation;
 

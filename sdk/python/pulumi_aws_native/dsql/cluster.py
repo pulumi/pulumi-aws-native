@@ -29,6 +29,8 @@ class ClusterArgs:
                  metric_groups: pulumi.Input[Optional[Sequence[pulumi.Input['ClusterMetricGroupArgs']]]] = None,
                  multi_region_properties: pulumi.Input[Optional['MultiRegionPropertiesPropertiesArgs']] = None,
                  policy_document: pulumi.Input[Optional[_builtins.str]] = None,
+                 recovery_period_in_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 source: pulumi.Input[Optional['SourcePropertiesArgs']] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None):
         """
         The set of arguments for constructing a Cluster resource.
@@ -38,6 +40,8 @@ class ClusterArgs:
         :param pulumi.Input[Sequence[pulumi.Input['ClusterMetricGroupArgs']]] metric_groups: The Advanced monitoring metric groups to enable on the cluster. Omit to enable none.
         :param pulumi.Input['MultiRegionPropertiesPropertiesArgs'] multi_region_properties: The Multi-region properties associated to this cluster.
         :param pulumi.Input[_builtins.str] policy_document: The IAM policy applied to the cluster resource.
+        :param pulumi.Input[_builtins.int] recovery_period_in_days: The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+        :param pulumi.Input['SourcePropertiesArgs'] source: Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: A map of key and value pairs this cluster is tagged with.
         """
         if deletion_protection_enabled is not None:
@@ -50,6 +54,10 @@ class ClusterArgs:
             pulumi.set(__self__, "multi_region_properties", multi_region_properties)
         if policy_document is not None:
             pulumi.set(__self__, "policy_document", policy_document)
+        if recovery_period_in_days is not None:
+            pulumi.set(__self__, "recovery_period_in_days", recovery_period_in_days)
+        if source is not None:
+            pulumi.set(__self__, "source", source)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -114,6 +122,30 @@ class ClusterArgs:
         pulumi.set(self, "policy_document", value)
 
     @_builtins.property
+    @pulumi.getter(name="recoveryPeriodInDays")
+    def recovery_period_in_days(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+        """
+        return pulumi.get(self, "recovery_period_in_days")
+
+    @recovery_period_in_days.setter
+    def recovery_period_in_days(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "recovery_period_in_days", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Input[Optional['SourcePropertiesArgs']]:
+        """
+        Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+        """
+        return pulumi.get(self, "source")
+
+    @source.setter
+    def source(self, value: pulumi.Input[Optional['SourcePropertiesArgs']]):
+        pulumi.set(self, "source", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]:
         """
@@ -137,6 +169,8 @@ class Cluster(pulumi.CustomResource):
                  metric_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ClusterMetricGroupArgs', 'ClusterMetricGroupArgsDict', 'outputs.ClusterMetricGroup']]]]] = None,
                  multi_region_properties: pulumi.Input[Optional[Union['MultiRegionPropertiesPropertiesArgs', 'MultiRegionPropertiesPropertiesArgsDict', 'outputs.MultiRegionPropertiesProperties']]] = None,
                  policy_document: pulumi.Input[Optional[_builtins.str]] = None,
+                 recovery_period_in_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 source: pulumi.Input[Optional[Union['SourcePropertiesArgs', 'SourcePropertiesArgsDict', 'outputs.SourceProperties']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         """
@@ -149,6 +183,8 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterMetricGroupArgs', 'ClusterMetricGroupArgsDict', 'outputs.ClusterMetricGroup']]]] metric_groups: The Advanced monitoring metric groups to enable on the cluster. Omit to enable none.
         :param pulumi.Input[Union['MultiRegionPropertiesPropertiesArgs', 'MultiRegionPropertiesPropertiesArgsDict', 'outputs.MultiRegionPropertiesProperties']] multi_region_properties: The Multi-region properties associated to this cluster.
         :param pulumi.Input[_builtins.str] policy_document: The IAM policy applied to the cluster resource.
+        :param pulumi.Input[_builtins.int] recovery_period_in_days: The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+        :param pulumi.Input[Union['SourcePropertiesArgs', 'SourcePropertiesArgsDict', 'outputs.SourceProperties']] source: Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: A map of key and value pairs this cluster is tagged with.
         """
         ...
@@ -180,6 +216,8 @@ class Cluster(pulumi.CustomResource):
                  metric_groups: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ClusterMetricGroupArgs', 'ClusterMetricGroupArgsDict', 'outputs.ClusterMetricGroup']]]]] = None,
                  multi_region_properties: pulumi.Input[Optional[Union['MultiRegionPropertiesPropertiesArgs', 'MultiRegionPropertiesPropertiesArgsDict', 'outputs.MultiRegionPropertiesProperties']]] = None,
                  policy_document: pulumi.Input[Optional[_builtins.str]] = None,
+                 recovery_period_in_days: pulumi.Input[Optional[_builtins.int]] = None,
+                 source: pulumi.Input[Optional[Union['SourcePropertiesArgs', 'SourcePropertiesArgsDict', 'outputs.SourceProperties']]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -195,6 +233,8 @@ class Cluster(pulumi.CustomResource):
             __props__.__dict__["metric_groups"] = metric_groups
             __props__.__dict__["multi_region_properties"] = multi_region_properties
             __props__.__dict__["policy_document"] = policy_document
+            __props__.__dict__["recovery_period_in_days"] = recovery_period_in_days
+            __props__.__dict__["source"] = source
             __props__.__dict__["tags"] = tags
             __props__.__dict__["creation_time"] = None
             __props__.__dict__["encryption_details"] = None
@@ -205,6 +245,8 @@ class Cluster(pulumi.CustomResource):
             __props__.__dict__["status"] = None
             __props__.__dict__["vpc_endpoint"] = None
             __props__.__dict__["vpc_endpoint_service_name"] = None
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["source"])
+        opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(Cluster, __self__).__init__(
             'aws-native:dsql:Cluster',
             resource_name,
@@ -237,7 +279,9 @@ class Cluster(pulumi.CustomResource):
         __props__.__dict__["multi_region_properties"] = None
         __props__.__dict__["policy_document"] = None
         __props__.__dict__["policy_version"] = None
+        __props__.__dict__["recovery_period_in_days"] = None
         __props__.__dict__["resource_arn"] = None
+        __props__.__dict__["source"] = None
         __props__.__dict__["status"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["vpc_endpoint"] = None
@@ -331,12 +375,28 @@ class Cluster(pulumi.CustomResource):
         return pulumi.get(self, "policy_version")
 
     @_builtins.property
+    @pulumi.getter(name="recoveryPeriodInDays")
+    def recovery_period_in_days(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+        """
+        return pulumi.get(self, "recovery_period_in_days")
+
+    @_builtins.property
     @pulumi.getter(name="resourceArn")
     def resource_arn(self) -> pulumi.Output[_builtins.str]:
         """
         The Amazon Resource Name (ARN) for the cluster.
         """
         return pulumi.get(self, "resource_arn")
+
+    @_builtins.property
+    @pulumi.getter
+    def source(self) -> pulumi.Output[Optional['outputs.SourceProperties']]:
+        """
+        Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+        """
+        return pulumi.get(self, "source")
 
     @_builtins.property
     @pulumi.getter

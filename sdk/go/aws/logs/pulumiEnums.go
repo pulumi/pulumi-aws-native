@@ -970,6 +970,7 @@ const (
 	LogGroupClassStandard         = LogGroupClass("STANDARD")
 	LogGroupClassInfrequentAccess = LogGroupClass("INFREQUENT_ACCESS")
 	LogGroupClassDelivery         = LogGroupClass("DELIVERY")
+	LogGroupClassEssentials       = LogGroupClass("ESSENTIALS")
 )
 
 func (LogGroupClass) ElementType() reflect.Type {
@@ -1097,6 +1098,7 @@ func (o LogGroupClassPtrOutput) ToStringPtrOutputWithContext(ctx context.Context
 //	LogGroupClassStandard
 //	LogGroupClassInfrequentAccess
 //	LogGroupClassDelivery
+//	LogGroupClassEssentials
 type LogGroupClassInput interface {
 	pulumi.Input
 

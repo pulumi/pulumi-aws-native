@@ -15,11 +15,51 @@
     },
     "IntegrationType" : {
       "type" : "string",
-      "enum" : [ "GITLAB_SELF_MANAGED", "GITHUB" ]
+      "enum" : [ "GITLAB_SELF_MANAGED", "GITHUB", "GITHUB_ENTERPRISE_SERVER" ]
     },
     "IntegrationStatus" : {
       "type" : "string",
-      "enum" : [ "PENDING", "IN_PROGRESS", "ACTIVE", "INACTIVE", "DISABLING", "DELETE_IN_PROGRESS", "DELETE_FAILED" ]
+      "enum" : [ "PENDING", "IN_PROGRESS", "ACTIVE", "INACTIVE", "DISABLING", "DELETE_IN_PROGRESS", "ESTABLISHING_CONNECTION_IN_PROGRESS", "ESTABLISHING_CONNECTION_COMPLETED", "ESTABLISHING_CONNECTION_FAILED", "PENDING_MANIFEST_CODE", "DELETE_FAILED" ]
+    },
+    "CodeSecurityIntegrationVpcConfiguration" : {
+      "type" : "object",
+      "required" : [ "vpcId", "vpcEndpointId" ],
+      "properties" : {
+        "vpcId" : {
+          "type" : "string",
+          "pattern" : "^vpc-([a-z0-9]{8}|[a-z0-9]{17})$"
+        },
+        "vpcEndpointId" : {
+          "type" : "string",
+          "pattern" : "^vpce-[0-9a-f]{8}([0-9a-f]{9})?$"
+        },
+        "codeConnectionsHostArn" : {
+          "type" : "string",
+          "pattern" : "^arn:aws(-[\\w]+)*:(codestar-connections|codeconnections):.+:[0-9]{12}:host\\/.+$"
+        },
+        "subnetIds" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string",
+            "pattern" : "^subnet-([a-z0-9]{8}|[a-z0-9]{17})$"
+          },
+          "maxItems" : 16
+        },
+        "securityGroups" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string",
+            "pattern" : "^sg-([a-z0-9]{8}|[a-z0-9]{17})$"
+          },
+          "maxItems" : 5
+        },
+        "tlsCertificate" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 16384
+        }
+      },
+      "additionalProperties" : false
     },
     "CreateGitLabSelfManagedIntegrationDetail" : {
       "type" : "object",
@@ -31,6 +71,23 @@
         },
         "accessToken" : {
           "type" : "string"
+        },
+        "vpcConfiguration" : {
+          "$ref" : "#/definitions/CodeSecurityIntegrationVpcConfiguration"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "CreateGitHubEnterpriseIntegrationDetail" : {
+      "type" : "object",
+      "required" : [ "instanceUrl" ],
+      "properties" : {
+        "instanceUrl" : {
+          "type" : "string",
+          "pattern" : "^https://[-a-zA-Z0-9()@:%_+.~#?&//=]{1,1024}$"
+        },
+        "vpcConfiguration" : {
+          "$ref" : "#/definitions/CodeSecurityIntegrationVpcConfiguration"
         }
       },
       "additionalProperties" : false
@@ -40,10 +97,17 @@
       "properties" : {
         "gitlabSelfManaged" : {
           "$ref" : "#/definitions/CreateGitLabSelfManagedIntegrationDetail"
+        },
+        "githubEnterprise" : {
+          "$ref" : "#/definitions/CreateGitHubEnterpriseIntegrationDetail"
         }
       },
-      "required" : [ "gitlabSelfManaged" ],
-      "additionalProperties" : false
+      "additionalProperties" : false,
+      "oneOf" : [ {
+        "required" : [ "gitlabSelfManaged" ]
+      }, {
+        "required" : [ "githubEnterprise" ]
+      } ]
     },
     "UpdateGitLabSelfManagedIntegrationDetail" : {
       "type" : "object",
@@ -53,6 +117,12 @@
           "type" : "string",
           "minLength" : 1,
           "maxLength" : 1024
+        },
+        "stateToken" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 1024,
+          "pattern" : "^[A-Za-z0-9_-]+$"
         }
       },
       "additionalProperties" : false
@@ -70,9 +140,69 @@
           "type" : "string",
           "minLength" : 1,
           "maxLength" : 1024
+        },
+        "stateToken" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 1024,
+          "pattern" : "^[A-Za-z0-9_-]+$"
         }
       },
       "additionalProperties" : false
+    },
+    "UpdateGitHubEnterpriseServerAppInstallationDetail" : {
+      "type" : "object",
+      "required" : [ "code", "installationId" ],
+      "properties" : {
+        "code" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 1024
+        },
+        "installationId" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 1024,
+          "pattern" : "^[0-9]+$"
+        },
+        "stateToken" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 1024,
+          "pattern" : "^[A-Za-z0-9_-]+$"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "GitHubEnterpriseServerAppRegistrationDetail" : {
+      "type" : "object",
+      "required" : [ "manifestCode" ],
+      "properties" : {
+        "manifestCode" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 1024,
+          "pattern" : "^[a-zA-Z0-9._~+/-]+$"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "UpdateGitHubEnterpriseServerIntegrationDetail" : {
+      "type" : "object",
+      "properties" : {
+        "appInstallation" : {
+          "$ref" : "#/definitions/UpdateGitHubEnterpriseServerAppInstallationDetail"
+        },
+        "appRegistration" : {
+          "$ref" : "#/definitions/GitHubEnterpriseServerAppRegistrationDetail"
+        }
+      },
+      "additionalProperties" : false,
+      "oneOf" : [ {
+        "required" : [ "appInstallation" ]
+      }, {
+        "required" : [ "appRegistration" ]
+      } ]
     },
     "UpdateDetails" : {
       "type" : "object",
@@ -82,6 +212,9 @@
         },
         "github" : {
           "$ref" : "#/definitions/UpdateGitHubIntegrationDetail"
+        },
+        "githubEnterpriseServer" : {
+          "$ref" : "#/definitions/UpdateGitHubEnterpriseServerIntegrationDetail"
         }
       },
       "additionalProperties" : false,
@@ -89,6 +222,8 @@
         "required" : [ "gitlabSelfManaged" ]
       }, {
         "required" : [ "github" ]
+      }, {
+        "required" : [ "githubEnterpriseServer" ]
       } ]
     }
   },

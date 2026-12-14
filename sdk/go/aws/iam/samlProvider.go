@@ -22,6 +22,12 @@ type SamlProvider struct {
 	Arn pulumi.StringOutput `pulumi:"arn"`
 	// The encryption setting for the SAML provider
 	AssertionEncryptionMode SamlProviderAssertionEncryptionModePtrOutput `pulumi:"assertionEncryptionMode"`
+	// The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+	ContextProvider SamlProviderContextProviderPtrOutput `pulumi:"contextProvider"`
+	// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+	IdentityCenterInstanceArn pulumi.StringPtrOutput `pulumi:"identityCenterInstanceArn"`
+	// The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance. This is derived and read-only.
+	IdentityStoreArn pulumi.StringOutput `pulumi:"identityStoreArn"`
 	// The name of the provider to create.
 	//
 	// This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) ) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-
@@ -98,6 +104,10 @@ type samlProviderArgs struct {
 	AddPrivateKey *string `pulumi:"addPrivateKey"`
 	// The encryption setting for the SAML provider
 	AssertionEncryptionMode *SamlProviderAssertionEncryptionMode `pulumi:"assertionEncryptionMode"`
+	// The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+	ContextProvider *SamlProviderContextProvider `pulumi:"contextProvider"`
+	// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+	IdentityCenterInstanceArn *string `pulumi:"identityCenterInstanceArn"`
 	// The name of the provider to create.
 	//
 	// This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) ) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-
@@ -122,6 +132,10 @@ type SamlProviderArgs struct {
 	AddPrivateKey pulumi.StringPtrInput
 	// The encryption setting for the SAML provider
 	AssertionEncryptionMode SamlProviderAssertionEncryptionModePtrInput
+	// The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+	ContextProvider SamlProviderContextProviderPtrInput
+	// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+	IdentityCenterInstanceArn pulumi.StringPtrInput
 	// The name of the provider to create.
 	//
 	// This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) ) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-
@@ -190,6 +204,21 @@ func (o SamlProviderOutput) Arn() pulumi.StringOutput {
 // The encryption setting for the SAML provider
 func (o SamlProviderOutput) AssertionEncryptionMode() SamlProviderAssertionEncryptionModePtrOutput {
 	return o.ApplyT(func(v *SamlProvider) SamlProviderAssertionEncryptionModePtrOutput { return v.AssertionEncryptionMode }).(SamlProviderAssertionEncryptionModePtrOutput)
+}
+
+// The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+func (o SamlProviderOutput) ContextProvider() SamlProviderContextProviderPtrOutput {
+	return o.ApplyT(func(v *SamlProvider) SamlProviderContextProviderPtrOutput { return v.ContextProvider }).(SamlProviderContextProviderPtrOutput)
+}
+
+// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+func (o SamlProviderOutput) IdentityCenterInstanceArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SamlProvider) pulumi.StringPtrOutput { return v.IdentityCenterInstanceArn }).(pulumi.StringPtrOutput)
+}
+
+// The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance. This is derived and read-only.
+func (o SamlProviderOutput) IdentityStoreArn() pulumi.StringOutput {
+	return o.ApplyT(func(v *SamlProvider) pulumi.StringOutput { return v.IdentityStoreArn }).(pulumi.StringOutput)
 }
 
 // The name of the provider to create.

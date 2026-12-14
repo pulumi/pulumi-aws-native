@@ -77,12 +77,12 @@
       "description" : "",
       "properties" : {
         "ScopeType" : {
-          "description" : "The scope type for the GCP connector",
+          "description" : "",
           "type" : "string",
           "enum" : [ "PROJECT", "ORGANIZATION" ]
         },
         "ScopeValues" : {
-          "description" : "The list of scope values for the GCP connector",
+          "description" : "",
           "insertionOrder" : false,
           "uniqueItems" : true,
           "type" : "array",
@@ -101,14 +101,15 @@
       "description" : "",
       "properties" : {
         "AWSConfigConnectorArn" : {
-          "description" : "The ARN of the AWS Config connector used for the GCP integration",
+          "description" : "",
           "type" : "string"
         },
         "ScopeConfiguration" : {
-          "$ref" : "#/definitions/GcpScopeConfiguration"
+          "$ref" : "#/definitions/GcpScopeConfiguration",
+          "description" : ""
         },
         "GCPRegions" : {
-          "description" : "The list of GCP regions to include in the connector scope",
+          "description" : "",
           "type" : "array",
           "insertionOrder" : false,
           "uniqueItems" : true,
@@ -194,7 +195,7 @@
     "ConnectorArn" : {
       "description" : "",
       "type" : "string",
-      "pattern" : "^arn:aws\\S*:securityhub:[a-z0-9-]+:[0-9]{12}:connector/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      "pattern" : "^arn:aws\\S*:securityhub:[a-z0-9-]+:[0-9]{12}:connector/(aws-service-connector/[^/\\s]+/)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
     },
     "ConnectorId" : {
       "description" : "",

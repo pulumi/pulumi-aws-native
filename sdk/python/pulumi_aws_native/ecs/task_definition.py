@@ -106,6 +106,8 @@ class TaskDefinitionArgs:
         :param pulumi.Input[_builtins.str] task_role_arn: The short name or full Amazon Resource Name (ARN) of the IAMlong role that grants containers in the task permission to call AWS APIs on your behalf. For more information, see [Amazon ECS Task Role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) in the *Amazon Elastic Container Service Developer Guide*.
                 IAM roles for tasks on Windows require that the ``-EnableTaskIAMRole`` option is set when you launch the Amazon ECS-optimized Windows AMI. Your containers must also run some configuration code to use the feature. For more information, see [Windows IAM roles for tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/windows_task_IAM_roles.html) in the *Amazon Elastic Container Service Developer Guide*.
                  String validation is done on the ECS side. If an invalid string value is given for ``TaskRoleArn``, it may cause the Cloudformation job to hang.
+        :param pulumi.Input['TaskDefinitionTrustedExecutionConfigurationArgs'] trusted_execution_configuration: The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+                 Trusted execution is supported only for Amazon ECS Managed Instances.
         :param pulumi.Input[Sequence[pulumi.Input['TaskDefinitionVolumeArgs']]] volumes: The list of data volume definitions for the task. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon Elastic Container Service Developer Guide*.
                  The ``host`` and ``sourcePath`` parameters aren't supported for tasks run on FARGATElong.
         """
@@ -396,6 +398,10 @@ class TaskDefinitionArgs:
     @_builtins.property
     @pulumi.getter(name="trustedExecutionConfiguration")
     def trusted_execution_configuration(self) -> pulumi.Input[Optional['TaskDefinitionTrustedExecutionConfigurationArgs']]:
+        """
+        The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+          Trusted execution is supported only for Amazon ECS Managed Instances.
+        """
         return pulumi.get(self, "trusted_execution_configuration")
 
     @trusted_execution_configuration.setter
@@ -686,6 +692,8 @@ class TaskDefinition(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] task_role_arn: The short name or full Amazon Resource Name (ARN) of the IAMlong role that grants containers in the task permission to call AWS APIs on your behalf. For more information, see [Amazon ECS Task Role](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html) in the *Amazon Elastic Container Service Developer Guide*.
                 IAM roles for tasks on Windows require that the ``-EnableTaskIAMRole`` option is set when you launch the Amazon ECS-optimized Windows AMI. Your containers must also run some configuration code to use the feature. For more information, see [Windows IAM roles for tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/windows_task_IAM_roles.html) in the *Amazon Elastic Container Service Developer Guide*.
                  String validation is done on the ECS side. If an invalid string value is given for ``TaskRoleArn``, it may cause the Cloudformation job to hang.
+        :param pulumi.Input[Union['TaskDefinitionTrustedExecutionConfigurationArgs', 'TaskDefinitionTrustedExecutionConfigurationArgsDict', 'outputs.TaskDefinitionTrustedExecutionConfiguration']] trusted_execution_configuration: The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+                 Trusted execution is supported only for Amazon ECS Managed Instances.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TaskDefinitionVolumeArgs', 'TaskDefinitionVolumeArgsDict', 'outputs.TaskDefinitionVolume']]]] volumes: The list of data volume definitions for the task. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon Elastic Container Service Developer Guide*.
                  The ``host`` and ``sourcePath`` parameters aren't supported for tasks run on FARGATElong.
         """
@@ -1180,6 +1188,10 @@ class TaskDefinition(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="trustedExecutionConfiguration")
     def trusted_execution_configuration(self) -> pulumi.Output[Optional['outputs.TaskDefinitionTrustedExecutionConfiguration']]:
+        """
+        The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+          Trusted execution is supported only for Amazon ECS Managed Instances.
+        """
         return pulumi.get(self, "trusted_execution_configuration")
 
     @_builtins.property

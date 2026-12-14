@@ -828,7 +828,7 @@ export const RulePreEvaluationFilterFilterType = {
 } as const;
 
 /**
- * The type of the filter.
+ * The type of filter to apply. Valid values: ``TAG``.
  */
 export type RulePreEvaluationFilterFilterType = (typeof RulePreEvaluationFilterFilterType)[keyof typeof RulePreEvaluationFilterFilterType];
 
@@ -837,7 +837,7 @@ export const RulePreEvaluationFilterOperator = {
 } as const;
 
 /**
- * The comparison operator for the filter.
+ * The comparison operator for the filter condition. Valid values: ``EQUALS``.
  */
 export type RulePreEvaluationFilterOperator = (typeof RulePreEvaluationFilterOperator)[keyof typeof RulePreEvaluationFilterOperator];
 
@@ -847,7 +847,9 @@ export const RulePreEvaluationFilterResourceType = {
 } as const;
 
 /**
- * The type of resource the filter applies to.
+ * The type of resource to filter on. Valid values:
+ *   +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+ *   +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
  */
 export type RulePreEvaluationFilterResourceType = (typeof RulePreEvaluationFilterResourceType)[keyof typeof RulePreEvaluationFilterResourceType];
 
@@ -882,9 +884,6 @@ export const RuleSendInAppNotificationActionPriority = {
     Low: "LOW",
 } as const;
 
-/**
- * The priority of the notification.
- */
 export type RuleSendInAppNotificationActionPriority = (typeof RuleSendInAppNotificationActionPriority)[keyof typeof RuleSendInAppNotificationActionPriority];
 
 export const RuleSendNotificationActionContentType = {
@@ -1149,6 +1148,7 @@ export type WorkspaceMediaType = (typeof WorkspaceMediaType)[keyof typeof Worksp
 export const WorkspaceVisibility = {
     All: "ALL",
     Assigned: "ASSIGNED",
+    Public: "PUBLIC",
     None: "NONE",
 } as const;
 

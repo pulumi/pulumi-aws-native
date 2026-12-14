@@ -60,6 +60,18 @@ export class SamlProvider extends pulumi.CustomResource {
      */
     declare public readonly assertionEncryptionMode: pulumi.Output<enums.iam.SamlProviderAssertionEncryptionMode | undefined>;
     /**
+     * The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+     */
+    declare public readonly contextProvider: pulumi.Output<outputs.iam.SamlProviderContextProvider | undefined>;
+    /**
+     * The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+     */
+    declare public readonly identityCenterInstanceArn: pulumi.Output<string | undefined>;
+    /**
+     * The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance. This is derived and read-only.
+     */
+    declare public /*out*/ readonly identityStoreArn: pulumi.Output<string>;
+    /**
      * The name of the provider to create.
      *
      * This parameter allows (through its [regex pattern](https://docs.aws.amazon.com/http://wikipedia.org/wiki/regex) ) a string of characters consisting of upper and lowercase alphanumeric characters with no spaces. You can also include any of the following characters: _+=,.@-
@@ -103,17 +115,23 @@ export class SamlProvider extends pulumi.CustomResource {
         if (!opts.id) {
             resourceInputs["addPrivateKey"] = args?.addPrivateKey;
             resourceInputs["assertionEncryptionMode"] = args?.assertionEncryptionMode;
+            resourceInputs["contextProvider"] = args?.contextProvider;
+            resourceInputs["identityCenterInstanceArn"] = args?.identityCenterInstanceArn;
             resourceInputs["name"] = args?.name;
             resourceInputs["privateKeyList"] = args?.privateKeyList;
             resourceInputs["removePrivateKey"] = args?.removePrivateKey;
             resourceInputs["samlMetadataDocument"] = args?.samlMetadataDocument;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["arn"] = undefined /*out*/;
+            resourceInputs["identityStoreArn"] = undefined /*out*/;
             resourceInputs["samlProviderUuid"] = undefined /*out*/;
         } else {
             resourceInputs["addPrivateKey"] = undefined /*out*/;
             resourceInputs["arn"] = undefined /*out*/;
             resourceInputs["assertionEncryptionMode"] = undefined /*out*/;
+            resourceInputs["contextProvider"] = undefined /*out*/;
+            resourceInputs["identityCenterInstanceArn"] = undefined /*out*/;
+            resourceInputs["identityStoreArn"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["privateKeyList"] = undefined /*out*/;
             resourceInputs["removePrivateKey"] = undefined /*out*/;
@@ -140,6 +158,14 @@ export interface SamlProviderArgs {
      * The encryption setting for the SAML provider
      */
     assertionEncryptionMode?: pulumi.Input<enums.iam.SamlProviderAssertionEncryptionMode | undefined>;
+    /**
+     * The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+     */
+    contextProvider?: pulumi.Input<inputs.iam.SamlProviderContextProviderArgs | undefined>;
+    /**
+     * The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+     */
+    identityCenterInstanceArn?: pulumi.Input<string | undefined>;
     /**
      * The name of the provider to create.
      *

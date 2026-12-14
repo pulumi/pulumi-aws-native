@@ -125,6 +125,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [Output("workloadIdentityDetails")]
         public Output<Outputs.GatewayWorkloadIdentityDetails> WorkloadIdentityDetails { get; private set; } = null!;
 
+        [Output("workloadIdentityTemplateArn")]
+        public Output<string?> WorkloadIdentityTemplateArn { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a Gateway resource with the given unique name, arguments, and options.
@@ -248,6 +251,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
         [Input("wafConfiguration")]
         public Input<Inputs.GatewayWafConfigurationArgs>? WafConfiguration { get; set; }
+
+        [Input("workloadIdentityTemplateArn")]
+        public Input<string>? WorkloadIdentityTemplateArn { get; set; }
 
         public GatewayArgs()
         {

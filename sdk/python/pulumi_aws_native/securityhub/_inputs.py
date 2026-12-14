@@ -3545,13 +3545,7 @@ class ConnectorAzureScopeConfigurationArgs:
 
 class ConnectorGcpProviderConfigurationArgsDict(TypedDict):
     aws_config_connector_arn: pulumi.Input[_builtins.str]
-    """
-    The ARN of the AWS Config connector used for the GCP integration
-    """
     gcp_regions: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
-    """
-    The list of GCP regions to include in the connector scope
-    """
     scope_configuration: pulumi.Input['ConnectorGcpScopeConfigurationArgsDict']
 
 @pulumi.input_type
@@ -3560,10 +3554,6 @@ class ConnectorGcpProviderConfigurationArgs:
                  aws_config_connector_arn: pulumi.Input[_builtins.str],
                  gcp_regions: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  scope_configuration: pulumi.Input['ConnectorGcpScopeConfigurationArgs']):
-        """
-        :param pulumi.Input[_builtins.str] aws_config_connector_arn: The ARN of the AWS Config connector used for the GCP integration
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] gcp_regions: The list of GCP regions to include in the connector scope
-        """
         pulumi.set(__self__, "aws_config_connector_arn", aws_config_connector_arn)
         pulumi.set(__self__, "gcp_regions", gcp_regions)
         pulumi.set(__self__, "scope_configuration", scope_configuration)
@@ -3571,9 +3561,6 @@ class ConnectorGcpProviderConfigurationArgs:
     @_builtins.property
     @pulumi.getter(name="awsConfigConnectorArn")
     def aws_config_connector_arn(self) -> pulumi.Input[_builtins.str]:
-        """
-        The ARN of the AWS Config connector used for the GCP integration
-        """
         return pulumi.get(self, "aws_config_connector_arn")
 
     @aws_config_connector_arn.setter
@@ -3583,9 +3570,6 @@ class ConnectorGcpProviderConfigurationArgs:
     @_builtins.property
     @pulumi.getter(name="gcpRegions")
     def gcp_regions(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
-        """
-        The list of GCP regions to include in the connector scope
-        """
         return pulumi.get(self, "gcp_regions")
 
     @gcp_regions.setter
@@ -3604,23 +3588,13 @@ class ConnectorGcpProviderConfigurationArgs:
 
 class ConnectorGcpScopeConfigurationArgsDict(TypedDict):
     scope_type: pulumi.Input['ConnectorGcpScopeConfigurationScopeType']
-    """
-    The scope type for the GCP connector
-    """
     scope_values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    """
-    The list of scope values for the GCP connector
-    """
 
 @pulumi.input_type
 class ConnectorGcpScopeConfigurationArgs:
     def __init__(__self__, *,
                  scope_type: pulumi.Input['ConnectorGcpScopeConfigurationScopeType'],
                  scope_values: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
-        """
-        :param pulumi.Input['ConnectorGcpScopeConfigurationScopeType'] scope_type: The scope type for the GCP connector
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_values: The list of scope values for the GCP connector
-        """
         pulumi.set(__self__, "scope_type", scope_type)
         if scope_values is not None:
             pulumi.set(__self__, "scope_values", scope_values)
@@ -3628,9 +3602,6 @@ class ConnectorGcpScopeConfigurationArgs:
     @_builtins.property
     @pulumi.getter(name="scopeType")
     def scope_type(self) -> pulumi.Input['ConnectorGcpScopeConfigurationScopeType']:
-        """
-        The scope type for the GCP connector
-        """
         return pulumi.get(self, "scope_type")
 
     @scope_type.setter
@@ -3640,9 +3611,6 @@ class ConnectorGcpScopeConfigurationArgs:
     @_builtins.property
     @pulumi.getter(name="scopeValues")
     def scope_values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        The list of scope values for the GCP connector
-        """
         return pulumi.get(self, "scope_values")
 
     @scope_values.setter

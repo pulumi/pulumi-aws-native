@@ -260,6 +260,8 @@ __all__ = [
     'GatewayTargetCredentialProvider1PropertiesArgsDict',
     'GatewayTargetCredentialProvider2PropertiesArgs',
     'GatewayTargetCredentialProvider2PropertiesArgsDict',
+    'GatewayTargetCredentialProvider3PropertiesArgs',
+    'GatewayTargetCredentialProvider3PropertiesArgsDict',
     'GatewayTargetCredentialProviderConfigurationArgs',
     'GatewayTargetCredentialProviderConfigurationArgsDict',
     'GatewayTargetHttpApiSchemaConfigurationArgs',
@@ -340,6 +342,8 @@ __all__ = [
     'GatewayTargetSelfManagedLatticeResourcePropertiesArgsDict',
     'GatewayTargetStickinessConfigurationArgs',
     'GatewayTargetStickinessConfigurationArgsDict',
+    'GatewayTargetSvidCredentialProviderArgs',
+    'GatewayTargetSvidCredentialProviderArgsDict',
     'GatewayTargetTargetConfiguration0PropertiesArgs',
     'GatewayTargetTargetConfiguration0PropertiesArgsDict',
     'GatewayTargetTargetConfiguration1PropertiesArgs',
@@ -5968,12 +5972,31 @@ class GatewayTargetCredentialProvider2PropertiesArgs:
         pulumi.set(self, "iam_credential_provider", value)
 
 
+class GatewayTargetCredentialProvider3PropertiesArgsDict(TypedDict):
+    svid_credential_provider: pulumi.Input['GatewayTargetSvidCredentialProviderArgsDict']
+
+@pulumi.input_type
+class GatewayTargetCredentialProvider3PropertiesArgs:
+    def __init__(__self__, *,
+                 svid_credential_provider: pulumi.Input['GatewayTargetSvidCredentialProviderArgs']):
+        pulumi.set(__self__, "svid_credential_provider", svid_credential_provider)
+
+    @_builtins.property
+    @pulumi.getter(name="svidCredentialProvider")
+    def svid_credential_provider(self) -> pulumi.Input['GatewayTargetSvidCredentialProviderArgs']:
+        return pulumi.get(self, "svid_credential_provider")
+
+    @svid_credential_provider.setter
+    def svid_credential_provider(self, value: pulumi.Input['GatewayTargetSvidCredentialProviderArgs']):
+        pulumi.set(self, "svid_credential_provider", value)
+
+
 class GatewayTargetCredentialProviderConfigurationArgsDict(TypedDict):
     credential_provider_type: pulumi.Input['GatewayTargetCredentialProviderType']
     """
     The credential provider type for the gateway target.
     """
-    credential_provider: NotRequired[pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgsDict', 'GatewayTargetCredentialProvider1PropertiesArgsDict', 'GatewayTargetCredentialProvider2PropertiesArgsDict']]]]
+    credential_provider: NotRequired[pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgsDict', 'GatewayTargetCredentialProvider1PropertiesArgsDict', 'GatewayTargetCredentialProvider2PropertiesArgsDict', 'GatewayTargetCredentialProvider3PropertiesArgsDict']]]]
     """
     The credential provider for the gateway target.
     """
@@ -5982,10 +6005,10 @@ class GatewayTargetCredentialProviderConfigurationArgsDict(TypedDict):
 class GatewayTargetCredentialProviderConfigurationArgs:
     def __init__(__self__, *,
                  credential_provider_type: pulumi.Input['GatewayTargetCredentialProviderType'],
-                 credential_provider: pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs']]] = None):
+                 credential_provider: pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs', 'GatewayTargetCredentialProvider3PropertiesArgs']]] = None):
         """
         :param pulumi.Input['GatewayTargetCredentialProviderType'] credential_provider_type: The credential provider type for the gateway target.
-        :param pulumi.Input[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs']] credential_provider: The credential provider for the gateway target.
+        :param pulumi.Input[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs', 'GatewayTargetCredentialProvider3PropertiesArgs']] credential_provider: The credential provider for the gateway target.
         """
         pulumi.set(__self__, "credential_provider_type", credential_provider_type)
         if credential_provider is not None:
@@ -6005,14 +6028,14 @@ class GatewayTargetCredentialProviderConfigurationArgs:
 
     @_builtins.property
     @pulumi.getter(name="credentialProvider")
-    def credential_provider(self) -> pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs']]]:
+    def credential_provider(self) -> pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs', 'GatewayTargetCredentialProvider3PropertiesArgs']]]:
         """
         The credential provider for the gateway target.
         """
         return pulumi.get(self, "credential_provider")
 
     @credential_provider.setter
-    def credential_provider(self, value: pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs']]]):
+    def credential_provider(self, value: pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs', 'GatewayTargetCredentialProvider3PropertiesArgs']]]):
         pulumi.set(self, "credential_provider", value)
 
 
@@ -7196,6 +7219,39 @@ class GatewayTargetStickinessConfigurationArgs:
     @timeout.setter
     def timeout(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "timeout", value)
+
+
+class GatewayTargetSvidCredentialProviderArgsDict(TypedDict):
+    audiences: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    signing_algorithm: NotRequired[pulumi.Input[Optional['GatewayTargetSvidSigningAlgorithm']]]
+
+@pulumi.input_type
+class GatewayTargetSvidCredentialProviderArgs:
+    def __init__(__self__, *,
+                 audiences: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 signing_algorithm: pulumi.Input[Optional['GatewayTargetSvidSigningAlgorithm']] = None):
+        if audiences is not None:
+            pulumi.set(__self__, "audiences", audiences)
+        if signing_algorithm is not None:
+            pulumi.set(__self__, "signing_algorithm", signing_algorithm)
+
+    @_builtins.property
+    @pulumi.getter
+    def audiences(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "audiences")
+
+    @audiences.setter
+    def audiences(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "audiences", value)
+
+    @_builtins.property
+    @pulumi.getter(name="signingAlgorithm")
+    def signing_algorithm(self) -> pulumi.Input[Optional['GatewayTargetSvidSigningAlgorithm']]:
+        return pulumi.get(self, "signing_algorithm")
+
+    @signing_algorithm.setter
+    def signing_algorithm(self, value: pulumi.Input[Optional['GatewayTargetSvidSigningAlgorithm']]):
+        pulumi.set(self, "signing_algorithm", value)
 
 
 class GatewayTargetTargetConfiguration0PropertiesArgsDict(TypedDict):

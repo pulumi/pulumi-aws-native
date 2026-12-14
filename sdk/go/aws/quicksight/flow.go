@@ -8,6 +8,7 @@ import (
 	"reflect"
 
 	"errors"
+	"github.com/pulumi/pulumi-aws-native/sdk/go/aws"
 	"github.com/pulumi/pulumi-aws-native/sdk/go/aws/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -28,6 +29,8 @@ type Flow struct {
 	Permissions     FlowPermissionArrayOutput       `pulumi:"permissions"`
 	PublishState    FlowPublishStateOutput          `pulumi:"publishState"`
 	StepAliases     FlowStepAliasMappingArrayOutput `pulumi:"stepAliases"`
+	// A list of key-value pairs to associate with the flow resource.
+	Tags aws.TagArrayOutput `pulumi:"tags"`
 }
 
 // NewFlow registers a new resource with the given unique name, arguments, and options.
@@ -92,6 +95,8 @@ type flowArgs struct {
 	FlowDefinition interface{}      `pulumi:"flowDefinition"`
 	Name           *string          `pulumi:"name"`
 	Permissions    []FlowPermission `pulumi:"permissions"`
+	// A list of key-value pairs to associate with the flow resource.
+	Tags []aws.Tag `pulumi:"tags"`
 }
 
 // The set of arguments for constructing a Flow resource.
@@ -102,6 +107,8 @@ type FlowArgs struct {
 	FlowDefinition pulumi.Input
 	Name           pulumi.StringPtrInput
 	Permissions    FlowPermissionArrayInput
+	// A list of key-value pairs to associate with the flow resource.
+	Tags aws.TagArrayInput
 }
 
 func (FlowArgs) ElementType() reflect.Type {
@@ -184,6 +191,11 @@ func (o FlowOutput) PublishState() FlowPublishStateOutput {
 
 func (o FlowOutput) StepAliases() FlowStepAliasMappingArrayOutput {
 	return o.ApplyT(func(v *Flow) FlowStepAliasMappingArrayOutput { return v.StepAliases }).(FlowStepAliasMappingArrayOutput)
+}
+
+// A list of key-value pairs to associate with the flow resource.
+func (o FlowOutput) Tags() aws.TagArrayOutput {
+	return o.ApplyT(func(v *Flow) aws.TagArrayOutput { return v.Tags }).(aws.TagArrayOutput)
 }
 
 func init() {

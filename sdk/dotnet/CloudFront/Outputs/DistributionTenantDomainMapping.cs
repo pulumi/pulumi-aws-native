@@ -13,13 +13,7 @@ namespace Pulumi.AwsNative.CloudFront.Outputs
     [OutputType]
     public sealed class DistributionTenantDomainMapping
     {
-        /// <summary>
-        /// The domain to serve only on the Anycast IP list. Must be lowercase and must also be listed in `Domains`.
-        /// </summary>
         public readonly string Domain;
-        /// <summary>
-        /// Set to `anycast-ip-list-only` to serve the domain only on the Anycast IP list of the tenant's connection group. To serve a domain normally, on all CloudFront IP addresses, omit it from `DomainMappings`.
-        /// </summary>
         public readonly Pulumi.AwsNative.CloudFront.DistributionTenantDomainMappingServeOn ServeOn;
 
         [OutputConstructor]

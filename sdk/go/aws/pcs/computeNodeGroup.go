@@ -31,7 +31,8 @@ type ComputeNodeGroup struct {
 	// The Amazon Resource Name (ARN) of the IAM instance profile used to pass an IAM role when launching EC2 instances. The role contained in your instance profile must have pcs:RegisterComputeNodeGroupInstance permissions attached to provision instances correctly.
 	IamInstanceProfileArn pulumi.StringOutput `pulumi:"iamInstanceProfileArn"`
 	// A list of EC2 instance configurations that AWS PCS can provision in the compute node group.
-	InstanceConfigs ComputeNodeGroupInstanceConfigArrayOutput `pulumi:"instanceConfigs"`
+	InstanceConfigs      ComputeNodeGroupInstanceConfigArrayOutput     `pulumi:"instanceConfigs"`
+	InstanceHealthChecks ComputeNodeGroupInstanceHealthChecksPtrOutput `pulumi:"instanceHealthChecks"`
 	// How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.
 	LaunchTemplateMode ComputeNodeGroupLaunchTemplateModePtrOutput `pulumi:"launchTemplateMode"`
 	// The name that identifies the compute node group.
@@ -133,7 +134,8 @@ type computeNodeGroupArgs struct {
 	// The Amazon Resource Name (ARN) of the IAM instance profile used to pass an IAM role when launching EC2 instances. The role contained in your instance profile must have pcs:RegisterComputeNodeGroupInstance permissions attached to provision instances correctly.
 	IamInstanceProfileArn string `pulumi:"iamInstanceProfileArn"`
 	// A list of EC2 instance configurations that AWS PCS can provision in the compute node group.
-	InstanceConfigs []ComputeNodeGroupInstanceConfig `pulumi:"instanceConfigs"`
+	InstanceConfigs      []ComputeNodeGroupInstanceConfig      `pulumi:"instanceConfigs"`
+	InstanceHealthChecks *ComputeNodeGroupInstanceHealthChecks `pulumi:"instanceHealthChecks"`
 	// How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.
 	LaunchTemplateMode *ComputeNodeGroupLaunchTemplateMode `pulumi:"launchTemplateMode"`
 	// The name that identifies the compute node group.
@@ -168,7 +170,8 @@ type ComputeNodeGroupArgs struct {
 	// The Amazon Resource Name (ARN) of the IAM instance profile used to pass an IAM role when launching EC2 instances. The role contained in your instance profile must have pcs:RegisterComputeNodeGroupInstance permissions attached to provision instances correctly.
 	IamInstanceProfileArn pulumi.StringInput
 	// A list of EC2 instance configurations that AWS PCS can provision in the compute node group.
-	InstanceConfigs ComputeNodeGroupInstanceConfigArrayInput
+	InstanceConfigs      ComputeNodeGroupInstanceConfigArrayInput
+	InstanceHealthChecks ComputeNodeGroupInstanceHealthChecksPtrInput
 	// How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.
 	LaunchTemplateMode ComputeNodeGroupLaunchTemplateModePtrInput
 	// The name that identifies the compute node group.
@@ -267,6 +270,10 @@ func (o ComputeNodeGroupOutput) IamInstanceProfileArn() pulumi.StringOutput {
 // A list of EC2 instance configurations that AWS PCS can provision in the compute node group.
 func (o ComputeNodeGroupOutput) InstanceConfigs() ComputeNodeGroupInstanceConfigArrayOutput {
 	return o.ApplyT(func(v *ComputeNodeGroup) ComputeNodeGroupInstanceConfigArrayOutput { return v.InstanceConfigs }).(ComputeNodeGroupInstanceConfigArrayOutput)
+}
+
+func (o ComputeNodeGroupOutput) InstanceHealthChecks() ComputeNodeGroupInstanceHealthChecksPtrOutput {
+	return o.ApplyT(func(v *ComputeNodeGroup) ComputeNodeGroupInstanceHealthChecksPtrOutput { return v.InstanceHealthChecks }).(ComputeNodeGroupInstanceHealthChecksPtrOutput)
 }
 
 // How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.

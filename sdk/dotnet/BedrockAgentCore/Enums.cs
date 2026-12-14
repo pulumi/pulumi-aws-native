@@ -1265,6 +1265,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         public static GatewayTargetCredentialProviderType ApiKey { get; } = new GatewayTargetCredentialProviderType("API_KEY");
         public static GatewayTargetCredentialProviderType CallerIamCredentials { get; } = new GatewayTargetCredentialProviderType("CALLER_IAM_CREDENTIALS");
         public static GatewayTargetCredentialProviderType JwtPassthrough { get; } = new GatewayTargetCredentialProviderType("JWT_PASSTHROUGH");
+        public static GatewayTargetCredentialProviderType JwtSvid { get; } = new GatewayTargetCredentialProviderType("JWT_SVID");
 
         public static bool operator ==(GatewayTargetCredentialProviderType left, GatewayTargetCredentialProviderType right) => left.Equals(right);
         public static bool operator !=(GatewayTargetCredentialProviderType left, GatewayTargetCredentialProviderType right) => !left.Equals(right);
@@ -1425,6 +1426,34 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is GatewayTargetSchemaType other && Equals(other);
         public bool Equals(GatewayTargetSchemaType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GatewayTargetSvidSigningAlgorithm : IEquatable<GatewayTargetSvidSigningAlgorithm>
+    {
+        private readonly string _value;
+
+        private GatewayTargetSvidSigningAlgorithm(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GatewayTargetSvidSigningAlgorithm Rs256 { get; } = new GatewayTargetSvidSigningAlgorithm("RS256");
+        public static GatewayTargetSvidSigningAlgorithm Es384 { get; } = new GatewayTargetSvidSigningAlgorithm("ES384");
+
+        public static bool operator ==(GatewayTargetSvidSigningAlgorithm left, GatewayTargetSvidSigningAlgorithm right) => left.Equals(right);
+        public static bool operator !=(GatewayTargetSvidSigningAlgorithm left, GatewayTargetSvidSigningAlgorithm right) => !left.Equals(right);
+
+        public static explicit operator string(GatewayTargetSvidSigningAlgorithm value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GatewayTargetSvidSigningAlgorithm other && Equals(other);
+        public bool Equals(GatewayTargetSvidSigningAlgorithm other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

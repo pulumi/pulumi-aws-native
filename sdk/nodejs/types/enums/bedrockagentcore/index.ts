@@ -411,6 +411,7 @@ export const GatewayTargetCredentialProviderType = {
     ApiKey: "API_KEY",
     CallerIamCredentials: "CALLER_IAM_CREDENTIALS",
     JwtPassthrough: "JWT_PASSTHROUGH",
+    JwtSvid: "JWT_SVID",
 } as const;
 
 export type GatewayTargetCredentialProviderType = (typeof GatewayTargetCredentialProviderType)[keyof typeof GatewayTargetCredentialProviderType];
@@ -460,6 +461,13 @@ export const GatewayTargetSchemaType = {
 } as const;
 
 export type GatewayTargetSchemaType = (typeof GatewayTargetSchemaType)[keyof typeof GatewayTargetSchemaType];
+
+export const GatewayTargetSvidSigningAlgorithm = {
+    Rs256: "RS256",
+    Es384: "ES384",
+} as const;
+
+export type GatewayTargetSvidSigningAlgorithm = (typeof GatewayTargetSvidSigningAlgorithm)[keyof typeof GatewayTargetSvidSigningAlgorithm];
 
 export const GatewayTargetTargetProtocolType = {
     Mcp: "MCP",

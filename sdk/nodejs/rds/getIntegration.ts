@@ -33,6 +33,7 @@ export interface GetIntegrationResult {
      * Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse.
      */
     readonly dataFilter?: string;
+    readonly dataRules?: string;
     /**
      * A description of the integration.
      */
@@ -45,8 +46,9 @@ export interface GetIntegrationResult {
      * The name of the integration.
      */
     readonly integrationName?: string;
+    readonly statistics?: outputs.rds.IntegrationStatistics;
     /**
-     * A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+     * An optional array of key-value pairs to apply to this integration.
      */
     readonly tags?: outputs.Tag[];
 }

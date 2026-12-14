@@ -87,6 +87,7 @@ namespace Pulumi.AwsNative.Pcs
         /// The generated unique ID of the compute node group.
         /// </summary>
         public readonly string? Id;
+        public readonly Outputs.ComputeNodeGroupInstanceHealthChecks? InstanceHealthChecks;
         /// <summary>
         /// How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.
         /// </summary>
@@ -143,6 +144,8 @@ namespace Pulumi.AwsNative.Pcs
 
             string? id,
 
+            Outputs.ComputeNodeGroupInstanceHealthChecks? instanceHealthChecks,
+
             Pulumi.AwsNative.Pcs.ComputeNodeGroupLaunchTemplateMode? launchTemplateMode,
 
             Outputs.ComputeNodeGroupNodeLifecycleActions? nodeLifecycleActions,
@@ -171,6 +174,7 @@ namespace Pulumi.AwsNative.Pcs
             ErrorInfo = errorInfo;
             IamInstanceProfileArn = iamInstanceProfileArn;
             Id = id;
+            InstanceHealthChecks = instanceHealthChecks;
             LaunchTemplateMode = launchTemplateMode;
             NodeLifecycleActions = nodeLifecycleActions;
             PurchaseOption = purchaseOption;

@@ -22,6 +22,7 @@ __all__ = ['CrlArgs', 'Crl']
 class CrlArgs:
     def __init__(__self__, *,
                  crl_data: pulumi.Input[_builtins.str],
+                 alias_name: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
@@ -30,12 +31,15 @@ class CrlArgs:
         The set of arguments for constructing a Crl resource.
 
         :param pulumi.Input[_builtins.str] crl_data: The x509 v3 specified certificate revocation list (CRL).
+        :param pulumi.Input[_builtins.str] alias_name: The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether the certificate revocation list (CRL) is enabled.
         :param pulumi.Input[_builtins.str] name: The name of the certificate revocation list (CRL).
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: A list of tags to attach to the certificate revocation list (CRL).
         :param pulumi.Input[_builtins.str] trust_anchor_arn: The ARN of the TrustAnchor the certificate revocation list (CRL) will provide revocation for.
         """
         pulumi.set(__self__, "crl_data", crl_data)
+        if alias_name is not None:
+            pulumi.set(__self__, "alias_name", alias_name)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if name is not None:
@@ -56,6 +60,18 @@ class CrlArgs:
     @crl_data.setter
     def crl_data(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "crl_data", value)
+
+    @_builtins.property
+    @pulumi.getter(name="aliasName")
+    def alias_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        """
+        return pulumi.get(self, "alias_name")
+
+    @alias_name.setter
+    def alias_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "alias_name", value)
 
     @_builtins.property
     @pulumi.getter
@@ -112,6 +128,7 @@ class Crl(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 alias_name: pulumi.Input[Optional[_builtins.str]] = None,
                  crl_data: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -123,6 +140,7 @@ class Crl(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] alias_name: The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
         :param pulumi.Input[_builtins.str] crl_data: The x509 v3 specified certificate revocation list (CRL).
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether the certificate revocation list (CRL) is enabled.
         :param pulumi.Input[_builtins.str] name: The name of the certificate revocation list (CRL).
@@ -153,6 +171,7 @@ class Crl(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 alias_name: pulumi.Input[Optional[_builtins.str]] = None,
                  crl_data: pulumi.Input[Optional[_builtins.str]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -167,6 +186,7 @@ class Crl(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = CrlArgs.__new__(CrlArgs)
 
+            __props__.__dict__["alias_name"] = alias_name
             if crl_data is None and not opts.urn:
                 raise TypeError("Missing required property 'crl_data'")
             __props__.__dict__["crl_data"] = crl_data
@@ -174,6 +194,7 @@ class Crl(pulumi.CustomResource):
             __props__.__dict__["name"] = name
             __props__.__dict__["tags"] = tags
             __props__.__dict__["trust_anchor_arn"] = trust_anchor_arn
+            __props__.__dict__["alias_arn"] = None
             __props__.__dict__["crl_id"] = None
         super(Crl, __self__).__init__(
             'aws-native:rolesanywhere:Crl',
@@ -197,6 +218,8 @@ class Crl(pulumi.CustomResource):
 
         __props__ = CrlArgs.__new__(CrlArgs)
 
+        __props__.__dict__["alias_arn"] = None
+        __props__.__dict__["alias_name"] = None
         __props__.__dict__["crl_data"] = None
         __props__.__dict__["crl_id"] = None
         __props__.__dict__["enabled"] = None
@@ -210,6 +233,19 @@ class Crl(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         return pulumi.runtime.exists_resource(None, 'aws-native:rolesanywhere:Crl', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="aliasArn")
+    def alias_arn(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "alias_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="aliasName")
+    def alias_name(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        """
+        return pulumi.get(self, "alias_name")
 
     @_builtins.property
     @pulumi.getter(name="crlData")

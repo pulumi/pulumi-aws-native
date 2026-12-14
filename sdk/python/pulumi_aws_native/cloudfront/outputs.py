@@ -4311,27 +4311,17 @@ class DistributionTenantDomainMapping(dict):
     def __init__(__self__, *,
                  domain: _builtins.str,
                  serve_on: 'DistributionTenantDomainMappingServeOn'):
-        """
-        :param _builtins.str domain: The domain to serve only on the Anycast IP list. Must be lowercase and must also be listed in `Domains`.
-        :param 'DistributionTenantDomainMappingServeOn' serve_on: Set to `anycast-ip-list-only` to serve the domain only on the Anycast IP list of the tenant's connection group. To serve a domain normally, on all CloudFront IP addresses, omit it from `DomainMappings`.
-        """
         pulumi.set(__self__, "domain", domain)
         pulumi.set(__self__, "serve_on", serve_on)
 
     @_builtins.property
     @pulumi.getter
     def domain(self) -> _builtins.str:
-        """
-        The domain to serve only on the Anycast IP list. Must be lowercase and must also be listed in `Domains`.
-        """
         return pulumi.get(self, "domain")
 
     @_builtins.property
     @pulumi.getter(name="serveOn")
     def serve_on(self) -> 'DistributionTenantDomainMappingServeOn':
-        """
-        Set to `anycast-ip-list-only` to serve the domain only on the Anycast IP list of the tenant's connection group. To serve a domain normally, on all CloudFront IP addresses, omit it from `DomainMappings`.
-        """
         return pulumi.get(self, "serve_on")
 
 
@@ -5741,7 +5731,8 @@ class OriginAccessControlConfig(dict):
                  +  ``always`` – CloudFront signs all origin requests, overwriting the ``Authorization`` header from the viewer request if one exists.
                  +  ``never`` – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.
                  +  ``no-override`` – If the viewer request doesn't contain the ``Authorization`` header, then CloudFront signs the origin request. If the viewer request contains the ``Authorization`` header, then CloudFront doesn't sign the origin request and instead passes along the ``Authorization`` header from the viewer request. *WARNING: To pass along the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
-        :param _builtins.str signing_protocol: The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid value is ``sigv4``.
+                 +  ``always-amz-auth`` – CloudFront signs all origin requests with Amazon authentication headers. If the viewer request contains the ``Authorization`` header, then CloudFront also forwards that header to the origin. This value is only valid with Lambda-Web origins. *WARNING: To forward the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
+        :param _builtins.str signing_protocol: The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid values are ``sigv4`` and ``sigv4a``.
         :param _builtins.str description: A description of the origin access control.
         """
         pulumi.set(__self__, "name", name)
@@ -5776,6 +5767,7 @@ class OriginAccessControlConfig(dict):
           +  ``always`` – CloudFront signs all origin requests, overwriting the ``Authorization`` header from the viewer request if one exists.
           +  ``never`` – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.
           +  ``no-override`` – If the viewer request doesn't contain the ``Authorization`` header, then CloudFront signs the origin request. If the viewer request contains the ``Authorization`` header, then CloudFront doesn't sign the origin request and instead passes along the ``Authorization`` header from the viewer request. *WARNING: To pass along the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
+          +  ``always-amz-auth`` – CloudFront signs all origin requests with Amazon authentication headers. If the viewer request contains the ``Authorization`` header, then CloudFront also forwards that header to the origin. This value is only valid with Lambda-Web origins. *WARNING: To forward the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
         """
         return pulumi.get(self, "signing_behavior")
 
@@ -5783,7 +5775,7 @@ class OriginAccessControlConfig(dict):
     @pulumi.getter(name="signingProtocol")
     def signing_protocol(self) -> _builtins.str:
         """
-        The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid value is ``sigv4``.
+        The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid values are ``sigv4`` and ``sigv4a``.
         """
         return pulumi.get(self, "signing_protocol")
 

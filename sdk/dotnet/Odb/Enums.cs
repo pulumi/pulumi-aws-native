@@ -8,6 +8,1203 @@ using Pulumi;
 namespace Pulumi.AwsNative.Odb
 {
     /// <summary>
+    /// The source of the ADMIN password. Only passwords stored in AWS Secrets Manager are supported through CloudFormation.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseAdminPasswordSource : IEquatable<AutonomousDatabaseAdminPasswordSource>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseAdminPasswordSource(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseAdminPasswordSource CustomerManagedAwsSecret { get; } = new AutonomousDatabaseAdminPasswordSource("CUSTOMER_MANAGED_AWS_SECRET");
+
+        public static bool operator ==(AutonomousDatabaseAdminPasswordSource left, AutonomousDatabaseAdminPasswordSource right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseAdminPasswordSource left, AutonomousDatabaseAdminPasswordSource right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseAdminPasswordSource value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseAdminPasswordSource other && Equals(other);
+        public bool Equals(AutonomousDatabaseAdminPasswordSource other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of external ID used for the role assumption.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType : IEquatable<AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType DatabaseOcid { get; } = new AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType("database_ocid");
+        public static AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType CompartmentOcid { get; } = new AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType("compartment_ocid");
+        public static AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType TenantOcid { get; } = new AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType("tenant_ocid");
+
+        public static bool operator ==(AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType left, AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType left, AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType other && Equals(other);
+        public bool Equals(AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The maintenance schedule type.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseAutonomousMaintenanceScheduleType : IEquatable<AutonomousDatabaseAutonomousMaintenanceScheduleType>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseAutonomousMaintenanceScheduleType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseAutonomousMaintenanceScheduleType Early { get; } = new AutonomousDatabaseAutonomousMaintenanceScheduleType("EARLY");
+        public static AutonomousDatabaseAutonomousMaintenanceScheduleType Regular { get; } = new AutonomousDatabaseAutonomousMaintenanceScheduleType("REGULAR");
+
+        public static bool operator ==(AutonomousDatabaseAutonomousMaintenanceScheduleType left, AutonomousDatabaseAutonomousMaintenanceScheduleType right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseAutonomousMaintenanceScheduleType left, AutonomousDatabaseAutonomousMaintenanceScheduleType right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseAutonomousMaintenanceScheduleType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseAutonomousMaintenanceScheduleType other && Equals(other);
+        public bool Equals(AutonomousDatabaseAutonomousMaintenanceScheduleType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of external ID used for the role assumption.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType : IEquatable<AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType DatabaseOcid { get; } = new AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType("database_ocid");
+        public static AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType CompartmentOcid { get; } = new AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType("compartment_ocid");
+        public static AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType TenantOcid { get; } = new AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType("tenant_ocid");
+
+        public static bool operator ==(AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType left, AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType left, AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType other && Equals(other);
+        public bool Equals(AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The current status of the Autonomous Database backup.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseBackupStatus : IEquatable<AutonomousDatabaseBackupStatus>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseBackupStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseBackupStatus Active { get; } = new AutonomousDatabaseBackupStatus("ACTIVE");
+        public static AutonomousDatabaseBackupStatus Creating { get; } = new AutonomousDatabaseBackupStatus("CREATING");
+        public static AutonomousDatabaseBackupStatus Updating { get; } = new AutonomousDatabaseBackupStatus("UPDATING");
+        public static AutonomousDatabaseBackupStatus Deleting { get; } = new AutonomousDatabaseBackupStatus("DELETING");
+        public static AutonomousDatabaseBackupStatus Failed { get; } = new AutonomousDatabaseBackupStatus("FAILED");
+
+        public static bool operator ==(AutonomousDatabaseBackupStatus left, AutonomousDatabaseBackupStatus right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseBackupStatus left, AutonomousDatabaseBackupStatus right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseBackupStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseBackupStatus other && Equals(other);
+        public bool Equals(AutonomousDatabaseBackupStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of the Autonomous Database backup.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseBackupType : IEquatable<AutonomousDatabaseBackupType>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseBackupType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseBackupType Incremental { get; } = new AutonomousDatabaseBackupType("INCREMENTAL");
+        public static AutonomousDatabaseBackupType Full { get; } = new AutonomousDatabaseBackupType("FULL");
+        public static AutonomousDatabaseBackupType Longterm { get; } = new AutonomousDatabaseBackupType("LONGTERM");
+        public static AutonomousDatabaseBackupType VirtualFull { get; } = new AutonomousDatabaseBackupType("VIRTUAL_FULL");
+        public static AutonomousDatabaseBackupType CumulativeIncremental { get; } = new AutonomousDatabaseBackupType("CUMULATIVE_INCREMENTAL");
+        public static AutonomousDatabaseBackupType RollForwardImageCopy { get; } = new AutonomousDatabaseBackupType("ROLL_FORWARD_IMAGE_COPY");
+
+        public static bool operator ==(AutonomousDatabaseBackupType left, AutonomousDatabaseBackupType right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseBackupType left, AutonomousDatabaseBackupType right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseBackupType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseBackupType other && Equals(other);
+        public bool Equals(AutonomousDatabaseBackupType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of clone to create.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseCloneToRefreshableConfigurationCloneType : IEquatable<AutonomousDatabaseCloneToRefreshableConfigurationCloneType>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseCloneToRefreshableConfigurationCloneType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseCloneToRefreshableConfigurationCloneType Full { get; } = new AutonomousDatabaseCloneToRefreshableConfigurationCloneType("FULL");
+        public static AutonomousDatabaseCloneToRefreshableConfigurationCloneType Metadata { get; } = new AutonomousDatabaseCloneToRefreshableConfigurationCloneType("METADATA");
+        public static AutonomousDatabaseCloneToRefreshableConfigurationCloneType Partial { get; } = new AutonomousDatabaseCloneToRefreshableConfigurationCloneType("PARTIAL");
+
+        public static bool operator ==(AutonomousDatabaseCloneToRefreshableConfigurationCloneType left, AutonomousDatabaseCloneToRefreshableConfigurationCloneType right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseCloneToRefreshableConfigurationCloneType left, AutonomousDatabaseCloneToRefreshableConfigurationCloneType right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseCloneToRefreshableConfigurationCloneType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseCloneToRefreshableConfigurationCloneType other && Equals(other);
+        public bool Equals(AutonomousDatabaseCloneToRefreshableConfigurationCloneType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The open mode of the clone.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseCloneToRefreshableConfigurationOpenMode : IEquatable<AutonomousDatabaseCloneToRefreshableConfigurationOpenMode>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseCloneToRefreshableConfigurationOpenMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseCloneToRefreshableConfigurationOpenMode ReadOnly { get; } = new AutonomousDatabaseCloneToRefreshableConfigurationOpenMode("READ_ONLY");
+        public static AutonomousDatabaseCloneToRefreshableConfigurationOpenMode ReadWrite { get; } = new AutonomousDatabaseCloneToRefreshableConfigurationOpenMode("READ_WRITE");
+
+        public static bool operator ==(AutonomousDatabaseCloneToRefreshableConfigurationOpenMode left, AutonomousDatabaseCloneToRefreshableConfigurationOpenMode right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseCloneToRefreshableConfigurationOpenMode left, AutonomousDatabaseCloneToRefreshableConfigurationOpenMode right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseCloneToRefreshableConfigurationOpenMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseCloneToRefreshableConfigurationOpenMode other && Equals(other);
+        public bool Equals(AutonomousDatabaseCloneToRefreshableConfigurationOpenMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The refresh mode of the clone.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode : IEquatable<AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode Automatic { get; } = new AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode("AUTOMATIC");
+        public static AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode Manual { get; } = new AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode("MANUAL");
+
+        public static bool operator ==(AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode left, AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode left, AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode other && Equals(other);
+        public bool Equals(AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The compute model of the Autonomous Database.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseComputeModel : IEquatable<AutonomousDatabaseComputeModel>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseComputeModel(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseComputeModel Ecpu { get; } = new AutonomousDatabaseComputeModel("ECPU");
+        public static AutonomousDatabaseComputeModel Ocpu { get; } = new AutonomousDatabaseComputeModel("OCPU");
+
+        public static bool operator ==(AutonomousDatabaseComputeModel left, AutonomousDatabaseComputeModel right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseComputeModel left, AutonomousDatabaseComputeModel right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseComputeModel value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseComputeModel other && Equals(other);
+        public bool Equals(AutonomousDatabaseComputeModel other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of disaster recovery.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType : IEquatable<AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType Adg { get; } = new AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType("ADG");
+        public static AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType BackupBased { get; } = new AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType("BACKUP_BASED");
+
+        public static bool operator ==(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType left, AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType left, AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType other && Equals(other);
+        public bool Equals(AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The status of the Data Safe registration.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseDataSafeStatus : IEquatable<AutonomousDatabaseDataSafeStatus>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseDataSafeStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseDataSafeStatus Registering { get; } = new AutonomousDatabaseDataSafeStatus("REGISTERING");
+        public static AutonomousDatabaseDataSafeStatus Registered { get; } = new AutonomousDatabaseDataSafeStatus("REGISTERED");
+        public static AutonomousDatabaseDataSafeStatus Deregistering { get; } = new AutonomousDatabaseDataSafeStatus("DEREGISTERING");
+        public static AutonomousDatabaseDataSafeStatus NotRegistered { get; } = new AutonomousDatabaseDataSafeStatus("NOT_REGISTERED");
+        public static AutonomousDatabaseDataSafeStatus Failed { get; } = new AutonomousDatabaseDataSafeStatus("FAILED");
+
+        public static bool operator ==(AutonomousDatabaseDataSafeStatus left, AutonomousDatabaseDataSafeStatus right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseDataSafeStatus left, AutonomousDatabaseDataSafeStatus right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseDataSafeStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseDataSafeStatus other && Equals(other);
+        public bool Equals(AutonomousDatabaseDataSafeStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of clone to create.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseDatabaseCloneConfigurationCloneType : IEquatable<AutonomousDatabaseDatabaseCloneConfigurationCloneType>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseDatabaseCloneConfigurationCloneType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseDatabaseCloneConfigurationCloneType Full { get; } = new AutonomousDatabaseDatabaseCloneConfigurationCloneType("FULL");
+        public static AutonomousDatabaseDatabaseCloneConfigurationCloneType Metadata { get; } = new AutonomousDatabaseDatabaseCloneConfigurationCloneType("METADATA");
+        public static AutonomousDatabaseDatabaseCloneConfigurationCloneType Partial { get; } = new AutonomousDatabaseDatabaseCloneConfigurationCloneType("PARTIAL");
+
+        public static bool operator ==(AutonomousDatabaseDatabaseCloneConfigurationCloneType left, AutonomousDatabaseDatabaseCloneConfigurationCloneType right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseDatabaseCloneConfigurationCloneType left, AutonomousDatabaseDatabaseCloneConfigurationCloneType right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseDatabaseCloneConfigurationCloneType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseDatabaseCloneConfigurationCloneType other && Equals(other);
+        public bool Equals(AutonomousDatabaseDatabaseCloneConfigurationCloneType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The Oracle Database edition that applies to the Autonomous Database.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseDatabaseEdition : IEquatable<AutonomousDatabaseDatabaseEdition>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseDatabaseEdition(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseDatabaseEdition StandardEdition { get; } = new AutonomousDatabaseDatabaseEdition("STANDARD_EDITION");
+        public static AutonomousDatabaseDatabaseEdition EnterpriseEdition { get; } = new AutonomousDatabaseDatabaseEdition("ENTERPRISE_EDITION");
+
+        public static bool operator ==(AutonomousDatabaseDatabaseEdition left, AutonomousDatabaseDatabaseEdition right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseDatabaseEdition left, AutonomousDatabaseDatabaseEdition right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseDatabaseEdition value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseDatabaseEdition other && Equals(other);
+        public bool Equals(AutonomousDatabaseDatabaseEdition other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The status of Database Management.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseDatabaseManagementStatus : IEquatable<AutonomousDatabaseDatabaseManagementStatus>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseDatabaseManagementStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseDatabaseManagementStatus Enabling { get; } = new AutonomousDatabaseDatabaseManagementStatus("ENABLING");
+        public static AutonomousDatabaseDatabaseManagementStatus Enabled { get; } = new AutonomousDatabaseDatabaseManagementStatus("ENABLED");
+        public static AutonomousDatabaseDatabaseManagementStatus Disabling { get; } = new AutonomousDatabaseDatabaseManagementStatus("DISABLING");
+        public static AutonomousDatabaseDatabaseManagementStatus NotEnabled { get; } = new AutonomousDatabaseDatabaseManagementStatus("NOT_ENABLED");
+        public static AutonomousDatabaseDatabaseManagementStatus FailedEnabling { get; } = new AutonomousDatabaseDatabaseManagementStatus("FAILED_ENABLING");
+        public static AutonomousDatabaseDatabaseManagementStatus FailedDisabling { get; } = new AutonomousDatabaseDatabaseManagementStatus("FAILED_DISABLING");
+
+        public static bool operator ==(AutonomousDatabaseDatabaseManagementStatus left, AutonomousDatabaseDatabaseManagementStatus right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseDatabaseManagementStatus left, AutonomousDatabaseDatabaseManagementStatus right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseDatabaseManagementStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseDatabaseManagementStatus other && Equals(other);
+        public bool Equals(AutonomousDatabaseDatabaseManagementStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The current status of the standby database.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseDatabaseStandbySummaryStatus : IEquatable<AutonomousDatabaseDatabaseStandbySummaryStatus>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseDatabaseStandbySummaryStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Available { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("AVAILABLE");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Failed { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("FAILED");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Provisioning { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("PROVISIONING");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Terminated { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("TERMINATED");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Terminating { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("TERMINATING");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Updating { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("UPDATING");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus MaintenanceInProgress { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("MAINTENANCE_IN_PROGRESS");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Stopping { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("STOPPING");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Stopped { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("STOPPED");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Starting { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("STARTING");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Unavailable { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("UNAVAILABLE");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus RestoreInProgress { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("RESTORE_IN_PROGRESS");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus RestoreFailed { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("RESTORE_FAILED");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus BackupInProgress { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("BACKUP_IN_PROGRESS");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus ScaleInProgress { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("SCALE_IN_PROGRESS");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus AvailableNeedsAttention { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("AVAILABLE_NEEDS_ATTENTION");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Restarting { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("RESTARTING");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Recreating { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("RECREATING");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus RoleChangeInProgress { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("ROLE_CHANGE_IN_PROGRESS");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Upgrading { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("UPGRADING");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Inaccessible { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("INACCESSIBLE");
+        public static AutonomousDatabaseDatabaseStandbySummaryStatus Standby { get; } = new AutonomousDatabaseDatabaseStandbySummaryStatus("STANDBY");
+
+        public static bool operator ==(AutonomousDatabaseDatabaseStandbySummaryStatus left, AutonomousDatabaseDatabaseStandbySummaryStatus right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseDatabaseStandbySummaryStatus left, AutonomousDatabaseDatabaseStandbySummaryStatus right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseDatabaseStandbySummaryStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseDatabaseStandbySummaryStatus other && Equals(other);
+        public bool Equals(AutonomousDatabaseDatabaseStandbySummaryStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of the Autonomous Database.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseDatabaseType : IEquatable<AutonomousDatabaseDatabaseType>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseDatabaseType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseDatabaseType Regular { get; } = new AutonomousDatabaseDatabaseType("REGULAR");
+        public static AutonomousDatabaseDatabaseType Clone { get; } = new AutonomousDatabaseDatabaseType("CLONE");
+
+        public static bool operator ==(AutonomousDatabaseDatabaseType left, AutonomousDatabaseDatabaseType right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseDatabaseType left, AutonomousDatabaseDatabaseType right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseDatabaseType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseDatabaseType other && Equals(other);
+        public bool Equals(AutonomousDatabaseDatabaseType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The Autonomous Database workload type.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseDbWorkload : IEquatable<AutonomousDatabaseDbWorkload>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseDbWorkload(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseDbWorkload Oltp { get; } = new AutonomousDatabaseDbWorkload("OLTP");
+        public static AutonomousDatabaseDbWorkload Ajd { get; } = new AutonomousDatabaseDbWorkload("AJD");
+        public static AutonomousDatabaseDbWorkload Apex { get; } = new AutonomousDatabaseDbWorkload("APEX");
+        public static AutonomousDatabaseDbWorkload Lh { get; } = new AutonomousDatabaseDbWorkload("LH");
+
+        public static bool operator ==(AutonomousDatabaseDbWorkload left, AutonomousDatabaseDbWorkload right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseDbWorkload left, AutonomousDatabaseDbWorkload right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseDbWorkload value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseDbWorkload other && Equals(other);
+        public bool Equals(AutonomousDatabaseDbWorkload other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of disaster recovery.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType : IEquatable<AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType Adg { get; } = new AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType("ADG");
+        public static AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType BackupBased { get; } = new AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType("BACKUP_BASED");
+
+        public static bool operator ==(AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType left, AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType left, AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType other && Equals(other);
+        public bool Equals(AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The provider of the encryption key for the Autonomous Database.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseEncryptionKeyProvider : IEquatable<AutonomousDatabaseEncryptionKeyProvider>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseEncryptionKeyProvider(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseEncryptionKeyProvider OracleManaged { get; } = new AutonomousDatabaseEncryptionKeyProvider("ORACLE_MANAGED");
+        public static AutonomousDatabaseEncryptionKeyProvider AwsKms { get; } = new AutonomousDatabaseEncryptionKeyProvider("AWS_KMS");
+
+        public static bool operator ==(AutonomousDatabaseEncryptionKeyProvider left, AutonomousDatabaseEncryptionKeyProvider right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseEncryptionKeyProvider left, AutonomousDatabaseEncryptionKeyProvider right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseEncryptionKeyProvider value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseEncryptionKeyProvider other && Equals(other);
+        public bool Equals(AutonomousDatabaseEncryptionKeyProvider other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The Oracle license model that applies to the Autonomous Database.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseLicenseModel : IEquatable<AutonomousDatabaseLicenseModel>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseLicenseModel(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseLicenseModel BringYourOwnLicense { get; } = new AutonomousDatabaseLicenseModel("BRING_YOUR_OWN_LICENSE");
+        public static AutonomousDatabaseLicenseModel LicenseIncluded { get; } = new AutonomousDatabaseLicenseModel("LICENSE_INCLUDED");
+
+        public static bool operator ==(AutonomousDatabaseLicenseModel left, AutonomousDatabaseLicenseModel right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseLicenseModel left, AutonomousDatabaseLicenseModel right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseLicenseModel value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseLicenseModel other && Equals(other);
+        public bool Equals(AutonomousDatabaseLicenseModel other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The local disaster recovery type.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseLocalDisasterRecoveryType : IEquatable<AutonomousDatabaseLocalDisasterRecoveryType>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseLocalDisasterRecoveryType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseLocalDisasterRecoveryType Adg { get; } = new AutonomousDatabaseLocalDisasterRecoveryType("ADG");
+        public static AutonomousDatabaseLocalDisasterRecoveryType BackupBased { get; } = new AutonomousDatabaseLocalDisasterRecoveryType("BACKUP_BASED");
+
+        public static bool operator ==(AutonomousDatabaseLocalDisasterRecoveryType left, AutonomousDatabaseLocalDisasterRecoveryType right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseLocalDisasterRecoveryType left, AutonomousDatabaseLocalDisasterRecoveryType right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseLocalDisasterRecoveryType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseLocalDisasterRecoveryType other && Equals(other);
+        public bool Equals(AutonomousDatabaseLocalDisasterRecoveryType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The repeat cadence of the long-term backup schedule.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseLongTermBackupScheduleRepeatCadence : IEquatable<AutonomousDatabaseLongTermBackupScheduleRepeatCadence>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseLongTermBackupScheduleRepeatCadence(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseLongTermBackupScheduleRepeatCadence OneTime { get; } = new AutonomousDatabaseLongTermBackupScheduleRepeatCadence("ONE_TIME");
+        public static AutonomousDatabaseLongTermBackupScheduleRepeatCadence Weekly { get; } = new AutonomousDatabaseLongTermBackupScheduleRepeatCadence("WEEKLY");
+        public static AutonomousDatabaseLongTermBackupScheduleRepeatCadence Monthly { get; } = new AutonomousDatabaseLongTermBackupScheduleRepeatCadence("MONTHLY");
+        public static AutonomousDatabaseLongTermBackupScheduleRepeatCadence Yearly { get; } = new AutonomousDatabaseLongTermBackupScheduleRepeatCadence("YEARLY");
+
+        public static bool operator ==(AutonomousDatabaseLongTermBackupScheduleRepeatCadence left, AutonomousDatabaseLongTermBackupScheduleRepeatCadence right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseLongTermBackupScheduleRepeatCadence left, AutonomousDatabaseLongTermBackupScheduleRepeatCadence right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseLongTermBackupScheduleRepeatCadence value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseLongTermBackupScheduleRepeatCadence other && Equals(other);
+        public bool Equals(AutonomousDatabaseLongTermBackupScheduleRepeatCadence other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The net services architecture.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseNetServicesArchitecture : IEquatable<AutonomousDatabaseNetServicesArchitecture>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseNetServicesArchitecture(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseNetServicesArchitecture Dedicated { get; } = new AutonomousDatabaseNetServicesArchitecture("DEDICATED");
+        public static AutonomousDatabaseNetServicesArchitecture Shared { get; } = new AutonomousDatabaseNetServicesArchitecture("SHARED");
+
+        public static bool operator ==(AutonomousDatabaseNetServicesArchitecture left, AutonomousDatabaseNetServicesArchitecture right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseNetServicesArchitecture left, AutonomousDatabaseNetServicesArchitecture right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseNetServicesArchitecture value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseNetServicesArchitecture other && Equals(other);
+        public bool Equals(AutonomousDatabaseNetServicesArchitecture other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The open mode of the Autonomous Database.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseOpenMode : IEquatable<AutonomousDatabaseOpenMode>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseOpenMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseOpenMode ReadOnly { get; } = new AutonomousDatabaseOpenMode("READ_ONLY");
+        public static AutonomousDatabaseOpenMode ReadWrite { get; } = new AutonomousDatabaseOpenMode("READ_WRITE");
+
+        public static bool operator ==(AutonomousDatabaseOpenMode left, AutonomousDatabaseOpenMode right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseOpenMode left, AutonomousDatabaseOpenMode right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseOpenMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseOpenMode other && Equals(other);
+        public bool Equals(AutonomousDatabaseOpenMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The status of Operations Insights.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseOperationsInsightsStatus : IEquatable<AutonomousDatabaseOperationsInsightsStatus>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseOperationsInsightsStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseOperationsInsightsStatus Enabling { get; } = new AutonomousDatabaseOperationsInsightsStatus("ENABLING");
+        public static AutonomousDatabaseOperationsInsightsStatus Enabled { get; } = new AutonomousDatabaseOperationsInsightsStatus("ENABLED");
+        public static AutonomousDatabaseOperationsInsightsStatus Disabling { get; } = new AutonomousDatabaseOperationsInsightsStatus("DISABLING");
+        public static AutonomousDatabaseOperationsInsightsStatus NotEnabled { get; } = new AutonomousDatabaseOperationsInsightsStatus("NOT_ENABLED");
+        public static AutonomousDatabaseOperationsInsightsStatus FailedEnabling { get; } = new AutonomousDatabaseOperationsInsightsStatus("FAILED_ENABLING");
+        public static AutonomousDatabaseOperationsInsightsStatus FailedDisabling { get; } = new AutonomousDatabaseOperationsInsightsStatus("FAILED_DISABLING");
+
+        public static bool operator ==(AutonomousDatabaseOperationsInsightsStatus left, AutonomousDatabaseOperationsInsightsStatus right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseOperationsInsightsStatus left, AutonomousDatabaseOperationsInsightsStatus right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseOperationsInsightsStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseOperationsInsightsStatus other && Equals(other);
+        public bool Equals(AutonomousDatabaseOperationsInsightsStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The permission level of the Autonomous Database.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabasePermissionLevel : IEquatable<AutonomousDatabasePermissionLevel>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabasePermissionLevel(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabasePermissionLevel Restricted { get; } = new AutonomousDatabasePermissionLevel("RESTRICTED");
+        public static AutonomousDatabasePermissionLevel Unrestricted { get; } = new AutonomousDatabasePermissionLevel("UNRESTRICTED");
+
+        public static bool operator ==(AutonomousDatabasePermissionLevel left, AutonomousDatabasePermissionLevel right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabasePermissionLevel left, AutonomousDatabasePermissionLevel right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabasePermissionLevel value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabasePermissionLevel other && Equals(other);
+        public bool Equals(AutonomousDatabasePermissionLevel other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of clone to create.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabasePointInTimeRestoreConfigurationCloneType : IEquatable<AutonomousDatabasePointInTimeRestoreConfigurationCloneType>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabasePointInTimeRestoreConfigurationCloneType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabasePointInTimeRestoreConfigurationCloneType Full { get; } = new AutonomousDatabasePointInTimeRestoreConfigurationCloneType("FULL");
+        public static AutonomousDatabasePointInTimeRestoreConfigurationCloneType Metadata { get; } = new AutonomousDatabasePointInTimeRestoreConfigurationCloneType("METADATA");
+        public static AutonomousDatabasePointInTimeRestoreConfigurationCloneType Partial { get; } = new AutonomousDatabasePointInTimeRestoreConfigurationCloneType("PARTIAL");
+
+        public static bool operator ==(AutonomousDatabasePointInTimeRestoreConfigurationCloneType left, AutonomousDatabasePointInTimeRestoreConfigurationCloneType right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabasePointInTimeRestoreConfigurationCloneType left, AutonomousDatabasePointInTimeRestoreConfigurationCloneType right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabasePointInTimeRestoreConfigurationCloneType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabasePointInTimeRestoreConfigurationCloneType other && Equals(other);
+        public bool Equals(AutonomousDatabasePointInTimeRestoreConfigurationCloneType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The refresh mode of a refreshable clone, set through SourceConfiguration.CloneToRefreshable.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseRefreshableMode : IEquatable<AutonomousDatabaseRefreshableMode>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseRefreshableMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseRefreshableMode Automatic { get; } = new AutonomousDatabaseRefreshableMode("AUTOMATIC");
+        public static AutonomousDatabaseRefreshableMode Manual { get; } = new AutonomousDatabaseRefreshableMode("MANUAL");
+
+        public static bool operator ==(AutonomousDatabaseRefreshableMode left, AutonomousDatabaseRefreshableMode right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseRefreshableMode left, AutonomousDatabaseRefreshableMode right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseRefreshableMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseRefreshableMode other && Equals(other);
+        public bool Equals(AutonomousDatabaseRefreshableMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The refresh status of a refreshable clone.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseRefreshableStatus : IEquatable<AutonomousDatabaseRefreshableStatus>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseRefreshableStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseRefreshableStatus Refreshing { get; } = new AutonomousDatabaseRefreshableStatus("REFRESHING");
+        public static AutonomousDatabaseRefreshableStatus NotRefreshing { get; } = new AutonomousDatabaseRefreshableStatus("NOT_REFRESHING");
+
+        public static bool operator ==(AutonomousDatabaseRefreshableStatus left, AutonomousDatabaseRefreshableStatus right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseRefreshableStatus left, AutonomousDatabaseRefreshableStatus right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseRefreshableStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseRefreshableStatus other && Equals(other);
+        public bool Equals(AutonomousDatabaseRefreshableStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The type of clone to create.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseRestoreFromBackupConfigurationCloneType : IEquatable<AutonomousDatabaseRestoreFromBackupConfigurationCloneType>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseRestoreFromBackupConfigurationCloneType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseRestoreFromBackupConfigurationCloneType Full { get; } = new AutonomousDatabaseRestoreFromBackupConfigurationCloneType("FULL");
+        public static AutonomousDatabaseRestoreFromBackupConfigurationCloneType Metadata { get; } = new AutonomousDatabaseRestoreFromBackupConfigurationCloneType("METADATA");
+        public static AutonomousDatabaseRestoreFromBackupConfigurationCloneType Partial { get; } = new AutonomousDatabaseRestoreFromBackupConfigurationCloneType("PARTIAL");
+
+        public static bool operator ==(AutonomousDatabaseRestoreFromBackupConfigurationCloneType left, AutonomousDatabaseRestoreFromBackupConfigurationCloneType right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseRestoreFromBackupConfigurationCloneType left, AutonomousDatabaseRestoreFromBackupConfigurationCloneType right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseRestoreFromBackupConfigurationCloneType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseRestoreFromBackupConfigurationCloneType other && Equals(other);
+        public bool Equals(AutonomousDatabaseRestoreFromBackupConfigurationCloneType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The Data Guard role of the Autonomous Database.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseRole : IEquatable<AutonomousDatabaseRole>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseRole(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseRole Primary { get; } = new AutonomousDatabaseRole("PRIMARY");
+        public static AutonomousDatabaseRole Standby { get; } = new AutonomousDatabaseRole("STANDBY");
+        public static AutonomousDatabaseRole DisabledStandby { get; } = new AutonomousDatabaseRole("DISABLED_STANDBY");
+        public static AutonomousDatabaseRole BackupCopy { get; } = new AutonomousDatabaseRole("BACKUP_COPY");
+        public static AutonomousDatabaseRole SnapshotStandby { get; } = new AutonomousDatabaseRole("SNAPSHOT_STANDBY");
+
+        public static bool operator ==(AutonomousDatabaseRole left, AutonomousDatabaseRole right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseRole left, AutonomousDatabaseRole right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseRole value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseRole other && Equals(other);
+        public bool Equals(AutonomousDatabaseRole other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The day of the week for the scheduled operation.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseScheduledOperationDetailsDayOfWeek : IEquatable<AutonomousDatabaseScheduledOperationDetailsDayOfWeek>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseScheduledOperationDetailsDayOfWeek(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseScheduledOperationDetailsDayOfWeek Monday { get; } = new AutonomousDatabaseScheduledOperationDetailsDayOfWeek("MONDAY");
+        public static AutonomousDatabaseScheduledOperationDetailsDayOfWeek Tuesday { get; } = new AutonomousDatabaseScheduledOperationDetailsDayOfWeek("TUESDAY");
+        public static AutonomousDatabaseScheduledOperationDetailsDayOfWeek Wednesday { get; } = new AutonomousDatabaseScheduledOperationDetailsDayOfWeek("WEDNESDAY");
+        public static AutonomousDatabaseScheduledOperationDetailsDayOfWeek Thursday { get; } = new AutonomousDatabaseScheduledOperationDetailsDayOfWeek("THURSDAY");
+        public static AutonomousDatabaseScheduledOperationDetailsDayOfWeek Friday { get; } = new AutonomousDatabaseScheduledOperationDetailsDayOfWeek("FRIDAY");
+        public static AutonomousDatabaseScheduledOperationDetailsDayOfWeek Saturday { get; } = new AutonomousDatabaseScheduledOperationDetailsDayOfWeek("SATURDAY");
+        public static AutonomousDatabaseScheduledOperationDetailsDayOfWeek Sunday { get; } = new AutonomousDatabaseScheduledOperationDetailsDayOfWeek("SUNDAY");
+
+        public static bool operator ==(AutonomousDatabaseScheduledOperationDetailsDayOfWeek left, AutonomousDatabaseScheduledOperationDetailsDayOfWeek right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseScheduledOperationDetailsDayOfWeek left, AutonomousDatabaseScheduledOperationDetailsDayOfWeek right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseScheduledOperationDetailsDayOfWeek value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseScheduledOperationDetailsDayOfWeek other && Equals(other);
+        public bool Equals(AutonomousDatabaseScheduledOperationDetailsDayOfWeek other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The source from which to create the Autonomous Database. NONE creates an empty database.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseSource : IEquatable<AutonomousDatabaseSource>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseSource(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseSource None { get; } = new AutonomousDatabaseSource("NONE");
+        public static AutonomousDatabaseSource Database { get; } = new AutonomousDatabaseSource("DATABASE");
+        public static AutonomousDatabaseSource BackupFromId { get; } = new AutonomousDatabaseSource("BACKUP_FROM_ID");
+        public static AutonomousDatabaseSource BackupFromTimestamp { get; } = new AutonomousDatabaseSource("BACKUP_FROM_TIMESTAMP");
+        public static AutonomousDatabaseSource CrossRegionDataguard { get; } = new AutonomousDatabaseSource("CROSS_REGION_DATAGUARD");
+        public static AutonomousDatabaseSource CrossRegionDisasterRecovery { get; } = new AutonomousDatabaseSource("CROSS_REGION_DISASTER_RECOVERY");
+        public static AutonomousDatabaseSource CloneToRefreshable { get; } = new AutonomousDatabaseSource("CLONE_TO_REFRESHABLE");
+
+        public static bool operator ==(AutonomousDatabaseSource left, AutonomousDatabaseSource right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseSource left, AutonomousDatabaseSource right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseSource value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseSource other && Equals(other);
+        public bool Equals(AutonomousDatabaseSource other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The source of the standby access control list.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseStandbyAllowlistedIpsSource : IEquatable<AutonomousDatabaseStandbyAllowlistedIpsSource>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseStandbyAllowlistedIpsSource(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseStandbyAllowlistedIpsSource Primary { get; } = new AutonomousDatabaseStandbyAllowlistedIpsSource("PRIMARY");
+        public static AutonomousDatabaseStandbyAllowlistedIpsSource Separate { get; } = new AutonomousDatabaseStandbyAllowlistedIpsSource("SEPARATE");
+        public static AutonomousDatabaseStandbyAllowlistedIpsSource NotApplicable { get; } = new AutonomousDatabaseStandbyAllowlistedIpsSource("NOT_APPLICABLE");
+
+        public static bool operator ==(AutonomousDatabaseStandbyAllowlistedIpsSource left, AutonomousDatabaseStandbyAllowlistedIpsSource right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseStandbyAllowlistedIpsSource left, AutonomousDatabaseStandbyAllowlistedIpsSource right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseStandbyAllowlistedIpsSource value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseStandbyAllowlistedIpsSource other && Equals(other);
+        public bool Equals(AutonomousDatabaseStandbyAllowlistedIpsSource other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The current status of the Autonomous Database.
+    /// </summary>
+    [EnumType]
+    public readonly struct AutonomousDatabaseStatus : IEquatable<AutonomousDatabaseStatus>
+    {
+        private readonly string _value;
+
+        private AutonomousDatabaseStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static AutonomousDatabaseStatus Available { get; } = new AutonomousDatabaseStatus("AVAILABLE");
+        public static AutonomousDatabaseStatus Failed { get; } = new AutonomousDatabaseStatus("FAILED");
+        public static AutonomousDatabaseStatus Provisioning { get; } = new AutonomousDatabaseStatus("PROVISIONING");
+        public static AutonomousDatabaseStatus Terminated { get; } = new AutonomousDatabaseStatus("TERMINATED");
+        public static AutonomousDatabaseStatus Terminating { get; } = new AutonomousDatabaseStatus("TERMINATING");
+        public static AutonomousDatabaseStatus Updating { get; } = new AutonomousDatabaseStatus("UPDATING");
+        public static AutonomousDatabaseStatus MaintenanceInProgress { get; } = new AutonomousDatabaseStatus("MAINTENANCE_IN_PROGRESS");
+        public static AutonomousDatabaseStatus Stopping { get; } = new AutonomousDatabaseStatus("STOPPING");
+        public static AutonomousDatabaseStatus Stopped { get; } = new AutonomousDatabaseStatus("STOPPED");
+        public static AutonomousDatabaseStatus Starting { get; } = new AutonomousDatabaseStatus("STARTING");
+        public static AutonomousDatabaseStatus Unavailable { get; } = new AutonomousDatabaseStatus("UNAVAILABLE");
+        public static AutonomousDatabaseStatus RestoreInProgress { get; } = new AutonomousDatabaseStatus("RESTORE_IN_PROGRESS");
+        public static AutonomousDatabaseStatus RestoreFailed { get; } = new AutonomousDatabaseStatus("RESTORE_FAILED");
+        public static AutonomousDatabaseStatus BackupInProgress { get; } = new AutonomousDatabaseStatus("BACKUP_IN_PROGRESS");
+        public static AutonomousDatabaseStatus ScaleInProgress { get; } = new AutonomousDatabaseStatus("SCALE_IN_PROGRESS");
+        public static AutonomousDatabaseStatus AvailableNeedsAttention { get; } = new AutonomousDatabaseStatus("AVAILABLE_NEEDS_ATTENTION");
+        public static AutonomousDatabaseStatus Restarting { get; } = new AutonomousDatabaseStatus("RESTARTING");
+        public static AutonomousDatabaseStatus Recreating { get; } = new AutonomousDatabaseStatus("RECREATING");
+        public static AutonomousDatabaseStatus RoleChangeInProgress { get; } = new AutonomousDatabaseStatus("ROLE_CHANGE_IN_PROGRESS");
+        public static AutonomousDatabaseStatus Upgrading { get; } = new AutonomousDatabaseStatus("UPGRADING");
+        public static AutonomousDatabaseStatus Inaccessible { get; } = new AutonomousDatabaseStatus("INACCESSIBLE");
+        public static AutonomousDatabaseStatus Standby { get; } = new AutonomousDatabaseStatus("STANDBY");
+
+        public static bool operator ==(AutonomousDatabaseStatus left, AutonomousDatabaseStatus right) => left.Equals(right);
+        public static bool operator !=(AutonomousDatabaseStatus left, AutonomousDatabaseStatus right) => !left.Equals(right);
+
+        public static explicit operator string(AutonomousDatabaseStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is AutonomousDatabaseStatus other && Equals(other);
+        public bool Equals(AutonomousDatabaseStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The compute model of the Autonomous VM cluster: ECPU or OCPU.
     /// </summary>
     [EnumType]

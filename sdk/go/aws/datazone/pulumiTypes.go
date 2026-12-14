@@ -12457,9 +12457,10 @@ func (o PolicyGrantProjectGrantFilterPropertiesPtrOutput) DomainUnitFilter() Pol
 }
 
 type PolicyGrantProjectPolicyGrantPrincipal struct {
-	ProjectDesignation *string                                  `pulumi:"projectDesignation"`
-	ProjectGrantFilter *PolicyGrantProjectGrantFilterProperties `pulumi:"projectGrantFilter"`
-	ProjectIdentifier  *string                                  `pulumi:"projectIdentifier"`
+	ProjectDesignation       *string                                  `pulumi:"projectDesignation"`
+	ProjectGrantFilter       *PolicyGrantProjectGrantFilterProperties `pulumi:"projectGrantFilter"`
+	ProjectIdentifier        *string                                  `pulumi:"projectIdentifier"`
+	UserCreatedDesignationId *string                                  `pulumi:"userCreatedDesignationId"`
 }
 
 // PolicyGrantProjectPolicyGrantPrincipalInput is an input type that accepts PolicyGrantProjectPolicyGrantPrincipalArgs and PolicyGrantProjectPolicyGrantPrincipalOutput values.
@@ -12474,9 +12475,10 @@ type PolicyGrantProjectPolicyGrantPrincipalInput interface {
 }
 
 type PolicyGrantProjectPolicyGrantPrincipalArgs struct {
-	ProjectDesignation pulumi.StringPtrInput                           `pulumi:"projectDesignation"`
-	ProjectGrantFilter PolicyGrantProjectGrantFilterPropertiesPtrInput `pulumi:"projectGrantFilter"`
-	ProjectIdentifier  pulumi.StringPtrInput                           `pulumi:"projectIdentifier"`
+	ProjectDesignation       pulumi.StringPtrInput                           `pulumi:"projectDesignation"`
+	ProjectGrantFilter       PolicyGrantProjectGrantFilterPropertiesPtrInput `pulumi:"projectGrantFilter"`
+	ProjectIdentifier        pulumi.StringPtrInput                           `pulumi:"projectIdentifier"`
+	UserCreatedDesignationId pulumi.StringPtrInput                           `pulumi:"userCreatedDesignationId"`
 }
 
 func (PolicyGrantProjectPolicyGrantPrincipalArgs) ElementType() reflect.Type {
@@ -12517,6 +12519,10 @@ func (o PolicyGrantProjectPolicyGrantPrincipalOutput) ProjectGrantFilter() Polic
 
 func (o PolicyGrantProjectPolicyGrantPrincipalOutput) ProjectIdentifier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PolicyGrantProjectPolicyGrantPrincipal) *string { return v.ProjectIdentifier }).(pulumi.StringPtrOutput)
+}
+
+func (o PolicyGrantProjectPolicyGrantPrincipalOutput) UserCreatedDesignationId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PolicyGrantProjectPolicyGrantPrincipal) *string { return v.UserCreatedDesignationId }).(pulumi.StringPtrOutput)
 }
 
 type PolicyGrantUnit struct {
@@ -12945,8 +12951,9 @@ func (o ProjectMemberOutput) UserIdentifier() pulumi.StringPtrOutput {
 
 // The project membership assignment.
 type ProjectMembershipAssignment struct {
-	Designation string        `pulumi:"designation"`
-	Member      ProjectMember `pulumi:"member"`
+	Designation              string        `pulumi:"designation"`
+	Member                   ProjectMember `pulumi:"member"`
+	UserCreatedDesignationId *string       `pulumi:"userCreatedDesignationId"`
 }
 
 // ProjectMembershipAssignmentInput is an input type that accepts ProjectMembershipAssignmentArgs and ProjectMembershipAssignmentOutput values.
@@ -12962,8 +12969,9 @@ type ProjectMembershipAssignmentInput interface {
 
 // The project membership assignment.
 type ProjectMembershipAssignmentArgs struct {
-	Designation pulumi.StringInput `pulumi:"designation"`
-	Member      ProjectMemberInput `pulumi:"member"`
+	Designation              pulumi.StringInput    `pulumi:"designation"`
+	Member                   ProjectMemberInput    `pulumi:"member"`
+	UserCreatedDesignationId pulumi.StringPtrInput `pulumi:"userCreatedDesignationId"`
 }
 
 func (ProjectMembershipAssignmentArgs) ElementType() reflect.Type {
@@ -13024,6 +13032,10 @@ func (o ProjectMembershipAssignmentOutput) Designation() pulumi.StringOutput {
 
 func (o ProjectMembershipAssignmentOutput) Member() ProjectMemberOutput {
 	return o.ApplyT(func(v ProjectMembershipAssignment) ProjectMember { return v.Member }).(ProjectMemberOutput)
+}
+
+func (o ProjectMembershipAssignmentOutput) UserCreatedDesignationId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProjectMembershipAssignment) *string { return v.UserCreatedDesignationId }).(pulumi.StringPtrOutput)
 }
 
 type ProjectMembershipAssignmentArrayOutput struct{ *pulumi.OutputState }

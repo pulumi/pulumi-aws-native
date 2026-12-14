@@ -111,6 +111,10 @@ class GetAlarmResult:
     @_builtins.property
     @pulumi.getter(name="actionConfiguration")
     def action_configuration(self) -> Optional['outputs.AlarmActionConfiguration']:
+        """
+        Settings that change the content of the notifications and events that the alarm sends when its state changes.
+         These settings apply to the alarm's actions, whichever state triggers them.
+        """
         return pulumi.get(self, "action_configuration")
 
     @_builtins.property

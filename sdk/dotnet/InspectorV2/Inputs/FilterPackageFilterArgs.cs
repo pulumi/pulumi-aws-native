@@ -24,8 +24,17 @@ namespace Pulumi.AwsNative.InspectorV2.Inputs
         [Input("name")]
         public Input<Inputs.FilterStringFilterArgs>? Name { get; set; }
 
+        [Input("purlQualifier")]
+        public Input<Inputs.FilterPurlQualifierFilterArgs>? PurlQualifier { get; set; }
+
         [Input("release")]
         public Input<Inputs.FilterStringFilterArgs>? Release { get; set; }
+
+        [Input("runtimeReachability")]
+        public Input<Inputs.FilterRuntimeReachabilityFilterArgs>? RuntimeReachability { get; set; }
+
+        [Input("runtimeReachabilityReason")]
+        public Input<Inputs.FilterRuntimeReachabilityReasonFilterArgs>? RuntimeReachabilityReason { get; set; }
 
         [Input("sourceLambdaLayerArn")]
         public Input<Inputs.FilterStringFilterArgs>? SourceLambdaLayerArn { get; set; }

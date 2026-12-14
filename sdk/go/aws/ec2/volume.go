@@ -63,7 +63,8 @@ type Volume struct {
 	KmsKeyId pulumi.StringPtrOutput `pulumi:"kmsKeyId"`
 	// Indicates whether Amazon EBS Multi-Attach is enabled.
 	//  CFNlong does not currently support updating a single-attach volume to be multi-attach enabled, updating a multi-attach enabled volume to be single-attach, or updating the size or number of I/O operations per second (IOPS) of a multi-attach enabled volume.
-	MultiAttachEnabled pulumi.BoolPtrOutput `pulumi:"multiAttachEnabled"`
+	MultiAttachEnabled                 pulumi.BoolPtrOutput                              `pulumi:"multiAttachEnabled"`
+	MultiAvailabilityZoneConfiguration VolumeMultiAvailabilityZoneConfigurationPtrOutput `pulumi:"multiAvailabilityZoneConfiguration"`
 	// The Amazon Resource Name (ARN) of the Outpost on which to create the volume.
 	//  If you intend to use a volume with an instance running on an outpost, then you must create the volume on the same outpost as the instance. You can't use a volume created in an AWS Region with an instance on an AWS outpost, or the other way around.
 	OutpostArn pulumi.StringPtrOutput `pulumi:"outpostArn"`
@@ -89,7 +90,8 @@ type Volume struct {
 	//  This parameter is valid only for ``gp3`` volumes. The default value is 125.
 	//  Valid Range: Minimum value of 125. Maximum value of 2000.
 	//  The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).
-	Throughput pulumi.IntPtrOutput `pulumi:"throughput"`
+	Throughput   pulumi.IntPtrOutput    `pulumi:"throughput"`
+	TrimOnAttach pulumi.StringPtrOutput `pulumi:"trimOnAttach"`
 	// The ID of the volume.
 	VolumeId pulumi.StringOutput `pulumi:"volumeId"`
 	// Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as *volume initialization*. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.
@@ -193,7 +195,8 @@ type volumeArgs struct {
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// Indicates whether Amazon EBS Multi-Attach is enabled.
 	//  CFNlong does not currently support updating a single-attach volume to be multi-attach enabled, updating a multi-attach enabled volume to be single-attach, or updating the size or number of I/O operations per second (IOPS) of a multi-attach enabled volume.
-	MultiAttachEnabled *bool `pulumi:"multiAttachEnabled"`
+	MultiAttachEnabled                 *bool                                     `pulumi:"multiAttachEnabled"`
+	MultiAvailabilityZoneConfiguration *VolumeMultiAvailabilityZoneConfiguration `pulumi:"multiAvailabilityZoneConfiguration"`
 	// The Amazon Resource Name (ARN) of the Outpost on which to create the volume.
 	//  If you intend to use a volume with an instance running on an outpost, then you must create the volume on the same outpost as the instance. You can't use a volume created in an AWS Region with an instance on an AWS outpost, or the other way around.
 	OutpostArn *string `pulumi:"outpostArn"`
@@ -219,7 +222,8 @@ type volumeArgs struct {
 	//  This parameter is valid only for ``gp3`` volumes. The default value is 125.
 	//  Valid Range: Minimum value of 125. Maximum value of 2000.
 	//  The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).
-	Throughput *int `pulumi:"throughput"`
+	Throughput   *int    `pulumi:"throughput"`
+	TrimOnAttach *string `pulumi:"trimOnAttach"`
 	// Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as *volume initialization*. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.
 	//  This parameter is supported only for volumes created from snapshots. Omit this parameter if:
 	//   +  You want to create the volume using fast snapshot restore. You must specify a snapshot that is enabled for fast snapshot restore. In this case, the volume is fully initialized at creation.
@@ -277,7 +281,8 @@ type VolumeArgs struct {
 	KmsKeyId pulumi.StringPtrInput
 	// Indicates whether Amazon EBS Multi-Attach is enabled.
 	//  CFNlong does not currently support updating a single-attach volume to be multi-attach enabled, updating a multi-attach enabled volume to be single-attach, or updating the size or number of I/O operations per second (IOPS) of a multi-attach enabled volume.
-	MultiAttachEnabled pulumi.BoolPtrInput
+	MultiAttachEnabled                 pulumi.BoolPtrInput
+	MultiAvailabilityZoneConfiguration VolumeMultiAvailabilityZoneConfigurationPtrInput
 	// The Amazon Resource Name (ARN) of the Outpost on which to create the volume.
 	//  If you intend to use a volume with an instance running on an outpost, then you must create the volume on the same outpost as the instance. You can't use a volume created in an AWS Region with an instance on an AWS outpost, or the other way around.
 	OutpostArn pulumi.StringPtrInput
@@ -303,7 +308,8 @@ type VolumeArgs struct {
 	//  This parameter is valid only for ``gp3`` volumes. The default value is 125.
 	//  Valid Range: Minimum value of 125. Maximum value of 2000.
 	//  The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).
-	Throughput pulumi.IntPtrInput
+	Throughput   pulumi.IntPtrInput
+	TrimOnAttach pulumi.StringPtrInput
 	// Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as *volume initialization*. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.
 	//  This parameter is supported only for volumes created from snapshots. Omit this parameter if:
 	//   +  You want to create the volume using fast snapshot restore. You must specify a snapshot that is enabled for fast snapshot restore. In this case, the volume is fully initialized at creation.
@@ -424,6 +430,12 @@ func (o VolumeOutput) MultiAttachEnabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Volume) pulumi.BoolPtrOutput { return v.MultiAttachEnabled }).(pulumi.BoolPtrOutput)
 }
 
+func (o VolumeOutput) MultiAvailabilityZoneConfiguration() VolumeMultiAvailabilityZoneConfigurationPtrOutput {
+	return o.ApplyT(func(v *Volume) VolumeMultiAvailabilityZoneConfigurationPtrOutput {
+		return v.MultiAvailabilityZoneConfiguration
+	}).(VolumeMultiAvailabilityZoneConfigurationPtrOutput)
+}
+
 // The Amazon Resource Name (ARN) of the Outpost on which to create the volume.
 //
 //	If you intend to use a volume with an instance running on an outpost, then you must create the volume on the same outpost as the instance. You can't use a volume created in an AWS Region with an instance on an AWS outpost, or the other way around.
@@ -476,6 +488,10 @@ func (o VolumeOutput) Tags() aws.TagArrayOutput {
 //	The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).
 func (o VolumeOutput) Throughput() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Volume) pulumi.IntPtrOutput { return v.Throughput }).(pulumi.IntPtrOutput)
+}
+
+func (o VolumeOutput) TrimOnAttach() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Volume) pulumi.StringPtrOutput { return v.TrimOnAttach }).(pulumi.StringPtrOutput)
 }
 
 // The ID of the volume.

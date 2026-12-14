@@ -76,10 +76,22 @@ namespace Pulumi.AwsNative.Dsql
         public Output<string> PolicyVersion { get; private set; } = null!;
 
         /// <summary>
+        /// The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+        /// </summary>
+        [Output("recoveryPeriodInDays")]
+        public Output<int?> RecoveryPeriodInDays { get; private set; } = null!;
+
+        /// <summary>
         /// The Amazon Resource Name (ARN) for the cluster.
         /// </summary>
         [Output("resourceArn")]
         public Output<string> ResourceArn { get; private set; } = null!;
+
+        /// <summary>
+        /// Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+        /// </summary>
+        [Output("source")]
+        public Output<Outputs.SourceProperties?> Source { get; private set; } = null!;
 
         /// <summary>
         /// The status of the cluster.
@@ -128,6 +140,10 @@ namespace Pulumi.AwsNative.Dsql
             var defaultOptions = new CustomResourceOptions
             {
                 Version = Utilities.Version,
+                ReplaceOnChanges =
+                {
+                    "source",
+                },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
             // Override the ID if one was specified for consistency with other language SDKs.
@@ -185,6 +201,18 @@ namespace Pulumi.AwsNative.Dsql
         /// </summary>
         [Input("policyDocument")]
         public Input<string>? PolicyDocument { get; set; }
+
+        /// <summary>
+        /// The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+        /// </summary>
+        [Input("recoveryPeriodInDays")]
+        public Input<int>? RecoveryPeriodInDays { get; set; }
+
+        /// <summary>
+        /// Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+        /// </summary>
+        [Input("source")]
+        public Input<Inputs.SourcePropertiesArgs>? Source { get; set; }
 
         [Input("tags")]
         private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;

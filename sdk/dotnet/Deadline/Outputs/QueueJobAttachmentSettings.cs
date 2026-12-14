@@ -13,6 +13,7 @@ namespace Pulumi.AwsNative.Deadline.Outputs
     [OutputType]
     public sealed class QueueJobAttachmentSettings
     {
+        public readonly Outputs.QueueMultiRegionJobAttachmentSettings? MultiRegionSettings;
         /// <summary>
         /// The root prefix.
         /// </summary>
@@ -24,10 +25,13 @@ namespace Pulumi.AwsNative.Deadline.Outputs
 
         [OutputConstructor]
         private QueueJobAttachmentSettings(
+            Outputs.QueueMultiRegionJobAttachmentSettings? multiRegionSettings,
+
             string rootPrefix,
 
             string s3BucketName)
         {
+            MultiRegionSettings = multiRegionSettings;
             RootPrefix = rootPrefix;
             S3BucketName = s3BucketName;
         }

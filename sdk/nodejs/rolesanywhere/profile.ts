@@ -51,6 +51,11 @@ export class Profile extends pulumi.CustomResource {
      * Used to determine if a custom role session name will be accepted in a temporary credential request.
      */
     declare public readonly acceptRoleSessionName: pulumi.Output<boolean | undefined>;
+    declare public /*out*/ readonly aliasArn: pulumi.Output<string>;
+    /**
+     * The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+     */
+    declare public readonly aliasName: pulumi.Output<string | undefined>;
     /**
      * A mapping applied to the authenticating end-entity certificate.
      */
@@ -111,6 +116,7 @@ export class Profile extends pulumi.CustomResource {
                 throw new Error("Missing required property 'roleArns'");
             }
             resourceInputs["acceptRoleSessionName"] = args?.acceptRoleSessionName;
+            resourceInputs["aliasName"] = args?.aliasName;
             resourceInputs["attributeMappings"] = args?.attributeMappings;
             resourceInputs["durationSeconds"] = args?.durationSeconds;
             resourceInputs["enabled"] = args?.enabled;
@@ -120,10 +126,13 @@ export class Profile extends pulumi.CustomResource {
             resourceInputs["roleArns"] = args?.roleArns;
             resourceInputs["sessionPolicy"] = args?.sessionPolicy;
             resourceInputs["tags"] = args?.tags;
+            resourceInputs["aliasArn"] = undefined /*out*/;
             resourceInputs["profileArn"] = undefined /*out*/;
             resourceInputs["profileId"] = undefined /*out*/;
         } else {
             resourceInputs["acceptRoleSessionName"] = undefined /*out*/;
+            resourceInputs["aliasArn"] = undefined /*out*/;
+            resourceInputs["aliasName"] = undefined /*out*/;
             resourceInputs["attributeMappings"] = undefined /*out*/;
             resourceInputs["durationSeconds"] = undefined /*out*/;
             resourceInputs["enabled"] = undefined /*out*/;
@@ -151,6 +160,10 @@ export interface ProfileArgs {
      * Used to determine if a custom role session name will be accepted in a temporary credential request.
      */
     acceptRoleSessionName?: pulumi.Input<boolean | undefined>;
+    /**
+     * The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+     */
+    aliasName?: pulumi.Input<string | undefined>;
     /**
      * A mapping applied to the authenticating end-entity certificate.
      */

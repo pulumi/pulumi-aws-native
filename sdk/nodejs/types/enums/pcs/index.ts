@@ -23,6 +23,15 @@ export const ClusterEndpointType = {
  */
 export type ClusterEndpointType = (typeof ClusterEndpointType)[keyof typeof ClusterEndpointType];
 
+export const ClusterJobSubmitPluginType = {
+    Starlark: "STARLARK",
+} as const;
+
+/**
+ * The runtime that runs the plugin script. The only supported value is `STARLARK`.
+ */
+export type ClusterJobSubmitPluginType = (typeof ClusterJobSubmitPluginType)[keyof typeof ClusterJobSubmitPluginType];
+
 export const ClusterNetworkingPropertiesNetworkType = {
     Ipv4: "IPV4",
     Ipv6: "IPV6",
@@ -77,6 +86,52 @@ export const ClusterStatus = {
  * The provisioning status of the cluster. The provisioning status doesn't indicate the overall health of the cluster.
  */
 export type ClusterStatus = (typeof ClusterStatus)[keyof typeof ClusterStatus];
+
+export const ComputeNodeGroupDeepHealthCheckOnStartProfile = {
+    None: "NONE",
+    Quick: "QUICK",
+    Medium: "MEDIUM",
+    Long: "LONG",
+} as const;
+
+/**
+ * The depth of the deep health check (NONE, QUICK, MEDIUM or LONG).
+ */
+export type ComputeNodeGroupDeepHealthCheckOnStartProfile = (typeof ComputeNodeGroupDeepHealthCheckOnStartProfile)[keyof typeof ComputeNodeGroupDeepHealthCheckOnStartProfile];
+
+export const ComputeNodeGroupDeepHealthCheckOnStartRepairAction = {
+    Auto: "AUTO",
+    Replace: "REPLACE",
+    Isolate: "ISOLATE",
+    None: "NONE",
+} as const;
+
+/**
+ * The action AWS PCS takes on an instance that fails the deep health check.
+ */
+export type ComputeNodeGroupDeepHealthCheckOnStartRepairAction = (typeof ComputeNodeGroupDeepHealthCheckOnStartRepairAction)[keyof typeof ComputeNodeGroupDeepHealthCheckOnStartRepairAction];
+
+export const ComputeNodeGroupHealthMonitoringMode = {
+    None: "NONE",
+    Standard: "STANDARD",
+} as const;
+
+/**
+ * Whether health monitoring is turned on (STANDARD) or off (NONE).
+ */
+export type ComputeNodeGroupHealthMonitoringMode = (typeof ComputeNodeGroupHealthMonitoringMode)[keyof typeof ComputeNodeGroupHealthMonitoringMode];
+
+export const ComputeNodeGroupHealthMonitoringRepairAction = {
+    Auto: "AUTO",
+    Replace: "REPLACE",
+    Isolate: "ISOLATE",
+    None: "NONE",
+} as const;
+
+/**
+ * The action AWS PCS takes on an instance that fails health monitoring.
+ */
+export type ComputeNodeGroupHealthMonitoringRepairAction = (typeof ComputeNodeGroupHealthMonitoringRepairAction)[keyof typeof ComputeNodeGroupHealthMonitoringRepairAction];
 
 export const ComputeNodeGroupLaunchTemplateMode = {
     Custom: "CUSTOM",

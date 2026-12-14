@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.AppIntegrations
 {
     /// <summary>
-    /// Resource Type definition for AWS:AppIntegrations::Application
+    /// Resource Type definition for AWS::AppIntegrations::Application
     /// </summary>
     [AwsNativeResourceType("aws-native:appintegrations:Application")]
     public partial class Application : global::Pulumi.CustomResource
@@ -22,55 +22,55 @@ namespace Pulumi.AwsNative.AppIntegrations
         public Output<string> ApplicationArn { get; private set; } = null!;
 
         /// <summary>
-        /// The application configuration. Cannot be used when IsService is true.
+        /// The configuration settings for the application. Can't be used when IsService is true.
         /// </summary>
         [Output("applicationConfig")]
         public Output<Outputs.ApplicationConfig?> ApplicationConfig { get; private set; } = null!;
 
         /// <summary>
-        /// Application source config
+        /// The configuration for where the application should be loaded from.
         /// </summary>
         [Output("applicationSourceConfig")]
         public Output<Outputs.ApplicationSourceConfigProperties> ApplicationSourceConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The type of application
+        /// The type of application.
         /// </summary>
         [Output("applicationType")]
         public Output<Pulumi.AwsNative.AppIntegrations.ApplicationType?> ApplicationType { get; private set; } = null!;
 
         /// <summary>
-        /// The authentication configuration. Required when ApplicationType is A2A_SERVER.
+        /// The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
         /// </summary>
         [Output("authConfig")]
         public Output<Outputs.ApplicationAuthConfig?> AuthConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The id of the application.
+        /// A unique identifier for the application.
         /// </summary>
         [Output("awsId")]
         public Output<string> AwsId { get; private set; } = null!;
 
         /// <summary>
-        /// The application description.
+        /// The description of the application.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The iframe configuration
+        /// The iframe configuration for the application.
         /// </summary>
         [Output("iframeConfig")]
         public Output<Outputs.ApplicationIframeConfig?> IframeConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The initialization timeout in milliseconds. Required when IsService is true.
+        /// The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
         /// </summary>
         [Output("initializationTimeout")]
         public Output<int?> InitializationTimeout { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates if the application is a service
+        /// Indicates whether the application is a service.
         /// </summary>
         [Output("isService")]
         public Output<bool?> IsService { get; private set; } = null!;
@@ -82,7 +82,7 @@ namespace Pulumi.AwsNative.AppIntegrations
         public Output<string> LastModifiedRegion { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the application was last modified.
+        /// The last modified time of the application.
         /// </summary>
         [Output("lastModifiedTime")]
         public Output<string> LastModifiedTime { get; private set; } = null!;
@@ -106,7 +106,7 @@ namespace Pulumi.AwsNative.AppIntegrations
         public Output<ImmutableArray<string>> Permissions { get; private set; } = null!;
 
         /// <summary>
-        /// The tags (keys and values) associated with the application.
+        /// The tags used to organize, track, or control access for this resource.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableArray<Pulumi.AwsNative.Outputs.Tag>> Tags { get; private set; } = null!;
@@ -157,49 +157,49 @@ namespace Pulumi.AwsNative.AppIntegrations
     public sealed class ApplicationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The application configuration. Cannot be used when IsService is true.
+        /// The configuration settings for the application. Can't be used when IsService is true.
         /// </summary>
         [Input("applicationConfig")]
         public Input<Inputs.ApplicationConfigArgs>? ApplicationConfig { get; set; }
 
         /// <summary>
-        /// Application source config
+        /// The configuration for where the application should be loaded from.
         /// </summary>
         [Input("applicationSourceConfig", required: true)]
         public Input<Inputs.ApplicationSourceConfigPropertiesArgs> ApplicationSourceConfig { get; set; } = null!;
 
         /// <summary>
-        /// The type of application
+        /// The type of application.
         /// </summary>
         [Input("applicationType")]
         public Input<Pulumi.AwsNative.AppIntegrations.ApplicationType>? ApplicationType { get; set; }
 
         /// <summary>
-        /// The authentication configuration. Required when ApplicationType is A2A_SERVER.
+        /// The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
         /// </summary>
         [Input("authConfig")]
         public Input<Inputs.ApplicationAuthConfigArgs>? AuthConfig { get; set; }
 
         /// <summary>
-        /// The application description.
+        /// The description of the application.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The iframe configuration
+        /// The iframe configuration for the application.
         /// </summary>
         [Input("iframeConfig")]
         public Input<Inputs.ApplicationIframeConfigArgs>? IframeConfig { get; set; }
 
         /// <summary>
-        /// The initialization timeout in milliseconds. Required when IsService is true.
+        /// The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
         /// </summary>
         [Input("initializationTimeout")]
         public Input<int>? InitializationTimeout { get; set; }
 
         /// <summary>
-        /// Indicates if the application is a service
+        /// Indicates whether the application is a service.
         /// </summary>
         [Input("isService")]
         public Input<bool>? IsService { get; set; }
@@ -232,7 +232,7 @@ namespace Pulumi.AwsNative.AppIntegrations
         private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;
 
         /// <summary>
-        /// The tags (keys and values) associated with the application.
+        /// The tags used to organize, track, or control access for this resource.
         /// </summary>
         public InputList<Pulumi.AwsNative.Inputs.TagArgs> Tags
         {

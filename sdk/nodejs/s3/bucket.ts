@@ -595,6 +595,7 @@ export class Bucket extends pulumi.CustomResource {
      * Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.
      */
     declare public readonly corsConfiguration: pulumi.Output<outputs.s3.BucketCorsConfiguration | undefined>;
+    declare public readonly defaultStorageClass: pulumi.Output<enums.s3.BucketDefaultStorageClass | undefined>;
     /**
      * Returns the IPv4 DNS name of the specified bucket.
      *
@@ -716,6 +717,7 @@ export class Bucket extends pulumi.CustomResource {
             resourceInputs["bucketNamePrefix"] = args?.bucketNamePrefix;
             resourceInputs["bucketNamespace"] = args?.bucketNamespace;
             resourceInputs["corsConfiguration"] = args?.corsConfiguration;
+            resourceInputs["defaultStorageClass"] = args?.defaultStorageClass;
             resourceInputs["intelligentTieringConfigurations"] = args?.intelligentTieringConfigurations;
             resourceInputs["inventoryConfigurations"] = args?.inventoryConfigurations;
             resourceInputs["lifecycleConfiguration"] = args?.lifecycleConfiguration;
@@ -748,6 +750,7 @@ export class Bucket extends pulumi.CustomResource {
             resourceInputs["bucketNamePrefix"] = undefined /*out*/;
             resourceInputs["bucketNamespace"] = undefined /*out*/;
             resourceInputs["corsConfiguration"] = undefined /*out*/;
+            resourceInputs["defaultStorageClass"] = undefined /*out*/;
             resourceInputs["domainName"] = undefined /*out*/;
             resourceInputs["dualStackDomainName"] = undefined /*out*/;
             resourceInputs["intelligentTieringConfigurations"] = undefined /*out*/;
@@ -814,6 +817,7 @@ export interface BucketArgs {
      * Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.
      */
     corsConfiguration?: pulumi.Input<inputs.s3.BucketCorsConfigurationArgs | undefined>;
+    defaultStorageClass?: pulumi.Input<enums.s3.BucketDefaultStorageClass | undefined>;
     /**
      * Defines how Amazon S3 handles Intelligent-Tiering storage.
      */

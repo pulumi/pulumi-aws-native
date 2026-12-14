@@ -63,6 +63,11 @@ namespace Pulumi.AwsNative.RolesAnywhere
     [OutputType]
     public sealed class GetTrustAnchorResult
     {
+        public readonly string? AliasArn;
+        /// <summary>
+        /// The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        /// </summary>
+        public readonly string? AliasName;
         public readonly bool? CrlDpRevocationEnabled;
         /// <summary>
         /// Indicates whether the trust anchor is enabled.
@@ -95,6 +100,10 @@ namespace Pulumi.AwsNative.RolesAnywhere
 
         [OutputConstructor]
         private GetTrustAnchorResult(
+            string? aliasArn,
+
+            string? aliasName,
+
             bool? crlDpRevocationEnabled,
 
             bool? enabled,
@@ -111,6 +120,8 @@ namespace Pulumi.AwsNative.RolesAnywhere
 
             string? trustAnchorId)
         {
+            AliasArn = aliasArn;
+            AliasName = aliasName;
             CrlDpRevocationEnabled = crlDpRevocationEnabled;
             Enabled = enabled;
             Name = name;

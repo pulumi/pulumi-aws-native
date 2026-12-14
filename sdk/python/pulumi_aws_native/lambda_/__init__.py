@@ -19,6 +19,7 @@ from .get_code_signing_config import *
 from .get_event_invoke_config import *
 from .get_event_source_mapping import *
 from .get_function import *
+from .get_layer import *
 from .get_layer_version import *
 from .get_layer_version_permission import *
 from .get_microvm_image import *
@@ -33,6 +34,7 @@ from .get_version import *
 from .get_web_function import *
 from .get_web_function_endpoint import *
 from .get_web_function_revision import *
+from .layer import *
 from .layer_version import *
 from .layer_version_permission import *
 from .microvm_image import *

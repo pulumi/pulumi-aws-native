@@ -55,6 +55,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &StackSet{}
 	case "aws-native:cloudformation:TypeActivation":
 		r = &TypeActivation{}
+	case "aws-native:cloudformation:TypePolicy":
+		r = &TypePolicy{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

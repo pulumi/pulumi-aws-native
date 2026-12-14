@@ -215,7 +215,7 @@ type Parameter struct {
 	// A regular expression used to validate the parameter value. For example, for ``String`` types with values restricted to numbers, you can specify the following: ``AllowedPattern=^\d+$``
 	AllowedPattern pulumi.StringPtrOutput `pulumi:"allowedPattern"`
 	Arn            pulumi.StringOutput    `pulumi:"arn"`
-	// The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+	// The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
 	DataType ParameterDataTypePtrOutput `pulumi:"dataType"`
 	// Information about the parameter.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -296,7 +296,7 @@ func ParameterExists(ctx *pulumi.Context,
 type parameterArgs struct {
 	// A regular expression used to validate the parameter value. For example, for ``String`` types with values restricted to numbers, you can specify the following: ``AllowedPattern=^\d+$``
 	AllowedPattern *string `pulumi:"allowedPattern"`
-	// The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+	// The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
 	DataType *ParameterDataType `pulumi:"dataType"`
 	// Information about the parameter.
 	Description *string `pulumi:"description"`
@@ -323,7 +323,7 @@ type parameterArgs struct {
 type ParameterArgs struct {
 	// A regular expression used to validate the parameter value. For example, for ``String`` types with values restricted to numbers, you can specify the following: ``AllowedPattern=^\d+$``
 	AllowedPattern pulumi.StringPtrInput
-	// The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+	// The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
 	DataType ParameterDataTypePtrInput
 	// Information about the parameter.
 	Description pulumi.StringPtrInput
@@ -392,7 +392,7 @@ func (o ParameterOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Parameter) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The data type of the parameter, such as “text“ or “aws:ec2:image“. The default is “text“.
+// The data type of the parameter, such as “text“, “aws:ec2:image“, or “json“. The default is “text“. For the list of data types, see the “DataType“ parameter of “PutParameter“.
 func (o ParameterOutput) DataType() ParameterDataTypePtrOutput {
 	return o.ApplyT(func(v *Parameter) ParameterDataTypePtrOutput { return v.DataType }).(ParameterDataTypePtrOutput)
 }

@@ -87,6 +87,8 @@ if typing.TYPE_CHECKING:
     b2bi = __b2bi
     import pulumi_aws_native.backup as __backup
     backup = __backup
+    import pulumi_aws_native.backupexternal as __backupexternal
+    backupexternal = __backupexternal
     import pulumi_aws_native.backupgateway as __backupgateway
     backupgateway = __backupgateway
     import pulumi_aws_native.batch as __batch
@@ -652,6 +654,7 @@ else:
     awsexternalanthropic = _utilities.lazy_import('pulumi_aws_native.awsexternalanthropic')
     b2bi = _utilities.lazy_import('pulumi_aws_native.b2bi')
     backup = _utilities.lazy_import('pulumi_aws_native.backup')
+    backupexternal = _utilities.lazy_import('pulumi_aws_native.backupexternal')
     backupgateway = _utilities.lazy_import('pulumi_aws_native.backupgateway')
     batch = _utilities.lazy_import('pulumi_aws_native.batch')
     bcm = _utilities.lazy_import('pulumi_aws_native.bcm')
@@ -1316,6 +1319,17 @@ _utilities.register(
  },
  {
   "pkg": "aws-native",
+  "mod": "backupexternal",
+  "fqn": "pulumi_aws_native.backupexternal",
+  "classes": {
+   "aws-native:backupexternal:Appliance": "Appliance",
+   "aws-native:backupexternal:ApplianceNode": "ApplianceNode",
+   "aws-native:backupexternal:ResourceProvider": "ResourceProvider",
+   "aws-native:backupexternal:ResourceTarget": "ResourceTarget"
+  }
+ },
+ {
+  "pkg": "aws-native",
   "mod": "backupgateway",
   "fqn": "pulumi_aws_native.backupgateway",
   "classes": {
@@ -1522,7 +1536,8 @@ _utilities.register(
   "fqn": "pulumi_aws_native.chime",
   "classes": {
    "aws-native:chime:MediaInsightsPipelineConfiguration": "MediaInsightsPipelineConfiguration",
-   "aws-native:chime:MediaPipelineKinesisVideoStreamPool": "MediaPipelineKinesisVideoStreamPool"
+   "aws-native:chime:MediaPipelineKinesisVideoStreamPool": "MediaPipelineKinesisVideoStreamPool",
+   "aws-native:chime:SipMediaApplication": "SipMediaApplication"
   }
  },
  {
@@ -1589,7 +1604,8 @@ _utilities.register(
    "aws-native:cloudformation:ResourceVersion": "ResourceVersion",
    "aws-native:cloudformation:Stack": "Stack",
    "aws-native:cloudformation:StackSet": "StackSet",
-   "aws-native:cloudformation:TypeActivation": "TypeActivation"
+   "aws-native:cloudformation:TypeActivation": "TypeActivation",
+   "aws-native:cloudformation:TypePolicy": "TypePolicy"
   }
  },
  {
@@ -2165,7 +2181,8 @@ _utilities.register(
   "mod": "dsql",
   "fqn": "pulumi_aws_native.dsql",
   "classes": {
-   "aws-native:dsql:Cluster": "Cluster"
+   "aws-native:dsql:Cluster": "Cluster",
+   "aws-native:dsql:Stream": "Stream"
   }
  },
  {
@@ -3121,6 +3138,7 @@ _utilities.register(
    "aws-native:lambda:EventInvokeConfig": "EventInvokeConfig",
    "aws-native:lambda:EventSourceMapping": "EventSourceMapping",
    "aws-native:lambda:Function": "Function",
+   "aws-native:lambda:Layer": "Layer",
    "aws-native:lambda:LayerVersion": "LayerVersion",
    "aws-native:lambda:LayerVersionPermission": "LayerVersionPermission",
    "aws-native:lambda:MicrovmImage": "MicrovmImage",
@@ -3549,6 +3567,7 @@ _utilities.register(
   "mod": "observabilityadmin",
   "fqn": "pulumi_aws_native.observabilityadmin",
   "classes": {
+   "aws-native:observabilityadmin:Connector": "Connector",
    "aws-native:observabilityadmin:DatasetIntegration": "DatasetIntegration",
    "aws-native:observabilityadmin:OrganizationCentralizationRule": "OrganizationCentralizationRule",
    "aws-native:observabilityadmin:OrganizationTelemetryRule": "OrganizationTelemetryRule",
@@ -3563,6 +3582,8 @@ _utilities.register(
   "mod": "odb",
   "fqn": "pulumi_aws_native.odb",
   "classes": {
+   "aws-native:odb:AutonomousDatabase": "AutonomousDatabase",
+   "aws-native:odb:AutonomousDatabaseBackup": "AutonomousDatabaseBackup",
    "aws-native:odb:CloudAutonomousVmCluster": "CloudAutonomousVmCluster",
    "aws-native:odb:CloudExadataInfrastructure": "CloudExadataInfrastructure",
    "aws-native:odb:CloudVmCluster": "CloudVmCluster",

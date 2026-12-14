@@ -21,9 +21,52 @@
           "type" : "string",
           "maxLength" : 63,
           "minLength" : 1
+        },
+        "MultiRegionSettings" : {
+          "$ref" : "#/definitions/MultiRegionJobAttachmentSettings"
         }
       },
       "required" : [ "RootPrefix", "S3BucketName" ],
+      "additionalProperties" : false
+    },
+    "MultiRegionJobAttachmentSettings" : {
+      "type" : "object",
+      "properties" : {
+        "Regions" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/RegionalJobAttachmentSetting"
+          },
+          "maxItems" : 100,
+          "minItems" : 1,
+          "uniqueItems" : true,
+          "insertionOrder" : false
+        }
+      },
+      "required" : [ "Regions" ],
+      "additionalProperties" : false
+    },
+    "RegionalJobAttachmentSetting" : {
+      "type" : "object",
+      "properties" : {
+        "Region" : {
+          "type" : "string",
+          "maxLength" : 64,
+          "minLength" : 1
+        },
+        "S3BucketName" : {
+          "type" : "string",
+          "maxLength" : 63,
+          "minLength" : 3,
+          "pattern" : "(?!^(\\d+\\.)+\\d+$)(^(([a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9])\\.)*([a-z0-9]|[a-z0-9][a-z0-9\\-]*[a-z0-9])$)"
+        },
+        "RootPrefix" : {
+          "type" : "string",
+          "maxLength" : 63,
+          "minLength" : 1
+        }
+      },
+      "required" : [ "Region", "RootPrefix", "S3BucketName" ],
       "additionalProperties" : false
     },
     "JobRunAsUser" : {

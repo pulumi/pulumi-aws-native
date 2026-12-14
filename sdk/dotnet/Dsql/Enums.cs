@@ -36,4 +36,99 @@ namespace Pulumi.AwsNative.Dsql
 
         public override string ToString() => _value;
     }
+
+    /// <summary>
+    /// The format of the stream records.
+    /// </summary>
+    [EnumType]
+    public readonly struct StreamFormat : IEquatable<StreamFormat>
+    {
+        private readonly string _value;
+
+        private StreamFormat(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static StreamFormat Json { get; } = new StreamFormat("JSON");
+
+        public static bool operator ==(StreamFormat left, StreamFormat right) => left.Equals(right);
+        public static bool operator !=(StreamFormat left, StreamFormat right) => !left.Equals(right);
+
+        public static explicit operator string(StreamFormat value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is StreamFormat other && Equals(other);
+        public bool Equals(StreamFormat other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The ordering mode for the stream. Determines how change events are ordered when delivered to the target.
+    /// </summary>
+    [EnumType]
+    public readonly struct StreamOrdering : IEquatable<StreamOrdering>
+    {
+        private readonly string _value;
+
+        private StreamOrdering(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static StreamOrdering Unordered { get; } = new StreamOrdering("UNORDERED");
+
+        public static bool operator ==(StreamOrdering left, StreamOrdering right) => left.Equals(right);
+        public static bool operator !=(StreamOrdering left, StreamOrdering right) => !left.Equals(right);
+
+        public static explicit operator string(StreamOrdering value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is StreamOrdering other && Equals(other);
+        public bool Equals(StreamOrdering other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The current status of the stream.
+    /// </summary>
+    [EnumType]
+    public readonly struct StreamStatus : IEquatable<StreamStatus>
+    {
+        private readonly string _value;
+
+        private StreamStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static StreamStatus Creating { get; } = new StreamStatus("CREATING");
+        public static StreamStatus Active { get; } = new StreamStatus("ACTIVE");
+        public static StreamStatus Deleting { get; } = new StreamStatus("DELETING");
+        public static StreamStatus Deleted { get; } = new StreamStatus("DELETED");
+        public static StreamStatus Failed { get; } = new StreamStatus("FAILED");
+        public static StreamStatus Impaired { get; } = new StreamStatus("IMPAIRED");
+
+        public static bool operator ==(StreamStatus left, StreamStatus right) => left.Equals(right);
+        public static bool operator !=(StreamStatus left, StreamStatus right) => !left.Equals(right);
+
+        public static explicit operator string(StreamStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is StreamStatus other && Equals(other);
+        public bool Equals(StreamStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
 }

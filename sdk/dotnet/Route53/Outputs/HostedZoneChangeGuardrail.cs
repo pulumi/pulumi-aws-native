@@ -10,15 +10,18 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Route53.Outputs
 {
 
+    /// <summary>
+    /// A Change Guardrail setting for a hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change.
+    /// </summary>
     [OutputType]
     public sealed class HostedZoneChangeGuardrail
     {
         /// <summary>
-        /// The name of the Change Guardrail.
+        /// The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
         /// </summary>
         public readonly Pulumi.AwsNative.Route53.HostedZoneChangeGuardrailName Name;
         /// <summary>
-        /// The status of the Change Guardrail. ENABLED makes Route 53 block the corresponding destructive change; DISABLED turns the guardrail off.
+        /// The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.
         /// </summary>
         public readonly Pulumi.AwsNative.Route53.HostedZoneChangeGuardrailStatus Status;
 

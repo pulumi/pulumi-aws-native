@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Resource Type definition for AWS:AppIntegrations::Application
+// Resource Type definition for AWS::AppIntegrations::Application
 func LookupApplication(ctx *pulumi.Context, args *LookupApplicationArgs, opts ...pulumi.InvokeOption) (*LookupApplicationResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv LookupApplicationResult
@@ -31,27 +31,27 @@ type LookupApplicationArgs struct {
 type LookupApplicationResult struct {
 	// The Amazon Resource Name (ARN) of the application.
 	ApplicationArn *string `pulumi:"applicationArn"`
-	// The application configuration. Cannot be used when IsService is true.
+	// The configuration settings for the application. Can't be used when IsService is true.
 	ApplicationConfig *ApplicationConfig `pulumi:"applicationConfig"`
-	// Application source config
+	// The configuration for where the application should be loaded from.
 	ApplicationSourceConfig *ApplicationSourceConfigProperties `pulumi:"applicationSourceConfig"`
-	// The type of application
+	// The type of application.
 	ApplicationType *ApplicationType `pulumi:"applicationType"`
-	// The authentication configuration. Required when ApplicationType is A2A_SERVER.
+	// The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
 	AuthConfig *ApplicationAuthConfig `pulumi:"authConfig"`
-	// The application description.
+	// The description of the application.
 	Description *string `pulumi:"description"`
-	// The id of the application.
+	// A unique identifier for the application.
 	Id *string `pulumi:"id"`
-	// The iframe configuration
+	// The iframe configuration for the application.
 	IframeConfig *ApplicationIframeConfig `pulumi:"iframeConfig"`
-	// The initialization timeout in milliseconds. Required when IsService is true.
+	// The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
 	InitializationTimeout *int `pulumi:"initializationTimeout"`
-	// Indicates if the application is a service
+	// Indicates whether the application is a service.
 	IsService *bool `pulumi:"isService"`
 	// The region in which the application was last modified.
 	LastModifiedRegion *string `pulumi:"lastModifiedRegion"`
-	// The time when the application was last modified.
+	// The last modified time of the application.
 	LastModifiedTime *string `pulumi:"lastModifiedTime"`
 	// The name of the application.
 	Name *string `pulumi:"name"`
@@ -59,7 +59,7 @@ type LookupApplicationResult struct {
 	Namespace *string `pulumi:"namespace"`
 	// The configuration of events or requests that the application has access to.
 	Permissions []string `pulumi:"permissions"`
-	// The tags (keys and values) associated with the application.
+	// The tags used to organize, track, or control access for this resource.
 	Tags []aws.Tag `pulumi:"tags"`
 }
 
@@ -96,47 +96,47 @@ func (o LookupApplicationResultOutput) ApplicationArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupApplicationResult) *string { return v.ApplicationArn }).(pulumi.StringPtrOutput)
 }
 
-// The application configuration. Cannot be used when IsService is true.
+// The configuration settings for the application. Can't be used when IsService is true.
 func (o LookupApplicationResultOutput) ApplicationConfig() ApplicationConfigPtrOutput {
 	return o.ApplyT(func(v LookupApplicationResult) *ApplicationConfig { return v.ApplicationConfig }).(ApplicationConfigPtrOutput)
 }
 
-// Application source config
+// The configuration for where the application should be loaded from.
 func (o LookupApplicationResultOutput) ApplicationSourceConfig() ApplicationSourceConfigPropertiesPtrOutput {
 	return o.ApplyT(func(v LookupApplicationResult) *ApplicationSourceConfigProperties { return v.ApplicationSourceConfig }).(ApplicationSourceConfigPropertiesPtrOutput)
 }
 
-// The type of application
+// The type of application.
 func (o LookupApplicationResultOutput) ApplicationType() ApplicationTypePtrOutput {
 	return o.ApplyT(func(v LookupApplicationResult) *ApplicationType { return v.ApplicationType }).(ApplicationTypePtrOutput)
 }
 
-// The authentication configuration. Required when ApplicationType is A2A_SERVER.
+// The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
 func (o LookupApplicationResultOutput) AuthConfig() ApplicationAuthConfigPtrOutput {
 	return o.ApplyT(func(v LookupApplicationResult) *ApplicationAuthConfig { return v.AuthConfig }).(ApplicationAuthConfigPtrOutput)
 }
 
-// The application description.
+// The description of the application.
 func (o LookupApplicationResultOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupApplicationResult) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The id of the application.
+// A unique identifier for the application.
 func (o LookupApplicationResultOutput) Id() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupApplicationResult) *string { return v.Id }).(pulumi.StringPtrOutput)
 }
 
-// The iframe configuration
+// The iframe configuration for the application.
 func (o LookupApplicationResultOutput) IframeConfig() ApplicationIframeConfigPtrOutput {
 	return o.ApplyT(func(v LookupApplicationResult) *ApplicationIframeConfig { return v.IframeConfig }).(ApplicationIframeConfigPtrOutput)
 }
 
-// The initialization timeout in milliseconds. Required when IsService is true.
+// The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
 func (o LookupApplicationResultOutput) InitializationTimeout() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v LookupApplicationResult) *int { return v.InitializationTimeout }).(pulumi.IntPtrOutput)
 }
 
-// Indicates if the application is a service
+// Indicates whether the application is a service.
 func (o LookupApplicationResultOutput) IsService() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v LookupApplicationResult) *bool { return v.IsService }).(pulumi.BoolPtrOutput)
 }
@@ -146,7 +146,7 @@ func (o LookupApplicationResultOutput) LastModifiedRegion() pulumi.StringPtrOutp
 	return o.ApplyT(func(v LookupApplicationResult) *string { return v.LastModifiedRegion }).(pulumi.StringPtrOutput)
 }
 
-// The time when the application was last modified.
+// The last modified time of the application.
 func (o LookupApplicationResultOutput) LastModifiedTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupApplicationResult) *string { return v.LastModifiedTime }).(pulumi.StringPtrOutput)
 }
@@ -166,7 +166,7 @@ func (o LookupApplicationResultOutput) Permissions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupApplicationResult) []string { return v.Permissions }).(pulumi.StringArrayOutput)
 }
 
-// The tags (keys and values) associated with the application.
+// The tags used to organize, track, or control access for this resource.
 func (o LookupApplicationResultOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v LookupApplicationResult) []aws.Tag { return v.Tags }).(aws.TagArrayOutput)
 }

@@ -30,6 +30,7 @@ export interface GetHubV2Result {
      */
     readonly hubV2Arn?: string;
     readonly networkScanning?: outputs.securityhub.HubV2NetworkScanning;
+    readonly securityHubPlan?: enums.securityhub.HubV2SecurityHubPlan;
     /**
      * The date and time when the service was enabled in the account.
      */

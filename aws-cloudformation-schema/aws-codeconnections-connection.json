@@ -60,6 +60,12 @@
       "maxLength" : 256,
       "pattern" : "arn:aws(-[\\w]+)*:.+:.+:[0-9]{12}:.+"
     },
+    "ProviderEndpoint" : {
+      "description" : "The URL of the GitHub Enterprise Cloud with data residency tenant, for example https://subdomain.ghe.com. Required when ProviderType is GitHubEnterpriseCloudDataResidency.",
+      "type" : "string",
+      "minLength" : 1,
+      "maxLength" : 512
+    },
     "Tags" : {
       "description" : "Specifies the tags applied to a connection.",
       "type" : "array",
@@ -70,7 +76,10 @@
     }
   },
   "required" : [ "ConnectionName" ],
-  "createOnlyProperties" : [ "/properties/ConnectionName", "/properties/ProviderType", "/properties/HostArn" ],
+  "propertyTransform" : {
+    "/properties/ProviderEndpoint" : "'https://' & $substringAfter($substringAfter('/' & $lowercase($substringBefore($substringAfter($substringBefore($substringBefore($substringBefore($substringAfter(ProviderEndpoint, '://'), '/'), '?'), '#'), '@'), ':')), '/api.'), '/')"
+  },
+  "createOnlyProperties" : [ "/properties/ConnectionName", "/properties/ProviderType", "/properties/HostArn", "/properties/ProviderEndpoint" ],
   "readOnlyProperties" : [ "/properties/ConnectionArn", "/properties/ConnectionStatus", "/properties/OwnerAccountId" ],
   "primaryIdentifier" : [ "/properties/ConnectionArn" ],
   "tagging" : {

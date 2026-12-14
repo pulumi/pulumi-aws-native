@@ -34,6 +34,18 @@ export interface GetOidcProviderResult {
      */
     readonly clientIdList?: string[];
     /**
+     * The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+     */
+    readonly contextProvider?: outputs.iam.OidcProviderContextProvider;
+    /**
+     * The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+     */
+    readonly identityCenterInstanceArn?: string;
+    /**
+     * The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance.
+     */
+    readonly identityStoreArn?: string;
+    /**
      * A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide* .
      */
     readonly tags?: outputs.Tag[];

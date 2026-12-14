@@ -26,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetBucketResult:
-    def __init__(__self__, abac_status=None, accelerate_configuration=None, analytics_configurations=None, arn=None, bucket_encryption=None, cors_configuration=None, domain_name=None, dual_stack_domain_name=None, intelligent_tiering_configurations=None, inventory_configurations=None, lifecycle_configuration=None, logging_configuration=None, metadata_configuration=None, metadata_table_configuration=None, metrics_configurations=None, notification_configuration=None, object_lock_configuration=None, object_lock_enabled=None, ownership_controls=None, public_access_block_configuration=None, regional_domain_name=None, replication_configuration=None, tags=None, versioning_configuration=None, website_configuration=None, website_url=None):
+    def __init__(__self__, abac_status=None, accelerate_configuration=None, analytics_configurations=None, arn=None, bucket_encryption=None, cors_configuration=None, default_storage_class=None, domain_name=None, dual_stack_domain_name=None, intelligent_tiering_configurations=None, inventory_configurations=None, lifecycle_configuration=None, logging_configuration=None, metadata_configuration=None, metadata_table_configuration=None, metrics_configurations=None, notification_configuration=None, object_lock_configuration=None, object_lock_enabled=None, ownership_controls=None, public_access_block_configuration=None, regional_domain_name=None, replication_configuration=None, tags=None, versioning_configuration=None, website_configuration=None, website_url=None):
         if abac_status and not isinstance(abac_status, str):
             raise TypeError("Expected argument 'abac_status' to be a str")
         pulumi.set(__self__, "abac_status", abac_status)
@@ -45,6 +45,9 @@ class GetBucketResult:
         if cors_configuration and not isinstance(cors_configuration, dict):
             raise TypeError("Expected argument 'cors_configuration' to be a dict")
         pulumi.set(__self__, "cors_configuration", cors_configuration)
+        if default_storage_class and not isinstance(default_storage_class, str):
+            raise TypeError("Expected argument 'default_storage_class' to be a str")
+        pulumi.set(__self__, "default_storage_class", default_storage_class)
         if domain_name and not isinstance(domain_name, str):
             raise TypeError("Expected argument 'domain_name' to be a str")
         pulumi.set(__self__, "domain_name", domain_name)
@@ -155,6 +158,11 @@ class GetBucketResult:
         Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.
         """
         return pulumi.get(self, "cors_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultStorageClass")
+    def default_storage_class(self) -> Optional['BucketDefaultStorageClass']:
+        return pulumi.get(self, "default_storage_class")
 
     @_builtins.property
     @pulumi.getter(name="domainName")
@@ -349,6 +357,7 @@ class AwaitableGetBucketResult(GetBucketResult):
             arn=self.arn,
             bucket_encryption=self.bucket_encryption,
             cors_configuration=self.cors_configuration,
+            default_storage_class=self.default_storage_class,
             domain_name=self.domain_name,
             dual_stack_domain_name=self.dual_stack_domain_name,
             intelligent_tiering_configurations=self.intelligent_tiering_configurations,
@@ -393,6 +402,7 @@ def get_bucket(bucket_name: Optional[_builtins.str] = None,
         arn=pulumi.get(__ret__, 'arn'),
         bucket_encryption=pulumi.get(__ret__, 'bucket_encryption'),
         cors_configuration=pulumi.get(__ret__, 'cors_configuration'),
+        default_storage_class=pulumi.get(__ret__, 'default_storage_class'),
         domain_name=pulumi.get(__ret__, 'domain_name'),
         dual_stack_domain_name=pulumi.get(__ret__, 'dual_stack_domain_name'),
         intelligent_tiering_configurations=pulumi.get(__ret__, 'intelligent_tiering_configurations'),
@@ -434,6 +444,7 @@ def get_bucket_output(bucket_name: pulumi.Input[Optional[_builtins.str]] = None,
         arn=pulumi.get(__response__, 'arn'),
         bucket_encryption=pulumi.get(__response__, 'bucket_encryption'),
         cors_configuration=pulumi.get(__response__, 'cors_configuration'),
+        default_storage_class=pulumi.get(__response__, 'default_storage_class'),
         domain_name=pulumi.get(__response__, 'domain_name'),
         dual_stack_domain_name=pulumi.get(__response__, 'dual_stack_domain_name'),
         intelligent_tiering_configurations=pulumi.get(__response__, 'intelligent_tiering_configurations'),

@@ -806,7 +806,8 @@ type Bucket struct {
 	BucketNamePrefix pulumi.StringPtrOutput   `pulumi:"bucketNamePrefix"`
 	BucketNamespace  BucketNamespacePtrOutput `pulumi:"bucketNamespace"`
 	// Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.
-	CorsConfiguration BucketCorsConfigurationPtrOutput `pulumi:"corsConfiguration"`
+	CorsConfiguration   BucketCorsConfigurationPtrOutput   `pulumi:"corsConfiguration"`
+	DefaultStorageClass BucketDefaultStorageClassPtrOutput `pulumi:"defaultStorageClass"`
 	// Returns the IPv4 DNS name of the specified bucket.
 	//
 	// Example: `DOC-EXAMPLE-BUCKET.s3.amazonaws.com`
@@ -940,7 +941,8 @@ type bucketArgs struct {
 	BucketNamePrefix *string          `pulumi:"bucketNamePrefix"`
 	BucketNamespace  *BucketNamespace `pulumi:"bucketNamespace"`
 	// Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.
-	CorsConfiguration *BucketCorsConfiguration `pulumi:"corsConfiguration"`
+	CorsConfiguration   *BucketCorsConfiguration   `pulumi:"corsConfiguration"`
+	DefaultStorageClass *BucketDefaultStorageClass `pulumi:"defaultStorageClass"`
 	// Defines how Amazon S3 handles Intelligent-Tiering storage.
 	IntelligentTieringConfigurations []BucketIntelligentTieringConfiguration `pulumi:"intelligentTieringConfigurations"`
 	// Specifies the S3 Inventory configuration for an Amazon S3 bucket. For more information, see [GET Bucket inventory](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketGETInventoryConfig.html) in the *Amazon S3 API Reference*.
@@ -1004,7 +1006,8 @@ type BucketArgs struct {
 	BucketNamePrefix pulumi.StringPtrInput
 	BucketNamespace  BucketNamespacePtrInput
 	// Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.
-	CorsConfiguration BucketCorsConfigurationPtrInput
+	CorsConfiguration   BucketCorsConfigurationPtrInput
+	DefaultStorageClass BucketDefaultStorageClassPtrInput
 	// Defines how Amazon S3 handles Intelligent-Tiering storage.
 	IntelligentTieringConfigurations BucketIntelligentTieringConfigurationArrayInput
 	// Specifies the S3 Inventory configuration for an Amazon S3 bucket. For more information, see [GET Bucket inventory](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTBucketGETInventoryConfig.html) in the *Amazon S3 API Reference*.
@@ -1138,6 +1141,10 @@ func (o BucketOutput) BucketNamespace() BucketNamespacePtrOutput {
 // Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.
 func (o BucketOutput) CorsConfiguration() BucketCorsConfigurationPtrOutput {
 	return o.ApplyT(func(v *Bucket) BucketCorsConfigurationPtrOutput { return v.CorsConfiguration }).(BucketCorsConfigurationPtrOutput)
+}
+
+func (o BucketOutput) DefaultStorageClass() BucketDefaultStorageClassPtrOutput {
+	return o.ApplyT(func(v *Bucket) BucketDefaultStorageClassPtrOutput { return v.DefaultStorageClass }).(BucketDefaultStorageClassPtrOutput)
 }
 
 // Returns the IPv4 DNS name of the specified bucket.

@@ -10,16 +10,46 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Ecs.Outputs
 {
 
+    /// <summary>
+    /// The health check configuration that a gateway uses to evaluate the targets associated with a gateway connector.
+    /// </summary>
     [OutputType]
     public sealed class ServiceGatewayConnectorHealthCheck
     {
+        /// <summary>
+        /// The approximate amount of time, in seconds, between health checks of an individual target.
+        /// </summary>
         public readonly int? HealthCheckIntervalSeconds;
+        /// <summary>
+        /// The destination path for health check requests.
+        /// </summary>
         public readonly string? HealthCheckPath;
+        /// <summary>
+        /// The port that the gateway uses to perform health checks on the targets.
+        /// </summary>
         public readonly int? HealthCheckPort;
+        /// <summary>
+        /// The protocol that the gateway uses to perform health checks.
+        ///  Valid values:
+        ///   +  ``HTTP`` - Health checks are performed over HTTP.
+        ///   +  ``HTTPS`` - Health checks are performed over HTTPS.
+        /// </summary>
         public readonly Pulumi.AwsNative.Ecs.ServiceGatewayConnectorHealthCheckHealthCheckProtocol? HealthCheckProtocol;
+        /// <summary>
+        /// The amount of time, in seconds, during which no response from a target means a failed health check.
+        /// </summary>
         public readonly int? HealthCheckTimeoutSeconds;
+        /// <summary>
+        /// The number of consecutive successful health checks that a target must pass before the gateway considers it healthy.
+        /// </summary>
         public readonly int? HealthyThresholdCount;
+        /// <summary>
+        /// The HTTP or gRPC codes that indicate a successful health check response from a target.
+        /// </summary>
         public readonly Outputs.ServiceGatewayConnectorHealthCheckMatcher? Matcher;
+        /// <summary>
+        /// The number of consecutive failed health checks that a target must fail before the gateway considers it unhealthy.
+        /// </summary>
         public readonly int? UnhealthyThresholdCount;
 
         [OutputConstructor]

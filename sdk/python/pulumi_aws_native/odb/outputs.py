@@ -17,6 +17,26 @@ from . import outputs
 from ._enums import *
 
 __all__ = [
+    'AutonomousDatabaseAdminPasswordSourceConfiguration',
+    'AutonomousDatabaseApex',
+    'AutonomousDatabaseAwsEncryptionKeyConfiguration',
+    'AutonomousDatabaseCloneToRefreshableConfiguration',
+    'AutonomousDatabaseConnectionStrings',
+    'AutonomousDatabaseConnectionUrls',
+    'AutonomousDatabaseCrossRegionDataGuardConfiguration',
+    'AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration',
+    'AutonomousDatabaseCustomerContact',
+    'AutonomousDatabaseDatabaseCloneConfiguration',
+    'AutonomousDatabaseDatabaseStandbySummary',
+    'AutonomousDatabaseDatabaseTool',
+    'AutonomousDatabaseDisasterRecoveryConfiguration',
+    'AutonomousDatabaseEncryptionKeyConfiguration',
+    'AutonomousDatabaseLongTermBackupSchedule',
+    'AutonomousDatabasePointInTimeRestoreConfiguration',
+    'AutonomousDatabaseResourcePoolSummary',
+    'AutonomousDatabaseRestoreFromBackupConfiguration',
+    'AutonomousDatabaseScheduledOperationDetails',
+    'AutonomousDatabaseSourceConfiguration',
     'CloudAutonomousVmClusterIamRole',
     'CloudAutonomousVmClusterMaintenanceWindow',
     'CloudExadataInfrastructureCustomerContact',
@@ -34,6 +54,1412 @@ __all__ = [
     'OdbNetworkManagedServicesStsAccessProperties',
     'OdbNetworkManagedServicesZeroEtlAccessProperties',
 ]
+
+@pulumi.output_type
+class AutonomousDatabaseAdminPasswordSourceConfiguration(dict):
+    """
+    The AWS Secrets Manager configuration for the ADMIN password.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "secretArn":
+            suggest = "secret_arn"
+        elif key == "externalIdType":
+            suggest = "external_id_type"
+        elif key == "iamRoleArn":
+            suggest = "iam_role_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseAdminPasswordSourceConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseAdminPasswordSourceConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseAdminPasswordSourceConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 secret_arn: _builtins.str,
+                 external_id_type: Optional['AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType'] = None,
+                 iam_role_arn: Optional[_builtins.str] = None):
+        """
+        The AWS Secrets Manager configuration for the ADMIN password.
+
+        :param _builtins.str secret_arn: The ARN of the AWS Secrets Manager secret that contains the ADMIN password.
+        :param 'AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType' external_id_type: The type of external ID used for the role assumption.
+        :param _builtins.str iam_role_arn: The ARN of the IAM role that grants access to the secret.
+        """
+        pulumi.set(__self__, "secret_arn", secret_arn)
+        if external_id_type is not None:
+            pulumi.set(__self__, "external_id_type", external_id_type)
+        if iam_role_arn is not None:
+            pulumi.set(__self__, "iam_role_arn", iam_role_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="secretArn")
+    def secret_arn(self) -> _builtins.str:
+        """
+        The ARN of the AWS Secrets Manager secret that contains the ADMIN password.
+        """
+        return pulumi.get(self, "secret_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="externalIdType")
+    def external_id_type(self) -> Optional['AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType']:
+        """
+        The type of external ID used for the role assumption.
+        """
+        return pulumi.get(self, "external_id_type")
+
+    @_builtins.property
+    @pulumi.getter(name="iamRoleArn")
+    def iam_role_arn(self) -> Optional[_builtins.str]:
+        """
+        The ARN of the IAM role that grants access to the secret.
+        """
+        return pulumi.get(self, "iam_role_arn")
+
+
+@pulumi.output_type
+class AutonomousDatabaseApex(dict):
+    """
+    Oracle APEX Application Development details.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "apexVersion":
+            suggest = "apex_version"
+        elif key == "ordsVersion":
+            suggest = "ords_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseApex. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseApex.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseApex.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 apex_version: Optional[_builtins.str] = None,
+                 ords_version: Optional[_builtins.str] = None):
+        """
+        Oracle APEX Application Development details.
+
+        :param _builtins.str apex_version: The Oracle APEX version.
+        :param _builtins.str ords_version: The Oracle REST Data Services (ORDS) version.
+        """
+        if apex_version is not None:
+            pulumi.set(__self__, "apex_version", apex_version)
+        if ords_version is not None:
+            pulumi.set(__self__, "ords_version", ords_version)
+
+    @_builtins.property
+    @pulumi.getter(name="apexVersion")
+    def apex_version(self) -> Optional[_builtins.str]:
+        """
+        The Oracle APEX version.
+        """
+        return pulumi.get(self, "apex_version")
+
+    @_builtins.property
+    @pulumi.getter(name="ordsVersion")
+    def ords_version(self) -> Optional[_builtins.str]:
+        """
+        The Oracle REST Data Services (ORDS) version.
+        """
+        return pulumi.get(self, "ords_version")
+
+
+@pulumi.output_type
+class AutonomousDatabaseAwsEncryptionKeyConfiguration(dict):
+    """
+    The AWS KMS encryption key configuration for the Autonomous Database.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "externalIdType":
+            suggest = "external_id_type"
+        elif key == "iamRoleArn":
+            suggest = "iam_role_arn"
+        elif key == "kmsKeyId":
+            suggest = "kms_key_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseAwsEncryptionKeyConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseAwsEncryptionKeyConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseAwsEncryptionKeyConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 external_id_type: Optional['AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType'] = None,
+                 iam_role_arn: Optional[_builtins.str] = None,
+                 kms_key_id: Optional[_builtins.str] = None):
+        """
+        The AWS KMS encryption key configuration for the Autonomous Database.
+
+        :param 'AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType' external_id_type: The type of external ID used for the role assumption.
+        :param _builtins.str iam_role_arn: The ARN of the IAM role that grants access to the AWS KMS key.
+        :param _builtins.str kms_key_id: The ID or ARN of the AWS KMS key.
+        """
+        if external_id_type is not None:
+            pulumi.set(__self__, "external_id_type", external_id_type)
+        if iam_role_arn is not None:
+            pulumi.set(__self__, "iam_role_arn", iam_role_arn)
+        if kms_key_id is not None:
+            pulumi.set(__self__, "kms_key_id", kms_key_id)
+
+    @_builtins.property
+    @pulumi.getter(name="externalIdType")
+    def external_id_type(self) -> Optional['AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType']:
+        """
+        The type of external ID used for the role assumption.
+        """
+        return pulumi.get(self, "external_id_type")
+
+    @_builtins.property
+    @pulumi.getter(name="iamRoleArn")
+    def iam_role_arn(self) -> Optional[_builtins.str]:
+        """
+        The ARN of the IAM role that grants access to the AWS KMS key.
+        """
+        return pulumi.get(self, "iam_role_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="kmsKeyId")
+    def kms_key_id(self) -> Optional[_builtins.str]:
+        """
+        The ID or ARN of the AWS KMS key.
+        """
+        return pulumi.get(self, "kms_key_id")
+
+
+@pulumi.output_type
+class AutonomousDatabaseCloneToRefreshableConfiguration(dict):
+    """
+    Configuration for creating a refreshable clone.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sourceAutonomousDatabaseId":
+            suggest = "source_autonomous_database_id"
+        elif key == "autoRefreshFrequencyInSeconds":
+            suggest = "auto_refresh_frequency_in_seconds"
+        elif key == "autoRefreshPointLagInSeconds":
+            suggest = "auto_refresh_point_lag_in_seconds"
+        elif key == "cloneType":
+            suggest = "clone_type"
+        elif key == "openMode":
+            suggest = "open_mode"
+        elif key == "refreshableMode":
+            suggest = "refreshable_mode"
+        elif key == "timeOfAutoRefreshStart":
+            suggest = "time_of_auto_refresh_start"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseCloneToRefreshableConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseCloneToRefreshableConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseCloneToRefreshableConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 source_autonomous_database_id: _builtins.str,
+                 auto_refresh_frequency_in_seconds: Optional[_builtins.int] = None,
+                 auto_refresh_point_lag_in_seconds: Optional[_builtins.int] = None,
+                 clone_type: Optional['AutonomousDatabaseCloneToRefreshableConfigurationCloneType'] = None,
+                 open_mode: Optional['AutonomousDatabaseCloneToRefreshableConfigurationOpenMode'] = None,
+                 refreshable_mode: Optional['AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode'] = None,
+                 time_of_auto_refresh_start: Optional[_builtins.str] = None):
+        """
+        Configuration for creating a refreshable clone.
+
+        :param _builtins.str source_autonomous_database_id: The ID or ARN of the source Autonomous Database.
+        :param _builtins.int auto_refresh_frequency_in_seconds: The frequency of automatic refresh, in seconds.
+        :param _builtins.int auto_refresh_point_lag_in_seconds: The maximum lag for automatic refresh, in seconds.
+        :param 'AutonomousDatabaseCloneToRefreshableConfigurationCloneType' clone_type: The type of clone to create.
+        :param 'AutonomousDatabaseCloneToRefreshableConfigurationOpenMode' open_mode: The open mode of the clone.
+        :param 'AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode' refreshable_mode: The refresh mode of the clone.
+        :param _builtins.str time_of_auto_refresh_start: The time at which automatic refresh starts.
+        """
+        pulumi.set(__self__, "source_autonomous_database_id", source_autonomous_database_id)
+        if auto_refresh_frequency_in_seconds is not None:
+            pulumi.set(__self__, "auto_refresh_frequency_in_seconds", auto_refresh_frequency_in_seconds)
+        if auto_refresh_point_lag_in_seconds is not None:
+            pulumi.set(__self__, "auto_refresh_point_lag_in_seconds", auto_refresh_point_lag_in_seconds)
+        if clone_type is not None:
+            pulumi.set(__self__, "clone_type", clone_type)
+        if open_mode is not None:
+            pulumi.set(__self__, "open_mode", open_mode)
+        if refreshable_mode is not None:
+            pulumi.set(__self__, "refreshable_mode", refreshable_mode)
+        if time_of_auto_refresh_start is not None:
+            pulumi.set(__self__, "time_of_auto_refresh_start", time_of_auto_refresh_start)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceAutonomousDatabaseId")
+    def source_autonomous_database_id(self) -> _builtins.str:
+        """
+        The ID or ARN of the source Autonomous Database.
+        """
+        return pulumi.get(self, "source_autonomous_database_id")
+
+    @_builtins.property
+    @pulumi.getter(name="autoRefreshFrequencyInSeconds")
+    def auto_refresh_frequency_in_seconds(self) -> Optional[_builtins.int]:
+        """
+        The frequency of automatic refresh, in seconds.
+        """
+        return pulumi.get(self, "auto_refresh_frequency_in_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="autoRefreshPointLagInSeconds")
+    def auto_refresh_point_lag_in_seconds(self) -> Optional[_builtins.int]:
+        """
+        The maximum lag for automatic refresh, in seconds.
+        """
+        return pulumi.get(self, "auto_refresh_point_lag_in_seconds")
+
+    @_builtins.property
+    @pulumi.getter(name="cloneType")
+    def clone_type(self) -> Optional['AutonomousDatabaseCloneToRefreshableConfigurationCloneType']:
+        """
+        The type of clone to create.
+        """
+        return pulumi.get(self, "clone_type")
+
+    @_builtins.property
+    @pulumi.getter(name="openMode")
+    def open_mode(self) -> Optional['AutonomousDatabaseCloneToRefreshableConfigurationOpenMode']:
+        """
+        The open mode of the clone.
+        """
+        return pulumi.get(self, "open_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="refreshableMode")
+    def refreshable_mode(self) -> Optional['AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode']:
+        """
+        The refresh mode of the clone.
+        """
+        return pulumi.get(self, "refreshable_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="timeOfAutoRefreshStart")
+    def time_of_auto_refresh_start(self) -> Optional[_builtins.str]:
+        """
+        The time at which automatic refresh starts.
+        """
+        return pulumi.get(self, "time_of_auto_refresh_start")
+
+
+@pulumi.output_type
+class AutonomousDatabaseConnectionStrings(dict):
+    """
+    The connection strings for the Autonomous Database.
+    """
+    def __init__(__self__, *,
+                 dedicated: Optional[_builtins.str] = None,
+                 high: Optional[_builtins.str] = None,
+                 low: Optional[_builtins.str] = None,
+                 medium: Optional[_builtins.str] = None):
+        """
+        The connection strings for the Autonomous Database.
+
+        :param _builtins.str dedicated: The dedicated connection string.
+        :param _builtins.str high: The high connection string.
+        :param _builtins.str low: The low connection string.
+        :param _builtins.str medium: The medium connection string.
+        """
+        if dedicated is not None:
+            pulumi.set(__self__, "dedicated", dedicated)
+        if high is not None:
+            pulumi.set(__self__, "high", high)
+        if low is not None:
+            pulumi.set(__self__, "low", low)
+        if medium is not None:
+            pulumi.set(__self__, "medium", medium)
+
+    @_builtins.property
+    @pulumi.getter
+    def dedicated(self) -> Optional[_builtins.str]:
+        """
+        The dedicated connection string.
+        """
+        return pulumi.get(self, "dedicated")
+
+    @_builtins.property
+    @pulumi.getter
+    def high(self) -> Optional[_builtins.str]:
+        """
+        The high connection string.
+        """
+        return pulumi.get(self, "high")
+
+    @_builtins.property
+    @pulumi.getter
+    def low(self) -> Optional[_builtins.str]:
+        """
+        The low connection string.
+        """
+        return pulumi.get(self, "low")
+
+    @_builtins.property
+    @pulumi.getter
+    def medium(self) -> Optional[_builtins.str]:
+        """
+        The medium connection string.
+        """
+        return pulumi.get(self, "medium")
+
+
+@pulumi.output_type
+class AutonomousDatabaseConnectionUrls(dict):
+    """
+    The connection URLs for the Autonomous Database.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "apexUrl":
+            suggest = "apex_url"
+        elif key == "graphStudioUrl":
+            suggest = "graph_studio_url"
+        elif key == "machineLearningNotebookUrl":
+            suggest = "machine_learning_notebook_url"
+        elif key == "mongoDbUrl":
+            suggest = "mongo_db_url"
+        elif key == "ordsUrl":
+            suggest = "ords_url"
+        elif key == "sqlDevWebUrl":
+            suggest = "sql_dev_web_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseConnectionUrls. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseConnectionUrls.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseConnectionUrls.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 apex_url: Optional[_builtins.str] = None,
+                 graph_studio_url: Optional[_builtins.str] = None,
+                 machine_learning_notebook_url: Optional[_builtins.str] = None,
+                 mongo_db_url: Optional[_builtins.str] = None,
+                 ords_url: Optional[_builtins.str] = None,
+                 sql_dev_web_url: Optional[_builtins.str] = None):
+        """
+        The connection URLs for the Autonomous Database.
+
+        :param _builtins.str apex_url: The Oracle Application Express (APEX) URL.
+        :param _builtins.str graph_studio_url: The Graph Studio URL.
+        :param _builtins.str machine_learning_notebook_url: The Machine Learning Notebook URL.
+        :param _builtins.str mongo_db_url: The MongoDB API URL.
+        :param _builtins.str ords_url: The Oracle REST Data Services (ORDS) URL.
+        :param _builtins.str sql_dev_web_url: The SQL Developer Web URL.
+        """
+        if apex_url is not None:
+            pulumi.set(__self__, "apex_url", apex_url)
+        if graph_studio_url is not None:
+            pulumi.set(__self__, "graph_studio_url", graph_studio_url)
+        if machine_learning_notebook_url is not None:
+            pulumi.set(__self__, "machine_learning_notebook_url", machine_learning_notebook_url)
+        if mongo_db_url is not None:
+            pulumi.set(__self__, "mongo_db_url", mongo_db_url)
+        if ords_url is not None:
+            pulumi.set(__self__, "ords_url", ords_url)
+        if sql_dev_web_url is not None:
+            pulumi.set(__self__, "sql_dev_web_url", sql_dev_web_url)
+
+    @_builtins.property
+    @pulumi.getter(name="apexUrl")
+    def apex_url(self) -> Optional[_builtins.str]:
+        """
+        The Oracle Application Express (APEX) URL.
+        """
+        return pulumi.get(self, "apex_url")
+
+    @_builtins.property
+    @pulumi.getter(name="graphStudioUrl")
+    def graph_studio_url(self) -> Optional[_builtins.str]:
+        """
+        The Graph Studio URL.
+        """
+        return pulumi.get(self, "graph_studio_url")
+
+    @_builtins.property
+    @pulumi.getter(name="machineLearningNotebookUrl")
+    def machine_learning_notebook_url(self) -> Optional[_builtins.str]:
+        """
+        The Machine Learning Notebook URL.
+        """
+        return pulumi.get(self, "machine_learning_notebook_url")
+
+    @_builtins.property
+    @pulumi.getter(name="mongoDbUrl")
+    def mongo_db_url(self) -> Optional[_builtins.str]:
+        """
+        The MongoDB API URL.
+        """
+        return pulumi.get(self, "mongo_db_url")
+
+    @_builtins.property
+    @pulumi.getter(name="ordsUrl")
+    def ords_url(self) -> Optional[_builtins.str]:
+        """
+        The Oracle REST Data Services (ORDS) URL.
+        """
+        return pulumi.get(self, "ords_url")
+
+    @_builtins.property
+    @pulumi.getter(name="sqlDevWebUrl")
+    def sql_dev_web_url(self) -> Optional[_builtins.str]:
+        """
+        The SQL Developer Web URL.
+        """
+        return pulumi.get(self, "sql_dev_web_url")
+
+
+@pulumi.output_type
+class AutonomousDatabaseCrossRegionDataGuardConfiguration(dict):
+    """
+    Configuration for creating a cross-Region Autonomous Data Guard standby.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sourceAutonomousDatabaseArn":
+            suggest = "source_autonomous_database_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseCrossRegionDataGuardConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseCrossRegionDataGuardConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseCrossRegionDataGuardConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 source_autonomous_database_arn: _builtins.str):
+        """
+        Configuration for creating a cross-Region Autonomous Data Guard standby.
+
+        :param _builtins.str source_autonomous_database_arn: The ARN of the source Autonomous Database.
+        """
+        pulumi.set(__self__, "source_autonomous_database_arn", source_autonomous_database_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceAutonomousDatabaseArn")
+    def source_autonomous_database_arn(self) -> _builtins.str:
+        """
+        The ARN of the source Autonomous Database.
+        """
+        return pulumi.get(self, "source_autonomous_database_arn")
+
+
+@pulumi.output_type
+class AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration(dict):
+    """
+    Configuration for creating a cross-Region disaster recovery peer.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "remoteDisasterRecoveryType":
+            suggest = "remote_disaster_recovery_type"
+        elif key == "sourceAutonomousDatabaseArn":
+            suggest = "source_autonomous_database_arn"
+        elif key == "isReplicateAutomaticBackups":
+            suggest = "is_replicate_automatic_backups"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 remote_disaster_recovery_type: 'AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType',
+                 source_autonomous_database_arn: _builtins.str,
+                 is_replicate_automatic_backups: Optional[_builtins.bool] = None):
+        """
+        Configuration for creating a cross-Region disaster recovery peer.
+
+        :param 'AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType' remote_disaster_recovery_type: The type of disaster recovery.
+        :param _builtins.str source_autonomous_database_arn: The ARN of the source Autonomous Database.
+        :param _builtins.bool is_replicate_automatic_backups: Indicates whether automatic backups are replicated to the peer.
+        """
+        pulumi.set(__self__, "remote_disaster_recovery_type", remote_disaster_recovery_type)
+        pulumi.set(__self__, "source_autonomous_database_arn", source_autonomous_database_arn)
+        if is_replicate_automatic_backups is not None:
+            pulumi.set(__self__, "is_replicate_automatic_backups", is_replicate_automatic_backups)
+
+    @_builtins.property
+    @pulumi.getter(name="remoteDisasterRecoveryType")
+    def remote_disaster_recovery_type(self) -> 'AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType':
+        """
+        The type of disaster recovery.
+        """
+        return pulumi.get(self, "remote_disaster_recovery_type")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceAutonomousDatabaseArn")
+    def source_autonomous_database_arn(self) -> _builtins.str:
+        """
+        The ARN of the source Autonomous Database.
+        """
+        return pulumi.get(self, "source_autonomous_database_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="isReplicateAutomaticBackups")
+    def is_replicate_automatic_backups(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether automatic backups are replicated to the peer.
+        """
+        return pulumi.get(self, "is_replicate_automatic_backups")
+
+
+@pulumi.output_type
+class AutonomousDatabaseCustomerContact(dict):
+    """
+    A contact to receive notification from Oracle about maintenance updates.
+    """
+    def __init__(__self__, *,
+                 email: Optional[_builtins.str] = None):
+        """
+        A contact to receive notification from Oracle about maintenance updates.
+
+        :param _builtins.str email: The email address of the contact.
+        """
+        if email is not None:
+            pulumi.set(__self__, "email", email)
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> Optional[_builtins.str]:
+        """
+        The email address of the contact.
+        """
+        return pulumi.get(self, "email")
+
+
+@pulumi.output_type
+class AutonomousDatabaseDatabaseCloneConfiguration(dict):
+    """
+    Configuration for cloning an existing Autonomous Database.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cloneType":
+            suggest = "clone_type"
+        elif key == "sourceAutonomousDatabaseId":
+            suggest = "source_autonomous_database_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseDatabaseCloneConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseDatabaseCloneConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseDatabaseCloneConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 clone_type: 'AutonomousDatabaseDatabaseCloneConfigurationCloneType',
+                 source_autonomous_database_id: _builtins.str):
+        """
+        Configuration for cloning an existing Autonomous Database.
+
+        :param 'AutonomousDatabaseDatabaseCloneConfigurationCloneType' clone_type: The type of clone to create.
+        :param _builtins.str source_autonomous_database_id: The ID or ARN of the source Autonomous Database to clone from.
+        """
+        pulumi.set(__self__, "clone_type", clone_type)
+        pulumi.set(__self__, "source_autonomous_database_id", source_autonomous_database_id)
+
+    @_builtins.property
+    @pulumi.getter(name="cloneType")
+    def clone_type(self) -> 'AutonomousDatabaseDatabaseCloneConfigurationCloneType':
+        """
+        The type of clone to create.
+        """
+        return pulumi.get(self, "clone_type")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceAutonomousDatabaseId")
+    def source_autonomous_database_id(self) -> _builtins.str:
+        """
+        The ID or ARN of the source Autonomous Database to clone from.
+        """
+        return pulumi.get(self, "source_autonomous_database_id")
+
+
+@pulumi.output_type
+class AutonomousDatabaseDatabaseStandbySummary(dict):
+    """
+    Summary information about the standby database.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lagTimeInSeconds":
+            suggest = "lag_time_in_seconds"
+        elif key == "statusReason":
+            suggest = "status_reason"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseDatabaseStandbySummary. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseDatabaseStandbySummary.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseDatabaseStandbySummary.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 lag_time_in_seconds: Optional[_builtins.int] = None,
+                 status: Optional['AutonomousDatabaseDatabaseStandbySummaryStatus'] = None,
+                 status_reason: Optional[_builtins.str] = None):
+        """
+        Summary information about the standby database.
+
+        :param _builtins.int lag_time_in_seconds: The lag time, in seconds.
+        :param 'AutonomousDatabaseDatabaseStandbySummaryStatus' status: The current status of the standby database.
+        :param _builtins.str status_reason: Additional information about the status.
+        """
+        if lag_time_in_seconds is not None:
+            pulumi.set(__self__, "lag_time_in_seconds", lag_time_in_seconds)
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+        if status_reason is not None:
+            pulumi.set(__self__, "status_reason", status_reason)
+
+    @_builtins.property
+    @pulumi.getter(name="lagTimeInSeconds")
+    def lag_time_in_seconds(self) -> Optional[_builtins.int]:
+        """
+        The lag time, in seconds.
+        """
+        return pulumi.get(self, "lag_time_in_seconds")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional['AutonomousDatabaseDatabaseStandbySummaryStatus']:
+        """
+        The current status of the standby database.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="statusReason")
+    def status_reason(self) -> Optional[_builtins.str]:
+        """
+        Additional information about the status.
+        """
+        return pulumi.get(self, "status_reason")
+
+
+@pulumi.output_type
+class AutonomousDatabaseDatabaseTool(dict):
+    """
+    Information about a database tool.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "computeCount":
+            suggest = "compute_count"
+        elif key == "isEnabled":
+            suggest = "is_enabled"
+        elif key == "maxIdleTimeInMinutes":
+            suggest = "max_idle_time_in_minutes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseDatabaseTool. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseDatabaseTool.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseDatabaseTool.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 compute_count: Optional[_builtins.float] = None,
+                 is_enabled: Optional[_builtins.bool] = None,
+                 max_idle_time_in_minutes: Optional[_builtins.int] = None,
+                 name: Optional[_builtins.str] = None):
+        """
+        Information about a database tool.
+
+        :param _builtins.float compute_count: The compute count for the tool.
+        :param _builtins.bool is_enabled: Indicates whether the tool is enabled.
+        :param _builtins.int max_idle_time_in_minutes: The maximum idle time, in minutes.
+        :param _builtins.str name: The name of the database tool.
+        """
+        if compute_count is not None:
+            pulumi.set(__self__, "compute_count", compute_count)
+        if is_enabled is not None:
+            pulumi.set(__self__, "is_enabled", is_enabled)
+        if max_idle_time_in_minutes is not None:
+            pulumi.set(__self__, "max_idle_time_in_minutes", max_idle_time_in_minutes)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter(name="computeCount")
+    def compute_count(self) -> Optional[_builtins.float]:
+        """
+        The compute count for the tool.
+        """
+        return pulumi.get(self, "compute_count")
+
+    @_builtins.property
+    @pulumi.getter(name="isEnabled")
+    def is_enabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the tool is enabled.
+        """
+        return pulumi.get(self, "is_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="maxIdleTimeInMinutes")
+    def max_idle_time_in_minutes(self) -> Optional[_builtins.int]:
+        """
+        The maximum idle time, in minutes.
+        """
+        return pulumi.get(self, "max_idle_time_in_minutes")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        The name of the database tool.
+        """
+        return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class AutonomousDatabaseDisasterRecoveryConfiguration(dict):
+    """
+    The disaster recovery configuration.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "disasterRecoveryType":
+            suggest = "disaster_recovery_type"
+        elif key == "isReplicateAutomaticBackups":
+            suggest = "is_replicate_automatic_backups"
+        elif key == "isSnapshotStandby":
+            suggest = "is_snapshot_standby"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseDisasterRecoveryConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseDisasterRecoveryConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseDisasterRecoveryConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 disaster_recovery_type: Optional['AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType'] = None,
+                 is_replicate_automatic_backups: Optional[_builtins.bool] = None,
+                 is_snapshot_standby: Optional[_builtins.bool] = None):
+        """
+        The disaster recovery configuration.
+
+        :param 'AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType' disaster_recovery_type: The type of disaster recovery.
+        :param _builtins.bool is_replicate_automatic_backups: Indicates whether automatic backups are replicated.
+        :param _builtins.bool is_snapshot_standby: Indicates whether the standby is a snapshot standby.
+        """
+        if disaster_recovery_type is not None:
+            pulumi.set(__self__, "disaster_recovery_type", disaster_recovery_type)
+        if is_replicate_automatic_backups is not None:
+            pulumi.set(__self__, "is_replicate_automatic_backups", is_replicate_automatic_backups)
+        if is_snapshot_standby is not None:
+            pulumi.set(__self__, "is_snapshot_standby", is_snapshot_standby)
+
+    @_builtins.property
+    @pulumi.getter(name="disasterRecoveryType")
+    def disaster_recovery_type(self) -> Optional['AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType']:
+        """
+        The type of disaster recovery.
+        """
+        return pulumi.get(self, "disaster_recovery_type")
+
+    @_builtins.property
+    @pulumi.getter(name="isReplicateAutomaticBackups")
+    def is_replicate_automatic_backups(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether automatic backups are replicated.
+        """
+        return pulumi.get(self, "is_replicate_automatic_backups")
+
+    @_builtins.property
+    @pulumi.getter(name="isSnapshotStandby")
+    def is_snapshot_standby(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the standby is a snapshot standby.
+        """
+        return pulumi.get(self, "is_snapshot_standby")
+
+
+@pulumi.output_type
+class AutonomousDatabaseEncryptionKeyConfiguration(dict):
+    """
+    The customer-managed encryption key configuration for the Autonomous Database.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "awsEncryptionKey":
+            suggest = "aws_encryption_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseEncryptionKeyConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseEncryptionKeyConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseEncryptionKeyConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 aws_encryption_key: Optional['outputs.AutonomousDatabaseAwsEncryptionKeyConfiguration'] = None):
+        """
+        The customer-managed encryption key configuration for the Autonomous Database.
+
+        :param 'AutonomousDatabaseAwsEncryptionKeyConfiguration' aws_encryption_key: The AWS KMS encryption key configuration.
+        """
+        if aws_encryption_key is not None:
+            pulumi.set(__self__, "aws_encryption_key", aws_encryption_key)
+
+    @_builtins.property
+    @pulumi.getter(name="awsEncryptionKey")
+    def aws_encryption_key(self) -> Optional['outputs.AutonomousDatabaseAwsEncryptionKeyConfiguration']:
+        """
+        The AWS KMS encryption key configuration.
+        """
+        return pulumi.get(self, "aws_encryption_key")
+
+
+@pulumi.output_type
+class AutonomousDatabaseLongTermBackupSchedule(dict):
+    """
+    The long-term backup schedule configuration.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isDisabled":
+            suggest = "is_disabled"
+        elif key == "repeatCadence":
+            suggest = "repeat_cadence"
+        elif key == "retentionPeriodInDays":
+            suggest = "retention_period_in_days"
+        elif key == "timeOfBackup":
+            suggest = "time_of_backup"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseLongTermBackupSchedule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseLongTermBackupSchedule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseLongTermBackupSchedule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 is_disabled: Optional[_builtins.bool] = None,
+                 repeat_cadence: Optional['AutonomousDatabaseLongTermBackupScheduleRepeatCadence'] = None,
+                 retention_period_in_days: Optional[_builtins.int] = None,
+                 time_of_backup: Optional[_builtins.str] = None):
+        """
+        The long-term backup schedule configuration.
+
+        :param _builtins.bool is_disabled: Indicates whether the long-term backup schedule is disabled.
+        :param 'AutonomousDatabaseLongTermBackupScheduleRepeatCadence' repeat_cadence: The repeat cadence of the long-term backup schedule.
+        :param _builtins.int retention_period_in_days: The retention period, in days, for long-term backups.
+        :param _builtins.str time_of_backup: The time of the backup.
+        """
+        if is_disabled is not None:
+            pulumi.set(__self__, "is_disabled", is_disabled)
+        if repeat_cadence is not None:
+            pulumi.set(__self__, "repeat_cadence", repeat_cadence)
+        if retention_period_in_days is not None:
+            pulumi.set(__self__, "retention_period_in_days", retention_period_in_days)
+        if time_of_backup is not None:
+            pulumi.set(__self__, "time_of_backup", time_of_backup)
+
+    @_builtins.property
+    @pulumi.getter(name="isDisabled")
+    def is_disabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the long-term backup schedule is disabled.
+        """
+        return pulumi.get(self, "is_disabled")
+
+    @_builtins.property
+    @pulumi.getter(name="repeatCadence")
+    def repeat_cadence(self) -> Optional['AutonomousDatabaseLongTermBackupScheduleRepeatCadence']:
+        """
+        The repeat cadence of the long-term backup schedule.
+        """
+        return pulumi.get(self, "repeat_cadence")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionPeriodInDays")
+    def retention_period_in_days(self) -> Optional[_builtins.int]:
+        """
+        The retention period, in days, for long-term backups.
+        """
+        return pulumi.get(self, "retention_period_in_days")
+
+    @_builtins.property
+    @pulumi.getter(name="timeOfBackup")
+    def time_of_backup(self) -> Optional[_builtins.str]:
+        """
+        The time of the backup.
+        """
+        return pulumi.get(self, "time_of_backup")
+
+
+@pulumi.output_type
+class AutonomousDatabasePointInTimeRestoreConfiguration(dict):
+    """
+    Configuration for creating an Autonomous Database from a point in time.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cloneType":
+            suggest = "clone_type"
+        elif key == "sourceAutonomousDatabaseId":
+            suggest = "source_autonomous_database_id"
+        elif key == "cloneTableSpaceList":
+            suggest = "clone_table_space_list"
+        elif key == "useLatestAvailableBackupTimestamp":
+            suggest = "use_latest_available_backup_timestamp"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabasePointInTimeRestoreConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabasePointInTimeRestoreConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabasePointInTimeRestoreConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 clone_type: 'AutonomousDatabasePointInTimeRestoreConfigurationCloneType',
+                 source_autonomous_database_id: _builtins.str,
+                 clone_table_space_list: Optional[Sequence[_builtins.int]] = None,
+                 timestamp: Optional[_builtins.str] = None,
+                 use_latest_available_backup_timestamp: Optional[_builtins.bool] = None):
+        """
+        Configuration for creating an Autonomous Database from a point in time.
+
+        :param 'AutonomousDatabasePointInTimeRestoreConfigurationCloneType' clone_type: The type of clone to create.
+        :param _builtins.str source_autonomous_database_id: The ID or ARN of the source Autonomous Database.
+        :param Sequence[_builtins.int] clone_table_space_list: The list of tablespace numbers to clone.
+        :param _builtins.str timestamp: The point in time to which the Autonomous Database is restored.
+        :param _builtins.bool use_latest_available_backup_timestamp: Indicates whether to restore to the latest available backup timestamp.
+        """
+        pulumi.set(__self__, "clone_type", clone_type)
+        pulumi.set(__self__, "source_autonomous_database_id", source_autonomous_database_id)
+        if clone_table_space_list is not None:
+            pulumi.set(__self__, "clone_table_space_list", clone_table_space_list)
+        if timestamp is not None:
+            pulumi.set(__self__, "timestamp", timestamp)
+        if use_latest_available_backup_timestamp is not None:
+            pulumi.set(__self__, "use_latest_available_backup_timestamp", use_latest_available_backup_timestamp)
+
+    @_builtins.property
+    @pulumi.getter(name="cloneType")
+    def clone_type(self) -> 'AutonomousDatabasePointInTimeRestoreConfigurationCloneType':
+        """
+        The type of clone to create.
+        """
+        return pulumi.get(self, "clone_type")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceAutonomousDatabaseId")
+    def source_autonomous_database_id(self) -> _builtins.str:
+        """
+        The ID or ARN of the source Autonomous Database.
+        """
+        return pulumi.get(self, "source_autonomous_database_id")
+
+    @_builtins.property
+    @pulumi.getter(name="cloneTableSpaceList")
+    def clone_table_space_list(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        The list of tablespace numbers to clone.
+        """
+        return pulumi.get(self, "clone_table_space_list")
+
+    @_builtins.property
+    @pulumi.getter
+    def timestamp(self) -> Optional[_builtins.str]:
+        """
+        The point in time to which the Autonomous Database is restored.
+        """
+        return pulumi.get(self, "timestamp")
+
+    @_builtins.property
+    @pulumi.getter(name="useLatestAvailableBackupTimestamp")
+    def use_latest_available_backup_timestamp(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether to restore to the latest available backup timestamp.
+        """
+        return pulumi.get(self, "use_latest_available_backup_timestamp")
+
+
+@pulumi.output_type
+class AutonomousDatabaseResourcePoolSummary(dict):
+    """
+    Summary information about the elastic resource pool.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isDisabled":
+            suggest = "is_disabled"
+        elif key == "poolSize":
+            suggest = "pool_size"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseResourcePoolSummary. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseResourcePoolSummary.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseResourcePoolSummary.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 is_disabled: Optional[_builtins.bool] = None,
+                 pool_size: Optional[_builtins.int] = None):
+        """
+        Summary information about the elastic resource pool.
+
+        :param _builtins.bool is_disabled: Indicates whether the resource pool is disabled.
+        :param _builtins.int pool_size: The size of the resource pool.
+        """
+        if is_disabled is not None:
+            pulumi.set(__self__, "is_disabled", is_disabled)
+        if pool_size is not None:
+            pulumi.set(__self__, "pool_size", pool_size)
+
+    @_builtins.property
+    @pulumi.getter(name="isDisabled")
+    def is_disabled(self) -> Optional[_builtins.bool]:
+        """
+        Indicates whether the resource pool is disabled.
+        """
+        return pulumi.get(self, "is_disabled")
+
+    @_builtins.property
+    @pulumi.getter(name="poolSize")
+    def pool_size(self) -> Optional[_builtins.int]:
+        """
+        The size of the resource pool.
+        """
+        return pulumi.get(self, "pool_size")
+
+
+@pulumi.output_type
+class AutonomousDatabaseRestoreFromBackupConfiguration(dict):
+    """
+    Configuration for creating an Autonomous Database from a backup.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "autonomousDatabaseBackupId":
+            suggest = "autonomous_database_backup_id"
+        elif key == "cloneType":
+            suggest = "clone_type"
+        elif key == "cloneTableSpaceList":
+            suggest = "clone_table_space_list"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseRestoreFromBackupConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseRestoreFromBackupConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseRestoreFromBackupConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 autonomous_database_backup_id: _builtins.str,
+                 clone_type: 'AutonomousDatabaseRestoreFromBackupConfigurationCloneType',
+                 clone_table_space_list: Optional[Sequence[_builtins.int]] = None):
+        """
+        Configuration for creating an Autonomous Database from a backup.
+
+        :param _builtins.str autonomous_database_backup_id: The ID or ARN of the Autonomous Database backup to restore from.
+        :param 'AutonomousDatabaseRestoreFromBackupConfigurationCloneType' clone_type: The type of clone to create.
+        :param Sequence[_builtins.int] clone_table_space_list: The list of tablespace numbers to clone.
+        """
+        pulumi.set(__self__, "autonomous_database_backup_id", autonomous_database_backup_id)
+        pulumi.set(__self__, "clone_type", clone_type)
+        if clone_table_space_list is not None:
+            pulumi.set(__self__, "clone_table_space_list", clone_table_space_list)
+
+    @_builtins.property
+    @pulumi.getter(name="autonomousDatabaseBackupId")
+    def autonomous_database_backup_id(self) -> _builtins.str:
+        """
+        The ID or ARN of the Autonomous Database backup to restore from.
+        """
+        return pulumi.get(self, "autonomous_database_backup_id")
+
+    @_builtins.property
+    @pulumi.getter(name="cloneType")
+    def clone_type(self) -> 'AutonomousDatabaseRestoreFromBackupConfigurationCloneType':
+        """
+        The type of clone to create.
+        """
+        return pulumi.get(self, "clone_type")
+
+    @_builtins.property
+    @pulumi.getter(name="cloneTableSpaceList")
+    def clone_table_space_list(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        The list of tablespace numbers to clone.
+        """
+        return pulumi.get(self, "clone_table_space_list")
+
+
+@pulumi.output_type
+class AutonomousDatabaseScheduledOperationDetails(dict):
+    """
+    The scheduling details for a scheduled start or stop of the Autonomous Database.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dayOfWeek":
+            suggest = "day_of_week"
+        elif key == "scheduledStartTime":
+            suggest = "scheduled_start_time"
+        elif key == "scheduledStopTime":
+            suggest = "scheduled_stop_time"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseScheduledOperationDetails. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseScheduledOperationDetails.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseScheduledOperationDetails.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 day_of_week: 'AutonomousDatabaseScheduledOperationDetailsDayOfWeek',
+                 scheduled_start_time: Optional[_builtins.str] = None,
+                 scheduled_stop_time: Optional[_builtins.str] = None):
+        """
+        The scheduling details for a scheduled start or stop of the Autonomous Database.
+
+        :param 'AutonomousDatabaseScheduledOperationDetailsDayOfWeek' day_of_week: The day of the week for the scheduled operation.
+        :param _builtins.str scheduled_start_time: The scheduled start time, in hh:mm format.
+        :param _builtins.str scheduled_stop_time: The scheduled stop time, in hh:mm format.
+        """
+        pulumi.set(__self__, "day_of_week", day_of_week)
+        if scheduled_start_time is not None:
+            pulumi.set(__self__, "scheduled_start_time", scheduled_start_time)
+        if scheduled_stop_time is not None:
+            pulumi.set(__self__, "scheduled_stop_time", scheduled_stop_time)
+
+    @_builtins.property
+    @pulumi.getter(name="dayOfWeek")
+    def day_of_week(self) -> 'AutonomousDatabaseScheduledOperationDetailsDayOfWeek':
+        """
+        The day of the week for the scheduled operation.
+        """
+        return pulumi.get(self, "day_of_week")
+
+    @_builtins.property
+    @pulumi.getter(name="scheduledStartTime")
+    def scheduled_start_time(self) -> Optional[_builtins.str]:
+        """
+        The scheduled start time, in hh:mm format.
+        """
+        return pulumi.get(self, "scheduled_start_time")
+
+    @_builtins.property
+    @pulumi.getter(name="scheduledStopTime")
+    def scheduled_stop_time(self) -> Optional[_builtins.str]:
+        """
+        The scheduled stop time, in hh:mm format.
+        """
+        return pulumi.get(self, "scheduled_stop_time")
+
+
+@pulumi.output_type
+class AutonomousDatabaseSourceConfiguration(dict):
+    """
+    The source configuration used to create the Autonomous Database from an existing database, a backup, or a cross-Region peer. Specify exactly one member, matching the Source property.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "cloneToRefreshable":
+            suggest = "clone_to_refreshable"
+        elif key == "crossRegionDataGuard":
+            suggest = "cross_region_data_guard"
+        elif key == "crossRegionDisasterRecovery":
+            suggest = "cross_region_disaster_recovery"
+        elif key == "databaseClone":
+            suggest = "database_clone"
+        elif key == "pointInTimeRestore":
+            suggest = "point_in_time_restore"
+        elif key == "restoreFromBackup":
+            suggest = "restore_from_backup"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AutonomousDatabaseSourceConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AutonomousDatabaseSourceConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AutonomousDatabaseSourceConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 clone_to_refreshable: Optional['outputs.AutonomousDatabaseCloneToRefreshableConfiguration'] = None,
+                 cross_region_data_guard: Optional['outputs.AutonomousDatabaseCrossRegionDataGuardConfiguration'] = None,
+                 cross_region_disaster_recovery: Optional['outputs.AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration'] = None,
+                 database_clone: Optional['outputs.AutonomousDatabaseDatabaseCloneConfiguration'] = None,
+                 point_in_time_restore: Optional['outputs.AutonomousDatabasePointInTimeRestoreConfiguration'] = None,
+                 restore_from_backup: Optional['outputs.AutonomousDatabaseRestoreFromBackupConfiguration'] = None):
+        """
+        The source configuration used to create the Autonomous Database from an existing database, a backup, or a cross-Region peer. Specify exactly one member, matching the Source property.
+
+        :param 'AutonomousDatabaseCloneToRefreshableConfiguration' clone_to_refreshable: Configuration for creating a refreshable clone.
+        :param 'AutonomousDatabaseCrossRegionDataGuardConfiguration' cross_region_data_guard: Configuration for creating a cross-Region Autonomous Data Guard standby.
+        :param 'AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration' cross_region_disaster_recovery: Configuration for creating a cross-Region disaster recovery peer.
+        :param 'AutonomousDatabaseDatabaseCloneConfiguration' database_clone: Configuration for cloning an existing Autonomous Database.
+        :param 'AutonomousDatabasePointInTimeRestoreConfiguration' point_in_time_restore: Configuration for creating an Autonomous Database from a point in time.
+        :param 'AutonomousDatabaseRestoreFromBackupConfiguration' restore_from_backup: Configuration for creating an Autonomous Database from a backup.
+        """
+        if clone_to_refreshable is not None:
+            pulumi.set(__self__, "clone_to_refreshable", clone_to_refreshable)
+        if cross_region_data_guard is not None:
+            pulumi.set(__self__, "cross_region_data_guard", cross_region_data_guard)
+        if cross_region_disaster_recovery is not None:
+            pulumi.set(__self__, "cross_region_disaster_recovery", cross_region_disaster_recovery)
+        if database_clone is not None:
+            pulumi.set(__self__, "database_clone", database_clone)
+        if point_in_time_restore is not None:
+            pulumi.set(__self__, "point_in_time_restore", point_in_time_restore)
+        if restore_from_backup is not None:
+            pulumi.set(__self__, "restore_from_backup", restore_from_backup)
+
+    @_builtins.property
+    @pulumi.getter(name="cloneToRefreshable")
+    def clone_to_refreshable(self) -> Optional['outputs.AutonomousDatabaseCloneToRefreshableConfiguration']:
+        """
+        Configuration for creating a refreshable clone.
+        """
+        return pulumi.get(self, "clone_to_refreshable")
+
+    @_builtins.property
+    @pulumi.getter(name="crossRegionDataGuard")
+    def cross_region_data_guard(self) -> Optional['outputs.AutonomousDatabaseCrossRegionDataGuardConfiguration']:
+        """
+        Configuration for creating a cross-Region Autonomous Data Guard standby.
+        """
+        return pulumi.get(self, "cross_region_data_guard")
+
+    @_builtins.property
+    @pulumi.getter(name="crossRegionDisasterRecovery")
+    def cross_region_disaster_recovery(self) -> Optional['outputs.AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration']:
+        """
+        Configuration for creating a cross-Region disaster recovery peer.
+        """
+        return pulumi.get(self, "cross_region_disaster_recovery")
+
+    @_builtins.property
+    @pulumi.getter(name="databaseClone")
+    def database_clone(self) -> Optional['outputs.AutonomousDatabaseDatabaseCloneConfiguration']:
+        """
+        Configuration for cloning an existing Autonomous Database.
+        """
+        return pulumi.get(self, "database_clone")
+
+    @_builtins.property
+    @pulumi.getter(name="pointInTimeRestore")
+    def point_in_time_restore(self) -> Optional['outputs.AutonomousDatabasePointInTimeRestoreConfiguration']:
+        """
+        Configuration for creating an Autonomous Database from a point in time.
+        """
+        return pulumi.get(self, "point_in_time_restore")
+
+    @_builtins.property
+    @pulumi.getter(name="restoreFromBackup")
+    def restore_from_backup(self) -> Optional['outputs.AutonomousDatabaseRestoreFromBackupConfiguration']:
+        """
+        Configuration for creating an Autonomous Database from a backup.
+        """
+        return pulumi.get(self, "restore_from_backup")
+
 
 @pulumi.output_type
 class CloudAutonomousVmClusterIamRole(dict):

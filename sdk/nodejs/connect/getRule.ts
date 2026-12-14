@@ -37,6 +37,9 @@ export interface GetRuleResult {
      * The name of the rule.
      */
     readonly name?: string;
+    /**
+     * The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+     */
     readonly preEvaluationFilters?: outputs.connect.RulePreEvaluationFilters;
     /**
      * The publish status of the rule.
