@@ -12,6 +12,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -40,26 +41,6 @@ func ensureDir(dir string) error {
 }
 
 type schemaUrls []string
-
-// CloudFormationAutoNameOverlay represents the overlay file `aws-cfn-autoname-overlay.json`.
-// Some resources have name requirements that are not defined yet in the CloudFormation schema.
-// This file allows us to define those requirements as an overlay. It will never overwrite existing
-// values in the schema, so as they add these requirements to the schema, it will overwrite what we have.
-type CloudFormationAutoNameOverlay struct {
-	// Resources is a map of CloudFormation resource types to their auto-naming properties.
-	Resources map[string]AutoNamingOverlay `json:"Resources"`
-}
-
-// AutoNamingOverlay is a map of property names to their auto-naming properties.
-type AutoNamingOverlay map[string]AutoNamingProps
-
-// AutoNamingProps is the auto-naming properties for a property.
-// These properties will overwrite the auto-naming properties in the schema only
-// if the schema property does not already have a value set.
-type AutoNamingProps struct {
-	MinLength int `json:"minLength"`
-	MaxLength int `json:"maxLength"`
-}
 
 func (s *schemaUrls) String() string {
 	return fmt.Sprint(*s)
@@ -116,12 +97,6 @@ func main() {
 
 	genDir := filepath.Join(".", "provider", "cmd", "pulumi-gen-aws-native")
 	semanticsDir := filepath.Join(".", "provider", "cmd", "pulumi-resource-aws-native")
-	autonameOverlay := filepath.Join(".", "aws-cfn-autoname-overlay.json")
-	autoNameOverlay, err := readAutonamingOverlay(autonameOverlay)
-	if err != nil {
-		fmt.Println("Error reading autonaming overlay file: ", err)
-		return
-	}
 	refDBFile := filepath.Join(".", "meta", "ref-db.json")
 
 	switch operation {
@@ -151,8 +126,16 @@ func main() {
 		}
 
 	case "schema":
+		overlayDir := metadataFolder
+		if overlayDir == "" {
+			overlayDir = filepath.Join(".", "meta")
+		}
+		schemaOverlay, err := readSchemaOverlay(filepath.Join(overlayDir, "schema-overlay.json"))
+		if err != nil {
+			fatalf("error reading schema overlay file: %v", err)
+		}
 		supportedTypes := readSupportedResourceTypes(genDir)
-		jsonSchemas := readJSONSchemas(schemaFolder, autoNameOverlay)
+		jsonSchemas := readJSONSchemas(schemaFolder, schemaOverlay)
 		docsTypes, err := schema.ReadCloudFormationDocsFile(
 			filepath.Join(".", "aws-cloudformation-docs", "CloudFormationDocumentation.json"),
 		)
@@ -236,7 +219,7 @@ func fatalf(format string, a ...any) {
 	os.Exit(1)
 }
 
-func readJSONSchemas(schemaDir string, overlay map[string]AutoNamingOverlay) (res []*jsschema.Schema) {
+func readJSONSchemas(schemaDir string, overlay map[string]ResourceSchemaOverlay) (res []*jsschema.Schema) {
 	var fileNames []string
 	root := filepath.Join(".", schemaDir)
 	err := filepath.Walk(root, func(path string, info os.FileInfo, walkErr error) error {
@@ -253,16 +236,34 @@ func readJSONSchemas(schemaDir string, overlay map[string]AutoNamingOverlay) (re
 	}
 
 	sort.Strings(fileNames)
+	matchedTypes := make(map[string]struct{}, len(overlay))
 	for _, fileName := range fileNames {
-		res = append(res, readJSONSchema(fileName, overlay))
+		s, matchedType := readJSONSchema(fileName, overlay)
+		if matchedType != "" {
+			matchedTypes[matchedType] = struct{}{}
+		}
+		res = append(res, s)
 	}
-	return
+	for _, cfType := range slices.Sorted(maps.Keys(overlay)) {
+		if _, ok := matchedTypes[cfType]; !ok {
+			fatalf("schema overlay references unknown resource type %q", cfType)
+		}
+	}
+	return res
 }
 
-func readJSONSchema(schemaPath string, overlay map[string]AutoNamingOverlay) *jsschema.Schema {
+func readJSONSchema(schemaPath string, overlay map[string]ResourceSchemaOverlay) (*jsschema.Schema, string) {
 	raw, err := os.ReadFile(schemaPath)
 	if err != nil {
 		fatalf("error reading json schema: %v", errors.Wrap(err, schemaPath))
+	}
+
+	raw, matchedType, redundant, err := applySchemaOverlay(raw, overlay)
+	if err != nil {
+		fatalf("error applying schema overlay: %v", errors.Wrap(err, schemaPath))
+	}
+	for _, item := range redundant {
+		fmt.Printf("note: schema overlay entry already present upstream and can be pruned: %s\n", item)
 	}
 
 	s, err := jsschema.Read(bytes.NewReader(raw))
@@ -277,9 +278,8 @@ func readJSONSchema(schemaPath string, overlay map[string]AutoNamingOverlay) *js
 	if err != nil {
 		fatalf("error reading json schema: %v", errors.Wrap(err, schemaPath))
 	}
-	mergeAutoNaming(s, overlay)
 
-	return s
+	return s, matchedType
 }
 
 // normalizeExclusiveBounds rewrites draft-06+ numeric exclusiveMinimum/Maximum
@@ -325,23 +325,6 @@ func normalizeExclusiveBounds(raw []byte) ([]byte, error) {
 	return json.Marshal(v)
 }
 
-func mergeAutoNaming(schema *jsschema.Schema, overlay map[string]AutoNamingOverlay) {
-	if cfTypeName, ok := schema.Extras["typeName"].(string); ok {
-		if typeOverlay, ok := overlay[cfTypeName]; ok {
-			for propertyName, autoName := range typeOverlay {
-				if p, ok := schema.Properties[propertyName]; ok {
-					if p.MaxLength.Val == 0 {
-						p.MaxLength.Val = autoName.MaxLength
-					}
-					if p.MinLength.Val == 0 {
-						p.MinLength.Val = autoName.MinLength
-					}
-				}
-			}
-		}
-	}
-}
-
 const regionsFile = "regions.json"
 
 func readRegions(metadataFolder string) ([]schema.RegionInfo, error) {
@@ -384,20 +367,6 @@ func readDeprecatedResourceTypes(outdir string) []string {
 		fileNames = append(fileNames, fmt.Sprintf("%s.json", strings.ToLower(name)))
 	}
 	return fileNames
-}
-
-func readAutonamingOverlay(file string) (map[string]AutoNamingOverlay, error) {
-	bytes, err := os.ReadFile(file)
-	if err != nil {
-		return nil, err
-	}
-
-	var overlay CloudFormationAutoNameOverlay
-	err = json.Unmarshal(bytes, &overlay)
-	if err != nil {
-		return nil, err
-	}
-	return overlay.Resources, nil
 }
 
 func writeSupportedResourceTypes(outDir string) error {

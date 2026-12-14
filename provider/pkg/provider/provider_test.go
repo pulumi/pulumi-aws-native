@@ -2901,6 +2901,217 @@ func TestListenerRuleIgnoreChangesPreservesWeights(t *testing.T) {
 	}
 }
 
+func TestCloudFrontUnorderedCollectionOverlay(t *testing.T) {
+	data, err := os.ReadFile("../../cmd/pulumi-resource-aws-native/metadata.json")
+	require.NoError(t, err)
+	var meta metadata.CloudAPIMetadata
+	require.NoError(t, json.Unmarshal(data, &meta))
+
+	t.Run("OriginRequestPolicy suppresses reordered headers while keeping real edits", func(t *testing.T) {
+		const resourceType = "aws-native:cloudfront:OriginRequestPolicy"
+		spec := meta.Resources[resourceType]
+		require.Contains(t, spec.UnorderedCollections, "originRequestPolicyConfig/headersConfig/headers")
+		require.Contains(t, spec.UnorderedCollections, "originRequestPolicyConfig/cookiesConfig/cookies")
+		require.Contains(t, spec.UnorderedCollections, "originRequestPolicyConfig/queryStringsConfig/queryStrings")
+
+		ctrl := gomock.NewController(t)
+		ccc := client.NewMockCloudControlClient(ctrl)
+		ctx, cancel := context.WithCancel(context.Background())
+		defer cancel()
+		p := &cfnProvider{
+			name:        "test-provider",
+			resourceMap: &meta,
+			ccc:         ccc,
+			canceler:    &cancellationContext{context: ctx, cancel: cancel},
+		}
+		urn := resource.NewURN("stack", "project", "", resourceType, "ordering")
+
+		makePolicy := func(headers []any) resource.PropertyMap {
+			return resource.NewPropertyMapFromMap(map[string]any{
+				"originRequestPolicyConfig": map[string]any{
+					"name": "ordering-headers",
+					"headersConfig": map[string]any{
+						"headerBehavior": "whitelist",
+						"headers":        headers,
+					},
+					"cookiesConfig":      map[string]any{"cookieBehavior": "none"},
+					"queryStringsConfig": map[string]any{"queryStringBehavior": "none"},
+				},
+			})
+		}
+
+		desired := makePolicy([]any{
+			"Origin",
+			"Access-Control-Request-Method",
+			"Access-Control-Request-Headers",
+			"CloudFront-Viewer-Country",
+		})
+		awsReordered := makePolicy([]any{
+			"Origin",
+			"Access-Control-Request-Method",
+			"CloudFront-Viewer-Country",
+			"Access-Control-Request-Headers",
+		})
+
+		cfnLive, err := naming.SdkToCfn(&spec, meta.Types, awsReordered.Mappable())
+		require.NoError(t, err)
+		ccc.EXPECT().Read(ctx, spec.CfType, "orp-id").Return(cfnLive, true, nil)
+
+		readResp, err := p.Read(ctx, &pulumirpc.ReadRequest{
+			Urn:        string(urn),
+			Id:         "orp-id",
+			Properties: mustMarshalProperties(t, resources.CheckpointPropertyMap(desired, desired)),
+		})
+		require.NoError(t, err)
+
+		refreshedInputs := mustUnmarshalProperties(t, readResp.Inputs)
+		refreshedOutputs := mustUnmarshalProperties(t, readResp.Properties)
+		assert.Equal(t, desired, refreshedInputs, "refresh preserves user header order in saved inputs")
+		assert.Equal(t, awsReordered["originRequestPolicyConfig"], refreshedOutputs["originRequestPolicyConfig"],
+			"outputs retain AWS readback order")
+
+		diffResp, err := p.Diff(ctx, &pulumirpc.DiffRequest{
+			Urn:  string(urn),
+			Id:   "orp-id",
+			Olds: readResp.Properties,
+			News: mustMarshalProperties(t, desired),
+		})
+		require.NoError(t, err)
+		assert.Equal(t, pulumirpc.DiffResponse_DIFF_NONE, diffResp.Changes)
+
+		// Already-refreshed stack whose checkpointed inputs still store AWS order also heals cleanly.
+		legacyDiff, err := p.Diff(ctx, &pulumirpc.DiffRequest{
+			Urn:  string(urn),
+			Id:   "orp-id",
+			Olds: mustMarshalProperties(t, resources.CheckpointPropertyMap(awsReordered, awsReordered)),
+			News: mustMarshalProperties(t, desired),
+		})
+		require.NoError(t, err)
+		assert.Equal(t, pulumirpc.DiffResponse_DIFF_NONE, legacyDiff.Changes)
+
+		// Real header membership changes remain visible.
+		edited := makePolicy([]any{
+			"Origin",
+			"Access-Control-Request-Method",
+			"CloudFront-Viewer-Country",
+		})
+		editDiff, err := p.Diff(ctx, &pulumirpc.DiffRequest{
+			Urn:  string(urn),
+			Id:   "orp-id",
+			Olds: readResp.Properties,
+			News: mustMarshalProperties(t, edited),
+		})
+		require.NoError(t, err)
+		assert.Equal(t, pulumirpc.DiffResponse_DIFF_UNKNOWN, editDiff.Changes)
+	})
+
+	t.Run("Distribution suppresses reordered methods and aliases, keeps cacheBehaviors ordered", func(t *testing.T) {
+		const resourceType = "aws-native:cloudfront:Distribution"
+		spec := meta.Resources[resourceType]
+		require.Contains(t, spec.UnorderedCollections, "distributionConfig/aliases")
+		require.Contains(t, spec.UnorderedCollections, "distributionConfig/defaultCacheBehavior/allowedMethods")
+		require.Contains(t, spec.UnorderedCollections, "distributionConfig/defaultCacheBehavior/cachedMethods")
+		require.Contains(t, spec.UnorderedCollections, "distributionConfig/cacheBehaviors/*/allowedMethods")
+		require.Contains(t, spec.UnorderedCollections, "distributionConfig/cacheBehaviors/*/cachedMethods")
+		require.NotContains(t, spec.UnorderedCollections, "distributionConfig/cacheBehaviors")
+
+		ctrl := gomock.NewController(t)
+		ccc := client.NewMockCloudControlClient(ctrl)
+		ctx, cancel := context.WithCancel(context.Background())
+		defer cancel()
+		p := &cfnProvider{
+			name:        "test-provider",
+			resourceMap: &meta,
+			ccc:         ccc,
+			canceler:    &cancellationContext{context: ctx, cancel: cancel},
+		}
+		urn := resource.NewURN("stack", "project", "", resourceType, "dist")
+
+		makeDist := func(aliases, allowed, cached []any, behaviors []any) resource.PropertyMap {
+			return resource.NewPropertyMapFromMap(map[string]any{
+				"distributionConfig": map[string]any{
+					"enabled": true,
+					"aliases": aliases,
+					"defaultCacheBehavior": map[string]any{
+						"targetOriginId":       "origin-a",
+						"viewerProtocolPolicy": "redirect-to-https",
+						"allowedMethods":       allowed,
+						"cachedMethods":        cached,
+					},
+					"cacheBehaviors": behaviors,
+				},
+			})
+		}
+
+		behaviorAPI := func(allowed, cached []any) map[string]any {
+			return map[string]any{
+				"pathPattern":          "/api/*",
+				"targetOriginId":       "origin-a",
+				"viewerProtocolPolicy": "redirect-to-https",
+				"allowedMethods":       allowed,
+				"cachedMethods":        cached,
+			}
+		}
+		behaviorStatic := map[string]any{
+			"pathPattern":          "/static/*",
+			"targetOriginId":       "origin-a",
+			"viewerProtocolPolicy": "redirect-to-https",
+			"allowedMethods":       []any{"GET", "HEAD"},
+			"cachedMethods":        []any{"GET", "HEAD"},
+		}
+
+		desired := makeDist(
+			[]any{"b.example.com", "a.example.com"},
+			[]any{"GET", "HEAD", "OPTIONS"},
+			[]any{"GET", "HEAD"},
+			[]any{behaviorAPI([]any{"GET", "HEAD", "OPTIONS"}, []any{"GET", "HEAD"}), behaviorStatic},
+		)
+		awsReordered := makeDist(
+			[]any{"a.example.com", "b.example.com"},
+			[]any{"HEAD", "GET", "OPTIONS"},
+			[]any{"HEAD", "GET"},
+			[]any{behaviorAPI([]any{"HEAD", "GET", "OPTIONS"}, []any{"HEAD", "GET"}), behaviorStatic},
+		)
+
+		cfnLive, err := naming.SdkToCfn(&spec, meta.Types, awsReordered.Mappable())
+		require.NoError(t, err)
+		ccc.EXPECT().Read(ctx, spec.CfType, "dist-id").Return(cfnLive, true, nil)
+
+		readResp, err := p.Read(ctx, &pulumirpc.ReadRequest{
+			Urn:        string(urn),
+			Id:         "dist-id",
+			Properties: mustMarshalProperties(t, resources.CheckpointPropertyMap(desired, desired)),
+		})
+		require.NoError(t, err)
+		assert.Equal(t, desired, mustUnmarshalProperties(t, readResp.Inputs))
+
+		diffResp, err := p.Diff(ctx, &pulumirpc.DiffRequest{
+			Urn:  string(urn),
+			Id:   "dist-id",
+			Olds: readResp.Properties,
+			News: mustMarshalProperties(t, desired),
+		})
+		require.NoError(t, err)
+		assert.Equal(t, pulumirpc.DiffResponse_DIFF_NONE, diffResp.Changes)
+
+		// Swapping cacheBehaviors order changes routing precedence and must still diff.
+		swappedBehaviors := makeDist(
+			[]any{"b.example.com", "a.example.com"},
+			[]any{"GET", "HEAD", "OPTIONS"},
+			[]any{"GET", "HEAD"},
+			[]any{behaviorStatic, behaviorAPI([]any{"GET", "HEAD", "OPTIONS"}, []any{"GET", "HEAD"})},
+		)
+		precedenceDiff, err := p.Diff(ctx, &pulumirpc.DiffRequest{
+			Urn:  string(urn),
+			Id:   "dist-id",
+			Olds: readResp.Properties,
+			News: mustMarshalProperties(t, swappedBehaviors),
+		})
+		require.NoError(t, err)
+		assert.Equal(t, pulumirpc.DiffResponse_DIFF_UNKNOWN, precedenceDiff.Changes)
+	})
+}
+
 func TestStandardResourceReadReturnsOwnershipFilteredInputs(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()

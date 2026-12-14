@@ -35659,6 +35659,11 @@
                 "id"
             ],
             "unorderedCollections": [
+                "distributionConfig/aliases",
+                "distributionConfig/cacheBehaviors/*/allowedMethods",
+                "distributionConfig/cacheBehaviors/*/cachedMethods",
+                "distributionConfig/defaultCacheBehavior/allowedMethods",
+                "distributionConfig/defaultCacheBehavior/cachedMethods",
                 "distributionConfig/origins"
             ],
             "irreversibleNames": {
@@ -36331,6 +36336,11 @@
             "readOnly": [
                 "id",
                 "lastModifiedTime"
+            ],
+            "unorderedCollections": [
+                "originRequestPolicyConfig/cookiesConfig/cookies",
+                "originRequestPolicyConfig/headersConfig/headers",
+                "originRequestPolicyConfig/queryStringsConfig/queryStrings"
             ],
             "irreversibleNames": {
                 "awsId": "Id"
