@@ -258,12 +258,12 @@ func readJSONSchema(schemaPath string, overlay map[string]ResourceSchemaOverlay)
 		fatalf("error reading json schema: %v", errors.Wrap(err, schemaPath))
 	}
 
-	raw, matchedType, redundant, err := applySchemaOverlay(raw, overlay)
+	raw, matchedType, notes, err := applySchemaOverlay(raw, overlay)
 	if err != nil {
 		fatalf("error applying schema overlay: %v", errors.Wrap(err, schemaPath))
 	}
-	for _, item := range redundant {
-		fmt.Printf("note: schema overlay entry already present upstream and can be pruned: %s\n", item)
+	for _, note := range notes {
+		fmt.Println(note)
 	}
 
 	s, err := jsschema.Read(bytes.NewReader(raw))

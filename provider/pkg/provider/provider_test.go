@@ -3094,6 +3094,22 @@ func TestCloudFrontUnorderedCollectionOverlay(t *testing.T) {
 		require.NoError(t, err)
 		assert.Equal(t, pulumirpc.DiffResponse_DIFF_NONE, diffResp.Changes)
 
+		// Real membership changes on unordered Distribution collections remain visible.
+		editedMethods := makeDist(
+			[]any{"b.example.com"},
+			[]any{"GET", "HEAD"},
+			[]any{"GET", "HEAD"},
+			[]any{behaviorAPI([]any{"GET", "HEAD", "OPTIONS"}, []any{"GET", "HEAD"}), behaviorStatic},
+		)
+		editDiff, err := p.Diff(ctx, &pulumirpc.DiffRequest{
+			Urn:  string(urn),
+			Id:   "dist-id",
+			Olds: readResp.Properties,
+			News: mustMarshalProperties(t, editedMethods),
+		})
+		require.NoError(t, err)
+		assert.Equal(t, pulumirpc.DiffResponse_DIFF_UNKNOWN, editDiff.Changes)
+
 		// Swapping cacheBehaviors order changes routing precedence and must still diff.
 		swappedBehaviors := makeDist(
 			[]any{"b.example.com", "a.example.com"},

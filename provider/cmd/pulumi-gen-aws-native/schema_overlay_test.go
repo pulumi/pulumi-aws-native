@@ -65,13 +65,13 @@ func TestApplySchemaOverlay(t *testing.T) {
 		assert.Equal(t, false, headersProp.Extras["insertionOrder"])
 	})
 
-	t.Run("does not overwrite existing upstream fields and reports redundancy", func(t *testing.T) {
+	t.Run("does not overwrite existing upstream fields and distinguishes matches from overrides", func(t *testing.T) {
 		raw := []byte(`{
 			"typeName": "AWS::IAM::Role",
 			"properties": {
 				"RoleName": {
 					"type": "string",
-					"minLength": 4,
+					"minLength": 1,
 					"maxLength": 100
 				}
 			}
@@ -85,14 +85,16 @@ func TestApplySchemaOverlay(t *testing.T) {
 			},
 		}
 
-		updated, matched, redundant, err := applySchemaOverlay(raw, overlay)
+		updated, matched, notes, err := applySchemaOverlay(raw, overlay)
 		require.NoError(t, err)
 		assert.Equal(t, "AWS::IAM::Role", matched)
 		assert.Equal(t, raw, updated)
 		assert.Equal(t, []string{
-			"AWS::IAM::Role /properties/RoleName.maxLength",
-			"AWS::IAM::Role /properties/RoleName.minLength",
-		}, redundant)
+			"warning: upstream value (100) overrides schema overlay (64): " +
+				"AWS::IAM::Role /properties/RoleName.maxLength",
+			"note: schema overlay entry already matches upstream and can be pruned: " +
+				"AWS::IAM::Role /properties/RoleName.minLength",
+		}, notes)
 	})
 
 	t.Run("unmatched resource passes through unchanged", func(t *testing.T) {

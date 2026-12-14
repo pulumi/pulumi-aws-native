@@ -77,8 +77,10 @@ func validateSchemaOverlay(resources map[string]ResourceSchemaOverlay) error {
 
 // applySchemaOverlay merges any matching fill-if-absent overlay entries into raw
 // CloudFormation schema JSON. It returns the updated JSON bytes, the matched CFN
-// type name (empty if no overlay applied), any redundant keys already present
-// upstream, and an error if a configured pointer does not resolve to an object.
+// type name (empty if no overlay applied), diagnostic notes for keys already
+// present upstream (distinguishing matching redundant entries from differing
+// upstream overrides), and an error if a configured pointer does not resolve to
+// an object.
 func applySchemaOverlay(
 	raw []byte,
 	overlay map[string]ResourceSchemaOverlay,
@@ -103,7 +105,7 @@ func applySchemaOverlay(
 		return nil, "", nil, err
 	}
 
-	var redundant []string
+	var notes []string
 	modified := false
 	for _, pointer := range slices.Sorted(maps.Keys(resourceOverlay)) {
 		entry := resourceOverlay[pointer]
@@ -112,8 +114,18 @@ func applySchemaOverlay(
 			return nil, "", nil, fmt.Errorf("%s %s: %w", header.TypeName, pointer, err)
 		}
 		for _, field := range slices.Sorted(maps.Keys(entry.Fields)) {
-			if _, exists := target[field]; exists {
-				redundant = append(redundant, fmt.Sprintf("%s %s.%s", header.TypeName, pointer, field))
+			if upstreamVal, exists := target[field]; exists {
+				if jsonValuesEqual(upstreamVal, entry.Fields[field]) {
+					notes = append(notes, fmt.Sprintf(
+						"note: schema overlay entry already matches upstream and can be pruned: %s %s.%s",
+						header.TypeName, pointer, field,
+					))
+				} else {
+					notes = append(notes, fmt.Sprintf(
+						"warning: upstream value (%v) overrides schema overlay (%v): %s %s.%s",
+						upstreamVal, entry.Fields[field], header.TypeName, pointer, field,
+					))
+				}
 				continue
 			}
 			target[field] = entry.Fields[field]
@@ -122,13 +134,19 @@ func applySchemaOverlay(
 	}
 
 	if !modified {
-		return raw, header.TypeName, redundant, nil
+		return raw, header.TypeName, notes, nil
 	}
 	updated, err := json.Marshal(doc)
 	if err != nil {
 		return nil, "", nil, err
 	}
-	return updated, header.TypeName, redundant, nil
+	return updated, header.TypeName, notes, nil
+}
+
+func jsonValuesEqual(a, b any) bool {
+	ab, errA := json.Marshal(a)
+	bb, errB := json.Marshal(b)
+	return errA == nil && errB == nil && bytes.Equal(ab, bb)
 }
 
 // resolveJSONPointerObject traverses an RFC 6901 JSON Pointer inside doc and
