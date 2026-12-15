@@ -7,7 +7,6 @@ import (
 	pschema "github.com/pulumi/pulumi/pkg/v3/codegen/schema"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 
-	"github.com/pulumi/pulumi-aws-native/provider/pkg/default_tags"
 	"github.com/pulumi/pulumi-aws-native/provider/pkg/metadata"
 )
 
@@ -396,8 +395,7 @@ func (c *PathClassifier) pruneUnownedComputed(
 			}
 		}
 		if value.IsArray() {
-			if path == c.res.TagsProperty && (c.res.TagsStyle == default_tags.TagsStyleKeyValueArray ||
-				c.res.TagsStyle == default_tags.TagsStyleKeyValueArrayUpperCase) {
+			if path == c.res.TagsProperty && c.res.TagsStyle.IsKeyValueArray() {
 				// A plain tag pair is indivisible. Pruning by index can erase its
 				// key before diff suppression can recognize an AWS-managed tag.
 				// Keep whole entries so real changes to user tags remain visible.

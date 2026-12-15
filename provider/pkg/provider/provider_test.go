@@ -2911,6 +2911,7 @@ func TestS3BucketRefreshWithBackupTag(t *testing.T) {
 	require.NoError(t, json.Unmarshal(data, &meta))
 	spec := meta.Resources[resourceType]
 	require.Equal(t, "tags", spec.TagsProperty)
+	require.Equal(t, default_tags.TagsStyleKeyValueArray, spec.TagsStyle)
 	urn := resource.NewURN("stack", "project", "", resourceType, "bucket")
 	tag := func(key string) map[string]any { return map[string]any{"Key": key, "Value": "1"} }
 	userTags := func(aValue string) []any {
@@ -2982,6 +2983,40 @@ func TestS3BucketRefreshWithBackupTag(t *testing.T) {
 			require.NoError(t, err)
 		})
 	}
+
+	t.Run("create-only keyValueArray tags preserve user tags without diff", func(t *testing.T) {
+		const kpType = "aws-native:ec2:KeyPair"
+		kpSpec := meta.Resources[kpType]
+		require.Equal(t, "tags", kpSpec.TagsProperty)
+		require.Equal(t, default_tags.TagsStyleKeyValueArrayCreateOnly, kpSpec.TagsStyle)
+		kpURN := resource.NewURN("stack", "project", "", kpType, "keypair")
+		kpDesired := resource.NewPropertyMapFromMap(map[string]any{
+			"keyName": "my-kp",
+			"tags":    userTags("1"),
+		})
+		ctx := context.Background()
+		ccc := client.NewMockCloudControlClient(gomock.NewController(t))
+		p := &cfnProvider{name: "test", resourceMap: &meta, ccc: ccc, canceler: &cancellationContext{context: ctx}}
+		live := map[string]any{
+			"KeyName": "my-kp",
+			"Tags":    []any{tag("aws:backup:enabled"), tag("b"), tag("a")},
+		}
+		ccc.EXPECT().Read(ctx, kpSpec.CfType, "my-kp").Return(live, true, nil).Times(2)
+		checkpoint := mustMarshalProperties(t, resources.CheckpointPropertyMap(kpDesired, kpDesired))
+		for i := 0; i < 2; i++ {
+			read, err := p.Read(ctx, &pulumirpc.ReadRequest{Urn: string(kpURN), Id: "my-kp", Properties: checkpoint})
+			require.NoError(t, err)
+			checkpoint = read.Properties
+			refreshed := mustUnmarshalProperties(t, read.Inputs)
+			assert.ElementsMatch(t, userTags("1"), refreshed.Mappable()["tags"],
+				"refresh %d must preserve create-only user tags", i+1)
+		}
+		diff, err := p.Diff(ctx, &pulumirpc.DiffRequest{
+			Urn: string(kpURN), Id: "my-kp", Olds: checkpoint, News: mustMarshalProperties(t, kpDesired),
+		})
+		require.NoError(t, err)
+		assert.Equal(t, pulumirpc.DiffResponse_DIFF_NONE, diff.Changes)
+	})
 }
 
 func TestCloudFrontUnorderedCollectionOverlay(t *testing.T) {
