@@ -164,7 +164,7 @@ export class Parameter extends pulumi.CustomResource {
     declare public readonly allowedPattern: pulumi.Output<string | undefined>;
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+     * The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
      */
     declare public readonly dataType: pulumi.Output<enums.ssm.ParameterDataType | undefined>;
     /**
@@ -256,7 +256,7 @@ export interface ParameterArgs {
      */
     allowedPattern?: pulumi.Input<string | undefined>;
     /**
-     * The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+     * The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
      */
     dataType?: pulumi.Input<enums.ssm.ParameterDataType | undefined>;
     /**

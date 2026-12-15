@@ -49,6 +49,10 @@ export class Alarm extends pulumi.CustomResource {
         return obj['__pulumiType'] === Alarm.__pulumiType;
     }
 
+    /**
+     * Settings that change the content of the notifications and events that the alarm sends when its state changes.
+     *  These settings apply to the alarm's actions, whichever state triggers them.
+     */
     declare public readonly actionConfiguration: pulumi.Output<outputs.cloudwatch.AlarmActionConfiguration | undefined>;
     /**
      * Indicates whether actions should be executed during any changes to the alarm state. The default is TRUE.
@@ -254,6 +258,10 @@ export class Alarm extends pulumi.CustomResource {
  * The set of arguments for constructing a Alarm resource.
  */
 export interface AlarmArgs {
+    /**
+     * Settings that change the content of the notifications and events that the alarm sends when its state changes.
+     *  These settings apply to the alarm's actions, whichever state triggers them.
+     */
     actionConfiguration?: pulumi.Input<inputs.cloudwatch.AlarmActionConfigurationArgs | undefined>;
     /**
      * Indicates whether actions should be executed during any changes to the alarm state. The default is TRUE.

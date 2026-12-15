@@ -110,6 +110,13 @@ func (o ClusterEndpointTypePtrOutput) ToStringPtrOutputWithContext(ctx context.C
 	}).(pulumi.StringPtrOutput)
 }
 
+// The runtime that runs the plugin script. The only supported value is `STARLARK`.
+type ClusterJobSubmitPluginType string
+
+const (
+	ClusterJobSubmitPluginTypeStarlark = ClusterJobSubmitPluginType("STARLARK")
+)
+
 // The IP of the cluster (IPV4 or IPV6)
 type ClusterNetworkingPropertiesNetworkType string
 
@@ -710,6 +717,848 @@ func (o ClusterStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context
 		v := string(*e)
 		return &v
 	}).(pulumi.StringPtrOutput)
+}
+
+// The depth of the deep health check (NONE, QUICK, MEDIUM or LONG).
+type ComputeNodeGroupDeepHealthCheckOnStartProfile string
+
+const (
+	ComputeNodeGroupDeepHealthCheckOnStartProfileNone   = ComputeNodeGroupDeepHealthCheckOnStartProfile("NONE")
+	ComputeNodeGroupDeepHealthCheckOnStartProfileQuick  = ComputeNodeGroupDeepHealthCheckOnStartProfile("QUICK")
+	ComputeNodeGroupDeepHealthCheckOnStartProfileMedium = ComputeNodeGroupDeepHealthCheckOnStartProfile("MEDIUM")
+	ComputeNodeGroupDeepHealthCheckOnStartProfileLong   = ComputeNodeGroupDeepHealthCheckOnStartProfile("LONG")
+)
+
+func (ComputeNodeGroupDeepHealthCheckOnStartProfile) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComputeNodeGroupDeepHealthCheckOnStartProfile)(nil)).Elem()
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartProfile) ToComputeNodeGroupDeepHealthCheckOnStartProfileOutput() ComputeNodeGroupDeepHealthCheckOnStartProfileOutput {
+	return pulumi.ToOutput(e).(ComputeNodeGroupDeepHealthCheckOnStartProfileOutput)
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartProfile) ToComputeNodeGroupDeepHealthCheckOnStartProfileOutputWithContext(ctx context.Context) ComputeNodeGroupDeepHealthCheckOnStartProfileOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ComputeNodeGroupDeepHealthCheckOnStartProfileOutput)
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartProfile) ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput() ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput {
+	return e.ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutputWithContext(context.Background())
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartProfile) ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutputWithContext(ctx context.Context) ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput {
+	return ComputeNodeGroupDeepHealthCheckOnStartProfile(e).ToComputeNodeGroupDeepHealthCheckOnStartProfileOutputWithContext(ctx).ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutputWithContext(ctx)
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartProfile) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartProfile) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartProfile) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartProfile) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ComputeNodeGroupDeepHealthCheckOnStartProfileOutput struct{ *pulumi.OutputState }
+
+func (ComputeNodeGroupDeepHealthCheckOnStartProfileOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComputeNodeGroupDeepHealthCheckOnStartProfile)(nil)).Elem()
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfileOutput) ToComputeNodeGroupDeepHealthCheckOnStartProfileOutput() ComputeNodeGroupDeepHealthCheckOnStartProfileOutput {
+	return o
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfileOutput) ToComputeNodeGroupDeepHealthCheckOnStartProfileOutputWithContext(ctx context.Context) ComputeNodeGroupDeepHealthCheckOnStartProfileOutput {
+	return o
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfileOutput) ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput() ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput {
+	return o.ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfileOutput) ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutputWithContext(ctx context.Context) ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ComputeNodeGroupDeepHealthCheckOnStartProfile) *ComputeNodeGroupDeepHealthCheckOnStartProfile {
+		return &v
+	}).(ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput)
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfileOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfileOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ComputeNodeGroupDeepHealthCheckOnStartProfile) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfileOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfileOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ComputeNodeGroupDeepHealthCheckOnStartProfile) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput struct{ *pulumi.OutputState }
+
+func (ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComputeNodeGroupDeepHealthCheckOnStartProfile)(nil)).Elem()
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput) ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput() ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput {
+	return o
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput) ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutputWithContext(ctx context.Context) ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput {
+	return o
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput) Elem() ComputeNodeGroupDeepHealthCheckOnStartProfileOutput {
+	return o.ApplyT(func(v *ComputeNodeGroupDeepHealthCheckOnStartProfile) ComputeNodeGroupDeepHealthCheckOnStartProfile {
+		if v != nil {
+			return *v
+		}
+		var ret ComputeNodeGroupDeepHealthCheckOnStartProfile
+		return ret
+	}).(ComputeNodeGroupDeepHealthCheckOnStartProfileOutput)
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ComputeNodeGroupDeepHealthCheckOnStartProfile) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ComputeNodeGroupDeepHealthCheckOnStartProfileInput is an input type that accepts values of the ComputeNodeGroupDeepHealthCheckOnStartProfile enum
+// A concrete instance of `ComputeNodeGroupDeepHealthCheckOnStartProfileInput` can be one of the following:
+//
+//	ComputeNodeGroupDeepHealthCheckOnStartProfileNone
+//	ComputeNodeGroupDeepHealthCheckOnStartProfileQuick
+//	ComputeNodeGroupDeepHealthCheckOnStartProfileMedium
+//	ComputeNodeGroupDeepHealthCheckOnStartProfileLong
+type ComputeNodeGroupDeepHealthCheckOnStartProfileInput interface {
+	pulumi.Input
+
+	ToComputeNodeGroupDeepHealthCheckOnStartProfileOutput() ComputeNodeGroupDeepHealthCheckOnStartProfileOutput
+	ToComputeNodeGroupDeepHealthCheckOnStartProfileOutputWithContext(context.Context) ComputeNodeGroupDeepHealthCheckOnStartProfileOutput
+}
+
+var computeNodeGroupDeepHealthCheckOnStartProfilePtrType = reflect.TypeOf((**ComputeNodeGroupDeepHealthCheckOnStartProfile)(nil)).Elem()
+
+type ComputeNodeGroupDeepHealthCheckOnStartProfilePtrInput interface {
+	pulumi.Input
+
+	ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput() ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput
+	ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutputWithContext(context.Context) ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput
+}
+
+type computeNodeGroupDeepHealthCheckOnStartProfilePtr string
+
+func ComputeNodeGroupDeepHealthCheckOnStartProfilePtr(v string) ComputeNodeGroupDeepHealthCheckOnStartProfilePtrInput {
+	return (*computeNodeGroupDeepHealthCheckOnStartProfilePtr)(&v)
+}
+
+func (*computeNodeGroupDeepHealthCheckOnStartProfilePtr) ElementType() reflect.Type {
+	return computeNodeGroupDeepHealthCheckOnStartProfilePtrType
+}
+
+func (in *computeNodeGroupDeepHealthCheckOnStartProfilePtr) ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput() ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput {
+	return pulumi.ToOutput(in).(ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput)
+}
+
+func (in *computeNodeGroupDeepHealthCheckOnStartProfilePtr) ToComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutputWithContext(ctx context.Context) ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput)
+}
+
+// The action AWS PCS takes on an instance that fails the deep health check.
+type ComputeNodeGroupDeepHealthCheckOnStartRepairAction string
+
+const (
+	ComputeNodeGroupDeepHealthCheckOnStartRepairActionAuto    = ComputeNodeGroupDeepHealthCheckOnStartRepairAction("AUTO")
+	ComputeNodeGroupDeepHealthCheckOnStartRepairActionReplace = ComputeNodeGroupDeepHealthCheckOnStartRepairAction("REPLACE")
+	ComputeNodeGroupDeepHealthCheckOnStartRepairActionIsolate = ComputeNodeGroupDeepHealthCheckOnStartRepairAction("ISOLATE")
+	ComputeNodeGroupDeepHealthCheckOnStartRepairActionNone    = ComputeNodeGroupDeepHealthCheckOnStartRepairAction("NONE")
+)
+
+func (ComputeNodeGroupDeepHealthCheckOnStartRepairAction) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComputeNodeGroupDeepHealthCheckOnStartRepairAction)(nil)).Elem()
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartRepairAction) ToComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput() ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput {
+	return pulumi.ToOutput(e).(ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput)
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartRepairAction) ToComputeNodeGroupDeepHealthCheckOnStartRepairActionOutputWithContext(ctx context.Context) ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput)
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartRepairAction) ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput() ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput {
+	return e.ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutputWithContext(context.Background())
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartRepairAction) ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutputWithContext(ctx context.Context) ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput {
+	return ComputeNodeGroupDeepHealthCheckOnStartRepairAction(e).ToComputeNodeGroupDeepHealthCheckOnStartRepairActionOutputWithContext(ctx).ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutputWithContext(ctx)
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartRepairAction) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartRepairAction) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartRepairAction) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ComputeNodeGroupDeepHealthCheckOnStartRepairAction) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput struct{ *pulumi.OutputState }
+
+func (ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComputeNodeGroupDeepHealthCheckOnStartRepairAction)(nil)).Elem()
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput) ToComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput() ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput {
+	return o
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput) ToComputeNodeGroupDeepHealthCheckOnStartRepairActionOutputWithContext(ctx context.Context) ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput {
+	return o
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput) ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput() ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput {
+	return o.ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput) ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutputWithContext(ctx context.Context) ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ComputeNodeGroupDeepHealthCheckOnStartRepairAction) *ComputeNodeGroupDeepHealthCheckOnStartRepairAction {
+		return &v
+	}).(ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput)
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ComputeNodeGroupDeepHealthCheckOnStartRepairAction) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ComputeNodeGroupDeepHealthCheckOnStartRepairAction) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput struct{ *pulumi.OutputState }
+
+func (ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComputeNodeGroupDeepHealthCheckOnStartRepairAction)(nil)).Elem()
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput) ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput() ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput {
+	return o
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput) ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutputWithContext(ctx context.Context) ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput {
+	return o
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput) Elem() ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput {
+	return o.ApplyT(func(v *ComputeNodeGroupDeepHealthCheckOnStartRepairAction) ComputeNodeGroupDeepHealthCheckOnStartRepairAction {
+		if v != nil {
+			return *v
+		}
+		var ret ComputeNodeGroupDeepHealthCheckOnStartRepairAction
+		return ret
+	}).(ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput)
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ComputeNodeGroupDeepHealthCheckOnStartRepairAction) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ComputeNodeGroupDeepHealthCheckOnStartRepairActionInput is an input type that accepts values of the ComputeNodeGroupDeepHealthCheckOnStartRepairAction enum
+// A concrete instance of `ComputeNodeGroupDeepHealthCheckOnStartRepairActionInput` can be one of the following:
+//
+//	ComputeNodeGroupDeepHealthCheckOnStartRepairActionAuto
+//	ComputeNodeGroupDeepHealthCheckOnStartRepairActionReplace
+//	ComputeNodeGroupDeepHealthCheckOnStartRepairActionIsolate
+//	ComputeNodeGroupDeepHealthCheckOnStartRepairActionNone
+type ComputeNodeGroupDeepHealthCheckOnStartRepairActionInput interface {
+	pulumi.Input
+
+	ToComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput() ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput
+	ToComputeNodeGroupDeepHealthCheckOnStartRepairActionOutputWithContext(context.Context) ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput
+}
+
+var computeNodeGroupDeepHealthCheckOnStartRepairActionPtrType = reflect.TypeOf((**ComputeNodeGroupDeepHealthCheckOnStartRepairAction)(nil)).Elem()
+
+type ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrInput interface {
+	pulumi.Input
+
+	ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput() ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput
+	ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutputWithContext(context.Context) ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput
+}
+
+type computeNodeGroupDeepHealthCheckOnStartRepairActionPtr string
+
+func ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtr(v string) ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrInput {
+	return (*computeNodeGroupDeepHealthCheckOnStartRepairActionPtr)(&v)
+}
+
+func (*computeNodeGroupDeepHealthCheckOnStartRepairActionPtr) ElementType() reflect.Type {
+	return computeNodeGroupDeepHealthCheckOnStartRepairActionPtrType
+}
+
+func (in *computeNodeGroupDeepHealthCheckOnStartRepairActionPtr) ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput() ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput {
+	return pulumi.ToOutput(in).(ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput)
+}
+
+func (in *computeNodeGroupDeepHealthCheckOnStartRepairActionPtr) ToComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutputWithContext(ctx context.Context) ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput)
+}
+
+// Whether health monitoring is turned on (STANDARD) or off (NONE).
+type ComputeNodeGroupHealthMonitoringMode string
+
+const (
+	ComputeNodeGroupHealthMonitoringModeNone     = ComputeNodeGroupHealthMonitoringMode("NONE")
+	ComputeNodeGroupHealthMonitoringModeStandard = ComputeNodeGroupHealthMonitoringMode("STANDARD")
+)
+
+func (ComputeNodeGroupHealthMonitoringMode) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComputeNodeGroupHealthMonitoringMode)(nil)).Elem()
+}
+
+func (e ComputeNodeGroupHealthMonitoringMode) ToComputeNodeGroupHealthMonitoringModeOutput() ComputeNodeGroupHealthMonitoringModeOutput {
+	return pulumi.ToOutput(e).(ComputeNodeGroupHealthMonitoringModeOutput)
+}
+
+func (e ComputeNodeGroupHealthMonitoringMode) ToComputeNodeGroupHealthMonitoringModeOutputWithContext(ctx context.Context) ComputeNodeGroupHealthMonitoringModeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ComputeNodeGroupHealthMonitoringModeOutput)
+}
+
+func (e ComputeNodeGroupHealthMonitoringMode) ToComputeNodeGroupHealthMonitoringModePtrOutput() ComputeNodeGroupHealthMonitoringModePtrOutput {
+	return e.ToComputeNodeGroupHealthMonitoringModePtrOutputWithContext(context.Background())
+}
+
+func (e ComputeNodeGroupHealthMonitoringMode) ToComputeNodeGroupHealthMonitoringModePtrOutputWithContext(ctx context.Context) ComputeNodeGroupHealthMonitoringModePtrOutput {
+	return ComputeNodeGroupHealthMonitoringMode(e).ToComputeNodeGroupHealthMonitoringModeOutputWithContext(ctx).ToComputeNodeGroupHealthMonitoringModePtrOutputWithContext(ctx)
+}
+
+func (e ComputeNodeGroupHealthMonitoringMode) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ComputeNodeGroupHealthMonitoringMode) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ComputeNodeGroupHealthMonitoringMode) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ComputeNodeGroupHealthMonitoringMode) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ComputeNodeGroupHealthMonitoringModeOutput struct{ *pulumi.OutputState }
+
+func (ComputeNodeGroupHealthMonitoringModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComputeNodeGroupHealthMonitoringMode)(nil)).Elem()
+}
+
+func (o ComputeNodeGroupHealthMonitoringModeOutput) ToComputeNodeGroupHealthMonitoringModeOutput() ComputeNodeGroupHealthMonitoringModeOutput {
+	return o
+}
+
+func (o ComputeNodeGroupHealthMonitoringModeOutput) ToComputeNodeGroupHealthMonitoringModeOutputWithContext(ctx context.Context) ComputeNodeGroupHealthMonitoringModeOutput {
+	return o
+}
+
+func (o ComputeNodeGroupHealthMonitoringModeOutput) ToComputeNodeGroupHealthMonitoringModePtrOutput() ComputeNodeGroupHealthMonitoringModePtrOutput {
+	return o.ToComputeNodeGroupHealthMonitoringModePtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupHealthMonitoringModeOutput) ToComputeNodeGroupHealthMonitoringModePtrOutputWithContext(ctx context.Context) ComputeNodeGroupHealthMonitoringModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ComputeNodeGroupHealthMonitoringMode) *ComputeNodeGroupHealthMonitoringMode {
+		return &v
+	}).(ComputeNodeGroupHealthMonitoringModePtrOutput)
+}
+
+func (o ComputeNodeGroupHealthMonitoringModeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupHealthMonitoringModeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ComputeNodeGroupHealthMonitoringMode) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ComputeNodeGroupHealthMonitoringModeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupHealthMonitoringModeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ComputeNodeGroupHealthMonitoringMode) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ComputeNodeGroupHealthMonitoringModePtrOutput struct{ *pulumi.OutputState }
+
+func (ComputeNodeGroupHealthMonitoringModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComputeNodeGroupHealthMonitoringMode)(nil)).Elem()
+}
+
+func (o ComputeNodeGroupHealthMonitoringModePtrOutput) ToComputeNodeGroupHealthMonitoringModePtrOutput() ComputeNodeGroupHealthMonitoringModePtrOutput {
+	return o
+}
+
+func (o ComputeNodeGroupHealthMonitoringModePtrOutput) ToComputeNodeGroupHealthMonitoringModePtrOutputWithContext(ctx context.Context) ComputeNodeGroupHealthMonitoringModePtrOutput {
+	return o
+}
+
+func (o ComputeNodeGroupHealthMonitoringModePtrOutput) Elem() ComputeNodeGroupHealthMonitoringModeOutput {
+	return o.ApplyT(func(v *ComputeNodeGroupHealthMonitoringMode) ComputeNodeGroupHealthMonitoringMode {
+		if v != nil {
+			return *v
+		}
+		var ret ComputeNodeGroupHealthMonitoringMode
+		return ret
+	}).(ComputeNodeGroupHealthMonitoringModeOutput)
+}
+
+func (o ComputeNodeGroupHealthMonitoringModePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupHealthMonitoringModePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ComputeNodeGroupHealthMonitoringMode) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ComputeNodeGroupHealthMonitoringModeInput is an input type that accepts values of the ComputeNodeGroupHealthMonitoringMode enum
+// A concrete instance of `ComputeNodeGroupHealthMonitoringModeInput` can be one of the following:
+//
+//	ComputeNodeGroupHealthMonitoringModeNone
+//	ComputeNodeGroupHealthMonitoringModeStandard
+type ComputeNodeGroupHealthMonitoringModeInput interface {
+	pulumi.Input
+
+	ToComputeNodeGroupHealthMonitoringModeOutput() ComputeNodeGroupHealthMonitoringModeOutput
+	ToComputeNodeGroupHealthMonitoringModeOutputWithContext(context.Context) ComputeNodeGroupHealthMonitoringModeOutput
+}
+
+var computeNodeGroupHealthMonitoringModePtrType = reflect.TypeOf((**ComputeNodeGroupHealthMonitoringMode)(nil)).Elem()
+
+type ComputeNodeGroupHealthMonitoringModePtrInput interface {
+	pulumi.Input
+
+	ToComputeNodeGroupHealthMonitoringModePtrOutput() ComputeNodeGroupHealthMonitoringModePtrOutput
+	ToComputeNodeGroupHealthMonitoringModePtrOutputWithContext(context.Context) ComputeNodeGroupHealthMonitoringModePtrOutput
+}
+
+type computeNodeGroupHealthMonitoringModePtr string
+
+func ComputeNodeGroupHealthMonitoringModePtr(v string) ComputeNodeGroupHealthMonitoringModePtrInput {
+	return (*computeNodeGroupHealthMonitoringModePtr)(&v)
+}
+
+func (*computeNodeGroupHealthMonitoringModePtr) ElementType() reflect.Type {
+	return computeNodeGroupHealthMonitoringModePtrType
+}
+
+func (in *computeNodeGroupHealthMonitoringModePtr) ToComputeNodeGroupHealthMonitoringModePtrOutput() ComputeNodeGroupHealthMonitoringModePtrOutput {
+	return pulumi.ToOutput(in).(ComputeNodeGroupHealthMonitoringModePtrOutput)
+}
+
+func (in *computeNodeGroupHealthMonitoringModePtr) ToComputeNodeGroupHealthMonitoringModePtrOutputWithContext(ctx context.Context) ComputeNodeGroupHealthMonitoringModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ComputeNodeGroupHealthMonitoringModePtrOutput)
+}
+
+// The action AWS PCS takes on an instance that fails health monitoring.
+type ComputeNodeGroupHealthMonitoringRepairAction string
+
+const (
+	ComputeNodeGroupHealthMonitoringRepairActionAuto    = ComputeNodeGroupHealthMonitoringRepairAction("AUTO")
+	ComputeNodeGroupHealthMonitoringRepairActionReplace = ComputeNodeGroupHealthMonitoringRepairAction("REPLACE")
+	ComputeNodeGroupHealthMonitoringRepairActionIsolate = ComputeNodeGroupHealthMonitoringRepairAction("ISOLATE")
+	ComputeNodeGroupHealthMonitoringRepairActionNone    = ComputeNodeGroupHealthMonitoringRepairAction("NONE")
+)
+
+func (ComputeNodeGroupHealthMonitoringRepairAction) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComputeNodeGroupHealthMonitoringRepairAction)(nil)).Elem()
+}
+
+func (e ComputeNodeGroupHealthMonitoringRepairAction) ToComputeNodeGroupHealthMonitoringRepairActionOutput() ComputeNodeGroupHealthMonitoringRepairActionOutput {
+	return pulumi.ToOutput(e).(ComputeNodeGroupHealthMonitoringRepairActionOutput)
+}
+
+func (e ComputeNodeGroupHealthMonitoringRepairAction) ToComputeNodeGroupHealthMonitoringRepairActionOutputWithContext(ctx context.Context) ComputeNodeGroupHealthMonitoringRepairActionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ComputeNodeGroupHealthMonitoringRepairActionOutput)
+}
+
+func (e ComputeNodeGroupHealthMonitoringRepairAction) ToComputeNodeGroupHealthMonitoringRepairActionPtrOutput() ComputeNodeGroupHealthMonitoringRepairActionPtrOutput {
+	return e.ToComputeNodeGroupHealthMonitoringRepairActionPtrOutputWithContext(context.Background())
+}
+
+func (e ComputeNodeGroupHealthMonitoringRepairAction) ToComputeNodeGroupHealthMonitoringRepairActionPtrOutputWithContext(ctx context.Context) ComputeNodeGroupHealthMonitoringRepairActionPtrOutput {
+	return ComputeNodeGroupHealthMonitoringRepairAction(e).ToComputeNodeGroupHealthMonitoringRepairActionOutputWithContext(ctx).ToComputeNodeGroupHealthMonitoringRepairActionPtrOutputWithContext(ctx)
+}
+
+func (e ComputeNodeGroupHealthMonitoringRepairAction) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ComputeNodeGroupHealthMonitoringRepairAction) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ComputeNodeGroupHealthMonitoringRepairAction) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ComputeNodeGroupHealthMonitoringRepairAction) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ComputeNodeGroupHealthMonitoringRepairActionOutput struct{ *pulumi.OutputState }
+
+func (ComputeNodeGroupHealthMonitoringRepairActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComputeNodeGroupHealthMonitoringRepairAction)(nil)).Elem()
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionOutput) ToComputeNodeGroupHealthMonitoringRepairActionOutput() ComputeNodeGroupHealthMonitoringRepairActionOutput {
+	return o
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionOutput) ToComputeNodeGroupHealthMonitoringRepairActionOutputWithContext(ctx context.Context) ComputeNodeGroupHealthMonitoringRepairActionOutput {
+	return o
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionOutput) ToComputeNodeGroupHealthMonitoringRepairActionPtrOutput() ComputeNodeGroupHealthMonitoringRepairActionPtrOutput {
+	return o.ToComputeNodeGroupHealthMonitoringRepairActionPtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionOutput) ToComputeNodeGroupHealthMonitoringRepairActionPtrOutputWithContext(ctx context.Context) ComputeNodeGroupHealthMonitoringRepairActionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ComputeNodeGroupHealthMonitoringRepairAction) *ComputeNodeGroupHealthMonitoringRepairAction {
+		return &v
+	}).(ComputeNodeGroupHealthMonitoringRepairActionPtrOutput)
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ComputeNodeGroupHealthMonitoringRepairAction) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ComputeNodeGroupHealthMonitoringRepairAction) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ComputeNodeGroupHealthMonitoringRepairActionPtrOutput struct{ *pulumi.OutputState }
+
+func (ComputeNodeGroupHealthMonitoringRepairActionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComputeNodeGroupHealthMonitoringRepairAction)(nil)).Elem()
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionPtrOutput) ToComputeNodeGroupHealthMonitoringRepairActionPtrOutput() ComputeNodeGroupHealthMonitoringRepairActionPtrOutput {
+	return o
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionPtrOutput) ToComputeNodeGroupHealthMonitoringRepairActionPtrOutputWithContext(ctx context.Context) ComputeNodeGroupHealthMonitoringRepairActionPtrOutput {
+	return o
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionPtrOutput) Elem() ComputeNodeGroupHealthMonitoringRepairActionOutput {
+	return o.ApplyT(func(v *ComputeNodeGroupHealthMonitoringRepairAction) ComputeNodeGroupHealthMonitoringRepairAction {
+		if v != nil {
+			return *v
+		}
+		var ret ComputeNodeGroupHealthMonitoringRepairAction
+		return ret
+	}).(ComputeNodeGroupHealthMonitoringRepairActionOutput)
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupHealthMonitoringRepairActionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ComputeNodeGroupHealthMonitoringRepairAction) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ComputeNodeGroupHealthMonitoringRepairActionInput is an input type that accepts values of the ComputeNodeGroupHealthMonitoringRepairAction enum
+// A concrete instance of `ComputeNodeGroupHealthMonitoringRepairActionInput` can be one of the following:
+//
+//	ComputeNodeGroupHealthMonitoringRepairActionAuto
+//	ComputeNodeGroupHealthMonitoringRepairActionReplace
+//	ComputeNodeGroupHealthMonitoringRepairActionIsolate
+//	ComputeNodeGroupHealthMonitoringRepairActionNone
+type ComputeNodeGroupHealthMonitoringRepairActionInput interface {
+	pulumi.Input
+
+	ToComputeNodeGroupHealthMonitoringRepairActionOutput() ComputeNodeGroupHealthMonitoringRepairActionOutput
+	ToComputeNodeGroupHealthMonitoringRepairActionOutputWithContext(context.Context) ComputeNodeGroupHealthMonitoringRepairActionOutput
+}
+
+var computeNodeGroupHealthMonitoringRepairActionPtrType = reflect.TypeOf((**ComputeNodeGroupHealthMonitoringRepairAction)(nil)).Elem()
+
+type ComputeNodeGroupHealthMonitoringRepairActionPtrInput interface {
+	pulumi.Input
+
+	ToComputeNodeGroupHealthMonitoringRepairActionPtrOutput() ComputeNodeGroupHealthMonitoringRepairActionPtrOutput
+	ToComputeNodeGroupHealthMonitoringRepairActionPtrOutputWithContext(context.Context) ComputeNodeGroupHealthMonitoringRepairActionPtrOutput
+}
+
+type computeNodeGroupHealthMonitoringRepairActionPtr string
+
+func ComputeNodeGroupHealthMonitoringRepairActionPtr(v string) ComputeNodeGroupHealthMonitoringRepairActionPtrInput {
+	return (*computeNodeGroupHealthMonitoringRepairActionPtr)(&v)
+}
+
+func (*computeNodeGroupHealthMonitoringRepairActionPtr) ElementType() reflect.Type {
+	return computeNodeGroupHealthMonitoringRepairActionPtrType
+}
+
+func (in *computeNodeGroupHealthMonitoringRepairActionPtr) ToComputeNodeGroupHealthMonitoringRepairActionPtrOutput() ComputeNodeGroupHealthMonitoringRepairActionPtrOutput {
+	return pulumi.ToOutput(in).(ComputeNodeGroupHealthMonitoringRepairActionPtrOutput)
+}
+
+func (in *computeNodeGroupHealthMonitoringRepairActionPtr) ToComputeNodeGroupHealthMonitoringRepairActionPtrOutputWithContext(ctx context.Context) ComputeNodeGroupHealthMonitoringRepairActionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ComputeNodeGroupHealthMonitoringRepairActionPtrOutput)
+}
+
+// How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.
+type ComputeNodeGroupLaunchTemplateMode string
+
+const (
+	ComputeNodeGroupLaunchTemplateModeCustom  = ComputeNodeGroupLaunchTemplateMode("CUSTOM")
+	ComputeNodeGroupLaunchTemplateModeManaged = ComputeNodeGroupLaunchTemplateMode("MANAGED")
+)
+
+func (ComputeNodeGroupLaunchTemplateMode) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComputeNodeGroupLaunchTemplateMode)(nil)).Elem()
+}
+
+func (e ComputeNodeGroupLaunchTemplateMode) ToComputeNodeGroupLaunchTemplateModeOutput() ComputeNodeGroupLaunchTemplateModeOutput {
+	return pulumi.ToOutput(e).(ComputeNodeGroupLaunchTemplateModeOutput)
+}
+
+func (e ComputeNodeGroupLaunchTemplateMode) ToComputeNodeGroupLaunchTemplateModeOutputWithContext(ctx context.Context) ComputeNodeGroupLaunchTemplateModeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ComputeNodeGroupLaunchTemplateModeOutput)
+}
+
+func (e ComputeNodeGroupLaunchTemplateMode) ToComputeNodeGroupLaunchTemplateModePtrOutput() ComputeNodeGroupLaunchTemplateModePtrOutput {
+	return e.ToComputeNodeGroupLaunchTemplateModePtrOutputWithContext(context.Background())
+}
+
+func (e ComputeNodeGroupLaunchTemplateMode) ToComputeNodeGroupLaunchTemplateModePtrOutputWithContext(ctx context.Context) ComputeNodeGroupLaunchTemplateModePtrOutput {
+	return ComputeNodeGroupLaunchTemplateMode(e).ToComputeNodeGroupLaunchTemplateModeOutputWithContext(ctx).ToComputeNodeGroupLaunchTemplateModePtrOutputWithContext(ctx)
+}
+
+func (e ComputeNodeGroupLaunchTemplateMode) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ComputeNodeGroupLaunchTemplateMode) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ComputeNodeGroupLaunchTemplateMode) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ComputeNodeGroupLaunchTemplateMode) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ComputeNodeGroupLaunchTemplateModeOutput struct{ *pulumi.OutputState }
+
+func (ComputeNodeGroupLaunchTemplateModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ComputeNodeGroupLaunchTemplateMode)(nil)).Elem()
+}
+
+func (o ComputeNodeGroupLaunchTemplateModeOutput) ToComputeNodeGroupLaunchTemplateModeOutput() ComputeNodeGroupLaunchTemplateModeOutput {
+	return o
+}
+
+func (o ComputeNodeGroupLaunchTemplateModeOutput) ToComputeNodeGroupLaunchTemplateModeOutputWithContext(ctx context.Context) ComputeNodeGroupLaunchTemplateModeOutput {
+	return o
+}
+
+func (o ComputeNodeGroupLaunchTemplateModeOutput) ToComputeNodeGroupLaunchTemplateModePtrOutput() ComputeNodeGroupLaunchTemplateModePtrOutput {
+	return o.ToComputeNodeGroupLaunchTemplateModePtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupLaunchTemplateModeOutput) ToComputeNodeGroupLaunchTemplateModePtrOutputWithContext(ctx context.Context) ComputeNodeGroupLaunchTemplateModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ComputeNodeGroupLaunchTemplateMode) *ComputeNodeGroupLaunchTemplateMode {
+		return &v
+	}).(ComputeNodeGroupLaunchTemplateModePtrOutput)
+}
+
+func (o ComputeNodeGroupLaunchTemplateModeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupLaunchTemplateModeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ComputeNodeGroupLaunchTemplateMode) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ComputeNodeGroupLaunchTemplateModeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupLaunchTemplateModeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ComputeNodeGroupLaunchTemplateMode) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ComputeNodeGroupLaunchTemplateModePtrOutput struct{ *pulumi.OutputState }
+
+func (ComputeNodeGroupLaunchTemplateModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ComputeNodeGroupLaunchTemplateMode)(nil)).Elem()
+}
+
+func (o ComputeNodeGroupLaunchTemplateModePtrOutput) ToComputeNodeGroupLaunchTemplateModePtrOutput() ComputeNodeGroupLaunchTemplateModePtrOutput {
+	return o
+}
+
+func (o ComputeNodeGroupLaunchTemplateModePtrOutput) ToComputeNodeGroupLaunchTemplateModePtrOutputWithContext(ctx context.Context) ComputeNodeGroupLaunchTemplateModePtrOutput {
+	return o
+}
+
+func (o ComputeNodeGroupLaunchTemplateModePtrOutput) Elem() ComputeNodeGroupLaunchTemplateModeOutput {
+	return o.ApplyT(func(v *ComputeNodeGroupLaunchTemplateMode) ComputeNodeGroupLaunchTemplateMode {
+		if v != nil {
+			return *v
+		}
+		var ret ComputeNodeGroupLaunchTemplateMode
+		return ret
+	}).(ComputeNodeGroupLaunchTemplateModeOutput)
+}
+
+func (o ComputeNodeGroupLaunchTemplateModePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ComputeNodeGroupLaunchTemplateModePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ComputeNodeGroupLaunchTemplateMode) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ComputeNodeGroupLaunchTemplateModeInput is an input type that accepts values of the ComputeNodeGroupLaunchTemplateMode enum
+// A concrete instance of `ComputeNodeGroupLaunchTemplateModeInput` can be one of the following:
+//
+//	ComputeNodeGroupLaunchTemplateModeCustom
+//	ComputeNodeGroupLaunchTemplateModeManaged
+type ComputeNodeGroupLaunchTemplateModeInput interface {
+	pulumi.Input
+
+	ToComputeNodeGroupLaunchTemplateModeOutput() ComputeNodeGroupLaunchTemplateModeOutput
+	ToComputeNodeGroupLaunchTemplateModeOutputWithContext(context.Context) ComputeNodeGroupLaunchTemplateModeOutput
+}
+
+var computeNodeGroupLaunchTemplateModePtrType = reflect.TypeOf((**ComputeNodeGroupLaunchTemplateMode)(nil)).Elem()
+
+type ComputeNodeGroupLaunchTemplateModePtrInput interface {
+	pulumi.Input
+
+	ToComputeNodeGroupLaunchTemplateModePtrOutput() ComputeNodeGroupLaunchTemplateModePtrOutput
+	ToComputeNodeGroupLaunchTemplateModePtrOutputWithContext(context.Context) ComputeNodeGroupLaunchTemplateModePtrOutput
+}
+
+type computeNodeGroupLaunchTemplateModePtr string
+
+func ComputeNodeGroupLaunchTemplateModePtr(v string) ComputeNodeGroupLaunchTemplateModePtrInput {
+	return (*computeNodeGroupLaunchTemplateModePtr)(&v)
+}
+
+func (*computeNodeGroupLaunchTemplateModePtr) ElementType() reflect.Type {
+	return computeNodeGroupLaunchTemplateModePtrType
+}
+
+func (in *computeNodeGroupLaunchTemplateModePtr) ToComputeNodeGroupLaunchTemplateModePtrOutput() ComputeNodeGroupLaunchTemplateModePtrOutput {
+	return pulumi.ToOutput(in).(ComputeNodeGroupLaunchTemplateModePtrOutput)
+}
+
+func (in *computeNodeGroupLaunchTemplateModePtr) ToComputeNodeGroupLaunchTemplateModePtrOutputWithContext(ctx context.Context) ComputeNodeGroupLaunchTemplateModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ComputeNodeGroupLaunchTemplateModePtrOutput)
 }
 
 // Controls whether lifecycle scripts are downloaded once at first boot (CACHE_ONCE) or re-downloaded on every reboot (REFRESH_ON_REBOOT). Defaults to CACHE_ONCE.
@@ -1749,6 +2598,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterSchedulerPropertiesTypePtrInput)(nil)).Elem(), ClusterSchedulerPropertiesType("SLURM"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterSizeInput)(nil)).Elem(), ClusterSize("SMALL"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterSizePtrInput)(nil)).Elem(), ClusterSize("SMALL"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupDeepHealthCheckOnStartProfileInput)(nil)).Elem(), ComputeNodeGroupDeepHealthCheckOnStartProfile("NONE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupDeepHealthCheckOnStartProfilePtrInput)(nil)).Elem(), ComputeNodeGroupDeepHealthCheckOnStartProfile("NONE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupDeepHealthCheckOnStartRepairActionInput)(nil)).Elem(), ComputeNodeGroupDeepHealthCheckOnStartRepairAction("AUTO"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrInput)(nil)).Elem(), ComputeNodeGroupDeepHealthCheckOnStartRepairAction("AUTO"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupHealthMonitoringModeInput)(nil)).Elem(), ComputeNodeGroupHealthMonitoringMode("NONE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupHealthMonitoringModePtrInput)(nil)).Elem(), ComputeNodeGroupHealthMonitoringMode("NONE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupHealthMonitoringRepairActionInput)(nil)).Elem(), ComputeNodeGroupHealthMonitoringRepairAction("AUTO"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupHealthMonitoringRepairActionPtrInput)(nil)).Elem(), ComputeNodeGroupHealthMonitoringRepairAction("AUTO"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupLaunchTemplateModeInput)(nil)).Elem(), ComputeNodeGroupLaunchTemplateMode("CUSTOM"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupLaunchTemplateModePtrInput)(nil)).Elem(), ComputeNodeGroupLaunchTemplateMode("CUSTOM"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupNodeLifecycleActionsScriptCachingPolicyInput)(nil)).Elem(), ComputeNodeGroupNodeLifecycleActionsScriptCachingPolicy("CACHE_ONCE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupNodeLifecycleActionsScriptCachingPolicyPtrInput)(nil)).Elem(), ComputeNodeGroupNodeLifecycleActionsScriptCachingPolicy("CACHE_ONCE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ComputeNodeGroupNodeLifecycleScriptExecutionPolicyInput)(nil)).Elem(), ComputeNodeGroupNodeLifecycleScriptExecutionPolicy("FIRST_BOOT_ONLY"))
@@ -1769,6 +2628,16 @@ func init() {
 	pulumi.RegisterOutputType(ClusterSizePtrOutput{})
 	pulumi.RegisterOutputType(ClusterStatusOutput{})
 	pulumi.RegisterOutputType(ClusterStatusPtrOutput{})
+	pulumi.RegisterOutputType(ComputeNodeGroupDeepHealthCheckOnStartProfileOutput{})
+	pulumi.RegisterOutputType(ComputeNodeGroupDeepHealthCheckOnStartProfilePtrOutput{})
+	pulumi.RegisterOutputType(ComputeNodeGroupDeepHealthCheckOnStartRepairActionOutput{})
+	pulumi.RegisterOutputType(ComputeNodeGroupDeepHealthCheckOnStartRepairActionPtrOutput{})
+	pulumi.RegisterOutputType(ComputeNodeGroupHealthMonitoringModeOutput{})
+	pulumi.RegisterOutputType(ComputeNodeGroupHealthMonitoringModePtrOutput{})
+	pulumi.RegisterOutputType(ComputeNodeGroupHealthMonitoringRepairActionOutput{})
+	pulumi.RegisterOutputType(ComputeNodeGroupHealthMonitoringRepairActionPtrOutput{})
+	pulumi.RegisterOutputType(ComputeNodeGroupLaunchTemplateModeOutput{})
+	pulumi.RegisterOutputType(ComputeNodeGroupLaunchTemplateModePtrOutput{})
 	pulumi.RegisterOutputType(ComputeNodeGroupNodeLifecycleActionsScriptCachingPolicyOutput{})
 	pulumi.RegisterOutputType(ComputeNodeGroupNodeLifecycleActionsScriptCachingPolicyPtrOutput{})
 	pulumi.RegisterOutputType(ComputeNodeGroupNodeLifecycleScriptExecutionPolicyOutput{})

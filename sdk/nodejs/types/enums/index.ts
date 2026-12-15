@@ -6,9 +6,11 @@ import * as accountaccess from "./accountaccess";
 import * as agentregistry from "./agentregistry";
 import * as amazonmq from "./amazonmq";
 import * as amplify from "./amplify";
+import * as amplifygen3 from "./amplifygen3";
 import * as amplifyuibuilder from "./amplifyuibuilder";
 import * as apigateway from "./apigateway";
 import * as apigatewayv2 from "./apigatewayv2";
+import * as apiportal from "./apiportal";
 import * as appconfig from "./appconfig";
 import * as appflow from "./appflow";
 import * as appintegrations from "./appintegrations";
@@ -20,11 +22,13 @@ import * as appsync from "./appsync";
 import * as aps from "./aps";
 import * as arcregionswitch from "./arcregionswitch";
 import * as arczonalshift from "./arczonalshift";
+import * as assurance from "./assurance";
 import * as athena from "./athena";
 import * as auditmanager from "./auditmanager";
 import * as autoscaling from "./autoscaling";
 import * as b2bi from "./b2bi";
 import * as backup from "./backup";
+import * as backupexternal from "./backupexternal";
 import * as batch from "./batch";
 import * as bcm from "./bcm";
 import * as bcmdataexports from "./bcmdataexports";
@@ -41,6 +45,7 @@ import * as chatbot from "./chatbot";
 import * as chime from "./chime";
 import * as cleanrooms from "./cleanrooms";
 import * as cleanroomsml from "./cleanroomsml";
+import * as cloudextensions from "./cloudextensions";
 import * as cloudformation from "./cloudformation";
 import * as cloudfront from "./cloudfront";
 import * as cloudhsm from "./cloudhsm";
@@ -61,6 +66,7 @@ import * as configuration from "./configuration";
 import * as connect from "./connect";
 import * as connectcampaignsv2 from "./connectcampaignsv2";
 import * as controltower from "./controltower";
+import * as credentialbroker from "./credentialbroker";
 import * as customerprofiles from "./customerprofiles";
 import * as databrew from "./databrew";
 import * as dataexchange from "./dataexchange";
@@ -70,11 +76,13 @@ import * as deadline from "./deadline";
 import * as devicefarm from "./devicefarm";
 import * as devopsagent from "./devopsagent";
 import * as devopsguru from "./devopsguru";
+import * as directconnect from "./directconnect";
 import * as directoryservice from "./directoryservice";
 import * as dms from "./dms";
 import * as docdb from "./docdb";
 import * as docdbelastic from "./docdbelastic";
 import * as drs from "./drs";
+import * as dsql from "./dsql";
 import * as dynamodb from "./dynamodb";
 import * as ec2 from "./ec2";
 import * as ecr from "./ecr";
@@ -83,6 +91,7 @@ import * as efs from "./efs";
 import * as eks from "./eks";
 import * as elasticache from "./elasticache";
 import * as elasticbeanstalk from "./elasticbeanstalk";
+import * as elasticloadbalancingproxy from "./elasticloadbalancingproxy";
 import * as elementalinference from "./elementalinference";
 import * as emr from "./emr";
 import * as emrcontainers from "./emrcontainers";
@@ -164,6 +173,7 @@ import * as observabilityadmin from "./observabilityadmin";
 import * as odb from "./odb";
 import * as omics from "./omics";
 import * as opensearch from "./opensearch";
+import * as opensearchmemory from "./opensearchmemory";
 import * as opensearchserverless from "./opensearchserverless";
 import * as opensearchservice from "./opensearchservice";
 import * as organizations from "./organizations";
@@ -252,9 +262,11 @@ export {
     agentregistry,
     amazonmq,
     amplify,
+    amplifygen3,
     amplifyuibuilder,
     apigateway,
     apigatewayv2,
+    apiportal,
     appconfig,
     appflow,
     appintegrations,
@@ -266,11 +278,13 @@ export {
     aps,
     arcregionswitch,
     arczonalshift,
+    assurance,
     athena,
     auditmanager,
     autoscaling,
     b2bi,
     backup,
+    backupexternal,
     batch,
     bcm,
     bcmdataexports,
@@ -287,6 +301,7 @@ export {
     chime,
     cleanrooms,
     cleanroomsml,
+    cloudextensions,
     cloudformation,
     cloudfront,
     cloudhsm,
@@ -307,6 +322,7 @@ export {
     connect,
     connectcampaignsv2,
     controltower,
+    credentialbroker,
     customerprofiles,
     databrew,
     dataexchange,
@@ -316,11 +332,13 @@ export {
     devicefarm,
     devopsagent,
     devopsguru,
+    directconnect,
     directoryservice,
     dms,
     docdb,
     docdbelastic,
     drs,
+    dsql,
     dynamodb,
     ec2,
     ecr,
@@ -329,6 +347,7 @@ export {
     eks,
     elasticache,
     elasticbeanstalk,
+    elasticloadbalancingproxy,
     elementalinference,
     emr,
     emrcontainers,
@@ -410,6 +429,7 @@ export {
     odb,
     omics,
     opensearch,
+    opensearchmemory,
     opensearchserverless,
     opensearchservice,
     organizations,
@@ -631,6 +651,10 @@ export const Region = {
      * South America (Sao Paulo)
      */
     SaEast1: "sa-east-1",
+    /**
+     * South America (Chile)
+     */
+    SaWest1: "sa-west-1",
     /**
      * US East (N. Virginia)
      */

@@ -117,6 +117,9 @@ export class Service extends pulumi.CustomResource {
      * Determines whether to force a new deployment of the service. By default, deployments aren't forced. You can use this option to start a new deployment with no service definition changes. For example, you can update a service's tasks to use a newer Docker image with the same image/tag combination (``my_image:latest``) or to roll Fargate tasks onto a newer platform version.
      */
     declare public readonly forceNewDeployment: pulumi.Output<outputs.ecs.ServiceForceNewDeployment | undefined>;
+    /**
+     * The gateway connectors that attach the service to a gateway ingress path. You can specify at most one gateway connector.
+     */
     declare public readonly gatewayConnectors: pulumi.Output<outputs.ecs.ServiceGatewayConnector[] | undefined>;
     /**
      * The period of time, in seconds, that the Amazon ECS service scheduler ignores unhealthy Elastic Load Balancing, VPC Lattice, and container health checks after a task has first started. If you do not specify a health check grace period value, the default value of 0 is used. If you do not use any of the health checks, then ``healthCheckGracePeriodSeconds`` is unused.
@@ -357,6 +360,9 @@ export interface ServiceArgs {
      * Determines whether to force a new deployment of the service. By default, deployments aren't forced. You can use this option to start a new deployment with no service definition changes. For example, you can update a service's tasks to use a newer Docker image with the same image/tag combination (``my_image:latest``) or to roll Fargate tasks onto a newer platform version.
      */
     forceNewDeployment?: pulumi.Input<inputs.ecs.ServiceForceNewDeploymentArgs | undefined>;
+    /**
+     * The gateway connectors that attach the service to a gateway ingress path. You can specify at most one gateway connector.
+     */
     gatewayConnectors?: pulumi.Input<pulumi.Input<inputs.ecs.ServiceGatewayConnectorArgs>[] | undefined>;
     /**
      * The period of time, in seconds, that the Amazon ECS service scheduler ignores unhealthy Elastic Load Balancing, VPC Lattice, and container health checks after a task has first started. If you do not specify a health check grace period value, the default value of 0 is used. If you do not use any of the health checks, then ``healthCheckGracePeriodSeconds`` is unused.

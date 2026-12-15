@@ -59,6 +59,10 @@ export interface GetLaunchConfigurationTemplateResult {
      */
     readonly postLaunchEnabled?: boolean;
     /**
+     * Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+     */
+    readonly recoveryMode?: enums.drs.LaunchConfigurationTemplateRecoveryMode;
+    /**
      * Target instance type right-sizing method.
      */
     readonly targetInstanceTypeRightSizingMethod?: enums.drs.LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethod;

@@ -16,6 +16,12 @@ namespace Pulumi.AwsNative.AgentRegistry
     public partial class RegistryRecord : global::Pulumi.CustomResource
     {
         /// <summary>
+        /// The skill package that the registry stores for a skill record that synchronizes a skill package. The package's download URL isn't returned.
+        /// </summary>
+        [Output("artifact")]
+        public Output<Outputs.RegistryRecordArtifact> Artifact { get; private set; } = null!;
+
+        /// <summary>
         /// The timestamp when the registry record was created.
         /// </summary>
         [Output("createdAt")]
@@ -57,6 +63,24 @@ namespace Pulumi.AwsNative.AgentRegistry
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+        /// </summary>
+        [Output("quarantineStatus")]
+        public Output<Pulumi.AwsNative.AgentRegistry.RegistryRecordQuarantineStatus> QuarantineStatus { get; private set; } = null!;
+
+        /// <summary>
+        /// The timestamp when the workload was quarantined.
+        /// </summary>
+        [Output("quarantinedAt")]
+        public Output<string> QuarantinedAt { get; private set; } = null!;
+
+        /// <summary>
+        /// The AWS account ID that quarantined the workload.
+        /// </summary>
+        [Output("quarantinedBy")]
+        public Output<string> QuarantinedBy { get; private set; } = null!;
+
+        /// <summary>
         /// The Amazon Resource Name (ARN) of the registry record.
         /// </summary>
         [Output("recordArn")]
@@ -91,6 +115,12 @@ namespace Pulumi.AwsNative.AgentRegistry
 
         [Output("status")]
         public Output<Pulumi.AwsNative.AgentRegistry.RegistryRecordStatus> Status { get; private set; } = null!;
+
+        /// <summary>
+        /// The source that the registry last synchronized the record's skill content from, and the version that it read. Absent until the first successful synchronization.
+        /// </summary>
+        [Output("synchronizedSource")]
+        public Output<Outputs.RegistryRecordSynchronizedSource> SynchronizedSource { get; private set; } = null!;
 
         /// <summary>
         /// Tags to assign to the registry record.

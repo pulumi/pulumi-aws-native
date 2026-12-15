@@ -12,6 +12,12 @@ namespace Pulumi.AwsNative.NetworkFirewall.Inputs
 
     public sealed class TlsInspectionConfigurationServerCertificateScopeArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+        /// </summary>
+        [Input("deploymentMode")]
+        public Input<Pulumi.AwsNative.NetworkFirewall.TlsInspectionConfigurationServerCertificateScopeDeploymentMode>? DeploymentMode { get; set; }
+
         [Input("destinationPorts")]
         private InputList<Inputs.TlsInspectionConfigurationPortRangeArgs>? _destinationPorts;
 

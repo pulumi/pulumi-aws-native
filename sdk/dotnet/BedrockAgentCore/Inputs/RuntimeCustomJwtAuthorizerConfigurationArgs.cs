@@ -50,6 +50,14 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Inputs
         [Input("allowedWorkloadConfiguration")]
         public Input<Inputs.RuntimeAllowedWorkloadConfigurationArgs>? AllowedWorkloadConfiguration { get; set; }
 
+        [Input("certificateConfigurations")]
+        private InputList<Inputs.RuntimeCertificateConfigurationArgs>? _certificateConfigurations;
+        public InputList<Inputs.RuntimeCertificateConfigurationArgs> CertificateConfigurations
+        {
+            get => _certificateConfigurations ?? (_certificateConfigurations = new InputList<Inputs.RuntimeCertificateConfigurationArgs>());
+            set => _certificateConfigurations = value;
+        }
+
         [Input("customClaims")]
         private InputList<Inputs.RuntimeCustomClaimValidationTypeArgs>? _customClaims;
         public InputList<Inputs.RuntimeCustomClaimValidationTypeArgs> CustomClaims

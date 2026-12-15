@@ -866,13 +866,15 @@ func (in *launchConfigurationTemplateTargetInstanceTypeRightSizingMethodPtr) ToL
 type NetworkMigrationDefinitionSourceConfigurationSourceEnvironment string
 
 const (
-	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentNsx               = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("NSX")
-	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentVsphere           = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("VSPHERE")
-	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentFortigateFirewall = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("FORTIGATE_FIREWALL")
-	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentPaloAltoFirewall  = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("PALO_ALTO_FIREWALL")
-	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentCiscoAci          = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("CISCO_ACI")
-	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentLogicalModel      = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("LOGICAL_MODEL")
-	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentModelizeIt        = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("MODELIZE_IT")
+	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentNsx                        = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("NSX")
+	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentVsphere                    = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("VSPHERE")
+	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentFortigateFirewall          = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("FORTIGATE_FIREWALL")
+	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentPaloAltoFirewall           = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("PALO_ALTO_FIREWALL")
+	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentCiscoAci                   = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("CISCO_ACI")
+	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentLogicalModel               = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("LOGICAL_MODEL")
+	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentModelizeIt                 = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("MODELIZE_IT")
+	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentAwsDiscoveryCollector      = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("AWS_DISCOVERY_COLLECTOR")
+	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentMigrationPlanningArtifacts = NetworkMigrationDefinitionSourceConfigurationSourceEnvironment("MIGRATION_PLANNING_ARTIFACTS")
 )
 
 func (NetworkMigrationDefinitionSourceConfigurationSourceEnvironment) ElementType() reflect.Type {
@@ -1004,6 +1006,8 @@ func (o NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentPtrOutput)
 //	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentCiscoAci
 //	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentLogicalModel
 //	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentModelizeIt
+//	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentAwsDiscoveryCollector
+//	NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentMigrationPlanningArtifacts
 type NetworkMigrationDefinitionSourceConfigurationSourceEnvironmentInput interface {
 	pulumi.Input
 
@@ -1368,6 +1372,172 @@ func (in *networkMigrationDefinitionTargetNetworkTopologyPtr) ToNetworkMigration
 
 func (in *networkMigrationDefinitionTargetNetworkTopologyPtr) ToNetworkMigrationDefinitionTargetNetworkTopologyPtrOutputWithContext(ctx context.Context) NetworkMigrationDefinitionTargetNetworkTopologyPtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(NetworkMigrationDefinitionTargetNetworkTopologyPtrOutput)
+}
+
+// Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+type NetworkMigrationDefinitionVpcProvisioningStrategy string
+
+const (
+	NetworkMigrationDefinitionVpcProvisioningStrategyCreateNew   = NetworkMigrationDefinitionVpcProvisioningStrategy("CREATE_NEW")
+	NetworkMigrationDefinitionVpcProvisioningStrategyUseExisting = NetworkMigrationDefinitionVpcProvisioningStrategy("USE_EXISTING")
+)
+
+func (NetworkMigrationDefinitionVpcProvisioningStrategy) ElementType() reflect.Type {
+	return reflect.TypeOf((*NetworkMigrationDefinitionVpcProvisioningStrategy)(nil)).Elem()
+}
+
+func (e NetworkMigrationDefinitionVpcProvisioningStrategy) ToNetworkMigrationDefinitionVpcProvisioningStrategyOutput() NetworkMigrationDefinitionVpcProvisioningStrategyOutput {
+	return pulumi.ToOutput(e).(NetworkMigrationDefinitionVpcProvisioningStrategyOutput)
+}
+
+func (e NetworkMigrationDefinitionVpcProvisioningStrategy) ToNetworkMigrationDefinitionVpcProvisioningStrategyOutputWithContext(ctx context.Context) NetworkMigrationDefinitionVpcProvisioningStrategyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(NetworkMigrationDefinitionVpcProvisioningStrategyOutput)
+}
+
+func (e NetworkMigrationDefinitionVpcProvisioningStrategy) ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput() NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput {
+	return e.ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutputWithContext(context.Background())
+}
+
+func (e NetworkMigrationDefinitionVpcProvisioningStrategy) ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutputWithContext(ctx context.Context) NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput {
+	return NetworkMigrationDefinitionVpcProvisioningStrategy(e).ToNetworkMigrationDefinitionVpcProvisioningStrategyOutputWithContext(ctx).ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutputWithContext(ctx)
+}
+
+func (e NetworkMigrationDefinitionVpcProvisioningStrategy) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e NetworkMigrationDefinitionVpcProvisioningStrategy) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e NetworkMigrationDefinitionVpcProvisioningStrategy) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e NetworkMigrationDefinitionVpcProvisioningStrategy) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type NetworkMigrationDefinitionVpcProvisioningStrategyOutput struct{ *pulumi.OutputState }
+
+func (NetworkMigrationDefinitionVpcProvisioningStrategyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NetworkMigrationDefinitionVpcProvisioningStrategy)(nil)).Elem()
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyOutput) ToNetworkMigrationDefinitionVpcProvisioningStrategyOutput() NetworkMigrationDefinitionVpcProvisioningStrategyOutput {
+	return o
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyOutput) ToNetworkMigrationDefinitionVpcProvisioningStrategyOutputWithContext(ctx context.Context) NetworkMigrationDefinitionVpcProvisioningStrategyOutput {
+	return o
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyOutput) ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput() NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput {
+	return o.ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutputWithContext(context.Background())
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyOutput) ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutputWithContext(ctx context.Context) NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NetworkMigrationDefinitionVpcProvisioningStrategy) *NetworkMigrationDefinitionVpcProvisioningStrategy {
+		return &v
+	}).(NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput)
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e NetworkMigrationDefinitionVpcProvisioningStrategy) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e NetworkMigrationDefinitionVpcProvisioningStrategy) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput struct{ *pulumi.OutputState }
+
+func (NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NetworkMigrationDefinitionVpcProvisioningStrategy)(nil)).Elem()
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput) ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput() NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput {
+	return o
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput) ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutputWithContext(ctx context.Context) NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput {
+	return o
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput) Elem() NetworkMigrationDefinitionVpcProvisioningStrategyOutput {
+	return o.ApplyT(func(v *NetworkMigrationDefinitionVpcProvisioningStrategy) NetworkMigrationDefinitionVpcProvisioningStrategy {
+		if v != nil {
+			return *v
+		}
+		var ret NetworkMigrationDefinitionVpcProvisioningStrategy
+		return ret
+	}).(NetworkMigrationDefinitionVpcProvisioningStrategyOutput)
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *NetworkMigrationDefinitionVpcProvisioningStrategy) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// NetworkMigrationDefinitionVpcProvisioningStrategyInput is an input type that accepts values of the NetworkMigrationDefinitionVpcProvisioningStrategy enum
+// A concrete instance of `NetworkMigrationDefinitionVpcProvisioningStrategyInput` can be one of the following:
+//
+//	NetworkMigrationDefinitionVpcProvisioningStrategyCreateNew
+//	NetworkMigrationDefinitionVpcProvisioningStrategyUseExisting
+type NetworkMigrationDefinitionVpcProvisioningStrategyInput interface {
+	pulumi.Input
+
+	ToNetworkMigrationDefinitionVpcProvisioningStrategyOutput() NetworkMigrationDefinitionVpcProvisioningStrategyOutput
+	ToNetworkMigrationDefinitionVpcProvisioningStrategyOutputWithContext(context.Context) NetworkMigrationDefinitionVpcProvisioningStrategyOutput
+}
+
+var networkMigrationDefinitionVpcProvisioningStrategyPtrType = reflect.TypeOf((**NetworkMigrationDefinitionVpcProvisioningStrategy)(nil)).Elem()
+
+type NetworkMigrationDefinitionVpcProvisioningStrategyPtrInput interface {
+	pulumi.Input
+
+	ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput() NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput
+	ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutputWithContext(context.Context) NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput
+}
+
+type networkMigrationDefinitionVpcProvisioningStrategyPtr string
+
+func NetworkMigrationDefinitionVpcProvisioningStrategyPtr(v string) NetworkMigrationDefinitionVpcProvisioningStrategyPtrInput {
+	return (*networkMigrationDefinitionVpcProvisioningStrategyPtr)(&v)
+}
+
+func (*networkMigrationDefinitionVpcProvisioningStrategyPtr) ElementType() reflect.Type {
+	return networkMigrationDefinitionVpcProvisioningStrategyPtrType
+}
+
+func (in *networkMigrationDefinitionVpcProvisioningStrategyPtr) ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput() NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput {
+	return pulumi.ToOutput(in).(NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput)
+}
+
+func (in *networkMigrationDefinitionVpcProvisioningStrategyPtr) ToNetworkMigrationDefinitionVpcProvisioningStrategyPtrOutputWithContext(ctx context.Context) NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput)
 }
 
 // The data plane routing mechanism that will be used for replication.
@@ -2237,6 +2407,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkMigrationDefinitionTargetDeploymentPtrInput)(nil)).Elem(), NetworkMigrationDefinitionTargetDeployment("SINGLE_ACCOUNT"))
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkMigrationDefinitionTargetNetworkTopologyInput)(nil)).Elem(), NetworkMigrationDefinitionTargetNetworkTopology("ISOLATED_VPC"))
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkMigrationDefinitionTargetNetworkTopologyPtrInput)(nil)).Elem(), NetworkMigrationDefinitionTargetNetworkTopology("ISOLATED_VPC"))
+	pulumi.RegisterInputType(reflect.TypeOf((*NetworkMigrationDefinitionVpcProvisioningStrategyInput)(nil)).Elem(), NetworkMigrationDefinitionVpcProvisioningStrategy("CREATE_NEW"))
+	pulumi.RegisterInputType(reflect.TypeOf((*NetworkMigrationDefinitionVpcProvisioningStrategyPtrInput)(nil)).Elem(), NetworkMigrationDefinitionVpcProvisioningStrategy("CREATE_NEW"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ReplicationConfigurationTemplateDataPlaneRoutingInput)(nil)).Elem(), ReplicationConfigurationTemplateDataPlaneRouting("PRIVATE_IP"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ReplicationConfigurationTemplateDataPlaneRoutingPtrInput)(nil)).Elem(), ReplicationConfigurationTemplateDataPlaneRouting("PRIVATE_IP"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ReplicationConfigurationTemplateDefaultLargeStagingDiskTypeInput)(nil)).Elem(), ReplicationConfigurationTemplateDefaultLargeStagingDiskType("GP2"))
@@ -2261,6 +2433,8 @@ func init() {
 	pulumi.RegisterOutputType(NetworkMigrationDefinitionTargetDeploymentPtrOutput{})
 	pulumi.RegisterOutputType(NetworkMigrationDefinitionTargetNetworkTopologyOutput{})
 	pulumi.RegisterOutputType(NetworkMigrationDefinitionTargetNetworkTopologyPtrOutput{})
+	pulumi.RegisterOutputType(NetworkMigrationDefinitionVpcProvisioningStrategyOutput{})
+	pulumi.RegisterOutputType(NetworkMigrationDefinitionVpcProvisioningStrategyPtrOutput{})
 	pulumi.RegisterOutputType(ReplicationConfigurationTemplateDataPlaneRoutingOutput{})
 	pulumi.RegisterOutputType(ReplicationConfigurationTemplateDataPlaneRoutingPtrOutput{})
 	pulumi.RegisterOutputType(ReplicationConfigurationTemplateDefaultLargeStagingDiskTypeOutput{})

@@ -26,6 +26,10 @@ export interface GetRegistryRecordArgs {
 
 export interface GetRegistryRecordResult {
     /**
+     * The skill package that the registry stores for a skill record that synchronizes a skill package. The package's download URL isn't returned.
+     */
+    readonly artifact?: outputs.agentregistry.RegistryRecordArtifact;
+    /**
      * The timestamp when the registry record was created.
      */
     readonly createdAt?: string;
@@ -53,6 +57,18 @@ export interface GetRegistryRecordResult {
      */
     readonly name?: string;
     /**
+     * The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+     */
+    readonly quarantineStatus?: enums.agentregistry.RegistryRecordQuarantineStatus;
+    /**
+     * The timestamp when the workload was quarantined.
+     */
+    readonly quarantinedAt?: string;
+    /**
+     * The AWS account ID that quarantined the workload.
+     */
+    readonly quarantinedBy?: string;
+    /**
      * The Amazon Resource Name (ARN) of the registry record.
      */
     readonly recordArn?: string;
@@ -69,6 +85,10 @@ export interface GetRegistryRecordResult {
      */
     readonly registryArn?: string;
     readonly status?: enums.agentregistry.RegistryRecordStatus;
+    /**
+     * The source that the registry last synchronized the record's skill content from, and the version that it read. Absent until the first successful synchronization.
+     */
+    readonly synchronizedSource?: outputs.agentregistry.RegistryRecordSynchronizedSource;
     /**
      * Tags to assign to the registry record.
      */

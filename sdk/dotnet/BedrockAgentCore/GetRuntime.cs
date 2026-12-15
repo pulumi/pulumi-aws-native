@@ -108,6 +108,10 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         /// </summary>
         public readonly ImmutableArray<Outputs.RuntimeFilesystemConfiguration> FilesystemConfigurations;
         /// <summary>
+        /// Lifecycle hooks for the agent runtime
+        /// </summary>
+        public readonly Outputs.RuntimeHooksConfiguration? HooksConfiguration;
+        /// <summary>
         /// When resource was last updated
         /// </summary>
         public readonly string? LastUpdatedAt;
@@ -132,6 +136,10 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         /// </summary>
         public readonly Outputs.RuntimeRequestHeaderConfiguration? RequestHeaderConfiguration;
         /// <summary>
+        /// Resource configurations for the agent runtime
+        /// </summary>
+        public readonly ImmutableArray<Outputs.RuntimeResourceConfiguration> ResourceConfigurations;
+        /// <summary>
         /// Amazon Resource Name (ARN) of an IAM role
         /// </summary>
         public readonly string? RoleArn;
@@ -147,6 +155,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         /// Workload identity details for the agent
         /// </summary>
         public readonly Outputs.RuntimeWorkloadIdentityDetails? WorkloadIdentityDetails;
+        public readonly string? WorkloadIdentityTemplateArn;
 
         [OutputConstructor]
         private GetRuntimeResult(
@@ -172,6 +181,8 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
             ImmutableArray<Outputs.RuntimeFilesystemConfiguration> filesystemConfigurations,
 
+            Outputs.RuntimeHooksConfiguration? hooksConfiguration,
+
             string? lastUpdatedAt,
 
             Outputs.RuntimeLifecycleConfiguration? lifecycleConfiguration,
@@ -184,13 +195,17 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
             Outputs.RuntimeRequestHeaderConfiguration? requestHeaderConfiguration,
 
+            ImmutableArray<Outputs.RuntimeResourceConfiguration> resourceConfigurations,
+
             string? roleArn,
 
             Pulumi.AwsNative.BedrockAgentCore.RuntimeAgentStatus? status,
 
             ImmutableDictionary<string, string>? tags,
 
-            Outputs.RuntimeWorkloadIdentityDetails? workloadIdentityDetails)
+            Outputs.RuntimeWorkloadIdentityDetails? workloadIdentityDetails,
+
+            string? workloadIdentityTemplateArn)
         {
             AgentRuntimeArn = agentRuntimeArn;
             AgentRuntimeArtifact = agentRuntimeArtifact;
@@ -203,16 +218,19 @@ namespace Pulumi.AwsNative.BedrockAgentCore
             EnvironmentVariables = environmentVariables;
             FailureReason = failureReason;
             FilesystemConfigurations = filesystemConfigurations;
+            HooksConfiguration = hooksConfiguration;
             LastUpdatedAt = lastUpdatedAt;
             LifecycleConfiguration = lifecycleConfiguration;
             NetworkConfiguration = networkConfiguration;
             PlatformVersion = platformVersion;
             ProtocolConfiguration = protocolConfiguration;
             RequestHeaderConfiguration = requestHeaderConfiguration;
+            ResourceConfigurations = resourceConfigurations;
             RoleArn = roleArn;
             Status = status;
             Tags = tags;
             WorkloadIdentityDetails = workloadIdentityDetails;
+            WorkloadIdentityTemplateArn = workloadIdentityTemplateArn;
         }
     }
 }

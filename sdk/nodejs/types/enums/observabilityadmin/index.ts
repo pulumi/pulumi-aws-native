@@ -2,6 +2,42 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const ConnectorAzureEventHubConfigurationTier = {
+    Standard: "Standard",
+    Premium: "Premium",
+} as const;
+
+/**
+ * The Event Hubs tier.
+ */
+export type ConnectorAzureEventHubConfigurationTier = (typeof ConnectorAzureEventHubConfigurationTier)[keyof typeof ConnectorAzureEventHubConfigurationTier];
+
+export const ConnectorAzureScopeItemTelemetryTypesItem = {
+    ResourceLogs: "ResourceLogs",
+    Metrics: "Metrics",
+    FlowLogs: "FlowLogs",
+} as const;
+
+export type ConnectorAzureScopeItemTelemetryTypesItem = (typeof ConnectorAzureScopeItemTelemetryTypesItem)[keyof typeof ConnectorAzureScopeItemTelemetryTypesItem];
+
+export const ConnectorProvider = {
+    Azure: "AZURE",
+} as const;
+
+/**
+ * The cloud provider of the connector.
+ */
+export type ConnectorProvider = (typeof ConnectorProvider)[keyof typeof ConnectorProvider];
+
+export const OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection = {
+    Enabled: "ENABLED",
+} as const;
+
+/**
+ * Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+ */
+export type OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection = (typeof OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection)[keyof typeof OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection];
+
 export const OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionConflictResolutionStrategy = {
     Allow: "ALLOW",
     Skip: "SKIP",
@@ -128,6 +164,7 @@ export const OrganizationTelemetryRuleResourceType = {
     AwsmskCluster: "AWS::MSK::Cluster",
     AwsCloudFrontDistribution: "AWS::CloudFront::Distribution",
     AwsCloudWatchOTelEnrichment: "AWS::CloudWatch::OTelEnrichment",
+    AwsxRayTransactionSearchConfig: "AWS::XRay::TransactionSearchConfig",
 } as const;
 
 /**
@@ -164,7 +201,9 @@ export type OrganizationTelemetryRuleTelemetrySourceType = (typeof OrganizationT
 
 export const OrganizationTelemetryRuleTelemetryType = {
     Logs: "Logs",
+    Traces: "Traces",
     Metrics: "Metrics",
+    Insights: "Insights",
 } as const;
 
 /**
@@ -307,6 +346,8 @@ export const TelemetryRuleResourceType = {
     AwsBedrockAgentCoreMemory: "AWS::BedrockAgentCore::Memory",
     AwsBedrockAgentCoreGateway: "AWS::BedrockAgentCore::Gateway",
     AwsBedrockAgentCoreWorkloadIdentity: "AWS::BedrockAgentCore::WorkloadIdentity",
+    AwsBedrockAgentCorePaymentManager: "AWS::BedrockAgentCore::PaymentManager",
+    AwsxRayTransactionSearchConfig: "AWS::XRay::TransactionSearchConfig",
 } as const;
 
 /**
@@ -347,6 +388,7 @@ export const TelemetryRuleTelemetryType = {
     Logs: "Logs",
     Traces: "Traces",
     Metrics: "Metrics",
+    Insights: "Insights",
 } as const;
 
 /**

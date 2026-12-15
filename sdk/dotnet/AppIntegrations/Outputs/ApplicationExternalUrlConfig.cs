@@ -10,6 +10,9 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.AppIntegrations.Outputs
 {
 
+    /// <summary>
+    /// The external URL source for the application.
+    /// </summary>
     [OutputType]
     public sealed class ApplicationExternalUrlConfig
     {

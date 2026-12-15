@@ -1021,6 +1021,7 @@ type CapacityProviderInstanceLaunchTemplate struct {
 	Monitoring *CapacityProviderManagedInstancesMonitoringOptions `pulumi:"monitoring"`
 	// The network configuration for Amazon ECS Managed Instances. This specifies the subnets and security groups that instances use for network connectivity.
 	NetworkConfiguration CapacityProviderManagedInstancesNetworkConfiguration `pulumi:"networkConfiguration"`
+	NitroEnclavesEnabled *bool                                                `pulumi:"nitroEnclavesEnabled"`
 	// The storage configuration for Amazon ECS Managed Instances. This defines the root volume size and type for the instances.
 	StorageConfiguration *CapacityProviderManagedInstancesStorageConfiguration `pulumi:"storageConfiguration"`
 }
@@ -1067,6 +1068,7 @@ type CapacityProviderInstanceLaunchTemplateArgs struct {
 	Monitoring CapacityProviderManagedInstancesMonitoringOptionsPtrInput `pulumi:"monitoring"`
 	// The network configuration for Amazon ECS Managed Instances. This specifies the subnets and security groups that instances use for network connectivity.
 	NetworkConfiguration CapacityProviderManagedInstancesNetworkConfigurationInput `pulumi:"networkConfiguration"`
+	NitroEnclavesEnabled pulumi.BoolPtrInput                                       `pulumi:"nitroEnclavesEnabled"`
 	// The storage configuration for Amazon ECS Managed Instances. This defines the root volume size and type for the instances.
 	StorageConfiguration CapacityProviderManagedInstancesStorageConfigurationPtrInput `pulumi:"storageConfiguration"`
 }
@@ -1217,6 +1219,10 @@ func (o CapacityProviderInstanceLaunchTemplateOutput) NetworkConfiguration() Cap
 	}).(CapacityProviderManagedInstancesNetworkConfigurationOutput)
 }
 
+func (o CapacityProviderInstanceLaunchTemplateOutput) NitroEnclavesEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v CapacityProviderInstanceLaunchTemplate) *bool { return v.NitroEnclavesEnabled }).(pulumi.BoolPtrOutput)
+}
+
 // The storage configuration for Amazon ECS Managed Instances. This defines the root volume size and type for the instances.
 func (o CapacityProviderInstanceLaunchTemplateOutput) StorageConfiguration() CapacityProviderManagedInstancesStorageConfigurationPtrOutput {
 	return o.ApplyT(func(v CapacityProviderInstanceLaunchTemplate) *CapacityProviderManagedInstancesStorageConfiguration {
@@ -1348,6 +1354,15 @@ func (o CapacityProviderInstanceLaunchTemplatePtrOutput) NetworkConfiguration() 
 		}
 		return &v.NetworkConfiguration
 	}).(CapacityProviderManagedInstancesNetworkConfigurationPtrOutput)
+}
+
+func (o CapacityProviderInstanceLaunchTemplatePtrOutput) NitroEnclavesEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *CapacityProviderInstanceLaunchTemplate) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.NitroEnclavesEnabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 // The storage configuration for Amazon ECS Managed Instances. This defines the root volume size and type for the instances.
@@ -6291,7 +6306,6 @@ func (o DaemonTaskDefinitionDeviceArrayOutput) Index(i pulumi.IntInput) DaemonTa
 //	Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
 //	You must use the following platforms for the Fargate launch type:
 //	 +  Linux platform version ``1.4.0`` or later.
-//	 +  Windows platform version ``1.0.0`` or later.
 //
 //	Consider the following when using the Fargate launch type:
 //	 +  The file is handled like a native Docker env-file.
@@ -6321,7 +6335,6 @@ type DaemonTaskDefinitionEnvironmentFileInput interface {
 //	Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
 //	You must use the following platforms for the Fargate launch type:
 //	 +  Linux platform version ``1.4.0`` or later.
-//	 +  Windows platform version ``1.0.0`` or later.
 //
 //	Consider the following when using the Fargate launch type:
 //	 +  The file is handled like a native Docker env-file.
@@ -6377,7 +6390,6 @@ func (i DaemonTaskDefinitionEnvironmentFileArray) ToDaemonTaskDefinitionEnvironm
 //	Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
 //	You must use the following platforms for the Fargate launch type:
 //	 +  Linux platform version ``1.4.0`` or later.
-//	 +  Windows platform version ``1.0.0`` or later.
 //
 //	Consider the following when using the Fargate launch type:
 //	 +  The file is handled like a native Docker env-file.
@@ -7661,6 +7673,7 @@ func (o DaemonTaskDefinitionLinuxParametersPtrOutput) Tmpfs() DaemonTaskDefiniti
 //	 +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
 //	     For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	     For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+//	     For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	 +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
 //	 +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	 +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -7668,6 +7681,7 @@ type DaemonTaskDefinitionLogConfiguration struct {
 	// The log driver to use for the container.
 	//  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 	//  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+	//  For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 	//  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
 	//   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -7707,6 +7721,7 @@ type DaemonTaskDefinitionLogConfigurationInput interface {
 //	 +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
 //	     For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	     For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+//	     For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	 +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
 //	 +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	 +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -7714,6 +7729,7 @@ type DaemonTaskDefinitionLogConfigurationArgs struct {
 	// The log driver to use for the container.
 	//  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 	//  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+	//  For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 	//  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
 	//   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -7795,6 +7811,7 @@ func (i *daemonTaskDefinitionLogConfigurationPtrType) ToDaemonTaskDefinitionLogC
 //	 +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
 //	     For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	     For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+//	     For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	 +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
 //	 +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	 +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -7826,6 +7843,7 @@ func (o DaemonTaskDefinitionLogConfigurationOutput) ToDaemonTaskDefinitionLogCon
 //
 //	For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+//	For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
 //	 If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -7883,6 +7901,7 @@ func (o DaemonTaskDefinitionLogConfigurationPtrOutput) Elem() DaemonTaskDefiniti
 //
 //	For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+//	For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
 //	 If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -7925,6 +7944,152 @@ func (o DaemonTaskDefinitionLogConfigurationPtrOutput) SecretOptions() DaemonTas
 		}
 		return v.SecretOptions
 	}).(DaemonTaskDefinitionSecretArrayOutput)
+}
+
+// The configuration for a log driver volume in a daemon task definition. The volume contains the log files for each container on the container instance that uses the specified log driver in its “logConfiguration“. Containers that use a different log driver don't write log files to the volume.
+//
+//	For the ``json-file`` log driver, the volume has one directory for each container, named with the container ID. Each directory contains the container's log file, ``<container-id>-json.log``, and any rotated log files. After a container stops and Amazon ECS removes it, Amazon ECS deletes the container's directory. Read the log files before the container is removed.
+type DaemonTaskDefinitionLogDriverVolumeConfiguration struct {
+	// The log driver whose log files the volume contains. The only supported value is ``json-file``.
+	Driver string `pulumi:"driver"`
+}
+
+// DaemonTaskDefinitionLogDriverVolumeConfigurationInput is an input type that accepts DaemonTaskDefinitionLogDriverVolumeConfigurationArgs and DaemonTaskDefinitionLogDriverVolumeConfigurationOutput values.
+// You can construct a concrete instance of `DaemonTaskDefinitionLogDriverVolumeConfigurationInput` via:
+//
+//	DaemonTaskDefinitionLogDriverVolumeConfigurationArgs{...}
+type DaemonTaskDefinitionLogDriverVolumeConfigurationInput interface {
+	pulumi.Input
+
+	ToDaemonTaskDefinitionLogDriverVolumeConfigurationOutput() DaemonTaskDefinitionLogDriverVolumeConfigurationOutput
+	ToDaemonTaskDefinitionLogDriverVolumeConfigurationOutputWithContext(context.Context) DaemonTaskDefinitionLogDriverVolumeConfigurationOutput
+}
+
+// The configuration for a log driver volume in a daemon task definition. The volume contains the log files for each container on the container instance that uses the specified log driver in its “logConfiguration“. Containers that use a different log driver don't write log files to the volume.
+//
+//	For the ``json-file`` log driver, the volume has one directory for each container, named with the container ID. Each directory contains the container's log file, ``<container-id>-json.log``, and any rotated log files. After a container stops and Amazon ECS removes it, Amazon ECS deletes the container's directory. Read the log files before the container is removed.
+type DaemonTaskDefinitionLogDriverVolumeConfigurationArgs struct {
+	// The log driver whose log files the volume contains. The only supported value is ``json-file``.
+	Driver pulumi.StringInput `pulumi:"driver"`
+}
+
+func (DaemonTaskDefinitionLogDriverVolumeConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DaemonTaskDefinitionLogDriverVolumeConfiguration)(nil)).Elem()
+}
+
+func (i DaemonTaskDefinitionLogDriverVolumeConfigurationArgs) ToDaemonTaskDefinitionLogDriverVolumeConfigurationOutput() DaemonTaskDefinitionLogDriverVolumeConfigurationOutput {
+	return i.ToDaemonTaskDefinitionLogDriverVolumeConfigurationOutputWithContext(context.Background())
+}
+
+func (i DaemonTaskDefinitionLogDriverVolumeConfigurationArgs) ToDaemonTaskDefinitionLogDriverVolumeConfigurationOutputWithContext(ctx context.Context) DaemonTaskDefinitionLogDriverVolumeConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DaemonTaskDefinitionLogDriverVolumeConfigurationOutput)
+}
+
+func (i DaemonTaskDefinitionLogDriverVolumeConfigurationArgs) ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput() DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput {
+	return i.ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i DaemonTaskDefinitionLogDriverVolumeConfigurationArgs) ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutputWithContext(ctx context.Context) DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DaemonTaskDefinitionLogDriverVolumeConfigurationOutput).ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutputWithContext(ctx)
+}
+
+// DaemonTaskDefinitionLogDriverVolumeConfigurationPtrInput is an input type that accepts DaemonTaskDefinitionLogDriverVolumeConfigurationArgs, DaemonTaskDefinitionLogDriverVolumeConfigurationPtr and DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput values.
+// You can construct a concrete instance of `DaemonTaskDefinitionLogDriverVolumeConfigurationPtrInput` via:
+//
+//	        DaemonTaskDefinitionLogDriverVolumeConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type DaemonTaskDefinitionLogDriverVolumeConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput() DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput
+	ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutputWithContext(context.Context) DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput
+}
+
+type daemonTaskDefinitionLogDriverVolumeConfigurationPtrType DaemonTaskDefinitionLogDriverVolumeConfigurationArgs
+
+func DaemonTaskDefinitionLogDriverVolumeConfigurationPtr(v *DaemonTaskDefinitionLogDriverVolumeConfigurationArgs) DaemonTaskDefinitionLogDriverVolumeConfigurationPtrInput {
+	return (*daemonTaskDefinitionLogDriverVolumeConfigurationPtrType)(v)
+}
+
+func (*daemonTaskDefinitionLogDriverVolumeConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DaemonTaskDefinitionLogDriverVolumeConfiguration)(nil)).Elem()
+}
+
+func (i *daemonTaskDefinitionLogDriverVolumeConfigurationPtrType) ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput() DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput {
+	return i.ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *daemonTaskDefinitionLogDriverVolumeConfigurationPtrType) ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutputWithContext(ctx context.Context) DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput)
+}
+
+// The configuration for a log driver volume in a daemon task definition. The volume contains the log files for each container on the container instance that uses the specified log driver in its “logConfiguration“. Containers that use a different log driver don't write log files to the volume.
+//
+//	For the ``json-file`` log driver, the volume has one directory for each container, named with the container ID. Each directory contains the container's log file, ``<container-id>-json.log``, and any rotated log files. After a container stops and Amazon ECS removes it, Amazon ECS deletes the container's directory. Read the log files before the container is removed.
+type DaemonTaskDefinitionLogDriverVolumeConfigurationOutput struct{ *pulumi.OutputState }
+
+func (DaemonTaskDefinitionLogDriverVolumeConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DaemonTaskDefinitionLogDriverVolumeConfiguration)(nil)).Elem()
+}
+
+func (o DaemonTaskDefinitionLogDriverVolumeConfigurationOutput) ToDaemonTaskDefinitionLogDriverVolumeConfigurationOutput() DaemonTaskDefinitionLogDriverVolumeConfigurationOutput {
+	return o
+}
+
+func (o DaemonTaskDefinitionLogDriverVolumeConfigurationOutput) ToDaemonTaskDefinitionLogDriverVolumeConfigurationOutputWithContext(ctx context.Context) DaemonTaskDefinitionLogDriverVolumeConfigurationOutput {
+	return o
+}
+
+func (o DaemonTaskDefinitionLogDriverVolumeConfigurationOutput) ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput() DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput {
+	return o.ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o DaemonTaskDefinitionLogDriverVolumeConfigurationOutput) ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutputWithContext(ctx context.Context) DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DaemonTaskDefinitionLogDriverVolumeConfiguration) *DaemonTaskDefinitionLogDriverVolumeConfiguration {
+		return &v
+	}).(DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput)
+}
+
+// The log driver whose log files the volume contains. The only supported value is “json-file“.
+func (o DaemonTaskDefinitionLogDriverVolumeConfigurationOutput) Driver() pulumi.StringOutput {
+	return o.ApplyT(func(v DaemonTaskDefinitionLogDriverVolumeConfiguration) string { return v.Driver }).(pulumi.StringOutput)
+}
+
+type DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DaemonTaskDefinitionLogDriverVolumeConfiguration)(nil)).Elem()
+}
+
+func (o DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput) ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput() DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput {
+	return o
+}
+
+func (o DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput) ToDaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutputWithContext(ctx context.Context) DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput {
+	return o
+}
+
+func (o DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput) Elem() DaemonTaskDefinitionLogDriverVolumeConfigurationOutput {
+	return o.ApplyT(func(v *DaemonTaskDefinitionLogDriverVolumeConfiguration) DaemonTaskDefinitionLogDriverVolumeConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret DaemonTaskDefinitionLogDriverVolumeConfiguration
+		return ret
+	}).(DaemonTaskDefinitionLogDriverVolumeConfigurationOutput)
+}
+
+// The log driver whose log files the volume contains. The only supported value is “json-file“.
+func (o DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput) Driver() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DaemonTaskDefinitionLogDriverVolumeConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Driver
+	}).(pulumi.StringPtrOutput)
 }
 
 // The details for a volume mount point that's used in a container definition.
@@ -8910,7 +9075,8 @@ func (o DaemonTaskDefinitionUlimitArrayOutput) Index(i pulumi.IntInput) DaemonTa
 type DaemonTaskDefinitionVolume struct {
 	// This parameter is specified when you use bind mount host volumes. The contents of the ``host`` parameter determine whether your bind mount host volume persists on the host container instance and where it's stored. If the ``host`` parameter is empty, then the Docker daemon assigns a host path for your data volume. However, the data isn't guaranteed to persist after the containers that are associated with it stop running.
 	//  Windows containers can mount whole directories on the same drive as ``$env:ProgramData``. Windows containers can't mount directories on a different drive, and mount point can't be across drives. For example, you can mount ``C:\my\path:C:\my\path`` and ``D:\:D:\``, but not ``D:\my\path:C:\my\path`` or ``D:\:C:\my\path``.
-	Host *DaemonTaskDefinitionHostVolumeProperties `pulumi:"host"`
+	Host                         *DaemonTaskDefinitionHostVolumeProperties         `pulumi:"host"`
+	LogDriverVolumeConfiguration *DaemonTaskDefinitionLogDriverVolumeConfiguration `pulumi:"logDriverVolumeConfiguration"`
 	// The name of the volume. Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed.
 	//  When using a volume configured at launch, the ``name`` is required and must also be specified as the volume name in the ``ServiceVolumeConfiguration`` or ``TaskVolumeConfiguration`` parameter when creating your service or standalone task.
 	//  For all other types of volumes, this name is referenced in the ``sourceVolume`` parameter of the ``mountPoints`` object in the container definition.
@@ -8934,7 +9100,8 @@ type DaemonTaskDefinitionVolumeInput interface {
 type DaemonTaskDefinitionVolumeArgs struct {
 	// This parameter is specified when you use bind mount host volumes. The contents of the ``host`` parameter determine whether your bind mount host volume persists on the host container instance and where it's stored. If the ``host`` parameter is empty, then the Docker daemon assigns a host path for your data volume. However, the data isn't guaranteed to persist after the containers that are associated with it stop running.
 	//  Windows containers can mount whole directories on the same drive as ``$env:ProgramData``. Windows containers can't mount directories on a different drive, and mount point can't be across drives. For example, you can mount ``C:\my\path:C:\my\path`` and ``D:\:D:\``, but not ``D:\my\path:C:\my\path`` or ``D:\:C:\my\path``.
-	Host DaemonTaskDefinitionHostVolumePropertiesPtrInput `pulumi:"host"`
+	Host                         DaemonTaskDefinitionHostVolumePropertiesPtrInput         `pulumi:"host"`
+	LogDriverVolumeConfiguration DaemonTaskDefinitionLogDriverVolumeConfigurationPtrInput `pulumi:"logDriverVolumeConfiguration"`
 	// The name of the volume. Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed.
 	//  When using a volume configured at launch, the ``name`` is required and must also be specified as the volume name in the ``ServiceVolumeConfiguration`` or ``TaskVolumeConfiguration`` parameter when creating your service or standalone task.
 	//  For all other types of volumes, this name is referenced in the ``sourceVolume`` parameter of the ``mountPoints`` object in the container definition.
@@ -9000,6 +9167,12 @@ func (o DaemonTaskDefinitionVolumeOutput) ToDaemonTaskDefinitionVolumeOutputWith
 //	Windows containers can mount whole directories on the same drive as ``$env:ProgramData``. Windows containers can't mount directories on a different drive, and mount point can't be across drives. For example, you can mount ``C:\my\path:C:\my\path`` and ``D:\:D:\``, but not ``D:\my\path:C:\my\path`` or ``D:\:C:\my\path``.
 func (o DaemonTaskDefinitionVolumeOutput) Host() DaemonTaskDefinitionHostVolumePropertiesPtrOutput {
 	return o.ApplyT(func(v DaemonTaskDefinitionVolume) *DaemonTaskDefinitionHostVolumeProperties { return v.Host }).(DaemonTaskDefinitionHostVolumePropertiesPtrOutput)
+}
+
+func (o DaemonTaskDefinitionVolumeOutput) LogDriverVolumeConfiguration() DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput {
+	return o.ApplyT(func(v DaemonTaskDefinitionVolume) *DaemonTaskDefinitionLogDriverVolumeConfiguration {
+		return v.LogDriverVolumeConfiguration
+	}).(DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput)
 }
 
 // The name of the volume. Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed.
@@ -13029,7 +13202,9 @@ func (o ServiceConnectClientAliasArrayOutput) Index(i pulumi.IntInput) ServiceCo
 type ServiceConnectConfiguration struct {
 	// The configuration for Service Connect access logging. Access logs capture detailed information about requests made to your service, including request patterns, response codes, and timing data. They can be useful for debugging connectivity issues, monitoring service performance, and auditing service-to-service communication for security and compliance purposes.
 	//   To enable access logs, you must also specify a ``logConfiguration`` in the ``serviceConnectConfiguration``.
-	AccessLogConfiguration  *ServiceConnectAccessLogConfiguration  `pulumi:"accessLogConfiguration"`
+	AccessLogConfiguration *ServiceConnectAccessLogConfiguration `pulumi:"accessLogConfiguration"`
+	// The settings for the Service Connect proxy container that Amazon ECS adds to each task in this service. Each object in the list sets exactly one setting, and each setting can appear only once in the list.
+	//  Your changes to these settings apply only to tasks that Amazon ECS launches after you update the service. Your running tasks keep their existing settings until Amazon ECS replaces them. If you update the ``serviceConnectConfiguration`` of your service and don't include ``containerConfigurations``, the proxy container settings return to their defaults.
 	ContainerConfigurations []ServiceConnectContainerConfiguration `pulumi:"containerConfigurations"`
 	// Specifies whether to use Service Connect with this service.
 	Enabled bool `pulumi:"enabled"`
@@ -13039,6 +13214,7 @@ type ServiceConnectConfiguration struct {
 	//   +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
 	//       For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 	//       For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+	//       For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 	//   +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
 	//   +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//   +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -13068,7 +13244,9 @@ type ServiceConnectConfigurationInput interface {
 type ServiceConnectConfigurationArgs struct {
 	// The configuration for Service Connect access logging. Access logs capture detailed information about requests made to your service, including request patterns, response codes, and timing data. They can be useful for debugging connectivity issues, monitoring service performance, and auditing service-to-service communication for security and compliance purposes.
 	//   To enable access logs, you must also specify a ``logConfiguration`` in the ``serviceConnectConfiguration``.
-	AccessLogConfiguration  ServiceConnectAccessLogConfigurationPtrInput   `pulumi:"accessLogConfiguration"`
+	AccessLogConfiguration ServiceConnectAccessLogConfigurationPtrInput `pulumi:"accessLogConfiguration"`
+	// The settings for the Service Connect proxy container that Amazon ECS adds to each task in this service. Each object in the list sets exactly one setting, and each setting can appear only once in the list.
+	//  Your changes to these settings apply only to tasks that Amazon ECS launches after you update the service. Your running tasks keep their existing settings until Amazon ECS replaces them. If you update the ``serviceConnectConfiguration`` of your service and don't include ``containerConfigurations``, the proxy container settings return to their defaults.
 	ContainerConfigurations ServiceConnectContainerConfigurationArrayInput `pulumi:"containerConfigurations"`
 	// Specifies whether to use Service Connect with this service.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
@@ -13078,6 +13256,7 @@ type ServiceConnectConfigurationArgs struct {
 	//   +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
 	//       For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 	//       For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+	//       For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 	//   +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
 	//   +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//   +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -13179,6 +13358,9 @@ func (o ServiceConnectConfigurationOutput) AccessLogConfiguration() ServiceConne
 	}).(ServiceConnectAccessLogConfigurationPtrOutput)
 }
 
+// The settings for the Service Connect proxy container that Amazon ECS adds to each task in this service. Each object in the list sets exactly one setting, and each setting can appear only once in the list.
+//
+//	Your changes to these settings apply only to tasks that Amazon ECS launches after you update the service. Your running tasks keep their existing settings until Amazon ECS replaces them. If you update the ``serviceConnectConfiguration`` of your service and don't include ``containerConfigurations``, the proxy container settings return to their defaults.
 func (o ServiceConnectConfigurationOutput) ContainerConfigurations() ServiceConnectContainerConfigurationArrayOutput {
 	return o.ApplyT(func(v ServiceConnectConfiguration) []ServiceConnectContainerConfiguration {
 		return v.ContainerConfigurations
@@ -13197,6 +13379,7 @@ func (o ServiceConnectConfigurationOutput) Enabled() pulumi.BoolOutput {
 //	 +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
 //	     For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	     For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+//	     For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	 +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
 //	 +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	 +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -13253,6 +13436,9 @@ func (o ServiceConnectConfigurationPtrOutput) AccessLogConfiguration() ServiceCo
 	}).(ServiceConnectAccessLogConfigurationPtrOutput)
 }
 
+// The settings for the Service Connect proxy container that Amazon ECS adds to each task in this service. Each object in the list sets exactly one setting, and each setting can appear only once in the list.
+//
+//	Your changes to these settings apply only to tasks that Amazon ECS launches after you update the service. Your running tasks keep their existing settings until Amazon ECS replaces them. If you update the ``serviceConnectConfiguration`` of your service and don't include ``containerConfigurations``, the proxy container settings return to their defaults.
 func (o ServiceConnectConfigurationPtrOutput) ContainerConfigurations() ServiceConnectContainerConfigurationArrayOutput {
 	return o.ApplyT(func(v *ServiceConnectConfiguration) []ServiceConnectContainerConfiguration {
 		if v == nil {
@@ -13279,6 +13465,7 @@ func (o ServiceConnectConfigurationPtrOutput) Enabled() pulumi.BoolPtrOutput {
 //	 +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
 //	     For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	     For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+//	     For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	 +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
 //	 +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	 +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -13314,7 +13501,9 @@ func (o ServiceConnectConfigurationPtrOutput) Services() ServiceConnectServiceAr
 	}).(ServiceConnectServiceArrayOutput)
 }
 
+// Contains a configuration setting for the Service Connect proxy container, such as the log level. Specify exactly one member in each object.
 type ServiceConnectContainerConfiguration struct {
+	// The log level of the Service Connect proxy container. Set the log level to ``debug`` to collect more detailed proxy logs when you troubleshoot connectivity issues between services, and set it back to ``info`` when you finish. Debug logging increases the volume of logs that the proxy container writes. If you don't specify a log level, the default is ``info``.
 	LogLevel *ServiceConnectContainerConfigurationLogLevel `pulumi:"logLevel"`
 }
 
@@ -13329,7 +13518,9 @@ type ServiceConnectContainerConfigurationInput interface {
 	ToServiceConnectContainerConfigurationOutputWithContext(context.Context) ServiceConnectContainerConfigurationOutput
 }
 
+// Contains a configuration setting for the Service Connect proxy container, such as the log level. Specify exactly one member in each object.
 type ServiceConnectContainerConfigurationArgs struct {
+	// The log level of the Service Connect proxy container. Set the log level to ``debug`` to collect more detailed proxy logs when you troubleshoot connectivity issues between services, and set it back to ``info`` when you finish. Debug logging increases the volume of logs that the proxy container writes. If you don't specify a log level, the default is ``info``.
 	LogLevel ServiceConnectContainerConfigurationLogLevelPtrInput `pulumi:"logLevel"`
 }
 
@@ -13370,6 +13561,7 @@ func (i ServiceConnectContainerConfigurationArray) ToServiceConnectContainerConf
 	return pulumi.ToOutputWithContext(ctx, i).(ServiceConnectContainerConfigurationArrayOutput)
 }
 
+// Contains a configuration setting for the Service Connect proxy container, such as the log level. Specify exactly one member in each object.
 type ServiceConnectContainerConfigurationOutput struct{ *pulumi.OutputState }
 
 func (ServiceConnectContainerConfigurationOutput) ElementType() reflect.Type {
@@ -13384,6 +13576,7 @@ func (o ServiceConnectContainerConfigurationOutput) ToServiceConnectContainerCon
 	return o
 }
 
+// The log level of the Service Connect proxy container. Set the log level to “debug“ to collect more detailed proxy logs when you troubleshoot connectivity issues between services, and set it back to “info“ when you finish. Debug logging increases the volume of logs that the proxy container writes. If you don't specify a log level, the default is “info“.
 func (o ServiceConnectContainerConfigurationOutput) LogLevel() ServiceConnectContainerConfigurationLogLevelPtrOutput {
 	return o.ApplyT(func(v ServiceConnectContainerConfiguration) *ServiceConnectContainerConfigurationLogLevel {
 		return v.LogLevel
@@ -16187,10 +16380,16 @@ func (o ServiceForceNewDeploymentPtrOutput) ForceNewDeploymentNonce() pulumi.Str
 	}).(pulumi.StringPtrOutput)
 }
 
+// A gateway connector that attaches an Amazon ECS service to a gateway ingress path. The connector specifies the service port that receives gateway-managed ingress traffic, along with the health check and traffic filters that the gateway applies. A service can have at most one gateway connector.
 type ServiceGatewayConnector struct {
-	Filters     *ServiceGatewayConnectorFilters     `pulumi:"filters"`
+	// The deregistration delay settings for the targets of this connector.
+	DeregistrationDelay *ServiceGatewayConnectorDeregistrationDelay `pulumi:"deregistrationDelay"`
+	// The filters that control which gateway ingress paths the connector applies to.
+	Filters *ServiceGatewayConnectorFilters `pulumi:"filters"`
+	// The health check that the gateway uses to determine whether the targets for this connector are healthy.
 	HealthCheck *ServiceGatewayConnectorHealthCheck `pulumi:"healthCheck"`
-	PortName    string                              `pulumi:"portName"`
+	// The name of the service port that the gateway routes ingress traffic to.
+	PortName string `pulumi:"portName"`
 }
 
 // ServiceGatewayConnectorInput is an input type that accepts ServiceGatewayConnectorArgs and ServiceGatewayConnectorOutput values.
@@ -16204,10 +16403,16 @@ type ServiceGatewayConnectorInput interface {
 	ToServiceGatewayConnectorOutputWithContext(context.Context) ServiceGatewayConnectorOutput
 }
 
+// A gateway connector that attaches an Amazon ECS service to a gateway ingress path. The connector specifies the service port that receives gateway-managed ingress traffic, along with the health check and traffic filters that the gateway applies. A service can have at most one gateway connector.
 type ServiceGatewayConnectorArgs struct {
-	Filters     ServiceGatewayConnectorFiltersPtrInput     `pulumi:"filters"`
+	// The deregistration delay settings for the targets of this connector.
+	DeregistrationDelay ServiceGatewayConnectorDeregistrationDelayPtrInput `pulumi:"deregistrationDelay"`
+	// The filters that control which gateway ingress paths the connector applies to.
+	Filters ServiceGatewayConnectorFiltersPtrInput `pulumi:"filters"`
+	// The health check that the gateway uses to determine whether the targets for this connector are healthy.
 	HealthCheck ServiceGatewayConnectorHealthCheckPtrInput `pulumi:"healthCheck"`
-	PortName    pulumi.StringInput                         `pulumi:"portName"`
+	// The name of the service port that the gateway routes ingress traffic to.
+	PortName pulumi.StringInput `pulumi:"portName"`
 }
 
 func (ServiceGatewayConnectorArgs) ElementType() reflect.Type {
@@ -16247,6 +16452,7 @@ func (i ServiceGatewayConnectorArray) ToServiceGatewayConnectorArrayOutputWithCo
 	return pulumi.ToOutputWithContext(ctx, i).(ServiceGatewayConnectorArrayOutput)
 }
 
+// A gateway connector that attaches an Amazon ECS service to a gateway ingress path. The connector specifies the service port that receives gateway-managed ingress traffic, along with the health check and traffic filters that the gateway applies. A service can have at most one gateway connector.
 type ServiceGatewayConnectorOutput struct{ *pulumi.OutputState }
 
 func (ServiceGatewayConnectorOutput) ElementType() reflect.Type {
@@ -16261,14 +16467,24 @@ func (o ServiceGatewayConnectorOutput) ToServiceGatewayConnectorOutputWithContex
 	return o
 }
 
+// The deregistration delay settings for the targets of this connector.
+func (o ServiceGatewayConnectorOutput) DeregistrationDelay() ServiceGatewayConnectorDeregistrationDelayPtrOutput {
+	return o.ApplyT(func(v ServiceGatewayConnector) *ServiceGatewayConnectorDeregistrationDelay {
+		return v.DeregistrationDelay
+	}).(ServiceGatewayConnectorDeregistrationDelayPtrOutput)
+}
+
+// The filters that control which gateway ingress paths the connector applies to.
 func (o ServiceGatewayConnectorOutput) Filters() ServiceGatewayConnectorFiltersPtrOutput {
 	return o.ApplyT(func(v ServiceGatewayConnector) *ServiceGatewayConnectorFilters { return v.Filters }).(ServiceGatewayConnectorFiltersPtrOutput)
 }
 
+// The health check that the gateway uses to determine whether the targets for this connector are healthy.
 func (o ServiceGatewayConnectorOutput) HealthCheck() ServiceGatewayConnectorHealthCheckPtrOutput {
 	return o.ApplyT(func(v ServiceGatewayConnector) *ServiceGatewayConnectorHealthCheck { return v.HealthCheck }).(ServiceGatewayConnectorHealthCheckPtrOutput)
 }
 
+// The name of the service port that the gateway routes ingress traffic to.
 func (o ServiceGatewayConnectorOutput) PortName() pulumi.StringOutput {
 	return o.ApplyT(func(v ServiceGatewayConnector) string { return v.PortName }).(pulumi.StringOutput)
 }
@@ -16293,7 +16509,152 @@ func (o ServiceGatewayConnectorArrayOutput) Index(i pulumi.IntInput) ServiceGate
 	}).(ServiceGatewayConnectorOutput)
 }
 
+// The amount of time to allow in-flight requests to complete before a deregistering target is removed.
+type ServiceGatewayConnectorDeregistrationDelay struct {
+	// The amount of time, in seconds, to wait before a deregistering target is removed. A value of ``0`` removes the target immediately. The valid range is 0-3600 seconds. The default value is 300 seconds.
+	TimeoutSeconds *int `pulumi:"timeoutSeconds"`
+}
+
+// ServiceGatewayConnectorDeregistrationDelayInput is an input type that accepts ServiceGatewayConnectorDeregistrationDelayArgs and ServiceGatewayConnectorDeregistrationDelayOutput values.
+// You can construct a concrete instance of `ServiceGatewayConnectorDeregistrationDelayInput` via:
+//
+//	ServiceGatewayConnectorDeregistrationDelayArgs{...}
+type ServiceGatewayConnectorDeregistrationDelayInput interface {
+	pulumi.Input
+
+	ToServiceGatewayConnectorDeregistrationDelayOutput() ServiceGatewayConnectorDeregistrationDelayOutput
+	ToServiceGatewayConnectorDeregistrationDelayOutputWithContext(context.Context) ServiceGatewayConnectorDeregistrationDelayOutput
+}
+
+// The amount of time to allow in-flight requests to complete before a deregistering target is removed.
+type ServiceGatewayConnectorDeregistrationDelayArgs struct {
+	// The amount of time, in seconds, to wait before a deregistering target is removed. A value of ``0`` removes the target immediately. The valid range is 0-3600 seconds. The default value is 300 seconds.
+	TimeoutSeconds pulumi.IntPtrInput `pulumi:"timeoutSeconds"`
+}
+
+func (ServiceGatewayConnectorDeregistrationDelayArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServiceGatewayConnectorDeregistrationDelay)(nil)).Elem()
+}
+
+func (i ServiceGatewayConnectorDeregistrationDelayArgs) ToServiceGatewayConnectorDeregistrationDelayOutput() ServiceGatewayConnectorDeregistrationDelayOutput {
+	return i.ToServiceGatewayConnectorDeregistrationDelayOutputWithContext(context.Background())
+}
+
+func (i ServiceGatewayConnectorDeregistrationDelayArgs) ToServiceGatewayConnectorDeregistrationDelayOutputWithContext(ctx context.Context) ServiceGatewayConnectorDeregistrationDelayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceGatewayConnectorDeregistrationDelayOutput)
+}
+
+func (i ServiceGatewayConnectorDeregistrationDelayArgs) ToServiceGatewayConnectorDeregistrationDelayPtrOutput() ServiceGatewayConnectorDeregistrationDelayPtrOutput {
+	return i.ToServiceGatewayConnectorDeregistrationDelayPtrOutputWithContext(context.Background())
+}
+
+func (i ServiceGatewayConnectorDeregistrationDelayArgs) ToServiceGatewayConnectorDeregistrationDelayPtrOutputWithContext(ctx context.Context) ServiceGatewayConnectorDeregistrationDelayPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceGatewayConnectorDeregistrationDelayOutput).ToServiceGatewayConnectorDeregistrationDelayPtrOutputWithContext(ctx)
+}
+
+// ServiceGatewayConnectorDeregistrationDelayPtrInput is an input type that accepts ServiceGatewayConnectorDeregistrationDelayArgs, ServiceGatewayConnectorDeregistrationDelayPtr and ServiceGatewayConnectorDeregistrationDelayPtrOutput values.
+// You can construct a concrete instance of `ServiceGatewayConnectorDeregistrationDelayPtrInput` via:
+//
+//	        ServiceGatewayConnectorDeregistrationDelayArgs{...}
+//
+//	or:
+//
+//	        nil
+type ServiceGatewayConnectorDeregistrationDelayPtrInput interface {
+	pulumi.Input
+
+	ToServiceGatewayConnectorDeregistrationDelayPtrOutput() ServiceGatewayConnectorDeregistrationDelayPtrOutput
+	ToServiceGatewayConnectorDeregistrationDelayPtrOutputWithContext(context.Context) ServiceGatewayConnectorDeregistrationDelayPtrOutput
+}
+
+type serviceGatewayConnectorDeregistrationDelayPtrType ServiceGatewayConnectorDeregistrationDelayArgs
+
+func ServiceGatewayConnectorDeregistrationDelayPtr(v *ServiceGatewayConnectorDeregistrationDelayArgs) ServiceGatewayConnectorDeregistrationDelayPtrInput {
+	return (*serviceGatewayConnectorDeregistrationDelayPtrType)(v)
+}
+
+func (*serviceGatewayConnectorDeregistrationDelayPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServiceGatewayConnectorDeregistrationDelay)(nil)).Elem()
+}
+
+func (i *serviceGatewayConnectorDeregistrationDelayPtrType) ToServiceGatewayConnectorDeregistrationDelayPtrOutput() ServiceGatewayConnectorDeregistrationDelayPtrOutput {
+	return i.ToServiceGatewayConnectorDeregistrationDelayPtrOutputWithContext(context.Background())
+}
+
+func (i *serviceGatewayConnectorDeregistrationDelayPtrType) ToServiceGatewayConnectorDeregistrationDelayPtrOutputWithContext(ctx context.Context) ServiceGatewayConnectorDeregistrationDelayPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceGatewayConnectorDeregistrationDelayPtrOutput)
+}
+
+// The amount of time to allow in-flight requests to complete before a deregistering target is removed.
+type ServiceGatewayConnectorDeregistrationDelayOutput struct{ *pulumi.OutputState }
+
+func (ServiceGatewayConnectorDeregistrationDelayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServiceGatewayConnectorDeregistrationDelay)(nil)).Elem()
+}
+
+func (o ServiceGatewayConnectorDeregistrationDelayOutput) ToServiceGatewayConnectorDeregistrationDelayOutput() ServiceGatewayConnectorDeregistrationDelayOutput {
+	return o
+}
+
+func (o ServiceGatewayConnectorDeregistrationDelayOutput) ToServiceGatewayConnectorDeregistrationDelayOutputWithContext(ctx context.Context) ServiceGatewayConnectorDeregistrationDelayOutput {
+	return o
+}
+
+func (o ServiceGatewayConnectorDeregistrationDelayOutput) ToServiceGatewayConnectorDeregistrationDelayPtrOutput() ServiceGatewayConnectorDeregistrationDelayPtrOutput {
+	return o.ToServiceGatewayConnectorDeregistrationDelayPtrOutputWithContext(context.Background())
+}
+
+func (o ServiceGatewayConnectorDeregistrationDelayOutput) ToServiceGatewayConnectorDeregistrationDelayPtrOutputWithContext(ctx context.Context) ServiceGatewayConnectorDeregistrationDelayPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServiceGatewayConnectorDeregistrationDelay) *ServiceGatewayConnectorDeregistrationDelay {
+		return &v
+	}).(ServiceGatewayConnectorDeregistrationDelayPtrOutput)
+}
+
+// The amount of time, in seconds, to wait before a deregistering target is removed. A value of “0“ removes the target immediately. The valid range is 0-3600 seconds. The default value is 300 seconds.
+func (o ServiceGatewayConnectorDeregistrationDelayOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ServiceGatewayConnectorDeregistrationDelay) *int { return v.TimeoutSeconds }).(pulumi.IntPtrOutput)
+}
+
+type ServiceGatewayConnectorDeregistrationDelayPtrOutput struct{ *pulumi.OutputState }
+
+func (ServiceGatewayConnectorDeregistrationDelayPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServiceGatewayConnectorDeregistrationDelay)(nil)).Elem()
+}
+
+func (o ServiceGatewayConnectorDeregistrationDelayPtrOutput) ToServiceGatewayConnectorDeregistrationDelayPtrOutput() ServiceGatewayConnectorDeregistrationDelayPtrOutput {
+	return o
+}
+
+func (o ServiceGatewayConnectorDeregistrationDelayPtrOutput) ToServiceGatewayConnectorDeregistrationDelayPtrOutputWithContext(ctx context.Context) ServiceGatewayConnectorDeregistrationDelayPtrOutput {
+	return o
+}
+
+func (o ServiceGatewayConnectorDeregistrationDelayPtrOutput) Elem() ServiceGatewayConnectorDeregistrationDelayOutput {
+	return o.ApplyT(func(v *ServiceGatewayConnectorDeregistrationDelay) ServiceGatewayConnectorDeregistrationDelay {
+		if v != nil {
+			return *v
+		}
+		var ret ServiceGatewayConnectorDeregistrationDelay
+		return ret
+	}).(ServiceGatewayConnectorDeregistrationDelayOutput)
+}
+
+// The amount of time, in seconds, to wait before a deregistering target is removed. A value of “0“ removes the target immediately. The valid range is 0-3600 seconds. The default value is 300 seconds.
+func (o ServiceGatewayConnectorDeregistrationDelayPtrOutput) TimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ServiceGatewayConnectorDeregistrationDelay) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TimeoutSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// The filters that determine which gateway ingress paths a connector applies to.
 type ServiceGatewayConnectorFilters struct {
+	// The access types of the gateway ingress paths that the connector applies to.
+	//  The access type can be one of the following values:
+	//   +  ``PUBLIC`` - The ingress path is publicly accessible.
+	//   +  ``PRIVATE`` - The ingress path is only accessible privately.
 	AccessTypes []ServiceGatewayConnectorFiltersAccessTypesItem `pulumi:"accessTypes"`
 }
 
@@ -16308,7 +16669,12 @@ type ServiceGatewayConnectorFiltersInput interface {
 	ToServiceGatewayConnectorFiltersOutputWithContext(context.Context) ServiceGatewayConnectorFiltersOutput
 }
 
+// The filters that determine which gateway ingress paths a connector applies to.
 type ServiceGatewayConnectorFiltersArgs struct {
+	// The access types of the gateway ingress paths that the connector applies to.
+	//  The access type can be one of the following values:
+	//   +  ``PUBLIC`` - The ingress path is publicly accessible.
+	//   +  ``PRIVATE`` - The ingress path is only accessible privately.
 	AccessTypes ServiceGatewayConnectorFiltersAccessTypesItemArrayInput `pulumi:"accessTypes"`
 }
 
@@ -16365,6 +16731,7 @@ func (i *serviceGatewayConnectorFiltersPtrType) ToServiceGatewayConnectorFilters
 	return pulumi.ToOutputWithContext(ctx, i).(ServiceGatewayConnectorFiltersPtrOutput)
 }
 
+// The filters that determine which gateway ingress paths a connector applies to.
 type ServiceGatewayConnectorFiltersOutput struct{ *pulumi.OutputState }
 
 func (ServiceGatewayConnectorFiltersOutput) ElementType() reflect.Type {
@@ -16389,6 +16756,11 @@ func (o ServiceGatewayConnectorFiltersOutput) ToServiceGatewayConnectorFiltersPt
 	}).(ServiceGatewayConnectorFiltersPtrOutput)
 }
 
+// The access types of the gateway ingress paths that the connector applies to.
+//
+//	The access type can be one of the following values:
+//	 +  ``PUBLIC`` - The ingress path is publicly accessible.
+//	 +  ``PRIVATE`` - The ingress path is only accessible privately.
 func (o ServiceGatewayConnectorFiltersOutput) AccessTypes() ServiceGatewayConnectorFiltersAccessTypesItemArrayOutput {
 	return o.ApplyT(func(v ServiceGatewayConnectorFilters) []ServiceGatewayConnectorFiltersAccessTypesItem {
 		return v.AccessTypes
@@ -16419,6 +16791,11 @@ func (o ServiceGatewayConnectorFiltersPtrOutput) Elem() ServiceGatewayConnectorF
 	}).(ServiceGatewayConnectorFiltersOutput)
 }
 
+// The access types of the gateway ingress paths that the connector applies to.
+//
+//	The access type can be one of the following values:
+//	 +  ``PUBLIC`` - The ingress path is publicly accessible.
+//	 +  ``PRIVATE`` - The ingress path is only accessible privately.
 func (o ServiceGatewayConnectorFiltersPtrOutput) AccessTypes() ServiceGatewayConnectorFiltersAccessTypesItemArrayOutput {
 	return o.ApplyT(func(v *ServiceGatewayConnectorFilters) []ServiceGatewayConnectorFiltersAccessTypesItem {
 		if v == nil {
@@ -16428,15 +16805,27 @@ func (o ServiceGatewayConnectorFiltersPtrOutput) AccessTypes() ServiceGatewayCon
 	}).(ServiceGatewayConnectorFiltersAccessTypesItemArrayOutput)
 }
 
+// The health check configuration that a gateway uses to evaluate the targets associated with a gateway connector.
 type ServiceGatewayConnectorHealthCheck struct {
-	HealthCheckIntervalSeconds *int                                                   `pulumi:"healthCheckIntervalSeconds"`
-	HealthCheckPath            *string                                                `pulumi:"healthCheckPath"`
-	HealthCheckPort            *int                                                   `pulumi:"healthCheckPort"`
-	HealthCheckProtocol        *ServiceGatewayConnectorHealthCheckHealthCheckProtocol `pulumi:"healthCheckProtocol"`
-	HealthCheckTimeoutSeconds  *int                                                   `pulumi:"healthCheckTimeoutSeconds"`
-	HealthyThresholdCount      *int                                                   `pulumi:"healthyThresholdCount"`
-	Matcher                    *ServiceGatewayConnectorHealthCheckMatcher             `pulumi:"matcher"`
-	UnhealthyThresholdCount    *int                                                   `pulumi:"unhealthyThresholdCount"`
+	// The approximate amount of time, in seconds, between health checks of an individual target.
+	HealthCheckIntervalSeconds *int `pulumi:"healthCheckIntervalSeconds"`
+	// The destination path for health check requests.
+	HealthCheckPath *string `pulumi:"healthCheckPath"`
+	// The port that the gateway uses to perform health checks on the targets.
+	HealthCheckPort *int `pulumi:"healthCheckPort"`
+	// The protocol that the gateway uses to perform health checks.
+	//  Valid values:
+	//   +  ``HTTP`` - Health checks are performed over HTTP.
+	//   +  ``HTTPS`` - Health checks are performed over HTTPS.
+	HealthCheckProtocol *ServiceGatewayConnectorHealthCheckHealthCheckProtocol `pulumi:"healthCheckProtocol"`
+	// The amount of time, in seconds, during which no response from a target means a failed health check.
+	HealthCheckTimeoutSeconds *int `pulumi:"healthCheckTimeoutSeconds"`
+	// The number of consecutive successful health checks that a target must pass before the gateway considers it healthy.
+	HealthyThresholdCount *int `pulumi:"healthyThresholdCount"`
+	// The HTTP or gRPC codes that indicate a successful health check response from a target.
+	Matcher *ServiceGatewayConnectorHealthCheckMatcher `pulumi:"matcher"`
+	// The number of consecutive failed health checks that a target must fail before the gateway considers it unhealthy.
+	UnhealthyThresholdCount *int `pulumi:"unhealthyThresholdCount"`
 }
 
 // ServiceGatewayConnectorHealthCheckInput is an input type that accepts ServiceGatewayConnectorHealthCheckArgs and ServiceGatewayConnectorHealthCheckOutput values.
@@ -16450,15 +16839,27 @@ type ServiceGatewayConnectorHealthCheckInput interface {
 	ToServiceGatewayConnectorHealthCheckOutputWithContext(context.Context) ServiceGatewayConnectorHealthCheckOutput
 }
 
+// The health check configuration that a gateway uses to evaluate the targets associated with a gateway connector.
 type ServiceGatewayConnectorHealthCheckArgs struct {
-	HealthCheckIntervalSeconds pulumi.IntPtrInput                                            `pulumi:"healthCheckIntervalSeconds"`
-	HealthCheckPath            pulumi.StringPtrInput                                         `pulumi:"healthCheckPath"`
-	HealthCheckPort            pulumi.IntPtrInput                                            `pulumi:"healthCheckPort"`
-	HealthCheckProtocol        ServiceGatewayConnectorHealthCheckHealthCheckProtocolPtrInput `pulumi:"healthCheckProtocol"`
-	HealthCheckTimeoutSeconds  pulumi.IntPtrInput                                            `pulumi:"healthCheckTimeoutSeconds"`
-	HealthyThresholdCount      pulumi.IntPtrInput                                            `pulumi:"healthyThresholdCount"`
-	Matcher                    ServiceGatewayConnectorHealthCheckMatcherPtrInput             `pulumi:"matcher"`
-	UnhealthyThresholdCount    pulumi.IntPtrInput                                            `pulumi:"unhealthyThresholdCount"`
+	// The approximate amount of time, in seconds, between health checks of an individual target.
+	HealthCheckIntervalSeconds pulumi.IntPtrInput `pulumi:"healthCheckIntervalSeconds"`
+	// The destination path for health check requests.
+	HealthCheckPath pulumi.StringPtrInput `pulumi:"healthCheckPath"`
+	// The port that the gateway uses to perform health checks on the targets.
+	HealthCheckPort pulumi.IntPtrInput `pulumi:"healthCheckPort"`
+	// The protocol that the gateway uses to perform health checks.
+	//  Valid values:
+	//   +  ``HTTP`` - Health checks are performed over HTTP.
+	//   +  ``HTTPS`` - Health checks are performed over HTTPS.
+	HealthCheckProtocol ServiceGatewayConnectorHealthCheckHealthCheckProtocolPtrInput `pulumi:"healthCheckProtocol"`
+	// The amount of time, in seconds, during which no response from a target means a failed health check.
+	HealthCheckTimeoutSeconds pulumi.IntPtrInput `pulumi:"healthCheckTimeoutSeconds"`
+	// The number of consecutive successful health checks that a target must pass before the gateway considers it healthy.
+	HealthyThresholdCount pulumi.IntPtrInput `pulumi:"healthyThresholdCount"`
+	// The HTTP or gRPC codes that indicate a successful health check response from a target.
+	Matcher ServiceGatewayConnectorHealthCheckMatcherPtrInput `pulumi:"matcher"`
+	// The number of consecutive failed health checks that a target must fail before the gateway considers it unhealthy.
+	UnhealthyThresholdCount pulumi.IntPtrInput `pulumi:"unhealthyThresholdCount"`
 }
 
 func (ServiceGatewayConnectorHealthCheckArgs) ElementType() reflect.Type {
@@ -16514,6 +16915,7 @@ func (i *serviceGatewayConnectorHealthCheckPtrType) ToServiceGatewayConnectorHea
 	return pulumi.ToOutputWithContext(ctx, i).(ServiceGatewayConnectorHealthCheckPtrOutput)
 }
 
+// The health check configuration that a gateway uses to evaluate the targets associated with a gateway connector.
 type ServiceGatewayConnectorHealthCheckOutput struct{ *pulumi.OutputState }
 
 func (ServiceGatewayConnectorHealthCheckOutput) ElementType() reflect.Type {
@@ -16538,38 +16940,50 @@ func (o ServiceGatewayConnectorHealthCheckOutput) ToServiceGatewayConnectorHealt
 	}).(ServiceGatewayConnectorHealthCheckPtrOutput)
 }
 
+// The approximate amount of time, in seconds, between health checks of an individual target.
 func (o ServiceGatewayConnectorHealthCheckOutput) HealthCheckIntervalSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServiceGatewayConnectorHealthCheck) *int { return v.HealthCheckIntervalSeconds }).(pulumi.IntPtrOutput)
 }
 
+// The destination path for health check requests.
 func (o ServiceGatewayConnectorHealthCheckOutput) HealthCheckPath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceGatewayConnectorHealthCheck) *string { return v.HealthCheckPath }).(pulumi.StringPtrOutput)
 }
 
+// The port that the gateway uses to perform health checks on the targets.
 func (o ServiceGatewayConnectorHealthCheckOutput) HealthCheckPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServiceGatewayConnectorHealthCheck) *int { return v.HealthCheckPort }).(pulumi.IntPtrOutput)
 }
 
+// The protocol that the gateway uses to perform health checks.
+//
+//	Valid values:
+//	 +  ``HTTP`` - Health checks are performed over HTTP.
+//	 +  ``HTTPS`` - Health checks are performed over HTTPS.
 func (o ServiceGatewayConnectorHealthCheckOutput) HealthCheckProtocol() ServiceGatewayConnectorHealthCheckHealthCheckProtocolPtrOutput {
 	return o.ApplyT(func(v ServiceGatewayConnectorHealthCheck) *ServiceGatewayConnectorHealthCheckHealthCheckProtocol {
 		return v.HealthCheckProtocol
 	}).(ServiceGatewayConnectorHealthCheckHealthCheckProtocolPtrOutput)
 }
 
+// The amount of time, in seconds, during which no response from a target means a failed health check.
 func (o ServiceGatewayConnectorHealthCheckOutput) HealthCheckTimeoutSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServiceGatewayConnectorHealthCheck) *int { return v.HealthCheckTimeoutSeconds }).(pulumi.IntPtrOutput)
 }
 
+// The number of consecutive successful health checks that a target must pass before the gateway considers it healthy.
 func (o ServiceGatewayConnectorHealthCheckOutput) HealthyThresholdCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServiceGatewayConnectorHealthCheck) *int { return v.HealthyThresholdCount }).(pulumi.IntPtrOutput)
 }
 
+// The HTTP or gRPC codes that indicate a successful health check response from a target.
 func (o ServiceGatewayConnectorHealthCheckOutput) Matcher() ServiceGatewayConnectorHealthCheckMatcherPtrOutput {
 	return o.ApplyT(func(v ServiceGatewayConnectorHealthCheck) *ServiceGatewayConnectorHealthCheckMatcher {
 		return v.Matcher
 	}).(ServiceGatewayConnectorHealthCheckMatcherPtrOutput)
 }
 
+// The number of consecutive failed health checks that a target must fail before the gateway considers it unhealthy.
 func (o ServiceGatewayConnectorHealthCheckOutput) UnhealthyThresholdCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServiceGatewayConnectorHealthCheck) *int { return v.UnhealthyThresholdCount }).(pulumi.IntPtrOutput)
 }
@@ -16598,6 +17012,7 @@ func (o ServiceGatewayConnectorHealthCheckPtrOutput) Elem() ServiceGatewayConnec
 	}).(ServiceGatewayConnectorHealthCheckOutput)
 }
 
+// The approximate amount of time, in seconds, between health checks of an individual target.
 func (o ServiceGatewayConnectorHealthCheckPtrOutput) HealthCheckIntervalSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ServiceGatewayConnectorHealthCheck) *int {
 		if v == nil {
@@ -16607,6 +17022,7 @@ func (o ServiceGatewayConnectorHealthCheckPtrOutput) HealthCheckIntervalSeconds(
 	}).(pulumi.IntPtrOutput)
 }
 
+// The destination path for health check requests.
 func (o ServiceGatewayConnectorHealthCheckPtrOutput) HealthCheckPath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceGatewayConnectorHealthCheck) *string {
 		if v == nil {
@@ -16616,6 +17032,7 @@ func (o ServiceGatewayConnectorHealthCheckPtrOutput) HealthCheckPath() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
+// The port that the gateway uses to perform health checks on the targets.
 func (o ServiceGatewayConnectorHealthCheckPtrOutput) HealthCheckPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ServiceGatewayConnectorHealthCheck) *int {
 		if v == nil {
@@ -16625,6 +17042,11 @@ func (o ServiceGatewayConnectorHealthCheckPtrOutput) HealthCheckPort() pulumi.In
 	}).(pulumi.IntPtrOutput)
 }
 
+// The protocol that the gateway uses to perform health checks.
+//
+//	Valid values:
+//	 +  ``HTTP`` - Health checks are performed over HTTP.
+//	 +  ``HTTPS`` - Health checks are performed over HTTPS.
 func (o ServiceGatewayConnectorHealthCheckPtrOutput) HealthCheckProtocol() ServiceGatewayConnectorHealthCheckHealthCheckProtocolPtrOutput {
 	return o.ApplyT(func(v *ServiceGatewayConnectorHealthCheck) *ServiceGatewayConnectorHealthCheckHealthCheckProtocol {
 		if v == nil {
@@ -16634,6 +17056,7 @@ func (o ServiceGatewayConnectorHealthCheckPtrOutput) HealthCheckProtocol() Servi
 	}).(ServiceGatewayConnectorHealthCheckHealthCheckProtocolPtrOutput)
 }
 
+// The amount of time, in seconds, during which no response from a target means a failed health check.
 func (o ServiceGatewayConnectorHealthCheckPtrOutput) HealthCheckTimeoutSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ServiceGatewayConnectorHealthCheck) *int {
 		if v == nil {
@@ -16643,6 +17066,7 @@ func (o ServiceGatewayConnectorHealthCheckPtrOutput) HealthCheckTimeoutSeconds()
 	}).(pulumi.IntPtrOutput)
 }
 
+// The number of consecutive successful health checks that a target must pass before the gateway considers it healthy.
 func (o ServiceGatewayConnectorHealthCheckPtrOutput) HealthyThresholdCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ServiceGatewayConnectorHealthCheck) *int {
 		if v == nil {
@@ -16652,6 +17076,7 @@ func (o ServiceGatewayConnectorHealthCheckPtrOutput) HealthyThresholdCount() pul
 	}).(pulumi.IntPtrOutput)
 }
 
+// The HTTP or gRPC codes that indicate a successful health check response from a target.
 func (o ServiceGatewayConnectorHealthCheckPtrOutput) Matcher() ServiceGatewayConnectorHealthCheckMatcherPtrOutput {
 	return o.ApplyT(func(v *ServiceGatewayConnectorHealthCheck) *ServiceGatewayConnectorHealthCheckMatcher {
 		if v == nil {
@@ -16661,6 +17086,7 @@ func (o ServiceGatewayConnectorHealthCheckPtrOutput) Matcher() ServiceGatewayCon
 	}).(ServiceGatewayConnectorHealthCheckMatcherPtrOutput)
 }
 
+// The number of consecutive failed health checks that a target must fail before the gateway considers it unhealthy.
 func (o ServiceGatewayConnectorHealthCheckPtrOutput) UnhealthyThresholdCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ServiceGatewayConnectorHealthCheck) *int {
 		if v == nil {
@@ -16670,8 +17096,11 @@ func (o ServiceGatewayConnectorHealthCheckPtrOutput) UnhealthyThresholdCount() p
 	}).(pulumi.IntPtrOutput)
 }
 
+// The codes that indicate a successful health check response from a target.
 type ServiceGatewayConnectorHealthCheckMatcher struct {
+	// The gRPC codes that indicate a successful response from a target.
 	GrpcCode *string `pulumi:"grpcCode"`
+	// The HTTP codes that indicate a successful response from a target.
 	HttpCode *string `pulumi:"httpCode"`
 }
 
@@ -16686,8 +17115,11 @@ type ServiceGatewayConnectorHealthCheckMatcherInput interface {
 	ToServiceGatewayConnectorHealthCheckMatcherOutputWithContext(context.Context) ServiceGatewayConnectorHealthCheckMatcherOutput
 }
 
+// The codes that indicate a successful health check response from a target.
 type ServiceGatewayConnectorHealthCheckMatcherArgs struct {
+	// The gRPC codes that indicate a successful response from a target.
 	GrpcCode pulumi.StringPtrInput `pulumi:"grpcCode"`
+	// The HTTP codes that indicate a successful response from a target.
 	HttpCode pulumi.StringPtrInput `pulumi:"httpCode"`
 }
 
@@ -16744,6 +17176,7 @@ func (i *serviceGatewayConnectorHealthCheckMatcherPtrType) ToServiceGatewayConne
 	return pulumi.ToOutputWithContext(ctx, i).(ServiceGatewayConnectorHealthCheckMatcherPtrOutput)
 }
 
+// The codes that indicate a successful health check response from a target.
 type ServiceGatewayConnectorHealthCheckMatcherOutput struct{ *pulumi.OutputState }
 
 func (ServiceGatewayConnectorHealthCheckMatcherOutput) ElementType() reflect.Type {
@@ -16768,10 +17201,12 @@ func (o ServiceGatewayConnectorHealthCheckMatcherOutput) ToServiceGatewayConnect
 	}).(ServiceGatewayConnectorHealthCheckMatcherPtrOutput)
 }
 
+// The gRPC codes that indicate a successful response from a target.
 func (o ServiceGatewayConnectorHealthCheckMatcherOutput) GrpcCode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceGatewayConnectorHealthCheckMatcher) *string { return v.GrpcCode }).(pulumi.StringPtrOutput)
 }
 
+// The HTTP codes that indicate a successful response from a target.
 func (o ServiceGatewayConnectorHealthCheckMatcherOutput) HttpCode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceGatewayConnectorHealthCheckMatcher) *string { return v.HttpCode }).(pulumi.StringPtrOutput)
 }
@@ -16800,6 +17235,7 @@ func (o ServiceGatewayConnectorHealthCheckMatcherPtrOutput) Elem() ServiceGatewa
 	}).(ServiceGatewayConnectorHealthCheckMatcherOutput)
 }
 
+// The gRPC codes that indicate a successful response from a target.
 func (o ServiceGatewayConnectorHealthCheckMatcherPtrOutput) GrpcCode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceGatewayConnectorHealthCheckMatcher) *string {
 		if v == nil {
@@ -16809,6 +17245,7 @@ func (o ServiceGatewayConnectorHealthCheckMatcherPtrOutput) GrpcCode() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
+// The HTTP codes that indicate a successful response from a target.
 func (o ServiceGatewayConnectorHealthCheckMatcherPtrOutput) HttpCode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceGatewayConnectorHealthCheckMatcher) *string {
 		if v == nil {
@@ -17325,6 +17762,7 @@ func (o ServiceLoadBalancerArrayOutput) Index(i pulumi.IntInput) ServiceLoadBala
 //	 +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
 //	     For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	     For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+//	     For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	 +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
 //	 +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	 +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -17332,6 +17770,7 @@ type ServiceLogConfiguration struct {
 	// The log driver to use for the container.
 	//  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 	//  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+	//  For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 	//  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
 	//   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -17371,6 +17810,7 @@ type ServiceLogConfigurationInput interface {
 //	 +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
 //	     For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	     For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+//	     For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	 +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
 //	 +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	 +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -17378,6 +17818,7 @@ type ServiceLogConfigurationArgs struct {
 	// The log driver to use for the container.
 	//  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 	//  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+	//  For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 	//  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
 	//   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -17459,6 +17900,7 @@ func (i *serviceLogConfigurationPtrType) ToServiceLogConfigurationPtrOutputWithC
 //	 +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
 //	     For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	     For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+//	     For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	 +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
 //	 +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	 +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -17490,6 +17932,7 @@ func (o ServiceLogConfigurationOutput) ToServiceLogConfigurationPtrOutputWithCon
 //
 //	For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+//	For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
 //	 If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -17547,6 +17990,7 @@ func (o ServiceLogConfigurationPtrOutput) Elem() ServiceLogConfigurationOutput {
 //
 //	For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+//	For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
 //	 If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -21455,7 +21899,6 @@ func (o TaskDefinitionEfsVolumeConfigurationPtrOutput) TransitEncryptionPort() p
 //	Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
 //	You must use the following platforms for the Fargate launch type:
 //	 +  Linux platform version ``1.4.0`` or later.
-//	 +  Windows platform version ``1.0.0`` or later.
 //
 //	Consider the following when using the Fargate launch type:
 //	 +  The file is handled like a native Docker env-file.
@@ -21485,7 +21928,6 @@ type TaskDefinitionEnvironmentFileInput interface {
 //	Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
 //	You must use the following platforms for the Fargate launch type:
 //	 +  Linux platform version ``1.4.0`` or later.
-//	 +  Windows platform version ``1.0.0`` or later.
 //
 //	Consider the following when using the Fargate launch type:
 //	 +  The file is handled like a native Docker env-file.
@@ -21541,7 +21983,6 @@ func (i TaskDefinitionEnvironmentFileArray) ToTaskDefinitionEnvironmentFileArray
 //	Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
 //	You must use the following platforms for the Fargate launch type:
 //	 +  Linux platform version ``1.4.0`` or later.
-//	 +  Windows platform version ``1.0.0`` or later.
 //
 //	Consider the following when using the Fargate launch type:
 //	 +  The file is handled like a native Docker env-file.
@@ -21595,7 +22036,6 @@ func (o TaskDefinitionEnvironmentFileArrayOutput) Index(i pulumi.IntInput) TaskD
 //
 //	For tasks using the Fargate launch type, the task requires the following platforms:
 //	+  Linux platform version ``1.4.0`` or later.
-//	+  Windows platform version ``1.0.0`` or later.
 type TaskDefinitionEphemeralStorage struct {
 	// The total amount, in GiB, of ephemeral storage to set for the task. The minimum supported value is ``21`` GiB and the maximum supported value is ``200`` GiB.
 	SizeInGiB *int `pulumi:"sizeInGiB"`
@@ -21616,7 +22056,6 @@ type TaskDefinitionEphemeralStorageInput interface {
 //
 //	For tasks using the Fargate launch type, the task requires the following platforms:
 //	+  Linux platform version ``1.4.0`` or later.
-//	+  Windows platform version ``1.0.0`` or later.
 type TaskDefinitionEphemeralStorageArgs struct {
 	// The total amount, in GiB, of ephemeral storage to set for the task. The minimum supported value is ``21`` GiB and the maximum supported value is ``200`` GiB.
 	SizeInGiB pulumi.IntPtrInput `pulumi:"sizeInGiB"`
@@ -21679,7 +22118,6 @@ func (i *taskDefinitionEphemeralStoragePtrType) ToTaskDefinitionEphemeralStorage
 //
 //	For tasks using the Fargate launch type, the task requires the following platforms:
 //	+  Linux platform version ``1.4.0`` or later.
-//	+  Windows platform version ``1.0.0`` or later.
 type TaskDefinitionEphemeralStorageOutput struct{ *pulumi.OutputState }
 
 func (TaskDefinitionEphemeralStorageOutput) ElementType() reflect.Type {
@@ -23497,6 +23935,7 @@ type TaskDefinitionLogConfiguration struct {
 	// The log driver to use for the container.
 	//  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 	//  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+	//  For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 	//  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
 	//   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -23534,6 +23973,7 @@ type TaskDefinitionLogConfigurationArgs struct {
 	// The log driver to use for the container.
 	//  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 	//  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+	//  For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 	//  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
 	//   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -23637,6 +24077,7 @@ func (o TaskDefinitionLogConfigurationOutput) ToTaskDefinitionLogConfigurationPt
 //
 //	For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+//	For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
 //	 If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -23694,6 +24135,7 @@ func (o TaskDefinitionLogConfigurationPtrOutput) Elem() TaskDefinitionLogConfigu
 //
 //	For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
 //	For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+//	For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
 //	For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
 //	For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
 //	 If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -23856,10 +24298,12 @@ func (o TaskDefinitionMountPointArrayOutput) Index(i pulumi.IntInput) TaskDefini
 	}).(TaskDefinitionMountPointOutput)
 }
 
+// The GPU memory and compute limits for a container that shares a GPU by using NVIDIA Multi-Process Service (MPS). Amazon ECS assigns the container a single GPU that has enough memory available. Other containers that use MPS can share the same GPU.
 type TaskDefinitionNvidiaMpsAllocation struct {
-	// The maximum percentage of the GPU's compute capacity that the container can use.
+	// The maximum percentage of the GPU's compute capacity that the container can use. Amazon ECS sets the ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE`` environment variable in the container to this value. This value is a limit, not a reservation.
+	//  If you don't specify this parameter, Amazon ECS doesn't set ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE``, and the active thread percentage of the MPS server on the container instance applies. By default, this is 100 percent.
 	MaxComputePercent *int `pulumi:"maxComputePercent"`
-	// The amount of GPU memory, in MiB, allocated to the container.
+	// The amount of GPU memory, in MiB, to allocate to the container. Amazon ECS assigns the container a GPU that has at least the specified amount of memory available, and sets the ``CUDA_MPS_PINNED_DEVICE_MEM_LIMIT`` environment variable in the container to limit its memory to this amount. The memory must be available on a single GPU. If more than one container in a task uses ``nvidiaMps``, Amazon ECS assigns them the same GPU, which must have enough memory available for all of them.
 	Memory int `pulumi:"memory"`
 }
 
@@ -23874,10 +24318,12 @@ type TaskDefinitionNvidiaMpsAllocationInput interface {
 	ToTaskDefinitionNvidiaMpsAllocationOutputWithContext(context.Context) TaskDefinitionNvidiaMpsAllocationOutput
 }
 
+// The GPU memory and compute limits for a container that shares a GPU by using NVIDIA Multi-Process Service (MPS). Amazon ECS assigns the container a single GPU that has enough memory available. Other containers that use MPS can share the same GPU.
 type TaskDefinitionNvidiaMpsAllocationArgs struct {
-	// The maximum percentage of the GPU's compute capacity that the container can use.
+	// The maximum percentage of the GPU's compute capacity that the container can use. Amazon ECS sets the ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE`` environment variable in the container to this value. This value is a limit, not a reservation.
+	//  If you don't specify this parameter, Amazon ECS doesn't set ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE``, and the active thread percentage of the MPS server on the container instance applies. By default, this is 100 percent.
 	MaxComputePercent pulumi.IntPtrInput `pulumi:"maxComputePercent"`
-	// The amount of GPU memory, in MiB, allocated to the container.
+	// The amount of GPU memory, in MiB, to allocate to the container. Amazon ECS assigns the container a GPU that has at least the specified amount of memory available, and sets the ``CUDA_MPS_PINNED_DEVICE_MEM_LIMIT`` environment variable in the container to limit its memory to this amount. The memory must be available on a single GPU. If more than one container in a task uses ``nvidiaMps``, Amazon ECS assigns them the same GPU, which must have enough memory available for all of them.
 	Memory pulumi.IntInput `pulumi:"memory"`
 }
 
@@ -23934,6 +24380,7 @@ func (i *taskDefinitionNvidiaMpsAllocationPtrType) ToTaskDefinitionNvidiaMpsAllo
 	return pulumi.ToOutputWithContext(ctx, i).(TaskDefinitionNvidiaMpsAllocationPtrOutput)
 }
 
+// The GPU memory and compute limits for a container that shares a GPU by using NVIDIA Multi-Process Service (MPS). Amazon ECS assigns the container a single GPU that has enough memory available. Other containers that use MPS can share the same GPU.
 type TaskDefinitionNvidiaMpsAllocationOutput struct{ *pulumi.OutputState }
 
 func (TaskDefinitionNvidiaMpsAllocationOutput) ElementType() reflect.Type {
@@ -23958,12 +24405,14 @@ func (o TaskDefinitionNvidiaMpsAllocationOutput) ToTaskDefinitionNvidiaMpsAlloca
 	}).(TaskDefinitionNvidiaMpsAllocationPtrOutput)
 }
 
-// The maximum percentage of the GPU's compute capacity that the container can use.
+// The maximum percentage of the GPU's compute capacity that the container can use. Amazon ECS sets the “CUDA_MPS_ACTIVE_THREAD_PERCENTAGE“ environment variable in the container to this value. This value is a limit, not a reservation.
+//
+//	If you don't specify this parameter, Amazon ECS doesn't set ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE``, and the active thread percentage of the MPS server on the container instance applies. By default, this is 100 percent.
 func (o TaskDefinitionNvidiaMpsAllocationOutput) MaxComputePercent() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v TaskDefinitionNvidiaMpsAllocation) *int { return v.MaxComputePercent }).(pulumi.IntPtrOutput)
 }
 
-// The amount of GPU memory, in MiB, allocated to the container.
+// The amount of GPU memory, in MiB, to allocate to the container. Amazon ECS assigns the container a GPU that has at least the specified amount of memory available, and sets the “CUDA_MPS_PINNED_DEVICE_MEM_LIMIT“ environment variable in the container to limit its memory to this amount. The memory must be available on a single GPU. If more than one container in a task uses “nvidiaMps“, Amazon ECS assigns them the same GPU, which must have enough memory available for all of them.
 func (o TaskDefinitionNvidiaMpsAllocationOutput) Memory() pulumi.IntOutput {
 	return o.ApplyT(func(v TaskDefinitionNvidiaMpsAllocation) int { return v.Memory }).(pulumi.IntOutput)
 }
@@ -23992,7 +24441,9 @@ func (o TaskDefinitionNvidiaMpsAllocationPtrOutput) Elem() TaskDefinitionNvidiaM
 	}).(TaskDefinitionNvidiaMpsAllocationOutput)
 }
 
-// The maximum percentage of the GPU's compute capacity that the container can use.
+// The maximum percentage of the GPU's compute capacity that the container can use. Amazon ECS sets the “CUDA_MPS_ACTIVE_THREAD_PERCENTAGE“ environment variable in the container to this value. This value is a limit, not a reservation.
+//
+//	If you don't specify this parameter, Amazon ECS doesn't set ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE``, and the active thread percentage of the MPS server on the container instance applies. By default, this is 100 percent.
 func (o TaskDefinitionNvidiaMpsAllocationPtrOutput) MaxComputePercent() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *TaskDefinitionNvidiaMpsAllocation) *int {
 		if v == nil {
@@ -24002,7 +24453,7 @@ func (o TaskDefinitionNvidiaMpsAllocationPtrOutput) MaxComputePercent() pulumi.I
 	}).(pulumi.IntPtrOutput)
 }
 
-// The amount of GPU memory, in MiB, allocated to the container.
+// The amount of GPU memory, in MiB, to allocate to the container. Amazon ECS assigns the container a GPU that has at least the specified amount of memory available, and sets the “CUDA_MPS_PINNED_DEVICE_MEM_LIMIT“ environment variable in the container to limit its memory to this amount. The memory must be available on a single GPU. If more than one container in a task uses “nvidiaMps“, Amazon ECS assigns them the same GPU, which must have enough memory available for all of them.
 func (o TaskDefinitionNvidiaMpsAllocationPtrOutput) Memory() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *TaskDefinitionNvidiaMpsAllocation) *int {
 		if v == nil {
@@ -24743,10 +25194,13 @@ func (o TaskDefinitionRepositoryCredentialsPtrOutput) CredentialsParameter() pul
 
 // The type and amount of a resource to assign to a container. The supported resource types are GPUs, Neuron devices, and Elastic Inference accelerators. For more information, see [Working with GPUs on Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-gpu.html) or [Working with Amazon Elastic Inference on Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-inference.html) in the *Amazon Elastic Container Service Developer Guide*
 type TaskDefinitionResourceRequirement struct {
+	// The strategy that the container uses to share a GPU with other containers. Specify a sharing strategy only when the type is ``GPU``. For a GPU resource requirement, specify either ``value`` or ``sharingStrategy``, but not both. If you don't specify a sharing strategy, the container has exclusive use of each GPU that Amazon ECS assigns to it. The containers in a task that request GPUs must all use the same option.
+	//  You can use GPU sharing with tasks that run on Amazon EC2 instances or Amazon ECS Managed Instances. Task definitions that require ``EXTERNAL`` compatibility don't support GPU sharing.
 	SharingStrategy *TaskDefinitionSharingStrategy `pulumi:"sharingStrategy"`
 	// The type of resource to assign to a container.
 	Type string `pulumi:"type"`
 	// The value for the specified resource type.
+	//  You must specify this parameter unless the type is ``GPU`` and you specify ``sharingStrategy``.
 	//  When the type is ``GPU``, the value is the number of physical ``GPUs`` the Amazon ECS container agent reserves for the container. The number of GPUs that's reserved for all containers in a task can't exceed the number of available GPUs on the container instance that the task is launched on. You can also specify ``ALL`` to allocate all available GPUs on the instance to the container.
 	//  When the type is ``NeuronDevice``, the value must be ``ALL``. This allocates all available Neuron devices on the instance to the container. Only one container in a task can specify ``NeuronDevice`` resources. This resource type is only supported on Managed Instances.
 	//  When the type is ``InferenceAccelerator``, the ``value`` matches the ``deviceName`` for an [InferenceAccelerator](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_InferenceAccelerator.html) specified in a task definition.
@@ -24766,10 +25220,13 @@ type TaskDefinitionResourceRequirementInput interface {
 
 // The type and amount of a resource to assign to a container. The supported resource types are GPUs, Neuron devices, and Elastic Inference accelerators. For more information, see [Working with GPUs on Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-gpu.html) or [Working with Amazon Elastic Inference on Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-inference.html) in the *Amazon Elastic Container Service Developer Guide*
 type TaskDefinitionResourceRequirementArgs struct {
+	// The strategy that the container uses to share a GPU with other containers. Specify a sharing strategy only when the type is ``GPU``. For a GPU resource requirement, specify either ``value`` or ``sharingStrategy``, but not both. If you don't specify a sharing strategy, the container has exclusive use of each GPU that Amazon ECS assigns to it. The containers in a task that request GPUs must all use the same option.
+	//  You can use GPU sharing with tasks that run on Amazon EC2 instances or Amazon ECS Managed Instances. Task definitions that require ``EXTERNAL`` compatibility don't support GPU sharing.
 	SharingStrategy TaskDefinitionSharingStrategyPtrInput `pulumi:"sharingStrategy"`
 	// The type of resource to assign to a container.
 	Type pulumi.StringInput `pulumi:"type"`
 	// The value for the specified resource type.
+	//  You must specify this parameter unless the type is ``GPU`` and you specify ``sharingStrategy``.
 	//  When the type is ``GPU``, the value is the number of physical ``GPUs`` the Amazon ECS container agent reserves for the container. The number of GPUs that's reserved for all containers in a task can't exceed the number of available GPUs on the container instance that the task is launched on. You can also specify ``ALL`` to allocate all available GPUs on the instance to the container.
 	//  When the type is ``NeuronDevice``, the value must be ``ALL``. This allocates all available Neuron devices on the instance to the container. Only one container in a task can specify ``NeuronDevice`` resources. This resource type is only supported on Managed Instances.
 	//  When the type is ``InferenceAccelerator``, the ``value`` matches the ``deviceName`` for an [InferenceAccelerator](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_InferenceAccelerator.html) specified in a task definition.
@@ -24828,6 +25285,9 @@ func (o TaskDefinitionResourceRequirementOutput) ToTaskDefinitionResourceRequire
 	return o
 }
 
+// The strategy that the container uses to share a GPU with other containers. Specify a sharing strategy only when the type is “GPU“. For a GPU resource requirement, specify either “value“ or “sharingStrategy“, but not both. If you don't specify a sharing strategy, the container has exclusive use of each GPU that Amazon ECS assigns to it. The containers in a task that request GPUs must all use the same option.
+//
+//	You can use GPU sharing with tasks that run on Amazon EC2 instances or Amazon ECS Managed Instances. Task definitions that require ``EXTERNAL`` compatibility don't support GPU sharing.
 func (o TaskDefinitionResourceRequirementOutput) SharingStrategy() TaskDefinitionSharingStrategyPtrOutput {
 	return o.ApplyT(func(v TaskDefinitionResourceRequirement) *TaskDefinitionSharingStrategy { return v.SharingStrategy }).(TaskDefinitionSharingStrategyPtrOutput)
 }
@@ -24839,6 +25299,7 @@ func (o TaskDefinitionResourceRequirementOutput) Type() pulumi.StringOutput {
 
 // The value for the specified resource type.
 //
+//	You must specify this parameter unless the type is ``GPU`` and you specify ``sharingStrategy``.
 //	When the type is ``GPU``, the value is the number of physical ``GPUs`` the Amazon ECS container agent reserves for the container. The number of GPUs that's reserved for all containers in a task can't exceed the number of available GPUs on the container instance that the task is launched on. You can also specify ``ALL`` to allocate all available GPUs on the instance to the container.
 //	When the type is ``NeuronDevice``, the value must be ``ALL``. This allocates all available Neuron devices on the instance to the container. Only one container in a task can specify ``NeuronDevice`` resources. This resource type is only supported on Managed Instances.
 //	When the type is ``InferenceAccelerator``, the ``value`` matches the ``deviceName`` for an [InferenceAccelerator](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_InferenceAccelerator.html) specified in a task definition.
@@ -25558,7 +26019,9 @@ func (o TaskDefinitionSecretArrayOutput) Index(i pulumi.IntInput) TaskDefinition
 	}).(TaskDefinitionSecretOutput)
 }
 
+// The strategy that a container uses to share a GPU with other containers. Specify exactly one member.
 type TaskDefinitionSharingStrategy struct {
+	// Shares a GPU between containers by using NVIDIA Multi-Process Service (MPS). You specify the GPU memory to allocate to the container and, optionally, the maximum percentage of the GPU's compute capacity that the container can use.
 	NvidiaMps TaskDefinitionNvidiaMpsAllocation `pulumi:"nvidiaMps"`
 }
 
@@ -25573,7 +26036,9 @@ type TaskDefinitionSharingStrategyInput interface {
 	ToTaskDefinitionSharingStrategyOutputWithContext(context.Context) TaskDefinitionSharingStrategyOutput
 }
 
+// The strategy that a container uses to share a GPU with other containers. Specify exactly one member.
 type TaskDefinitionSharingStrategyArgs struct {
+	// Shares a GPU between containers by using NVIDIA Multi-Process Service (MPS). You specify the GPU memory to allocate to the container and, optionally, the maximum percentage of the GPU's compute capacity that the container can use.
 	NvidiaMps TaskDefinitionNvidiaMpsAllocationInput `pulumi:"nvidiaMps"`
 }
 
@@ -25630,6 +26095,7 @@ func (i *taskDefinitionSharingStrategyPtrType) ToTaskDefinitionSharingStrategyPt
 	return pulumi.ToOutputWithContext(ctx, i).(TaskDefinitionSharingStrategyPtrOutput)
 }
 
+// The strategy that a container uses to share a GPU with other containers. Specify exactly one member.
 type TaskDefinitionSharingStrategyOutput struct{ *pulumi.OutputState }
 
 func (TaskDefinitionSharingStrategyOutput) ElementType() reflect.Type {
@@ -25654,6 +26120,7 @@ func (o TaskDefinitionSharingStrategyOutput) ToTaskDefinitionSharingStrategyPtrO
 	}).(TaskDefinitionSharingStrategyPtrOutput)
 }
 
+// Shares a GPU between containers by using NVIDIA Multi-Process Service (MPS). You specify the GPU memory to allocate to the container and, optionally, the maximum percentage of the GPU's compute capacity that the container can use.
 func (o TaskDefinitionSharingStrategyOutput) NvidiaMps() TaskDefinitionNvidiaMpsAllocationOutput {
 	return o.ApplyT(func(v TaskDefinitionSharingStrategy) TaskDefinitionNvidiaMpsAllocation { return v.NvidiaMps }).(TaskDefinitionNvidiaMpsAllocationOutput)
 }
@@ -25682,6 +26149,7 @@ func (o TaskDefinitionSharingStrategyPtrOutput) Elem() TaskDefinitionSharingStra
 	}).(TaskDefinitionSharingStrategyOutput)
 }
 
+// Shares a GPU between containers by using NVIDIA Multi-Process Service (MPS). You specify the GPU memory to allocate to the container and, optionally, the maximum percentage of the GPU's compute capacity that the container can use.
 func (o TaskDefinitionSharingStrategyPtrOutput) NvidiaMps() TaskDefinitionNvidiaMpsAllocationPtrOutput {
 	return o.ApplyT(func(v *TaskDefinitionSharingStrategy) *TaskDefinitionNvidiaMpsAllocation {
 		if v == nil {
@@ -25980,6 +26448,185 @@ func (o TaskDefinitionTmpfsArrayOutput) Index(i pulumi.IntInput) TaskDefinitionT
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TaskDefinitionTmpfs {
 		return vs[0].([]TaskDefinitionTmpfs)[vs[1].(int)]
 	}).(TaskDefinitionTmpfsOutput)
+}
+
+// The trusted execution configuration for a task. This configuration controls the isolation mode and attestation policy. You set this configuration when you register a task definition.
+//
+//	Trusted execution is supported only for Amazon ECS Managed Instances.
+type TaskDefinitionTrustedExecutionConfiguration struct {
+	// The base64-encoded attestation policy envelope for the task. The policy specifies which containers are allowed to run and the runtime configuration that is cryptographically attested. This parameter is required when ``isolationMode`` is ``CONFIDENTIAL_SANDBOX``.
+	AttestationPolicy *string `pulumi:"attestationPolicy"`
+	// The isolation mode for tasks that use this task definition. The isolation mode determines how a task is isolated from other tasks on the same Amazon EC2 instance.
+	//   +  ``SHARED``: The task shares the underlying Amazon EC2 instance with other tasks. This is the default isolation mode.
+	//   +  ``ISOLATED_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System. Each task's sandbox is isolated from every other task's sandbox on the same Amazon EC2 instance, so one task can't access another task's memory or storage. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+	//   +  ``CONFIDENTIAL_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System, with cryptographic attestation. The host can't access the sandbox's memory or storage, and only the approved workload can decrypt data that you encrypt with your KMSlong key. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+	IsolationMode TaskDefinitionTrustedExecutionConfigurationIsolationMode `pulumi:"isolationMode"`
+}
+
+// TaskDefinitionTrustedExecutionConfigurationInput is an input type that accepts TaskDefinitionTrustedExecutionConfigurationArgs and TaskDefinitionTrustedExecutionConfigurationOutput values.
+// You can construct a concrete instance of `TaskDefinitionTrustedExecutionConfigurationInput` via:
+//
+//	TaskDefinitionTrustedExecutionConfigurationArgs{...}
+type TaskDefinitionTrustedExecutionConfigurationInput interface {
+	pulumi.Input
+
+	ToTaskDefinitionTrustedExecutionConfigurationOutput() TaskDefinitionTrustedExecutionConfigurationOutput
+	ToTaskDefinitionTrustedExecutionConfigurationOutputWithContext(context.Context) TaskDefinitionTrustedExecutionConfigurationOutput
+}
+
+// The trusted execution configuration for a task. This configuration controls the isolation mode and attestation policy. You set this configuration when you register a task definition.
+//
+//	Trusted execution is supported only for Amazon ECS Managed Instances.
+type TaskDefinitionTrustedExecutionConfigurationArgs struct {
+	// The base64-encoded attestation policy envelope for the task. The policy specifies which containers are allowed to run and the runtime configuration that is cryptographically attested. This parameter is required when ``isolationMode`` is ``CONFIDENTIAL_SANDBOX``.
+	AttestationPolicy pulumi.StringPtrInput `pulumi:"attestationPolicy"`
+	// The isolation mode for tasks that use this task definition. The isolation mode determines how a task is isolated from other tasks on the same Amazon EC2 instance.
+	//   +  ``SHARED``: The task shares the underlying Amazon EC2 instance with other tasks. This is the default isolation mode.
+	//   +  ``ISOLATED_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System. Each task's sandbox is isolated from every other task's sandbox on the same Amazon EC2 instance, so one task can't access another task's memory or storage. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+	//   +  ``CONFIDENTIAL_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System, with cryptographic attestation. The host can't access the sandbox's memory or storage, and only the approved workload can decrypt data that you encrypt with your KMSlong key. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+	IsolationMode TaskDefinitionTrustedExecutionConfigurationIsolationModeInput `pulumi:"isolationMode"`
+}
+
+func (TaskDefinitionTrustedExecutionConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TaskDefinitionTrustedExecutionConfiguration)(nil)).Elem()
+}
+
+func (i TaskDefinitionTrustedExecutionConfigurationArgs) ToTaskDefinitionTrustedExecutionConfigurationOutput() TaskDefinitionTrustedExecutionConfigurationOutput {
+	return i.ToTaskDefinitionTrustedExecutionConfigurationOutputWithContext(context.Background())
+}
+
+func (i TaskDefinitionTrustedExecutionConfigurationArgs) ToTaskDefinitionTrustedExecutionConfigurationOutputWithContext(ctx context.Context) TaskDefinitionTrustedExecutionConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TaskDefinitionTrustedExecutionConfigurationOutput)
+}
+
+func (i TaskDefinitionTrustedExecutionConfigurationArgs) ToTaskDefinitionTrustedExecutionConfigurationPtrOutput() TaskDefinitionTrustedExecutionConfigurationPtrOutput {
+	return i.ToTaskDefinitionTrustedExecutionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i TaskDefinitionTrustedExecutionConfigurationArgs) ToTaskDefinitionTrustedExecutionConfigurationPtrOutputWithContext(ctx context.Context) TaskDefinitionTrustedExecutionConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TaskDefinitionTrustedExecutionConfigurationOutput).ToTaskDefinitionTrustedExecutionConfigurationPtrOutputWithContext(ctx)
+}
+
+// TaskDefinitionTrustedExecutionConfigurationPtrInput is an input type that accepts TaskDefinitionTrustedExecutionConfigurationArgs, TaskDefinitionTrustedExecutionConfigurationPtr and TaskDefinitionTrustedExecutionConfigurationPtrOutput values.
+// You can construct a concrete instance of `TaskDefinitionTrustedExecutionConfigurationPtrInput` via:
+//
+//	        TaskDefinitionTrustedExecutionConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type TaskDefinitionTrustedExecutionConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToTaskDefinitionTrustedExecutionConfigurationPtrOutput() TaskDefinitionTrustedExecutionConfigurationPtrOutput
+	ToTaskDefinitionTrustedExecutionConfigurationPtrOutputWithContext(context.Context) TaskDefinitionTrustedExecutionConfigurationPtrOutput
+}
+
+type taskDefinitionTrustedExecutionConfigurationPtrType TaskDefinitionTrustedExecutionConfigurationArgs
+
+func TaskDefinitionTrustedExecutionConfigurationPtr(v *TaskDefinitionTrustedExecutionConfigurationArgs) TaskDefinitionTrustedExecutionConfigurationPtrInput {
+	return (*taskDefinitionTrustedExecutionConfigurationPtrType)(v)
+}
+
+func (*taskDefinitionTrustedExecutionConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TaskDefinitionTrustedExecutionConfiguration)(nil)).Elem()
+}
+
+func (i *taskDefinitionTrustedExecutionConfigurationPtrType) ToTaskDefinitionTrustedExecutionConfigurationPtrOutput() TaskDefinitionTrustedExecutionConfigurationPtrOutput {
+	return i.ToTaskDefinitionTrustedExecutionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *taskDefinitionTrustedExecutionConfigurationPtrType) ToTaskDefinitionTrustedExecutionConfigurationPtrOutputWithContext(ctx context.Context) TaskDefinitionTrustedExecutionConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TaskDefinitionTrustedExecutionConfigurationPtrOutput)
+}
+
+// The trusted execution configuration for a task. This configuration controls the isolation mode and attestation policy. You set this configuration when you register a task definition.
+//
+//	Trusted execution is supported only for Amazon ECS Managed Instances.
+type TaskDefinitionTrustedExecutionConfigurationOutput struct{ *pulumi.OutputState }
+
+func (TaskDefinitionTrustedExecutionConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TaskDefinitionTrustedExecutionConfiguration)(nil)).Elem()
+}
+
+func (o TaskDefinitionTrustedExecutionConfigurationOutput) ToTaskDefinitionTrustedExecutionConfigurationOutput() TaskDefinitionTrustedExecutionConfigurationOutput {
+	return o
+}
+
+func (o TaskDefinitionTrustedExecutionConfigurationOutput) ToTaskDefinitionTrustedExecutionConfigurationOutputWithContext(ctx context.Context) TaskDefinitionTrustedExecutionConfigurationOutput {
+	return o
+}
+
+func (o TaskDefinitionTrustedExecutionConfigurationOutput) ToTaskDefinitionTrustedExecutionConfigurationPtrOutput() TaskDefinitionTrustedExecutionConfigurationPtrOutput {
+	return o.ToTaskDefinitionTrustedExecutionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o TaskDefinitionTrustedExecutionConfigurationOutput) ToTaskDefinitionTrustedExecutionConfigurationPtrOutputWithContext(ctx context.Context) TaskDefinitionTrustedExecutionConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TaskDefinitionTrustedExecutionConfiguration) *TaskDefinitionTrustedExecutionConfiguration {
+		return &v
+	}).(TaskDefinitionTrustedExecutionConfigurationPtrOutput)
+}
+
+// The base64-encoded attestation policy envelope for the task. The policy specifies which containers are allowed to run and the runtime configuration that is cryptographically attested. This parameter is required when “isolationMode“ is “CONFIDENTIAL_SANDBOX“.
+func (o TaskDefinitionTrustedExecutionConfigurationOutput) AttestationPolicy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TaskDefinitionTrustedExecutionConfiguration) *string { return v.AttestationPolicy }).(pulumi.StringPtrOutput)
+}
+
+// The isolation mode for tasks that use this task definition. The isolation mode determines how a task is isolated from other tasks on the same Amazon EC2 instance.
+//   - “SHARED“: The task shares the underlying Amazon EC2 instance with other tasks. This is the default isolation mode.
+//   - “ISOLATED_SANDBOX“: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System. Each task's sandbox is isolated from every other task's sandbox on the same Amazon EC2 instance, so one task can't access another task's memory or storage. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+//   - “CONFIDENTIAL_SANDBOX“: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System, with cryptographic attestation. The host can't access the sandbox's memory or storage, and only the approved workload can decrypt data that you encrypt with your KMSlong key. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+func (o TaskDefinitionTrustedExecutionConfigurationOutput) IsolationMode() TaskDefinitionTrustedExecutionConfigurationIsolationModeOutput {
+	return o.ApplyT(func(v TaskDefinitionTrustedExecutionConfiguration) TaskDefinitionTrustedExecutionConfigurationIsolationMode {
+		return v.IsolationMode
+	}).(TaskDefinitionTrustedExecutionConfigurationIsolationModeOutput)
+}
+
+type TaskDefinitionTrustedExecutionConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (TaskDefinitionTrustedExecutionConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TaskDefinitionTrustedExecutionConfiguration)(nil)).Elem()
+}
+
+func (o TaskDefinitionTrustedExecutionConfigurationPtrOutput) ToTaskDefinitionTrustedExecutionConfigurationPtrOutput() TaskDefinitionTrustedExecutionConfigurationPtrOutput {
+	return o
+}
+
+func (o TaskDefinitionTrustedExecutionConfigurationPtrOutput) ToTaskDefinitionTrustedExecutionConfigurationPtrOutputWithContext(ctx context.Context) TaskDefinitionTrustedExecutionConfigurationPtrOutput {
+	return o
+}
+
+func (o TaskDefinitionTrustedExecutionConfigurationPtrOutput) Elem() TaskDefinitionTrustedExecutionConfigurationOutput {
+	return o.ApplyT(func(v *TaskDefinitionTrustedExecutionConfiguration) TaskDefinitionTrustedExecutionConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret TaskDefinitionTrustedExecutionConfiguration
+		return ret
+	}).(TaskDefinitionTrustedExecutionConfigurationOutput)
+}
+
+// The base64-encoded attestation policy envelope for the task. The policy specifies which containers are allowed to run and the runtime configuration that is cryptographically attested. This parameter is required when “isolationMode“ is “CONFIDENTIAL_SANDBOX“.
+func (o TaskDefinitionTrustedExecutionConfigurationPtrOutput) AttestationPolicy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TaskDefinitionTrustedExecutionConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AttestationPolicy
+	}).(pulumi.StringPtrOutput)
+}
+
+// The isolation mode for tasks that use this task definition. The isolation mode determines how a task is isolated from other tasks on the same Amazon EC2 instance.
+//   - “SHARED“: The task shares the underlying Amazon EC2 instance with other tasks. This is the default isolation mode.
+//   - “ISOLATED_SANDBOX“: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System. Each task's sandbox is isolated from every other task's sandbox on the same Amazon EC2 instance, so one task can't access another task's memory or storage. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+//   - “CONFIDENTIAL_SANDBOX“: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System, with cryptographic attestation. The host can't access the sandbox's memory or storage, and only the approved workload can decrypt data that you encrypt with your KMSlong key. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+func (o TaskDefinitionTrustedExecutionConfigurationPtrOutput) IsolationMode() TaskDefinitionTrustedExecutionConfigurationIsolationModePtrOutput {
+	return o.ApplyT(func(v *TaskDefinitionTrustedExecutionConfiguration) *TaskDefinitionTrustedExecutionConfigurationIsolationMode {
+		if v == nil {
+			return nil
+		}
+		return &v.IsolationMode
+	}).(TaskDefinitionTrustedExecutionConfigurationIsolationModePtrOutput)
 }
 
 // The “ulimit“ settings to pass to the container.
@@ -27419,6 +28066,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DaemonTaskDefinitionLinuxParametersPtrInput)(nil)).Elem(), DaemonTaskDefinitionLinuxParametersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DaemonTaskDefinitionLogConfigurationInput)(nil)).Elem(), DaemonTaskDefinitionLogConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DaemonTaskDefinitionLogConfigurationPtrInput)(nil)).Elem(), DaemonTaskDefinitionLogConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DaemonTaskDefinitionLogDriverVolumeConfigurationInput)(nil)).Elem(), DaemonTaskDefinitionLogDriverVolumeConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DaemonTaskDefinitionLogDriverVolumeConfigurationPtrInput)(nil)).Elem(), DaemonTaskDefinitionLogDriverVolumeConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DaemonTaskDefinitionMountPointInput)(nil)).Elem(), DaemonTaskDefinitionMountPointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DaemonTaskDefinitionMountPointArrayInput)(nil)).Elem(), DaemonTaskDefinitionMountPointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DaemonTaskDefinitionRepositoryCredentialsInput)(nil)).Elem(), DaemonTaskDefinitionRepositoryCredentialsArgs{})
@@ -27509,6 +28158,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceForceNewDeploymentPtrInput)(nil)).Elem(), ServiceForceNewDeploymentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceGatewayConnectorInput)(nil)).Elem(), ServiceGatewayConnectorArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceGatewayConnectorArrayInput)(nil)).Elem(), ServiceGatewayConnectorArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServiceGatewayConnectorDeregistrationDelayInput)(nil)).Elem(), ServiceGatewayConnectorDeregistrationDelayArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServiceGatewayConnectorDeregistrationDelayPtrInput)(nil)).Elem(), ServiceGatewayConnectorDeregistrationDelayArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceGatewayConnectorFiltersInput)(nil)).Elem(), ServiceGatewayConnectorFiltersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceGatewayConnectorFiltersPtrInput)(nil)).Elem(), ServiceGatewayConnectorFiltersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceGatewayConnectorHealthCheckInput)(nil)).Elem(), ServiceGatewayConnectorHealthCheckArgs{})
@@ -27617,6 +28268,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskDefinitionSystemControlArrayInput)(nil)).Elem(), TaskDefinitionSystemControlArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskDefinitionTmpfsInput)(nil)).Elem(), TaskDefinitionTmpfsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskDefinitionTmpfsArrayInput)(nil)).Elem(), TaskDefinitionTmpfsArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TaskDefinitionTrustedExecutionConfigurationInput)(nil)).Elem(), TaskDefinitionTrustedExecutionConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TaskDefinitionTrustedExecutionConfigurationPtrInput)(nil)).Elem(), TaskDefinitionTrustedExecutionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskDefinitionUlimitInput)(nil)).Elem(), TaskDefinitionUlimitArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskDefinitionUlimitArrayInput)(nil)).Elem(), TaskDefinitionUlimitArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TaskDefinitionVolumeInput)(nil)).Elem(), TaskDefinitionVolumeArgs{})
@@ -27717,6 +28370,8 @@ func init() {
 	pulumi.RegisterOutputType(DaemonTaskDefinitionLinuxParametersPtrOutput{})
 	pulumi.RegisterOutputType(DaemonTaskDefinitionLogConfigurationOutput{})
 	pulumi.RegisterOutputType(DaemonTaskDefinitionLogConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(DaemonTaskDefinitionLogDriverVolumeConfigurationOutput{})
+	pulumi.RegisterOutputType(DaemonTaskDefinitionLogDriverVolumeConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(DaemonTaskDefinitionMountPointOutput{})
 	pulumi.RegisterOutputType(DaemonTaskDefinitionMountPointArrayOutput{})
 	pulumi.RegisterOutputType(DaemonTaskDefinitionRepositoryCredentialsOutput{})
@@ -27821,6 +28476,8 @@ func init() {
 	pulumi.RegisterOutputType(ServiceForceNewDeploymentPtrOutput{})
 	pulumi.RegisterOutputType(ServiceGatewayConnectorOutput{})
 	pulumi.RegisterOutputType(ServiceGatewayConnectorArrayOutput{})
+	pulumi.RegisterOutputType(ServiceGatewayConnectorDeregistrationDelayOutput{})
+	pulumi.RegisterOutputType(ServiceGatewayConnectorDeregistrationDelayPtrOutput{})
 	pulumi.RegisterOutputType(ServiceGatewayConnectorFiltersOutput{})
 	pulumi.RegisterOutputType(ServiceGatewayConnectorFiltersPtrOutput{})
 	pulumi.RegisterOutputType(ServiceGatewayConnectorHealthCheckOutput{})
@@ -27929,6 +28586,8 @@ func init() {
 	pulumi.RegisterOutputType(TaskDefinitionSystemControlArrayOutput{})
 	pulumi.RegisterOutputType(TaskDefinitionTmpfsOutput{})
 	pulumi.RegisterOutputType(TaskDefinitionTmpfsArrayOutput{})
+	pulumi.RegisterOutputType(TaskDefinitionTrustedExecutionConfigurationOutput{})
+	pulumi.RegisterOutputType(TaskDefinitionTrustedExecutionConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(TaskDefinitionUlimitOutput{})
 	pulumi.RegisterOutputType(TaskDefinitionUlimitArrayOutput{})
 	pulumi.RegisterOutputType(TaskDefinitionVolumeOutput{})

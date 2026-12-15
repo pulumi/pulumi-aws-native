@@ -38,6 +38,10 @@ export interface GetKnowledgeBaseResult {
      */
     readonly renderingConfiguration?: outputs.wisdom.KnowledgeBaseRenderingConfiguration;
     /**
+     * The tags used to organize, track, or control access for this resource.
+     */
+    readonly tags?: outputs.Tag[];
+    /**
      * Contains details about how to ingest the documents in a data source.
      */
     readonly vectorIngestionConfiguration?: outputs.wisdom.KnowledgeBaseVectorIngestionConfiguration;

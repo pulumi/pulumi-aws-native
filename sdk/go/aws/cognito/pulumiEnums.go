@@ -1031,6 +1031,171 @@ func (in *userPoolClientRefreshTokenRotationFeaturePtr) ToUserPoolClientRefreshT
 	return pulumi.ToOutputWithContext(ctx, in).(UserPoolClientRefreshTokenRotationFeaturePtrOutput)
 }
 
+type UserPoolDcrConfigurationEnableStatus string
+
+const (
+	UserPoolDcrConfigurationEnableStatusEnabled  = UserPoolDcrConfigurationEnableStatus("Enabled")
+	UserPoolDcrConfigurationEnableStatusDisabled = UserPoolDcrConfigurationEnableStatus("Disabled")
+)
+
+func (UserPoolDcrConfigurationEnableStatus) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolDcrConfigurationEnableStatus)(nil)).Elem()
+}
+
+func (e UserPoolDcrConfigurationEnableStatus) ToUserPoolDcrConfigurationEnableStatusOutput() UserPoolDcrConfigurationEnableStatusOutput {
+	return pulumi.ToOutput(e).(UserPoolDcrConfigurationEnableStatusOutput)
+}
+
+func (e UserPoolDcrConfigurationEnableStatus) ToUserPoolDcrConfigurationEnableStatusOutputWithContext(ctx context.Context) UserPoolDcrConfigurationEnableStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(UserPoolDcrConfigurationEnableStatusOutput)
+}
+
+func (e UserPoolDcrConfigurationEnableStatus) ToUserPoolDcrConfigurationEnableStatusPtrOutput() UserPoolDcrConfigurationEnableStatusPtrOutput {
+	return e.ToUserPoolDcrConfigurationEnableStatusPtrOutputWithContext(context.Background())
+}
+
+func (e UserPoolDcrConfigurationEnableStatus) ToUserPoolDcrConfigurationEnableStatusPtrOutputWithContext(ctx context.Context) UserPoolDcrConfigurationEnableStatusPtrOutput {
+	return UserPoolDcrConfigurationEnableStatus(e).ToUserPoolDcrConfigurationEnableStatusOutputWithContext(ctx).ToUserPoolDcrConfigurationEnableStatusPtrOutputWithContext(ctx)
+}
+
+func (e UserPoolDcrConfigurationEnableStatus) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e UserPoolDcrConfigurationEnableStatus) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e UserPoolDcrConfigurationEnableStatus) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e UserPoolDcrConfigurationEnableStatus) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type UserPoolDcrConfigurationEnableStatusOutput struct{ *pulumi.OutputState }
+
+func (UserPoolDcrConfigurationEnableStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolDcrConfigurationEnableStatus)(nil)).Elem()
+}
+
+func (o UserPoolDcrConfigurationEnableStatusOutput) ToUserPoolDcrConfigurationEnableStatusOutput() UserPoolDcrConfigurationEnableStatusOutput {
+	return o
+}
+
+func (o UserPoolDcrConfigurationEnableStatusOutput) ToUserPoolDcrConfigurationEnableStatusOutputWithContext(ctx context.Context) UserPoolDcrConfigurationEnableStatusOutput {
+	return o
+}
+
+func (o UserPoolDcrConfigurationEnableStatusOutput) ToUserPoolDcrConfigurationEnableStatusPtrOutput() UserPoolDcrConfigurationEnableStatusPtrOutput {
+	return o.ToUserPoolDcrConfigurationEnableStatusPtrOutputWithContext(context.Background())
+}
+
+func (o UserPoolDcrConfigurationEnableStatusOutput) ToUserPoolDcrConfigurationEnableStatusPtrOutputWithContext(ctx context.Context) UserPoolDcrConfigurationEnableStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UserPoolDcrConfigurationEnableStatus) *UserPoolDcrConfigurationEnableStatus {
+		return &v
+	}).(UserPoolDcrConfigurationEnableStatusPtrOutput)
+}
+
+func (o UserPoolDcrConfigurationEnableStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o UserPoolDcrConfigurationEnableStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e UserPoolDcrConfigurationEnableStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o UserPoolDcrConfigurationEnableStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o UserPoolDcrConfigurationEnableStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e UserPoolDcrConfigurationEnableStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type UserPoolDcrConfigurationEnableStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (UserPoolDcrConfigurationEnableStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserPoolDcrConfigurationEnableStatus)(nil)).Elem()
+}
+
+func (o UserPoolDcrConfigurationEnableStatusPtrOutput) ToUserPoolDcrConfigurationEnableStatusPtrOutput() UserPoolDcrConfigurationEnableStatusPtrOutput {
+	return o
+}
+
+func (o UserPoolDcrConfigurationEnableStatusPtrOutput) ToUserPoolDcrConfigurationEnableStatusPtrOutputWithContext(ctx context.Context) UserPoolDcrConfigurationEnableStatusPtrOutput {
+	return o
+}
+
+func (o UserPoolDcrConfigurationEnableStatusPtrOutput) Elem() UserPoolDcrConfigurationEnableStatusOutput {
+	return o.ApplyT(func(v *UserPoolDcrConfigurationEnableStatus) UserPoolDcrConfigurationEnableStatus {
+		if v != nil {
+			return *v
+		}
+		var ret UserPoolDcrConfigurationEnableStatus
+		return ret
+	}).(UserPoolDcrConfigurationEnableStatusOutput)
+}
+
+func (o UserPoolDcrConfigurationEnableStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o UserPoolDcrConfigurationEnableStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *UserPoolDcrConfigurationEnableStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// UserPoolDcrConfigurationEnableStatusInput is an input type that accepts values of the UserPoolDcrConfigurationEnableStatus enum
+// A concrete instance of `UserPoolDcrConfigurationEnableStatusInput` can be one of the following:
+//
+//	UserPoolDcrConfigurationEnableStatusEnabled
+//	UserPoolDcrConfigurationEnableStatusDisabled
+type UserPoolDcrConfigurationEnableStatusInput interface {
+	pulumi.Input
+
+	ToUserPoolDcrConfigurationEnableStatusOutput() UserPoolDcrConfigurationEnableStatusOutput
+	ToUserPoolDcrConfigurationEnableStatusOutputWithContext(context.Context) UserPoolDcrConfigurationEnableStatusOutput
+}
+
+var userPoolDcrConfigurationEnableStatusPtrType = reflect.TypeOf((**UserPoolDcrConfigurationEnableStatus)(nil)).Elem()
+
+type UserPoolDcrConfigurationEnableStatusPtrInput interface {
+	pulumi.Input
+
+	ToUserPoolDcrConfigurationEnableStatusPtrOutput() UserPoolDcrConfigurationEnableStatusPtrOutput
+	ToUserPoolDcrConfigurationEnableStatusPtrOutputWithContext(context.Context) UserPoolDcrConfigurationEnableStatusPtrOutput
+}
+
+type userPoolDcrConfigurationEnableStatusPtr string
+
+func UserPoolDcrConfigurationEnableStatusPtr(v string) UserPoolDcrConfigurationEnableStatusPtrInput {
+	return (*userPoolDcrConfigurationEnableStatusPtr)(&v)
+}
+
+func (*userPoolDcrConfigurationEnableStatusPtr) ElementType() reflect.Type {
+	return userPoolDcrConfigurationEnableStatusPtrType
+}
+
+func (in *userPoolDcrConfigurationEnableStatusPtr) ToUserPoolDcrConfigurationEnableStatusPtrOutput() UserPoolDcrConfigurationEnableStatusPtrOutput {
+	return pulumi.ToOutput(in).(UserPoolDcrConfigurationEnableStatusPtrOutput)
+}
+
+func (in *userPoolDcrConfigurationEnableStatusPtr) ToUserPoolDcrConfigurationEnableStatusPtrOutputWithContext(ctx context.Context) UserPoolDcrConfigurationEnableStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(UserPoolDcrConfigurationEnableStatusPtrOutput)
+}
+
 type UserPoolEncryptionKeyType string
 
 const (
@@ -1359,6 +1524,172 @@ func (in *userPoolIssuerConfigurationTypePtr) ToUserPoolIssuerConfigurationTypeP
 
 func (in *userPoolIssuerConfigurationTypePtr) ToUserPoolIssuerConfigurationTypePtrOutputWithContext(ctx context.Context) UserPoolIssuerConfigurationTypePtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(UserPoolIssuerConfigurationTypePtrOutput)
+}
+
+// Whether server-side user session tracking is enabled for the user pool. Requires the ESSENTIALS or PLUS feature plan.
+type UserPoolSessionConfigurationAttachmentUserSessionTracking string
+
+const (
+	UserPoolSessionConfigurationAttachmentUserSessionTrackingEnabled  = UserPoolSessionConfigurationAttachmentUserSessionTracking("ENABLED")
+	UserPoolSessionConfigurationAttachmentUserSessionTrackingDisabled = UserPoolSessionConfigurationAttachmentUserSessionTracking("DISABLED")
+)
+
+func (UserPoolSessionConfigurationAttachmentUserSessionTracking) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolSessionConfigurationAttachmentUserSessionTracking)(nil)).Elem()
+}
+
+func (e UserPoolSessionConfigurationAttachmentUserSessionTracking) ToUserPoolSessionConfigurationAttachmentUserSessionTrackingOutput() UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput {
+	return pulumi.ToOutput(e).(UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput)
+}
+
+func (e UserPoolSessionConfigurationAttachmentUserSessionTracking) ToUserPoolSessionConfigurationAttachmentUserSessionTrackingOutputWithContext(ctx context.Context) UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput)
+}
+
+func (e UserPoolSessionConfigurationAttachmentUserSessionTracking) ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput() UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput {
+	return e.ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutputWithContext(context.Background())
+}
+
+func (e UserPoolSessionConfigurationAttachmentUserSessionTracking) ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutputWithContext(ctx context.Context) UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput {
+	return UserPoolSessionConfigurationAttachmentUserSessionTracking(e).ToUserPoolSessionConfigurationAttachmentUserSessionTrackingOutputWithContext(ctx).ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutputWithContext(ctx)
+}
+
+func (e UserPoolSessionConfigurationAttachmentUserSessionTracking) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e UserPoolSessionConfigurationAttachmentUserSessionTracking) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e UserPoolSessionConfigurationAttachmentUserSessionTracking) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e UserPoolSessionConfigurationAttachmentUserSessionTracking) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput struct{ *pulumi.OutputState }
+
+func (UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*UserPoolSessionConfigurationAttachmentUserSessionTracking)(nil)).Elem()
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput) ToUserPoolSessionConfigurationAttachmentUserSessionTrackingOutput() UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput {
+	return o
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput) ToUserPoolSessionConfigurationAttachmentUserSessionTrackingOutputWithContext(ctx context.Context) UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput {
+	return o
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput) ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput() UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput {
+	return o.ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutputWithContext(context.Background())
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput) ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutputWithContext(ctx context.Context) UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v UserPoolSessionConfigurationAttachmentUserSessionTracking) *UserPoolSessionConfigurationAttachmentUserSessionTracking {
+		return &v
+	}).(UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput)
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e UserPoolSessionConfigurationAttachmentUserSessionTracking) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e UserPoolSessionConfigurationAttachmentUserSessionTracking) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput struct{ *pulumi.OutputState }
+
+func (UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**UserPoolSessionConfigurationAttachmentUserSessionTracking)(nil)).Elem()
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput) ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput() UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput {
+	return o
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput) ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutputWithContext(ctx context.Context) UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput {
+	return o
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput) Elem() UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput {
+	return o.ApplyT(func(v *UserPoolSessionConfigurationAttachmentUserSessionTracking) UserPoolSessionConfigurationAttachmentUserSessionTracking {
+		if v != nil {
+			return *v
+		}
+		var ret UserPoolSessionConfigurationAttachmentUserSessionTracking
+		return ret
+	}).(UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput)
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *UserPoolSessionConfigurationAttachmentUserSessionTracking) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// UserPoolSessionConfigurationAttachmentUserSessionTrackingInput is an input type that accepts values of the UserPoolSessionConfigurationAttachmentUserSessionTracking enum
+// A concrete instance of `UserPoolSessionConfigurationAttachmentUserSessionTrackingInput` can be one of the following:
+//
+//	UserPoolSessionConfigurationAttachmentUserSessionTrackingEnabled
+//	UserPoolSessionConfigurationAttachmentUserSessionTrackingDisabled
+type UserPoolSessionConfigurationAttachmentUserSessionTrackingInput interface {
+	pulumi.Input
+
+	ToUserPoolSessionConfigurationAttachmentUserSessionTrackingOutput() UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput
+	ToUserPoolSessionConfigurationAttachmentUserSessionTrackingOutputWithContext(context.Context) UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput
+}
+
+var userPoolSessionConfigurationAttachmentUserSessionTrackingPtrType = reflect.TypeOf((**UserPoolSessionConfigurationAttachmentUserSessionTracking)(nil)).Elem()
+
+type UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrInput interface {
+	pulumi.Input
+
+	ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput() UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput
+	ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutputWithContext(context.Context) UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput
+}
+
+type userPoolSessionConfigurationAttachmentUserSessionTrackingPtr string
+
+func UserPoolSessionConfigurationAttachmentUserSessionTrackingPtr(v string) UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrInput {
+	return (*userPoolSessionConfigurationAttachmentUserSessionTrackingPtr)(&v)
+}
+
+func (*userPoolSessionConfigurationAttachmentUserSessionTrackingPtr) ElementType() reflect.Type {
+	return userPoolSessionConfigurationAttachmentUserSessionTrackingPtrType
+}
+
+func (in *userPoolSessionConfigurationAttachmentUserSessionTrackingPtr) ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput() UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput {
+	return pulumi.ToOutput(in).(UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput)
+}
+
+func (in *userPoolSessionConfigurationAttachmentUserSessionTrackingPtr) ToUserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutputWithContext(ctx context.Context) UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput)
 }
 
 // The user pool [feature plan](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html) , or tier. This parameter determines the eligibility of the user pool for features like managed login, access-token customization, and threat protection. Defaults to `ESSENTIALS` .
@@ -1707,10 +2038,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TermsSourceTypePtrInput)(nil)).Elem(), TermsSourceType("LINK"))
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolClientRefreshTokenRotationFeatureInput)(nil)).Elem(), UserPoolClientRefreshTokenRotationFeature("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolClientRefreshTokenRotationFeaturePtrInput)(nil)).Elem(), UserPoolClientRefreshTokenRotationFeature("ENABLED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolDcrConfigurationEnableStatusInput)(nil)).Elem(), UserPoolDcrConfigurationEnableStatus("Enabled"))
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolDcrConfigurationEnableStatusPtrInput)(nil)).Elem(), UserPoolDcrConfigurationEnableStatus("Enabled"))
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolEncryptionKeyTypeInput)(nil)).Elem(), UserPoolEncryptionKeyType("AWS_OWNED_KEY"))
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolEncryptionKeyTypePtrInput)(nil)).Elem(), UserPoolEncryptionKeyType("AWS_OWNED_KEY"))
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolIssuerConfigurationTypeInput)(nil)).Elem(), UserPoolIssuerConfigurationType("ORIGINAL"))
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolIssuerConfigurationTypePtrInput)(nil)).Elem(), UserPoolIssuerConfigurationType("ORIGINAL"))
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolSessionConfigurationAttachmentUserSessionTrackingInput)(nil)).Elem(), UserPoolSessionConfigurationAttachmentUserSessionTracking("ENABLED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrInput)(nil)).Elem(), UserPoolSessionConfigurationAttachmentUserSessionTracking("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolTierInput)(nil)).Elem(), UserPoolTier("LITE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolTierPtrInput)(nil)).Elem(), UserPoolTier("LITE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPoolWebAuthnFactorConfigurationInput)(nil)).Elem(), UserPoolWebAuthnFactorConfiguration("SINGLE_FACTOR"))
@@ -1727,10 +2062,14 @@ func init() {
 	pulumi.RegisterOutputType(TermsSourceTypePtrOutput{})
 	pulumi.RegisterOutputType(UserPoolClientRefreshTokenRotationFeatureOutput{})
 	pulumi.RegisterOutputType(UserPoolClientRefreshTokenRotationFeaturePtrOutput{})
+	pulumi.RegisterOutputType(UserPoolDcrConfigurationEnableStatusOutput{})
+	pulumi.RegisterOutputType(UserPoolDcrConfigurationEnableStatusPtrOutput{})
 	pulumi.RegisterOutputType(UserPoolEncryptionKeyTypeOutput{})
 	pulumi.RegisterOutputType(UserPoolEncryptionKeyTypePtrOutput{})
 	pulumi.RegisterOutputType(UserPoolIssuerConfigurationTypeOutput{})
 	pulumi.RegisterOutputType(UserPoolIssuerConfigurationTypePtrOutput{})
+	pulumi.RegisterOutputType(UserPoolSessionConfigurationAttachmentUserSessionTrackingOutput{})
+	pulumi.RegisterOutputType(UserPoolSessionConfigurationAttachmentUserSessionTrackingPtrOutput{})
 	pulumi.RegisterOutputType(UserPoolTierOutput{})
 	pulumi.RegisterOutputType(UserPoolTierPtrOutput{})
 	pulumi.RegisterOutputType(UserPoolWebAuthnFactorConfigurationOutput{})

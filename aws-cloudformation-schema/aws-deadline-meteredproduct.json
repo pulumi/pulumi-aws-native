@@ -45,7 +45,7 @@
       "permissions" : [ "deadline:PutMeteredProduct", "deadline:ListMeteredProducts" ]
     },
     "read" : {
-      "permissions" : [ "deadline:GetMeteredProduct", "deadline:ListMeteredProducts" ]
+      "permissions" : [ "deadline:ListMeteredProducts" ]
     },
     "delete" : {
       "permissions" : [ "deadline:DeleteMeteredProduct", "deadline:ListMeteredProducts" ]

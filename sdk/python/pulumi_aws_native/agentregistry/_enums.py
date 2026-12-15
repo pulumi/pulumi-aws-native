@@ -7,6 +7,7 @@ import pulumi
 from enum import Enum
 
 __all__ = [
+    'PublisherVerificationStatus',
     'RegistryAuthorizerType',
     'RegistryAuthorizingClaimMatchValueTypeClaimMatchOperator',
     'RegistryAutoApprovalRule',
@@ -15,11 +16,25 @@ __all__ = [
     'RegistryCustomClaimValidationTypeInboundTokenClaimValueType',
     'RegistryRecordCredentialProviderConfigurationCredentialProviderType',
     'RegistryRecordOAuthCredentialProviderGrantType',
+    'RegistryRecordQuarantineStatus',
     'RegistryRecordRecordType',
+    'RegistryRecordSkillSourceCredentialProviderConfigurationCredentialProviderType',
     'RegistryRecordStatus',
     'RegistryRecordTypeSchemaOverrideRecordType',
     'RegistryStatus',
 ]
+
+
+@pulumi.type_token("aws-native:agentregistry:PublisherVerificationStatus")
+class PublisherVerificationStatus(_builtins.str, Enum):
+    """
+    The verification status of the Publisher.
+    """
+    ACTION_REQUIRED = "ACTION_REQUIRED"
+    ACTIVE = "ACTIVE"
+    FAILED = "FAILED"
+    SUSPENDED = "SUSPENDED"
+    DELETING = "DELETING"
 
 
 @pulumi.type_token("aws-native:agentregistry:RegistryAuthorizerType")
@@ -49,9 +64,10 @@ class RegistryAutoApprovalRule(_builtins.str, Enum):
 @pulumi.type_token("aws-native:agentregistry:RegistryAutoDetectionScope")
 class RegistryAutoDetectionScope(_builtins.str, Enum):
     """
-    The source from which resources are detected. ORGANIZATION sources resources from all member accounts of an AWS Organization.
+    The source from which resources are detected. ORGANIZATION sources resources from the management account and all member accounts of an AWS Organization. ACCOUNT sources resources from only the AWS account that owns the registry, and doesn't require an organization. An account can have one ACCOUNT-scoped registry per Region, including one with auto-detection disabled, so replacing it requires deleting the existing registry first. The scope can't be changed after it is set.
     """
     ORGANIZATION = "ORGANIZATION"
+    ACCOUNT = "ACCOUNT"
 
 
 @pulumi.type_token("aws-native:agentregistry:RegistryAutoDetectionStatus")
@@ -80,6 +96,16 @@ class RegistryRecordOAuthCredentialProviderGrantType(_builtins.str, Enum):
     CLIENT_CREDENTIALS = "CLIENT_CREDENTIALS"
 
 
+@pulumi.type_token("aws-native:agentregistry:RegistryRecordQuarantineStatus")
+class RegistryRecordQuarantineStatus(_builtins.str, Enum):
+    """
+    The quarantine status of the workload that the record describes.
+    """
+    QUARANTINING = "QUARANTINING"
+    QUARANTINED = "QUARANTINED"
+    UNQUARANTINING = "UNQUARANTINING"
+
+
 @pulumi.type_token("aws-native:agentregistry:RegistryRecordRecordType")
 class RegistryRecordRecordType(_builtins.str, Enum):
     """
@@ -92,10 +118,18 @@ class RegistryRecordRecordType(_builtins.str, Enum):
     GATEWAY = "GATEWAY"
 
 
+@pulumi.type_token("aws-native:agentregistry:RegistryRecordSkillSourceCredentialProviderConfigurationCredentialProviderType")
+class RegistryRecordSkillSourceCredentialProviderConfigurationCredentialProviderType(_builtins.str, Enum):
+    """
+    The type of the credential provider.
+    """
+    IAM = "IAM"
+
+
 @pulumi.type_token("aws-native:agentregistry:RegistryRecordStatus")
 class RegistryRecordStatus(_builtins.str, Enum):
     """
-    The lifecycle status of the registry record.
+    The lifecycle status of the registry record. CREATE_PENDING_AUTH and UPDATE_PENDING_AUTH mean that the record waits for a user to authorize access to a GitHub source. CloudFormation doesn't support GitHub sources, so a create or update that reaches one of these states fails.
     """
     DRAFT = "DRAFT"
     PENDING_APPROVAL = "PENDING_APPROVAL"
@@ -106,6 +140,8 @@ class RegistryRecordStatus(_builtins.str, Enum):
     UPDATING = "UPDATING"
     CREATE_FAILED = "CREATE_FAILED"
     UPDATE_FAILED = "UPDATE_FAILED"
+    CREATE_PENDING_AUTH = "CREATE_PENDING_AUTH"
+    UPDATE_PENDING_AUTH = "UPDATE_PENDING_AUTH"
 
 
 @pulumi.type_token("aws-native:agentregistry:RegistryRecordTypeSchemaOverrideRecordType")

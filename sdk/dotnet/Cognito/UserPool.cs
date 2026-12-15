@@ -21,6 +21,9 @@ namespace Pulumi.AwsNative.Cognito
         [Output("accountRecoverySetting")]
         public Output<Outputs.UserPoolAccountRecoverySetting?> AccountRecoverySetting { get; private set; } = null!;
 
+        [Output("acrConfiguration")]
+        public Output<Outputs.UserPoolAcrConfiguration?> AcrConfiguration { get; private set; } = null!;
+
         /// <summary>
         /// The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire.
         /// </summary>
@@ -44,6 +47,9 @@ namespace Pulumi.AwsNative.Cognito
         /// </summary>
         [Output("autoVerifiedAttributes")]
         public Output<ImmutableArray<string>> AutoVerifiedAttributes { get; private set; } = null!;
+
+        [Output("dcrConfiguration")]
+        public Output<Outputs.UserPoolDcrConfiguration?> DcrConfiguration { get; private set; } = null!;
 
         /// <summary>
         /// When active, `DeletionProtection` prevents accidental deletion of your user
@@ -297,6 +303,9 @@ namespace Pulumi.AwsNative.Cognito
         [Input("accountRecoverySetting")]
         public Input<Inputs.UserPoolAccountRecoverySettingArgs>? AccountRecoverySetting { get; set; }
 
+        [Input("acrConfiguration")]
+        public Input<Inputs.UserPoolAcrConfigurationArgs>? AcrConfiguration { get; set; }
+
         /// <summary>
         /// The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire.
         /// </summary>
@@ -326,6 +335,9 @@ namespace Pulumi.AwsNative.Cognito
             get => _autoVerifiedAttributes ?? (_autoVerifiedAttributes = new InputList<string>());
             set => _autoVerifiedAttributes = value;
         }
+
+        [Input("dcrConfiguration")]
+        public Input<Inputs.UserPoolDcrConfigurationArgs>? DcrConfiguration { get; set; }
 
         /// <summary>
         /// When active, `DeletionProtection` prevents accidental deletion of your user

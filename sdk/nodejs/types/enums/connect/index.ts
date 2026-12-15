@@ -86,6 +86,62 @@ export const DataTableValueLockLevel = {
  */
 export type DataTableValueLockLevel = (typeof DataTableValueLockLevel)[keyof typeof DataTableValueLockLevel];
 
+export const EvaluationFormAiMetricsField = {
+    AiSessionIsHandedOff: "AI_SESSION_IS_HANDED_OFF",
+    AiSessionSelfServiceDuration: "AI_SESSION_SELF_SERVICE_DURATION",
+    AiSessionGoalSuccessRate: "AI_SESSION_GOAL_SUCCESS_RATE",
+    AiSessionCompletenessScore: "AI_SESSION_COMPLETENESS_SCORE",
+    AiSessionFaithfulnessScore: "AI_SESSION_FAITHFULNESS_SCORE",
+    AiAgentMaxPromptLatency: "AI_AGENT_MAX_PROMPT_LATENCY",
+    AiToolMaxLatency: "AI_TOOL_MAX_LATENCY",
+    AiToolSelectionAccuracy: "AI_TOOL_SELECTION_ACCURACY",
+    AiToolParameterAccuracy: "AI_TOOL_PARAMETER_ACCURACY",
+    AiToolUtilizationAccuracy: "AI_TOOL_UTILIZATION_ACCURACY",
+} as const;
+
+/**
+ * The AI metrics field used by an AI_METRICS enablement source.
+ */
+export type EvaluationFormAiMetricsField = (typeof EvaluationFormAiMetricsField)[keyof typeof EvaluationFormAiMetricsField];
+
+export const EvaluationFormContactField = {
+    Categories: "CATEGORIES",
+    AgentArn: "AGENT_ARN",
+    QueueArn: "QUEUE_ARN",
+    RoutingProfileArn: "ROUTING_PROFILE_ARN",
+    Channel: "CHANNEL",
+    InitiationMethod: "INITIATION_METHOD",
+    IsQueued: "IS_QUEUED",
+    OverallCustomerSentimentScore: "OVERALL_CUSTOMER_SENTIMENT_SCORE",
+    OverallAgentSentimentScore: "OVERALL_AGENT_SENTIMENT_SCORE",
+    CustomerSentimentScoreWithoutAgent: "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT",
+    CustomerSentimentScoreWithAgent: "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT",
+    NonTalkTime: "NON_TALK_TIME",
+    NonTalkTimePercentage: "NON_TALK_TIME_PERCENTAGE",
+    NumberOfInterruptions: "NUMBER_OF_INTERRUPTIONS",
+    ContactDuration: "CONTACT_DURATION",
+    AgentInteractionDuration: "AGENT_INTERACTION_DURATION",
+    CustomerHoldTime: "CUSTOMER_HOLD_TIME",
+    LongestHoldDuration: "LONGEST_HOLD_DURATION",
+    NumberOfHolds: "NUMBER_OF_HOLDS",
+    AgentInteractionAndHoldDuration: "AGENT_INTERACTION_AND_HOLD_DURATION",
+    RecordingMediaStreamTypes: "RECORDING_MEDIA_STREAM_TYPES",
+} as const;
+
+/**
+ * The contact field used by a CONTACT enablement source.
+ */
+export type EvaluationFormContactField = (typeof EvaluationFormContactField)[keyof typeof EvaluationFormContactField];
+
+export const EvaluationFormEvaluationMetadataField = {
+    EvaluationType: "EVALUATION_TYPE",
+} as const;
+
+/**
+ * The evaluation metadata field used by an EVALUATION_METADATA enablement source.
+ */
+export type EvaluationFormEvaluationMetadataField = (typeof EvaluationFormEvaluationMetadataField)[keyof typeof EvaluationFormEvaluationMetadataField];
+
 export const EvaluationFormEvaluationReviewNotificationRecipientType = {
     UserId: "USER_ID",
 } as const;
@@ -130,6 +186,12 @@ export const EvaluationFormItemEnablementExpressionComparator = {
     NotIn: "NOT_IN",
     AllIn: "ALL_IN",
     Exact: "EXACT",
+    GreaterThan: "GREATER_THAN",
+    LessThan: "LESS_THAN",
+    GreaterThanOrEqualTo: "GREATER_THAN_OR_EQUAL_TO",
+    LessThanOrEqualTo: "LESS_THAN_OR_EQUAL_TO",
+    EqualTo: "EQUAL_TO",
+    NotEqualTo: "NOT_EQUAL_TO",
 } as const;
 
 /**
@@ -139,6 +201,9 @@ export type EvaluationFormItemEnablementExpressionComparator = (typeof Evaluatio
 
 export const EvaluationFormItemEnablementSourceType = {
     QuestionRefId: "QUESTION_REF_ID",
+    Contact: "CONTACT",
+    EvaluationMetadata: "EVALUATION_METADATA",
+    AiMetrics: "AI_METRICS",
 } as const;
 
 /**
@@ -148,6 +213,9 @@ export type EvaluationFormItemEnablementSourceType = (typeof EvaluationFormItemE
 
 export const EvaluationFormItemEnablementSourceValueType = {
     OptionRefId: "OPTION_REF_ID",
+    StringValue: "STRING_VALUE",
+    NumericValue: "NUMERIC_VALUE",
+    BooleanValue: "BOOLEAN_VALUE",
 } as const;
 
 /**
@@ -166,6 +234,102 @@ export const EvaluationFormLanguageConfigurationFormLanguage = {
     KoKr: "ko-KR",
     ZhCn: "zh-CN",
     MsMy: "ms-MY",
+    AfZa: "af-ZA",
+    SqAl: "sq-AL",
+    AmEt: "am-ET",
+    ArAe: "ar-AE",
+    ArSa: "ar-SA",
+    HyAm: "hy-AM",
+    EuEs: "eu-ES",
+    BeBy: "be-BY",
+    BsBa: "bs-BA",
+    BgBg: "bg-BG",
+    CaEs: "ca-ES",
+    CkbIr: "ckb-IR",
+    CkbIq: "ckb-IQ",
+    ZhTw: "zh-TW",
+    HrHr: "hr-HR",
+    CsCz: "cs-CZ",
+    DaDk: "da-DK",
+    NlBe: "nl-BE",
+    NlNl: "nl-NL",
+    EnAu: "en-AU",
+    EnIn: "en-IN",
+    EnIe: "en-IE",
+    EnNz: "en-NZ",
+    EnAb: "en-AB",
+    EnSg: "en-SG",
+    EnZa: "en-ZA",
+    EnGb: "en-GB",
+    EnWl: "en-WL",
+    FaIr: "fa-IR",
+    FaAf: "fa-AF",
+    FiFi: "fi-FI",
+    FrBe: "fr-BE",
+    FrCa: "fr-CA",
+    GaIe: "ga-IE",
+    GlEs: "gl-ES",
+    KaGe: "ka-GE",
+    DeAt: "de-AT",
+    DeCh: "de-CH",
+    ElGr: "el-GR",
+    GuIn: "gu-IN",
+    HtHt: "ht-HT",
+    HeIl: "he-IL",
+    HiIn: "hi-IN",
+    HuHu: "hu-HU",
+    IsIs: "is-IS",
+    IdId: "id-ID",
+    JvId: "jv-ID",
+    KmKh: "km-KH",
+    KnIn: "kn-IN",
+    KkKz: "kk-KZ",
+    LoLa: "lo-LA",
+    LvLv: "lv-LV",
+    LtLt: "lt-LT",
+    MkMk: "mk-MK",
+    MlIn: "ml-IN",
+    MrIn: "mr-IN",
+    NeNp: "ne-NP",
+    NoNo: "no-NO",
+    OrIn: "or-IN",
+    PsAf: "ps-AF",
+    PlPl: "pl-PL",
+    PtPt: "pt-PT",
+    PaIn: "pa-IN",
+    RoRo: "ro-RO",
+    RuRu: "ru-RU",
+    SrRs: "sr-RS",
+    SiLk: "si-LK",
+    SkSk: "sk-SK",
+    SlSi: "sl-SI",
+    EsMx: "es-MX",
+    EsUs: "es-US",
+    SuId: "su-ID",
+    SwBi: "sw-BI",
+    SwKe: "sw-KE",
+    SwRw: "sw-RW",
+    SwTz: "sw-TZ",
+    SwUg: "sw-UG",
+    SvSe: "sv-SE",
+    TlPh: "tl-PH",
+    TaIn: "ta-IN",
+    TeIn: "te-IN",
+    ThTh: "th-TH",
+    TrTr: "tr-TR",
+    UkUa: "uk-UA",
+    UzUz: "uz-UZ",
+    ViVn: "vi-VN",
+    ZuZa: "zu-ZA",
+    MyMm: "my-MM",
+    SoSo: "so-SO",
+    YueHk: "yue-HK",
+    EtEe: "et-EE",
+    Hmn: "hmn",
+    LgUg: "lg-UG",
+    CyGb: "cy-GB",
+    XhZa: "xh-ZA",
+    BnBd: "bn-BD",
 } as const;
 
 /**
@@ -216,6 +380,15 @@ export const EvaluationFormNumericQuestionPropertyValueAutomationLabel = {
     AgentInteractionAndHoldDuration: "AGENT_INTERACTION_AND_HOLD_DURATION",
     CustomerSentimentScoreWithoutAgent: "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT",
     CustomerSentimentScoreWithAgent: "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT",
+    AiSessionSelfServiceDuration: "AI_SESSION_SELF_SERVICE_DURATION",
+    AiSessionGoalSuccessRate: "AI_SESSION_GOAL_SUCCESS_RATE",
+    AiSessionCompletenessScore: "AI_SESSION_COMPLETENESS_SCORE",
+    AiSessionFaithfulnessScore: "AI_SESSION_FAITHFULNESS_SCORE",
+    AiAgentMaxPromptLatency: "AI_AGENT_MAX_PROMPT_LATENCY",
+    AiToolMaxLatency: "AI_TOOL_MAX_LATENCY",
+    AiToolSelectionAccuracy: "AI_TOOL_SELECTION_ACCURACY",
+    AiToolParameterAccuracy: "AI_TOOL_PARAMETER_ACCURACY",
+    AiToolUtilizationAccuracy: "AI_TOOL_UTILIZATION_ACCURACY",
 } as const;
 
 /**
@@ -644,6 +817,42 @@ export const RuleAssignSlaActionSlaAssignmentType = {
 
 export type RuleAssignSlaActionSlaAssignmentType = (typeof RuleAssignSlaActionSlaAssignmentType)[keyof typeof RuleAssignSlaActionSlaAssignmentType];
 
+export const RuleCapabilityTiersItem = {
+    GenerativeAi: "GenerativeAI",
+} as const;
+
+export type RuleCapabilityTiersItem = (typeof RuleCapabilityTiersItem)[keyof typeof RuleCapabilityTiersItem];
+
+export const RulePreEvaluationFilterFilterType = {
+    Tag: "TAG",
+} as const;
+
+/**
+ * The type of filter to apply. Valid values: ``TAG``.
+ */
+export type RulePreEvaluationFilterFilterType = (typeof RulePreEvaluationFilterFilterType)[keyof typeof RulePreEvaluationFilterFilterType];
+
+export const RulePreEvaluationFilterOperator = {
+    Equals: "EQUALS",
+} as const;
+
+/**
+ * The comparison operator for the filter condition. Valid values: ``EQUALS``.
+ */
+export type RulePreEvaluationFilterOperator = (typeof RulePreEvaluationFilterOperator)[keyof typeof RulePreEvaluationFilterOperator];
+
+export const RulePreEvaluationFilterResourceType = {
+    Contact: "CONTACT",
+    ContactEvaluation: "CONTACT_EVALUATION",
+} as const;
+
+/**
+ * The type of resource to filter on. Valid values:
+ *   +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+ *   +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
+ */
+export type RulePreEvaluationFilterResourceType = (typeof RulePreEvaluationFilterResourceType)[keyof typeof RulePreEvaluationFilterResourceType];
+
 export const RulePublishStatus = {
     Draft: "DRAFT",
     Published: "PUBLISHED",
@@ -675,9 +884,6 @@ export const RuleSendInAppNotificationActionPriority = {
     Low: "LOW",
 } as const;
 
-/**
- * The priority of the notification.
- */
 export type RuleSendInAppNotificationActionPriority = (typeof RuleSendInAppNotificationActionPriority)[keyof typeof RuleSendInAppNotificationActionPriority];
 
 export const RuleSendNotificationActionContentType = {
@@ -942,6 +1148,7 @@ export type WorkspaceMediaType = (typeof WorkspaceMediaType)[keyof typeof Worksp
 export const WorkspaceVisibility = {
     All: "ALL",
     Assigned: "ASSIGNED",
+    Public: "PUBLIC",
     None: "NONE",
 } as const;
 

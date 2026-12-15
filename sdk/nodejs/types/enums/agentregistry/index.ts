@@ -2,6 +2,19 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const PublisherVerificationStatus = {
+    ActionRequired: "ACTION_REQUIRED",
+    Active: "ACTIVE",
+    Failed: "FAILED",
+    Suspended: "SUSPENDED",
+    Deleting: "DELETING",
+} as const;
+
+/**
+ * The verification status of the Publisher.
+ */
+export type PublisherVerificationStatus = (typeof PublisherVerificationStatus)[keyof typeof PublisherVerificationStatus];
+
 export const RegistryAuthorizerType = {
     CustomJwt: "CUSTOM_JWT",
     AwsIam: "AWS_IAM",
@@ -31,10 +44,11 @@ export type RegistryAutoApprovalRule = (typeof RegistryAutoApprovalRule)[keyof t
 
 export const RegistryAutoDetectionScope = {
     Organization: "ORGANIZATION",
+    Account: "ACCOUNT",
 } as const;
 
 /**
- * The source from which resources are detected. ORGANIZATION sources resources from all member accounts of an AWS Organization.
+ * The source from which resources are detected. ORGANIZATION sources resources from the management account and all member accounts of an AWS Organization. ACCOUNT sources resources from only the AWS account that owns the registry, and doesn't require an organization. An account can have one ACCOUNT-scoped registry per Region, including one with auto-detection disabled, so replacing it requires deleting the existing registry first. The scope can't be changed after it is set.
  */
 export type RegistryAutoDetectionScope = (typeof RegistryAutoDetectionScope)[keyof typeof RegistryAutoDetectionScope];
 
@@ -68,6 +82,17 @@ export const RegistryRecordOAuthCredentialProviderGrantType = {
 
 export type RegistryRecordOAuthCredentialProviderGrantType = (typeof RegistryRecordOAuthCredentialProviderGrantType)[keyof typeof RegistryRecordOAuthCredentialProviderGrantType];
 
+export const RegistryRecordQuarantineStatus = {
+    Quarantining: "QUARANTINING",
+    Quarantined: "QUARANTINED",
+    Unquarantining: "UNQUARANTINING",
+} as const;
+
+/**
+ * The quarantine status of the workload that the record describes.
+ */
+export type RegistryRecordQuarantineStatus = (typeof RegistryRecordQuarantineStatus)[keyof typeof RegistryRecordQuarantineStatus];
+
 export const RegistryRecordRecordType = {
     Mcp: "MCP",
     Agent: "AGENT",
@@ -81,6 +106,15 @@ export const RegistryRecordRecordType = {
  */
 export type RegistryRecordRecordType = (typeof RegistryRecordRecordType)[keyof typeof RegistryRecordRecordType];
 
+export const RegistryRecordSkillSourceCredentialProviderConfigurationCredentialProviderType = {
+    Iam: "IAM",
+} as const;
+
+/**
+ * The type of the credential provider.
+ */
+export type RegistryRecordSkillSourceCredentialProviderConfigurationCredentialProviderType = (typeof RegistryRecordSkillSourceCredentialProviderConfigurationCredentialProviderType)[keyof typeof RegistryRecordSkillSourceCredentialProviderConfigurationCredentialProviderType];
+
 export const RegistryRecordStatus = {
     Draft: "DRAFT",
     PendingApproval: "PENDING_APPROVAL",
@@ -91,10 +125,12 @@ export const RegistryRecordStatus = {
     Updating: "UPDATING",
     CreateFailed: "CREATE_FAILED",
     UpdateFailed: "UPDATE_FAILED",
+    CreatePendingAuth: "CREATE_PENDING_AUTH",
+    UpdatePendingAuth: "UPDATE_PENDING_AUTH",
 } as const;
 
 /**
- * The lifecycle status of the registry record.
+ * The lifecycle status of the registry record. CREATE_PENDING_AUTH and UPDATE_PENDING_AUTH mean that the record waits for a user to authorize access to a GitHub source. CloudFormation doesn't support GitHub sources, so a create or update that reaches one of these states fails.
  */
 export type RegistryRecordStatus = (typeof RegistryRecordStatus)[keyof typeof RegistryRecordStatus];
 

@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetUserPoolClientResult:
-    def __init__(__self__, access_token_validity=None, allowed_o_auth_flows=None, allowed_o_auth_flows_user_pool_client=None, allowed_o_auth_scopes=None, analytics_configuration=None, auth_session_validity=None, callback_urls=None, client_id=None, client_name=None, client_secret=None, default_redirect_uri=None, enable_propagate_additional_user_context_data=None, enable_token_revocation=None, explicit_auth_flows=None, id_token_validity=None, logout_urls=None, name=None, prevent_user_existence_errors=None, read_attributes=None, refresh_token_rotation=None, refresh_token_validity=None, supported_identity_providers=None, token_validity_units=None, write_attributes=None):
+    def __init__(__self__, access_token_validity=None, allowed_o_auth_flows=None, allowed_o_auth_flows_user_pool_client=None, allowed_o_auth_scopes=None, analytics_configuration=None, auth_session_validity=None, callback_urls=None, client_id=None, client_name=None, client_secret=None, client_secret_arn=None, default_redirect_uri=None, enable_propagate_additional_user_context_data=None, enable_token_revocation=None, explicit_auth_flows=None, id_token_validity=None, logout_urls=None, name=None, prevent_user_existence_errors=None, publish_secrets_in_aws_secrets_manager=None, read_attributes=None, refresh_token_rotation=None, refresh_token_validity=None, supported_identity_providers=None, token_validity_units=None, write_attributes=None):
         if access_token_validity and not isinstance(access_token_validity, int):
             raise TypeError("Expected argument 'access_token_validity' to be a int")
         pulumi.set(__self__, "access_token_validity", access_token_validity)
@@ -56,6 +56,9 @@ class GetUserPoolClientResult:
         if client_secret and not isinstance(client_secret, str):
             raise TypeError("Expected argument 'client_secret' to be a str")
         pulumi.set(__self__, "client_secret", client_secret)
+        if client_secret_arn and not isinstance(client_secret_arn, str):
+            raise TypeError("Expected argument 'client_secret_arn' to be a str")
+        pulumi.set(__self__, "client_secret_arn", client_secret_arn)
         if default_redirect_uri and not isinstance(default_redirect_uri, str):
             raise TypeError("Expected argument 'default_redirect_uri' to be a str")
         pulumi.set(__self__, "default_redirect_uri", default_redirect_uri)
@@ -80,6 +83,9 @@ class GetUserPoolClientResult:
         if prevent_user_existence_errors and not isinstance(prevent_user_existence_errors, str):
             raise TypeError("Expected argument 'prevent_user_existence_errors' to be a str")
         pulumi.set(__self__, "prevent_user_existence_errors", prevent_user_existence_errors)
+        if publish_secrets_in_aws_secrets_manager and not isinstance(publish_secrets_in_aws_secrets_manager, bool):
+            raise TypeError("Expected argument 'publish_secrets_in_aws_secrets_manager' to be a bool")
+        pulumi.set(__self__, "publish_secrets_in_aws_secrets_manager", publish_secrets_in_aws_secrets_manager)
         if read_attributes and not isinstance(read_attributes, list):
             raise TypeError("Expected argument 'read_attributes' to be a list")
         pulumi.set(__self__, "read_attributes", read_attributes)
@@ -209,7 +215,18 @@ class GetUserPoolClientResult:
     @_builtins.property
     @pulumi.getter(name="clientSecret")
     def client_secret(self) -> Optional[_builtins.str]:
+        """
+        The app client secret. Not returned when Amazon Cognito manages the app client's secret in AWS Secrets Manager. Use ClientSecretArn instead.
+        """
         return pulumi.get(self, "client_secret")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretArn")
+    def client_secret_arn(self) -> Optional[_builtins.str]:
+        """
+        The ARN of the AWS Secrets Manager secret that holds the app client's secret. Present only when Amazon Cognito manages the app client's secret in AWS Secrets Manager.
+        """
+        return pulumi.get(self, "client_secret_arn")
 
     @_builtins.property
     @pulumi.getter(name="defaultRedirectUri")
@@ -305,6 +322,14 @@ class GetUserPoolClientResult:
         return pulumi.get(self, "prevent_user_existence_errors")
 
     @_builtins.property
+    @pulumi.getter(name="publishSecretsInAwsSecretsManager")
+    def publish_secrets_in_aws_secrets_manager(self) -> Optional[_builtins.bool]:
+        """
+        When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+        """
+        return pulumi.get(self, "publish_secrets_in_aws_secrets_manager")
+
+    @_builtins.property
     @pulumi.getter(name="readAttributes")
     def read_attributes(self) -> Optional[Sequence[_builtins.str]]:
         """
@@ -385,6 +410,7 @@ class AwaitableGetUserPoolClientResult(GetUserPoolClientResult):
             client_id=self.client_id,
             client_name=self.client_name,
             client_secret=self.client_secret,
+            client_secret_arn=self.client_secret_arn,
             default_redirect_uri=self.default_redirect_uri,
             enable_propagate_additional_user_context_data=self.enable_propagate_additional_user_context_data,
             enable_token_revocation=self.enable_token_revocation,
@@ -393,6 +419,7 @@ class AwaitableGetUserPoolClientResult(GetUserPoolClientResult):
             logout_urls=self.logout_urls,
             name=self.name,
             prevent_user_existence_errors=self.prevent_user_existence_errors,
+            publish_secrets_in_aws_secrets_manager=self.publish_secrets_in_aws_secrets_manager,
             read_attributes=self.read_attributes,
             refresh_token_rotation=self.refresh_token_rotation,
             refresh_token_validity=self.refresh_token_validity,
@@ -427,6 +454,7 @@ def get_user_pool_client(client_id: Optional[_builtins.str] = None,
         client_id=pulumi.get(__ret__, 'client_id'),
         client_name=pulumi.get(__ret__, 'client_name'),
         client_secret=pulumi.get(__ret__, 'client_secret'),
+        client_secret_arn=pulumi.get(__ret__, 'client_secret_arn'),
         default_redirect_uri=pulumi.get(__ret__, 'default_redirect_uri'),
         enable_propagate_additional_user_context_data=pulumi.get(__ret__, 'enable_propagate_additional_user_context_data'),
         enable_token_revocation=pulumi.get(__ret__, 'enable_token_revocation'),
@@ -435,6 +463,7 @@ def get_user_pool_client(client_id: Optional[_builtins.str] = None,
         logout_urls=pulumi.get(__ret__, 'logout_urls'),
         name=pulumi.get(__ret__, 'name'),
         prevent_user_existence_errors=pulumi.get(__ret__, 'prevent_user_existence_errors'),
+        publish_secrets_in_aws_secrets_manager=pulumi.get(__ret__, 'publish_secrets_in_aws_secrets_manager'),
         read_attributes=pulumi.get(__ret__, 'read_attributes'),
         refresh_token_rotation=pulumi.get(__ret__, 'refresh_token_rotation'),
         refresh_token_validity=pulumi.get(__ret__, 'refresh_token_validity'),
@@ -466,6 +495,7 @@ def get_user_pool_client_output(client_id: pulumi.Input[Optional[_builtins.str]]
         client_id=pulumi.get(__response__, 'client_id'),
         client_name=pulumi.get(__response__, 'client_name'),
         client_secret=pulumi.get(__response__, 'client_secret'),
+        client_secret_arn=pulumi.get(__response__, 'client_secret_arn'),
         default_redirect_uri=pulumi.get(__response__, 'default_redirect_uri'),
         enable_propagate_additional_user_context_data=pulumi.get(__response__, 'enable_propagate_additional_user_context_data'),
         enable_token_revocation=pulumi.get(__response__, 'enable_token_revocation'),
@@ -474,6 +504,7 @@ def get_user_pool_client_output(client_id: pulumi.Input[Optional[_builtins.str]]
         logout_urls=pulumi.get(__response__, 'logout_urls'),
         name=pulumi.get(__response__, 'name'),
         prevent_user_existence_errors=pulumi.get(__response__, 'prevent_user_existence_errors'),
+        publish_secrets_in_aws_secrets_manager=pulumi.get(__response__, 'publish_secrets_in_aws_secrets_manager'),
         read_attributes=pulumi.get(__response__, 'read_attributes'),
         refresh_token_rotation=pulumi.get(__response__, 'refresh_token_rotation'),
         refresh_token_validity=pulumi.get(__response__, 'refresh_token_validity'),

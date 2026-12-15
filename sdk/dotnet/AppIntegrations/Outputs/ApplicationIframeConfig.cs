@@ -10,10 +10,19 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.AppIntegrations.Outputs
 {
 
+    /// <summary>
+    /// The iframe configuration for the application.
+    /// </summary>
     [OutputType]
     public sealed class ApplicationIframeConfig
     {
+        /// <summary>
+        /// The list of features that are allowed in the iframe.
+        /// </summary>
         public readonly ImmutableArray<string> Allow;
+        /// <summary>
+        /// The list of sandbox attributes for the iframe.
+        /// </summary>
         public readonly ImmutableArray<string> Sandbox;
 
         [OutputConstructor]

@@ -23,6 +23,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "aws-native:kinesis:Channel":
 		r = &Channel{}
+	case "aws-native:kinesis:Queue":
+		r = &Queue{}
 	case "aws-native:kinesis:ResourcePolicy":
 		r = &ResourcePolicy{}
 	case "aws-native:kinesis:Stream":

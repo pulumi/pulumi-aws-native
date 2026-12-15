@@ -35,6 +35,7 @@ export interface GetGatewayResult {
      * The description for the gateway.
      */
     readonly description?: string;
+    readonly domainOverride?: outputs.bedrockagentcore.GatewayDomainOverride;
     /**
      * The exception level for the gateway.
      */
@@ -85,6 +86,7 @@ export interface GetGatewayResult {
     readonly wafConfiguration?: outputs.bedrockagentcore.GatewayWafConfiguration;
     readonly webAclArn?: string;
     readonly workloadIdentityDetails?: outputs.bedrockagentcore.GatewayWorkloadIdentityDetails;
+    readonly workloadIdentityTemplateArn?: string;
 }
 /**
  * Definition of AWS::BedrockAgentCore::Gateway Resource Type

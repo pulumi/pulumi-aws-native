@@ -41,6 +41,10 @@ type Workload struct {
 	NonAwsRegions pulumi.StringArrayOutput `pulumi:"nonAwsRegions"`
 	// The notes associated with the workload.
 	Notes pulumi.StringPtrOutput `pulumi:"notes"`
+	// The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+	PillarPriorities pulumi.StringArrayOutput `pulumi:"pillarPriorities"`
+	// The list of profile ARNs associated with the workload.
+	ProfileArns pulumi.StringArrayOutput `pulumi:"profileArns"`
 	// The review owner of the workload.
 	ReviewOwner pulumi.StringPtrOutput `pulumi:"reviewOwner"`
 	// The tags associated with the workload.
@@ -71,6 +75,7 @@ func NewWorkload(ctx *pulumi.Context,
 	}
 	replaceOnChanges := pulumi.ReplaceOnChanges([]string{
 		"lenses[*]",
+		"profileArns[*]",
 	})
 	opts = append(opts, replaceOnChanges)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -134,6 +139,10 @@ type workloadArgs struct {
 	NonAwsRegions []string `pulumi:"nonAwsRegions"`
 	// The notes associated with the workload.
 	Notes *string `pulumi:"notes"`
+	// The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+	PillarPriorities []string `pulumi:"pillarPriorities"`
+	// The list of profile ARNs associated with the workload.
+	ProfileArns []string `pulumi:"profileArns"`
 	// The review owner of the workload.
 	ReviewOwner *string `pulumi:"reviewOwner"`
 	// The tags associated with the workload.
@@ -166,6 +175,10 @@ type WorkloadArgs struct {
 	NonAwsRegions pulumi.StringArrayInput
 	// The notes associated with the workload.
 	Notes pulumi.StringPtrInput
+	// The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+	PillarPriorities pulumi.StringArrayInput
+	// The list of profile ARNs associated with the workload.
+	ProfileArns pulumi.StringArrayInput
 	// The review owner of the workload.
 	ReviewOwner pulumi.StringPtrInput
 	// The tags associated with the workload.
@@ -269,6 +282,16 @@ func (o WorkloadOutput) NonAwsRegions() pulumi.StringArrayOutput {
 // The notes associated with the workload.
 func (o WorkloadOutput) Notes() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Workload) pulumi.StringPtrOutput { return v.Notes }).(pulumi.StringPtrOutput)
+}
+
+// The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+func (o WorkloadOutput) PillarPriorities() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Workload) pulumi.StringArrayOutput { return v.PillarPriorities }).(pulumi.StringArrayOutput)
+}
+
+// The list of profile ARNs associated with the workload.
+func (o WorkloadOutput) ProfileArns() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Workload) pulumi.StringArrayOutput { return v.ProfileArns }).(pulumi.StringArrayOutput)
 }
 
 // The review owner of the workload.

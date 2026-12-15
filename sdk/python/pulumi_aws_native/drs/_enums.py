@@ -8,6 +8,7 @@ from enum import Enum
 
 __all__ = [
     'LaunchConfigurationTemplateLaunchDisposition',
+    'LaunchConfigurationTemplateRecoveryMode',
     'LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethod',
     'RecoveryPlanStatus',
     'ReplicationConfigurationTemplateDataPlaneRouting',
@@ -25,6 +26,15 @@ class LaunchConfigurationTemplateLaunchDisposition(_builtins.str, Enum):
     """
     STOPPED = "STOPPED"
     STARTED = "STARTED"
+
+
+@pulumi.type_token("aws-native:drs:LaunchConfigurationTemplateRecoveryMode")
+class LaunchConfigurationTemplateRecoveryMode(_builtins.str, Enum):
+    """
+    Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+    """
+    FAST = "FAST"
+    OPTIMAL = "OPTIMAL"
 
 
 @pulumi.type_token("aws-native:drs:LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethod")

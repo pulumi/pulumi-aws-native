@@ -7,6 +7,7 @@ import (
 	"context"
 	"reflect"
 
+	"github.com/pulumi/pulumi-aws-native/sdk/go/aws"
 	"github.com/pulumi/pulumi-aws-native/sdk/go/aws/internal"
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
@@ -34,6 +35,8 @@ type LookupKnowledgeBaseResult struct {
 	KnowledgeBaseId *string `pulumi:"knowledgeBaseId"`
 	// Information about how to render the content.
 	RenderingConfiguration *KnowledgeBaseRenderingConfiguration `pulumi:"renderingConfiguration"`
+	// The tags used to organize, track, or control access for this resource.
+	Tags []aws.Tag `pulumi:"tags"`
 	// Contains details about how to ingest the documents in a data source.
 	VectorIngestionConfiguration *KnowledgeBaseVectorIngestionConfiguration `pulumi:"vectorIngestionConfiguration"`
 }
@@ -81,6 +84,11 @@ func (o LookupKnowledgeBaseResultOutput) RenderingConfiguration() KnowledgeBaseR
 	return o.ApplyT(func(v LookupKnowledgeBaseResult) *KnowledgeBaseRenderingConfiguration {
 		return v.RenderingConfiguration
 	}).(KnowledgeBaseRenderingConfigurationPtrOutput)
+}
+
+// The tags used to organize, track, or control access for this resource.
+func (o LookupKnowledgeBaseResultOutput) Tags() aws.TagArrayOutput {
+	return o.ApplyT(func(v LookupKnowledgeBaseResult) []aws.Tag { return v.Tags }).(aws.TagArrayOutput)
 }
 
 // Contains details about how to ingest the documents in a data source.

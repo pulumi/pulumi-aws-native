@@ -583,8 +583,9 @@ type AccessProfileTag struct {
 	Value string `pulumi:"value"`
 }
 
+// Settings that change the content of the notifications and events that the alarm sends when its state changes.
 type AlarmActionConfiguration struct {
-	// Whether the alarm's tags are included in its action notifications and state-change events.
+	// Settings for including the alarm's tags in its action notifications and state-change events.
 	AlarmTagsPropagation *AlarmTagsPropagation `pulumi:"alarmTagsPropagation"`
 }
 
@@ -599,8 +600,9 @@ type AlarmActionConfigurationInput interface {
 	ToAlarmActionConfigurationOutputWithContext(context.Context) AlarmActionConfigurationOutput
 }
 
+// Settings that change the content of the notifications and events that the alarm sends when its state changes.
 type AlarmActionConfigurationArgs struct {
-	// Whether the alarm's tags are included in its action notifications and state-change events.
+	// Settings for including the alarm's tags in its action notifications and state-change events.
 	AlarmTagsPropagation AlarmTagsPropagationPtrInput `pulumi:"alarmTagsPropagation"`
 }
 
@@ -657,6 +659,7 @@ func (i *alarmActionConfigurationPtrType) ToAlarmActionConfigurationPtrOutputWit
 	return pulumi.ToOutputWithContext(ctx, i).(AlarmActionConfigurationPtrOutput)
 }
 
+// Settings that change the content of the notifications and events that the alarm sends when its state changes.
 type AlarmActionConfigurationOutput struct{ *pulumi.OutputState }
 
 func (AlarmActionConfigurationOutput) ElementType() reflect.Type {
@@ -681,7 +684,7 @@ func (o AlarmActionConfigurationOutput) ToAlarmActionConfigurationPtrOutputWithC
 	}).(AlarmActionConfigurationPtrOutput)
 }
 
-// Whether the alarm's tags are included in its action notifications and state-change events.
+// Settings for including the alarm's tags in its action notifications and state-change events.
 func (o AlarmActionConfigurationOutput) AlarmTagsPropagation() AlarmTagsPropagationPtrOutput {
 	return o.ApplyT(func(v AlarmActionConfiguration) *AlarmTagsPropagation { return v.AlarmTagsPropagation }).(AlarmTagsPropagationPtrOutput)
 }
@@ -710,7 +713,7 @@ func (o AlarmActionConfigurationPtrOutput) Elem() AlarmActionConfigurationOutput
 	}).(AlarmActionConfigurationOutput)
 }
 
-// Whether the alarm's tags are included in its action notifications and state-change events.
+// Settings for including the alarm's tags in its action notifications and state-change events.
 func (o AlarmActionConfigurationPtrOutput) AlarmTagsPropagation() AlarmTagsPropagationPtrOutput {
 	return o.ApplyT(func(v *AlarmActionConfiguration) *AlarmTagsPropagation {
 		if v == nil {
@@ -1908,12 +1911,22 @@ type AlarmTag struct {
 	Value string `pulumi:"value"`
 }
 
+// Includes the alarm's tags in the notifications that the alarm sends to SNS topics and LAMlong functions. The tags are also included in the alarm's state-change events in EVlong. Other types of alarm actions don't receive the tags.
+//
+//	By default, the alarm's tags aren't included.
+//	Use this to route or filter notifications and events by tag, such as by team or environment. You can also use it to read the alarm's tags without looking them up separately.
+//	To limit which tags are included, specify either ``IncludedTagKeys`` or ``ExcludedTagKeys``. You can't specify both. If you specify neither, all of the alarm's tags are included. This includes tags that you add to the alarm later.
 type AlarmTagsPropagation struct {
-	// Whether the alarm's tags are included in its action notifications and state-change events.
+	// Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.
+	//  When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
 	Enabled bool `pulumi:"enabled"`
-	// The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+	// The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+	//  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+	//  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 	ExcludedTagKeys []string `pulumi:"excludedTagKeys"`
-	// The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+	// The tag keys to include. Only the alarm's tags with these keys are included.
+	//  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+	//  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 	IncludedTagKeys []string `pulumi:"includedTagKeys"`
 }
 
@@ -1928,12 +1941,22 @@ type AlarmTagsPropagationInput interface {
 	ToAlarmTagsPropagationOutputWithContext(context.Context) AlarmTagsPropagationOutput
 }
 
+// Includes the alarm's tags in the notifications that the alarm sends to SNS topics and LAMlong functions. The tags are also included in the alarm's state-change events in EVlong. Other types of alarm actions don't receive the tags.
+//
+//	By default, the alarm's tags aren't included.
+//	Use this to route or filter notifications and events by tag, such as by team or environment. You can also use it to read the alarm's tags without looking them up separately.
+//	To limit which tags are included, specify either ``IncludedTagKeys`` or ``ExcludedTagKeys``. You can't specify both. If you specify neither, all of the alarm's tags are included. This includes tags that you add to the alarm later.
 type AlarmTagsPropagationArgs struct {
-	// Whether the alarm's tags are included in its action notifications and state-change events.
+	// Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.
+	//  When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+	// The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+	//  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+	//  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 	ExcludedTagKeys pulumi.StringArrayInput `pulumi:"excludedTagKeys"`
-	// The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+	// The tag keys to include. Only the alarm's tags with these keys are included.
+	//  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+	//  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 	IncludedTagKeys pulumi.StringArrayInput `pulumi:"includedTagKeys"`
 }
 
@@ -1990,6 +2013,11 @@ func (i *alarmTagsPropagationPtrType) ToAlarmTagsPropagationPtrOutputWithContext
 	return pulumi.ToOutputWithContext(ctx, i).(AlarmTagsPropagationPtrOutput)
 }
 
+// Includes the alarm's tags in the notifications that the alarm sends to SNS topics and LAMlong functions. The tags are also included in the alarm's state-change events in EVlong. Other types of alarm actions don't receive the tags.
+//
+//	By default, the alarm's tags aren't included.
+//	Use this to route or filter notifications and events by tag, such as by team or environment. You can also use it to read the alarm's tags without looking them up separately.
+//	To limit which tags are included, specify either ``IncludedTagKeys`` or ``ExcludedTagKeys``. You can't specify both. If you specify neither, all of the alarm's tags are included. This includes tags that you add to the alarm later.
 type AlarmTagsPropagationOutput struct{ *pulumi.OutputState }
 
 func (AlarmTagsPropagationOutput) ElementType() reflect.Type {
@@ -2014,17 +2042,25 @@ func (o AlarmTagsPropagationOutput) ToAlarmTagsPropagationPtrOutputWithContext(c
 	}).(AlarmTagsPropagationPtrOutput)
 }
 
-// Whether the alarm's tags are included in its action notifications and state-change events.
+// Set to “true“ to include the alarm's tags. Set to “false“ to stop including them.
+//
+//	When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
 func (o AlarmTagsPropagationOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v AlarmTagsPropagation) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+// The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+//
+//	You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+//	You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 func (o AlarmTagsPropagationOutput) ExcludedTagKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v AlarmTagsPropagation) []string { return v.ExcludedTagKeys }).(pulumi.StringArrayOutput)
 }
 
-// The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+// The tag keys to include. Only the alarm's tags with these keys are included.
+//
+//	You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+//	You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 func (o AlarmTagsPropagationOutput) IncludedTagKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v AlarmTagsPropagation) []string { return v.IncludedTagKeys }).(pulumi.StringArrayOutput)
 }
@@ -2053,7 +2089,9 @@ func (o AlarmTagsPropagationPtrOutput) Elem() AlarmTagsPropagationOutput {
 	}).(AlarmTagsPropagationOutput)
 }
 
-// Whether the alarm's tags are included in its action notifications and state-change events.
+// Set to “true“ to include the alarm's tags. Set to “false“ to stop including them.
+//
+//	When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
 func (o AlarmTagsPropagationPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AlarmTagsPropagation) *bool {
 		if v == nil {
@@ -2063,7 +2101,10 @@ func (o AlarmTagsPropagationPtrOutput) Enabled() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+// The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+//
+//	You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+//	You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 func (o AlarmTagsPropagationPtrOutput) ExcludedTagKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *AlarmTagsPropagation) []string {
 		if v == nil {
@@ -2073,7 +2114,10 @@ func (o AlarmTagsPropagationPtrOutput) ExcludedTagKeys() pulumi.StringArrayOutpu
 	}).(pulumi.StringArrayOutput)
 }
 
-// The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+// The tag keys to include. Only the alarm's tags with these keys are included.
+//
+//	You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+//	You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
 func (o AlarmTagsPropagationPtrOutput) IncludedTagKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *AlarmTagsPropagation) []string {
 		if v == nil {
@@ -2407,6 +2451,2086 @@ func (o AlarmWarmUpConfigurationPtrOutput) WarmUpPeriodDurationInMinutes() pulum
 		}
 		return v.WarmUpPeriodDurationInMinutes
 	}).(pulumi.IntPtrOutput)
+}
+
+// The thresholds that set the alert's state. Specify at least one of WarningThreshold and CriticalThreshold.
+type AlertCondition struct {
+	// The comparison operator. Valid values: GT, GTE, LT, LTE (greater than, greater than or equal to, less than, less than or equal to).
+	Comparator *AlertConditionComparator `pulumi:"comparator"`
+	// The value at which the alert enters the CRITICAL state.
+	CriticalThreshold *float64 `pulumi:"criticalThreshold"`
+	// The result field to compare against the threshold. Required when ThresholdMode is FIELD_VALUE.
+	ThresholdField *string `pulumi:"thresholdField"`
+	// How the threshold is applied. COUNT_OF_RESULTS compares the number of rows the query returns. FIELD_VALUE compares the value of ThresholdField in each result row; each row is tracked separately.
+	ThresholdMode *AlertConditionThresholdMode `pulumi:"thresholdMode"`
+	// The value at which the alert enters the WARNING state.
+	WarningThreshold *float64 `pulumi:"warningThreshold"`
+}
+
+// AlertConditionInput is an input type that accepts AlertConditionArgs and AlertConditionOutput values.
+// You can construct a concrete instance of `AlertConditionInput` via:
+//
+//	AlertConditionArgs{...}
+type AlertConditionInput interface {
+	pulumi.Input
+
+	ToAlertConditionOutput() AlertConditionOutput
+	ToAlertConditionOutputWithContext(context.Context) AlertConditionOutput
+}
+
+// The thresholds that set the alert's state. Specify at least one of WarningThreshold and CriticalThreshold.
+type AlertConditionArgs struct {
+	// The comparison operator. Valid values: GT, GTE, LT, LTE (greater than, greater than or equal to, less than, less than or equal to).
+	Comparator AlertConditionComparatorPtrInput `pulumi:"comparator"`
+	// The value at which the alert enters the CRITICAL state.
+	CriticalThreshold pulumi.Float64PtrInput `pulumi:"criticalThreshold"`
+	// The result field to compare against the threshold. Required when ThresholdMode is FIELD_VALUE.
+	ThresholdField pulumi.StringPtrInput `pulumi:"thresholdField"`
+	// How the threshold is applied. COUNT_OF_RESULTS compares the number of rows the query returns. FIELD_VALUE compares the value of ThresholdField in each result row; each row is tracked separately.
+	ThresholdMode AlertConditionThresholdModePtrInput `pulumi:"thresholdMode"`
+	// The value at which the alert enters the WARNING state.
+	WarningThreshold pulumi.Float64PtrInput `pulumi:"warningThreshold"`
+}
+
+func (AlertConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertCondition)(nil)).Elem()
+}
+
+func (i AlertConditionArgs) ToAlertConditionOutput() AlertConditionOutput {
+	return i.ToAlertConditionOutputWithContext(context.Background())
+}
+
+func (i AlertConditionArgs) ToAlertConditionOutputWithContext(ctx context.Context) AlertConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertConditionOutput)
+}
+
+func (i AlertConditionArgs) ToAlertConditionPtrOutput() AlertConditionPtrOutput {
+	return i.ToAlertConditionPtrOutputWithContext(context.Background())
+}
+
+func (i AlertConditionArgs) ToAlertConditionPtrOutputWithContext(ctx context.Context) AlertConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertConditionOutput).ToAlertConditionPtrOutputWithContext(ctx)
+}
+
+// AlertConditionPtrInput is an input type that accepts AlertConditionArgs, AlertConditionPtr and AlertConditionPtrOutput values.
+// You can construct a concrete instance of `AlertConditionPtrInput` via:
+//
+//	        AlertConditionArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertConditionPtrInput interface {
+	pulumi.Input
+
+	ToAlertConditionPtrOutput() AlertConditionPtrOutput
+	ToAlertConditionPtrOutputWithContext(context.Context) AlertConditionPtrOutput
+}
+
+type alertConditionPtrType AlertConditionArgs
+
+func AlertConditionPtr(v *AlertConditionArgs) AlertConditionPtrInput {
+	return (*alertConditionPtrType)(v)
+}
+
+func (*alertConditionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertCondition)(nil)).Elem()
+}
+
+func (i *alertConditionPtrType) ToAlertConditionPtrOutput() AlertConditionPtrOutput {
+	return i.ToAlertConditionPtrOutputWithContext(context.Background())
+}
+
+func (i *alertConditionPtrType) ToAlertConditionPtrOutputWithContext(ctx context.Context) AlertConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertConditionPtrOutput)
+}
+
+// The thresholds that set the alert's state. Specify at least one of WarningThreshold and CriticalThreshold.
+type AlertConditionOutput struct{ *pulumi.OutputState }
+
+func (AlertConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertCondition)(nil)).Elem()
+}
+
+func (o AlertConditionOutput) ToAlertConditionOutput() AlertConditionOutput {
+	return o
+}
+
+func (o AlertConditionOutput) ToAlertConditionOutputWithContext(ctx context.Context) AlertConditionOutput {
+	return o
+}
+
+func (o AlertConditionOutput) ToAlertConditionPtrOutput() AlertConditionPtrOutput {
+	return o.ToAlertConditionPtrOutputWithContext(context.Background())
+}
+
+func (o AlertConditionOutput) ToAlertConditionPtrOutputWithContext(ctx context.Context) AlertConditionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertCondition) *AlertCondition {
+		return &v
+	}).(AlertConditionPtrOutput)
+}
+
+// The comparison operator. Valid values: GT, GTE, LT, LTE (greater than, greater than or equal to, less than, less than or equal to).
+func (o AlertConditionOutput) Comparator() AlertConditionComparatorPtrOutput {
+	return o.ApplyT(func(v AlertCondition) *AlertConditionComparator { return v.Comparator }).(AlertConditionComparatorPtrOutput)
+}
+
+// The value at which the alert enters the CRITICAL state.
+func (o AlertConditionOutput) CriticalThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertCondition) *float64 { return v.CriticalThreshold }).(pulumi.Float64PtrOutput)
+}
+
+// The result field to compare against the threshold. Required when ThresholdMode is FIELD_VALUE.
+func (o AlertConditionOutput) ThresholdField() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AlertCondition) *string { return v.ThresholdField }).(pulumi.StringPtrOutput)
+}
+
+// How the threshold is applied. COUNT_OF_RESULTS compares the number of rows the query returns. FIELD_VALUE compares the value of ThresholdField in each result row; each row is tracked separately.
+func (o AlertConditionOutput) ThresholdMode() AlertConditionThresholdModePtrOutput {
+	return o.ApplyT(func(v AlertCondition) *AlertConditionThresholdMode { return v.ThresholdMode }).(AlertConditionThresholdModePtrOutput)
+}
+
+// The value at which the alert enters the WARNING state.
+func (o AlertConditionOutput) WarningThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertCondition) *float64 { return v.WarningThreshold }).(pulumi.Float64PtrOutput)
+}
+
+type AlertConditionPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertConditionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertCondition)(nil)).Elem()
+}
+
+func (o AlertConditionPtrOutput) ToAlertConditionPtrOutput() AlertConditionPtrOutput {
+	return o
+}
+
+func (o AlertConditionPtrOutput) ToAlertConditionPtrOutputWithContext(ctx context.Context) AlertConditionPtrOutput {
+	return o
+}
+
+func (o AlertConditionPtrOutput) Elem() AlertConditionOutput {
+	return o.ApplyT(func(v *AlertCondition) AlertCondition {
+		if v != nil {
+			return *v
+		}
+		var ret AlertCondition
+		return ret
+	}).(AlertConditionOutput)
+}
+
+// The comparison operator. Valid values: GT, GTE, LT, LTE (greater than, greater than or equal to, less than, less than or equal to).
+func (o AlertConditionPtrOutput) Comparator() AlertConditionComparatorPtrOutput {
+	return o.ApplyT(func(v *AlertCondition) *AlertConditionComparator {
+		if v == nil {
+			return nil
+		}
+		return v.Comparator
+	}).(AlertConditionComparatorPtrOutput)
+}
+
+// The value at which the alert enters the CRITICAL state.
+func (o AlertConditionPtrOutput) CriticalThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertCondition) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.CriticalThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+// The result field to compare against the threshold. Required when ThresholdMode is FIELD_VALUE.
+func (o AlertConditionPtrOutput) ThresholdField() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertCondition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ThresholdField
+	}).(pulumi.StringPtrOutput)
+}
+
+// How the threshold is applied. COUNT_OF_RESULTS compares the number of rows the query returns. FIELD_VALUE compares the value of ThresholdField in each result row; each row is tracked separately.
+func (o AlertConditionPtrOutput) ThresholdMode() AlertConditionThresholdModePtrOutput {
+	return o.ApplyT(func(v *AlertCondition) *AlertConditionThresholdMode {
+		if v == nil {
+			return nil
+		}
+		return v.ThresholdMode
+	}).(AlertConditionThresholdModePtrOutput)
+}
+
+// The value at which the alert enters the WARNING state.
+func (o AlertConditionPtrOutput) WarningThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertCondition) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.WarningThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+// How often the alert is evaluated, and how long a change must last before the state changes.
+type AlertEvaluation struct {
+	// The time between evaluations, in seconds. Valid values: 30, 60, 120, 300, 600, 900, 1800, 3600.
+	IntervalSeconds int `pulumi:"intervalSeconds"`
+	// How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+	PendingDurationSeconds *int `pulumi:"pendingDurationSeconds"`
+	// How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+	RecoveryDurationSeconds *int `pulumi:"recoveryDurationSeconds"`
+}
+
+// AlertEvaluationInput is an input type that accepts AlertEvaluationArgs and AlertEvaluationOutput values.
+// You can construct a concrete instance of `AlertEvaluationInput` via:
+//
+//	AlertEvaluationArgs{...}
+type AlertEvaluationInput interface {
+	pulumi.Input
+
+	ToAlertEvaluationOutput() AlertEvaluationOutput
+	ToAlertEvaluationOutputWithContext(context.Context) AlertEvaluationOutput
+}
+
+// How often the alert is evaluated, and how long a change must last before the state changes.
+type AlertEvaluationArgs struct {
+	// The time between evaluations, in seconds. Valid values: 30, 60, 120, 300, 600, 900, 1800, 3600.
+	IntervalSeconds pulumi.IntInput `pulumi:"intervalSeconds"`
+	// How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+	PendingDurationSeconds pulumi.IntPtrInput `pulumi:"pendingDurationSeconds"`
+	// How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+	RecoveryDurationSeconds pulumi.IntPtrInput `pulumi:"recoveryDurationSeconds"`
+}
+
+func (AlertEvaluationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertEvaluation)(nil)).Elem()
+}
+
+func (i AlertEvaluationArgs) ToAlertEvaluationOutput() AlertEvaluationOutput {
+	return i.ToAlertEvaluationOutputWithContext(context.Background())
+}
+
+func (i AlertEvaluationArgs) ToAlertEvaluationOutputWithContext(ctx context.Context) AlertEvaluationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertEvaluationOutput)
+}
+
+func (i AlertEvaluationArgs) ToAlertEvaluationPtrOutput() AlertEvaluationPtrOutput {
+	return i.ToAlertEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (i AlertEvaluationArgs) ToAlertEvaluationPtrOutputWithContext(ctx context.Context) AlertEvaluationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertEvaluationOutput).ToAlertEvaluationPtrOutputWithContext(ctx)
+}
+
+// AlertEvaluationPtrInput is an input type that accepts AlertEvaluationArgs, AlertEvaluationPtr and AlertEvaluationPtrOutput values.
+// You can construct a concrete instance of `AlertEvaluationPtrInput` via:
+//
+//	        AlertEvaluationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertEvaluationPtrInput interface {
+	pulumi.Input
+
+	ToAlertEvaluationPtrOutput() AlertEvaluationPtrOutput
+	ToAlertEvaluationPtrOutputWithContext(context.Context) AlertEvaluationPtrOutput
+}
+
+type alertEvaluationPtrType AlertEvaluationArgs
+
+func AlertEvaluationPtr(v *AlertEvaluationArgs) AlertEvaluationPtrInput {
+	return (*alertEvaluationPtrType)(v)
+}
+
+func (*alertEvaluationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertEvaluation)(nil)).Elem()
+}
+
+func (i *alertEvaluationPtrType) ToAlertEvaluationPtrOutput() AlertEvaluationPtrOutput {
+	return i.ToAlertEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (i *alertEvaluationPtrType) ToAlertEvaluationPtrOutputWithContext(ctx context.Context) AlertEvaluationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertEvaluationPtrOutput)
+}
+
+// How often the alert is evaluated, and how long a change must last before the state changes.
+type AlertEvaluationOutput struct{ *pulumi.OutputState }
+
+func (AlertEvaluationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertEvaluation)(nil)).Elem()
+}
+
+func (o AlertEvaluationOutput) ToAlertEvaluationOutput() AlertEvaluationOutput {
+	return o
+}
+
+func (o AlertEvaluationOutput) ToAlertEvaluationOutputWithContext(ctx context.Context) AlertEvaluationOutput {
+	return o
+}
+
+func (o AlertEvaluationOutput) ToAlertEvaluationPtrOutput() AlertEvaluationPtrOutput {
+	return o.ToAlertEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (o AlertEvaluationOutput) ToAlertEvaluationPtrOutputWithContext(ctx context.Context) AlertEvaluationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertEvaluation) *AlertEvaluation {
+		return &v
+	}).(AlertEvaluationPtrOutput)
+}
+
+// The time between evaluations, in seconds. Valid values: 30, 60, 120, 300, 600, 900, 1800, 3600.
+func (o AlertEvaluationOutput) IntervalSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v AlertEvaluation) int { return v.IntervalSeconds }).(pulumi.IntOutput)
+}
+
+// How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+func (o AlertEvaluationOutput) PendingDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertEvaluation) *int { return v.PendingDurationSeconds }).(pulumi.IntPtrOutput)
+}
+
+// How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+func (o AlertEvaluationOutput) RecoveryDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertEvaluation) *int { return v.RecoveryDurationSeconds }).(pulumi.IntPtrOutput)
+}
+
+type AlertEvaluationPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertEvaluationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertEvaluation)(nil)).Elem()
+}
+
+func (o AlertEvaluationPtrOutput) ToAlertEvaluationPtrOutput() AlertEvaluationPtrOutput {
+	return o
+}
+
+func (o AlertEvaluationPtrOutput) ToAlertEvaluationPtrOutputWithContext(ctx context.Context) AlertEvaluationPtrOutput {
+	return o
+}
+
+func (o AlertEvaluationPtrOutput) Elem() AlertEvaluationOutput {
+	return o.ApplyT(func(v *AlertEvaluation) AlertEvaluation {
+		if v != nil {
+			return *v
+		}
+		var ret AlertEvaluation
+		return ret
+	}).(AlertEvaluationOutput)
+}
+
+// The time between evaluations, in seconds. Valid values: 30, 60, 120, 300, 600, 900, 1800, 3600.
+func (o AlertEvaluationPtrOutput) IntervalSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertEvaluation) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.IntervalSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+func (o AlertEvaluationPtrOutput) PendingDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertEvaluation) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PendingDurationSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+func (o AlertEvaluationPtrOutput) RecoveryDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertEvaluation) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RecoveryDurationSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// How the alert behaves when an evaluation returns no data. If omitted, the alert reports NODATA.
+type AlertNoData struct {
+	// The state to report when an evaluation returns no data. Valid values: OK, WARNING, CRITICAL, NODATA.
+	TreatAs AlertNoDataTreatAs `pulumi:"treatAs"`
+}
+
+// AlertNoDataInput is an input type that accepts AlertNoDataArgs and AlertNoDataOutput values.
+// You can construct a concrete instance of `AlertNoDataInput` via:
+//
+//	AlertNoDataArgs{...}
+type AlertNoDataInput interface {
+	pulumi.Input
+
+	ToAlertNoDataOutput() AlertNoDataOutput
+	ToAlertNoDataOutputWithContext(context.Context) AlertNoDataOutput
+}
+
+// How the alert behaves when an evaluation returns no data. If omitted, the alert reports NODATA.
+type AlertNoDataArgs struct {
+	// The state to report when an evaluation returns no data. Valid values: OK, WARNING, CRITICAL, NODATA.
+	TreatAs AlertNoDataTreatAsInput `pulumi:"treatAs"`
+}
+
+func (AlertNoDataArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertNoData)(nil)).Elem()
+}
+
+func (i AlertNoDataArgs) ToAlertNoDataOutput() AlertNoDataOutput {
+	return i.ToAlertNoDataOutputWithContext(context.Background())
+}
+
+func (i AlertNoDataArgs) ToAlertNoDataOutputWithContext(ctx context.Context) AlertNoDataOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertNoDataOutput)
+}
+
+func (i AlertNoDataArgs) ToAlertNoDataPtrOutput() AlertNoDataPtrOutput {
+	return i.ToAlertNoDataPtrOutputWithContext(context.Background())
+}
+
+func (i AlertNoDataArgs) ToAlertNoDataPtrOutputWithContext(ctx context.Context) AlertNoDataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertNoDataOutput).ToAlertNoDataPtrOutputWithContext(ctx)
+}
+
+// AlertNoDataPtrInput is an input type that accepts AlertNoDataArgs, AlertNoDataPtr and AlertNoDataPtrOutput values.
+// You can construct a concrete instance of `AlertNoDataPtrInput` via:
+//
+//	        AlertNoDataArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertNoDataPtrInput interface {
+	pulumi.Input
+
+	ToAlertNoDataPtrOutput() AlertNoDataPtrOutput
+	ToAlertNoDataPtrOutputWithContext(context.Context) AlertNoDataPtrOutput
+}
+
+type alertNoDataPtrType AlertNoDataArgs
+
+func AlertNoDataPtr(v *AlertNoDataArgs) AlertNoDataPtrInput {
+	return (*alertNoDataPtrType)(v)
+}
+
+func (*alertNoDataPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertNoData)(nil)).Elem()
+}
+
+func (i *alertNoDataPtrType) ToAlertNoDataPtrOutput() AlertNoDataPtrOutput {
+	return i.ToAlertNoDataPtrOutputWithContext(context.Background())
+}
+
+func (i *alertNoDataPtrType) ToAlertNoDataPtrOutputWithContext(ctx context.Context) AlertNoDataPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertNoDataPtrOutput)
+}
+
+// How the alert behaves when an evaluation returns no data. If omitted, the alert reports NODATA.
+type AlertNoDataOutput struct{ *pulumi.OutputState }
+
+func (AlertNoDataOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertNoData)(nil)).Elem()
+}
+
+func (o AlertNoDataOutput) ToAlertNoDataOutput() AlertNoDataOutput {
+	return o
+}
+
+func (o AlertNoDataOutput) ToAlertNoDataOutputWithContext(ctx context.Context) AlertNoDataOutput {
+	return o
+}
+
+func (o AlertNoDataOutput) ToAlertNoDataPtrOutput() AlertNoDataPtrOutput {
+	return o.ToAlertNoDataPtrOutputWithContext(context.Background())
+}
+
+func (o AlertNoDataOutput) ToAlertNoDataPtrOutputWithContext(ctx context.Context) AlertNoDataPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertNoData) *AlertNoData {
+		return &v
+	}).(AlertNoDataPtrOutput)
+}
+
+// The state to report when an evaluation returns no data. Valid values: OK, WARNING, CRITICAL, NODATA.
+func (o AlertNoDataOutput) TreatAs() AlertNoDataTreatAsOutput {
+	return o.ApplyT(func(v AlertNoData) AlertNoDataTreatAs { return v.TreatAs }).(AlertNoDataTreatAsOutput)
+}
+
+type AlertNoDataPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertNoDataPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertNoData)(nil)).Elem()
+}
+
+func (o AlertNoDataPtrOutput) ToAlertNoDataPtrOutput() AlertNoDataPtrOutput {
+	return o
+}
+
+func (o AlertNoDataPtrOutput) ToAlertNoDataPtrOutputWithContext(ctx context.Context) AlertNoDataPtrOutput {
+	return o
+}
+
+func (o AlertNoDataPtrOutput) Elem() AlertNoDataOutput {
+	return o.ApplyT(func(v *AlertNoData) AlertNoData {
+		if v != nil {
+			return *v
+		}
+		var ret AlertNoData
+		return ret
+	}).(AlertNoDataOutput)
+}
+
+// The state to report when an evaluation returns no data. Valid values: OK, WARNING, CRITICAL, NODATA.
+func (o AlertNoDataPtrOutput) TreatAs() AlertNoDataTreatAsPtrOutput {
+	return o.ApplyT(func(v *AlertNoData) *AlertNoDataTreatAs {
+		if v == nil {
+			return nil
+		}
+		return &v.TreatAs
+	}).(AlertNoDataTreatAsPtrOutput)
+}
+
+// A notification rule: which alert states trigger it, and where the notification is sent.
+type AlertNotificationRule struct {
+	Target  AlertTarget  `pulumi:"target"`
+	Trigger AlertTrigger `pulumi:"trigger"`
+}
+
+// AlertNotificationRuleInput is an input type that accepts AlertNotificationRuleArgs and AlertNotificationRuleOutput values.
+// You can construct a concrete instance of `AlertNotificationRuleInput` via:
+//
+//	AlertNotificationRuleArgs{...}
+type AlertNotificationRuleInput interface {
+	pulumi.Input
+
+	ToAlertNotificationRuleOutput() AlertNotificationRuleOutput
+	ToAlertNotificationRuleOutputWithContext(context.Context) AlertNotificationRuleOutput
+}
+
+// A notification rule: which alert states trigger it, and where the notification is sent.
+type AlertNotificationRuleArgs struct {
+	Target  AlertTargetInput  `pulumi:"target"`
+	Trigger AlertTriggerInput `pulumi:"trigger"`
+}
+
+func (AlertNotificationRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertNotificationRule)(nil)).Elem()
+}
+
+func (i AlertNotificationRuleArgs) ToAlertNotificationRuleOutput() AlertNotificationRuleOutput {
+	return i.ToAlertNotificationRuleOutputWithContext(context.Background())
+}
+
+func (i AlertNotificationRuleArgs) ToAlertNotificationRuleOutputWithContext(ctx context.Context) AlertNotificationRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertNotificationRuleOutput)
+}
+
+// AlertNotificationRuleArrayInput is an input type that accepts AlertNotificationRuleArray and AlertNotificationRuleArrayOutput values.
+// You can construct a concrete instance of `AlertNotificationRuleArrayInput` via:
+//
+//	AlertNotificationRuleArray{ AlertNotificationRuleArgs{...} }
+type AlertNotificationRuleArrayInput interface {
+	pulumi.Input
+
+	ToAlertNotificationRuleArrayOutput() AlertNotificationRuleArrayOutput
+	ToAlertNotificationRuleArrayOutputWithContext(context.Context) AlertNotificationRuleArrayOutput
+}
+
+type AlertNotificationRuleArray []AlertNotificationRuleInput
+
+func (AlertNotificationRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertNotificationRule)(nil)).Elem()
+}
+
+func (i AlertNotificationRuleArray) ToAlertNotificationRuleArrayOutput() AlertNotificationRuleArrayOutput {
+	return i.ToAlertNotificationRuleArrayOutputWithContext(context.Background())
+}
+
+func (i AlertNotificationRuleArray) ToAlertNotificationRuleArrayOutputWithContext(ctx context.Context) AlertNotificationRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertNotificationRuleArrayOutput)
+}
+
+// A notification rule: which alert states trigger it, and where the notification is sent.
+type AlertNotificationRuleOutput struct{ *pulumi.OutputState }
+
+func (AlertNotificationRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertNotificationRule)(nil)).Elem()
+}
+
+func (o AlertNotificationRuleOutput) ToAlertNotificationRuleOutput() AlertNotificationRuleOutput {
+	return o
+}
+
+func (o AlertNotificationRuleOutput) ToAlertNotificationRuleOutputWithContext(ctx context.Context) AlertNotificationRuleOutput {
+	return o
+}
+
+func (o AlertNotificationRuleOutput) Target() AlertTargetOutput {
+	return o.ApplyT(func(v AlertNotificationRule) AlertTarget { return v.Target }).(AlertTargetOutput)
+}
+
+func (o AlertNotificationRuleOutput) Trigger() AlertTriggerOutput {
+	return o.ApplyT(func(v AlertNotificationRule) AlertTrigger { return v.Trigger }).(AlertTriggerOutput)
+}
+
+type AlertNotificationRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (AlertNotificationRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AlertNotificationRule)(nil)).Elem()
+}
+
+func (o AlertNotificationRuleArrayOutput) ToAlertNotificationRuleArrayOutput() AlertNotificationRuleArrayOutput {
+	return o
+}
+
+func (o AlertNotificationRuleArrayOutput) ToAlertNotificationRuleArrayOutputWithContext(ctx context.Context) AlertNotificationRuleArrayOutput {
+	return o
+}
+
+func (o AlertNotificationRuleArrayOutput) Index(i pulumi.IntInput) AlertNotificationRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AlertNotificationRule {
+		return vs[0].([]AlertNotificationRule)[vs[1].(int)]
+	}).(AlertNotificationRuleOutput)
+}
+
+// The query the alert runs, and the language it is written in.
+type AlertQuery struct {
+	// The query expression. For PromQL, the series value is returned in a field named value.
+	Expression string `pulumi:"expression"`
+	// The query language. Valid values: SQL, PROMQL.
+	Language AlertQueryLanguage `pulumi:"language"`
+}
+
+// AlertQueryInput is an input type that accepts AlertQueryArgs and AlertQueryOutput values.
+// You can construct a concrete instance of `AlertQueryInput` via:
+//
+//	AlertQueryArgs{...}
+type AlertQueryInput interface {
+	pulumi.Input
+
+	ToAlertQueryOutput() AlertQueryOutput
+	ToAlertQueryOutputWithContext(context.Context) AlertQueryOutput
+}
+
+// The query the alert runs, and the language it is written in.
+type AlertQueryArgs struct {
+	// The query expression. For PromQL, the series value is returned in a field named value.
+	Expression pulumi.StringInput `pulumi:"expression"`
+	// The query language. Valid values: SQL, PROMQL.
+	Language AlertQueryLanguageInput `pulumi:"language"`
+}
+
+func (AlertQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertQuery)(nil)).Elem()
+}
+
+func (i AlertQueryArgs) ToAlertQueryOutput() AlertQueryOutput {
+	return i.ToAlertQueryOutputWithContext(context.Background())
+}
+
+func (i AlertQueryArgs) ToAlertQueryOutputWithContext(ctx context.Context) AlertQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertQueryOutput)
+}
+
+func (i AlertQueryArgs) ToAlertQueryPtrOutput() AlertQueryPtrOutput {
+	return i.ToAlertQueryPtrOutputWithContext(context.Background())
+}
+
+func (i AlertQueryArgs) ToAlertQueryPtrOutputWithContext(ctx context.Context) AlertQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertQueryOutput).ToAlertQueryPtrOutputWithContext(ctx)
+}
+
+// AlertQueryPtrInput is an input type that accepts AlertQueryArgs, AlertQueryPtr and AlertQueryPtrOutput values.
+// You can construct a concrete instance of `AlertQueryPtrInput` via:
+//
+//	        AlertQueryArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertQueryPtrInput interface {
+	pulumi.Input
+
+	ToAlertQueryPtrOutput() AlertQueryPtrOutput
+	ToAlertQueryPtrOutputWithContext(context.Context) AlertQueryPtrOutput
+}
+
+type alertQueryPtrType AlertQueryArgs
+
+func AlertQueryPtr(v *AlertQueryArgs) AlertQueryPtrInput {
+	return (*alertQueryPtrType)(v)
+}
+
+func (*alertQueryPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertQuery)(nil)).Elem()
+}
+
+func (i *alertQueryPtrType) ToAlertQueryPtrOutput() AlertQueryPtrOutput {
+	return i.ToAlertQueryPtrOutputWithContext(context.Background())
+}
+
+func (i *alertQueryPtrType) ToAlertQueryPtrOutputWithContext(ctx context.Context) AlertQueryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertQueryPtrOutput)
+}
+
+// The query the alert runs, and the language it is written in.
+type AlertQueryOutput struct{ *pulumi.OutputState }
+
+func (AlertQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertQuery)(nil)).Elem()
+}
+
+func (o AlertQueryOutput) ToAlertQueryOutput() AlertQueryOutput {
+	return o
+}
+
+func (o AlertQueryOutput) ToAlertQueryOutputWithContext(ctx context.Context) AlertQueryOutput {
+	return o
+}
+
+func (o AlertQueryOutput) ToAlertQueryPtrOutput() AlertQueryPtrOutput {
+	return o.ToAlertQueryPtrOutputWithContext(context.Background())
+}
+
+func (o AlertQueryOutput) ToAlertQueryPtrOutputWithContext(ctx context.Context) AlertQueryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertQuery) *AlertQuery {
+		return &v
+	}).(AlertQueryPtrOutput)
+}
+
+// The query expression. For PromQL, the series value is returned in a field named value.
+func (o AlertQueryOutput) Expression() pulumi.StringOutput {
+	return o.ApplyT(func(v AlertQuery) string { return v.Expression }).(pulumi.StringOutput)
+}
+
+// The query language. Valid values: SQL, PROMQL.
+func (o AlertQueryOutput) Language() AlertQueryLanguageOutput {
+	return o.ApplyT(func(v AlertQuery) AlertQueryLanguage { return v.Language }).(AlertQueryLanguageOutput)
+}
+
+type AlertQueryPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertQueryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertQuery)(nil)).Elem()
+}
+
+func (o AlertQueryPtrOutput) ToAlertQueryPtrOutput() AlertQueryPtrOutput {
+	return o
+}
+
+func (o AlertQueryPtrOutput) ToAlertQueryPtrOutputWithContext(ctx context.Context) AlertQueryPtrOutput {
+	return o
+}
+
+func (o AlertQueryPtrOutput) Elem() AlertQueryOutput {
+	return o.ApplyT(func(v *AlertQuery) AlertQuery {
+		if v != nil {
+			return *v
+		}
+		var ret AlertQuery
+		return ret
+	}).(AlertQueryOutput)
+}
+
+// The query expression. For PromQL, the series value is returned in a field named value.
+func (o AlertQueryPtrOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertQuery) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Expression
+	}).(pulumi.StringPtrOutput)
+}
+
+// The query language. Valid values: SQL, PROMQL.
+func (o AlertQueryPtrOutput) Language() AlertQueryLanguagePtrOutput {
+	return o.ApplyT(func(v *AlertQuery) *AlertQueryLanguage {
+		if v == nil {
+			return nil
+		}
+		return &v.Language
+	}).(AlertQueryLanguagePtrOutput)
+}
+
+// The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
+type AlertRule struct {
+	SloRule       *AlertSloRule       `pulumi:"sloRule"`
+	TelemetryRule *AlertTelemetryRule `pulumi:"telemetryRule"`
+}
+
+// AlertRuleInput is an input type that accepts AlertRuleArgs and AlertRuleOutput values.
+// You can construct a concrete instance of `AlertRuleInput` via:
+//
+//	AlertRuleArgs{...}
+type AlertRuleInput interface {
+	pulumi.Input
+
+	ToAlertRuleOutput() AlertRuleOutput
+	ToAlertRuleOutputWithContext(context.Context) AlertRuleOutput
+}
+
+// The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
+type AlertRuleArgs struct {
+	SloRule       AlertSloRulePtrInput       `pulumi:"sloRule"`
+	TelemetryRule AlertTelemetryRulePtrInput `pulumi:"telemetryRule"`
+}
+
+func (AlertRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRule)(nil)).Elem()
+}
+
+func (i AlertRuleArgs) ToAlertRuleOutput() AlertRuleOutput {
+	return i.ToAlertRuleOutputWithContext(context.Background())
+}
+
+func (i AlertRuleArgs) ToAlertRuleOutputWithContext(ctx context.Context) AlertRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertRuleOutput)
+}
+
+// The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
+type AlertRuleOutput struct{ *pulumi.OutputState }
+
+func (AlertRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertRule)(nil)).Elem()
+}
+
+func (o AlertRuleOutput) ToAlertRuleOutput() AlertRuleOutput {
+	return o
+}
+
+func (o AlertRuleOutput) ToAlertRuleOutputWithContext(ctx context.Context) AlertRuleOutput {
+	return o
+}
+
+func (o AlertRuleOutput) SloRule() AlertSloRulePtrOutput {
+	return o.ApplyT(func(v AlertRule) *AlertSloRule { return v.SloRule }).(AlertSloRulePtrOutput)
+}
+
+func (o AlertRuleOutput) TelemetryRule() AlertTelemetryRulePtrOutput {
+	return o.ApplyT(func(v AlertRule) *AlertTelemetryRule { return v.TelemetryRule }).(AlertTelemetryRulePtrOutput)
+}
+
+type AlertRulePtrOutput struct{ *pulumi.OutputState }
+
+func (AlertRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertRule)(nil)).Elem()
+}
+
+func (o AlertRulePtrOutput) ToAlertRulePtrOutput() AlertRulePtrOutput {
+	return o
+}
+
+func (o AlertRulePtrOutput) ToAlertRulePtrOutputWithContext(ctx context.Context) AlertRulePtrOutput {
+	return o
+}
+
+func (o AlertRulePtrOutput) Elem() AlertRuleOutput {
+	return o.ApplyT(func(v *AlertRule) AlertRule {
+		if v != nil {
+			return *v
+		}
+		var ret AlertRule
+		return ret
+	}).(AlertRuleOutput)
+}
+
+func (o AlertRulePtrOutput) SloRule() AlertSloRulePtrOutput {
+	return o.ApplyT(func(v *AlertRule) *AlertSloRule {
+		if v == nil {
+			return nil
+		}
+		return v.SloRule
+	}).(AlertSloRulePtrOutput)
+}
+
+func (o AlertRulePtrOutput) TelemetryRule() AlertTelemetryRulePtrOutput {
+	return o.ApplyT(func(v *AlertRule) *AlertTelemetryRule {
+		if v == nil {
+			return nil
+		}
+		return v.TelemetryRule
+	}).(AlertTelemetryRulePtrOutput)
+}
+
+// What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+type AlertSloAlertCondition struct {
+	BurnRate    *AlertSloBurnRateCondition    `pulumi:"burnRate"`
+	ErrorBudget *AlertSloErrorBudgetCondition `pulumi:"errorBudget"`
+}
+
+// AlertSloAlertConditionInput is an input type that accepts AlertSloAlertConditionArgs and AlertSloAlertConditionOutput values.
+// You can construct a concrete instance of `AlertSloAlertConditionInput` via:
+//
+//	AlertSloAlertConditionArgs{...}
+type AlertSloAlertConditionInput interface {
+	pulumi.Input
+
+	ToAlertSloAlertConditionOutput() AlertSloAlertConditionOutput
+	ToAlertSloAlertConditionOutputWithContext(context.Context) AlertSloAlertConditionOutput
+}
+
+// What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+type AlertSloAlertConditionArgs struct {
+	BurnRate    AlertSloBurnRateConditionPtrInput    `pulumi:"burnRate"`
+	ErrorBudget AlertSloErrorBudgetConditionPtrInput `pulumi:"errorBudget"`
+}
+
+func (AlertSloAlertConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloAlertCondition)(nil)).Elem()
+}
+
+func (i AlertSloAlertConditionArgs) ToAlertSloAlertConditionOutput() AlertSloAlertConditionOutput {
+	return i.ToAlertSloAlertConditionOutputWithContext(context.Background())
+}
+
+func (i AlertSloAlertConditionArgs) ToAlertSloAlertConditionOutputWithContext(ctx context.Context) AlertSloAlertConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloAlertConditionOutput)
+}
+
+func (i AlertSloAlertConditionArgs) ToAlertSloAlertConditionPtrOutput() AlertSloAlertConditionPtrOutput {
+	return i.ToAlertSloAlertConditionPtrOutputWithContext(context.Background())
+}
+
+func (i AlertSloAlertConditionArgs) ToAlertSloAlertConditionPtrOutputWithContext(ctx context.Context) AlertSloAlertConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloAlertConditionOutput).ToAlertSloAlertConditionPtrOutputWithContext(ctx)
+}
+
+// AlertSloAlertConditionPtrInput is an input type that accepts AlertSloAlertConditionArgs, AlertSloAlertConditionPtr and AlertSloAlertConditionPtrOutput values.
+// You can construct a concrete instance of `AlertSloAlertConditionPtrInput` via:
+//
+//	        AlertSloAlertConditionArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertSloAlertConditionPtrInput interface {
+	pulumi.Input
+
+	ToAlertSloAlertConditionPtrOutput() AlertSloAlertConditionPtrOutput
+	ToAlertSloAlertConditionPtrOutputWithContext(context.Context) AlertSloAlertConditionPtrOutput
+}
+
+type alertSloAlertConditionPtrType AlertSloAlertConditionArgs
+
+func AlertSloAlertConditionPtr(v *AlertSloAlertConditionArgs) AlertSloAlertConditionPtrInput {
+	return (*alertSloAlertConditionPtrType)(v)
+}
+
+func (*alertSloAlertConditionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloAlertCondition)(nil)).Elem()
+}
+
+func (i *alertSloAlertConditionPtrType) ToAlertSloAlertConditionPtrOutput() AlertSloAlertConditionPtrOutput {
+	return i.ToAlertSloAlertConditionPtrOutputWithContext(context.Background())
+}
+
+func (i *alertSloAlertConditionPtrType) ToAlertSloAlertConditionPtrOutputWithContext(ctx context.Context) AlertSloAlertConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloAlertConditionPtrOutput)
+}
+
+// What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+type AlertSloAlertConditionOutput struct{ *pulumi.OutputState }
+
+func (AlertSloAlertConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloAlertCondition)(nil)).Elem()
+}
+
+func (o AlertSloAlertConditionOutput) ToAlertSloAlertConditionOutput() AlertSloAlertConditionOutput {
+	return o
+}
+
+func (o AlertSloAlertConditionOutput) ToAlertSloAlertConditionOutputWithContext(ctx context.Context) AlertSloAlertConditionOutput {
+	return o
+}
+
+func (o AlertSloAlertConditionOutput) ToAlertSloAlertConditionPtrOutput() AlertSloAlertConditionPtrOutput {
+	return o.ToAlertSloAlertConditionPtrOutputWithContext(context.Background())
+}
+
+func (o AlertSloAlertConditionOutput) ToAlertSloAlertConditionPtrOutputWithContext(ctx context.Context) AlertSloAlertConditionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertSloAlertCondition) *AlertSloAlertCondition {
+		return &v
+	}).(AlertSloAlertConditionPtrOutput)
+}
+
+func (o AlertSloAlertConditionOutput) BurnRate() AlertSloBurnRateConditionPtrOutput {
+	return o.ApplyT(func(v AlertSloAlertCondition) *AlertSloBurnRateCondition { return v.BurnRate }).(AlertSloBurnRateConditionPtrOutput)
+}
+
+func (o AlertSloAlertConditionOutput) ErrorBudget() AlertSloErrorBudgetConditionPtrOutput {
+	return o.ApplyT(func(v AlertSloAlertCondition) *AlertSloErrorBudgetCondition { return v.ErrorBudget }).(AlertSloErrorBudgetConditionPtrOutput)
+}
+
+type AlertSloAlertConditionPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertSloAlertConditionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloAlertCondition)(nil)).Elem()
+}
+
+func (o AlertSloAlertConditionPtrOutput) ToAlertSloAlertConditionPtrOutput() AlertSloAlertConditionPtrOutput {
+	return o
+}
+
+func (o AlertSloAlertConditionPtrOutput) ToAlertSloAlertConditionPtrOutputWithContext(ctx context.Context) AlertSloAlertConditionPtrOutput {
+	return o
+}
+
+func (o AlertSloAlertConditionPtrOutput) Elem() AlertSloAlertConditionOutput {
+	return o.ApplyT(func(v *AlertSloAlertCondition) AlertSloAlertCondition {
+		if v != nil {
+			return *v
+		}
+		var ret AlertSloAlertCondition
+		return ret
+	}).(AlertSloAlertConditionOutput)
+}
+
+func (o AlertSloAlertConditionPtrOutput) BurnRate() AlertSloBurnRateConditionPtrOutput {
+	return o.ApplyT(func(v *AlertSloAlertCondition) *AlertSloBurnRateCondition {
+		if v == nil {
+			return nil
+		}
+		return v.BurnRate
+	}).(AlertSloBurnRateConditionPtrOutput)
+}
+
+func (o AlertSloAlertConditionPtrOutput) ErrorBudget() AlertSloErrorBudgetConditionPtrOutput {
+	return o.ApplyT(func(v *AlertSloAlertCondition) *AlertSloErrorBudgetCondition {
+		if v == nil {
+			return nil
+		}
+		return v.ErrorBudget
+	}).(AlertSloErrorBudgetConditionPtrOutput)
+}
+
+// A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+type AlertSloBurnRateCondition struct {
+	// The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+	CriticalThreshold *float64 `pulumi:"criticalThreshold"`
+	// The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+	ShortWindowMinutes *int `pulumi:"shortWindowMinutes"`
+	// The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+	WarningThreshold *float64 `pulumi:"warningThreshold"`
+	// The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+	WindowMinutes int `pulumi:"windowMinutes"`
+}
+
+// AlertSloBurnRateConditionInput is an input type that accepts AlertSloBurnRateConditionArgs and AlertSloBurnRateConditionOutput values.
+// You can construct a concrete instance of `AlertSloBurnRateConditionInput` via:
+//
+//	AlertSloBurnRateConditionArgs{...}
+type AlertSloBurnRateConditionInput interface {
+	pulumi.Input
+
+	ToAlertSloBurnRateConditionOutput() AlertSloBurnRateConditionOutput
+	ToAlertSloBurnRateConditionOutputWithContext(context.Context) AlertSloBurnRateConditionOutput
+}
+
+// A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+type AlertSloBurnRateConditionArgs struct {
+	// The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+	CriticalThreshold pulumi.Float64PtrInput `pulumi:"criticalThreshold"`
+	// The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+	ShortWindowMinutes pulumi.IntPtrInput `pulumi:"shortWindowMinutes"`
+	// The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+	WarningThreshold pulumi.Float64PtrInput `pulumi:"warningThreshold"`
+	// The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+	WindowMinutes pulumi.IntInput `pulumi:"windowMinutes"`
+}
+
+func (AlertSloBurnRateConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloBurnRateCondition)(nil)).Elem()
+}
+
+func (i AlertSloBurnRateConditionArgs) ToAlertSloBurnRateConditionOutput() AlertSloBurnRateConditionOutput {
+	return i.ToAlertSloBurnRateConditionOutputWithContext(context.Background())
+}
+
+func (i AlertSloBurnRateConditionArgs) ToAlertSloBurnRateConditionOutputWithContext(ctx context.Context) AlertSloBurnRateConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloBurnRateConditionOutput)
+}
+
+func (i AlertSloBurnRateConditionArgs) ToAlertSloBurnRateConditionPtrOutput() AlertSloBurnRateConditionPtrOutput {
+	return i.ToAlertSloBurnRateConditionPtrOutputWithContext(context.Background())
+}
+
+func (i AlertSloBurnRateConditionArgs) ToAlertSloBurnRateConditionPtrOutputWithContext(ctx context.Context) AlertSloBurnRateConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloBurnRateConditionOutput).ToAlertSloBurnRateConditionPtrOutputWithContext(ctx)
+}
+
+// AlertSloBurnRateConditionPtrInput is an input type that accepts AlertSloBurnRateConditionArgs, AlertSloBurnRateConditionPtr and AlertSloBurnRateConditionPtrOutput values.
+// You can construct a concrete instance of `AlertSloBurnRateConditionPtrInput` via:
+//
+//	        AlertSloBurnRateConditionArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertSloBurnRateConditionPtrInput interface {
+	pulumi.Input
+
+	ToAlertSloBurnRateConditionPtrOutput() AlertSloBurnRateConditionPtrOutput
+	ToAlertSloBurnRateConditionPtrOutputWithContext(context.Context) AlertSloBurnRateConditionPtrOutput
+}
+
+type alertSloBurnRateConditionPtrType AlertSloBurnRateConditionArgs
+
+func AlertSloBurnRateConditionPtr(v *AlertSloBurnRateConditionArgs) AlertSloBurnRateConditionPtrInput {
+	return (*alertSloBurnRateConditionPtrType)(v)
+}
+
+func (*alertSloBurnRateConditionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloBurnRateCondition)(nil)).Elem()
+}
+
+func (i *alertSloBurnRateConditionPtrType) ToAlertSloBurnRateConditionPtrOutput() AlertSloBurnRateConditionPtrOutput {
+	return i.ToAlertSloBurnRateConditionPtrOutputWithContext(context.Background())
+}
+
+func (i *alertSloBurnRateConditionPtrType) ToAlertSloBurnRateConditionPtrOutputWithContext(ctx context.Context) AlertSloBurnRateConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloBurnRateConditionPtrOutput)
+}
+
+// A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+type AlertSloBurnRateConditionOutput struct{ *pulumi.OutputState }
+
+func (AlertSloBurnRateConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloBurnRateCondition)(nil)).Elem()
+}
+
+func (o AlertSloBurnRateConditionOutput) ToAlertSloBurnRateConditionOutput() AlertSloBurnRateConditionOutput {
+	return o
+}
+
+func (o AlertSloBurnRateConditionOutput) ToAlertSloBurnRateConditionOutputWithContext(ctx context.Context) AlertSloBurnRateConditionOutput {
+	return o
+}
+
+func (o AlertSloBurnRateConditionOutput) ToAlertSloBurnRateConditionPtrOutput() AlertSloBurnRateConditionPtrOutput {
+	return o.ToAlertSloBurnRateConditionPtrOutputWithContext(context.Background())
+}
+
+func (o AlertSloBurnRateConditionOutput) ToAlertSloBurnRateConditionPtrOutputWithContext(ctx context.Context) AlertSloBurnRateConditionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertSloBurnRateCondition) *AlertSloBurnRateCondition {
+		return &v
+	}).(AlertSloBurnRateConditionPtrOutput)
+}
+
+// The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+func (o AlertSloBurnRateConditionOutput) CriticalThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertSloBurnRateCondition) *float64 { return v.CriticalThreshold }).(pulumi.Float64PtrOutput)
+}
+
+// The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+func (o AlertSloBurnRateConditionOutput) ShortWindowMinutes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertSloBurnRateCondition) *int { return v.ShortWindowMinutes }).(pulumi.IntPtrOutput)
+}
+
+// The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+func (o AlertSloBurnRateConditionOutput) WarningThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertSloBurnRateCondition) *float64 { return v.WarningThreshold }).(pulumi.Float64PtrOutput)
+}
+
+// The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+func (o AlertSloBurnRateConditionOutput) WindowMinutes() pulumi.IntOutput {
+	return o.ApplyT(func(v AlertSloBurnRateCondition) int { return v.WindowMinutes }).(pulumi.IntOutput)
+}
+
+type AlertSloBurnRateConditionPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertSloBurnRateConditionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloBurnRateCondition)(nil)).Elem()
+}
+
+func (o AlertSloBurnRateConditionPtrOutput) ToAlertSloBurnRateConditionPtrOutput() AlertSloBurnRateConditionPtrOutput {
+	return o
+}
+
+func (o AlertSloBurnRateConditionPtrOutput) ToAlertSloBurnRateConditionPtrOutputWithContext(ctx context.Context) AlertSloBurnRateConditionPtrOutput {
+	return o
+}
+
+func (o AlertSloBurnRateConditionPtrOutput) Elem() AlertSloBurnRateConditionOutput {
+	return o.ApplyT(func(v *AlertSloBurnRateCondition) AlertSloBurnRateCondition {
+		if v != nil {
+			return *v
+		}
+		var ret AlertSloBurnRateCondition
+		return ret
+	}).(AlertSloBurnRateConditionOutput)
+}
+
+// The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+func (o AlertSloBurnRateConditionPtrOutput) CriticalThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertSloBurnRateCondition) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.CriticalThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+// The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+func (o AlertSloBurnRateConditionPtrOutput) ShortWindowMinutes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertSloBurnRateCondition) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ShortWindowMinutes
+	}).(pulumi.IntPtrOutput)
+}
+
+// The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+func (o AlertSloBurnRateConditionPtrOutput) WarningThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertSloBurnRateCondition) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.WarningThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+// The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+func (o AlertSloBurnRateConditionPtrOutput) WindowMinutes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertSloBurnRateCondition) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.WindowMinutes
+	}).(pulumi.IntPtrOutput)
+}
+
+// An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+type AlertSloErrorBudgetCondition struct {
+	// The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+	CriticalThreshold *float64 `pulumi:"criticalThreshold"`
+	// The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+	WarningThreshold *float64 `pulumi:"warningThreshold"`
+}
+
+// AlertSloErrorBudgetConditionInput is an input type that accepts AlertSloErrorBudgetConditionArgs and AlertSloErrorBudgetConditionOutput values.
+// You can construct a concrete instance of `AlertSloErrorBudgetConditionInput` via:
+//
+//	AlertSloErrorBudgetConditionArgs{...}
+type AlertSloErrorBudgetConditionInput interface {
+	pulumi.Input
+
+	ToAlertSloErrorBudgetConditionOutput() AlertSloErrorBudgetConditionOutput
+	ToAlertSloErrorBudgetConditionOutputWithContext(context.Context) AlertSloErrorBudgetConditionOutput
+}
+
+// An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+type AlertSloErrorBudgetConditionArgs struct {
+	// The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+	CriticalThreshold pulumi.Float64PtrInput `pulumi:"criticalThreshold"`
+	// The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+	WarningThreshold pulumi.Float64PtrInput `pulumi:"warningThreshold"`
+}
+
+func (AlertSloErrorBudgetConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloErrorBudgetCondition)(nil)).Elem()
+}
+
+func (i AlertSloErrorBudgetConditionArgs) ToAlertSloErrorBudgetConditionOutput() AlertSloErrorBudgetConditionOutput {
+	return i.ToAlertSloErrorBudgetConditionOutputWithContext(context.Background())
+}
+
+func (i AlertSloErrorBudgetConditionArgs) ToAlertSloErrorBudgetConditionOutputWithContext(ctx context.Context) AlertSloErrorBudgetConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloErrorBudgetConditionOutput)
+}
+
+func (i AlertSloErrorBudgetConditionArgs) ToAlertSloErrorBudgetConditionPtrOutput() AlertSloErrorBudgetConditionPtrOutput {
+	return i.ToAlertSloErrorBudgetConditionPtrOutputWithContext(context.Background())
+}
+
+func (i AlertSloErrorBudgetConditionArgs) ToAlertSloErrorBudgetConditionPtrOutputWithContext(ctx context.Context) AlertSloErrorBudgetConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloErrorBudgetConditionOutput).ToAlertSloErrorBudgetConditionPtrOutputWithContext(ctx)
+}
+
+// AlertSloErrorBudgetConditionPtrInput is an input type that accepts AlertSloErrorBudgetConditionArgs, AlertSloErrorBudgetConditionPtr and AlertSloErrorBudgetConditionPtrOutput values.
+// You can construct a concrete instance of `AlertSloErrorBudgetConditionPtrInput` via:
+//
+//	        AlertSloErrorBudgetConditionArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertSloErrorBudgetConditionPtrInput interface {
+	pulumi.Input
+
+	ToAlertSloErrorBudgetConditionPtrOutput() AlertSloErrorBudgetConditionPtrOutput
+	ToAlertSloErrorBudgetConditionPtrOutputWithContext(context.Context) AlertSloErrorBudgetConditionPtrOutput
+}
+
+type alertSloErrorBudgetConditionPtrType AlertSloErrorBudgetConditionArgs
+
+func AlertSloErrorBudgetConditionPtr(v *AlertSloErrorBudgetConditionArgs) AlertSloErrorBudgetConditionPtrInput {
+	return (*alertSloErrorBudgetConditionPtrType)(v)
+}
+
+func (*alertSloErrorBudgetConditionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloErrorBudgetCondition)(nil)).Elem()
+}
+
+func (i *alertSloErrorBudgetConditionPtrType) ToAlertSloErrorBudgetConditionPtrOutput() AlertSloErrorBudgetConditionPtrOutput {
+	return i.ToAlertSloErrorBudgetConditionPtrOutputWithContext(context.Background())
+}
+
+func (i *alertSloErrorBudgetConditionPtrType) ToAlertSloErrorBudgetConditionPtrOutputWithContext(ctx context.Context) AlertSloErrorBudgetConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloErrorBudgetConditionPtrOutput)
+}
+
+// An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+type AlertSloErrorBudgetConditionOutput struct{ *pulumi.OutputState }
+
+func (AlertSloErrorBudgetConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloErrorBudgetCondition)(nil)).Elem()
+}
+
+func (o AlertSloErrorBudgetConditionOutput) ToAlertSloErrorBudgetConditionOutput() AlertSloErrorBudgetConditionOutput {
+	return o
+}
+
+func (o AlertSloErrorBudgetConditionOutput) ToAlertSloErrorBudgetConditionOutputWithContext(ctx context.Context) AlertSloErrorBudgetConditionOutput {
+	return o
+}
+
+func (o AlertSloErrorBudgetConditionOutput) ToAlertSloErrorBudgetConditionPtrOutput() AlertSloErrorBudgetConditionPtrOutput {
+	return o.ToAlertSloErrorBudgetConditionPtrOutputWithContext(context.Background())
+}
+
+func (o AlertSloErrorBudgetConditionOutput) ToAlertSloErrorBudgetConditionPtrOutputWithContext(ctx context.Context) AlertSloErrorBudgetConditionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertSloErrorBudgetCondition) *AlertSloErrorBudgetCondition {
+		return &v
+	}).(AlertSloErrorBudgetConditionPtrOutput)
+}
+
+// The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+func (o AlertSloErrorBudgetConditionOutput) CriticalThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertSloErrorBudgetCondition) *float64 { return v.CriticalThreshold }).(pulumi.Float64PtrOutput)
+}
+
+// The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+func (o AlertSloErrorBudgetConditionOutput) WarningThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v AlertSloErrorBudgetCondition) *float64 { return v.WarningThreshold }).(pulumi.Float64PtrOutput)
+}
+
+type AlertSloErrorBudgetConditionPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertSloErrorBudgetConditionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloErrorBudgetCondition)(nil)).Elem()
+}
+
+func (o AlertSloErrorBudgetConditionPtrOutput) ToAlertSloErrorBudgetConditionPtrOutput() AlertSloErrorBudgetConditionPtrOutput {
+	return o
+}
+
+func (o AlertSloErrorBudgetConditionPtrOutput) ToAlertSloErrorBudgetConditionPtrOutputWithContext(ctx context.Context) AlertSloErrorBudgetConditionPtrOutput {
+	return o
+}
+
+func (o AlertSloErrorBudgetConditionPtrOutput) Elem() AlertSloErrorBudgetConditionOutput {
+	return o.ApplyT(func(v *AlertSloErrorBudgetCondition) AlertSloErrorBudgetCondition {
+		if v != nil {
+			return *v
+		}
+		var ret AlertSloErrorBudgetCondition
+		return ret
+	}).(AlertSloErrorBudgetConditionOutput)
+}
+
+// The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+func (o AlertSloErrorBudgetConditionPtrOutput) CriticalThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertSloErrorBudgetCondition) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.CriticalThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+// The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+func (o AlertSloErrorBudgetConditionPtrOutput) WarningThreshold() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *AlertSloErrorBudgetCondition) *float64 {
+		if v == nil {
+			return nil
+		}
+		return v.WarningThreshold
+	}).(pulumi.Float64PtrOutput)
+}
+
+// How often the alert is evaluated, and how long a change must last before the state changes.
+type AlertSloEvaluation struct {
+	// The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+	IntervalSeconds int `pulumi:"intervalSeconds"`
+	// How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+	PendingDurationSeconds *int `pulumi:"pendingDurationSeconds"`
+	// How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+	RecoveryDurationSeconds *int `pulumi:"recoveryDurationSeconds"`
+}
+
+// AlertSloEvaluationInput is an input type that accepts AlertSloEvaluationArgs and AlertSloEvaluationOutput values.
+// You can construct a concrete instance of `AlertSloEvaluationInput` via:
+//
+//	AlertSloEvaluationArgs{...}
+type AlertSloEvaluationInput interface {
+	pulumi.Input
+
+	ToAlertSloEvaluationOutput() AlertSloEvaluationOutput
+	ToAlertSloEvaluationOutputWithContext(context.Context) AlertSloEvaluationOutput
+}
+
+// How often the alert is evaluated, and how long a change must last before the state changes.
+type AlertSloEvaluationArgs struct {
+	// The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+	IntervalSeconds pulumi.IntInput `pulumi:"intervalSeconds"`
+	// How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+	PendingDurationSeconds pulumi.IntPtrInput `pulumi:"pendingDurationSeconds"`
+	// How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+	RecoveryDurationSeconds pulumi.IntPtrInput `pulumi:"recoveryDurationSeconds"`
+}
+
+func (AlertSloEvaluationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloEvaluation)(nil)).Elem()
+}
+
+func (i AlertSloEvaluationArgs) ToAlertSloEvaluationOutput() AlertSloEvaluationOutput {
+	return i.ToAlertSloEvaluationOutputWithContext(context.Background())
+}
+
+func (i AlertSloEvaluationArgs) ToAlertSloEvaluationOutputWithContext(ctx context.Context) AlertSloEvaluationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloEvaluationOutput)
+}
+
+func (i AlertSloEvaluationArgs) ToAlertSloEvaluationPtrOutput() AlertSloEvaluationPtrOutput {
+	return i.ToAlertSloEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (i AlertSloEvaluationArgs) ToAlertSloEvaluationPtrOutputWithContext(ctx context.Context) AlertSloEvaluationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloEvaluationOutput).ToAlertSloEvaluationPtrOutputWithContext(ctx)
+}
+
+// AlertSloEvaluationPtrInput is an input type that accepts AlertSloEvaluationArgs, AlertSloEvaluationPtr and AlertSloEvaluationPtrOutput values.
+// You can construct a concrete instance of `AlertSloEvaluationPtrInput` via:
+//
+//	        AlertSloEvaluationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertSloEvaluationPtrInput interface {
+	pulumi.Input
+
+	ToAlertSloEvaluationPtrOutput() AlertSloEvaluationPtrOutput
+	ToAlertSloEvaluationPtrOutputWithContext(context.Context) AlertSloEvaluationPtrOutput
+}
+
+type alertSloEvaluationPtrType AlertSloEvaluationArgs
+
+func AlertSloEvaluationPtr(v *AlertSloEvaluationArgs) AlertSloEvaluationPtrInput {
+	return (*alertSloEvaluationPtrType)(v)
+}
+
+func (*alertSloEvaluationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloEvaluation)(nil)).Elem()
+}
+
+func (i *alertSloEvaluationPtrType) ToAlertSloEvaluationPtrOutput() AlertSloEvaluationPtrOutput {
+	return i.ToAlertSloEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (i *alertSloEvaluationPtrType) ToAlertSloEvaluationPtrOutputWithContext(ctx context.Context) AlertSloEvaluationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloEvaluationPtrOutput)
+}
+
+// How often the alert is evaluated, and how long a change must last before the state changes.
+type AlertSloEvaluationOutput struct{ *pulumi.OutputState }
+
+func (AlertSloEvaluationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloEvaluation)(nil)).Elem()
+}
+
+func (o AlertSloEvaluationOutput) ToAlertSloEvaluationOutput() AlertSloEvaluationOutput {
+	return o
+}
+
+func (o AlertSloEvaluationOutput) ToAlertSloEvaluationOutputWithContext(ctx context.Context) AlertSloEvaluationOutput {
+	return o
+}
+
+func (o AlertSloEvaluationOutput) ToAlertSloEvaluationPtrOutput() AlertSloEvaluationPtrOutput {
+	return o.ToAlertSloEvaluationPtrOutputWithContext(context.Background())
+}
+
+func (o AlertSloEvaluationOutput) ToAlertSloEvaluationPtrOutputWithContext(ctx context.Context) AlertSloEvaluationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertSloEvaluation) *AlertSloEvaluation {
+		return &v
+	}).(AlertSloEvaluationPtrOutput)
+}
+
+// The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+func (o AlertSloEvaluationOutput) IntervalSeconds() pulumi.IntOutput {
+	return o.ApplyT(func(v AlertSloEvaluation) int { return v.IntervalSeconds }).(pulumi.IntOutput)
+}
+
+// How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+func (o AlertSloEvaluationOutput) PendingDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertSloEvaluation) *int { return v.PendingDurationSeconds }).(pulumi.IntPtrOutput)
+}
+
+// How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+func (o AlertSloEvaluationOutput) RecoveryDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AlertSloEvaluation) *int { return v.RecoveryDurationSeconds }).(pulumi.IntPtrOutput)
+}
+
+type AlertSloEvaluationPtrOutput struct{ *pulumi.OutputState }
+
+func (AlertSloEvaluationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloEvaluation)(nil)).Elem()
+}
+
+func (o AlertSloEvaluationPtrOutput) ToAlertSloEvaluationPtrOutput() AlertSloEvaluationPtrOutput {
+	return o
+}
+
+func (o AlertSloEvaluationPtrOutput) ToAlertSloEvaluationPtrOutputWithContext(ctx context.Context) AlertSloEvaluationPtrOutput {
+	return o
+}
+
+func (o AlertSloEvaluationPtrOutput) Elem() AlertSloEvaluationOutput {
+	return o.ApplyT(func(v *AlertSloEvaluation) AlertSloEvaluation {
+		if v != nil {
+			return *v
+		}
+		var ret AlertSloEvaluation
+		return ret
+	}).(AlertSloEvaluationOutput)
+}
+
+// The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+func (o AlertSloEvaluationPtrOutput) IntervalSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertSloEvaluation) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.IntervalSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+func (o AlertSloEvaluationPtrOutput) PendingDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertSloEvaluation) *int {
+		if v == nil {
+			return nil
+		}
+		return v.PendingDurationSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+func (o AlertSloEvaluationPtrOutput) RecoveryDurationSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AlertSloEvaluation) *int {
+		if v == nil {
+			return nil
+		}
+		return v.RecoveryDurationSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+type AlertSloRule struct {
+	Condition  AlertSloAlertCondition `pulumi:"condition"`
+	Evaluation AlertSloEvaluation     `pulumi:"evaluation"`
+	NoData     *AlertNoData           `pulumi:"noData"`
+	// The ID of the SLO. It must be in the same space as the alert.
+	SloId string `pulumi:"sloId"`
+}
+
+// AlertSloRuleInput is an input type that accepts AlertSloRuleArgs and AlertSloRuleOutput values.
+// You can construct a concrete instance of `AlertSloRuleInput` via:
+//
+//	AlertSloRuleArgs{...}
+type AlertSloRuleInput interface {
+	pulumi.Input
+
+	ToAlertSloRuleOutput() AlertSloRuleOutput
+	ToAlertSloRuleOutputWithContext(context.Context) AlertSloRuleOutput
+}
+
+// A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+type AlertSloRuleArgs struct {
+	Condition  AlertSloAlertConditionInput `pulumi:"condition"`
+	Evaluation AlertSloEvaluationInput     `pulumi:"evaluation"`
+	NoData     AlertNoDataPtrInput         `pulumi:"noData"`
+	// The ID of the SLO. It must be in the same space as the alert.
+	SloId pulumi.StringInput `pulumi:"sloId"`
+}
+
+func (AlertSloRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloRule)(nil)).Elem()
+}
+
+func (i AlertSloRuleArgs) ToAlertSloRuleOutput() AlertSloRuleOutput {
+	return i.ToAlertSloRuleOutputWithContext(context.Background())
+}
+
+func (i AlertSloRuleArgs) ToAlertSloRuleOutputWithContext(ctx context.Context) AlertSloRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloRuleOutput)
+}
+
+func (i AlertSloRuleArgs) ToAlertSloRulePtrOutput() AlertSloRulePtrOutput {
+	return i.ToAlertSloRulePtrOutputWithContext(context.Background())
+}
+
+func (i AlertSloRuleArgs) ToAlertSloRulePtrOutputWithContext(ctx context.Context) AlertSloRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloRuleOutput).ToAlertSloRulePtrOutputWithContext(ctx)
+}
+
+// AlertSloRulePtrInput is an input type that accepts AlertSloRuleArgs, AlertSloRulePtr and AlertSloRulePtrOutput values.
+// You can construct a concrete instance of `AlertSloRulePtrInput` via:
+//
+//	        AlertSloRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertSloRulePtrInput interface {
+	pulumi.Input
+
+	ToAlertSloRulePtrOutput() AlertSloRulePtrOutput
+	ToAlertSloRulePtrOutputWithContext(context.Context) AlertSloRulePtrOutput
+}
+
+type alertSloRulePtrType AlertSloRuleArgs
+
+func AlertSloRulePtr(v *AlertSloRuleArgs) AlertSloRulePtrInput {
+	return (*alertSloRulePtrType)(v)
+}
+
+func (*alertSloRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloRule)(nil)).Elem()
+}
+
+func (i *alertSloRulePtrType) ToAlertSloRulePtrOutput() AlertSloRulePtrOutput {
+	return i.ToAlertSloRulePtrOutputWithContext(context.Background())
+}
+
+func (i *alertSloRulePtrType) ToAlertSloRulePtrOutputWithContext(ctx context.Context) AlertSloRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertSloRulePtrOutput)
+}
+
+// A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+type AlertSloRuleOutput struct{ *pulumi.OutputState }
+
+func (AlertSloRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertSloRule)(nil)).Elem()
+}
+
+func (o AlertSloRuleOutput) ToAlertSloRuleOutput() AlertSloRuleOutput {
+	return o
+}
+
+func (o AlertSloRuleOutput) ToAlertSloRuleOutputWithContext(ctx context.Context) AlertSloRuleOutput {
+	return o
+}
+
+func (o AlertSloRuleOutput) ToAlertSloRulePtrOutput() AlertSloRulePtrOutput {
+	return o.ToAlertSloRulePtrOutputWithContext(context.Background())
+}
+
+func (o AlertSloRuleOutput) ToAlertSloRulePtrOutputWithContext(ctx context.Context) AlertSloRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertSloRule) *AlertSloRule {
+		return &v
+	}).(AlertSloRulePtrOutput)
+}
+
+func (o AlertSloRuleOutput) Condition() AlertSloAlertConditionOutput {
+	return o.ApplyT(func(v AlertSloRule) AlertSloAlertCondition { return v.Condition }).(AlertSloAlertConditionOutput)
+}
+
+func (o AlertSloRuleOutput) Evaluation() AlertSloEvaluationOutput {
+	return o.ApplyT(func(v AlertSloRule) AlertSloEvaluation { return v.Evaluation }).(AlertSloEvaluationOutput)
+}
+
+func (o AlertSloRuleOutput) NoData() AlertNoDataPtrOutput {
+	return o.ApplyT(func(v AlertSloRule) *AlertNoData { return v.NoData }).(AlertNoDataPtrOutput)
+}
+
+// The ID of the SLO. It must be in the same space as the alert.
+func (o AlertSloRuleOutput) SloId() pulumi.StringOutput {
+	return o.ApplyT(func(v AlertSloRule) string { return v.SloId }).(pulumi.StringOutput)
+}
+
+type AlertSloRulePtrOutput struct{ *pulumi.OutputState }
+
+func (AlertSloRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertSloRule)(nil)).Elem()
+}
+
+func (o AlertSloRulePtrOutput) ToAlertSloRulePtrOutput() AlertSloRulePtrOutput {
+	return o
+}
+
+func (o AlertSloRulePtrOutput) ToAlertSloRulePtrOutputWithContext(ctx context.Context) AlertSloRulePtrOutput {
+	return o
+}
+
+func (o AlertSloRulePtrOutput) Elem() AlertSloRuleOutput {
+	return o.ApplyT(func(v *AlertSloRule) AlertSloRule {
+		if v != nil {
+			return *v
+		}
+		var ret AlertSloRule
+		return ret
+	}).(AlertSloRuleOutput)
+}
+
+func (o AlertSloRulePtrOutput) Condition() AlertSloAlertConditionPtrOutput {
+	return o.ApplyT(func(v *AlertSloRule) *AlertSloAlertCondition {
+		if v == nil {
+			return nil
+		}
+		return &v.Condition
+	}).(AlertSloAlertConditionPtrOutput)
+}
+
+func (o AlertSloRulePtrOutput) Evaluation() AlertSloEvaluationPtrOutput {
+	return o.ApplyT(func(v *AlertSloRule) *AlertSloEvaluation {
+		if v == nil {
+			return nil
+		}
+		return &v.Evaluation
+	}).(AlertSloEvaluationPtrOutput)
+}
+
+func (o AlertSloRulePtrOutput) NoData() AlertNoDataPtrOutput {
+	return o.ApplyT(func(v *AlertSloRule) *AlertNoData {
+		if v == nil {
+			return nil
+		}
+		return v.NoData
+	}).(AlertNoDataPtrOutput)
+}
+
+// The ID of the SLO. It must be in the same space as the alert.
+func (o AlertSloRulePtrOutput) SloId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AlertSloRule) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SloId
+	}).(pulumi.StringPtrOutput)
+}
+
+// A key-value pair to associate with a resource.
+type AlertTag struct {
+	// The key name of the tag.
+	Key string `pulumi:"key"`
+	// The value for the tag.
+	Value string `pulumi:"value"`
+}
+
+// Where the notification is sent.
+type AlertTarget struct {
+	// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
+	Arn      string            `pulumi:"arn"`
+	Metadata map[string]string `pulumi:"metadata"`
+	// The target type. Valid values: sns, slack, pagerduty, investigation.
+	Type AlertTargetType `pulumi:"type"`
+}
+
+// AlertTargetInput is an input type that accepts AlertTargetArgs and AlertTargetOutput values.
+// You can construct a concrete instance of `AlertTargetInput` via:
+//
+//	AlertTargetArgs{...}
+type AlertTargetInput interface {
+	pulumi.Input
+
+	ToAlertTargetOutput() AlertTargetOutput
+	ToAlertTargetOutputWithContext(context.Context) AlertTargetOutput
+}
+
+// Where the notification is sent.
+type AlertTargetArgs struct {
+	// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
+	Arn      pulumi.StringInput    `pulumi:"arn"`
+	Metadata pulumi.StringMapInput `pulumi:"metadata"`
+	// The target type. Valid values: sns, slack, pagerduty, investigation.
+	Type AlertTargetTypeInput `pulumi:"type"`
+}
+
+func (AlertTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertTarget)(nil)).Elem()
+}
+
+func (i AlertTargetArgs) ToAlertTargetOutput() AlertTargetOutput {
+	return i.ToAlertTargetOutputWithContext(context.Background())
+}
+
+func (i AlertTargetArgs) ToAlertTargetOutputWithContext(ctx context.Context) AlertTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertTargetOutput)
+}
+
+// Where the notification is sent.
+type AlertTargetOutput struct{ *pulumi.OutputState }
+
+func (AlertTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertTarget)(nil)).Elem()
+}
+
+func (o AlertTargetOutput) ToAlertTargetOutput() AlertTargetOutput {
+	return o
+}
+
+func (o AlertTargetOutput) ToAlertTargetOutputWithContext(ctx context.Context) AlertTargetOutput {
+	return o
+}
+
+// The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
+func (o AlertTargetOutput) Arn() pulumi.StringOutput {
+	return o.ApplyT(func(v AlertTarget) string { return v.Arn }).(pulumi.StringOutput)
+}
+
+func (o AlertTargetOutput) Metadata() pulumi.StringMapOutput {
+	return o.ApplyT(func(v AlertTarget) map[string]string { return v.Metadata }).(pulumi.StringMapOutput)
+}
+
+// The target type. Valid values: sns, slack, pagerduty, investigation.
+func (o AlertTargetOutput) Type() AlertTargetTypeOutput {
+	return o.ApplyT(func(v AlertTarget) AlertTargetType { return v.Type }).(AlertTargetTypeOutput)
+}
+
+// A rule that queries telemetry, evaluates the result against a condition, and sets how missing data is handled.
+type AlertTelemetryRule struct {
+	Condition  AlertCondition  `pulumi:"condition"`
+	Evaluation AlertEvaluation `pulumi:"evaluation"`
+	NoData     *AlertNoData    `pulumi:"noData"`
+	Query      AlertQuery      `pulumi:"query"`
+}
+
+// AlertTelemetryRuleInput is an input type that accepts AlertTelemetryRuleArgs and AlertTelemetryRuleOutput values.
+// You can construct a concrete instance of `AlertTelemetryRuleInput` via:
+//
+//	AlertTelemetryRuleArgs{...}
+type AlertTelemetryRuleInput interface {
+	pulumi.Input
+
+	ToAlertTelemetryRuleOutput() AlertTelemetryRuleOutput
+	ToAlertTelemetryRuleOutputWithContext(context.Context) AlertTelemetryRuleOutput
+}
+
+// A rule that queries telemetry, evaluates the result against a condition, and sets how missing data is handled.
+type AlertTelemetryRuleArgs struct {
+	Condition  AlertConditionInput  `pulumi:"condition"`
+	Evaluation AlertEvaluationInput `pulumi:"evaluation"`
+	NoData     AlertNoDataPtrInput  `pulumi:"noData"`
+	Query      AlertQueryInput      `pulumi:"query"`
+}
+
+func (AlertTelemetryRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertTelemetryRule)(nil)).Elem()
+}
+
+func (i AlertTelemetryRuleArgs) ToAlertTelemetryRuleOutput() AlertTelemetryRuleOutput {
+	return i.ToAlertTelemetryRuleOutputWithContext(context.Background())
+}
+
+func (i AlertTelemetryRuleArgs) ToAlertTelemetryRuleOutputWithContext(ctx context.Context) AlertTelemetryRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertTelemetryRuleOutput)
+}
+
+func (i AlertTelemetryRuleArgs) ToAlertTelemetryRulePtrOutput() AlertTelemetryRulePtrOutput {
+	return i.ToAlertTelemetryRulePtrOutputWithContext(context.Background())
+}
+
+func (i AlertTelemetryRuleArgs) ToAlertTelemetryRulePtrOutputWithContext(ctx context.Context) AlertTelemetryRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertTelemetryRuleOutput).ToAlertTelemetryRulePtrOutputWithContext(ctx)
+}
+
+// AlertTelemetryRulePtrInput is an input type that accepts AlertTelemetryRuleArgs, AlertTelemetryRulePtr and AlertTelemetryRulePtrOutput values.
+// You can construct a concrete instance of `AlertTelemetryRulePtrInput` via:
+//
+//	        AlertTelemetryRuleArgs{...}
+//
+//	or:
+//
+//	        nil
+type AlertTelemetryRulePtrInput interface {
+	pulumi.Input
+
+	ToAlertTelemetryRulePtrOutput() AlertTelemetryRulePtrOutput
+	ToAlertTelemetryRulePtrOutputWithContext(context.Context) AlertTelemetryRulePtrOutput
+}
+
+type alertTelemetryRulePtrType AlertTelemetryRuleArgs
+
+func AlertTelemetryRulePtr(v *AlertTelemetryRuleArgs) AlertTelemetryRulePtrInput {
+	return (*alertTelemetryRulePtrType)(v)
+}
+
+func (*alertTelemetryRulePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertTelemetryRule)(nil)).Elem()
+}
+
+func (i *alertTelemetryRulePtrType) ToAlertTelemetryRulePtrOutput() AlertTelemetryRulePtrOutput {
+	return i.ToAlertTelemetryRulePtrOutputWithContext(context.Background())
+}
+
+func (i *alertTelemetryRulePtrType) ToAlertTelemetryRulePtrOutputWithContext(ctx context.Context) AlertTelemetryRulePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertTelemetryRulePtrOutput)
+}
+
+// A rule that queries telemetry, evaluates the result against a condition, and sets how missing data is handled.
+type AlertTelemetryRuleOutput struct{ *pulumi.OutputState }
+
+func (AlertTelemetryRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertTelemetryRule)(nil)).Elem()
+}
+
+func (o AlertTelemetryRuleOutput) ToAlertTelemetryRuleOutput() AlertTelemetryRuleOutput {
+	return o
+}
+
+func (o AlertTelemetryRuleOutput) ToAlertTelemetryRuleOutputWithContext(ctx context.Context) AlertTelemetryRuleOutput {
+	return o
+}
+
+func (o AlertTelemetryRuleOutput) ToAlertTelemetryRulePtrOutput() AlertTelemetryRulePtrOutput {
+	return o.ToAlertTelemetryRulePtrOutputWithContext(context.Background())
+}
+
+func (o AlertTelemetryRuleOutput) ToAlertTelemetryRulePtrOutputWithContext(ctx context.Context) AlertTelemetryRulePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AlertTelemetryRule) *AlertTelemetryRule {
+		return &v
+	}).(AlertTelemetryRulePtrOutput)
+}
+
+func (o AlertTelemetryRuleOutput) Condition() AlertConditionOutput {
+	return o.ApplyT(func(v AlertTelemetryRule) AlertCondition { return v.Condition }).(AlertConditionOutput)
+}
+
+func (o AlertTelemetryRuleOutput) Evaluation() AlertEvaluationOutput {
+	return o.ApplyT(func(v AlertTelemetryRule) AlertEvaluation { return v.Evaluation }).(AlertEvaluationOutput)
+}
+
+func (o AlertTelemetryRuleOutput) NoData() AlertNoDataPtrOutput {
+	return o.ApplyT(func(v AlertTelemetryRule) *AlertNoData { return v.NoData }).(AlertNoDataPtrOutput)
+}
+
+func (o AlertTelemetryRuleOutput) Query() AlertQueryOutput {
+	return o.ApplyT(func(v AlertTelemetryRule) AlertQuery { return v.Query }).(AlertQueryOutput)
+}
+
+type AlertTelemetryRulePtrOutput struct{ *pulumi.OutputState }
+
+func (AlertTelemetryRulePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AlertTelemetryRule)(nil)).Elem()
+}
+
+func (o AlertTelemetryRulePtrOutput) ToAlertTelemetryRulePtrOutput() AlertTelemetryRulePtrOutput {
+	return o
+}
+
+func (o AlertTelemetryRulePtrOutput) ToAlertTelemetryRulePtrOutputWithContext(ctx context.Context) AlertTelemetryRulePtrOutput {
+	return o
+}
+
+func (o AlertTelemetryRulePtrOutput) Elem() AlertTelemetryRuleOutput {
+	return o.ApplyT(func(v *AlertTelemetryRule) AlertTelemetryRule {
+		if v != nil {
+			return *v
+		}
+		var ret AlertTelemetryRule
+		return ret
+	}).(AlertTelemetryRuleOutput)
+}
+
+func (o AlertTelemetryRulePtrOutput) Condition() AlertConditionPtrOutput {
+	return o.ApplyT(func(v *AlertTelemetryRule) *AlertCondition {
+		if v == nil {
+			return nil
+		}
+		return &v.Condition
+	}).(AlertConditionPtrOutput)
+}
+
+func (o AlertTelemetryRulePtrOutput) Evaluation() AlertEvaluationPtrOutput {
+	return o.ApplyT(func(v *AlertTelemetryRule) *AlertEvaluation {
+		if v == nil {
+			return nil
+		}
+		return &v.Evaluation
+	}).(AlertEvaluationPtrOutput)
+}
+
+func (o AlertTelemetryRulePtrOutput) NoData() AlertNoDataPtrOutput {
+	return o.ApplyT(func(v *AlertTelemetryRule) *AlertNoData {
+		if v == nil {
+			return nil
+		}
+		return v.NoData
+	}).(AlertNoDataPtrOutput)
+}
+
+func (o AlertTelemetryRulePtrOutput) Query() AlertQueryPtrOutput {
+	return o.ApplyT(func(v *AlertTelemetryRule) *AlertQuery {
+		if v == nil {
+			return nil
+		}
+		return &v.Query
+	}).(AlertQueryPtrOutput)
+}
+
+// The alert states that trigger the notification rule.
+type AlertTrigger struct {
+	// The alert states that trigger this rule. A notification is sent when the alert enters any listed state. If omitted or empty, every state triggers the rule.
+	StateValues []AlertTriggerStateValuesItem `pulumi:"stateValues"`
+}
+
+// AlertTriggerInput is an input type that accepts AlertTriggerArgs and AlertTriggerOutput values.
+// You can construct a concrete instance of `AlertTriggerInput` via:
+//
+//	AlertTriggerArgs{...}
+type AlertTriggerInput interface {
+	pulumi.Input
+
+	ToAlertTriggerOutput() AlertTriggerOutput
+	ToAlertTriggerOutputWithContext(context.Context) AlertTriggerOutput
+}
+
+// The alert states that trigger the notification rule.
+type AlertTriggerArgs struct {
+	// The alert states that trigger this rule. A notification is sent when the alert enters any listed state. If omitted or empty, every state triggers the rule.
+	StateValues AlertTriggerStateValuesItemArrayInput `pulumi:"stateValues"`
+}
+
+func (AlertTriggerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertTrigger)(nil)).Elem()
+}
+
+func (i AlertTriggerArgs) ToAlertTriggerOutput() AlertTriggerOutput {
+	return i.ToAlertTriggerOutputWithContext(context.Background())
+}
+
+func (i AlertTriggerArgs) ToAlertTriggerOutputWithContext(ctx context.Context) AlertTriggerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AlertTriggerOutput)
+}
+
+// The alert states that trigger the notification rule.
+type AlertTriggerOutput struct{ *pulumi.OutputState }
+
+func (AlertTriggerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AlertTrigger)(nil)).Elem()
+}
+
+func (o AlertTriggerOutput) ToAlertTriggerOutput() AlertTriggerOutput {
+	return o
+}
+
+func (o AlertTriggerOutput) ToAlertTriggerOutputWithContext(ctx context.Context) AlertTriggerOutput {
+	return o
+}
+
+// The alert states that trigger this rule. A notification is sent when the alert enters any listed state. If omitted or empty, every state triggers the rule.
+func (o AlertTriggerOutput) StateValues() AlertTriggerStateValuesItemArrayOutput {
+	return o.ApplyT(func(v AlertTrigger) []AlertTriggerStateValuesItem { return v.StateValues }).(AlertTriggerStateValuesItemArrayOutput)
 }
 
 // Configuration that applies to the notifications this alarm sends when it performs its actions.
@@ -3509,6 +5633,792 @@ type DomainTag struct {
 	Key string `pulumi:"key"`
 	// The value for the tag.
 	Value string `pulumi:"value"`
+}
+
+// An AgentCore Runtime target. Each run specifies one of its endpoints.
+type ExperimentAgentCoreRuntimeDefinition struct {
+	// The ARN of the AgentCore Runtime.
+	RuntimeArn string `pulumi:"runtimeArn"`
+}
+
+// ExperimentAgentCoreRuntimeDefinitionInput is an input type that accepts ExperimentAgentCoreRuntimeDefinitionArgs and ExperimentAgentCoreRuntimeDefinitionOutput values.
+// You can construct a concrete instance of `ExperimentAgentCoreRuntimeDefinitionInput` via:
+//
+//	ExperimentAgentCoreRuntimeDefinitionArgs{...}
+type ExperimentAgentCoreRuntimeDefinitionInput interface {
+	pulumi.Input
+
+	ToExperimentAgentCoreRuntimeDefinitionOutput() ExperimentAgentCoreRuntimeDefinitionOutput
+	ToExperimentAgentCoreRuntimeDefinitionOutputWithContext(context.Context) ExperimentAgentCoreRuntimeDefinitionOutput
+}
+
+// An AgentCore Runtime target. Each run specifies one of its endpoints.
+type ExperimentAgentCoreRuntimeDefinitionArgs struct {
+	// The ARN of the AgentCore Runtime.
+	RuntimeArn pulumi.StringInput `pulumi:"runtimeArn"`
+}
+
+func (ExperimentAgentCoreRuntimeDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentAgentCoreRuntimeDefinition)(nil)).Elem()
+}
+
+func (i ExperimentAgentCoreRuntimeDefinitionArgs) ToExperimentAgentCoreRuntimeDefinitionOutput() ExperimentAgentCoreRuntimeDefinitionOutput {
+	return i.ToExperimentAgentCoreRuntimeDefinitionOutputWithContext(context.Background())
+}
+
+func (i ExperimentAgentCoreRuntimeDefinitionArgs) ToExperimentAgentCoreRuntimeDefinitionOutputWithContext(ctx context.Context) ExperimentAgentCoreRuntimeDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentAgentCoreRuntimeDefinitionOutput)
+}
+
+func (i ExperimentAgentCoreRuntimeDefinitionArgs) ToExperimentAgentCoreRuntimeDefinitionPtrOutput() ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return i.ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i ExperimentAgentCoreRuntimeDefinitionArgs) ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(ctx context.Context) ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentAgentCoreRuntimeDefinitionOutput).ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(ctx)
+}
+
+// ExperimentAgentCoreRuntimeDefinitionPtrInput is an input type that accepts ExperimentAgentCoreRuntimeDefinitionArgs, ExperimentAgentCoreRuntimeDefinitionPtr and ExperimentAgentCoreRuntimeDefinitionPtrOutput values.
+// You can construct a concrete instance of `ExperimentAgentCoreRuntimeDefinitionPtrInput` via:
+//
+//	        ExperimentAgentCoreRuntimeDefinitionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExperimentAgentCoreRuntimeDefinitionPtrInput interface {
+	pulumi.Input
+
+	ToExperimentAgentCoreRuntimeDefinitionPtrOutput() ExperimentAgentCoreRuntimeDefinitionPtrOutput
+	ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(context.Context) ExperimentAgentCoreRuntimeDefinitionPtrOutput
+}
+
+type experimentAgentCoreRuntimeDefinitionPtrType ExperimentAgentCoreRuntimeDefinitionArgs
+
+func ExperimentAgentCoreRuntimeDefinitionPtr(v *ExperimentAgentCoreRuntimeDefinitionArgs) ExperimentAgentCoreRuntimeDefinitionPtrInput {
+	return (*experimentAgentCoreRuntimeDefinitionPtrType)(v)
+}
+
+func (*experimentAgentCoreRuntimeDefinitionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentAgentCoreRuntimeDefinition)(nil)).Elem()
+}
+
+func (i *experimentAgentCoreRuntimeDefinitionPtrType) ToExperimentAgentCoreRuntimeDefinitionPtrOutput() ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return i.ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i *experimentAgentCoreRuntimeDefinitionPtrType) ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(ctx context.Context) ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentAgentCoreRuntimeDefinitionPtrOutput)
+}
+
+// An AgentCore Runtime target. Each run specifies one of its endpoints.
+type ExperimentAgentCoreRuntimeDefinitionOutput struct{ *pulumi.OutputState }
+
+func (ExperimentAgentCoreRuntimeDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentAgentCoreRuntimeDefinition)(nil)).Elem()
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionOutput) ToExperimentAgentCoreRuntimeDefinitionOutput() ExperimentAgentCoreRuntimeDefinitionOutput {
+	return o
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionOutput) ToExperimentAgentCoreRuntimeDefinitionOutputWithContext(ctx context.Context) ExperimentAgentCoreRuntimeDefinitionOutput {
+	return o
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionOutput) ToExperimentAgentCoreRuntimeDefinitionPtrOutput() ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return o.ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionOutput) ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(ctx context.Context) ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExperimentAgentCoreRuntimeDefinition) *ExperimentAgentCoreRuntimeDefinition {
+		return &v
+	}).(ExperimentAgentCoreRuntimeDefinitionPtrOutput)
+}
+
+// The ARN of the AgentCore Runtime.
+func (o ExperimentAgentCoreRuntimeDefinitionOutput) RuntimeArn() pulumi.StringOutput {
+	return o.ApplyT(func(v ExperimentAgentCoreRuntimeDefinition) string { return v.RuntimeArn }).(pulumi.StringOutput)
+}
+
+type ExperimentAgentCoreRuntimeDefinitionPtrOutput struct{ *pulumi.OutputState }
+
+func (ExperimentAgentCoreRuntimeDefinitionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentAgentCoreRuntimeDefinition)(nil)).Elem()
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionPtrOutput) ToExperimentAgentCoreRuntimeDefinitionPtrOutput() ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return o
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionPtrOutput) ToExperimentAgentCoreRuntimeDefinitionPtrOutputWithContext(ctx context.Context) ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return o
+}
+
+func (o ExperimentAgentCoreRuntimeDefinitionPtrOutput) Elem() ExperimentAgentCoreRuntimeDefinitionOutput {
+	return o.ApplyT(func(v *ExperimentAgentCoreRuntimeDefinition) ExperimentAgentCoreRuntimeDefinition {
+		if v != nil {
+			return *v
+		}
+		var ret ExperimentAgentCoreRuntimeDefinition
+		return ret
+	}).(ExperimentAgentCoreRuntimeDefinitionOutput)
+}
+
+// The ARN of the AgentCore Runtime.
+func (o ExperimentAgentCoreRuntimeDefinitionPtrOutput) RuntimeArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ExperimentAgentCoreRuntimeDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.RuntimeArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+type ExperimentConfig struct {
+	Dataset ExperimentDatasetExperimentConfig `pulumi:"dataset"`
+}
+
+// ExperimentConfigInput is an input type that accepts ExperimentConfigArgs and ExperimentConfigOutput values.
+// You can construct a concrete instance of `ExperimentConfigInput` via:
+//
+//	ExperimentConfigArgs{...}
+type ExperimentConfigInput interface {
+	pulumi.Input
+
+	ToExperimentConfigOutput() ExperimentConfigOutput
+	ToExperimentConfigOutputWithContext(context.Context) ExperimentConfigOutput
+}
+
+// The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+type ExperimentConfigArgs struct {
+	Dataset ExperimentDatasetExperimentConfigInput `pulumi:"dataset"`
+}
+
+func (ExperimentConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentConfig)(nil)).Elem()
+}
+
+func (i ExperimentConfigArgs) ToExperimentConfigOutput() ExperimentConfigOutput {
+	return i.ToExperimentConfigOutputWithContext(context.Background())
+}
+
+func (i ExperimentConfigArgs) ToExperimentConfigOutputWithContext(ctx context.Context) ExperimentConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentConfigOutput)
+}
+
+// The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+type ExperimentConfigOutput struct{ *pulumi.OutputState }
+
+func (ExperimentConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentConfig)(nil)).Elem()
+}
+
+func (o ExperimentConfigOutput) ToExperimentConfigOutput() ExperimentConfigOutput {
+	return o
+}
+
+func (o ExperimentConfigOutput) ToExperimentConfigOutputWithContext(ctx context.Context) ExperimentConfigOutput {
+	return o
+}
+
+func (o ExperimentConfigOutput) Dataset() ExperimentDatasetExperimentConfigOutput {
+	return o.ApplyT(func(v ExperimentConfig) ExperimentDatasetExperimentConfig { return v.Dataset }).(ExperimentDatasetExperimentConfigOutput)
+}
+
+type ExperimentConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (ExperimentConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentConfig)(nil)).Elem()
+}
+
+func (o ExperimentConfigPtrOutput) ToExperimentConfigPtrOutput() ExperimentConfigPtrOutput {
+	return o
+}
+
+func (o ExperimentConfigPtrOutput) ToExperimentConfigPtrOutputWithContext(ctx context.Context) ExperimentConfigPtrOutput {
+	return o
+}
+
+func (o ExperimentConfigPtrOutput) Elem() ExperimentConfigOutput {
+	return o.ApplyT(func(v *ExperimentConfig) ExperimentConfig {
+		if v != nil {
+			return *v
+		}
+		var ret ExperimentConfig
+		return ret
+	}).(ExperimentConfigOutput)
+}
+
+func (o ExperimentConfigPtrOutput) Dataset() ExperimentDatasetExperimentConfigPtrOutput {
+	return o.ApplyT(func(v *ExperimentConfig) *ExperimentDatasetExperimentConfig {
+		if v == nil {
+			return nil
+		}
+		return &v.Dataset
+	}).(ExperimentDatasetExperimentConfigPtrOutput)
+}
+
+// Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+type ExperimentCustomDefinition struct {
+}
+
+// ExperimentCustomDefinitionInput is an input type that accepts ExperimentCustomDefinitionArgs and ExperimentCustomDefinitionOutput values.
+// You can construct a concrete instance of `ExperimentCustomDefinitionInput` via:
+//
+//	ExperimentCustomDefinitionArgs{...}
+type ExperimentCustomDefinitionInput interface {
+	pulumi.Input
+
+	ToExperimentCustomDefinitionOutput() ExperimentCustomDefinitionOutput
+	ToExperimentCustomDefinitionOutputWithContext(context.Context) ExperimentCustomDefinitionOutput
+}
+
+// Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+type ExperimentCustomDefinitionArgs struct {
+}
+
+func (ExperimentCustomDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentCustomDefinition)(nil)).Elem()
+}
+
+func (i ExperimentCustomDefinitionArgs) ToExperimentCustomDefinitionOutput() ExperimentCustomDefinitionOutput {
+	return i.ToExperimentCustomDefinitionOutputWithContext(context.Background())
+}
+
+func (i ExperimentCustomDefinitionArgs) ToExperimentCustomDefinitionOutputWithContext(ctx context.Context) ExperimentCustomDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentCustomDefinitionOutput)
+}
+
+func (i ExperimentCustomDefinitionArgs) ToExperimentCustomDefinitionPtrOutput() ExperimentCustomDefinitionPtrOutput {
+	return i.ToExperimentCustomDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i ExperimentCustomDefinitionArgs) ToExperimentCustomDefinitionPtrOutputWithContext(ctx context.Context) ExperimentCustomDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentCustomDefinitionOutput).ToExperimentCustomDefinitionPtrOutputWithContext(ctx)
+}
+
+// ExperimentCustomDefinitionPtrInput is an input type that accepts ExperimentCustomDefinitionArgs, ExperimentCustomDefinitionPtr and ExperimentCustomDefinitionPtrOutput values.
+// You can construct a concrete instance of `ExperimentCustomDefinitionPtrInput` via:
+//
+//	        ExperimentCustomDefinitionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExperimentCustomDefinitionPtrInput interface {
+	pulumi.Input
+
+	ToExperimentCustomDefinitionPtrOutput() ExperimentCustomDefinitionPtrOutput
+	ToExperimentCustomDefinitionPtrOutputWithContext(context.Context) ExperimentCustomDefinitionPtrOutput
+}
+
+type experimentCustomDefinitionPtrType ExperimentCustomDefinitionArgs
+
+func ExperimentCustomDefinitionPtr(v *ExperimentCustomDefinitionArgs) ExperimentCustomDefinitionPtrInput {
+	return (*experimentCustomDefinitionPtrType)(v)
+}
+
+func (*experimentCustomDefinitionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentCustomDefinition)(nil)).Elem()
+}
+
+func (i *experimentCustomDefinitionPtrType) ToExperimentCustomDefinitionPtrOutput() ExperimentCustomDefinitionPtrOutput {
+	return i.ToExperimentCustomDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i *experimentCustomDefinitionPtrType) ToExperimentCustomDefinitionPtrOutputWithContext(ctx context.Context) ExperimentCustomDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentCustomDefinitionPtrOutput)
+}
+
+// Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+type ExperimentCustomDefinitionOutput struct{ *pulumi.OutputState }
+
+func (ExperimentCustomDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentCustomDefinition)(nil)).Elem()
+}
+
+func (o ExperimentCustomDefinitionOutput) ToExperimentCustomDefinitionOutput() ExperimentCustomDefinitionOutput {
+	return o
+}
+
+func (o ExperimentCustomDefinitionOutput) ToExperimentCustomDefinitionOutputWithContext(ctx context.Context) ExperimentCustomDefinitionOutput {
+	return o
+}
+
+func (o ExperimentCustomDefinitionOutput) ToExperimentCustomDefinitionPtrOutput() ExperimentCustomDefinitionPtrOutput {
+	return o.ToExperimentCustomDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (o ExperimentCustomDefinitionOutput) ToExperimentCustomDefinitionPtrOutputWithContext(ctx context.Context) ExperimentCustomDefinitionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExperimentCustomDefinition) *ExperimentCustomDefinition {
+		return &v
+	}).(ExperimentCustomDefinitionPtrOutput)
+}
+
+type ExperimentCustomDefinitionPtrOutput struct{ *pulumi.OutputState }
+
+func (ExperimentCustomDefinitionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentCustomDefinition)(nil)).Elem()
+}
+
+func (o ExperimentCustomDefinitionPtrOutput) ToExperimentCustomDefinitionPtrOutput() ExperimentCustomDefinitionPtrOutput {
+	return o
+}
+
+func (o ExperimentCustomDefinitionPtrOutput) ToExperimentCustomDefinitionPtrOutputWithContext(ctx context.Context) ExperimentCustomDefinitionPtrOutput {
+	return o
+}
+
+func (o ExperimentCustomDefinitionPtrOutput) Elem() ExperimentCustomDefinitionOutput {
+	return o.ApplyT(func(v *ExperimentCustomDefinition) ExperimentCustomDefinition {
+		if v != nil {
+			return *v
+		}
+		var ret ExperimentCustomDefinition
+		return ret
+	}).(ExperimentCustomDefinitionOutput)
+}
+
+// Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+type ExperimentDatasetExperimentConfig struct {
+	// Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+	CollectTraceStats *bool `pulumi:"collectTraceStats"`
+	// The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+	ExecutionRoleArn string `pulumi:"executionRoleArn"`
+	// The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+	ResultsLogGroup string `pulumi:"resultsLogGroup"`
+	// The log groups that contain the target's spans, if they are not in aws/spans.
+	TraceLogGroups []string `pulumi:"traceLogGroups"`
+}
+
+// ExperimentDatasetExperimentConfigInput is an input type that accepts ExperimentDatasetExperimentConfigArgs and ExperimentDatasetExperimentConfigOutput values.
+// You can construct a concrete instance of `ExperimentDatasetExperimentConfigInput` via:
+//
+//	ExperimentDatasetExperimentConfigArgs{...}
+type ExperimentDatasetExperimentConfigInput interface {
+	pulumi.Input
+
+	ToExperimentDatasetExperimentConfigOutput() ExperimentDatasetExperimentConfigOutput
+	ToExperimentDatasetExperimentConfigOutputWithContext(context.Context) ExperimentDatasetExperimentConfigOutput
+}
+
+// Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+type ExperimentDatasetExperimentConfigArgs struct {
+	// Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+	CollectTraceStats pulumi.BoolPtrInput `pulumi:"collectTraceStats"`
+	// The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+	ExecutionRoleArn pulumi.StringInput `pulumi:"executionRoleArn"`
+	// The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+	ResultsLogGroup pulumi.StringInput `pulumi:"resultsLogGroup"`
+	// The log groups that contain the target's spans, if they are not in aws/spans.
+	TraceLogGroups pulumi.StringArrayInput `pulumi:"traceLogGroups"`
+}
+
+func (ExperimentDatasetExperimentConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentDatasetExperimentConfig)(nil)).Elem()
+}
+
+func (i ExperimentDatasetExperimentConfigArgs) ToExperimentDatasetExperimentConfigOutput() ExperimentDatasetExperimentConfigOutput {
+	return i.ToExperimentDatasetExperimentConfigOutputWithContext(context.Background())
+}
+
+func (i ExperimentDatasetExperimentConfigArgs) ToExperimentDatasetExperimentConfigOutputWithContext(ctx context.Context) ExperimentDatasetExperimentConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentDatasetExperimentConfigOutput)
+}
+
+// Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+type ExperimentDatasetExperimentConfigOutput struct{ *pulumi.OutputState }
+
+func (ExperimentDatasetExperimentConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentDatasetExperimentConfig)(nil)).Elem()
+}
+
+func (o ExperimentDatasetExperimentConfigOutput) ToExperimentDatasetExperimentConfigOutput() ExperimentDatasetExperimentConfigOutput {
+	return o
+}
+
+func (o ExperimentDatasetExperimentConfigOutput) ToExperimentDatasetExperimentConfigOutputWithContext(ctx context.Context) ExperimentDatasetExperimentConfigOutput {
+	return o
+}
+
+// Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+func (o ExperimentDatasetExperimentConfigOutput) CollectTraceStats() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ExperimentDatasetExperimentConfig) *bool { return v.CollectTraceStats }).(pulumi.BoolPtrOutput)
+}
+
+// The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+func (o ExperimentDatasetExperimentConfigOutput) ExecutionRoleArn() pulumi.StringOutput {
+	return o.ApplyT(func(v ExperimentDatasetExperimentConfig) string { return v.ExecutionRoleArn }).(pulumi.StringOutput)
+}
+
+// The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+func (o ExperimentDatasetExperimentConfigOutput) ResultsLogGroup() pulumi.StringOutput {
+	return o.ApplyT(func(v ExperimentDatasetExperimentConfig) string { return v.ResultsLogGroup }).(pulumi.StringOutput)
+}
+
+// The log groups that contain the target's spans, if they are not in aws/spans.
+func (o ExperimentDatasetExperimentConfigOutput) TraceLogGroups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ExperimentDatasetExperimentConfig) []string { return v.TraceLogGroups }).(pulumi.StringArrayOutput)
+}
+
+type ExperimentDatasetExperimentConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (ExperimentDatasetExperimentConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentDatasetExperimentConfig)(nil)).Elem()
+}
+
+func (o ExperimentDatasetExperimentConfigPtrOutput) ToExperimentDatasetExperimentConfigPtrOutput() ExperimentDatasetExperimentConfigPtrOutput {
+	return o
+}
+
+func (o ExperimentDatasetExperimentConfigPtrOutput) ToExperimentDatasetExperimentConfigPtrOutputWithContext(ctx context.Context) ExperimentDatasetExperimentConfigPtrOutput {
+	return o
+}
+
+func (o ExperimentDatasetExperimentConfigPtrOutput) Elem() ExperimentDatasetExperimentConfigOutput {
+	return o.ApplyT(func(v *ExperimentDatasetExperimentConfig) ExperimentDatasetExperimentConfig {
+		if v != nil {
+			return *v
+		}
+		var ret ExperimentDatasetExperimentConfig
+		return ret
+	}).(ExperimentDatasetExperimentConfigOutput)
+}
+
+// Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+func (o ExperimentDatasetExperimentConfigPtrOutput) CollectTraceStats() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ExperimentDatasetExperimentConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.CollectTraceStats
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+func (o ExperimentDatasetExperimentConfigPtrOutput) ExecutionRoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ExperimentDatasetExperimentConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ExecutionRoleArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+func (o ExperimentDatasetExperimentConfigPtrOutput) ResultsLogGroup() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ExperimentDatasetExperimentConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ResultsLogGroup
+	}).(pulumi.StringPtrOutput)
+}
+
+// The log groups that contain the target's spans, if they are not in aws/spans.
+func (o ExperimentDatasetExperimentConfigPtrOutput) TraceLogGroups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ExperimentDatasetExperimentConfig) []string {
+		if v == nil {
+			return nil
+		}
+		return v.TraceLogGroups
+	}).(pulumi.StringArrayOutput)
+}
+
+// A service target reached over HTTPS.
+type ExperimentHttpsEndpointDefinition struct {
+	// The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+	BaseUrl string `pulumi:"baseUrl"`
+}
+
+// ExperimentHttpsEndpointDefinitionInput is an input type that accepts ExperimentHttpsEndpointDefinitionArgs and ExperimentHttpsEndpointDefinitionOutput values.
+// You can construct a concrete instance of `ExperimentHttpsEndpointDefinitionInput` via:
+//
+//	ExperimentHttpsEndpointDefinitionArgs{...}
+type ExperimentHttpsEndpointDefinitionInput interface {
+	pulumi.Input
+
+	ToExperimentHttpsEndpointDefinitionOutput() ExperimentHttpsEndpointDefinitionOutput
+	ToExperimentHttpsEndpointDefinitionOutputWithContext(context.Context) ExperimentHttpsEndpointDefinitionOutput
+}
+
+// A service target reached over HTTPS.
+type ExperimentHttpsEndpointDefinitionArgs struct {
+	// The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+	BaseUrl pulumi.StringInput `pulumi:"baseUrl"`
+}
+
+func (ExperimentHttpsEndpointDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentHttpsEndpointDefinition)(nil)).Elem()
+}
+
+func (i ExperimentHttpsEndpointDefinitionArgs) ToExperimentHttpsEndpointDefinitionOutput() ExperimentHttpsEndpointDefinitionOutput {
+	return i.ToExperimentHttpsEndpointDefinitionOutputWithContext(context.Background())
+}
+
+func (i ExperimentHttpsEndpointDefinitionArgs) ToExperimentHttpsEndpointDefinitionOutputWithContext(ctx context.Context) ExperimentHttpsEndpointDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentHttpsEndpointDefinitionOutput)
+}
+
+func (i ExperimentHttpsEndpointDefinitionArgs) ToExperimentHttpsEndpointDefinitionPtrOutput() ExperimentHttpsEndpointDefinitionPtrOutput {
+	return i.ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i ExperimentHttpsEndpointDefinitionArgs) ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(ctx context.Context) ExperimentHttpsEndpointDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentHttpsEndpointDefinitionOutput).ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(ctx)
+}
+
+// ExperimentHttpsEndpointDefinitionPtrInput is an input type that accepts ExperimentHttpsEndpointDefinitionArgs, ExperimentHttpsEndpointDefinitionPtr and ExperimentHttpsEndpointDefinitionPtrOutput values.
+// You can construct a concrete instance of `ExperimentHttpsEndpointDefinitionPtrInput` via:
+//
+//	        ExperimentHttpsEndpointDefinitionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ExperimentHttpsEndpointDefinitionPtrInput interface {
+	pulumi.Input
+
+	ToExperimentHttpsEndpointDefinitionPtrOutput() ExperimentHttpsEndpointDefinitionPtrOutput
+	ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(context.Context) ExperimentHttpsEndpointDefinitionPtrOutput
+}
+
+type experimentHttpsEndpointDefinitionPtrType ExperimentHttpsEndpointDefinitionArgs
+
+func ExperimentHttpsEndpointDefinitionPtr(v *ExperimentHttpsEndpointDefinitionArgs) ExperimentHttpsEndpointDefinitionPtrInput {
+	return (*experimentHttpsEndpointDefinitionPtrType)(v)
+}
+
+func (*experimentHttpsEndpointDefinitionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentHttpsEndpointDefinition)(nil)).Elem()
+}
+
+func (i *experimentHttpsEndpointDefinitionPtrType) ToExperimentHttpsEndpointDefinitionPtrOutput() ExperimentHttpsEndpointDefinitionPtrOutput {
+	return i.ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (i *experimentHttpsEndpointDefinitionPtrType) ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(ctx context.Context) ExperimentHttpsEndpointDefinitionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentHttpsEndpointDefinitionPtrOutput)
+}
+
+// A service target reached over HTTPS.
+type ExperimentHttpsEndpointDefinitionOutput struct{ *pulumi.OutputState }
+
+func (ExperimentHttpsEndpointDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentHttpsEndpointDefinition)(nil)).Elem()
+}
+
+func (o ExperimentHttpsEndpointDefinitionOutput) ToExperimentHttpsEndpointDefinitionOutput() ExperimentHttpsEndpointDefinitionOutput {
+	return o
+}
+
+func (o ExperimentHttpsEndpointDefinitionOutput) ToExperimentHttpsEndpointDefinitionOutputWithContext(ctx context.Context) ExperimentHttpsEndpointDefinitionOutput {
+	return o
+}
+
+func (o ExperimentHttpsEndpointDefinitionOutput) ToExperimentHttpsEndpointDefinitionPtrOutput() ExperimentHttpsEndpointDefinitionPtrOutput {
+	return o.ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(context.Background())
+}
+
+func (o ExperimentHttpsEndpointDefinitionOutput) ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(ctx context.Context) ExperimentHttpsEndpointDefinitionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExperimentHttpsEndpointDefinition) *ExperimentHttpsEndpointDefinition {
+		return &v
+	}).(ExperimentHttpsEndpointDefinitionPtrOutput)
+}
+
+// The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+func (o ExperimentHttpsEndpointDefinitionOutput) BaseUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v ExperimentHttpsEndpointDefinition) string { return v.BaseUrl }).(pulumi.StringOutput)
+}
+
+type ExperimentHttpsEndpointDefinitionPtrOutput struct{ *pulumi.OutputState }
+
+func (ExperimentHttpsEndpointDefinitionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExperimentHttpsEndpointDefinition)(nil)).Elem()
+}
+
+func (o ExperimentHttpsEndpointDefinitionPtrOutput) ToExperimentHttpsEndpointDefinitionPtrOutput() ExperimentHttpsEndpointDefinitionPtrOutput {
+	return o
+}
+
+func (o ExperimentHttpsEndpointDefinitionPtrOutput) ToExperimentHttpsEndpointDefinitionPtrOutputWithContext(ctx context.Context) ExperimentHttpsEndpointDefinitionPtrOutput {
+	return o
+}
+
+func (o ExperimentHttpsEndpointDefinitionPtrOutput) Elem() ExperimentHttpsEndpointDefinitionOutput {
+	return o.ApplyT(func(v *ExperimentHttpsEndpointDefinition) ExperimentHttpsEndpointDefinition {
+		if v != nil {
+			return *v
+		}
+		var ret ExperimentHttpsEndpointDefinition
+		return ret
+	}).(ExperimentHttpsEndpointDefinitionOutput)
+}
+
+// The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+func (o ExperimentHttpsEndpointDefinitionPtrOutput) BaseUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ExperimentHttpsEndpointDefinition) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.BaseUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// A key-value pair to associate with a resource.
+type ExperimentTag struct {
+	// The key name of the tag.
+	Key string `pulumi:"key"`
+	// The value for the tag.
+	Value string `pulumi:"value"`
+}
+
+// The target that an experiment tests. Each run specifies the version of the target it tests.
+type ExperimentTarget struct {
+	// The kind of target and its identity. Cannot be changed after the experiment is created.
+	Definition ExperimentTargetDefinition `pulumi:"definition"`
+	// The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+	Environment string `pulumi:"environment"`
+	// A display name for the target.
+	Name *string `pulumi:"name"`
+	// The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+	ServiceName string `pulumi:"serviceName"`
+}
+
+// ExperimentTargetInput is an input type that accepts ExperimentTargetArgs and ExperimentTargetOutput values.
+// You can construct a concrete instance of `ExperimentTargetInput` via:
+//
+//	ExperimentTargetArgs{...}
+type ExperimentTargetInput interface {
+	pulumi.Input
+
+	ToExperimentTargetOutput() ExperimentTargetOutput
+	ToExperimentTargetOutputWithContext(context.Context) ExperimentTargetOutput
+}
+
+// The target that an experiment tests. Each run specifies the version of the target it tests.
+type ExperimentTargetArgs struct {
+	// The kind of target and its identity. Cannot be changed after the experiment is created.
+	Definition ExperimentTargetDefinitionInput `pulumi:"definition"`
+	// The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+	Environment pulumi.StringInput `pulumi:"environment"`
+	// A display name for the target.
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+	ServiceName pulumi.StringInput `pulumi:"serviceName"`
+}
+
+func (ExperimentTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentTarget)(nil)).Elem()
+}
+
+func (i ExperimentTargetArgs) ToExperimentTargetOutput() ExperimentTargetOutput {
+	return i.ToExperimentTargetOutputWithContext(context.Background())
+}
+
+func (i ExperimentTargetArgs) ToExperimentTargetOutputWithContext(ctx context.Context) ExperimentTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentTargetOutput)
+}
+
+// The target that an experiment tests. Each run specifies the version of the target it tests.
+type ExperimentTargetOutput struct{ *pulumi.OutputState }
+
+func (ExperimentTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentTarget)(nil)).Elem()
+}
+
+func (o ExperimentTargetOutput) ToExperimentTargetOutput() ExperimentTargetOutput {
+	return o
+}
+
+func (o ExperimentTargetOutput) ToExperimentTargetOutputWithContext(ctx context.Context) ExperimentTargetOutput {
+	return o
+}
+
+// The kind of target and its identity. Cannot be changed after the experiment is created.
+func (o ExperimentTargetOutput) Definition() ExperimentTargetDefinitionOutput {
+	return o.ApplyT(func(v ExperimentTarget) ExperimentTargetDefinition { return v.Definition }).(ExperimentTargetDefinitionOutput)
+}
+
+// The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+func (o ExperimentTargetOutput) Environment() pulumi.StringOutput {
+	return o.ApplyT(func(v ExperimentTarget) string { return v.Environment }).(pulumi.StringOutput)
+}
+
+// A display name for the target.
+func (o ExperimentTargetOutput) Name() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ExperimentTarget) *string { return v.Name }).(pulumi.StringPtrOutput)
+}
+
+// The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+func (o ExperimentTargetOutput) ServiceName() pulumi.StringOutput {
+	return o.ApplyT(func(v ExperimentTarget) string { return v.ServiceName }).(pulumi.StringOutput)
+}
+
+// The kind of target, with its identity. Set exactly one member.
+type ExperimentTargetDefinition struct {
+	AgentCoreRuntime *ExperimentAgentCoreRuntimeDefinition `pulumi:"agentCoreRuntime"`
+	Custom           *ExperimentCustomDefinition           `pulumi:"custom"`
+	HttpsEndpoint    *ExperimentHttpsEndpointDefinition    `pulumi:"httpsEndpoint"`
+}
+
+// ExperimentTargetDefinitionInput is an input type that accepts ExperimentTargetDefinitionArgs and ExperimentTargetDefinitionOutput values.
+// You can construct a concrete instance of `ExperimentTargetDefinitionInput` via:
+//
+//	ExperimentTargetDefinitionArgs{...}
+type ExperimentTargetDefinitionInput interface {
+	pulumi.Input
+
+	ToExperimentTargetDefinitionOutput() ExperimentTargetDefinitionOutput
+	ToExperimentTargetDefinitionOutputWithContext(context.Context) ExperimentTargetDefinitionOutput
+}
+
+// The kind of target, with its identity. Set exactly one member.
+type ExperimentTargetDefinitionArgs struct {
+	AgentCoreRuntime ExperimentAgentCoreRuntimeDefinitionPtrInput `pulumi:"agentCoreRuntime"`
+	Custom           ExperimentCustomDefinitionPtrInput           `pulumi:"custom"`
+	HttpsEndpoint    ExperimentHttpsEndpointDefinitionPtrInput    `pulumi:"httpsEndpoint"`
+}
+
+func (ExperimentTargetDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentTargetDefinition)(nil)).Elem()
+}
+
+func (i ExperimentTargetDefinitionArgs) ToExperimentTargetDefinitionOutput() ExperimentTargetDefinitionOutput {
+	return i.ToExperimentTargetDefinitionOutputWithContext(context.Background())
+}
+
+func (i ExperimentTargetDefinitionArgs) ToExperimentTargetDefinitionOutputWithContext(ctx context.Context) ExperimentTargetDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExperimentTargetDefinitionOutput)
+}
+
+// The kind of target, with its identity. Set exactly one member.
+type ExperimentTargetDefinitionOutput struct{ *pulumi.OutputState }
+
+func (ExperimentTargetDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExperimentTargetDefinition)(nil)).Elem()
+}
+
+func (o ExperimentTargetDefinitionOutput) ToExperimentTargetDefinitionOutput() ExperimentTargetDefinitionOutput {
+	return o
+}
+
+func (o ExperimentTargetDefinitionOutput) ToExperimentTargetDefinitionOutputWithContext(ctx context.Context) ExperimentTargetDefinitionOutput {
+	return o
+}
+
+func (o ExperimentTargetDefinitionOutput) AgentCoreRuntime() ExperimentAgentCoreRuntimeDefinitionPtrOutput {
+	return o.ApplyT(func(v ExperimentTargetDefinition) *ExperimentAgentCoreRuntimeDefinition { return v.AgentCoreRuntime }).(ExperimentAgentCoreRuntimeDefinitionPtrOutput)
+}
+
+func (o ExperimentTargetDefinitionOutput) Custom() ExperimentCustomDefinitionPtrOutput {
+	return o.ApplyT(func(v ExperimentTargetDefinition) *ExperimentCustomDefinition { return v.Custom }).(ExperimentCustomDefinitionPtrOutput)
+}
+
+func (o ExperimentTargetDefinitionOutput) HttpsEndpoint() ExperimentHttpsEndpointDefinitionPtrOutput {
+	return o.ApplyT(func(v ExperimentTargetDefinition) *ExperimentHttpsEndpointDefinition { return v.HttpsEndpoint }).(ExperimentHttpsEndpointDefinitionPtrOutput)
 }
 
 type InsightRuleTag struct {
@@ -4693,6 +7603,14 @@ func (o LogAlarmWarmUpConfigurationPtrOutput) WarmUpPeriodDurationInMinutes() pu
 	}).(pulumi.IntPtrOutput)
 }
 
+// A key-value pair to associate with the metric data query definition.
+type MetricDataQueryDefinitionTag struct {
+	// The key of the tag.
+	Key string `pulumi:"key"`
+	// The value of the tag.
+	Value string `pulumi:"value"`
+}
+
 // This structure defines the metrics that will be streamed.
 type MetricStreamFilter struct {
 	// Only metrics with MetricNames matching these values will be streamed. Must be set together with Namespace.
@@ -5603,9 +8521,9 @@ func (o RulePropertiesSchedulePropertiesPtrOutput) Timezone() pulumi.StringPtrOu
 
 // The encryption configuration for the space.
 type SpaceEncryptionConfiguration struct {
-	// Whether the space is encrypted with an AWS owned key or a customer managed key.
+	// Which kind of key to use. Required.
 	EncryptionStrategy SpaceEncryptionConfigurationEncryptionStrategy `pulumi:"encryptionStrategy"`
-	// The Amazon Resource Name (ARN) of the customer managed KMS key. Required when encryptionStrategy is CUSTOMER_MANAGED.
+	// Customer managed KMS key ARN. Required when encryptionStrategy is CUSTOMER_MANAGED, and must be omitted when it is AWS_OWNED. Must be a symmetric ENCRYPT_DECRYPT key in the caller's account and region.
 	KmsKeyArn *string `pulumi:"kmsKeyArn"`
 }
 
@@ -5622,9 +8540,9 @@ type SpaceEncryptionConfigurationInput interface {
 
 // The encryption configuration for the space.
 type SpaceEncryptionConfigurationArgs struct {
-	// Whether the space is encrypted with an AWS owned key or a customer managed key.
+	// Which kind of key to use. Required.
 	EncryptionStrategy SpaceEncryptionConfigurationEncryptionStrategyInput `pulumi:"encryptionStrategy"`
-	// The Amazon Resource Name (ARN) of the customer managed KMS key. Required when encryptionStrategy is CUSTOMER_MANAGED.
+	// Customer managed KMS key ARN. Required when encryptionStrategy is CUSTOMER_MANAGED, and must be omitted when it is AWS_OWNED. Must be a symmetric ENCRYPT_DECRYPT key in the caller's account and region.
 	KmsKeyArn pulumi.StringPtrInput `pulumi:"kmsKeyArn"`
 }
 
@@ -5706,14 +8624,14 @@ func (o SpaceEncryptionConfigurationOutput) ToSpaceEncryptionConfigurationPtrOut
 	}).(SpaceEncryptionConfigurationPtrOutput)
 }
 
-// Whether the space is encrypted with an AWS owned key or a customer managed key.
+// Which kind of key to use. Required.
 func (o SpaceEncryptionConfigurationOutput) EncryptionStrategy() SpaceEncryptionConfigurationEncryptionStrategyOutput {
 	return o.ApplyT(func(v SpaceEncryptionConfiguration) SpaceEncryptionConfigurationEncryptionStrategy {
 		return v.EncryptionStrategy
 	}).(SpaceEncryptionConfigurationEncryptionStrategyOutput)
 }
 
-// The Amazon Resource Name (ARN) of the customer managed KMS key. Required when encryptionStrategy is CUSTOMER_MANAGED.
+// Customer managed KMS key ARN. Required when encryptionStrategy is CUSTOMER_MANAGED, and must be omitted when it is AWS_OWNED. Must be a symmetric ENCRYPT_DECRYPT key in the caller's account and region.
 func (o SpaceEncryptionConfigurationOutput) KmsKeyArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SpaceEncryptionConfiguration) *string { return v.KmsKeyArn }).(pulumi.StringPtrOutput)
 }
@@ -5742,7 +8660,7 @@ func (o SpaceEncryptionConfigurationPtrOutput) Elem() SpaceEncryptionConfigurati
 	}).(SpaceEncryptionConfigurationOutput)
 }
 
-// Whether the space is encrypted with an AWS owned key or a customer managed key.
+// Which kind of key to use. Required.
 func (o SpaceEncryptionConfigurationPtrOutput) EncryptionStrategy() SpaceEncryptionConfigurationEncryptionStrategyPtrOutput {
 	return o.ApplyT(func(v *SpaceEncryptionConfiguration) *SpaceEncryptionConfigurationEncryptionStrategy {
 		if v == nil {
@@ -5752,7 +8670,7 @@ func (o SpaceEncryptionConfigurationPtrOutput) EncryptionStrategy() SpaceEncrypt
 	}).(SpaceEncryptionConfigurationEncryptionStrategyPtrOutput)
 }
 
-// The Amazon Resource Name (ARN) of the customer managed KMS key. Required when encryptionStrategy is CUSTOMER_MANAGED.
+// Customer managed KMS key ARN. Required when encryptionStrategy is CUSTOMER_MANAGED, and must be omitted when it is AWS_OWNED. Must be a symmetric ENCRYPT_DECRYPT key in the caller's account and region.
 func (o SpaceEncryptionConfigurationPtrOutput) KmsKeyArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SpaceEncryptionConfiguration) *string {
 		if v == nil {
@@ -5860,6 +8778,31 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlarmWallClockWindowPtrInput)(nil)).Elem(), AlarmWallClockWindowArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlarmWarmUpConfigurationInput)(nil)).Elem(), AlarmWarmUpConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlarmWarmUpConfigurationPtrInput)(nil)).Elem(), AlarmWarmUpConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertConditionInput)(nil)).Elem(), AlertConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertConditionPtrInput)(nil)).Elem(), AlertConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertEvaluationInput)(nil)).Elem(), AlertEvaluationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertEvaluationPtrInput)(nil)).Elem(), AlertEvaluationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertNoDataInput)(nil)).Elem(), AlertNoDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertNoDataPtrInput)(nil)).Elem(), AlertNoDataArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertNotificationRuleInput)(nil)).Elem(), AlertNotificationRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertNotificationRuleArrayInput)(nil)).Elem(), AlertNotificationRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertQueryInput)(nil)).Elem(), AlertQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertQueryPtrInput)(nil)).Elem(), AlertQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertRuleInput)(nil)).Elem(), AlertRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloAlertConditionInput)(nil)).Elem(), AlertSloAlertConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloAlertConditionPtrInput)(nil)).Elem(), AlertSloAlertConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloBurnRateConditionInput)(nil)).Elem(), AlertSloBurnRateConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloBurnRateConditionPtrInput)(nil)).Elem(), AlertSloBurnRateConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloErrorBudgetConditionInput)(nil)).Elem(), AlertSloErrorBudgetConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloErrorBudgetConditionPtrInput)(nil)).Elem(), AlertSloErrorBudgetConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloEvaluationInput)(nil)).Elem(), AlertSloEvaluationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloEvaluationPtrInput)(nil)).Elem(), AlertSloEvaluationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloRuleInput)(nil)).Elem(), AlertSloRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertSloRulePtrInput)(nil)).Elem(), AlertSloRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertTargetInput)(nil)).Elem(), AlertTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertTelemetryRuleInput)(nil)).Elem(), AlertTelemetryRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertTelemetryRulePtrInput)(nil)).Elem(), AlertTelemetryRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AlertTriggerInput)(nil)).Elem(), AlertTriggerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CompositeAlarmActionConfigurationInput)(nil)).Elem(), CompositeAlarmActionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CompositeAlarmActionConfigurationPtrInput)(nil)).Elem(), CompositeAlarmActionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CompositeAlarmAlarmTagsPropagationInput)(nil)).Elem(), CompositeAlarmAlarmTagsPropagationArgs{})
@@ -5875,6 +8818,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityCenterConfigurationPtrInput)(nil)).Elem(), DomainIdentityCenterConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityProviderConfigurationInput)(nil)).Elem(), DomainIdentityProviderConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainIdentityProviderConfigurationPtrInput)(nil)).Elem(), DomainIdentityProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentAgentCoreRuntimeDefinitionInput)(nil)).Elem(), ExperimentAgentCoreRuntimeDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentAgentCoreRuntimeDefinitionPtrInput)(nil)).Elem(), ExperimentAgentCoreRuntimeDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentConfigInput)(nil)).Elem(), ExperimentConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentCustomDefinitionInput)(nil)).Elem(), ExperimentCustomDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentCustomDefinitionPtrInput)(nil)).Elem(), ExperimentCustomDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentDatasetExperimentConfigInput)(nil)).Elem(), ExperimentDatasetExperimentConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentHttpsEndpointDefinitionInput)(nil)).Elem(), ExperimentHttpsEndpointDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentHttpsEndpointDefinitionPtrInput)(nil)).Elem(), ExperimentHttpsEndpointDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentTargetInput)(nil)).Elem(), ExperimentTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentTargetDefinitionInput)(nil)).Elem(), ExperimentTargetDefinitionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCredentialInput)(nil)).Elem(), IntegrationCredentialArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCredentialPtrInput)(nil)).Elem(), IntegrationCredentialArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationCredentialApiKeyCredentialPropertiesInput)(nil)).Elem(), IntegrationCredentialApiKeyCredentialPropertiesArgs{})
@@ -5937,6 +8890,32 @@ func init() {
 	pulumi.RegisterOutputType(AlarmWallClockWindowPtrOutput{})
 	pulumi.RegisterOutputType(AlarmWarmUpConfigurationOutput{})
 	pulumi.RegisterOutputType(AlarmWarmUpConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(AlertConditionOutput{})
+	pulumi.RegisterOutputType(AlertConditionPtrOutput{})
+	pulumi.RegisterOutputType(AlertEvaluationOutput{})
+	pulumi.RegisterOutputType(AlertEvaluationPtrOutput{})
+	pulumi.RegisterOutputType(AlertNoDataOutput{})
+	pulumi.RegisterOutputType(AlertNoDataPtrOutput{})
+	pulumi.RegisterOutputType(AlertNotificationRuleOutput{})
+	pulumi.RegisterOutputType(AlertNotificationRuleArrayOutput{})
+	pulumi.RegisterOutputType(AlertQueryOutput{})
+	pulumi.RegisterOutputType(AlertQueryPtrOutput{})
+	pulumi.RegisterOutputType(AlertRuleOutput{})
+	pulumi.RegisterOutputType(AlertRulePtrOutput{})
+	pulumi.RegisterOutputType(AlertSloAlertConditionOutput{})
+	pulumi.RegisterOutputType(AlertSloAlertConditionPtrOutput{})
+	pulumi.RegisterOutputType(AlertSloBurnRateConditionOutput{})
+	pulumi.RegisterOutputType(AlertSloBurnRateConditionPtrOutput{})
+	pulumi.RegisterOutputType(AlertSloErrorBudgetConditionOutput{})
+	pulumi.RegisterOutputType(AlertSloErrorBudgetConditionPtrOutput{})
+	pulumi.RegisterOutputType(AlertSloEvaluationOutput{})
+	pulumi.RegisterOutputType(AlertSloEvaluationPtrOutput{})
+	pulumi.RegisterOutputType(AlertSloRuleOutput{})
+	pulumi.RegisterOutputType(AlertSloRulePtrOutput{})
+	pulumi.RegisterOutputType(AlertTargetOutput{})
+	pulumi.RegisterOutputType(AlertTelemetryRuleOutput{})
+	pulumi.RegisterOutputType(AlertTelemetryRulePtrOutput{})
+	pulumi.RegisterOutputType(AlertTriggerOutput{})
 	pulumi.RegisterOutputType(CompositeAlarmActionConfigurationOutput{})
 	pulumi.RegisterOutputType(CompositeAlarmActionConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(CompositeAlarmAlarmTagsPropagationOutput{})
@@ -5952,6 +8931,18 @@ func init() {
 	pulumi.RegisterOutputType(DomainIdentityCenterConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(DomainIdentityProviderConfigurationOutput{})
 	pulumi.RegisterOutputType(DomainIdentityProviderConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentAgentCoreRuntimeDefinitionOutput{})
+	pulumi.RegisterOutputType(ExperimentAgentCoreRuntimeDefinitionPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentConfigOutput{})
+	pulumi.RegisterOutputType(ExperimentConfigPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentCustomDefinitionOutput{})
+	pulumi.RegisterOutputType(ExperimentCustomDefinitionPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentDatasetExperimentConfigOutput{})
+	pulumi.RegisterOutputType(ExperimentDatasetExperimentConfigPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentHttpsEndpointDefinitionOutput{})
+	pulumi.RegisterOutputType(ExperimentHttpsEndpointDefinitionPtrOutput{})
+	pulumi.RegisterOutputType(ExperimentTargetOutput{})
+	pulumi.RegisterOutputType(ExperimentTargetDefinitionOutput{})
 	pulumi.RegisterOutputType(IntegrationCredentialOutput{})
 	pulumi.RegisterOutputType(IntegrationCredentialPtrOutput{})
 	pulumi.RegisterOutputType(IntegrationCredentialApiKeyCredentialPropertiesOutput{})

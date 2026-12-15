@@ -11,15 +11,15 @@ namespace Pulumi.AwsNative.AppIntegrations.Inputs
 {
 
     /// <summary>
-    /// Application source config
+    /// The configuration for where the application should be loaded from.
     /// </summary>
     public sealed class ApplicationSourceConfigPropertiesArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
         /// The external URL source for the application.
         /// </summary>
-        [Input("externalUrlConfig", required: true)]
-        public Input<Inputs.ApplicationExternalUrlConfigArgs> ExternalUrlConfig { get; set; } = null!;
+        [Input("externalUrlConfig")]
+        public Input<Inputs.ApplicationExternalUrlConfigArgs>? ExternalUrlConfig { get; set; }
 
         public ApplicationSourceConfigPropertiesArgs()
         {

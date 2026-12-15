@@ -72,6 +72,10 @@ export class PolicyEngine extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly policyEngineId: pulumi.Output<string>;
     /**
+     * The policy information provider configurations associated with the policy engine, keyed by provider template id.
+     */
+    declare public readonly policyInformationProviderConfiguration: pulumi.Output<{[key: string]: outputs.bedrockagentcore.PolicyEnginePolicyInformationProviderConfiguration} | undefined>;
+    /**
      * The current status of the policy engine
      */
     declare public /*out*/ readonly status: pulumi.Output<enums.bedrockagentcore.PolicyEngineStatus>;
@@ -102,6 +106,7 @@ export class PolicyEngine extends pulumi.CustomResource {
             resourceInputs["description"] = args?.description;
             resourceInputs["encryptionKeyArn"] = args?.encryptionKeyArn;
             resourceInputs["name"] = args?.name;
+            resourceInputs["policyInformationProviderConfiguration"] = args?.policyInformationProviderConfiguration;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["policyEngineArn"] = undefined /*out*/;
@@ -116,6 +121,7 @@ export class PolicyEngine extends pulumi.CustomResource {
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["policyEngineArn"] = undefined /*out*/;
             resourceInputs["policyEngineId"] = undefined /*out*/;
+            resourceInputs["policyInformationProviderConfiguration"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["statusReasons"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
@@ -144,6 +150,10 @@ export interface PolicyEngineArgs {
      * The customer-assigned immutable name for the policy engine
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * The policy information provider configurations associated with the policy engine, keyed by provider template id.
+     */
+    policyInformationProviderConfiguration?: pulumi.Input<{[key: string]: pulumi.Input<inputs.bedrockagentcore.PolicyEnginePolicyInformationProviderConfigurationArgs>} | undefined>;
     /**
      * A list of tags to assign to the policy engine.
      */

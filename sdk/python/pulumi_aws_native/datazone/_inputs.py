@@ -4027,19 +4027,23 @@ class PolicyGrantProjectPolicyGrantPrincipalArgsDict(TypedDict):
     project_designation: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     project_grant_filter: NotRequired[pulumi.Input[Optional['PolicyGrantProjectGrantFilterPropertiesArgsDict']]]
     project_identifier: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    user_created_designation_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class PolicyGrantProjectPolicyGrantPrincipalArgs:
     def __init__(__self__, *,
                  project_designation: pulumi.Input[Optional[_builtins.str]] = None,
                  project_grant_filter: pulumi.Input[Optional['PolicyGrantProjectGrantFilterPropertiesArgs']] = None,
-                 project_identifier: pulumi.Input[Optional[_builtins.str]] = None):
+                 project_identifier: pulumi.Input[Optional[_builtins.str]] = None,
+                 user_created_designation_id: pulumi.Input[Optional[_builtins.str]] = None):
         if project_designation is not None:
             pulumi.set(__self__, "project_designation", project_designation)
         if project_grant_filter is not None:
             pulumi.set(__self__, "project_grant_filter", project_grant_filter)
         if project_identifier is not None:
             pulumi.set(__self__, "project_identifier", project_identifier)
+        if user_created_designation_id is not None:
+            pulumi.set(__self__, "user_created_designation_id", user_created_designation_id)
 
     @_builtins.property
     @pulumi.getter(name="projectDesignation")
@@ -4067,6 +4071,15 @@ class PolicyGrantProjectPolicyGrantPrincipalArgs:
     @project_identifier.setter
     def project_identifier(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "project_identifier", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userCreatedDesignationId")
+    def user_created_designation_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "user_created_designation_id")
+
+    @user_created_designation_id.setter
+    def user_created_designation_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user_created_designation_id", value)
 
 
 class PolicyGrantUnitArgsDict(TypedDict):
@@ -4279,17 +4292,21 @@ class ProjectMembershipAssignmentArgsDict(TypedDict):
     """
     designation: pulumi.Input[_builtins.str]
     member: pulumi.Input['ProjectMemberArgsDict']
+    user_created_designation_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class ProjectMembershipAssignmentArgs:
     def __init__(__self__, *,
                  designation: pulumi.Input[_builtins.str],
-                 member: pulumi.Input['ProjectMemberArgs']):
+                 member: pulumi.Input['ProjectMemberArgs'],
+                 user_created_designation_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The project membership assignment.
         """
         pulumi.set(__self__, "designation", designation)
         pulumi.set(__self__, "member", member)
+        if user_created_designation_id is not None:
+            pulumi.set(__self__, "user_created_designation_id", user_created_designation_id)
 
     @_builtins.property
     @pulumi.getter
@@ -4308,6 +4325,15 @@ class ProjectMembershipAssignmentArgs:
     @member.setter
     def member(self, value: pulumi.Input['ProjectMemberArgs']):
         pulumi.set(self, "member", value)
+
+    @_builtins.property
+    @pulumi.getter(name="userCreatedDesignationId")
+    def user_created_designation_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "user_created_designation_id")
+
+    @user_created_designation_id.setter
+    def user_created_designation_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "user_created_designation_id", value)
 
 
 class ProjectMembershipMember0PropertiesArgsDict(TypedDict):

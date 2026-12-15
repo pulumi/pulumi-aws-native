@@ -10,8 +10,14 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Ecs.Inputs
 {
 
+    /// <summary>
+    /// Contains a configuration setting for the Service Connect proxy container, such as the log level. Specify exactly one member in each object.
+    /// </summary>
     public sealed class ServiceConnectContainerConfigurationArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The log level of the Service Connect proxy container. Set the log level to ``debug`` to collect more detailed proxy logs when you troubleshoot connectivity issues between services, and set it back to ``info`` when you finish. Debug logging increases the volume of logs that the proxy container writes. If you don't specify a log level, the default is ``info``.
+        /// </summary>
         [Input("logLevel")]
         public Input<Pulumi.AwsNative.Ecs.ServiceConnectContainerConfigurationLogLevel>? LogLevel { get; set; }
 

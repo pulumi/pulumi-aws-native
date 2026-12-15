@@ -74,3 +74,23 @@ export const CampaignType = {
  * Campaign type
  */
 export type CampaignType = (typeof CampaignType)[keyof typeof CampaignType];
+
+export const InstanceIntegrationIntegrationType = {
+    CustomerProfiles: "CUSTOMER_PROFILES",
+    QConnect: "Q_CONNECT",
+    Lambda: "LAMBDA",
+} as const;
+
+/**
+ * The type of the integrated resource.
+ */
+export type InstanceIntegrationIntegrationType = (typeof InstanceIntegrationIntegrationType)[keyof typeof InstanceIntegrationIntegrationType];
+
+export const InstanceOnboardingEncryptionType = {
+    Kms: "KMS",
+} as const;
+
+/**
+ * Server-side encryption type. KMS is the only supported type.
+ */
+export type InstanceOnboardingEncryptionType = (typeof InstanceOnboardingEncryptionType)[keyof typeof InstanceOnboardingEncryptionType];

@@ -68,6 +68,10 @@ export interface GetFirewallResult {
      */
     readonly firewallPolicyChangeProtection?: boolean;
     /**
+     * Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
+     */
+    readonly natGatewayMappings?: outputs.networkfirewall.FirewallNatGatewayMapping[];
+    /**
      * The number of VPC endpoint associations attached to the firewall.
      */
     readonly numberOfAssociations?: number;
@@ -98,6 +102,7 @@ export interface GetFirewallResult {
      * The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
      */
     readonly transitGatewayId?: string;
+    readonly vpcEndpoint?: outputs.networkfirewall.FirewallVpcEndpoint;
 }
 /**
  * Resource type definition for AWS::NetworkFirewall::Firewall

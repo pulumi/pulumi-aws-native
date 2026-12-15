@@ -18,6 +18,9 @@ namespace Pulumi.AwsNative.InspectorV2.Inputs
         [Input("github")]
         public Input<Inputs.CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs>? Github { get; set; }
 
+        [Input("githubEnterpriseServer")]
+        public Input<Inputs.CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs>? GithubEnterpriseServer { get; set; }
+
         /// <summary>
         /// Details specific to updating an integration with a self-managed GitLab instance.
         /// </summary>

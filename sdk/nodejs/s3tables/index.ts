@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { GetStorageLensArgs, GetStorageLensResult, GetStorageLensOutputArgs } from "./getStorageLens";
+export const getStorageLens: typeof import("./getStorageLens").getStorageLens = null as any;
+export const getStorageLensOutput: typeof import("./getStorageLens").getStorageLensOutput = null as any;
+utilities.lazyLoad(exports, ["getStorageLens","getStorageLensOutput"], () => require("./getStorageLens"));
+
 export { GetTableArgs, GetTableResult, GetTableOutputArgs } from "./getTable";
 export const getTable: typeof import("./getTable").getTable = null as any;
 export const getTableOutput: typeof import("./getTable").getTableOutput = null as any;
@@ -29,6 +34,11 @@ export { NamespaceArgs } from "./namespace";
 export type Namespace = import("./namespace").Namespace;
 export const Namespace: typeof import("./namespace").Namespace = null as any;
 utilities.lazyLoad(exports, ["Namespace"], () => require("./namespace"));
+
+export { StorageLensArgs } from "./storageLens";
+export type StorageLens = import("./storageLens").StorageLens;
+export const StorageLens: typeof import("./storageLens").StorageLens = null as any;
+utilities.lazyLoad(exports, ["StorageLens"], () => require("./storageLens"));
 
 export { TableArgs } from "./table";
 export type Table = import("./table").Table;
@@ -60,6 +70,8 @@ const _module = {
         switch (type) {
             case "aws-native:s3tables:Namespace":
                 return new Namespace(name, <any>undefined, { urn })
+            case "aws-native:s3tables:StorageLens":
+                return new StorageLens(name, <any>undefined, { urn })
             case "aws-native:s3tables:Table":
                 return new Table(name, <any>undefined, { urn })
             case "aws-native:s3tables:TableBucket":

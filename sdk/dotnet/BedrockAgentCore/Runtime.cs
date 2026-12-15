@@ -58,6 +58,12 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         public Output<Outputs.RuntimeCapacityProviderConfiguration?> CapacityProviderConfiguration { get; private set; } = null!;
 
         /// <summary>
+        /// CPU configurations for the agent runtime
+        /// </summary>
+        [Output("cpuConfigurations")]
+        public Output<ImmutableArray<Outputs.RuntimeCpuConfiguration>> CpuConfigurations { get; private set; } = null!;
+
+        /// <summary>
         /// Timestamp when the Agent was created
         /// </summary>
         [Output("createdAt")]
@@ -86,6 +92,12 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         /// </summary>
         [Output("filesystemConfigurations")]
         public Output<ImmutableArray<Outputs.RuntimeFilesystemConfiguration>> FilesystemConfigurations { get; private set; } = null!;
+
+        /// <summary>
+        /// Lifecycle hooks for the agent runtime
+        /// </summary>
+        [Output("hooksConfiguration")]
+        public Output<Outputs.RuntimeHooksConfiguration?> HooksConfiguration { get; private set; } = null!;
 
         /// <summary>
         /// When resource was last updated
@@ -124,6 +136,12 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         public Output<Outputs.RuntimeRequestHeaderConfiguration?> RequestHeaderConfiguration { get; private set; } = null!;
 
         /// <summary>
+        /// Resource configurations for the agent runtime
+        /// </summary>
+        [Output("resourceConfigurations")]
+        public Output<ImmutableArray<Outputs.RuntimeResourceConfiguration>> ResourceConfigurations { get; private set; } = null!;
+
+        /// <summary>
         /// Amazon Resource Name (ARN) of an IAM role
         /// </summary>
         [Output("roleArn")]
@@ -146,6 +164,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         /// </summary>
         [Output("workloadIdentityDetails")]
         public Output<Outputs.RuntimeWorkloadIdentityDetails> WorkloadIdentityDetails { get; private set; } = null!;
+
+        [Output("workloadIdentityTemplateArn")]
+        public Output<string?> WorkloadIdentityTemplateArn { get; private set; } = null!;
 
 
         /// <summary>
@@ -173,6 +194,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
                 ReplaceOnChanges =
                 {
                     "agentRuntimeName",
+                    "cpuConfigurations[*]",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -220,6 +242,18 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [Input("capacityProviderConfiguration")]
         public Input<Inputs.RuntimeCapacityProviderConfigurationArgs>? CapacityProviderConfiguration { get; set; }
 
+        [Input("cpuConfigurations")]
+        private InputList<Inputs.RuntimeCpuConfigurationArgs>? _cpuConfigurations;
+
+        /// <summary>
+        /// CPU configurations for the agent runtime
+        /// </summary>
+        public InputList<Inputs.RuntimeCpuConfigurationArgs> CpuConfigurations
+        {
+            get => _cpuConfigurations ?? (_cpuConfigurations = new InputList<Inputs.RuntimeCpuConfigurationArgs>());
+            set => _cpuConfigurations = value;
+        }
+
         /// <summary>
         /// Description of the resource
         /// </summary>
@@ -251,6 +285,12 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         }
 
         /// <summary>
+        /// Lifecycle hooks for the agent runtime
+        /// </summary>
+        [Input("hooksConfiguration")]
+        public Input<Inputs.RuntimeHooksConfigurationArgs>? HooksConfiguration { get; set; }
+
+        /// <summary>
         /// Lifecycle configuration for managing runtime sessions
         /// </summary>
         [Input("lifecycleConfiguration")]
@@ -280,6 +320,18 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [Input("requestHeaderConfiguration")]
         public Input<Inputs.RuntimeRequestHeaderConfigurationArgs>? RequestHeaderConfiguration { get; set; }
 
+        [Input("resourceConfigurations")]
+        private InputList<Inputs.RuntimeResourceConfigurationArgs>? _resourceConfigurations;
+
+        /// <summary>
+        /// Resource configurations for the agent runtime
+        /// </summary>
+        public InputList<Inputs.RuntimeResourceConfigurationArgs> ResourceConfigurations
+        {
+            get => _resourceConfigurations ?? (_resourceConfigurations = new InputList<Inputs.RuntimeResourceConfigurationArgs>());
+            set => _resourceConfigurations = value;
+        }
+
         /// <summary>
         /// Amazon Resource Name (ARN) of an IAM role
         /// </summary>
@@ -297,6 +349,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
             get => _tags ?? (_tags = new InputMap<string>());
             set => _tags = value;
         }
+
+        [Input("workloadIdentityTemplateArn")]
+        public Input<string>? WorkloadIdentityTemplateArn { get; set; }
 
         public RuntimeArgs()
         {

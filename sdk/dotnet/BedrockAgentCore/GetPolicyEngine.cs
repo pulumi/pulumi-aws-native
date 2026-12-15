@@ -80,6 +80,10 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         /// </summary>
         public readonly string? PolicyEngineId;
         /// <summary>
+        /// The policy information provider configurations associated with the policy engine, keyed by provider template id.
+        /// </summary>
+        public readonly ImmutableDictionary<string, Outputs.PolicyEnginePolicyInformationProviderConfiguration>? PolicyInformationProviderConfiguration;
+        /// <summary>
         /// The current status of the policy engine
         /// </summary>
         public readonly Pulumi.AwsNative.BedrockAgentCore.PolicyEngineStatus? Status;
@@ -106,6 +110,8 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
             string? policyEngineId,
 
+            ImmutableDictionary<string, Outputs.PolicyEnginePolicyInformationProviderConfiguration>? policyInformationProviderConfiguration,
+
             Pulumi.AwsNative.BedrockAgentCore.PolicyEngineStatus? status,
 
             ImmutableArray<string> statusReasons,
@@ -118,6 +124,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
             Description = description;
             PolicyEngineArn = policyEngineArn;
             PolicyEngineId = policyEngineId;
+            PolicyInformationProviderConfiguration = policyInformationProviderConfiguration;
             Status = status;
             StatusReasons = statusReasons;
             Tags = tags;

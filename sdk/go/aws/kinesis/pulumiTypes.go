@@ -1822,6 +1822,600 @@ type ChannelTag struct {
 	Value string `pulumi:"value"`
 }
 
+// Mutable attributes that control queue consumption behavior.
+type QueueAttributes struct {
+	// The dead-letter configuration applied to records that exceed the maximum receive count.
+	DeadLetterConfiguration *QueueDeadLetterConfiguration `pulumi:"deadLetterConfiguration"`
+	// The duration, in seconds, that a received record is hidden from subsequent receive calls after being handed out to a consumer. Defaults to 30 seconds.
+	VisibilityTimeoutSeconds *int `pulumi:"visibilityTimeoutSeconds"`
+}
+
+// QueueAttributesInput is an input type that accepts QueueAttributesArgs and QueueAttributesOutput values.
+// You can construct a concrete instance of `QueueAttributesInput` via:
+//
+//	QueueAttributesArgs{...}
+type QueueAttributesInput interface {
+	pulumi.Input
+
+	ToQueueAttributesOutput() QueueAttributesOutput
+	ToQueueAttributesOutputWithContext(context.Context) QueueAttributesOutput
+}
+
+// Mutable attributes that control queue consumption behavior.
+type QueueAttributesArgs struct {
+	// The dead-letter configuration applied to records that exceed the maximum receive count.
+	DeadLetterConfiguration QueueDeadLetterConfigurationPtrInput `pulumi:"deadLetterConfiguration"`
+	// The duration, in seconds, that a received record is hidden from subsequent receive calls after being handed out to a consumer. Defaults to 30 seconds.
+	VisibilityTimeoutSeconds pulumi.IntPtrInput `pulumi:"visibilityTimeoutSeconds"`
+}
+
+func (QueueAttributesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueAttributes)(nil)).Elem()
+}
+
+func (i QueueAttributesArgs) ToQueueAttributesOutput() QueueAttributesOutput {
+	return i.ToQueueAttributesOutputWithContext(context.Background())
+}
+
+func (i QueueAttributesArgs) ToQueueAttributesOutputWithContext(ctx context.Context) QueueAttributesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueAttributesOutput)
+}
+
+func (i QueueAttributesArgs) ToQueueAttributesPtrOutput() QueueAttributesPtrOutput {
+	return i.ToQueueAttributesPtrOutputWithContext(context.Background())
+}
+
+func (i QueueAttributesArgs) ToQueueAttributesPtrOutputWithContext(ctx context.Context) QueueAttributesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueAttributesOutput).ToQueueAttributesPtrOutputWithContext(ctx)
+}
+
+// QueueAttributesPtrInput is an input type that accepts QueueAttributesArgs, QueueAttributesPtr and QueueAttributesPtrOutput values.
+// You can construct a concrete instance of `QueueAttributesPtrInput` via:
+//
+//	        QueueAttributesArgs{...}
+//
+//	or:
+//
+//	        nil
+type QueueAttributesPtrInput interface {
+	pulumi.Input
+
+	ToQueueAttributesPtrOutput() QueueAttributesPtrOutput
+	ToQueueAttributesPtrOutputWithContext(context.Context) QueueAttributesPtrOutput
+}
+
+type queueAttributesPtrType QueueAttributesArgs
+
+func QueueAttributesPtr(v *QueueAttributesArgs) QueueAttributesPtrInput {
+	return (*queueAttributesPtrType)(v)
+}
+
+func (*queueAttributesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueAttributes)(nil)).Elem()
+}
+
+func (i *queueAttributesPtrType) ToQueueAttributesPtrOutput() QueueAttributesPtrOutput {
+	return i.ToQueueAttributesPtrOutputWithContext(context.Background())
+}
+
+func (i *queueAttributesPtrType) ToQueueAttributesPtrOutputWithContext(ctx context.Context) QueueAttributesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueAttributesPtrOutput)
+}
+
+// Mutable attributes that control queue consumption behavior.
+type QueueAttributesOutput struct{ *pulumi.OutputState }
+
+func (QueueAttributesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueAttributes)(nil)).Elem()
+}
+
+func (o QueueAttributesOutput) ToQueueAttributesOutput() QueueAttributesOutput {
+	return o
+}
+
+func (o QueueAttributesOutput) ToQueueAttributesOutputWithContext(ctx context.Context) QueueAttributesOutput {
+	return o
+}
+
+func (o QueueAttributesOutput) ToQueueAttributesPtrOutput() QueueAttributesPtrOutput {
+	return o.ToQueueAttributesPtrOutputWithContext(context.Background())
+}
+
+func (o QueueAttributesOutput) ToQueueAttributesPtrOutputWithContext(ctx context.Context) QueueAttributesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v QueueAttributes) *QueueAttributes {
+		return &v
+	}).(QueueAttributesPtrOutput)
+}
+
+// The dead-letter configuration applied to records that exceed the maximum receive count.
+func (o QueueAttributesOutput) DeadLetterConfiguration() QueueDeadLetterConfigurationPtrOutput {
+	return o.ApplyT(func(v QueueAttributes) *QueueDeadLetterConfiguration { return v.DeadLetterConfiguration }).(QueueDeadLetterConfigurationPtrOutput)
+}
+
+// The duration, in seconds, that a received record is hidden from subsequent receive calls after being handed out to a consumer. Defaults to 30 seconds.
+func (o QueueAttributesOutput) VisibilityTimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v QueueAttributes) *int { return v.VisibilityTimeoutSeconds }).(pulumi.IntPtrOutput)
+}
+
+type QueueAttributesPtrOutput struct{ *pulumi.OutputState }
+
+func (QueueAttributesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueAttributes)(nil)).Elem()
+}
+
+func (o QueueAttributesPtrOutput) ToQueueAttributesPtrOutput() QueueAttributesPtrOutput {
+	return o
+}
+
+func (o QueueAttributesPtrOutput) ToQueueAttributesPtrOutputWithContext(ctx context.Context) QueueAttributesPtrOutput {
+	return o
+}
+
+func (o QueueAttributesPtrOutput) Elem() QueueAttributesOutput {
+	return o.ApplyT(func(v *QueueAttributes) QueueAttributes {
+		if v != nil {
+			return *v
+		}
+		var ret QueueAttributes
+		return ret
+	}).(QueueAttributesOutput)
+}
+
+// The dead-letter configuration applied to records that exceed the maximum receive count.
+func (o QueueAttributesPtrOutput) DeadLetterConfiguration() QueueDeadLetterConfigurationPtrOutput {
+	return o.ApplyT(func(v *QueueAttributes) *QueueDeadLetterConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.DeadLetterConfiguration
+	}).(QueueDeadLetterConfigurationPtrOutput)
+}
+
+// The duration, in seconds, that a received record is hidden from subsequent receive calls after being handed out to a consumer. Defaults to 30 seconds.
+func (o QueueAttributesPtrOutput) VisibilityTimeoutSeconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *QueueAttributes) *int {
+		if v == nil {
+			return nil
+		}
+		return v.VisibilityTimeoutSeconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Configuration controlling where records are sent after exceeding the maximum receive count.
+type QueueDeadLetterConfiguration struct {
+	// The maximum number of times a record can be received before it is moved to the dead-letter target. Required when TargetType is BUILT_IN.
+	MaxReceiveCount *int `pulumi:"maxReceiveCount"`
+	// The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+	TargetType QueueDeadLetterConfigurationTargetType `pulumi:"targetType"`
+}
+
+// QueueDeadLetterConfigurationInput is an input type that accepts QueueDeadLetterConfigurationArgs and QueueDeadLetterConfigurationOutput values.
+// You can construct a concrete instance of `QueueDeadLetterConfigurationInput` via:
+//
+//	QueueDeadLetterConfigurationArgs{...}
+type QueueDeadLetterConfigurationInput interface {
+	pulumi.Input
+
+	ToQueueDeadLetterConfigurationOutput() QueueDeadLetterConfigurationOutput
+	ToQueueDeadLetterConfigurationOutputWithContext(context.Context) QueueDeadLetterConfigurationOutput
+}
+
+// Configuration controlling where records are sent after exceeding the maximum receive count.
+type QueueDeadLetterConfigurationArgs struct {
+	// The maximum number of times a record can be received before it is moved to the dead-letter target. Required when TargetType is BUILT_IN.
+	MaxReceiveCount pulumi.IntPtrInput `pulumi:"maxReceiveCount"`
+	// The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+	TargetType QueueDeadLetterConfigurationTargetTypeInput `pulumi:"targetType"`
+}
+
+func (QueueDeadLetterConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueDeadLetterConfiguration)(nil)).Elem()
+}
+
+func (i QueueDeadLetterConfigurationArgs) ToQueueDeadLetterConfigurationOutput() QueueDeadLetterConfigurationOutput {
+	return i.ToQueueDeadLetterConfigurationOutputWithContext(context.Background())
+}
+
+func (i QueueDeadLetterConfigurationArgs) ToQueueDeadLetterConfigurationOutputWithContext(ctx context.Context) QueueDeadLetterConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueDeadLetterConfigurationOutput)
+}
+
+func (i QueueDeadLetterConfigurationArgs) ToQueueDeadLetterConfigurationPtrOutput() QueueDeadLetterConfigurationPtrOutput {
+	return i.ToQueueDeadLetterConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i QueueDeadLetterConfigurationArgs) ToQueueDeadLetterConfigurationPtrOutputWithContext(ctx context.Context) QueueDeadLetterConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueDeadLetterConfigurationOutput).ToQueueDeadLetterConfigurationPtrOutputWithContext(ctx)
+}
+
+// QueueDeadLetterConfigurationPtrInput is an input type that accepts QueueDeadLetterConfigurationArgs, QueueDeadLetterConfigurationPtr and QueueDeadLetterConfigurationPtrOutput values.
+// You can construct a concrete instance of `QueueDeadLetterConfigurationPtrInput` via:
+//
+//	        QueueDeadLetterConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type QueueDeadLetterConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToQueueDeadLetterConfigurationPtrOutput() QueueDeadLetterConfigurationPtrOutput
+	ToQueueDeadLetterConfigurationPtrOutputWithContext(context.Context) QueueDeadLetterConfigurationPtrOutput
+}
+
+type queueDeadLetterConfigurationPtrType QueueDeadLetterConfigurationArgs
+
+func QueueDeadLetterConfigurationPtr(v *QueueDeadLetterConfigurationArgs) QueueDeadLetterConfigurationPtrInput {
+	return (*queueDeadLetterConfigurationPtrType)(v)
+}
+
+func (*queueDeadLetterConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueDeadLetterConfiguration)(nil)).Elem()
+}
+
+func (i *queueDeadLetterConfigurationPtrType) ToQueueDeadLetterConfigurationPtrOutput() QueueDeadLetterConfigurationPtrOutput {
+	return i.ToQueueDeadLetterConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *queueDeadLetterConfigurationPtrType) ToQueueDeadLetterConfigurationPtrOutputWithContext(ctx context.Context) QueueDeadLetterConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueDeadLetterConfigurationPtrOutput)
+}
+
+// Configuration controlling where records are sent after exceeding the maximum receive count.
+type QueueDeadLetterConfigurationOutput struct{ *pulumi.OutputState }
+
+func (QueueDeadLetterConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueDeadLetterConfiguration)(nil)).Elem()
+}
+
+func (o QueueDeadLetterConfigurationOutput) ToQueueDeadLetterConfigurationOutput() QueueDeadLetterConfigurationOutput {
+	return o
+}
+
+func (o QueueDeadLetterConfigurationOutput) ToQueueDeadLetterConfigurationOutputWithContext(ctx context.Context) QueueDeadLetterConfigurationOutput {
+	return o
+}
+
+func (o QueueDeadLetterConfigurationOutput) ToQueueDeadLetterConfigurationPtrOutput() QueueDeadLetterConfigurationPtrOutput {
+	return o.ToQueueDeadLetterConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o QueueDeadLetterConfigurationOutput) ToQueueDeadLetterConfigurationPtrOutputWithContext(ctx context.Context) QueueDeadLetterConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v QueueDeadLetterConfiguration) *QueueDeadLetterConfiguration {
+		return &v
+	}).(QueueDeadLetterConfigurationPtrOutput)
+}
+
+// The maximum number of times a record can be received before it is moved to the dead-letter target. Required when TargetType is BUILT_IN.
+func (o QueueDeadLetterConfigurationOutput) MaxReceiveCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v QueueDeadLetterConfiguration) *int { return v.MaxReceiveCount }).(pulumi.IntPtrOutput)
+}
+
+// The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+func (o QueueDeadLetterConfigurationOutput) TargetType() QueueDeadLetterConfigurationTargetTypeOutput {
+	return o.ApplyT(func(v QueueDeadLetterConfiguration) QueueDeadLetterConfigurationTargetType { return v.TargetType }).(QueueDeadLetterConfigurationTargetTypeOutput)
+}
+
+type QueueDeadLetterConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (QueueDeadLetterConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueDeadLetterConfiguration)(nil)).Elem()
+}
+
+func (o QueueDeadLetterConfigurationPtrOutput) ToQueueDeadLetterConfigurationPtrOutput() QueueDeadLetterConfigurationPtrOutput {
+	return o
+}
+
+func (o QueueDeadLetterConfigurationPtrOutput) ToQueueDeadLetterConfigurationPtrOutputWithContext(ctx context.Context) QueueDeadLetterConfigurationPtrOutput {
+	return o
+}
+
+func (o QueueDeadLetterConfigurationPtrOutput) Elem() QueueDeadLetterConfigurationOutput {
+	return o.ApplyT(func(v *QueueDeadLetterConfiguration) QueueDeadLetterConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret QueueDeadLetterConfiguration
+		return ret
+	}).(QueueDeadLetterConfigurationOutput)
+}
+
+// The maximum number of times a record can be received before it is moved to the dead-letter target. Required when TargetType is BUILT_IN.
+func (o QueueDeadLetterConfigurationPtrOutput) MaxReceiveCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *QueueDeadLetterConfiguration) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxReceiveCount
+	}).(pulumi.IntPtrOutput)
+}
+
+// The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+func (o QueueDeadLetterConfigurationPtrOutput) TargetType() QueueDeadLetterConfigurationTargetTypePtrOutput {
+	return o.ApplyT(func(v *QueueDeadLetterConfiguration) *QueueDeadLetterConfigurationTargetType {
+		if v == nil {
+			return nil
+		}
+		return &v.TargetType
+	}).(QueueDeadLetterConfigurationTargetTypePtrOutput)
+}
+
+// The starting position in the source stream from which the queue reads records.
+type QueueStartingPosition struct {
+	// The timestamp to start reading from. Required when Type is AT_TIMESTAMP; the timestamp must not be in the future.
+	Timestamp *string `pulumi:"timestamp"`
+	// The starting position type.
+	Type QueueStartingPositionType `pulumi:"type"`
+}
+
+// QueueStartingPositionInput is an input type that accepts QueueStartingPositionArgs and QueueStartingPositionOutput values.
+// You can construct a concrete instance of `QueueStartingPositionInput` via:
+//
+//	QueueStartingPositionArgs{...}
+type QueueStartingPositionInput interface {
+	pulumi.Input
+
+	ToQueueStartingPositionOutput() QueueStartingPositionOutput
+	ToQueueStartingPositionOutputWithContext(context.Context) QueueStartingPositionOutput
+}
+
+// The starting position in the source stream from which the queue reads records.
+type QueueStartingPositionArgs struct {
+	// The timestamp to start reading from. Required when Type is AT_TIMESTAMP; the timestamp must not be in the future.
+	Timestamp pulumi.StringPtrInput `pulumi:"timestamp"`
+	// The starting position type.
+	Type QueueStartingPositionTypeInput `pulumi:"type"`
+}
+
+func (QueueStartingPositionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueStartingPosition)(nil)).Elem()
+}
+
+func (i QueueStartingPositionArgs) ToQueueStartingPositionOutput() QueueStartingPositionOutput {
+	return i.ToQueueStartingPositionOutputWithContext(context.Background())
+}
+
+func (i QueueStartingPositionArgs) ToQueueStartingPositionOutputWithContext(ctx context.Context) QueueStartingPositionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueStartingPositionOutput)
+}
+
+func (i QueueStartingPositionArgs) ToQueueStartingPositionPtrOutput() QueueStartingPositionPtrOutput {
+	return i.ToQueueStartingPositionPtrOutputWithContext(context.Background())
+}
+
+func (i QueueStartingPositionArgs) ToQueueStartingPositionPtrOutputWithContext(ctx context.Context) QueueStartingPositionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueStartingPositionOutput).ToQueueStartingPositionPtrOutputWithContext(ctx)
+}
+
+// QueueStartingPositionPtrInput is an input type that accepts QueueStartingPositionArgs, QueueStartingPositionPtr and QueueStartingPositionPtrOutput values.
+// You can construct a concrete instance of `QueueStartingPositionPtrInput` via:
+//
+//	        QueueStartingPositionArgs{...}
+//
+//	or:
+//
+//	        nil
+type QueueStartingPositionPtrInput interface {
+	pulumi.Input
+
+	ToQueueStartingPositionPtrOutput() QueueStartingPositionPtrOutput
+	ToQueueStartingPositionPtrOutputWithContext(context.Context) QueueStartingPositionPtrOutput
+}
+
+type queueStartingPositionPtrType QueueStartingPositionArgs
+
+func QueueStartingPositionPtr(v *QueueStartingPositionArgs) QueueStartingPositionPtrInput {
+	return (*queueStartingPositionPtrType)(v)
+}
+
+func (*queueStartingPositionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueStartingPosition)(nil)).Elem()
+}
+
+func (i *queueStartingPositionPtrType) ToQueueStartingPositionPtrOutput() QueueStartingPositionPtrOutput {
+	return i.ToQueueStartingPositionPtrOutputWithContext(context.Background())
+}
+
+func (i *queueStartingPositionPtrType) ToQueueStartingPositionPtrOutputWithContext(ctx context.Context) QueueStartingPositionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueStartingPositionPtrOutput)
+}
+
+// The starting position in the source stream from which the queue reads records.
+type QueueStartingPositionOutput struct{ *pulumi.OutputState }
+
+func (QueueStartingPositionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueStartingPosition)(nil)).Elem()
+}
+
+func (o QueueStartingPositionOutput) ToQueueStartingPositionOutput() QueueStartingPositionOutput {
+	return o
+}
+
+func (o QueueStartingPositionOutput) ToQueueStartingPositionOutputWithContext(ctx context.Context) QueueStartingPositionOutput {
+	return o
+}
+
+func (o QueueStartingPositionOutput) ToQueueStartingPositionPtrOutput() QueueStartingPositionPtrOutput {
+	return o.ToQueueStartingPositionPtrOutputWithContext(context.Background())
+}
+
+func (o QueueStartingPositionOutput) ToQueueStartingPositionPtrOutputWithContext(ctx context.Context) QueueStartingPositionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v QueueStartingPosition) *QueueStartingPosition {
+		return &v
+	}).(QueueStartingPositionPtrOutput)
+}
+
+// The timestamp to start reading from. Required when Type is AT_TIMESTAMP; the timestamp must not be in the future.
+func (o QueueStartingPositionOutput) Timestamp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v QueueStartingPosition) *string { return v.Timestamp }).(pulumi.StringPtrOutput)
+}
+
+// The starting position type.
+func (o QueueStartingPositionOutput) Type() QueueStartingPositionTypeOutput {
+	return o.ApplyT(func(v QueueStartingPosition) QueueStartingPositionType { return v.Type }).(QueueStartingPositionTypeOutput)
+}
+
+type QueueStartingPositionPtrOutput struct{ *pulumi.OutputState }
+
+func (QueueStartingPositionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueStartingPosition)(nil)).Elem()
+}
+
+func (o QueueStartingPositionPtrOutput) ToQueueStartingPositionPtrOutput() QueueStartingPositionPtrOutput {
+	return o
+}
+
+func (o QueueStartingPositionPtrOutput) ToQueueStartingPositionPtrOutputWithContext(ctx context.Context) QueueStartingPositionPtrOutput {
+	return o
+}
+
+func (o QueueStartingPositionPtrOutput) Elem() QueueStartingPositionOutput {
+	return o.ApplyT(func(v *QueueStartingPosition) QueueStartingPosition {
+		if v != nil {
+			return *v
+		}
+		var ret QueueStartingPosition
+		return ret
+	}).(QueueStartingPositionOutput)
+}
+
+// The timestamp to start reading from. Required when Type is AT_TIMESTAMP; the timestamp must not be in the future.
+func (o QueueStartingPositionPtrOutput) Timestamp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *QueueStartingPosition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Timestamp
+	}).(pulumi.StringPtrOutput)
+}
+
+// The starting position type.
+func (o QueueStartingPositionPtrOutput) Type() QueueStartingPositionTypePtrOutput {
+	return o.ApplyT(func(v *QueueStartingPosition) *QueueStartingPositionType {
+		if v == nil {
+			return nil
+		}
+		return &v.Type
+	}).(QueueStartingPositionTypePtrOutput)
+}
+
+// The configuration of the Kinesis stream that the queue reads from.
+type QueueStreamConfiguration struct {
+	// The position in the stream from which the queue starts reading records.
+	StartingPosition *QueueStartingPosition `pulumi:"startingPosition"`
+	// The Amazon resource name (ARN) of the Kinesis data stream that the queue reads from.
+	StreamArn string `pulumi:"streamArn"`
+}
+
+// QueueStreamConfigurationInput is an input type that accepts QueueStreamConfigurationArgs and QueueStreamConfigurationOutput values.
+// You can construct a concrete instance of `QueueStreamConfigurationInput` via:
+//
+//	QueueStreamConfigurationArgs{...}
+type QueueStreamConfigurationInput interface {
+	pulumi.Input
+
+	ToQueueStreamConfigurationOutput() QueueStreamConfigurationOutput
+	ToQueueStreamConfigurationOutputWithContext(context.Context) QueueStreamConfigurationOutput
+}
+
+// The configuration of the Kinesis stream that the queue reads from.
+type QueueStreamConfigurationArgs struct {
+	// The position in the stream from which the queue starts reading records.
+	StartingPosition QueueStartingPositionPtrInput `pulumi:"startingPosition"`
+	// The Amazon resource name (ARN) of the Kinesis data stream that the queue reads from.
+	StreamArn pulumi.StringInput `pulumi:"streamArn"`
+}
+
+func (QueueStreamConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueStreamConfiguration)(nil)).Elem()
+}
+
+func (i QueueStreamConfigurationArgs) ToQueueStreamConfigurationOutput() QueueStreamConfigurationOutput {
+	return i.ToQueueStreamConfigurationOutputWithContext(context.Background())
+}
+
+func (i QueueStreamConfigurationArgs) ToQueueStreamConfigurationOutputWithContext(ctx context.Context) QueueStreamConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueStreamConfigurationOutput)
+}
+
+// QueueStreamConfigurationArrayInput is an input type that accepts QueueStreamConfigurationArray and QueueStreamConfigurationArrayOutput values.
+// You can construct a concrete instance of `QueueStreamConfigurationArrayInput` via:
+//
+//	QueueStreamConfigurationArray{ QueueStreamConfigurationArgs{...} }
+type QueueStreamConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToQueueStreamConfigurationArrayOutput() QueueStreamConfigurationArrayOutput
+	ToQueueStreamConfigurationArrayOutputWithContext(context.Context) QueueStreamConfigurationArrayOutput
+}
+
+type QueueStreamConfigurationArray []QueueStreamConfigurationInput
+
+func (QueueStreamConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]QueueStreamConfiguration)(nil)).Elem()
+}
+
+func (i QueueStreamConfigurationArray) ToQueueStreamConfigurationArrayOutput() QueueStreamConfigurationArrayOutput {
+	return i.ToQueueStreamConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i QueueStreamConfigurationArray) ToQueueStreamConfigurationArrayOutputWithContext(ctx context.Context) QueueStreamConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(QueueStreamConfigurationArrayOutput)
+}
+
+// The configuration of the Kinesis stream that the queue reads from.
+type QueueStreamConfigurationOutput struct{ *pulumi.OutputState }
+
+func (QueueStreamConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueStreamConfiguration)(nil)).Elem()
+}
+
+func (o QueueStreamConfigurationOutput) ToQueueStreamConfigurationOutput() QueueStreamConfigurationOutput {
+	return o
+}
+
+func (o QueueStreamConfigurationOutput) ToQueueStreamConfigurationOutputWithContext(ctx context.Context) QueueStreamConfigurationOutput {
+	return o
+}
+
+// The position in the stream from which the queue starts reading records.
+func (o QueueStreamConfigurationOutput) StartingPosition() QueueStartingPositionPtrOutput {
+	return o.ApplyT(func(v QueueStreamConfiguration) *QueueStartingPosition { return v.StartingPosition }).(QueueStartingPositionPtrOutput)
+}
+
+// The Amazon resource name (ARN) of the Kinesis data stream that the queue reads from.
+func (o QueueStreamConfigurationOutput) StreamArn() pulumi.StringOutput {
+	return o.ApplyT(func(v QueueStreamConfiguration) string { return v.StreamArn }).(pulumi.StringOutput)
+}
+
+type QueueStreamConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (QueueStreamConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]QueueStreamConfiguration)(nil)).Elem()
+}
+
+func (o QueueStreamConfigurationArrayOutput) ToQueueStreamConfigurationArrayOutput() QueueStreamConfigurationArrayOutput {
+	return o
+}
+
+func (o QueueStreamConfigurationArrayOutput) ToQueueStreamConfigurationArrayOutputWithContext(ctx context.Context) QueueStreamConfigurationArrayOutput {
+	return o
+}
+
+func (o QueueStreamConfigurationArrayOutput) Index(i pulumi.IntInput) QueueStreamConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) QueueStreamConfiguration {
+		return vs[0].([]QueueStreamConfiguration)[vs[1].(int)]
+	}).(QueueStreamConfigurationOutput)
+}
+
+// An arbitrary set of tags (key-value pairs) to associate with the Kinesis queue.
+type QueueTag struct {
+	// The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+	Key string `pulumi:"key"`
+	// The value for the tag. You can specify a value that is 0 to 255 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
+	Value string `pulumi:"value"`
+}
+
 // An arbitrary set of tags (key-value pairs) to associate with the Kinesis consumer.
 type StreamConsumerTag struct {
 	// The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
@@ -2238,6 +2832,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelS3TablesDestinationConfigurationPtrInput)(nil)).Elem(), ChannelS3TablesDestinationConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelStreamConfigurationInput)(nil)).Elem(), ChannelStreamConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelStreamConfigurationArrayInput)(nil)).Elem(), ChannelStreamConfigurationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueAttributesInput)(nil)).Elem(), QueueAttributesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueAttributesPtrInput)(nil)).Elem(), QueueAttributesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueDeadLetterConfigurationInput)(nil)).Elem(), QueueDeadLetterConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueDeadLetterConfigurationPtrInput)(nil)).Elem(), QueueDeadLetterConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueStartingPositionInput)(nil)).Elem(), QueueStartingPositionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueStartingPositionPtrInput)(nil)).Elem(), QueueStartingPositionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueStreamConfigurationInput)(nil)).Elem(), QueueStreamConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueStreamConfigurationArrayInput)(nil)).Elem(), QueueStreamConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamEncryptionInput)(nil)).Elem(), StreamEncryptionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamEncryptionPtrInput)(nil)).Elem(), StreamEncryptionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamModeDetailsInput)(nil)).Elem(), StreamModeDetailsArgs{})
@@ -2265,6 +2867,14 @@ func init() {
 	pulumi.RegisterOutputType(ChannelS3TablesDestinationConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(ChannelStreamConfigurationOutput{})
 	pulumi.RegisterOutputType(ChannelStreamConfigurationArrayOutput{})
+	pulumi.RegisterOutputType(QueueAttributesOutput{})
+	pulumi.RegisterOutputType(QueueAttributesPtrOutput{})
+	pulumi.RegisterOutputType(QueueDeadLetterConfigurationOutput{})
+	pulumi.RegisterOutputType(QueueDeadLetterConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(QueueStartingPositionOutput{})
+	pulumi.RegisterOutputType(QueueStartingPositionPtrOutput{})
+	pulumi.RegisterOutputType(QueueStreamConfigurationOutput{})
+	pulumi.RegisterOutputType(QueueStreamConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(StreamEncryptionOutput{})
 	pulumi.RegisterOutputType(StreamEncryptionPtrOutput{})
 	pulumi.RegisterOutputType(StreamModeDetailsOutput{})

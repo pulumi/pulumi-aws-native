@@ -68,6 +68,10 @@ namespace Pulumi.AwsNative.Mgn
         /// </summary>
         public readonly string? Arn;
         /// <summary>
+        /// A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.NetworkMigrationDefinitionCidrMapping> CidrMappings;
+        /// <summary>
         /// The timestamp when the network migration definition was created.
         /// </summary>
         public readonly string? CreatedAt;
@@ -111,10 +115,16 @@ namespace Pulumi.AwsNative.Mgn
         /// The timestamp when the network migration definition was last updated.
         /// </summary>
         public readonly string? UpdatedAt;
+        /// <summary>
+        /// Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+        /// </summary>
+        public readonly Pulumi.AwsNative.Mgn.NetworkMigrationDefinitionVpcProvisioningStrategy? VpcProvisioningStrategy;
 
         [OutputConstructor]
         private GetNetworkMigrationDefinitionResult(
             string? arn,
+
+            ImmutableArray<Outputs.NetworkMigrationDefinitionCidrMapping> cidrMappings,
 
             string? createdAt,
 
@@ -136,9 +146,12 @@ namespace Pulumi.AwsNative.Mgn
 
             Outputs.NetworkMigrationDefinitionTargetS3Configuration? targetS3Configuration,
 
-            string? updatedAt)
+            string? updatedAt,
+
+            Pulumi.AwsNative.Mgn.NetworkMigrationDefinitionVpcProvisioningStrategy? vpcProvisioningStrategy)
         {
             Arn = arn;
+            CidrMappings = cidrMappings;
             CreatedAt = createdAt;
             Description = description;
             Name = name;
@@ -150,6 +163,7 @@ namespace Pulumi.AwsNative.Mgn
             TargetNetwork = targetNetwork;
             TargetS3Configuration = targetS3Configuration;
             UpdatedAt = updatedAt;
+            VpcProvisioningStrategy = vpcProvisioningStrategy;
         }
     }
 }

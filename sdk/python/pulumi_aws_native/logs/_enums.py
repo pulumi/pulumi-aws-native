@@ -38,6 +38,7 @@ class AccountPolicyPolicyType(_builtins.str, Enum):
     FIELD_INDEX_POLICY = "FIELD_INDEX_POLICY"
     TRANSFORMER_POLICY = "TRANSFORMER_POLICY"
     METRIC_EXTRACTION_POLICY = "METRIC_EXTRACTION_POLICY"
+    RETENTION_POLICY = "RETENTION_POLICY"
 
 
 @pulumi.type_token("aws-native:logs:AccountPolicyScope")
@@ -107,6 +108,7 @@ class LogGroupClass(_builtins.str, Enum):
     STANDARD = "STANDARD"
     INFREQUENT_ACCESS = "INFREQUENT_ACCESS"
     DELIVERY = "DELIVERY"
+    ESSENTIALS = "ESSENTIALS"
 
 
 @pulumi.type_token("aws-native:logs:MetricFilterMetricTransformationUnit")

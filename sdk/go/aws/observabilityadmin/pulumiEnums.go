@@ -10,6 +10,638 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// The Event Hubs tier.
+type ConnectorAzureEventHubConfigurationTier string
+
+const (
+	ConnectorAzureEventHubConfigurationTierStandard = ConnectorAzureEventHubConfigurationTier("Standard")
+	ConnectorAzureEventHubConfigurationTierPremium  = ConnectorAzureEventHubConfigurationTier("Premium")
+)
+
+func (ConnectorAzureEventHubConfigurationTier) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureEventHubConfigurationTier)(nil)).Elem()
+}
+
+func (e ConnectorAzureEventHubConfigurationTier) ToConnectorAzureEventHubConfigurationTierOutput() ConnectorAzureEventHubConfigurationTierOutput {
+	return pulumi.ToOutput(e).(ConnectorAzureEventHubConfigurationTierOutput)
+}
+
+func (e ConnectorAzureEventHubConfigurationTier) ToConnectorAzureEventHubConfigurationTierOutputWithContext(ctx context.Context) ConnectorAzureEventHubConfigurationTierOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ConnectorAzureEventHubConfigurationTierOutput)
+}
+
+func (e ConnectorAzureEventHubConfigurationTier) ToConnectorAzureEventHubConfigurationTierPtrOutput() ConnectorAzureEventHubConfigurationTierPtrOutput {
+	return e.ToConnectorAzureEventHubConfigurationTierPtrOutputWithContext(context.Background())
+}
+
+func (e ConnectorAzureEventHubConfigurationTier) ToConnectorAzureEventHubConfigurationTierPtrOutputWithContext(ctx context.Context) ConnectorAzureEventHubConfigurationTierPtrOutput {
+	return ConnectorAzureEventHubConfigurationTier(e).ToConnectorAzureEventHubConfigurationTierOutputWithContext(ctx).ToConnectorAzureEventHubConfigurationTierPtrOutputWithContext(ctx)
+}
+
+func (e ConnectorAzureEventHubConfigurationTier) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ConnectorAzureEventHubConfigurationTier) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ConnectorAzureEventHubConfigurationTier) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ConnectorAzureEventHubConfigurationTier) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ConnectorAzureEventHubConfigurationTierOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureEventHubConfigurationTierOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureEventHubConfigurationTier)(nil)).Elem()
+}
+
+func (o ConnectorAzureEventHubConfigurationTierOutput) ToConnectorAzureEventHubConfigurationTierOutput() ConnectorAzureEventHubConfigurationTierOutput {
+	return o
+}
+
+func (o ConnectorAzureEventHubConfigurationTierOutput) ToConnectorAzureEventHubConfigurationTierOutputWithContext(ctx context.Context) ConnectorAzureEventHubConfigurationTierOutput {
+	return o
+}
+
+func (o ConnectorAzureEventHubConfigurationTierOutput) ToConnectorAzureEventHubConfigurationTierPtrOutput() ConnectorAzureEventHubConfigurationTierPtrOutput {
+	return o.ToConnectorAzureEventHubConfigurationTierPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureEventHubConfigurationTierOutput) ToConnectorAzureEventHubConfigurationTierPtrOutputWithContext(ctx context.Context) ConnectorAzureEventHubConfigurationTierPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorAzureEventHubConfigurationTier) *ConnectorAzureEventHubConfigurationTier {
+		return &v
+	}).(ConnectorAzureEventHubConfigurationTierPtrOutput)
+}
+
+func (o ConnectorAzureEventHubConfigurationTierOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureEventHubConfigurationTierOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ConnectorAzureEventHubConfigurationTier) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ConnectorAzureEventHubConfigurationTierOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureEventHubConfigurationTierOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ConnectorAzureEventHubConfigurationTier) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ConnectorAzureEventHubConfigurationTierPtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureEventHubConfigurationTierPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureEventHubConfigurationTier)(nil)).Elem()
+}
+
+func (o ConnectorAzureEventHubConfigurationTierPtrOutput) ToConnectorAzureEventHubConfigurationTierPtrOutput() ConnectorAzureEventHubConfigurationTierPtrOutput {
+	return o
+}
+
+func (o ConnectorAzureEventHubConfigurationTierPtrOutput) ToConnectorAzureEventHubConfigurationTierPtrOutputWithContext(ctx context.Context) ConnectorAzureEventHubConfigurationTierPtrOutput {
+	return o
+}
+
+func (o ConnectorAzureEventHubConfigurationTierPtrOutput) Elem() ConnectorAzureEventHubConfigurationTierOutput {
+	return o.ApplyT(func(v *ConnectorAzureEventHubConfigurationTier) ConnectorAzureEventHubConfigurationTier {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorAzureEventHubConfigurationTier
+		return ret
+	}).(ConnectorAzureEventHubConfigurationTierOutput)
+}
+
+func (o ConnectorAzureEventHubConfigurationTierPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureEventHubConfigurationTierPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ConnectorAzureEventHubConfigurationTier) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ConnectorAzureEventHubConfigurationTierInput is an input type that accepts values of the ConnectorAzureEventHubConfigurationTier enum
+// A concrete instance of `ConnectorAzureEventHubConfigurationTierInput` can be one of the following:
+//
+//	ConnectorAzureEventHubConfigurationTierStandard
+//	ConnectorAzureEventHubConfigurationTierPremium
+type ConnectorAzureEventHubConfigurationTierInput interface {
+	pulumi.Input
+
+	ToConnectorAzureEventHubConfigurationTierOutput() ConnectorAzureEventHubConfigurationTierOutput
+	ToConnectorAzureEventHubConfigurationTierOutputWithContext(context.Context) ConnectorAzureEventHubConfigurationTierOutput
+}
+
+var connectorAzureEventHubConfigurationTierPtrType = reflect.TypeOf((**ConnectorAzureEventHubConfigurationTier)(nil)).Elem()
+
+type ConnectorAzureEventHubConfigurationTierPtrInput interface {
+	pulumi.Input
+
+	ToConnectorAzureEventHubConfigurationTierPtrOutput() ConnectorAzureEventHubConfigurationTierPtrOutput
+	ToConnectorAzureEventHubConfigurationTierPtrOutputWithContext(context.Context) ConnectorAzureEventHubConfigurationTierPtrOutput
+}
+
+type connectorAzureEventHubConfigurationTierPtr string
+
+func ConnectorAzureEventHubConfigurationTierPtr(v string) ConnectorAzureEventHubConfigurationTierPtrInput {
+	return (*connectorAzureEventHubConfigurationTierPtr)(&v)
+}
+
+func (*connectorAzureEventHubConfigurationTierPtr) ElementType() reflect.Type {
+	return connectorAzureEventHubConfigurationTierPtrType
+}
+
+func (in *connectorAzureEventHubConfigurationTierPtr) ToConnectorAzureEventHubConfigurationTierPtrOutput() ConnectorAzureEventHubConfigurationTierPtrOutput {
+	return pulumi.ToOutput(in).(ConnectorAzureEventHubConfigurationTierPtrOutput)
+}
+
+func (in *connectorAzureEventHubConfigurationTierPtr) ToConnectorAzureEventHubConfigurationTierPtrOutputWithContext(ctx context.Context) ConnectorAzureEventHubConfigurationTierPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ConnectorAzureEventHubConfigurationTierPtrOutput)
+}
+
+type ConnectorAzureScopeItemTelemetryTypesItem string
+
+const (
+	ConnectorAzureScopeItemTelemetryTypesItemResourceLogs = ConnectorAzureScopeItemTelemetryTypesItem("ResourceLogs")
+	ConnectorAzureScopeItemTelemetryTypesItemMetrics      = ConnectorAzureScopeItemTelemetryTypesItem("Metrics")
+	ConnectorAzureScopeItemTelemetryTypesItemFlowLogs     = ConnectorAzureScopeItemTelemetryTypesItem("FlowLogs")
+)
+
+func (ConnectorAzureScopeItemTelemetryTypesItem) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureScopeItemTelemetryTypesItem)(nil)).Elem()
+}
+
+func (e ConnectorAzureScopeItemTelemetryTypesItem) ToConnectorAzureScopeItemTelemetryTypesItemOutput() ConnectorAzureScopeItemTelemetryTypesItemOutput {
+	return pulumi.ToOutput(e).(ConnectorAzureScopeItemTelemetryTypesItemOutput)
+}
+
+func (e ConnectorAzureScopeItemTelemetryTypesItem) ToConnectorAzureScopeItemTelemetryTypesItemOutputWithContext(ctx context.Context) ConnectorAzureScopeItemTelemetryTypesItemOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ConnectorAzureScopeItemTelemetryTypesItemOutput)
+}
+
+func (e ConnectorAzureScopeItemTelemetryTypesItem) ToConnectorAzureScopeItemTelemetryTypesItemPtrOutput() ConnectorAzureScopeItemTelemetryTypesItemPtrOutput {
+	return e.ToConnectorAzureScopeItemTelemetryTypesItemPtrOutputWithContext(context.Background())
+}
+
+func (e ConnectorAzureScopeItemTelemetryTypesItem) ToConnectorAzureScopeItemTelemetryTypesItemPtrOutputWithContext(ctx context.Context) ConnectorAzureScopeItemTelemetryTypesItemPtrOutput {
+	return ConnectorAzureScopeItemTelemetryTypesItem(e).ToConnectorAzureScopeItemTelemetryTypesItemOutputWithContext(ctx).ToConnectorAzureScopeItemTelemetryTypesItemPtrOutputWithContext(ctx)
+}
+
+func (e ConnectorAzureScopeItemTelemetryTypesItem) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ConnectorAzureScopeItemTelemetryTypesItem) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ConnectorAzureScopeItemTelemetryTypesItem) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ConnectorAzureScopeItemTelemetryTypesItem) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ConnectorAzureScopeItemTelemetryTypesItemOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureScopeItemTelemetryTypesItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorAzureScopeItemTelemetryTypesItem)(nil)).Elem()
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemOutput) ToConnectorAzureScopeItemTelemetryTypesItemOutput() ConnectorAzureScopeItemTelemetryTypesItemOutput {
+	return o
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemOutput) ToConnectorAzureScopeItemTelemetryTypesItemOutputWithContext(ctx context.Context) ConnectorAzureScopeItemTelemetryTypesItemOutput {
+	return o
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemOutput) ToConnectorAzureScopeItemTelemetryTypesItemPtrOutput() ConnectorAzureScopeItemTelemetryTypesItemPtrOutput {
+	return o.ToConnectorAzureScopeItemTelemetryTypesItemPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemOutput) ToConnectorAzureScopeItemTelemetryTypesItemPtrOutputWithContext(ctx context.Context) ConnectorAzureScopeItemTelemetryTypesItemPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorAzureScopeItemTelemetryTypesItem) *ConnectorAzureScopeItemTelemetryTypesItem {
+		return &v
+	}).(ConnectorAzureScopeItemTelemetryTypesItemPtrOutput)
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ConnectorAzureScopeItemTelemetryTypesItem) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ConnectorAzureScopeItemTelemetryTypesItem) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ConnectorAzureScopeItemTelemetryTypesItemPtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureScopeItemTelemetryTypesItemPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureScopeItemTelemetryTypesItem)(nil)).Elem()
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemPtrOutput) ToConnectorAzureScopeItemTelemetryTypesItemPtrOutput() ConnectorAzureScopeItemTelemetryTypesItemPtrOutput {
+	return o
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemPtrOutput) ToConnectorAzureScopeItemTelemetryTypesItemPtrOutputWithContext(ctx context.Context) ConnectorAzureScopeItemTelemetryTypesItemPtrOutput {
+	return o
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemPtrOutput) Elem() ConnectorAzureScopeItemTelemetryTypesItemOutput {
+	return o.ApplyT(func(v *ConnectorAzureScopeItemTelemetryTypesItem) ConnectorAzureScopeItemTelemetryTypesItem {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorAzureScopeItemTelemetryTypesItem
+		return ret
+	}).(ConnectorAzureScopeItemTelemetryTypesItemOutput)
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ConnectorAzureScopeItemTelemetryTypesItem) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ConnectorAzureScopeItemTelemetryTypesItemInput is an input type that accepts values of the ConnectorAzureScopeItemTelemetryTypesItem enum
+// A concrete instance of `ConnectorAzureScopeItemTelemetryTypesItemInput` can be one of the following:
+//
+//	ConnectorAzureScopeItemTelemetryTypesItemResourceLogs
+//	ConnectorAzureScopeItemTelemetryTypesItemMetrics
+//	ConnectorAzureScopeItemTelemetryTypesItemFlowLogs
+type ConnectorAzureScopeItemTelemetryTypesItemInput interface {
+	pulumi.Input
+
+	ToConnectorAzureScopeItemTelemetryTypesItemOutput() ConnectorAzureScopeItemTelemetryTypesItemOutput
+	ToConnectorAzureScopeItemTelemetryTypesItemOutputWithContext(context.Context) ConnectorAzureScopeItemTelemetryTypesItemOutput
+}
+
+var connectorAzureScopeItemTelemetryTypesItemPtrType = reflect.TypeOf((**ConnectorAzureScopeItemTelemetryTypesItem)(nil)).Elem()
+
+type ConnectorAzureScopeItemTelemetryTypesItemPtrInput interface {
+	pulumi.Input
+
+	ToConnectorAzureScopeItemTelemetryTypesItemPtrOutput() ConnectorAzureScopeItemTelemetryTypesItemPtrOutput
+	ToConnectorAzureScopeItemTelemetryTypesItemPtrOutputWithContext(context.Context) ConnectorAzureScopeItemTelemetryTypesItemPtrOutput
+}
+
+type connectorAzureScopeItemTelemetryTypesItemPtr string
+
+func ConnectorAzureScopeItemTelemetryTypesItemPtr(v string) ConnectorAzureScopeItemTelemetryTypesItemPtrInput {
+	return (*connectorAzureScopeItemTelemetryTypesItemPtr)(&v)
+}
+
+func (*connectorAzureScopeItemTelemetryTypesItemPtr) ElementType() reflect.Type {
+	return connectorAzureScopeItemTelemetryTypesItemPtrType
+}
+
+func (in *connectorAzureScopeItemTelemetryTypesItemPtr) ToConnectorAzureScopeItemTelemetryTypesItemPtrOutput() ConnectorAzureScopeItemTelemetryTypesItemPtrOutput {
+	return pulumi.ToOutput(in).(ConnectorAzureScopeItemTelemetryTypesItemPtrOutput)
+}
+
+func (in *connectorAzureScopeItemTelemetryTypesItemPtr) ToConnectorAzureScopeItemTelemetryTypesItemPtrOutputWithContext(ctx context.Context) ConnectorAzureScopeItemTelemetryTypesItemPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ConnectorAzureScopeItemTelemetryTypesItemPtrOutput)
+}
+
+// ConnectorAzureScopeItemTelemetryTypesItemArrayInput is an input type that accepts ConnectorAzureScopeItemTelemetryTypesItemArray and ConnectorAzureScopeItemTelemetryTypesItemArrayOutput values.
+// You can construct a concrete instance of `ConnectorAzureScopeItemTelemetryTypesItemArrayInput` via:
+//
+//	ConnectorAzureScopeItemTelemetryTypesItemArray{ ConnectorAzureScopeItemTelemetryTypesItemArgs{...} }
+type ConnectorAzureScopeItemTelemetryTypesItemArrayInput interface {
+	pulumi.Input
+
+	ToConnectorAzureScopeItemTelemetryTypesItemArrayOutput() ConnectorAzureScopeItemTelemetryTypesItemArrayOutput
+	ToConnectorAzureScopeItemTelemetryTypesItemArrayOutputWithContext(context.Context) ConnectorAzureScopeItemTelemetryTypesItemArrayOutput
+}
+
+type ConnectorAzureScopeItemTelemetryTypesItemArray []ConnectorAzureScopeItemTelemetryTypesItem
+
+func (ConnectorAzureScopeItemTelemetryTypesItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConnectorAzureScopeItemTelemetryTypesItem)(nil)).Elem()
+}
+
+func (i ConnectorAzureScopeItemTelemetryTypesItemArray) ToConnectorAzureScopeItemTelemetryTypesItemArrayOutput() ConnectorAzureScopeItemTelemetryTypesItemArrayOutput {
+	return i.ToConnectorAzureScopeItemTelemetryTypesItemArrayOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureScopeItemTelemetryTypesItemArray) ToConnectorAzureScopeItemTelemetryTypesItemArrayOutputWithContext(ctx context.Context) ConnectorAzureScopeItemTelemetryTypesItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureScopeItemTelemetryTypesItemArrayOutput)
+}
+
+type ConnectorAzureScopeItemTelemetryTypesItemArrayOutput struct{ *pulumi.OutputState }
+
+func (ConnectorAzureScopeItemTelemetryTypesItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ConnectorAzureScopeItemTelemetryTypesItem)(nil)).Elem()
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemArrayOutput) ToConnectorAzureScopeItemTelemetryTypesItemArrayOutput() ConnectorAzureScopeItemTelemetryTypesItemArrayOutput {
+	return o
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemArrayOutput) ToConnectorAzureScopeItemTelemetryTypesItemArrayOutputWithContext(ctx context.Context) ConnectorAzureScopeItemTelemetryTypesItemArrayOutput {
+	return o
+}
+
+func (o ConnectorAzureScopeItemTelemetryTypesItemArrayOutput) Index(i pulumi.IntInput) ConnectorAzureScopeItemTelemetryTypesItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ConnectorAzureScopeItemTelemetryTypesItem {
+		return vs[0].([]ConnectorAzureScopeItemTelemetryTypesItem)[vs[1].(int)]
+	}).(ConnectorAzureScopeItemTelemetryTypesItemOutput)
+}
+
+// The cloud provider of the connector.
+type ConnectorProvider string
+
+const (
+	ConnectorProviderAzure = ConnectorProvider("AZURE")
+)
+
+type ConnectorProviderOutput struct{ *pulumi.OutputState }
+
+func (ConnectorProviderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorProvider)(nil)).Elem()
+}
+
+func (o ConnectorProviderOutput) ToConnectorProviderOutput() ConnectorProviderOutput {
+	return o
+}
+
+func (o ConnectorProviderOutput) ToConnectorProviderOutputWithContext(ctx context.Context) ConnectorProviderOutput {
+	return o
+}
+
+func (o ConnectorProviderOutput) ToConnectorProviderPtrOutput() ConnectorProviderPtrOutput {
+	return o.ToConnectorProviderPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorProviderOutput) ToConnectorProviderPtrOutputWithContext(ctx context.Context) ConnectorProviderPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorProvider) *ConnectorProvider {
+		return &v
+	}).(ConnectorProviderPtrOutput)
+}
+
+func (o ConnectorProviderOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ConnectorProviderOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ConnectorProvider) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ConnectorProviderOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorProviderOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ConnectorProvider) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ConnectorProviderPtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorProviderPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorProvider)(nil)).Elem()
+}
+
+func (o ConnectorProviderPtrOutput) ToConnectorProviderPtrOutput() ConnectorProviderPtrOutput {
+	return o
+}
+
+func (o ConnectorProviderPtrOutput) ToConnectorProviderPtrOutputWithContext(ctx context.Context) ConnectorProviderPtrOutput {
+	return o
+}
+
+func (o ConnectorProviderPtrOutput) Elem() ConnectorProviderOutput {
+	return o.ApplyT(func(v *ConnectorProvider) ConnectorProvider {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorProvider
+		return ret
+	}).(ConnectorProviderOutput)
+}
+
+func (o ConnectorProviderPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorProviderPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ConnectorProvider) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+type OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection string
+
+const (
+	OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionEnabled = OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection("ENABLED")
+)
+
+func (OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection)(nil)).Elem()
+}
+
+func (e OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput() OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput {
+	return pulumi.ToOutput(e).(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput)
+}
+
+func (e OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutputWithContext(ctx context.Context) OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput)
+}
+
+func (e OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput() OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput {
+	return e.ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutputWithContext(context.Background())
+}
+
+func (e OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput {
+	return OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection(e).ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutputWithContext(ctx).ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutputWithContext(ctx)
+}
+
+func (e OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput struct{ *pulumi.OutputState }
+
+func (OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection)(nil)).Elem()
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput) ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput() OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput) ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutputWithContext(ctx context.Context) OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput) ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput() OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput {
+	return o.ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutputWithContext(context.Background())
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput) ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) *OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection {
+		return &v
+	}).(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput)
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput struct{ *pulumi.OutputState }
+
+func (OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection)(nil)).Elem()
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput) ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput() OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput) ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput) Elem() OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput {
+	return o.ApplyT(func(v *OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection {
+		if v != nil {
+			return *v
+		}
+		var ret OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection
+		return ret
+	}).(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput)
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionInput is an input type that accepts values of the OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection enum
+// A concrete instance of `OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionInput` can be one of the following:
+//
+//	OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionEnabled
+type OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionInput interface {
+	pulumi.Input
+
+	ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput() OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput
+	ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutputWithContext(context.Context) OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput
+}
+
+var organizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrType = reflect.TypeOf((**OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection)(nil)).Elem()
+
+type OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrInput interface {
+	pulumi.Input
+
+	ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput() OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput
+	ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutputWithContext(context.Context) OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput
+}
+
+type organizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtr string
+
+func OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtr(v string) OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrInput {
+	return (*organizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtr)(&v)
+}
+
+func (*organizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtr) ElementType() reflect.Type {
+	return organizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrType
+}
+
+func (in *organizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtr) ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput() OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput {
+	return pulumi.ToOutput(in).(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput)
+}
+
+func (in *organizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtr) ToOrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput)
+}
+
 // Conflict resolution strategy for centralization if the encryption strategy is set to CUSTOMER_MANAGED and the destination log group is encrypted with an AWS_OWNED KMS Key. ALLOW lets centralization go through while SKIP prevents centralization into the destination log group.
 type OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionConflictResolutionStrategy string
 
@@ -1863,6 +2495,7 @@ const (
 	OrganizationTelemetryRuleResourceTypeAwsmskCluster                         = OrganizationTelemetryRuleResourceType("AWS::MSK::Cluster")
 	OrganizationTelemetryRuleResourceTypeAwsCloudFrontDistribution             = OrganizationTelemetryRuleResourceType("AWS::CloudFront::Distribution")
 	OrganizationTelemetryRuleResourceTypeAwsCloudWatchOTelEnrichment           = OrganizationTelemetryRuleResourceType("AWS::CloudWatch::OTelEnrichment")
+	OrganizationTelemetryRuleResourceTypeAwsxRayTransactionSearchConfig        = OrganizationTelemetryRuleResourceType("AWS::XRay::TransactionSearchConfig")
 )
 
 func (OrganizationTelemetryRuleResourceType) ElementType() reflect.Type {
@@ -1999,6 +2632,7 @@ func (o OrganizationTelemetryRuleResourceTypePtrOutput) ToStringPtrOutputWithCon
 //	OrganizationTelemetryRuleResourceTypeAwsmskCluster
 //	OrganizationTelemetryRuleResourceTypeAwsCloudFrontDistribution
 //	OrganizationTelemetryRuleResourceTypeAwsCloudWatchOTelEnrichment
+//	OrganizationTelemetryRuleResourceTypeAwsxRayTransactionSearchConfig
 type OrganizationTelemetryRuleResourceTypeInput interface {
 	pulumi.Input
 
@@ -2478,8 +3112,10 @@ func (o OrganizationTelemetryRuleTelemetrySourceTypeArrayOutput) Index(i pulumi.
 type OrganizationTelemetryRuleTelemetryType string
 
 const (
-	OrganizationTelemetryRuleTelemetryTypeLogs    = OrganizationTelemetryRuleTelemetryType("Logs")
-	OrganizationTelemetryRuleTelemetryTypeMetrics = OrganizationTelemetryRuleTelemetryType("Metrics")
+	OrganizationTelemetryRuleTelemetryTypeLogs     = OrganizationTelemetryRuleTelemetryType("Logs")
+	OrganizationTelemetryRuleTelemetryTypeTraces   = OrganizationTelemetryRuleTelemetryType("Traces")
+	OrganizationTelemetryRuleTelemetryTypeMetrics  = OrganizationTelemetryRuleTelemetryType("Metrics")
+	OrganizationTelemetryRuleTelemetryTypeInsights = OrganizationTelemetryRuleTelemetryType("Insights")
 )
 
 func (OrganizationTelemetryRuleTelemetryType) ElementType() reflect.Type {
@@ -2605,7 +3241,9 @@ func (o OrganizationTelemetryRuleTelemetryTypePtrOutput) ToStringPtrOutputWithCo
 // A concrete instance of `OrganizationTelemetryRuleTelemetryTypeInput` can be one of the following:
 //
 //	OrganizationTelemetryRuleTelemetryTypeLogs
+//	OrganizationTelemetryRuleTelemetryTypeTraces
 //	OrganizationTelemetryRuleTelemetryTypeMetrics
+//	OrganizationTelemetryRuleTelemetryTypeInsights
 type OrganizationTelemetryRuleTelemetryTypeInput interface {
 	pulumi.Input
 
@@ -4349,6 +4987,8 @@ const (
 	TelemetryRuleResourceTypeAwsBedrockAgentCoreMemory             = TelemetryRuleResourceType("AWS::BedrockAgentCore::Memory")
 	TelemetryRuleResourceTypeAwsBedrockAgentCoreGateway            = TelemetryRuleResourceType("AWS::BedrockAgentCore::Gateway")
 	TelemetryRuleResourceTypeAwsBedrockAgentCoreWorkloadIdentity   = TelemetryRuleResourceType("AWS::BedrockAgentCore::WorkloadIdentity")
+	TelemetryRuleResourceTypeAwsBedrockAgentCorePaymentManager     = TelemetryRuleResourceType("AWS::BedrockAgentCore::PaymentManager")
+	TelemetryRuleResourceTypeAwsxRayTransactionSearchConfig        = TelemetryRuleResourceType("AWS::XRay::TransactionSearchConfig")
 )
 
 func (TelemetryRuleResourceType) ElementType() reflect.Type {
@@ -4492,6 +5132,8 @@ func (o TelemetryRuleResourceTypePtrOutput) ToStringPtrOutputWithContext(ctx con
 //	TelemetryRuleResourceTypeAwsBedrockAgentCoreMemory
 //	TelemetryRuleResourceTypeAwsBedrockAgentCoreGateway
 //	TelemetryRuleResourceTypeAwsBedrockAgentCoreWorkloadIdentity
+//	TelemetryRuleResourceTypeAwsBedrockAgentCorePaymentManager
+//	TelemetryRuleResourceTypeAwsxRayTransactionSearchConfig
 type TelemetryRuleResourceTypeInput interface {
 	pulumi.Input
 
@@ -4975,9 +5617,10 @@ func (o TelemetryRuleTelemetrySourceTypeArrayOutput) Index(i pulumi.IntInput) Te
 type TelemetryRuleTelemetryType string
 
 const (
-	TelemetryRuleTelemetryTypeLogs    = TelemetryRuleTelemetryType("Logs")
-	TelemetryRuleTelemetryTypeTraces  = TelemetryRuleTelemetryType("Traces")
-	TelemetryRuleTelemetryTypeMetrics = TelemetryRuleTelemetryType("Metrics")
+	TelemetryRuleTelemetryTypeLogs     = TelemetryRuleTelemetryType("Logs")
+	TelemetryRuleTelemetryTypeTraces   = TelemetryRuleTelemetryType("Traces")
+	TelemetryRuleTelemetryTypeMetrics  = TelemetryRuleTelemetryType("Metrics")
+	TelemetryRuleTelemetryTypeInsights = TelemetryRuleTelemetryType("Insights")
 )
 
 func (TelemetryRuleTelemetryType) ElementType() reflect.Type {
@@ -5105,6 +5748,7 @@ func (o TelemetryRuleTelemetryTypePtrOutput) ToStringPtrOutputWithContext(ctx co
 //	TelemetryRuleTelemetryTypeLogs
 //	TelemetryRuleTelemetryTypeTraces
 //	TelemetryRuleTelemetryTypeMetrics
+//	TelemetryRuleTelemetryTypeInsights
 type TelemetryRuleTelemetryTypeInput interface {
 	pulumi.Input
 
@@ -5304,6 +5948,13 @@ func (in *telemetryRuleWafLogTypePtr) ToTelemetryRuleWafLogTypePtrOutputWithCont
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureEventHubConfigurationTierInput)(nil)).Elem(), ConnectorAzureEventHubConfigurationTier("Standard"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureEventHubConfigurationTierPtrInput)(nil)).Elem(), ConnectorAzureEventHubConfigurationTier("Standard"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureScopeItemTelemetryTypesItemInput)(nil)).Elem(), ConnectorAzureScopeItemTelemetryTypesItem("ResourceLogs"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureScopeItemTelemetryTypesItemPtrInput)(nil)).Elem(), ConnectorAzureScopeItemTelemetryTypesItem("ResourceLogs"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureScopeItemTelemetryTypesItemArrayInput)(nil)).Elem(), ConnectorAzureScopeItemTelemetryTypesItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionInput)(nil)).Elem(), OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection("ENABLED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrInput)(nil)).Elem(), OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionConflictResolutionStrategyInput)(nil)).Elem(), OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionConflictResolutionStrategy("ALLOW"))
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionConflictResolutionStrategyPtrInput)(nil)).Elem(), OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionConflictResolutionStrategy("ALLOW"))
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionScopeInput)(nil)).Elem(), OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionScope("ENCRYPTED_SOURCE_ONLY"))
@@ -5366,6 +6017,15 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryRuleTelemetryTypePtrInput)(nil)).Elem(), TelemetryRuleTelemetryType("Logs"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryRuleWafLogTypeInput)(nil)).Elem(), TelemetryRuleWafLogType("WAF_LOGS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TelemetryRuleWafLogTypePtrInput)(nil)).Elem(), TelemetryRuleWafLogType("WAF_LOGS"))
+	pulumi.RegisterOutputType(ConnectorAzureEventHubConfigurationTierOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureEventHubConfigurationTierPtrOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureScopeItemTelemetryTypesItemOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureScopeItemTelemetryTypesItemPtrOutput{})
+	pulumi.RegisterOutputType(ConnectorAzureScopeItemTelemetryTypesItemArrayOutput{})
+	pulumi.RegisterOutputType(ConnectorProviderOutput{})
+	pulumi.RegisterOutputType(ConnectorProviderPtrOutput{})
+	pulumi.RegisterOutputType(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionOutput{})
+	pulumi.RegisterOutputType(OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtectionPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionConflictResolutionStrategyOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionConflictResolutionStrategyPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionScopeOutput{})

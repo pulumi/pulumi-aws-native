@@ -6,10 +6,11 @@ export const AccessGrantGranteeGranteeType = {
     Iam: "IAM",
     DirectoryUser: "DIRECTORY_USER",
     DirectoryGroup: "DIRECTORY_GROUP",
+    Attribute: "ATTRIBUTE",
 } as const;
 
 /**
- * Configures the transfer acceleration state for an Amazon S3 bucket.
+ * The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
  */
 export type AccessGrantGranteeGranteeType = (typeof AccessGrantGranteeGranteeType)[keyof typeof AccessGrantGranteeGranteeType];
 
@@ -118,6 +119,13 @@ export const BucketDefaultRetentionMode = {
  * The default Object Lock retention mode you want to apply to new objects placed in the specified bucket. If Object Lock is turned on, you must specify ``Mode`` and specify either ``Days`` or ``Years``.
  */
 export type BucketDefaultRetentionMode = (typeof BucketDefaultRetentionMode)[keyof typeof BucketDefaultRetentionMode];
+
+export const BucketDefaultStorageClass = {
+    Standard: "STANDARD",
+    IntelligentTiering: "INTELLIGENT_TIERING",
+} as const;
+
+export type BucketDefaultStorageClass = (typeof BucketDefaultStorageClass)[keyof typeof BucketDefaultStorageClass];
 
 export const BucketDeleteMarkerReplicationStatus = {
     Disabled: "Disabled",

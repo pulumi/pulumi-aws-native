@@ -2410,9 +2410,118 @@ type GlobalClusterTag struct {
 	Value *string `pulumi:"value"`
 }
 
+type IntegrationStatistics struct {
+	// The replication lag of the integration, in milliseconds.
+	ReplicationLagMilliseconds *int `pulumi:"replicationLagMilliseconds"`
+	// The number of tables that have been dropped from replication.
+	TablesDropped *int `pulumi:"tablesDropped"`
+	// The number of tables that are in an error state.
+	TablesErrored *int `pulumi:"tablesErrored"`
+	// The number of tables that are replicating.
+	TablesReplicating *int `pulumi:"tablesReplicating"`
+}
+
+type IntegrationStatisticsOutput struct{ *pulumi.OutputState }
+
+func (IntegrationStatisticsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntegrationStatistics)(nil)).Elem()
+}
+
+func (o IntegrationStatisticsOutput) ToIntegrationStatisticsOutput() IntegrationStatisticsOutput {
+	return o
+}
+
+func (o IntegrationStatisticsOutput) ToIntegrationStatisticsOutputWithContext(ctx context.Context) IntegrationStatisticsOutput {
+	return o
+}
+
+// The replication lag of the integration, in milliseconds.
+func (o IntegrationStatisticsOutput) ReplicationLagMilliseconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v IntegrationStatistics) *int { return v.ReplicationLagMilliseconds }).(pulumi.IntPtrOutput)
+}
+
+// The number of tables that have been dropped from replication.
+func (o IntegrationStatisticsOutput) TablesDropped() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v IntegrationStatistics) *int { return v.TablesDropped }).(pulumi.IntPtrOutput)
+}
+
+// The number of tables that are in an error state.
+func (o IntegrationStatisticsOutput) TablesErrored() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v IntegrationStatistics) *int { return v.TablesErrored }).(pulumi.IntPtrOutput)
+}
+
+// The number of tables that are replicating.
+func (o IntegrationStatisticsOutput) TablesReplicating() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v IntegrationStatistics) *int { return v.TablesReplicating }).(pulumi.IntPtrOutput)
+}
+
+type IntegrationStatisticsPtrOutput struct{ *pulumi.OutputState }
+
+func (IntegrationStatisticsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntegrationStatistics)(nil)).Elem()
+}
+
+func (o IntegrationStatisticsPtrOutput) ToIntegrationStatisticsPtrOutput() IntegrationStatisticsPtrOutput {
+	return o
+}
+
+func (o IntegrationStatisticsPtrOutput) ToIntegrationStatisticsPtrOutputWithContext(ctx context.Context) IntegrationStatisticsPtrOutput {
+	return o
+}
+
+func (o IntegrationStatisticsPtrOutput) Elem() IntegrationStatisticsOutput {
+	return o.ApplyT(func(v *IntegrationStatistics) IntegrationStatistics {
+		if v != nil {
+			return *v
+		}
+		var ret IntegrationStatistics
+		return ret
+	}).(IntegrationStatisticsOutput)
+}
+
+// The replication lag of the integration, in milliseconds.
+func (o IntegrationStatisticsPtrOutput) ReplicationLagMilliseconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *IntegrationStatistics) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ReplicationLagMilliseconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// The number of tables that have been dropped from replication.
+func (o IntegrationStatisticsPtrOutput) TablesDropped() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *IntegrationStatistics) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TablesDropped
+	}).(pulumi.IntPtrOutput)
+}
+
+// The number of tables that are in an error state.
+func (o IntegrationStatisticsPtrOutput) TablesErrored() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *IntegrationStatistics) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TablesErrored
+	}).(pulumi.IntPtrOutput)
+}
+
+// The number of tables that are replicating.
+func (o IntegrationStatisticsPtrOutput) TablesReplicating() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *IntegrationStatistics) *int {
+		if v == nil {
+			return nil
+		}
+		return v.TablesReplicating
+	}).(pulumi.IntPtrOutput)
+}
+
 // Metadata assigned to an Amazon RDS resource consisting of a key-value pair.
 //
-//	For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html) in the *Amazon Aurora User Guide*.
+//	For more information, see [Tagging Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide* or [Tagging Amazon Aurora and Amazon RDS resources](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html) in the *Amazon Aurora User Guide*.
 type IntegrationTag struct {
 	// A key is the required name of the tag. The string value can be from 1 to 128 Unicode characters in length and can't be prefixed with ``aws:`` or ``rds:``. The string can only contain only the set of Unicode letters, digits, white-space, '_', '.', ':', '/', '=', '+', '-', '@' (Java regex: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$").
 	Key string `pulumi:"key"`
@@ -2745,6 +2854,8 @@ func init() {
 	pulumi.RegisterOutputType(DeploymentTaskArrayOutput{})
 	pulumi.RegisterOutputType(GlobalClusterGlobalEndpointOutput{})
 	pulumi.RegisterOutputType(GlobalClusterGlobalEndpointPtrOutput{})
+	pulumi.RegisterOutputType(IntegrationStatisticsOutput{})
+	pulumi.RegisterOutputType(IntegrationStatisticsPtrOutput{})
 	pulumi.RegisterOutputType(OptionGroupOptionConfigurationOutput{})
 	pulumi.RegisterOutputType(OptionGroupOptionConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(OptionGroupOptionSettingOutput{})

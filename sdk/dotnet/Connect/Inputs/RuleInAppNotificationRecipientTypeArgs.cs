@@ -14,10 +14,6 @@ namespace Pulumi.AwsNative.Connect.Inputs
     {
         [Input("userArns")]
         private InputList<string>? _userArns;
-
-        /// <summary>
-        /// The list of recipients by user arns.
-        /// </summary>
         public InputList<string> UserArns
         {
             get => _userArns ?? (_userArns = new InputList<string>());
@@ -26,10 +22,6 @@ namespace Pulumi.AwsNative.Connect.Inputs
 
         [Input("userTags")]
         private InputMap<string>? _userTags;
-
-        /// <summary>
-        /// The collection of recipients who are identified by user tags
-        /// </summary>
         public InputMap<string> UserTags
         {
             get => _userTags ?? (_userTags = new InputMap<string>());

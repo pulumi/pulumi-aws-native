@@ -77,6 +77,37 @@ namespace Pulumi.AwsNative.Ssm
     }
 
     /// <summary>
+    /// The permission model used to enable DHMC. SERVICE_MANAGED lets SSM create and manage the DHMC IAM role on your behalf. SELF_MANAGED registers an IAM role that you provide.
+    /// </summary>
+    [EnumType]
+    public readonly struct DefaultHostManagementConfigurationDhmcPermissionModel : IEquatable<DefaultHostManagementConfigurationDhmcPermissionModel>
+    {
+        private readonly string _value;
+
+        private DefaultHostManagementConfigurationDhmcPermissionModel(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static DefaultHostManagementConfigurationDhmcPermissionModel ServiceManaged { get; } = new DefaultHostManagementConfigurationDhmcPermissionModel("SERVICE_MANAGED");
+        public static DefaultHostManagementConfigurationDhmcPermissionModel SelfManaged { get; } = new DefaultHostManagementConfigurationDhmcPermissionModel("SELF_MANAGED");
+
+        public static bool operator ==(DefaultHostManagementConfigurationDhmcPermissionModel left, DefaultHostManagementConfigurationDhmcPermissionModel right) => left.Equals(right);
+        public static bool operator !=(DefaultHostManagementConfigurationDhmcPermissionModel left, DefaultHostManagementConfigurationDhmcPermissionModel right) => !left.Equals(right);
+
+        public static explicit operator string(DefaultHostManagementConfigurationDhmcPermissionModel value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is DefaultHostManagementConfigurationDhmcPermissionModel other && Equals(other);
+        public bool Equals(DefaultHostManagementConfigurationDhmcPermissionModel other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The key of a key-value pair that identifies the location of an attachment to a document.
     /// </summary>
     [EnumType]
@@ -216,7 +247,7 @@ namespace Pulumi.AwsNative.Ssm
     }
 
     /// <summary>
-    /// The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+    /// The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
     /// </summary>
     [EnumType]
     public readonly struct ParameterDataType : IEquatable<ParameterDataType>
@@ -230,6 +261,19 @@ namespace Pulumi.AwsNative.Ssm
 
         public static ParameterDataType Text { get; } = new ParameterDataType("text");
         public static ParameterDataType Awsec2image { get; } = new ParameterDataType("aws:ec2:image");
+        public static ParameterDataType Awsregion { get; } = new ParameterDataType("aws:region");
+        public static ParameterDataType Awsaccountid { get; } = new ParameterDataType("aws:account:id");
+        public static ParameterDataType Boolean { get; } = new ParameterDataType("boolean");
+        public static ParameterDataType Integer { get; } = new ParameterDataType("integer");
+        public static ParameterDataType Float { get; } = new ParameterDataType("float");
+        public static ParameterDataType Binary { get; } = new ParameterDataType("binary");
+        public static ParameterDataType Hostname { get; } = new ParameterDataType("hostname");
+        public static ParameterDataType Email { get; } = new ParameterDataType("email");
+        public static ParameterDataType Ipv4Address { get; } = new ParameterDataType("ipv4-address");
+        public static ParameterDataType Ipv6Address { get; } = new ParameterDataType("ipv6-address");
+        public static ParameterDataType Url { get; } = new ParameterDataType("url");
+        public static ParameterDataType Json { get; } = new ParameterDataType("json");
+        public static ParameterDataType Jsonc { get; } = new ParameterDataType("jsonc");
 
         public static bool operator ==(ParameterDataType left, ParameterDataType right) => left.Equals(right);
         public static bool operator !=(ParameterDataType left, ParameterDataType right) => !left.Equals(right);

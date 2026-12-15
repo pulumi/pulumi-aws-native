@@ -936,8 +936,9 @@ func (o CisScanConfigurationWeeklySchedulePtrOutput) StartTime() CisScanConfigur
 }
 
 type CodeSecurityIntegrationCreateDetails struct {
+	GithubEnterprise *CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail `pulumi:"githubEnterprise"`
 	// Details specific to creating an integration with a self-managed GitLab instance.
-	GitlabSelfManaged CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail `pulumi:"gitlabSelfManaged"`
+	GitlabSelfManaged *CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail `pulumi:"gitlabSelfManaged"`
 }
 
 // CodeSecurityIntegrationCreateDetailsInput is an input type that accepts CodeSecurityIntegrationCreateDetailsArgs and CodeSecurityIntegrationCreateDetailsOutput values.
@@ -952,8 +953,9 @@ type CodeSecurityIntegrationCreateDetailsInput interface {
 }
 
 type CodeSecurityIntegrationCreateDetailsArgs struct {
+	GithubEnterprise CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrInput `pulumi:"githubEnterprise"`
 	// Details specific to creating an integration with a self-managed GitLab instance.
-	GitlabSelfManaged CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailInput `pulumi:"gitlabSelfManaged"`
+	GitlabSelfManaged CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailPtrInput `pulumi:"gitlabSelfManaged"`
 }
 
 func (CodeSecurityIntegrationCreateDetailsArgs) ElementType() reflect.Type {
@@ -1033,11 +1035,17 @@ func (o CodeSecurityIntegrationCreateDetailsOutput) ToCodeSecurityIntegrationCre
 	}).(CodeSecurityIntegrationCreateDetailsPtrOutput)
 }
 
+func (o CodeSecurityIntegrationCreateDetailsOutput) GithubEnterprise() CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationCreateDetails) *CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail {
+		return v.GithubEnterprise
+	}).(CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput)
+}
+
 // Details specific to creating an integration with a self-managed GitLab instance.
-func (o CodeSecurityIntegrationCreateDetailsOutput) GitlabSelfManaged() CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailOutput {
-	return o.ApplyT(func(v CodeSecurityIntegrationCreateDetails) CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail {
+func (o CodeSecurityIntegrationCreateDetailsOutput) GitlabSelfManaged() CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailPtrOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationCreateDetails) *CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail {
 		return v.GitlabSelfManaged
-	}).(CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailOutput)
+	}).(CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailPtrOutput)
 }
 
 type CodeSecurityIntegrationCreateDetailsPtrOutput struct{ *pulumi.OutputState }
@@ -1064,21 +1072,181 @@ func (o CodeSecurityIntegrationCreateDetailsPtrOutput) Elem() CodeSecurityIntegr
 	}).(CodeSecurityIntegrationCreateDetailsOutput)
 }
 
+func (o CodeSecurityIntegrationCreateDetailsPtrOutput) GithubEnterprise() CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationCreateDetails) *CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail {
+		if v == nil {
+			return nil
+		}
+		return v.GithubEnterprise
+	}).(CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput)
+}
+
 // Details specific to creating an integration with a self-managed GitLab instance.
 func (o CodeSecurityIntegrationCreateDetailsPtrOutput) GitlabSelfManaged() CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailPtrOutput {
 	return o.ApplyT(func(v *CodeSecurityIntegrationCreateDetails) *CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail {
 		if v == nil {
 			return nil
 		}
-		return &v.GitlabSelfManaged
+		return v.GitlabSelfManaged
 	}).(CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailPtrOutput)
+}
+
+type CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail struct {
+	InstanceUrl      string                                   `pulumi:"instanceUrl"`
+	VpcConfiguration *CodeSecurityIntegrationVpcConfiguration `pulumi:"vpcConfiguration"`
+}
+
+// CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailInput is an input type that accepts CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs and CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput values.
+// You can construct a concrete instance of `CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailInput` via:
+//
+//	CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs{...}
+type CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailInput interface {
+	pulumi.Input
+
+	ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput() CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput
+	ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutputWithContext(context.Context) CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput
+}
+
+type CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs struct {
+	InstanceUrl      pulumi.StringInput                              `pulumi:"instanceUrl"`
+	VpcConfiguration CodeSecurityIntegrationVpcConfigurationPtrInput `pulumi:"vpcConfiguration"`
+}
+
+func (CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail)(nil)).Elem()
+}
+
+func (i CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs) ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput() CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput {
+	return i.ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutputWithContext(context.Background())
+}
+
+func (i CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs) ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutputWithContext(ctx context.Context) CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput)
+}
+
+func (i CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs) ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput() CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput {
+	return i.ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutputWithContext(context.Background())
+}
+
+func (i CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs) ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput).ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutputWithContext(ctx)
+}
+
+// CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrInput is an input type that accepts CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs, CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtr and CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput values.
+// You can construct a concrete instance of `CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrInput` via:
+//
+//	        CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs{...}
+//
+//	or:
+//
+//	        nil
+type CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrInput interface {
+	pulumi.Input
+
+	ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput() CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput
+	ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutputWithContext(context.Context) CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput
+}
+
+type codeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrType CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs
+
+func CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtr(v *CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs) CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrInput {
+	return (*codeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrType)(v)
+}
+
+func (*codeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail)(nil)).Elem()
+}
+
+func (i *codeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrType) ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput() CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput {
+	return i.ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutputWithContext(context.Background())
+}
+
+func (i *codeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrType) ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput)
+}
+
+type CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput struct{ *pulumi.OutputState }
+
+func (CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail)(nil)).Elem()
+}
+
+func (o CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput) ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput() CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput) ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutputWithContext(ctx context.Context) CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput) ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput() CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput {
+	return o.ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutputWithContext(context.Background())
+}
+
+func (o CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput) ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail) *CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail {
+		return &v
+	}).(CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput)
+}
+
+func (o CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput) InstanceUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail) string { return v.InstanceUrl }).(pulumi.StringOutput)
+}
+
+func (o CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput) VpcConfiguration() CodeSecurityIntegrationVpcConfigurationPtrOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail) *CodeSecurityIntegrationVpcConfiguration {
+		return v.VpcConfiguration
+	}).(CodeSecurityIntegrationVpcConfigurationPtrOutput)
+}
+
+type CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput struct{ *pulumi.OutputState }
+
+func (CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail)(nil)).Elem()
+}
+
+func (o CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput) ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput() CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput) ToCodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput) Elem() CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail) CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail {
+		if v != nil {
+			return *v
+		}
+		var ret CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail
+		return ret
+	}).(CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput)
+}
+
+func (o CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput) InstanceUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.InstanceUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput) VpcConfiguration() CodeSecurityIntegrationVpcConfigurationPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail) *CodeSecurityIntegrationVpcConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.VpcConfiguration
+	}).(CodeSecurityIntegrationVpcConfigurationPtrOutput)
 }
 
 type CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail struct {
 	// The personal access token used to authenticate with the self-managed GitLab instance.
 	AccessToken string `pulumi:"accessToken"`
 	// The URL of the self-managed GitLab instance.
-	InstanceUrl string `pulumi:"instanceUrl"`
+	InstanceUrl      string                                   `pulumi:"instanceUrl"`
+	VpcConfiguration *CodeSecurityIntegrationVpcConfiguration `pulumi:"vpcConfiguration"`
 }
 
 // CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailInput is an input type that accepts CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs and CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailOutput values.
@@ -1096,7 +1264,8 @@ type CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs struct 
 	// The personal access token used to authenticate with the self-managed GitLab instance.
 	AccessToken pulumi.StringInput `pulumi:"accessToken"`
 	// The URL of the self-managed GitLab instance.
-	InstanceUrl pulumi.StringInput `pulumi:"instanceUrl"`
+	InstanceUrl      pulumi.StringInput                              `pulumi:"instanceUrl"`
+	VpcConfiguration CodeSecurityIntegrationVpcConfigurationPtrInput `pulumi:"vpcConfiguration"`
 }
 
 func (CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs) ElementType() reflect.Type {
@@ -1186,6 +1355,12 @@ func (o CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailOutput) I
 	return o.ApplyT(func(v CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail) string { return v.InstanceUrl }).(pulumi.StringOutput)
 }
 
+func (o CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailOutput) VpcConfiguration() CodeSecurityIntegrationVpcConfigurationPtrOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail) *CodeSecurityIntegrationVpcConfiguration {
+		return v.VpcConfiguration
+	}).(CodeSecurityIntegrationVpcConfigurationPtrOutput)
+}
+
 type CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailPtrOutput struct{ *pulumi.OutputState }
 
 func (CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailPtrOutput) ElementType() reflect.Type {
@@ -1230,9 +1405,154 @@ func (o CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
+func (o CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailPtrOutput) VpcConfiguration() CodeSecurityIntegrationVpcConfigurationPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail) *CodeSecurityIntegrationVpcConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.VpcConfiguration
+	}).(CodeSecurityIntegrationVpcConfigurationPtrOutput)
+}
+
+type CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail struct {
+	ManifestCode string `pulumi:"manifestCode"`
+}
+
+// CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailInput is an input type that accepts CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs and CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput values.
+// You can construct a concrete instance of `CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailInput` via:
+//
+//	CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs{...}
+type CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailInput interface {
+	pulumi.Input
+
+	ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput() CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput
+	ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutputWithContext(context.Context) CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput
+}
+
+type CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs struct {
+	ManifestCode pulumi.StringInput `pulumi:"manifestCode"`
+}
+
+func (CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail)(nil)).Elem()
+}
+
+func (i CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs) ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput() CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput {
+	return i.ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutputWithContext(context.Background())
+}
+
+func (i CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs) ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutputWithContext(ctx context.Context) CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput)
+}
+
+func (i CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs) ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput() CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput {
+	return i.ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutputWithContext(context.Background())
+}
+
+func (i CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs) ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput).ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutputWithContext(ctx)
+}
+
+// CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrInput is an input type that accepts CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs, CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtr and CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput values.
+// You can construct a concrete instance of `CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrInput` via:
+//
+//	        CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs{...}
+//
+//	or:
+//
+//	        nil
+type CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrInput interface {
+	pulumi.Input
+
+	ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput() CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput
+	ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutputWithContext(context.Context) CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput
+}
+
+type codeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrType CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs
+
+func CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtr(v *CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs) CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrInput {
+	return (*codeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrType)(v)
+}
+
+func (*codeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail)(nil)).Elem()
+}
+
+func (i *codeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrType) ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput() CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput {
+	return i.ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutputWithContext(context.Background())
+}
+
+func (i *codeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrType) ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput)
+}
+
+type CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput struct{ *pulumi.OutputState }
+
+func (CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail)(nil)).Elem()
+}
+
+func (o CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput) ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput() CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput) ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutputWithContext(ctx context.Context) CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput) ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput() CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput {
+	return o.ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutputWithContext(context.Background())
+}
+
+func (o CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput) ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail) *CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail {
+		return &v
+	}).(CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput)
+}
+
+func (o CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput) ManifestCode() pulumi.StringOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail) string {
+		return v.ManifestCode
+	}).(pulumi.StringOutput)
+}
+
+type CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput struct{ *pulumi.OutputState }
+
+func (CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail)(nil)).Elem()
+}
+
+func (o CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput) ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput() CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput) ToCodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput) Elem() CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail) CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail {
+		if v != nil {
+			return *v
+		}
+		var ret CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail
+		return ret
+	}).(CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput)
+}
+
+func (o CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput) ManifestCode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ManifestCode
+	}).(pulumi.StringPtrOutput)
+}
+
 type CodeSecurityIntegrationUpdateDetails struct {
 	// Details specific to updating an integration with GitHub.
-	Github *CodeSecurityIntegrationUpdateGitHubIntegrationDetail `pulumi:"github"`
+	Github                 *CodeSecurityIntegrationUpdateGitHubIntegrationDetail                 `pulumi:"github"`
+	GithubEnterpriseServer *CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail `pulumi:"githubEnterpriseServer"`
 	// Details specific to updating an integration with a self-managed GitLab instance.
 	GitlabSelfManaged *CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail `pulumi:"gitlabSelfManaged"`
 }
@@ -1250,7 +1570,8 @@ type CodeSecurityIntegrationUpdateDetailsInput interface {
 
 type CodeSecurityIntegrationUpdateDetailsArgs struct {
 	// Details specific to updating an integration with GitHub.
-	Github CodeSecurityIntegrationUpdateGitHubIntegrationDetailPtrInput `pulumi:"github"`
+	Github                 CodeSecurityIntegrationUpdateGitHubIntegrationDetailPtrInput                 `pulumi:"github"`
+	GithubEnterpriseServer CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrInput `pulumi:"githubEnterpriseServer"`
 	// Details specific to updating an integration with a self-managed GitLab instance.
 	GitlabSelfManaged CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailPtrInput `pulumi:"gitlabSelfManaged"`
 }
@@ -1339,6 +1660,12 @@ func (o CodeSecurityIntegrationUpdateDetailsOutput) Github() CodeSecurityIntegra
 	}).(CodeSecurityIntegrationUpdateGitHubIntegrationDetailPtrOutput)
 }
 
+func (o CodeSecurityIntegrationUpdateDetailsOutput) GithubEnterpriseServer() CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationUpdateDetails) *CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail {
+		return v.GithubEnterpriseServer
+	}).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput)
+}
+
 // Details specific to updating an integration with a self-managed GitLab instance.
 func (o CodeSecurityIntegrationUpdateDetailsOutput) GitlabSelfManaged() CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailPtrOutput {
 	return o.ApplyT(func(v CodeSecurityIntegrationUpdateDetails) *CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail {
@@ -1380,6 +1707,15 @@ func (o CodeSecurityIntegrationUpdateDetailsPtrOutput) Github() CodeSecurityInte
 	}).(CodeSecurityIntegrationUpdateGitHubIntegrationDetailPtrOutput)
 }
 
+func (o CodeSecurityIntegrationUpdateDetailsPtrOutput) GithubEnterpriseServer() CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationUpdateDetails) *CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail {
+		if v == nil {
+			return nil
+		}
+		return v.GithubEnterpriseServer
+	}).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput)
+}
+
 // Details specific to updating an integration with a self-managed GitLab instance.
 func (o CodeSecurityIntegrationUpdateDetailsPtrOutput) GitlabSelfManaged() CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailPtrOutput {
 	return o.ApplyT(func(v *CodeSecurityIntegrationUpdateDetails) *CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail {
@@ -1390,11 +1726,331 @@ func (o CodeSecurityIntegrationUpdateDetailsPtrOutput) GitlabSelfManaged() CodeS
 	}).(CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailPtrOutput)
 }
 
+type CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail struct {
+	Code           string  `pulumi:"code"`
+	InstallationId string  `pulumi:"installationId"`
+	StateToken     *string `pulumi:"stateToken"`
+}
+
+// CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailInput is an input type that accepts CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs and CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput values.
+// You can construct a concrete instance of `CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailInput` via:
+//
+//	CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs{...}
+type CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailInput interface {
+	pulumi.Input
+
+	ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput
+	ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutputWithContext(context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput
+}
+
+type CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs struct {
+	Code           pulumi.StringInput    `pulumi:"code"`
+	InstallationId pulumi.StringInput    `pulumi:"installationId"`
+	StateToken     pulumi.StringPtrInput `pulumi:"stateToken"`
+}
+
+func (CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail)(nil)).Elem()
+}
+
+func (i CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput {
+	return i.ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutputWithContext(context.Background())
+}
+
+func (i CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutputWithContext(ctx context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput)
+}
+
+func (i CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput {
+	return i.ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutputWithContext(context.Background())
+}
+
+func (i CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput).ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutputWithContext(ctx)
+}
+
+// CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrInput is an input type that accepts CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs, CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtr and CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput values.
+// You can construct a concrete instance of `CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrInput` via:
+//
+//	        CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs{...}
+//
+//	or:
+//
+//	        nil
+type CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrInput interface {
+	pulumi.Input
+
+	ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput
+	ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutputWithContext(context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput
+}
+
+type codeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrType CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs
+
+func CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtr(v *CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs) CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrInput {
+	return (*codeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrType)(v)
+}
+
+func (*codeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail)(nil)).Elem()
+}
+
+func (i *codeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrType) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput {
+	return i.ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutputWithContext(context.Background())
+}
+
+func (i *codeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrType) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput)
+}
+
+type CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput struct{ *pulumi.OutputState }
+
+func (CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail)(nil)).Elem()
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutputWithContext(ctx context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput {
+	return o.ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutputWithContext(context.Background())
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail) *CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail {
+		return &v
+	}).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput)
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput) Code() pulumi.StringOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail) string { return v.Code }).(pulumi.StringOutput)
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput) InstallationId() pulumi.StringOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail) string {
+		return v.InstallationId
+	}).(pulumi.StringOutput)
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput) StateToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail) *string {
+		return v.StateToken
+	}).(pulumi.StringPtrOutput)
+}
+
+type CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput struct{ *pulumi.OutputState }
+
+func (CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail)(nil)).Elem()
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput) Elem() CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail) CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail {
+		if v != nil {
+			return *v
+		}
+		var ret CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail
+		return ret
+	}).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput)
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput) Code() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Code
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput) InstallationId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.InstallationId
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput) StateToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StateToken
+	}).(pulumi.StringPtrOutput)
+}
+
+type CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail struct {
+	AppInstallation *CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail `pulumi:"appInstallation"`
+	AppRegistration *CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail       `pulumi:"appRegistration"`
+}
+
+// CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailInput is an input type that accepts CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs and CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput values.
+// You can construct a concrete instance of `CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailInput` via:
+//
+//	CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs{...}
+type CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailInput interface {
+	pulumi.Input
+
+	ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput
+	ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutputWithContext(context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput
+}
+
+type CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs struct {
+	AppInstallation CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrInput `pulumi:"appInstallation"`
+	AppRegistration CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrInput       `pulumi:"appRegistration"`
+}
+
+func (CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail)(nil)).Elem()
+}
+
+func (i CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput {
+	return i.ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutputWithContext(context.Background())
+}
+
+func (i CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutputWithContext(ctx context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput)
+}
+
+func (i CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput {
+	return i.ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutputWithContext(context.Background())
+}
+
+func (i CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput).ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutputWithContext(ctx)
+}
+
+// CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrInput is an input type that accepts CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs, CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtr and CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput values.
+// You can construct a concrete instance of `CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrInput` via:
+//
+//	        CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs{...}
+//
+//	or:
+//
+//	        nil
+type CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrInput interface {
+	pulumi.Input
+
+	ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput
+	ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutputWithContext(context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput
+}
+
+type codeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrType CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs
+
+func CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtr(v *CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs) CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrInput {
+	return (*codeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrType)(v)
+}
+
+func (*codeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail)(nil)).Elem()
+}
+
+func (i *codeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrType) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput {
+	return i.ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutputWithContext(context.Background())
+}
+
+func (i *codeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrType) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput)
+}
+
+type CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput struct{ *pulumi.OutputState }
+
+func (CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail)(nil)).Elem()
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutputWithContext(ctx context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput {
+	return o.ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutputWithContext(context.Background())
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail) *CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail {
+		return &v
+	}).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput)
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput) AppInstallation() CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail) *CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail {
+		return v.AppInstallation
+	}).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput)
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput) AppRegistration() CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail) *CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail {
+		return v.AppRegistration
+	}).(CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput)
+}
+
+type CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput struct{ *pulumi.OutputState }
+
+func (CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail)(nil)).Elem()
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput() CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput) ToCodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput) Elem() CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail) CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail {
+		if v != nil {
+			return *v
+		}
+		var ret CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail
+		return ret
+	}).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput)
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput) AppInstallation() CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail) *CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail {
+		if v == nil {
+			return nil
+		}
+		return v.AppInstallation
+	}).(CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput)
+}
+
+func (o CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput) AppRegistration() CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail) *CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail {
+		if v == nil {
+			return nil
+		}
+		return v.AppRegistration
+	}).(CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput)
+}
+
 type CodeSecurityIntegrationUpdateGitHubIntegrationDetail struct {
 	// The authorization code received from GitHub to update the integration.
 	Code string `pulumi:"code"`
 	// The installation ID of the GitHub App associated with the integration.
-	InstallationId string `pulumi:"installationId"`
+	InstallationId string  `pulumi:"installationId"`
+	StateToken     *string `pulumi:"stateToken"`
 }
 
 // CodeSecurityIntegrationUpdateGitHubIntegrationDetailInput is an input type that accepts CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs and CodeSecurityIntegrationUpdateGitHubIntegrationDetailOutput values.
@@ -1412,7 +2068,8 @@ type CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs struct {
 	// The authorization code received from GitHub to update the integration.
 	Code pulumi.StringInput `pulumi:"code"`
 	// The installation ID of the GitHub App associated with the integration.
-	InstallationId pulumi.StringInput `pulumi:"installationId"`
+	InstallationId pulumi.StringInput    `pulumi:"installationId"`
+	StateToken     pulumi.StringPtrInput `pulumi:"stateToken"`
 }
 
 func (CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs) ElementType() reflect.Type {
@@ -1502,6 +2159,10 @@ func (o CodeSecurityIntegrationUpdateGitHubIntegrationDetailOutput) Installation
 	return o.ApplyT(func(v CodeSecurityIntegrationUpdateGitHubIntegrationDetail) string { return v.InstallationId }).(pulumi.StringOutput)
 }
 
+func (o CodeSecurityIntegrationUpdateGitHubIntegrationDetailOutput) StateToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationUpdateGitHubIntegrationDetail) *string { return v.StateToken }).(pulumi.StringPtrOutput)
+}
+
 type CodeSecurityIntegrationUpdateGitHubIntegrationDetailPtrOutput struct{ *pulumi.OutputState }
 
 func (CodeSecurityIntegrationUpdateGitHubIntegrationDetailPtrOutput) ElementType() reflect.Type {
@@ -1546,9 +2207,19 @@ func (o CodeSecurityIntegrationUpdateGitHubIntegrationDetailPtrOutput) Installat
 	}).(pulumi.StringPtrOutput)
 }
 
+func (o CodeSecurityIntegrationUpdateGitHubIntegrationDetailPtrOutput) StateToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationUpdateGitHubIntegrationDetail) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StateToken
+	}).(pulumi.StringPtrOutput)
+}
+
 type CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail struct {
 	// The authorization code received from the self-managed GitLab instance to update the integration.
-	AuthCode string `pulumi:"authCode"`
+	AuthCode   string  `pulumi:"authCode"`
+	StateToken *string `pulumi:"stateToken"`
 }
 
 // CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailInput is an input type that accepts CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs and CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailOutput values.
@@ -1564,7 +2235,8 @@ type CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailInput interf
 
 type CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs struct {
 	// The authorization code received from the self-managed GitLab instance to update the integration.
-	AuthCode pulumi.StringInput `pulumi:"authCode"`
+	AuthCode   pulumi.StringInput    `pulumi:"authCode"`
+	StateToken pulumi.StringPtrInput `pulumi:"stateToken"`
 }
 
 func (CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs) ElementType() reflect.Type {
@@ -1649,6 +2321,10 @@ func (o CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailOutput) A
 	return o.ApplyT(func(v CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail) string { return v.AuthCode }).(pulumi.StringOutput)
 }
 
+func (o CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailOutput) StateToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail) *string { return v.StateToken }).(pulumi.StringPtrOutput)
+}
+
 type CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailPtrOutput struct{ *pulumi.OutputState }
 
 func (CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailPtrOutput) ElementType() reflect.Type {
@@ -1680,6 +2356,223 @@ func (o CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailPtrOutput
 			return nil
 		}
 		return &v.AuthCode
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailPtrOutput) StateToken() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail) *string {
+		if v == nil {
+			return nil
+		}
+		return v.StateToken
+	}).(pulumi.StringPtrOutput)
+}
+
+type CodeSecurityIntegrationVpcConfiguration struct {
+	CodeConnectionsHostArn *string  `pulumi:"codeConnectionsHostArn"`
+	SecurityGroups         []string `pulumi:"securityGroups"`
+	SubnetIds              []string `pulumi:"subnetIds"`
+	TlsCertificate         *string  `pulumi:"tlsCertificate"`
+	VpcEndpointId          string   `pulumi:"vpcEndpointId"`
+	VpcId                  string   `pulumi:"vpcId"`
+}
+
+// CodeSecurityIntegrationVpcConfigurationInput is an input type that accepts CodeSecurityIntegrationVpcConfigurationArgs and CodeSecurityIntegrationVpcConfigurationOutput values.
+// You can construct a concrete instance of `CodeSecurityIntegrationVpcConfigurationInput` via:
+//
+//	CodeSecurityIntegrationVpcConfigurationArgs{...}
+type CodeSecurityIntegrationVpcConfigurationInput interface {
+	pulumi.Input
+
+	ToCodeSecurityIntegrationVpcConfigurationOutput() CodeSecurityIntegrationVpcConfigurationOutput
+	ToCodeSecurityIntegrationVpcConfigurationOutputWithContext(context.Context) CodeSecurityIntegrationVpcConfigurationOutput
+}
+
+type CodeSecurityIntegrationVpcConfigurationArgs struct {
+	CodeConnectionsHostArn pulumi.StringPtrInput   `pulumi:"codeConnectionsHostArn"`
+	SecurityGroups         pulumi.StringArrayInput `pulumi:"securityGroups"`
+	SubnetIds              pulumi.StringArrayInput `pulumi:"subnetIds"`
+	TlsCertificate         pulumi.StringPtrInput   `pulumi:"tlsCertificate"`
+	VpcEndpointId          pulumi.StringInput      `pulumi:"vpcEndpointId"`
+	VpcId                  pulumi.StringInput      `pulumi:"vpcId"`
+}
+
+func (CodeSecurityIntegrationVpcConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CodeSecurityIntegrationVpcConfiguration)(nil)).Elem()
+}
+
+func (i CodeSecurityIntegrationVpcConfigurationArgs) ToCodeSecurityIntegrationVpcConfigurationOutput() CodeSecurityIntegrationVpcConfigurationOutput {
+	return i.ToCodeSecurityIntegrationVpcConfigurationOutputWithContext(context.Background())
+}
+
+func (i CodeSecurityIntegrationVpcConfigurationArgs) ToCodeSecurityIntegrationVpcConfigurationOutputWithContext(ctx context.Context) CodeSecurityIntegrationVpcConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationVpcConfigurationOutput)
+}
+
+func (i CodeSecurityIntegrationVpcConfigurationArgs) ToCodeSecurityIntegrationVpcConfigurationPtrOutput() CodeSecurityIntegrationVpcConfigurationPtrOutput {
+	return i.ToCodeSecurityIntegrationVpcConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i CodeSecurityIntegrationVpcConfigurationArgs) ToCodeSecurityIntegrationVpcConfigurationPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationVpcConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationVpcConfigurationOutput).ToCodeSecurityIntegrationVpcConfigurationPtrOutputWithContext(ctx)
+}
+
+// CodeSecurityIntegrationVpcConfigurationPtrInput is an input type that accepts CodeSecurityIntegrationVpcConfigurationArgs, CodeSecurityIntegrationVpcConfigurationPtr and CodeSecurityIntegrationVpcConfigurationPtrOutput values.
+// You can construct a concrete instance of `CodeSecurityIntegrationVpcConfigurationPtrInput` via:
+//
+//	        CodeSecurityIntegrationVpcConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type CodeSecurityIntegrationVpcConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToCodeSecurityIntegrationVpcConfigurationPtrOutput() CodeSecurityIntegrationVpcConfigurationPtrOutput
+	ToCodeSecurityIntegrationVpcConfigurationPtrOutputWithContext(context.Context) CodeSecurityIntegrationVpcConfigurationPtrOutput
+}
+
+type codeSecurityIntegrationVpcConfigurationPtrType CodeSecurityIntegrationVpcConfigurationArgs
+
+func CodeSecurityIntegrationVpcConfigurationPtr(v *CodeSecurityIntegrationVpcConfigurationArgs) CodeSecurityIntegrationVpcConfigurationPtrInput {
+	return (*codeSecurityIntegrationVpcConfigurationPtrType)(v)
+}
+
+func (*codeSecurityIntegrationVpcConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CodeSecurityIntegrationVpcConfiguration)(nil)).Elem()
+}
+
+func (i *codeSecurityIntegrationVpcConfigurationPtrType) ToCodeSecurityIntegrationVpcConfigurationPtrOutput() CodeSecurityIntegrationVpcConfigurationPtrOutput {
+	return i.ToCodeSecurityIntegrationVpcConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *codeSecurityIntegrationVpcConfigurationPtrType) ToCodeSecurityIntegrationVpcConfigurationPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationVpcConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CodeSecurityIntegrationVpcConfigurationPtrOutput)
+}
+
+type CodeSecurityIntegrationVpcConfigurationOutput struct{ *pulumi.OutputState }
+
+func (CodeSecurityIntegrationVpcConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CodeSecurityIntegrationVpcConfiguration)(nil)).Elem()
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationOutput) ToCodeSecurityIntegrationVpcConfigurationOutput() CodeSecurityIntegrationVpcConfigurationOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationOutput) ToCodeSecurityIntegrationVpcConfigurationOutputWithContext(ctx context.Context) CodeSecurityIntegrationVpcConfigurationOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationOutput) ToCodeSecurityIntegrationVpcConfigurationPtrOutput() CodeSecurityIntegrationVpcConfigurationPtrOutput {
+	return o.ToCodeSecurityIntegrationVpcConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationOutput) ToCodeSecurityIntegrationVpcConfigurationPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationVpcConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CodeSecurityIntegrationVpcConfiguration) *CodeSecurityIntegrationVpcConfiguration {
+		return &v
+	}).(CodeSecurityIntegrationVpcConfigurationPtrOutput)
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationOutput) CodeConnectionsHostArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationVpcConfiguration) *string { return v.CodeConnectionsHostArn }).(pulumi.StringPtrOutput)
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationOutput) SecurityGroups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationVpcConfiguration) []string { return v.SecurityGroups }).(pulumi.StringArrayOutput)
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationOutput) SubnetIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationVpcConfiguration) []string { return v.SubnetIds }).(pulumi.StringArrayOutput)
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationOutput) TlsCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationVpcConfiguration) *string { return v.TlsCertificate }).(pulumi.StringPtrOutput)
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationOutput) VpcEndpointId() pulumi.StringOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationVpcConfiguration) string { return v.VpcEndpointId }).(pulumi.StringOutput)
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v CodeSecurityIntegrationVpcConfiguration) string { return v.VpcId }).(pulumi.StringOutput)
+}
+
+type CodeSecurityIntegrationVpcConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (CodeSecurityIntegrationVpcConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CodeSecurityIntegrationVpcConfiguration)(nil)).Elem()
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationPtrOutput) ToCodeSecurityIntegrationVpcConfigurationPtrOutput() CodeSecurityIntegrationVpcConfigurationPtrOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationPtrOutput) ToCodeSecurityIntegrationVpcConfigurationPtrOutputWithContext(ctx context.Context) CodeSecurityIntegrationVpcConfigurationPtrOutput {
+	return o
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationPtrOutput) Elem() CodeSecurityIntegrationVpcConfigurationOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationVpcConfiguration) CodeSecurityIntegrationVpcConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret CodeSecurityIntegrationVpcConfiguration
+		return ret
+	}).(CodeSecurityIntegrationVpcConfigurationOutput)
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationPtrOutput) CodeConnectionsHostArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationVpcConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.CodeConnectionsHostArn
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationPtrOutput) SecurityGroups() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationVpcConfiguration) []string {
+		if v == nil {
+			return nil
+		}
+		return v.SecurityGroups
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationPtrOutput) SubnetIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationVpcConfiguration) []string {
+		if v == nil {
+			return nil
+		}
+		return v.SubnetIds
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationPtrOutput) TlsCertificate() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationVpcConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.TlsCertificate
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationPtrOutput) VpcEndpointId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationVpcConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.VpcEndpointId
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o CodeSecurityIntegrationVpcConfigurationPtrOutput) VpcId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CodeSecurityIntegrationVpcConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.VpcId
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -2351,6 +3244,47 @@ func (i ConnectorAzureProviderConfigurationArgs) ToConnectorAzureProviderConfigu
 	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureProviderConfigurationOutput)
 }
 
+func (i ConnectorAzureProviderConfigurationArgs) ToConnectorAzureProviderConfigurationPtrOutput() ConnectorAzureProviderConfigurationPtrOutput {
+	return i.ToConnectorAzureProviderConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureProviderConfigurationArgs) ToConnectorAzureProviderConfigurationPtrOutputWithContext(ctx context.Context) ConnectorAzureProviderConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureProviderConfigurationOutput).ToConnectorAzureProviderConfigurationPtrOutputWithContext(ctx)
+}
+
+// ConnectorAzureProviderConfigurationPtrInput is an input type that accepts ConnectorAzureProviderConfigurationArgs, ConnectorAzureProviderConfigurationPtr and ConnectorAzureProviderConfigurationPtrOutput values.
+// You can construct a concrete instance of `ConnectorAzureProviderConfigurationPtrInput` via:
+//
+//	        ConnectorAzureProviderConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorAzureProviderConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToConnectorAzureProviderConfigurationPtrOutput() ConnectorAzureProviderConfigurationPtrOutput
+	ToConnectorAzureProviderConfigurationPtrOutputWithContext(context.Context) ConnectorAzureProviderConfigurationPtrOutput
+}
+
+type connectorAzureProviderConfigurationPtrType ConnectorAzureProviderConfigurationArgs
+
+func ConnectorAzureProviderConfigurationPtr(v *ConnectorAzureProviderConfigurationArgs) ConnectorAzureProviderConfigurationPtrInput {
+	return (*connectorAzureProviderConfigurationPtrType)(v)
+}
+
+func (*connectorAzureProviderConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureProviderConfiguration)(nil)).Elem()
+}
+
+func (i *connectorAzureProviderConfigurationPtrType) ToConnectorAzureProviderConfigurationPtrOutput() ConnectorAzureProviderConfigurationPtrOutput {
+	return i.ToConnectorAzureProviderConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *connectorAzureProviderConfigurationPtrType) ToConnectorAzureProviderConfigurationPtrOutputWithContext(ctx context.Context) ConnectorAzureProviderConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureProviderConfigurationPtrOutput)
+}
+
 type ConnectorAzureProviderConfigurationOutput struct{ *pulumi.OutputState }
 
 func (ConnectorAzureProviderConfigurationOutput) ElementType() reflect.Type {
@@ -2363,6 +3297,16 @@ func (o ConnectorAzureProviderConfigurationOutput) ToConnectorAzureProviderConfi
 
 func (o ConnectorAzureProviderConfigurationOutput) ToConnectorAzureProviderConfigurationOutputWithContext(ctx context.Context) ConnectorAzureProviderConfigurationOutput {
 	return o
+}
+
+func (o ConnectorAzureProviderConfigurationOutput) ToConnectorAzureProviderConfigurationPtrOutput() ConnectorAzureProviderConfigurationPtrOutput {
+	return o.ToConnectorAzureProviderConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureProviderConfigurationOutput) ToConnectorAzureProviderConfigurationPtrOutputWithContext(ctx context.Context) ConnectorAzureProviderConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorAzureProviderConfiguration) *ConnectorAzureProviderConfiguration {
+		return &v
+	}).(ConnectorAzureProviderConfigurationPtrOutput)
 }
 
 // Whether to automatically install the VM scanner. Defaults to true.
@@ -2486,6 +3430,47 @@ func (i ConnectorAzureScopeConfigurationMapArgs) ToConnectorAzureScopeConfigurat
 	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureScopeConfigurationMapOutput)
 }
 
+func (i ConnectorAzureScopeConfigurationMapArgs) ToConnectorAzureScopeConfigurationMapPtrOutput() ConnectorAzureScopeConfigurationMapPtrOutput {
+	return i.ToConnectorAzureScopeConfigurationMapPtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorAzureScopeConfigurationMapArgs) ToConnectorAzureScopeConfigurationMapPtrOutputWithContext(ctx context.Context) ConnectorAzureScopeConfigurationMapPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureScopeConfigurationMapOutput).ToConnectorAzureScopeConfigurationMapPtrOutputWithContext(ctx)
+}
+
+// ConnectorAzureScopeConfigurationMapPtrInput is an input type that accepts ConnectorAzureScopeConfigurationMapArgs, ConnectorAzureScopeConfigurationMapPtr and ConnectorAzureScopeConfigurationMapPtrOutput values.
+// You can construct a concrete instance of `ConnectorAzureScopeConfigurationMapPtrInput` via:
+//
+//	        ConnectorAzureScopeConfigurationMapArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorAzureScopeConfigurationMapPtrInput interface {
+	pulumi.Input
+
+	ToConnectorAzureScopeConfigurationMapPtrOutput() ConnectorAzureScopeConfigurationMapPtrOutput
+	ToConnectorAzureScopeConfigurationMapPtrOutputWithContext(context.Context) ConnectorAzureScopeConfigurationMapPtrOutput
+}
+
+type connectorAzureScopeConfigurationMapPtrType ConnectorAzureScopeConfigurationMapArgs
+
+func ConnectorAzureScopeConfigurationMapPtr(v *ConnectorAzureScopeConfigurationMapArgs) ConnectorAzureScopeConfigurationMapPtrInput {
+	return (*connectorAzureScopeConfigurationMapPtrType)(v)
+}
+
+func (*connectorAzureScopeConfigurationMapPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorAzureScopeConfigurationMap)(nil)).Elem()
+}
+
+func (i *connectorAzureScopeConfigurationMapPtrType) ToConnectorAzureScopeConfigurationMapPtrOutput() ConnectorAzureScopeConfigurationMapPtrOutput {
+	return i.ToConnectorAzureScopeConfigurationMapPtrOutputWithContext(context.Background())
+}
+
+func (i *connectorAzureScopeConfigurationMapPtrType) ToConnectorAzureScopeConfigurationMapPtrOutputWithContext(ctx context.Context) ConnectorAzureScopeConfigurationMapPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorAzureScopeConfigurationMapPtrOutput)
+}
+
 // Defines which resource types to scan and at what scope level.
 type ConnectorAzureScopeConfigurationMapOutput struct{ *pulumi.OutputState }
 
@@ -2499,6 +3484,16 @@ func (o ConnectorAzureScopeConfigurationMapOutput) ToConnectorAzureScopeConfigur
 
 func (o ConnectorAzureScopeConfigurationMapOutput) ToConnectorAzureScopeConfigurationMapOutputWithContext(ctx context.Context) ConnectorAzureScopeConfigurationMapOutput {
 	return o
+}
+
+func (o ConnectorAzureScopeConfigurationMapOutput) ToConnectorAzureScopeConfigurationMapPtrOutput() ConnectorAzureScopeConfigurationMapPtrOutput {
+	return o.ToConnectorAzureScopeConfigurationMapPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorAzureScopeConfigurationMapOutput) ToConnectorAzureScopeConfigurationMapPtrOutputWithContext(ctx context.Context) ConnectorAzureScopeConfigurationMapPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorAzureScopeConfigurationMap) *ConnectorAzureScopeConfigurationMap {
+		return &v
+	}).(ConnectorAzureScopeConfigurationMapPtrOutput)
 }
 
 func (o ConnectorAzureScopeConfigurationMapOutput) ContainerImageScanning() ConnectorScopeConfigurationPtrOutput {
@@ -2559,6 +3554,366 @@ func (o ConnectorAzureScopeConfigurationMapPtrOutput) ServerlessScanning() Conne
 
 func (o ConnectorAzureScopeConfigurationMapPtrOutput) VmScanning() ConnectorScopeConfigurationPtrOutput {
 	return o.ApplyT(func(v *ConnectorAzureScopeConfigurationMap) *ConnectorScopeConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.VmScanning
+	}).(ConnectorScopeConfigurationPtrOutput)
+}
+
+type ConnectorGcpProviderConfiguration struct {
+	// Whether to automatically install the VM scanner. Defaults to true.
+	AutoInstallVmScanner *bool `pulumi:"autoInstallVmScanner"`
+	// The ARN of the AWS Config connector used for GCP resource discovery.
+	AwsConfigConnectorArn string `pulumi:"awsConfigConnectorArn"`
+	// List of GCP regions to scan (e.g. us-central1).
+	GcpRegions         []string                          `pulumi:"gcpRegions"`
+	ScopeConfiguration ConnectorGcpScopeConfigurationMap `pulumi:"scopeConfiguration"`
+}
+
+// ConnectorGcpProviderConfigurationInput is an input type that accepts ConnectorGcpProviderConfigurationArgs and ConnectorGcpProviderConfigurationOutput values.
+// You can construct a concrete instance of `ConnectorGcpProviderConfigurationInput` via:
+//
+//	ConnectorGcpProviderConfigurationArgs{...}
+type ConnectorGcpProviderConfigurationInput interface {
+	pulumi.Input
+
+	ToConnectorGcpProviderConfigurationOutput() ConnectorGcpProviderConfigurationOutput
+	ToConnectorGcpProviderConfigurationOutputWithContext(context.Context) ConnectorGcpProviderConfigurationOutput
+}
+
+type ConnectorGcpProviderConfigurationArgs struct {
+	// Whether to automatically install the VM scanner. Defaults to true.
+	AutoInstallVmScanner pulumi.BoolPtrInput `pulumi:"autoInstallVmScanner"`
+	// The ARN of the AWS Config connector used for GCP resource discovery.
+	AwsConfigConnectorArn pulumi.StringInput `pulumi:"awsConfigConnectorArn"`
+	// List of GCP regions to scan (e.g. us-central1).
+	GcpRegions         pulumi.StringArrayInput                `pulumi:"gcpRegions"`
+	ScopeConfiguration ConnectorGcpScopeConfigurationMapInput `pulumi:"scopeConfiguration"`
+}
+
+func (ConnectorGcpProviderConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorGcpProviderConfiguration)(nil)).Elem()
+}
+
+func (i ConnectorGcpProviderConfigurationArgs) ToConnectorGcpProviderConfigurationOutput() ConnectorGcpProviderConfigurationOutput {
+	return i.ToConnectorGcpProviderConfigurationOutputWithContext(context.Background())
+}
+
+func (i ConnectorGcpProviderConfigurationArgs) ToConnectorGcpProviderConfigurationOutputWithContext(ctx context.Context) ConnectorGcpProviderConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorGcpProviderConfigurationOutput)
+}
+
+func (i ConnectorGcpProviderConfigurationArgs) ToConnectorGcpProviderConfigurationPtrOutput() ConnectorGcpProviderConfigurationPtrOutput {
+	return i.ToConnectorGcpProviderConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorGcpProviderConfigurationArgs) ToConnectorGcpProviderConfigurationPtrOutputWithContext(ctx context.Context) ConnectorGcpProviderConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorGcpProviderConfigurationOutput).ToConnectorGcpProviderConfigurationPtrOutputWithContext(ctx)
+}
+
+// ConnectorGcpProviderConfigurationPtrInput is an input type that accepts ConnectorGcpProviderConfigurationArgs, ConnectorGcpProviderConfigurationPtr and ConnectorGcpProviderConfigurationPtrOutput values.
+// You can construct a concrete instance of `ConnectorGcpProviderConfigurationPtrInput` via:
+//
+//	        ConnectorGcpProviderConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorGcpProviderConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToConnectorGcpProviderConfigurationPtrOutput() ConnectorGcpProviderConfigurationPtrOutput
+	ToConnectorGcpProviderConfigurationPtrOutputWithContext(context.Context) ConnectorGcpProviderConfigurationPtrOutput
+}
+
+type connectorGcpProviderConfigurationPtrType ConnectorGcpProviderConfigurationArgs
+
+func ConnectorGcpProviderConfigurationPtr(v *ConnectorGcpProviderConfigurationArgs) ConnectorGcpProviderConfigurationPtrInput {
+	return (*connectorGcpProviderConfigurationPtrType)(v)
+}
+
+func (*connectorGcpProviderConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorGcpProviderConfiguration)(nil)).Elem()
+}
+
+func (i *connectorGcpProviderConfigurationPtrType) ToConnectorGcpProviderConfigurationPtrOutput() ConnectorGcpProviderConfigurationPtrOutput {
+	return i.ToConnectorGcpProviderConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *connectorGcpProviderConfigurationPtrType) ToConnectorGcpProviderConfigurationPtrOutputWithContext(ctx context.Context) ConnectorGcpProviderConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorGcpProviderConfigurationPtrOutput)
+}
+
+type ConnectorGcpProviderConfigurationOutput struct{ *pulumi.OutputState }
+
+func (ConnectorGcpProviderConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorGcpProviderConfiguration)(nil)).Elem()
+}
+
+func (o ConnectorGcpProviderConfigurationOutput) ToConnectorGcpProviderConfigurationOutput() ConnectorGcpProviderConfigurationOutput {
+	return o
+}
+
+func (o ConnectorGcpProviderConfigurationOutput) ToConnectorGcpProviderConfigurationOutputWithContext(ctx context.Context) ConnectorGcpProviderConfigurationOutput {
+	return o
+}
+
+func (o ConnectorGcpProviderConfigurationOutput) ToConnectorGcpProviderConfigurationPtrOutput() ConnectorGcpProviderConfigurationPtrOutput {
+	return o.ToConnectorGcpProviderConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorGcpProviderConfigurationOutput) ToConnectorGcpProviderConfigurationPtrOutputWithContext(ctx context.Context) ConnectorGcpProviderConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorGcpProviderConfiguration) *ConnectorGcpProviderConfiguration {
+		return &v
+	}).(ConnectorGcpProviderConfigurationPtrOutput)
+}
+
+// Whether to automatically install the VM scanner. Defaults to true.
+func (o ConnectorGcpProviderConfigurationOutput) AutoInstallVmScanner() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ConnectorGcpProviderConfiguration) *bool { return v.AutoInstallVmScanner }).(pulumi.BoolPtrOutput)
+}
+
+// The ARN of the AWS Config connector used for GCP resource discovery.
+func (o ConnectorGcpProviderConfigurationOutput) AwsConfigConnectorArn() pulumi.StringOutput {
+	return o.ApplyT(func(v ConnectorGcpProviderConfiguration) string { return v.AwsConfigConnectorArn }).(pulumi.StringOutput)
+}
+
+// List of GCP regions to scan (e.g. us-central1).
+func (o ConnectorGcpProviderConfigurationOutput) GcpRegions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ConnectorGcpProviderConfiguration) []string { return v.GcpRegions }).(pulumi.StringArrayOutput)
+}
+
+func (o ConnectorGcpProviderConfigurationOutput) ScopeConfiguration() ConnectorGcpScopeConfigurationMapOutput {
+	return o.ApplyT(func(v ConnectorGcpProviderConfiguration) ConnectorGcpScopeConfigurationMap {
+		return v.ScopeConfiguration
+	}).(ConnectorGcpScopeConfigurationMapOutput)
+}
+
+type ConnectorGcpProviderConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorGcpProviderConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorGcpProviderConfiguration)(nil)).Elem()
+}
+
+func (o ConnectorGcpProviderConfigurationPtrOutput) ToConnectorGcpProviderConfigurationPtrOutput() ConnectorGcpProviderConfigurationPtrOutput {
+	return o
+}
+
+func (o ConnectorGcpProviderConfigurationPtrOutput) ToConnectorGcpProviderConfigurationPtrOutputWithContext(ctx context.Context) ConnectorGcpProviderConfigurationPtrOutput {
+	return o
+}
+
+func (o ConnectorGcpProviderConfigurationPtrOutput) Elem() ConnectorGcpProviderConfigurationOutput {
+	return o.ApplyT(func(v *ConnectorGcpProviderConfiguration) ConnectorGcpProviderConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorGcpProviderConfiguration
+		return ret
+	}).(ConnectorGcpProviderConfigurationOutput)
+}
+
+// Whether to automatically install the VM scanner. Defaults to true.
+func (o ConnectorGcpProviderConfigurationPtrOutput) AutoInstallVmScanner() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *ConnectorGcpProviderConfiguration) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.AutoInstallVmScanner
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The ARN of the AWS Config connector used for GCP resource discovery.
+func (o ConnectorGcpProviderConfigurationPtrOutput) AwsConfigConnectorArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ConnectorGcpProviderConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AwsConfigConnectorArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// List of GCP regions to scan (e.g. us-central1).
+func (o ConnectorGcpProviderConfigurationPtrOutput) GcpRegions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ConnectorGcpProviderConfiguration) []string {
+		if v == nil {
+			return nil
+		}
+		return v.GcpRegions
+	}).(pulumi.StringArrayOutput)
+}
+
+func (o ConnectorGcpProviderConfigurationPtrOutput) ScopeConfiguration() ConnectorGcpScopeConfigurationMapPtrOutput {
+	return o.ApplyT(func(v *ConnectorGcpProviderConfiguration) *ConnectorGcpScopeConfigurationMap {
+		if v == nil {
+			return nil
+		}
+		return &v.ScopeConfiguration
+	}).(ConnectorGcpScopeConfigurationMapPtrOutput)
+}
+
+// Defines which GCP resource types to scan and at what scope level. GCP supports multiple capabilities per connector.
+type ConnectorGcpScopeConfigurationMap struct {
+	ContainerImageScanning *ConnectorScopeConfiguration `pulumi:"containerImageScanning"`
+	ServerlessScanning     *ConnectorScopeConfiguration `pulumi:"serverlessScanning"`
+	VmScanning             *ConnectorScopeConfiguration `pulumi:"vmScanning"`
+}
+
+// ConnectorGcpScopeConfigurationMapInput is an input type that accepts ConnectorGcpScopeConfigurationMap and ConnectorGcpScopeConfigurationMapOutput values.
+// You can construct a concrete instance of `ConnectorGcpScopeConfigurationMapInput` via:
+//
+//	ConnectorGcpScopeConfigurationMap{ "key": ConnectorGcpScopeConfigurationArgs{...} }
+type ConnectorGcpScopeConfigurationMapInput interface {
+	pulumi.Input
+
+	ToConnectorGcpScopeConfigurationMapOutput() ConnectorGcpScopeConfigurationMapOutput
+	ToConnectorGcpScopeConfigurationMapOutputWithContext(context.Context) ConnectorGcpScopeConfigurationMapOutput
+}
+
+// Defines which GCP resource types to scan and at what scope level. GCP supports multiple capabilities per connector.
+type ConnectorGcpScopeConfigurationMapArgs struct {
+	ContainerImageScanning ConnectorScopeConfigurationPtrInput `pulumi:"containerImageScanning"`
+	ServerlessScanning     ConnectorScopeConfigurationPtrInput `pulumi:"serverlessScanning"`
+	VmScanning             ConnectorScopeConfigurationPtrInput `pulumi:"vmScanning"`
+}
+
+func (ConnectorGcpScopeConfigurationMapArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorGcpScopeConfigurationMap)(nil)).Elem()
+}
+
+func (i ConnectorGcpScopeConfigurationMapArgs) ToConnectorGcpScopeConfigurationMapOutput() ConnectorGcpScopeConfigurationMapOutput {
+	return i.ToConnectorGcpScopeConfigurationMapOutputWithContext(context.Background())
+}
+
+func (i ConnectorGcpScopeConfigurationMapArgs) ToConnectorGcpScopeConfigurationMapOutputWithContext(ctx context.Context) ConnectorGcpScopeConfigurationMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorGcpScopeConfigurationMapOutput)
+}
+
+func (i ConnectorGcpScopeConfigurationMapArgs) ToConnectorGcpScopeConfigurationMapPtrOutput() ConnectorGcpScopeConfigurationMapPtrOutput {
+	return i.ToConnectorGcpScopeConfigurationMapPtrOutputWithContext(context.Background())
+}
+
+func (i ConnectorGcpScopeConfigurationMapArgs) ToConnectorGcpScopeConfigurationMapPtrOutputWithContext(ctx context.Context) ConnectorGcpScopeConfigurationMapPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorGcpScopeConfigurationMapOutput).ToConnectorGcpScopeConfigurationMapPtrOutputWithContext(ctx)
+}
+
+// ConnectorGcpScopeConfigurationMapPtrInput is an input type that accepts ConnectorGcpScopeConfigurationMapArgs, ConnectorGcpScopeConfigurationMapPtr and ConnectorGcpScopeConfigurationMapPtrOutput values.
+// You can construct a concrete instance of `ConnectorGcpScopeConfigurationMapPtrInput` via:
+//
+//	        ConnectorGcpScopeConfigurationMapArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConnectorGcpScopeConfigurationMapPtrInput interface {
+	pulumi.Input
+
+	ToConnectorGcpScopeConfigurationMapPtrOutput() ConnectorGcpScopeConfigurationMapPtrOutput
+	ToConnectorGcpScopeConfigurationMapPtrOutputWithContext(context.Context) ConnectorGcpScopeConfigurationMapPtrOutput
+}
+
+type connectorGcpScopeConfigurationMapPtrType ConnectorGcpScopeConfigurationMapArgs
+
+func ConnectorGcpScopeConfigurationMapPtr(v *ConnectorGcpScopeConfigurationMapArgs) ConnectorGcpScopeConfigurationMapPtrInput {
+	return (*connectorGcpScopeConfigurationMapPtrType)(v)
+}
+
+func (*connectorGcpScopeConfigurationMapPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorGcpScopeConfigurationMap)(nil)).Elem()
+}
+
+func (i *connectorGcpScopeConfigurationMapPtrType) ToConnectorGcpScopeConfigurationMapPtrOutput() ConnectorGcpScopeConfigurationMapPtrOutput {
+	return i.ToConnectorGcpScopeConfigurationMapPtrOutputWithContext(context.Background())
+}
+
+func (i *connectorGcpScopeConfigurationMapPtrType) ToConnectorGcpScopeConfigurationMapPtrOutputWithContext(ctx context.Context) ConnectorGcpScopeConfigurationMapPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConnectorGcpScopeConfigurationMapPtrOutput)
+}
+
+// Defines which GCP resource types to scan and at what scope level. GCP supports multiple capabilities per connector.
+type ConnectorGcpScopeConfigurationMapOutput struct{ *pulumi.OutputState }
+
+func (ConnectorGcpScopeConfigurationMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConnectorGcpScopeConfigurationMap)(nil)).Elem()
+}
+
+func (o ConnectorGcpScopeConfigurationMapOutput) ToConnectorGcpScopeConfigurationMapOutput() ConnectorGcpScopeConfigurationMapOutput {
+	return o
+}
+
+func (o ConnectorGcpScopeConfigurationMapOutput) ToConnectorGcpScopeConfigurationMapOutputWithContext(ctx context.Context) ConnectorGcpScopeConfigurationMapOutput {
+	return o
+}
+
+func (o ConnectorGcpScopeConfigurationMapOutput) ToConnectorGcpScopeConfigurationMapPtrOutput() ConnectorGcpScopeConfigurationMapPtrOutput {
+	return o.ToConnectorGcpScopeConfigurationMapPtrOutputWithContext(context.Background())
+}
+
+func (o ConnectorGcpScopeConfigurationMapOutput) ToConnectorGcpScopeConfigurationMapPtrOutputWithContext(ctx context.Context) ConnectorGcpScopeConfigurationMapPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConnectorGcpScopeConfigurationMap) *ConnectorGcpScopeConfigurationMap {
+		return &v
+	}).(ConnectorGcpScopeConfigurationMapPtrOutput)
+}
+
+func (o ConnectorGcpScopeConfigurationMapOutput) ContainerImageScanning() ConnectorScopeConfigurationPtrOutput {
+	return o.ApplyT(func(v ConnectorGcpScopeConfigurationMap) *ConnectorScopeConfiguration {
+		return v.ContainerImageScanning
+	}).(ConnectorScopeConfigurationPtrOutput)
+}
+
+func (o ConnectorGcpScopeConfigurationMapOutput) ServerlessScanning() ConnectorScopeConfigurationPtrOutput {
+	return o.ApplyT(func(v ConnectorGcpScopeConfigurationMap) *ConnectorScopeConfiguration { return v.ServerlessScanning }).(ConnectorScopeConfigurationPtrOutput)
+}
+
+func (o ConnectorGcpScopeConfigurationMapOutput) VmScanning() ConnectorScopeConfigurationPtrOutput {
+	return o.ApplyT(func(v ConnectorGcpScopeConfigurationMap) *ConnectorScopeConfiguration { return v.VmScanning }).(ConnectorScopeConfigurationPtrOutput)
+}
+
+type ConnectorGcpScopeConfigurationMapPtrOutput struct{ *pulumi.OutputState }
+
+func (ConnectorGcpScopeConfigurationMapPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConnectorGcpScopeConfigurationMap)(nil)).Elem()
+}
+
+func (o ConnectorGcpScopeConfigurationMapPtrOutput) ToConnectorGcpScopeConfigurationMapPtrOutput() ConnectorGcpScopeConfigurationMapPtrOutput {
+	return o
+}
+
+func (o ConnectorGcpScopeConfigurationMapPtrOutput) ToConnectorGcpScopeConfigurationMapPtrOutputWithContext(ctx context.Context) ConnectorGcpScopeConfigurationMapPtrOutput {
+	return o
+}
+
+func (o ConnectorGcpScopeConfigurationMapPtrOutput) Elem() ConnectorGcpScopeConfigurationMapOutput {
+	return o.ApplyT(func(v *ConnectorGcpScopeConfigurationMap) ConnectorGcpScopeConfigurationMap {
+		if v != nil {
+			return *v
+		}
+		var ret ConnectorGcpScopeConfigurationMap
+		return ret
+	}).(ConnectorGcpScopeConfigurationMapOutput)
+}
+
+func (o ConnectorGcpScopeConfigurationMapPtrOutput) ContainerImageScanning() ConnectorScopeConfigurationPtrOutput {
+	return o.ApplyT(func(v *ConnectorGcpScopeConfigurationMap) *ConnectorScopeConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.ContainerImageScanning
+	}).(ConnectorScopeConfigurationPtrOutput)
+}
+
+func (o ConnectorGcpScopeConfigurationMapPtrOutput) ServerlessScanning() ConnectorScopeConfigurationPtrOutput {
+	return o.ApplyT(func(v *ConnectorGcpScopeConfigurationMap) *ConnectorScopeConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.ServerlessScanning
+	}).(ConnectorScopeConfigurationPtrOutput)
+}
+
+func (o ConnectorGcpScopeConfigurationMapPtrOutput) VmScanning() ConnectorScopeConfigurationPtrOutput {
+	return o.ApplyT(func(v *ConnectorGcpScopeConfigurationMap) *ConnectorScopeConfiguration {
 		if v == nil {
 			return nil
 		}
@@ -2649,8 +4004,10 @@ func (o ConnectorHealthPtrOutput) Message() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Provider-specific configuration. Exactly one of Azure or Gcp must be set, matching the top-level Provider field.
 type ConnectorProviderConfiguration struct {
-	Azure ConnectorAzureProviderConfiguration `pulumi:"azure"`
+	Azure *ConnectorAzureProviderConfiguration `pulumi:"azure"`
+	Gcp   *ConnectorGcpProviderConfiguration   `pulumi:"gcp"`
 }
 
 // ConnectorProviderConfigurationInput is an input type that accepts ConnectorProviderConfigurationArgs and ConnectorProviderConfigurationOutput values.
@@ -2664,8 +4021,10 @@ type ConnectorProviderConfigurationInput interface {
 	ToConnectorProviderConfigurationOutputWithContext(context.Context) ConnectorProviderConfigurationOutput
 }
 
+// Provider-specific configuration. Exactly one of Azure or Gcp must be set, matching the top-level Provider field.
 type ConnectorProviderConfigurationArgs struct {
-	Azure ConnectorAzureProviderConfigurationInput `pulumi:"azure"`
+	Azure ConnectorAzureProviderConfigurationPtrInput `pulumi:"azure"`
+	Gcp   ConnectorGcpProviderConfigurationPtrInput   `pulumi:"gcp"`
 }
 
 func (ConnectorProviderConfigurationArgs) ElementType() reflect.Type {
@@ -2680,6 +4039,7 @@ func (i ConnectorProviderConfigurationArgs) ToConnectorProviderConfigurationOutp
 	return pulumi.ToOutputWithContext(ctx, i).(ConnectorProviderConfigurationOutput)
 }
 
+// Provider-specific configuration. Exactly one of Azure or Gcp must be set, matching the top-level Provider field.
 type ConnectorProviderConfigurationOutput struct{ *pulumi.OutputState }
 
 func (ConnectorProviderConfigurationOutput) ElementType() reflect.Type {
@@ -2694,8 +4054,12 @@ func (o ConnectorProviderConfigurationOutput) ToConnectorProviderConfigurationOu
 	return o
 }
 
-func (o ConnectorProviderConfigurationOutput) Azure() ConnectorAzureProviderConfigurationOutput {
-	return o.ApplyT(func(v ConnectorProviderConfiguration) ConnectorAzureProviderConfiguration { return v.Azure }).(ConnectorAzureProviderConfigurationOutput)
+func (o ConnectorProviderConfigurationOutput) Azure() ConnectorAzureProviderConfigurationPtrOutput {
+	return o.ApplyT(func(v ConnectorProviderConfiguration) *ConnectorAzureProviderConfiguration { return v.Azure }).(ConnectorAzureProviderConfigurationPtrOutput)
+}
+
+func (o ConnectorProviderConfigurationOutput) Gcp() ConnectorGcpProviderConfigurationPtrOutput {
+	return o.ApplyT(func(v ConnectorProviderConfiguration) *ConnectorGcpProviderConfiguration { return v.Gcp }).(ConnectorGcpProviderConfigurationPtrOutput)
 }
 
 type ConnectorProviderConfigurationPtrOutput struct{ *pulumi.OutputState }
@@ -2727,14 +4091,23 @@ func (o ConnectorProviderConfigurationPtrOutput) Azure() ConnectorAzureProviderC
 		if v == nil {
 			return nil
 		}
-		return &v.Azure
+		return v.Azure
 	}).(ConnectorAzureProviderConfigurationPtrOutput)
 }
 
-// Defines the scope of Azure resources to monitor for a specific resource type.
+func (o ConnectorProviderConfigurationPtrOutput) Gcp() ConnectorGcpProviderConfigurationPtrOutput {
+	return o.ApplyT(func(v *ConnectorProviderConfiguration) *ConnectorGcpProviderConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.Gcp
+	}).(ConnectorGcpProviderConfigurationPtrOutput)
+}
+
+// Defines the scope of cloud resources to monitor for a specific resource type.
 type ConnectorScopeConfiguration struct {
 	ScopeType ConnectorScopeType `pulumi:"scopeType"`
-	// List of subscription IDs. Empty for TENANT scope.
+	// List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
 	ScopeValues []string             `pulumi:"scopeValues"`
 	State       *ConnectorScopeState `pulumi:"state"`
 	// Reason for the current scope state.
@@ -2752,10 +4125,10 @@ type ConnectorScopeConfigurationInput interface {
 	ToConnectorScopeConfigurationOutputWithContext(context.Context) ConnectorScopeConfigurationOutput
 }
 
-// Defines the scope of Azure resources to monitor for a specific resource type.
+// Defines the scope of cloud resources to monitor for a specific resource type.
 type ConnectorScopeConfigurationArgs struct {
 	ScopeType ConnectorScopeTypeInput `pulumi:"scopeType"`
-	// List of subscription IDs. Empty for TENANT scope.
+	// List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
 	ScopeValues pulumi.StringArrayInput     `pulumi:"scopeValues"`
 	State       ConnectorScopeStatePtrInput `pulumi:"state"`
 	// Reason for the current scope state.
@@ -2815,7 +4188,7 @@ func (i *connectorScopeConfigurationPtrType) ToConnectorScopeConfigurationPtrOut
 	return pulumi.ToOutputWithContext(ctx, i).(ConnectorScopeConfigurationPtrOutput)
 }
 
-// Defines the scope of Azure resources to monitor for a specific resource type.
+// Defines the scope of cloud resources to monitor for a specific resource type.
 type ConnectorScopeConfigurationOutput struct{ *pulumi.OutputState }
 
 func (ConnectorScopeConfigurationOutput) ElementType() reflect.Type {
@@ -2844,7 +4217,7 @@ func (o ConnectorScopeConfigurationOutput) ScopeType() ConnectorScopeTypeOutput 
 	return o.ApplyT(func(v ConnectorScopeConfiguration) ConnectorScopeType { return v.ScopeType }).(ConnectorScopeTypeOutput)
 }
 
-// List of subscription IDs. Empty for TENANT scope.
+// List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
 func (o ConnectorScopeConfigurationOutput) ScopeValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ConnectorScopeConfiguration) []string { return v.ScopeValues }).(pulumi.StringArrayOutput)
 }
@@ -2891,7 +4264,7 @@ func (o ConnectorScopeConfigurationPtrOutput) ScopeType() ConnectorScopeTypePtrO
 	}).(ConnectorScopeTypePtrOutput)
 }
 
-// List of subscription IDs. Empty for TENANT scope.
+// List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
 func (o ConnectorScopeConfigurationPtrOutput) ScopeValues() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ConnectorScopeConfiguration) []string {
 		if v == nil {
@@ -4161,14 +5534,17 @@ func (o FilterNumberFilterArrayOutput) Index(i pulumi.IntInput) FilterNumberFilt
 }
 
 type FilterPackageFilter struct {
-	Architecture         *FilterStringFilter `pulumi:"architecture"`
-	Epoch                *FilterNumberFilter `pulumi:"epoch"`
-	FilePath             *FilterStringFilter `pulumi:"filePath"`
-	Name                 *FilterStringFilter `pulumi:"name"`
-	Release              *FilterStringFilter `pulumi:"release"`
-	SourceLambdaLayerArn *FilterStringFilter `pulumi:"sourceLambdaLayerArn"`
-	SourceLayerHash      *FilterStringFilter `pulumi:"sourceLayerHash"`
-	Version              *FilterStringFilter `pulumi:"version"`
+	Architecture              *FilterStringFilter                    `pulumi:"architecture"`
+	Epoch                     *FilterNumberFilter                    `pulumi:"epoch"`
+	FilePath                  *FilterStringFilter                    `pulumi:"filePath"`
+	Name                      *FilterStringFilter                    `pulumi:"name"`
+	PurlQualifier             *FilterPurlQualifierFilter             `pulumi:"purlQualifier"`
+	Release                   *FilterStringFilter                    `pulumi:"release"`
+	RuntimeReachability       *FilterRuntimeReachabilityFilter       `pulumi:"runtimeReachability"`
+	RuntimeReachabilityReason *FilterRuntimeReachabilityReasonFilter `pulumi:"runtimeReachabilityReason"`
+	SourceLambdaLayerArn      *FilterStringFilter                    `pulumi:"sourceLambdaLayerArn"`
+	SourceLayerHash           *FilterStringFilter                    `pulumi:"sourceLayerHash"`
+	Version                   *FilterStringFilter                    `pulumi:"version"`
 }
 
 // FilterPackageFilterInput is an input type that accepts FilterPackageFilterArgs and FilterPackageFilterOutput values.
@@ -4183,14 +5559,17 @@ type FilterPackageFilterInput interface {
 }
 
 type FilterPackageFilterArgs struct {
-	Architecture         FilterStringFilterPtrInput `pulumi:"architecture"`
-	Epoch                FilterNumberFilterPtrInput `pulumi:"epoch"`
-	FilePath             FilterStringFilterPtrInput `pulumi:"filePath"`
-	Name                 FilterStringFilterPtrInput `pulumi:"name"`
-	Release              FilterStringFilterPtrInput `pulumi:"release"`
-	SourceLambdaLayerArn FilterStringFilterPtrInput `pulumi:"sourceLambdaLayerArn"`
-	SourceLayerHash      FilterStringFilterPtrInput `pulumi:"sourceLayerHash"`
-	Version              FilterStringFilterPtrInput `pulumi:"version"`
+	Architecture              FilterStringFilterPtrInput                    `pulumi:"architecture"`
+	Epoch                     FilterNumberFilterPtrInput                    `pulumi:"epoch"`
+	FilePath                  FilterStringFilterPtrInput                    `pulumi:"filePath"`
+	Name                      FilterStringFilterPtrInput                    `pulumi:"name"`
+	PurlQualifier             FilterPurlQualifierFilterPtrInput             `pulumi:"purlQualifier"`
+	Release                   FilterStringFilterPtrInput                    `pulumi:"release"`
+	RuntimeReachability       FilterRuntimeReachabilityFilterPtrInput       `pulumi:"runtimeReachability"`
+	RuntimeReachabilityReason FilterRuntimeReachabilityReasonFilterPtrInput `pulumi:"runtimeReachabilityReason"`
+	SourceLambdaLayerArn      FilterStringFilterPtrInput                    `pulumi:"sourceLambdaLayerArn"`
+	SourceLayerHash           FilterStringFilterPtrInput                    `pulumi:"sourceLayerHash"`
+	Version                   FilterStringFilterPtrInput                    `pulumi:"version"`
 }
 
 func (FilterPackageFilterArgs) ElementType() reflect.Type {
@@ -4260,8 +5639,20 @@ func (o FilterPackageFilterOutput) Name() FilterStringFilterPtrOutput {
 	return o.ApplyT(func(v FilterPackageFilter) *FilterStringFilter { return v.Name }).(FilterStringFilterPtrOutput)
 }
 
+func (o FilterPackageFilterOutput) PurlQualifier() FilterPurlQualifierFilterPtrOutput {
+	return o.ApplyT(func(v FilterPackageFilter) *FilterPurlQualifierFilter { return v.PurlQualifier }).(FilterPurlQualifierFilterPtrOutput)
+}
+
 func (o FilterPackageFilterOutput) Release() FilterStringFilterPtrOutput {
 	return o.ApplyT(func(v FilterPackageFilter) *FilterStringFilter { return v.Release }).(FilterStringFilterPtrOutput)
+}
+
+func (o FilterPackageFilterOutput) RuntimeReachability() FilterRuntimeReachabilityFilterPtrOutput {
+	return o.ApplyT(func(v FilterPackageFilter) *FilterRuntimeReachabilityFilter { return v.RuntimeReachability }).(FilterRuntimeReachabilityFilterPtrOutput)
+}
+
+func (o FilterPackageFilterOutput) RuntimeReachabilityReason() FilterRuntimeReachabilityReasonFilterPtrOutput {
+	return o.ApplyT(func(v FilterPackageFilter) *FilterRuntimeReachabilityReasonFilter { return v.RuntimeReachabilityReason }).(FilterRuntimeReachabilityReasonFilterPtrOutput)
 }
 
 func (o FilterPackageFilterOutput) SourceLambdaLayerArn() FilterStringFilterPtrOutput {
@@ -4394,6 +5785,465 @@ func (o FilterPortRangeFilterArrayOutput) Index(i pulumi.IntInput) FilterPortRan
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) FilterPortRangeFilter {
 		return vs[0].([]FilterPortRangeFilter)[vs[1].(int)]
 	}).(FilterPortRangeFilterOutput)
+}
+
+type FilterPurlQualifierFilter struct {
+	Comparison FilterMapComparison    `pulumi:"comparison"`
+	Key        FilterPurlQualifierKey `pulumi:"key"`
+	Value      *string                `pulumi:"value"`
+}
+
+// FilterPurlQualifierFilterInput is an input type that accepts FilterPurlQualifierFilterArgs and FilterPurlQualifierFilterOutput values.
+// You can construct a concrete instance of `FilterPurlQualifierFilterInput` via:
+//
+//	FilterPurlQualifierFilterArgs{...}
+type FilterPurlQualifierFilterInput interface {
+	pulumi.Input
+
+	ToFilterPurlQualifierFilterOutput() FilterPurlQualifierFilterOutput
+	ToFilterPurlQualifierFilterOutputWithContext(context.Context) FilterPurlQualifierFilterOutput
+}
+
+type FilterPurlQualifierFilterArgs struct {
+	Comparison FilterMapComparisonInput    `pulumi:"comparison"`
+	Key        FilterPurlQualifierKeyInput `pulumi:"key"`
+	Value      pulumi.StringPtrInput       `pulumi:"value"`
+}
+
+func (FilterPurlQualifierFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterPurlQualifierFilter)(nil)).Elem()
+}
+
+func (i FilterPurlQualifierFilterArgs) ToFilterPurlQualifierFilterOutput() FilterPurlQualifierFilterOutput {
+	return i.ToFilterPurlQualifierFilterOutputWithContext(context.Background())
+}
+
+func (i FilterPurlQualifierFilterArgs) ToFilterPurlQualifierFilterOutputWithContext(ctx context.Context) FilterPurlQualifierFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FilterPurlQualifierFilterOutput)
+}
+
+func (i FilterPurlQualifierFilterArgs) ToFilterPurlQualifierFilterPtrOutput() FilterPurlQualifierFilterPtrOutput {
+	return i.ToFilterPurlQualifierFilterPtrOutputWithContext(context.Background())
+}
+
+func (i FilterPurlQualifierFilterArgs) ToFilterPurlQualifierFilterPtrOutputWithContext(ctx context.Context) FilterPurlQualifierFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FilterPurlQualifierFilterOutput).ToFilterPurlQualifierFilterPtrOutputWithContext(ctx)
+}
+
+// FilterPurlQualifierFilterPtrInput is an input type that accepts FilterPurlQualifierFilterArgs, FilterPurlQualifierFilterPtr and FilterPurlQualifierFilterPtrOutput values.
+// You can construct a concrete instance of `FilterPurlQualifierFilterPtrInput` via:
+//
+//	        FilterPurlQualifierFilterArgs{...}
+//
+//	or:
+//
+//	        nil
+type FilterPurlQualifierFilterPtrInput interface {
+	pulumi.Input
+
+	ToFilterPurlQualifierFilterPtrOutput() FilterPurlQualifierFilterPtrOutput
+	ToFilterPurlQualifierFilterPtrOutputWithContext(context.Context) FilterPurlQualifierFilterPtrOutput
+}
+
+type filterPurlQualifierFilterPtrType FilterPurlQualifierFilterArgs
+
+func FilterPurlQualifierFilterPtr(v *FilterPurlQualifierFilterArgs) FilterPurlQualifierFilterPtrInput {
+	return (*filterPurlQualifierFilterPtrType)(v)
+}
+
+func (*filterPurlQualifierFilterPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FilterPurlQualifierFilter)(nil)).Elem()
+}
+
+func (i *filterPurlQualifierFilterPtrType) ToFilterPurlQualifierFilterPtrOutput() FilterPurlQualifierFilterPtrOutput {
+	return i.ToFilterPurlQualifierFilterPtrOutputWithContext(context.Background())
+}
+
+func (i *filterPurlQualifierFilterPtrType) ToFilterPurlQualifierFilterPtrOutputWithContext(ctx context.Context) FilterPurlQualifierFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FilterPurlQualifierFilterPtrOutput)
+}
+
+type FilterPurlQualifierFilterOutput struct{ *pulumi.OutputState }
+
+func (FilterPurlQualifierFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterPurlQualifierFilter)(nil)).Elem()
+}
+
+func (o FilterPurlQualifierFilterOutput) ToFilterPurlQualifierFilterOutput() FilterPurlQualifierFilterOutput {
+	return o
+}
+
+func (o FilterPurlQualifierFilterOutput) ToFilterPurlQualifierFilterOutputWithContext(ctx context.Context) FilterPurlQualifierFilterOutput {
+	return o
+}
+
+func (o FilterPurlQualifierFilterOutput) ToFilterPurlQualifierFilterPtrOutput() FilterPurlQualifierFilterPtrOutput {
+	return o.ToFilterPurlQualifierFilterPtrOutputWithContext(context.Background())
+}
+
+func (o FilterPurlQualifierFilterOutput) ToFilterPurlQualifierFilterPtrOutputWithContext(ctx context.Context) FilterPurlQualifierFilterPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FilterPurlQualifierFilter) *FilterPurlQualifierFilter {
+		return &v
+	}).(FilterPurlQualifierFilterPtrOutput)
+}
+
+func (o FilterPurlQualifierFilterOutput) Comparison() FilterMapComparisonOutput {
+	return o.ApplyT(func(v FilterPurlQualifierFilter) FilterMapComparison { return v.Comparison }).(FilterMapComparisonOutput)
+}
+
+func (o FilterPurlQualifierFilterOutput) Key() FilterPurlQualifierKeyOutput {
+	return o.ApplyT(func(v FilterPurlQualifierFilter) FilterPurlQualifierKey { return v.Key }).(FilterPurlQualifierKeyOutput)
+}
+
+func (o FilterPurlQualifierFilterOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FilterPurlQualifierFilter) *string { return v.Value }).(pulumi.StringPtrOutput)
+}
+
+type FilterPurlQualifierFilterPtrOutput struct{ *pulumi.OutputState }
+
+func (FilterPurlQualifierFilterPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FilterPurlQualifierFilter)(nil)).Elem()
+}
+
+func (o FilterPurlQualifierFilterPtrOutput) ToFilterPurlQualifierFilterPtrOutput() FilterPurlQualifierFilterPtrOutput {
+	return o
+}
+
+func (o FilterPurlQualifierFilterPtrOutput) ToFilterPurlQualifierFilterPtrOutputWithContext(ctx context.Context) FilterPurlQualifierFilterPtrOutput {
+	return o
+}
+
+func (o FilterPurlQualifierFilterPtrOutput) Elem() FilterPurlQualifierFilterOutput {
+	return o.ApplyT(func(v *FilterPurlQualifierFilter) FilterPurlQualifierFilter {
+		if v != nil {
+			return *v
+		}
+		var ret FilterPurlQualifierFilter
+		return ret
+	}).(FilterPurlQualifierFilterOutput)
+}
+
+func (o FilterPurlQualifierFilterPtrOutput) Comparison() FilterMapComparisonPtrOutput {
+	return o.ApplyT(func(v *FilterPurlQualifierFilter) *FilterMapComparison {
+		if v == nil {
+			return nil
+		}
+		return &v.Comparison
+	}).(FilterMapComparisonPtrOutput)
+}
+
+func (o FilterPurlQualifierFilterPtrOutput) Key() FilterPurlQualifierKeyPtrOutput {
+	return o.ApplyT(func(v *FilterPurlQualifierFilter) *FilterPurlQualifierKey {
+		if v == nil {
+			return nil
+		}
+		return &v.Key
+	}).(FilterPurlQualifierKeyPtrOutput)
+}
+
+func (o FilterPurlQualifierFilterPtrOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FilterPurlQualifierFilter) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type FilterRuntimeReachabilityFilter struct {
+	Comparison FilterRuntimeReachabilityComparison `pulumi:"comparison"`
+	Value      FilterRuntimeReachability           `pulumi:"value"`
+}
+
+// FilterRuntimeReachabilityFilterInput is an input type that accepts FilterRuntimeReachabilityFilterArgs and FilterRuntimeReachabilityFilterOutput values.
+// You can construct a concrete instance of `FilterRuntimeReachabilityFilterInput` via:
+//
+//	FilterRuntimeReachabilityFilterArgs{...}
+type FilterRuntimeReachabilityFilterInput interface {
+	pulumi.Input
+
+	ToFilterRuntimeReachabilityFilterOutput() FilterRuntimeReachabilityFilterOutput
+	ToFilterRuntimeReachabilityFilterOutputWithContext(context.Context) FilterRuntimeReachabilityFilterOutput
+}
+
+type FilterRuntimeReachabilityFilterArgs struct {
+	Comparison FilterRuntimeReachabilityComparisonInput `pulumi:"comparison"`
+	Value      FilterRuntimeReachabilityInput           `pulumi:"value"`
+}
+
+func (FilterRuntimeReachabilityFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterRuntimeReachabilityFilter)(nil)).Elem()
+}
+
+func (i FilterRuntimeReachabilityFilterArgs) ToFilterRuntimeReachabilityFilterOutput() FilterRuntimeReachabilityFilterOutput {
+	return i.ToFilterRuntimeReachabilityFilterOutputWithContext(context.Background())
+}
+
+func (i FilterRuntimeReachabilityFilterArgs) ToFilterRuntimeReachabilityFilterOutputWithContext(ctx context.Context) FilterRuntimeReachabilityFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FilterRuntimeReachabilityFilterOutput)
+}
+
+func (i FilterRuntimeReachabilityFilterArgs) ToFilterRuntimeReachabilityFilterPtrOutput() FilterRuntimeReachabilityFilterPtrOutput {
+	return i.ToFilterRuntimeReachabilityFilterPtrOutputWithContext(context.Background())
+}
+
+func (i FilterRuntimeReachabilityFilterArgs) ToFilterRuntimeReachabilityFilterPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FilterRuntimeReachabilityFilterOutput).ToFilterRuntimeReachabilityFilterPtrOutputWithContext(ctx)
+}
+
+// FilterRuntimeReachabilityFilterPtrInput is an input type that accepts FilterRuntimeReachabilityFilterArgs, FilterRuntimeReachabilityFilterPtr and FilterRuntimeReachabilityFilterPtrOutput values.
+// You can construct a concrete instance of `FilterRuntimeReachabilityFilterPtrInput` via:
+//
+//	        FilterRuntimeReachabilityFilterArgs{...}
+//
+//	or:
+//
+//	        nil
+type FilterRuntimeReachabilityFilterPtrInput interface {
+	pulumi.Input
+
+	ToFilterRuntimeReachabilityFilterPtrOutput() FilterRuntimeReachabilityFilterPtrOutput
+	ToFilterRuntimeReachabilityFilterPtrOutputWithContext(context.Context) FilterRuntimeReachabilityFilterPtrOutput
+}
+
+type filterRuntimeReachabilityFilterPtrType FilterRuntimeReachabilityFilterArgs
+
+func FilterRuntimeReachabilityFilterPtr(v *FilterRuntimeReachabilityFilterArgs) FilterRuntimeReachabilityFilterPtrInput {
+	return (*filterRuntimeReachabilityFilterPtrType)(v)
+}
+
+func (*filterRuntimeReachabilityFilterPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FilterRuntimeReachabilityFilter)(nil)).Elem()
+}
+
+func (i *filterRuntimeReachabilityFilterPtrType) ToFilterRuntimeReachabilityFilterPtrOutput() FilterRuntimeReachabilityFilterPtrOutput {
+	return i.ToFilterRuntimeReachabilityFilterPtrOutputWithContext(context.Background())
+}
+
+func (i *filterRuntimeReachabilityFilterPtrType) ToFilterRuntimeReachabilityFilterPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FilterRuntimeReachabilityFilterPtrOutput)
+}
+
+type FilterRuntimeReachabilityFilterOutput struct{ *pulumi.OutputState }
+
+func (FilterRuntimeReachabilityFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterRuntimeReachabilityFilter)(nil)).Elem()
+}
+
+func (o FilterRuntimeReachabilityFilterOutput) ToFilterRuntimeReachabilityFilterOutput() FilterRuntimeReachabilityFilterOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityFilterOutput) ToFilterRuntimeReachabilityFilterOutputWithContext(ctx context.Context) FilterRuntimeReachabilityFilterOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityFilterOutput) ToFilterRuntimeReachabilityFilterPtrOutput() FilterRuntimeReachabilityFilterPtrOutput {
+	return o.ToFilterRuntimeReachabilityFilterPtrOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityFilterOutput) ToFilterRuntimeReachabilityFilterPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityFilterPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FilterRuntimeReachabilityFilter) *FilterRuntimeReachabilityFilter {
+		return &v
+	}).(FilterRuntimeReachabilityFilterPtrOutput)
+}
+
+func (o FilterRuntimeReachabilityFilterOutput) Comparison() FilterRuntimeReachabilityComparisonOutput {
+	return o.ApplyT(func(v FilterRuntimeReachabilityFilter) FilterRuntimeReachabilityComparison { return v.Comparison }).(FilterRuntimeReachabilityComparisonOutput)
+}
+
+func (o FilterRuntimeReachabilityFilterOutput) Value() FilterRuntimeReachabilityOutput {
+	return o.ApplyT(func(v FilterRuntimeReachabilityFilter) FilterRuntimeReachability { return v.Value }).(FilterRuntimeReachabilityOutput)
+}
+
+type FilterRuntimeReachabilityFilterPtrOutput struct{ *pulumi.OutputState }
+
+func (FilterRuntimeReachabilityFilterPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FilterRuntimeReachabilityFilter)(nil)).Elem()
+}
+
+func (o FilterRuntimeReachabilityFilterPtrOutput) ToFilterRuntimeReachabilityFilterPtrOutput() FilterRuntimeReachabilityFilterPtrOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityFilterPtrOutput) ToFilterRuntimeReachabilityFilterPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityFilterPtrOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityFilterPtrOutput) Elem() FilterRuntimeReachabilityFilterOutput {
+	return o.ApplyT(func(v *FilterRuntimeReachabilityFilter) FilterRuntimeReachabilityFilter {
+		if v != nil {
+			return *v
+		}
+		var ret FilterRuntimeReachabilityFilter
+		return ret
+	}).(FilterRuntimeReachabilityFilterOutput)
+}
+
+func (o FilterRuntimeReachabilityFilterPtrOutput) Comparison() FilterRuntimeReachabilityComparisonPtrOutput {
+	return o.ApplyT(func(v *FilterRuntimeReachabilityFilter) *FilterRuntimeReachabilityComparison {
+		if v == nil {
+			return nil
+		}
+		return &v.Comparison
+	}).(FilterRuntimeReachabilityComparisonPtrOutput)
+}
+
+func (o FilterRuntimeReachabilityFilterPtrOutput) Value() FilterRuntimeReachabilityPtrOutput {
+	return o.ApplyT(func(v *FilterRuntimeReachabilityFilter) *FilterRuntimeReachability {
+		if v == nil {
+			return nil
+		}
+		return &v.Value
+	}).(FilterRuntimeReachabilityPtrOutput)
+}
+
+type FilterRuntimeReachabilityReasonFilter struct {
+	Comparison FilterRuntimeReachabilityComparison `pulumi:"comparison"`
+	Value      FilterRuntimeReachabilityReason     `pulumi:"value"`
+}
+
+// FilterRuntimeReachabilityReasonFilterInput is an input type that accepts FilterRuntimeReachabilityReasonFilterArgs and FilterRuntimeReachabilityReasonFilterOutput values.
+// You can construct a concrete instance of `FilterRuntimeReachabilityReasonFilterInput` via:
+//
+//	FilterRuntimeReachabilityReasonFilterArgs{...}
+type FilterRuntimeReachabilityReasonFilterInput interface {
+	pulumi.Input
+
+	ToFilterRuntimeReachabilityReasonFilterOutput() FilterRuntimeReachabilityReasonFilterOutput
+	ToFilterRuntimeReachabilityReasonFilterOutputWithContext(context.Context) FilterRuntimeReachabilityReasonFilterOutput
+}
+
+type FilterRuntimeReachabilityReasonFilterArgs struct {
+	Comparison FilterRuntimeReachabilityComparisonInput `pulumi:"comparison"`
+	Value      FilterRuntimeReachabilityReasonInput     `pulumi:"value"`
+}
+
+func (FilterRuntimeReachabilityReasonFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterRuntimeReachabilityReasonFilter)(nil)).Elem()
+}
+
+func (i FilterRuntimeReachabilityReasonFilterArgs) ToFilterRuntimeReachabilityReasonFilterOutput() FilterRuntimeReachabilityReasonFilterOutput {
+	return i.ToFilterRuntimeReachabilityReasonFilterOutputWithContext(context.Background())
+}
+
+func (i FilterRuntimeReachabilityReasonFilterArgs) ToFilterRuntimeReachabilityReasonFilterOutputWithContext(ctx context.Context) FilterRuntimeReachabilityReasonFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FilterRuntimeReachabilityReasonFilterOutput)
+}
+
+func (i FilterRuntimeReachabilityReasonFilterArgs) ToFilterRuntimeReachabilityReasonFilterPtrOutput() FilterRuntimeReachabilityReasonFilterPtrOutput {
+	return i.ToFilterRuntimeReachabilityReasonFilterPtrOutputWithContext(context.Background())
+}
+
+func (i FilterRuntimeReachabilityReasonFilterArgs) ToFilterRuntimeReachabilityReasonFilterPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityReasonFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FilterRuntimeReachabilityReasonFilterOutput).ToFilterRuntimeReachabilityReasonFilterPtrOutputWithContext(ctx)
+}
+
+// FilterRuntimeReachabilityReasonFilterPtrInput is an input type that accepts FilterRuntimeReachabilityReasonFilterArgs, FilterRuntimeReachabilityReasonFilterPtr and FilterRuntimeReachabilityReasonFilterPtrOutput values.
+// You can construct a concrete instance of `FilterRuntimeReachabilityReasonFilterPtrInput` via:
+//
+//	        FilterRuntimeReachabilityReasonFilterArgs{...}
+//
+//	or:
+//
+//	        nil
+type FilterRuntimeReachabilityReasonFilterPtrInput interface {
+	pulumi.Input
+
+	ToFilterRuntimeReachabilityReasonFilterPtrOutput() FilterRuntimeReachabilityReasonFilterPtrOutput
+	ToFilterRuntimeReachabilityReasonFilterPtrOutputWithContext(context.Context) FilterRuntimeReachabilityReasonFilterPtrOutput
+}
+
+type filterRuntimeReachabilityReasonFilterPtrType FilterRuntimeReachabilityReasonFilterArgs
+
+func FilterRuntimeReachabilityReasonFilterPtr(v *FilterRuntimeReachabilityReasonFilterArgs) FilterRuntimeReachabilityReasonFilterPtrInput {
+	return (*filterRuntimeReachabilityReasonFilterPtrType)(v)
+}
+
+func (*filterRuntimeReachabilityReasonFilterPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FilterRuntimeReachabilityReasonFilter)(nil)).Elem()
+}
+
+func (i *filterRuntimeReachabilityReasonFilterPtrType) ToFilterRuntimeReachabilityReasonFilterPtrOutput() FilterRuntimeReachabilityReasonFilterPtrOutput {
+	return i.ToFilterRuntimeReachabilityReasonFilterPtrOutputWithContext(context.Background())
+}
+
+func (i *filterRuntimeReachabilityReasonFilterPtrType) ToFilterRuntimeReachabilityReasonFilterPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityReasonFilterPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FilterRuntimeReachabilityReasonFilterPtrOutput)
+}
+
+type FilterRuntimeReachabilityReasonFilterOutput struct{ *pulumi.OutputState }
+
+func (FilterRuntimeReachabilityReasonFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterRuntimeReachabilityReasonFilter)(nil)).Elem()
+}
+
+func (o FilterRuntimeReachabilityReasonFilterOutput) ToFilterRuntimeReachabilityReasonFilterOutput() FilterRuntimeReachabilityReasonFilterOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityReasonFilterOutput) ToFilterRuntimeReachabilityReasonFilterOutputWithContext(ctx context.Context) FilterRuntimeReachabilityReasonFilterOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityReasonFilterOutput) ToFilterRuntimeReachabilityReasonFilterPtrOutput() FilterRuntimeReachabilityReasonFilterPtrOutput {
+	return o.ToFilterRuntimeReachabilityReasonFilterPtrOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityReasonFilterOutput) ToFilterRuntimeReachabilityReasonFilterPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityReasonFilterPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FilterRuntimeReachabilityReasonFilter) *FilterRuntimeReachabilityReasonFilter {
+		return &v
+	}).(FilterRuntimeReachabilityReasonFilterPtrOutput)
+}
+
+func (o FilterRuntimeReachabilityReasonFilterOutput) Comparison() FilterRuntimeReachabilityComparisonOutput {
+	return o.ApplyT(func(v FilterRuntimeReachabilityReasonFilter) FilterRuntimeReachabilityComparison { return v.Comparison }).(FilterRuntimeReachabilityComparisonOutput)
+}
+
+func (o FilterRuntimeReachabilityReasonFilterOutput) Value() FilterRuntimeReachabilityReasonOutput {
+	return o.ApplyT(func(v FilterRuntimeReachabilityReasonFilter) FilterRuntimeReachabilityReason { return v.Value }).(FilterRuntimeReachabilityReasonOutput)
+}
+
+type FilterRuntimeReachabilityReasonFilterPtrOutput struct{ *pulumi.OutputState }
+
+func (FilterRuntimeReachabilityReasonFilterPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FilterRuntimeReachabilityReasonFilter)(nil)).Elem()
+}
+
+func (o FilterRuntimeReachabilityReasonFilterPtrOutput) ToFilterRuntimeReachabilityReasonFilterPtrOutput() FilterRuntimeReachabilityReasonFilterPtrOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityReasonFilterPtrOutput) ToFilterRuntimeReachabilityReasonFilterPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityReasonFilterPtrOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityReasonFilterPtrOutput) Elem() FilterRuntimeReachabilityReasonFilterOutput {
+	return o.ApplyT(func(v *FilterRuntimeReachabilityReasonFilter) FilterRuntimeReachabilityReasonFilter {
+		if v != nil {
+			return *v
+		}
+		var ret FilterRuntimeReachabilityReasonFilter
+		return ret
+	}).(FilterRuntimeReachabilityReasonFilterOutput)
+}
+
+func (o FilterRuntimeReachabilityReasonFilterPtrOutput) Comparison() FilterRuntimeReachabilityComparisonPtrOutput {
+	return o.ApplyT(func(v *FilterRuntimeReachabilityReasonFilter) *FilterRuntimeReachabilityComparison {
+		if v == nil {
+			return nil
+		}
+		return &v.Comparison
+	}).(FilterRuntimeReachabilityComparisonPtrOutput)
+}
+
+func (o FilterRuntimeReachabilityReasonFilterPtrOutput) Value() FilterRuntimeReachabilityReasonPtrOutput {
+	return o.ApplyT(func(v *FilterRuntimeReachabilityReasonFilter) *FilterRuntimeReachabilityReason {
+		if v == nil {
+			return nil
+		}
+		return &v.Value
+	}).(FilterRuntimeReachabilityReasonPtrOutput)
 }
 
 type FilterStringFilter struct {
@@ -4604,14 +6454,24 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CisScanConfigurationWeeklySchedulePtrInput)(nil)).Elem(), CisScanConfigurationWeeklyScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationCreateDetailsInput)(nil)).Elem(), CodeSecurityIntegrationCreateDetailsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationCreateDetailsPtrInput)(nil)).Elem(), CodeSecurityIntegrationCreateDetailsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailInput)(nil)).Elem(), CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrInput)(nil)).Elem(), CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailInput)(nil)).Elem(), CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailPtrInput)(nil)).Elem(), CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailInput)(nil)).Elem(), CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrInput)(nil)).Elem(), CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationUpdateDetailsInput)(nil)).Elem(), CodeSecurityIntegrationUpdateDetailsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationUpdateDetailsPtrInput)(nil)).Elem(), CodeSecurityIntegrationUpdateDetailsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailInput)(nil)).Elem(), CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrInput)(nil)).Elem(), CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailInput)(nil)).Elem(), CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrInput)(nil)).Elem(), CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationUpdateGitHubIntegrationDetailInput)(nil)).Elem(), CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationUpdateGitHubIntegrationDetailPtrInput)(nil)).Elem(), CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailInput)(nil)).Elem(), CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailPtrInput)(nil)).Elem(), CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationVpcConfigurationInput)(nil)).Elem(), CodeSecurityIntegrationVpcConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityIntegrationVpcConfigurationPtrInput)(nil)).Elem(), CodeSecurityIntegrationVpcConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityScanConfigurationTypeInput)(nil)).Elem(), CodeSecurityScanConfigurationTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityScanConfigurationTypePtrInput)(nil)).Elem(), CodeSecurityScanConfigurationTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityScanConfigurationContinuousIntegrationScanConfigurationInput)(nil)).Elem(), CodeSecurityScanConfigurationContinuousIntegrationScanConfigurationArgs{})
@@ -4621,7 +6481,13 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityScanConfigurationScopeSettingsInput)(nil)).Elem(), CodeSecurityScanConfigurationScopeSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CodeSecurityScanConfigurationScopeSettingsPtrInput)(nil)).Elem(), CodeSecurityScanConfigurationScopeSettingsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureProviderConfigurationInput)(nil)).Elem(), ConnectorAzureProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureProviderConfigurationPtrInput)(nil)).Elem(), ConnectorAzureProviderConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureScopeConfigurationMapInput)(nil)).Elem(), ConnectorAzureScopeConfigurationMapArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorAzureScopeConfigurationMapPtrInput)(nil)).Elem(), ConnectorAzureScopeConfigurationMapArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorGcpProviderConfigurationInput)(nil)).Elem(), ConnectorGcpProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorGcpProviderConfigurationPtrInput)(nil)).Elem(), ConnectorGcpProviderConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorGcpScopeConfigurationMapInput)(nil)).Elem(), ConnectorGcpScopeConfigurationMapArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorGcpScopeConfigurationMapPtrInput)(nil)).Elem(), ConnectorGcpScopeConfigurationMapArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorProviderConfigurationInput)(nil)).Elem(), ConnectorProviderConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorScopeConfigurationInput)(nil)).Elem(), ConnectorScopeConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConnectorScopeConfigurationPtrInput)(nil)).Elem(), ConnectorScopeConfigurationArgs{})
@@ -4637,6 +6503,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FilterPackageFilterArrayInput)(nil)).Elem(), FilterPackageFilterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FilterPortRangeFilterInput)(nil)).Elem(), FilterPortRangeFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FilterPortRangeFilterArrayInput)(nil)).Elem(), FilterPortRangeFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterPurlQualifierFilterInput)(nil)).Elem(), FilterPurlQualifierFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterPurlQualifierFilterPtrInput)(nil)).Elem(), FilterPurlQualifierFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterRuntimeReachabilityFilterInput)(nil)).Elem(), FilterRuntimeReachabilityFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterRuntimeReachabilityFilterPtrInput)(nil)).Elem(), FilterRuntimeReachabilityFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterRuntimeReachabilityReasonFilterInput)(nil)).Elem(), FilterRuntimeReachabilityReasonFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterRuntimeReachabilityReasonFilterPtrInput)(nil)).Elem(), FilterRuntimeReachabilityReasonFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FilterStringFilterInput)(nil)).Elem(), FilterStringFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FilterStringFilterPtrInput)(nil)).Elem(), FilterStringFilterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FilterStringFilterArrayInput)(nil)).Elem(), FilterStringFilterArray{})
@@ -4656,14 +6528,24 @@ func init() {
 	pulumi.RegisterOutputType(CisScanConfigurationWeeklySchedulePtrOutput{})
 	pulumi.RegisterOutputType(CodeSecurityIntegrationCreateDetailsOutput{})
 	pulumi.RegisterOutputType(CodeSecurityIntegrationCreateDetailsPtrOutput{})
+	pulumi.RegisterOutputType(CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailOutput{})
+	pulumi.RegisterOutputType(CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailPtrOutput{})
 	pulumi.RegisterOutputType(CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailOutput{})
 	pulumi.RegisterOutputType(CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailPtrOutput{})
+	pulumi.RegisterOutputType(CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailOutput{})
+	pulumi.RegisterOutputType(CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailPtrOutput{})
 	pulumi.RegisterOutputType(CodeSecurityIntegrationUpdateDetailsOutput{})
 	pulumi.RegisterOutputType(CodeSecurityIntegrationUpdateDetailsPtrOutput{})
+	pulumi.RegisterOutputType(CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailOutput{})
+	pulumi.RegisterOutputType(CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailPtrOutput{})
+	pulumi.RegisterOutputType(CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailOutput{})
+	pulumi.RegisterOutputType(CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailPtrOutput{})
 	pulumi.RegisterOutputType(CodeSecurityIntegrationUpdateGitHubIntegrationDetailOutput{})
 	pulumi.RegisterOutputType(CodeSecurityIntegrationUpdateGitHubIntegrationDetailPtrOutput{})
 	pulumi.RegisterOutputType(CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailOutput{})
 	pulumi.RegisterOutputType(CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailPtrOutput{})
+	pulumi.RegisterOutputType(CodeSecurityIntegrationVpcConfigurationOutput{})
+	pulumi.RegisterOutputType(CodeSecurityIntegrationVpcConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(CodeSecurityScanConfigurationTypeOutput{})
 	pulumi.RegisterOutputType(CodeSecurityScanConfigurationTypePtrOutput{})
 	pulumi.RegisterOutputType(CodeSecurityScanConfigurationContinuousIntegrationScanConfigurationOutput{})
@@ -4676,6 +6558,10 @@ func init() {
 	pulumi.RegisterOutputType(ConnectorAzureProviderConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(ConnectorAzureScopeConfigurationMapOutput{})
 	pulumi.RegisterOutputType(ConnectorAzureScopeConfigurationMapPtrOutput{})
+	pulumi.RegisterOutputType(ConnectorGcpProviderConfigurationOutput{})
+	pulumi.RegisterOutputType(ConnectorGcpProviderConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(ConnectorGcpScopeConfigurationMapOutput{})
+	pulumi.RegisterOutputType(ConnectorGcpScopeConfigurationMapPtrOutput{})
 	pulumi.RegisterOutputType(ConnectorHealthOutput{})
 	pulumi.RegisterOutputType(ConnectorHealthPtrOutput{})
 	pulumi.RegisterOutputType(ConnectorProviderConfigurationOutput{})
@@ -4695,6 +6581,12 @@ func init() {
 	pulumi.RegisterOutputType(FilterPackageFilterArrayOutput{})
 	pulumi.RegisterOutputType(FilterPortRangeFilterOutput{})
 	pulumi.RegisterOutputType(FilterPortRangeFilterArrayOutput{})
+	pulumi.RegisterOutputType(FilterPurlQualifierFilterOutput{})
+	pulumi.RegisterOutputType(FilterPurlQualifierFilterPtrOutput{})
+	pulumi.RegisterOutputType(FilterRuntimeReachabilityFilterOutput{})
+	pulumi.RegisterOutputType(FilterRuntimeReachabilityFilterPtrOutput{})
+	pulumi.RegisterOutputType(FilterRuntimeReachabilityReasonFilterOutput{})
+	pulumi.RegisterOutputType(FilterRuntimeReachabilityReasonFilterPtrOutput{})
 	pulumi.RegisterOutputType(FilterStringFilterOutput{})
 	pulumi.RegisterOutputType(FilterStringFilterPtrOutput{})
 	pulumi.RegisterOutputType(FilterStringFilterArrayOutput{})

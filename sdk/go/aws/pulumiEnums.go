@@ -75,6 +75,8 @@ const (
 	RegionMxCentral1 = Region("mx-central-1")
 	// South America (Sao Paulo)
 	RegionSaEast1 = Region("sa-east-1")
+	// South America (Chile)
+	RegionSaWest1 = Region("sa-west-1")
 	// US East (N. Virginia)
 	RegionUsEast1 = Region("us-east-1")
 	// US East (Ohio)

@@ -42,10 +42,22 @@ __all__ = [
     'MicrovmImageCpuConfigurationArchitecture',
     'MicrovmImageHookState',
     'MicrovmImageState',
+    'NetworkConnectorElasticIpConfigurationType',
     'NetworkConnectorState',
     'NetworkConnectorVpcEgressConfigurationAssociatedComputeResourceTypesItem',
     'NetworkConnectorVpcEgressConfigurationNetworkProtocol',
     'PermissionFunctionUrlAuthType',
+    'RuntimeAliasCompatibilityArchitecturesItem',
+    'RuntimeAliasCompatibilityIntegrationModelsItem',
+    'RuntimeAliasCompatibilityManagedInstances',
+    'RuntimeAliasReleaseLifecycleReleaseState',
+    'RuntimeAliasState',
+    'RuntimeReleaseLifecycleReleaseState',
+    'RuntimeState',
+    'RuntimeVersionCompatibilityArchitecturesItem',
+    'RuntimeVersionCompatibilityIntegrationModelsItem',
+    'RuntimeVersionCompatibilityManagedInstances',
+    'RuntimeVersionState',
     'UrlAllowMethodsItem',
     'UrlAuthType',
     'UrlInvokeMode',
@@ -173,6 +185,10 @@ class EventSourceMappingMetricsConfigMetricsItem(_builtins.str, Enum):
 class EventSourceMappingSchemaRegistryAccessConfigType(_builtins.str, Enum):
     """
     The type of authentication Lambda uses to access your schema registry.
+      +  ``BASIC_AUTH`` – The Secrets Manager ARN of your secret key used for basic authentication with your Confluent schema registry.
+      +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication with your Confluent schema registry.
+      +  ``SERVER_ROOT_CA_CERTIFICATE`` – The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption with your Confluent schema registry.
+      +  ``OAUTHBEARER_AUTH`` – The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses to acquire an access token for your Confluent schema registry. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
     """
     BASIC_AUTH = "BASIC_AUTH"
     CLIENT_CERTIFICATE_TLS_AUTH = "CLIENT_CERTIFICATE_TLS_AUTH"
@@ -213,6 +229,13 @@ class EventSourceMappingSourceAccessConfigurationType(_builtins.str, Enum):
       +  ``VIRTUAL_HOST`` –- (RabbitMQ) The name of the virtual host in your RabbitMQ broker. Lambda uses this RabbitMQ host as the event source. This property cannot be specified in an UpdateEventSourceMapping API call.
       +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – (Amazon MSK, self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication of your MSK/Apache Kafka brokers.
       +  ``SERVER_ROOT_CA_CERTIFICATE`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption of your Apache Kafka brokers.
+      +  ``OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses for SASL/OAUTHBEARER authentication with your Apache Kafka brokers. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
+      +  ``OAUTHBEARER_SCOPE`` – (Self-managed Apache Kafka) The OAuth 2.0 scope that Lambda requests when it acquires an access token. The ``URI`` field holds the scope value, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+      +  ``OAUTHBEARER_AUDIENCE`` – (Self-managed Apache Kafka) The OAuth 2.0 audience that Lambda requests when it acquires an access token. The ``URI`` field holds the audience value, not a secret ARN. This type requires either ``OAUTHBEARER_AUTH`` or ``IAM_OAUTHBEARER_AUTH``.
+      +  ``OAUTHBEARER_LOGICAL_CLUSTER`` – (Self-managed Apache Kafka) The logical cluster identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+      +  ``OAUTHBEARER_IDENTITY_POOL`` – (Self-managed Apache Kafka) The identity pool identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+      +  ``IAM_AUTH`` – (Self-managed Apache Kafka) Authenticate with IAMlong (IAM). Your function's execution role signs each connection, so there is no secret to provide. Omit the ``URI`` field for this type.
+      +  ``IAM_OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) Authenticate with an AWS web identity token over SASL/OAUTHBEARER. Lambda requests the token for your function's execution role, so there is no secret to provide. Omit the ``URI`` field for this type. This type requires ``OAUTHBEARER_AUDIENCE`` and does not support the other ``OAUTHBEARER`` types.
     """
     BASIC_AUTH = "BASIC_AUTH"
     VPC_SUBNET = "VPC_SUBNET"
@@ -387,6 +410,7 @@ class MicrovmImageAdditionalOsCapabilitiesItem(_builtins.str, Enum):
 @pulumi.type_token("aws-native:lambda:MicrovmImageCpuConfigurationArchitecture")
 class MicrovmImageCpuConfigurationArchitecture(_builtins.str, Enum):
     ARM64 = "ARM_64"
+    X8664 = "X86_64"
 
 
 @pulumi.type_token("aws-native:lambda:MicrovmImageHookState")
@@ -406,6 +430,15 @@ class MicrovmImageState(_builtins.str, Enum):
     DELETING = "DELETING"
     DELETE_FAILED = "DELETE_FAILED"
     DELETED = "DELETED"
+
+
+@pulumi.type_token("aws-native:lambda:NetworkConnectorElasticIpConfigurationType")
+class NetworkConnectorElasticIpConfigurationType(_builtins.str, Enum):
+    """
+    The Elastic IP address type for the connector's ENIs. With None, Lambda doesn't assign an Elastic IP address. With ServiceManaged, Lambda allocates a service-managed Elastic IP address in your account for each ENI, associates it with that ENI, and releases it when it deletes the ENI. The connector's operator role must allow the ec2:AllocateAddress and ec2:AssociateAddress actions on Elastic IP addresses and on the connector's ENIs.
+    """
+    NONE = "None"
+    SERVICE_MANAGED = "ServiceManaged"
 
 
 @pulumi.type_token("aws-native:lambda:NetworkConnectorState")
@@ -443,6 +476,98 @@ class PermissionFunctionUrlAuthType(_builtins.str, Enum):
     """
     AWS_IAM = "AWS_IAM"
     NONE = "NONE"
+
+
+@pulumi.type_token("aws-native:lambda:RuntimeAliasCompatibilityArchitecturesItem")
+class RuntimeAliasCompatibilityArchitecturesItem(_builtins.str, Enum):
+    X8664 = "x86_64"
+    ARM64 = "arm64"
+
+
+@pulumi.type_token("aws-native:lambda:RuntimeAliasCompatibilityIntegrationModelsItem")
+class RuntimeAliasCompatibilityIntegrationModelsItem(_builtins.str, Enum):
+    RUNTIME_API = "RuntimeAPI"
+
+
+@pulumi.type_token("aws-native:lambda:RuntimeAliasCompatibilityManagedInstances")
+class RuntimeAliasCompatibilityManagedInstances(_builtins.str, Enum):
+    SUPPORTED = "Supported"
+    NOT_SUPPORTED = "NotSupported"
+
+
+@pulumi.type_token("aws-native:lambda:RuntimeAliasReleaseLifecycleReleaseState")
+class RuntimeAliasReleaseLifecycleReleaseState(_builtins.str, Enum):
+    """
+    The release state of the alias. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+    """
+    PREVIEW = "PREVIEW"
+    GA = "GA"
+    DEPRECATED = "DEPRECATED"
+
+
+@pulumi.type_token("aws-native:lambda:RuntimeAliasState")
+class RuntimeAliasState(_builtins.str, Enum):
+    """
+    The lifecycle state of the runtime alias.
+    """
+    CREATING = "CREATING"
+    ACTIVE = "ACTIVE"
+    UPDATING = "UPDATING"
+    DELETING = "DELETING"
+    PENDING_DELETION = "PENDING_DELETION"
+
+
+@pulumi.type_token("aws-native:lambda:RuntimeReleaseLifecycleReleaseState")
+class RuntimeReleaseLifecycleReleaseState(_builtins.str, Enum):
+    """
+    The release state of the runtime. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+    """
+    PREVIEW = "PREVIEW"
+    GA = "GA"
+    DEPRECATED = "DEPRECATED"
+
+
+@pulumi.type_token("aws-native:lambda:RuntimeState")
+class RuntimeState(_builtins.str, Enum):
+    """
+    The lifecycle state of the runtime.
+    """
+    ACTIVE = "ACTIVE"
+    PENDING_DELETION = "PENDING_DELETION"
+    DELETING = "DELETING"
+    FAILED = "FAILED"
+
+
+@pulumi.type_token("aws-native:lambda:RuntimeVersionCompatibilityArchitecturesItem")
+class RuntimeVersionCompatibilityArchitecturesItem(_builtins.str, Enum):
+    X8664 = "x86_64"
+    ARM64 = "arm64"
+
+
+@pulumi.type_token("aws-native:lambda:RuntimeVersionCompatibilityIntegrationModelsItem")
+class RuntimeVersionCompatibilityIntegrationModelsItem(_builtins.str, Enum):
+    RUNTIME_API = "RuntimeAPI"
+
+
+@pulumi.type_token("aws-native:lambda:RuntimeVersionCompatibilityManagedInstances")
+class RuntimeVersionCompatibilityManagedInstances(_builtins.str, Enum):
+    """
+    Whether the runtime version supports managed instances.
+    """
+    SUPPORTED = "Supported"
+    NOT_SUPPORTED = "NotSupported"
+
+
+@pulumi.type_token("aws-native:lambda:RuntimeVersionState")
+class RuntimeVersionState(_builtins.str, Enum):
+    """
+    The lifecycle state of the runtime version.
+    """
+    CREATING = "CREATING"
+    ACTIVE = "ACTIVE"
+    FAILED = "FAILED"
+    DELETING = "DELETING"
+    PENDING_DELETION = "PENDING_DELETION"
 
 
 @pulumi.type_token("aws-native:lambda:UrlAllowMethodsItem")

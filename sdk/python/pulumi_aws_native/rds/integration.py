@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from .. import _inputs as _root_inputs
 from .. import outputs as _root_outputs
 
@@ -25,6 +26,7 @@ class IntegrationArgs:
                  target_arn: pulumi.Input[_builtins.str],
                  additional_encryption_context: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  data_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                 data_rules: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  integration_name: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -40,7 +42,7 @@ class IntegrationArgs:
         :param pulumi.Input[_builtins.str] description: A description of the integration.
         :param pulumi.Input[_builtins.str] integration_name: The name of the integration.
         :param pulumi.Input[_builtins.str] kms_key_id: The AWS Key Management System (AWS KMS) key identifier for the key to use to encrypt the integration. If you don't specify an encryption key, RDS uses a default AWS owned key.
-        :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+        :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: An optional array of key-value pairs to apply to this integration.
         """
         pulumi.set(__self__, "source_arn", source_arn)
         pulumi.set(__self__, "target_arn", target_arn)
@@ -48,6 +50,8 @@ class IntegrationArgs:
             pulumi.set(__self__, "additional_encryption_context", additional_encryption_context)
         if data_filter is not None:
             pulumi.set(__self__, "data_filter", data_filter)
+        if data_rules is not None:
+            pulumi.set(__self__, "data_rules", data_rules)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if integration_name is not None:
@@ -107,6 +111,15 @@ class IntegrationArgs:
         pulumi.set(self, "data_filter", value)
 
     @_builtins.property
+    @pulumi.getter(name="dataRules")
+    def data_rules(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "data_rules")
+
+    @data_rules.setter
+    def data_rules(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "data_rules", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -146,7 +159,7 @@ class IntegrationArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]:
         """
-        A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+        An optional array of key-value pairs to apply to this integration.
         """
         return pulumi.get(self, "tags")
 
@@ -163,6 +176,7 @@ class Integration(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  additional_encryption_context: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  data_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                 data_rules: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  integration_name: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -182,7 +196,7 @@ class Integration(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] integration_name: The name of the integration.
         :param pulumi.Input[_builtins.str] kms_key_id: The AWS Key Management System (AWS KMS) key identifier for the key to use to encrypt the integration. If you don't specify an encryption key, RDS uses a default AWS owned key.
         :param pulumi.Input[_builtins.str] source_arn: The Amazon Resource Name (ARN) of the database to use as the source for replication.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: An optional array of key-value pairs to apply to this integration.
         :param pulumi.Input[_builtins.str] target_arn: The ARN of the Redshift data warehouse to use as the target for replication.
         """
         ...
@@ -211,6 +225,7 @@ class Integration(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  additional_encryption_context: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  data_filter: pulumi.Input[Optional[_builtins.str]] = None,
+                 data_rules: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  integration_name: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -228,6 +243,7 @@ class Integration(pulumi.CustomResource):
 
             __props__.__dict__["additional_encryption_context"] = additional_encryption_context
             __props__.__dict__["data_filter"] = data_filter
+            __props__.__dict__["data_rules"] = data_rules
             __props__.__dict__["description"] = description
             __props__.__dict__["integration_name"] = integration_name
             __props__.__dict__["kms_key_id"] = kms_key_id
@@ -240,6 +256,7 @@ class Integration(pulumi.CustomResource):
             __props__.__dict__["target_arn"] = target_arn
             __props__.__dict__["create_time"] = None
             __props__.__dict__["integration_arn"] = None
+            __props__.__dict__["statistics"] = None
         replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["additionalEncryptionContext.*", "kmsKeyId", "sourceArn", "targetArn"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(Integration, __self__).__init__(
@@ -267,11 +284,13 @@ class Integration(pulumi.CustomResource):
         __props__.__dict__["additional_encryption_context"] = None
         __props__.__dict__["create_time"] = None
         __props__.__dict__["data_filter"] = None
+        __props__.__dict__["data_rules"] = None
         __props__.__dict__["description"] = None
         __props__.__dict__["integration_arn"] = None
         __props__.__dict__["integration_name"] = None
         __props__.__dict__["kms_key_id"] = None
         __props__.__dict__["source_arn"] = None
+        __props__.__dict__["statistics"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["target_arn"] = None
         return Integration(resource_name, opts=opts, __props__=__props__)
@@ -306,6 +325,11 @@ class Integration(pulumi.CustomResource):
         Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse.
         """
         return pulumi.get(self, "data_filter")
+
+    @_builtins.property
+    @pulumi.getter(name="dataRules")
+    def data_rules(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "data_rules")
 
     @_builtins.property
     @pulumi.getter
@@ -349,9 +373,14 @@ class Integration(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
+    def statistics(self) -> pulumi.Output['outputs.IntegrationStatistics']:
+        return pulumi.get(self, "statistics")
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Sequence['_root_outputs.Tag']]]:
         """
-        A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+        An optional array of key-value pairs to apply to this integration.
         """
         return pulumi.get(self, "tags")
 

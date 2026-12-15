@@ -33,10 +33,12 @@ type HostedZone struct {
 	pulumi.CustomResourceState
 
 	// The ID that Amazon Route 53 assigned to the hosted zone when you created it.
-	AwsId           pulumi.StringOutput    `pulumi:"awsId"`
+	AwsId pulumi.StringOutput `pulumi:"awsId"`
+	// If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
+	//  If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a ``ConflictingDomainsExist`` error.
 	DelegationSetId pulumi.StringPtrOutput `pulumi:"delegationSetId"`
-	// A complex type that contains an optional comment.
-	//  If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.
+	// A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.
+	//  If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
 	HostedZoneConfig HostedZoneConfigPtrOutput `pulumi:"hostedZoneConfig"`
 	// The features configuration for the hosted zone, including accelerated recovery settings and status information.
 	HostedZoneFeatures HostedZoneFeaturesPtrOutput `pulumi:"hostedZoneFeatures"`
@@ -115,9 +117,11 @@ func HostedZoneExists(ctx *pulumi.Context,
 }
 
 type hostedZoneArgs struct {
+	// If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
+	//  If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a ``ConflictingDomainsExist`` error.
 	DelegationSetId *string `pulumi:"delegationSetId"`
-	// A complex type that contains an optional comment.
-	//  If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.
+	// A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.
+	//  If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
 	HostedZoneConfig *HostedZoneConfig `pulumi:"hostedZoneConfig"`
 	// The features configuration for the hosted zone, including accelerated recovery settings and status information.
 	HostedZoneFeatures *HostedZoneFeatures `pulumi:"hostedZoneFeatures"`
@@ -143,9 +147,11 @@ type hostedZoneArgs struct {
 
 // The set of arguments for constructing a HostedZone resource.
 type HostedZoneArgs struct {
+	// If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
+	//  If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a ``ConflictingDomainsExist`` error.
 	DelegationSetId pulumi.StringPtrInput
-	// A complex type that contains an optional comment.
-	//  If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.
+	// A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.
+	//  If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
 	HostedZoneConfig HostedZoneConfigPtrInput
 	// The features configuration for the hosted zone, including accelerated recovery settings and status information.
 	HostedZoneFeatures HostedZoneFeaturesPtrInput
@@ -211,13 +217,16 @@ func (o HostedZoneOutput) AwsId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HostedZone) pulumi.StringOutput { return v.AwsId }).(pulumi.StringOutput)
 }
 
+// If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
+//
+//	If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a ``ConflictingDomainsExist`` error.
 func (o HostedZoneOutput) DelegationSetId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HostedZone) pulumi.StringPtrOutput { return v.DelegationSetId }).(pulumi.StringPtrOutput)
 }
 
-// A complex type that contains an optional comment.
+// A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.
 //
-//	If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.
+//	If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
 func (o HostedZoneOutput) HostedZoneConfig() HostedZoneConfigPtrOutput {
 	return o.ApplyT(func(v *HostedZone) HostedZoneConfigPtrOutput { return v.HostedZoneConfig }).(HostedZoneConfigPtrOutput)
 }

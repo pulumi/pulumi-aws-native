@@ -47,6 +47,12 @@ export class TrustAnchor extends pulumi.CustomResource {
         return obj['__pulumiType'] === TrustAnchor.__pulumiType;
     }
 
+    declare public /*out*/ readonly aliasArn: pulumi.Output<string>;
+    /**
+     * The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+     */
+    declare public readonly aliasName: pulumi.Output<string | undefined>;
+    declare public readonly crlDpRevocationEnabled: pulumi.Output<boolean | undefined>;
     /**
      * Indicates whether the trust anchor is enabled.
      */
@@ -90,14 +96,20 @@ export class TrustAnchor extends pulumi.CustomResource {
             if (args?.source === undefined && !opts.urn) {
                 throw new Error("Missing required property 'source'");
             }
+            resourceInputs["aliasName"] = args?.aliasName;
+            resourceInputs["crlDpRevocationEnabled"] = args?.crlDpRevocationEnabled;
             resourceInputs["enabled"] = args?.enabled;
             resourceInputs["name"] = args?.name;
             resourceInputs["notificationSettings"] = args?.notificationSettings;
             resourceInputs["source"] = args?.source;
             resourceInputs["tags"] = args?.tags;
+            resourceInputs["aliasArn"] = undefined /*out*/;
             resourceInputs["trustAnchorArn"] = undefined /*out*/;
             resourceInputs["trustAnchorId"] = undefined /*out*/;
         } else {
+            resourceInputs["aliasArn"] = undefined /*out*/;
+            resourceInputs["aliasName"] = undefined /*out*/;
+            resourceInputs["crlDpRevocationEnabled"] = undefined /*out*/;
             resourceInputs["enabled"] = undefined /*out*/;
             resourceInputs["name"] = undefined /*out*/;
             resourceInputs["notificationSettings"] = undefined /*out*/;
@@ -115,6 +127,11 @@ export class TrustAnchor extends pulumi.CustomResource {
  * The set of arguments for constructing a TrustAnchor resource.
  */
 export interface TrustAnchorArgs {
+    /**
+     * The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+     */
+    aliasName?: pulumi.Input<string | undefined>;
+    crlDpRevocationEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Indicates whether the trust anchor is enabled.
      */

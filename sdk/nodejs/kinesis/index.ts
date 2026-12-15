@@ -15,6 +15,11 @@ export const getChannel: typeof import("./getChannel").getChannel = null as any;
 export const getChannelOutput: typeof import("./getChannel").getChannelOutput = null as any;
 utilities.lazyLoad(exports, ["getChannel","getChannelOutput"], () => require("./getChannel"));
 
+export { GetQueueArgs, GetQueueResult, GetQueueOutputArgs } from "./getQueue";
+export const getQueue: typeof import("./getQueue").getQueue = null as any;
+export const getQueueOutput: typeof import("./getQueue").getQueueOutput = null as any;
+utilities.lazyLoad(exports, ["getQueue","getQueueOutput"], () => require("./getQueue"));
+
 export { GetResourcePolicyArgs, GetResourcePolicyResult, GetResourcePolicyOutputArgs } from "./getResourcePolicy";
 export const getResourcePolicy: typeof import("./getResourcePolicy").getResourcePolicy = null as any;
 export const getResourcePolicyOutput: typeof import("./getResourcePolicy").getResourcePolicyOutput = null as any;
@@ -29,6 +34,11 @@ export { GetStreamConsumerArgs, GetStreamConsumerResult, GetStreamConsumerOutput
 export const getStreamConsumer: typeof import("./getStreamConsumer").getStreamConsumer = null as any;
 export const getStreamConsumerOutput: typeof import("./getStreamConsumer").getStreamConsumerOutput = null as any;
 utilities.lazyLoad(exports, ["getStreamConsumer","getStreamConsumerOutput"], () => require("./getStreamConsumer"));
+
+export { QueueArgs } from "./queue";
+export type Queue = import("./queue").Queue;
+export const Queue: typeof import("./queue").Queue = null as any;
+utilities.lazyLoad(exports, ["Queue"], () => require("./queue"));
 
 export { ResourcePolicyArgs } from "./resourcePolicy";
 export type ResourcePolicy = import("./resourcePolicy").ResourcePolicy;
@@ -55,6 +65,8 @@ const _module = {
         switch (type) {
             case "aws-native:kinesis:Channel":
                 return new Channel(name, <any>undefined, { urn })
+            case "aws-native:kinesis:Queue":
+                return new Queue(name, <any>undefined, { urn })
             case "aws-native:kinesis:ResourcePolicy":
                 return new ResourcePolicy(name, <any>undefined, { urn })
             case "aws-native:kinesis:Stream":

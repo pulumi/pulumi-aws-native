@@ -27,15 +27,19 @@ class RuntimeArgs:
                  role_arn: pulumi.Input[_builtins.str],
                  authorizer_configuration: pulumi.Input[Optional['RuntimeAuthorizerConfigurationArgs']] = None,
                  capacity_provider_configuration: pulumi.Input[Optional['RuntimeCapacityProviderConfigurationArgs']] = None,
+                 cpu_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeCpuConfigurationArgs']]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  environment_variables: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  filesystem_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeFilesystemConfigurationArgs']]]] = None,
+                 hooks_configuration: pulumi.Input[Optional['RuntimeHooksConfigurationArgs']] = None,
                  lifecycle_configuration: pulumi.Input[Optional['RuntimeLifecycleConfigurationArgs']] = None,
                  network_configuration: pulumi.Input[Optional['RuntimeNetworkConfigurationArgs']] = None,
                  platform_version: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol_configuration: pulumi.Input[Optional['RuntimeProtocolConfiguration']] = None,
                  request_header_configuration: pulumi.Input[Optional['RuntimeRequestHeaderConfigurationArgs']] = None,
-                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 resource_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeResourceConfigurationArgs']]]] = None,
+                 tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 workload_identity_template_arn: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Runtime resource.
 
@@ -44,14 +48,17 @@ class RuntimeArgs:
         :param pulumi.Input[_builtins.str] role_arn: Amazon Resource Name (ARN) of an IAM role
         :param pulumi.Input['RuntimeAuthorizerConfigurationArgs'] authorizer_configuration: Authorizer configuration for the agent runtime
         :param pulumi.Input['RuntimeCapacityProviderConfigurationArgs'] capacity_provider_configuration: Capacity provider configuration for the agent runtime
+        :param pulumi.Input[Sequence[pulumi.Input['RuntimeCpuConfigurationArgs']]] cpu_configurations: CPU configurations for the agent runtime
         :param pulumi.Input[_builtins.str] description: Description of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment_variables: Environment variables for the agent runtime
         :param pulumi.Input[Sequence[pulumi.Input['RuntimeFilesystemConfigurationArgs']]] filesystem_configurations: Filesystem configurations for the agent runtime
+        :param pulumi.Input['RuntimeHooksConfigurationArgs'] hooks_configuration: Lifecycle hooks for the agent runtime
         :param pulumi.Input['RuntimeLifecycleConfigurationArgs'] lifecycle_configuration: Lifecycle configuration for managing runtime sessions
         :param pulumi.Input['RuntimeNetworkConfigurationArgs'] network_configuration: Network access configuration for the Agent
         :param pulumi.Input[_builtins.str] platform_version: The version of the runtime platform
         :param pulumi.Input['RuntimeProtocolConfiguration'] protocol_configuration: Protocol configuration for the agent runtime
         :param pulumi.Input['RuntimeRequestHeaderConfigurationArgs'] request_header_configuration: Configuration for HTTP request headers
+        :param pulumi.Input[Sequence[pulumi.Input['RuntimeResourceConfigurationArgs']]] resource_configurations: Resource configurations for the agent runtime
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags for the agent.
         """
         pulumi.set(__self__, "agent_runtime_artifact", agent_runtime_artifact)
@@ -61,12 +68,16 @@ class RuntimeArgs:
             pulumi.set(__self__, "authorizer_configuration", authorizer_configuration)
         if capacity_provider_configuration is not None:
             pulumi.set(__self__, "capacity_provider_configuration", capacity_provider_configuration)
+        if cpu_configurations is not None:
+            pulumi.set(__self__, "cpu_configurations", cpu_configurations)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if environment_variables is not None:
             pulumi.set(__self__, "environment_variables", environment_variables)
         if filesystem_configurations is not None:
             pulumi.set(__self__, "filesystem_configurations", filesystem_configurations)
+        if hooks_configuration is not None:
+            pulumi.set(__self__, "hooks_configuration", hooks_configuration)
         if lifecycle_configuration is not None:
             pulumi.set(__self__, "lifecycle_configuration", lifecycle_configuration)
         if network_configuration is not None:
@@ -77,8 +88,12 @@ class RuntimeArgs:
             pulumi.set(__self__, "protocol_configuration", protocol_configuration)
         if request_header_configuration is not None:
             pulumi.set(__self__, "request_header_configuration", request_header_configuration)
+        if resource_configurations is not None:
+            pulumi.set(__self__, "resource_configurations", resource_configurations)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+        if workload_identity_template_arn is not None:
+            pulumi.set(__self__, "workload_identity_template_arn", workload_identity_template_arn)
 
     @_builtins.property
     @pulumi.getter(name="agentRuntimeArtifact")
@@ -141,6 +156,18 @@ class RuntimeArgs:
         pulumi.set(self, "capacity_provider_configuration", value)
 
     @_builtins.property
+    @pulumi.getter(name="cpuConfigurations")
+    def cpu_configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeCpuConfigurationArgs']]]]:
+        """
+        CPU configurations for the agent runtime
+        """
+        return pulumi.get(self, "cpu_configurations")
+
+    @cpu_configurations.setter
+    def cpu_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeCpuConfigurationArgs']]]]):
+        pulumi.set(self, "cpu_configurations", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -175,6 +202,18 @@ class RuntimeArgs:
     @filesystem_configurations.setter
     def filesystem_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeFilesystemConfigurationArgs']]]]):
         pulumi.set(self, "filesystem_configurations", value)
+
+    @_builtins.property
+    @pulumi.getter(name="hooksConfiguration")
+    def hooks_configuration(self) -> pulumi.Input[Optional['RuntimeHooksConfigurationArgs']]:
+        """
+        Lifecycle hooks for the agent runtime
+        """
+        return pulumi.get(self, "hooks_configuration")
+
+    @hooks_configuration.setter
+    def hooks_configuration(self, value: pulumi.Input[Optional['RuntimeHooksConfigurationArgs']]):
+        pulumi.set(self, "hooks_configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="lifecycleConfiguration")
@@ -237,6 +276,18 @@ class RuntimeArgs:
         pulumi.set(self, "request_header_configuration", value)
 
     @_builtins.property
+    @pulumi.getter(name="resourceConfigurations")
+    def resource_configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeResourceConfigurationArgs']]]]:
+        """
+        Resource configurations for the agent runtime
+        """
+        return pulumi.get(self, "resource_configurations")
+
+    @resource_configurations.setter
+    def resource_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeResourceConfigurationArgs']]]]):
+        pulumi.set(self, "resource_configurations", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -247,6 +298,15 @@ class RuntimeArgs:
     @tags.setter
     def tags(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "tags", value)
+
+    @_builtins.property
+    @pulumi.getter(name="workloadIdentityTemplateArn")
+    def workload_identity_template_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "workload_identity_template_arn")
+
+    @workload_identity_template_arn.setter
+    def workload_identity_template_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "workload_identity_template_arn", value)
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:Runtime")
@@ -259,16 +319,20 @@ class Runtime(pulumi.CustomResource):
                  agent_runtime_name: pulumi.Input[Optional[_builtins.str]] = None,
                  authorizer_configuration: pulumi.Input[Optional[Union['RuntimeAuthorizerConfigurationArgs', 'RuntimeAuthorizerConfigurationArgsDict', 'outputs.RuntimeAuthorizerConfiguration']]] = None,
                  capacity_provider_configuration: pulumi.Input[Optional[Union['RuntimeCapacityProviderConfigurationArgs', 'RuntimeCapacityProviderConfigurationArgsDict', 'outputs.RuntimeCapacityProviderConfiguration']]] = None,
+                 cpu_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RuntimeCpuConfigurationArgs', 'RuntimeCpuConfigurationArgsDict', 'outputs.RuntimeCpuConfiguration']]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  environment_variables: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  filesystem_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RuntimeFilesystemConfigurationArgs', 'RuntimeFilesystemConfigurationArgsDict', 'outputs.RuntimeFilesystemConfiguration']]]]] = None,
+                 hooks_configuration: pulumi.Input[Optional[Union['RuntimeHooksConfigurationArgs', 'RuntimeHooksConfigurationArgsDict', 'outputs.RuntimeHooksConfiguration']]] = None,
                  lifecycle_configuration: pulumi.Input[Optional[Union['RuntimeLifecycleConfigurationArgs', 'RuntimeLifecycleConfigurationArgsDict', 'outputs.RuntimeLifecycleConfiguration']]] = None,
                  network_configuration: pulumi.Input[Optional[Union['RuntimeNetworkConfigurationArgs', 'RuntimeNetworkConfigurationArgsDict', 'outputs.RuntimeNetworkConfiguration']]] = None,
                  platform_version: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol_configuration: pulumi.Input[Optional['RuntimeProtocolConfiguration']] = None,
                  request_header_configuration: pulumi.Input[Optional[Union['RuntimeRequestHeaderConfigurationArgs', 'RuntimeRequestHeaderConfigurationArgsDict', 'outputs.RuntimeRequestHeaderConfiguration']]] = None,
+                 resource_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RuntimeResourceConfigurationArgs', 'RuntimeResourceConfigurationArgsDict', 'outputs.RuntimeResourceConfiguration']]]]] = None,
                  role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 workload_identity_template_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         Resource Type definition for AWS::BedrockAgentCore::Runtime
@@ -279,14 +343,17 @@ class Runtime(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] agent_runtime_name: Name for a resource
         :param pulumi.Input[Union['RuntimeAuthorizerConfigurationArgs', 'RuntimeAuthorizerConfigurationArgsDict', 'outputs.RuntimeAuthorizerConfiguration']] authorizer_configuration: Authorizer configuration for the agent runtime
         :param pulumi.Input[Union['RuntimeCapacityProviderConfigurationArgs', 'RuntimeCapacityProviderConfigurationArgsDict', 'outputs.RuntimeCapacityProviderConfiguration']] capacity_provider_configuration: Capacity provider configuration for the agent runtime
+        :param pulumi.Input[Sequence[pulumi.Input[Union['RuntimeCpuConfigurationArgs', 'RuntimeCpuConfigurationArgsDict', 'outputs.RuntimeCpuConfiguration']]]] cpu_configurations: CPU configurations for the agent runtime
         :param pulumi.Input[_builtins.str] description: Description of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] environment_variables: Environment variables for the agent runtime
         :param pulumi.Input[Sequence[pulumi.Input[Union['RuntimeFilesystemConfigurationArgs', 'RuntimeFilesystemConfigurationArgsDict', 'outputs.RuntimeFilesystemConfiguration']]]] filesystem_configurations: Filesystem configurations for the agent runtime
+        :param pulumi.Input[Union['RuntimeHooksConfigurationArgs', 'RuntimeHooksConfigurationArgsDict', 'outputs.RuntimeHooksConfiguration']] hooks_configuration: Lifecycle hooks for the agent runtime
         :param pulumi.Input[Union['RuntimeLifecycleConfigurationArgs', 'RuntimeLifecycleConfigurationArgsDict', 'outputs.RuntimeLifecycleConfiguration']] lifecycle_configuration: Lifecycle configuration for managing runtime sessions
         :param pulumi.Input[Union['RuntimeNetworkConfigurationArgs', 'RuntimeNetworkConfigurationArgsDict', 'outputs.RuntimeNetworkConfiguration']] network_configuration: Network access configuration for the Agent
         :param pulumi.Input[_builtins.str] platform_version: The version of the runtime platform
         :param pulumi.Input['RuntimeProtocolConfiguration'] protocol_configuration: Protocol configuration for the agent runtime
         :param pulumi.Input[Union['RuntimeRequestHeaderConfigurationArgs', 'RuntimeRequestHeaderConfigurationArgsDict', 'outputs.RuntimeRequestHeaderConfiguration']] request_header_configuration: Configuration for HTTP request headers
+        :param pulumi.Input[Sequence[pulumi.Input[Union['RuntimeResourceConfigurationArgs', 'RuntimeResourceConfigurationArgsDict', 'outputs.RuntimeResourceConfiguration']]]] resource_configurations: Resource configurations for the agent runtime
         :param pulumi.Input[_builtins.str] role_arn: Amazon Resource Name (ARN) of an IAM role
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags for the agent.
         """
@@ -318,16 +385,20 @@ class Runtime(pulumi.CustomResource):
                  agent_runtime_name: pulumi.Input[Optional[_builtins.str]] = None,
                  authorizer_configuration: pulumi.Input[Optional[Union['RuntimeAuthorizerConfigurationArgs', 'RuntimeAuthorizerConfigurationArgsDict', 'outputs.RuntimeAuthorizerConfiguration']]] = None,
                  capacity_provider_configuration: pulumi.Input[Optional[Union['RuntimeCapacityProviderConfigurationArgs', 'RuntimeCapacityProviderConfigurationArgsDict', 'outputs.RuntimeCapacityProviderConfiguration']]] = None,
+                 cpu_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RuntimeCpuConfigurationArgs', 'RuntimeCpuConfigurationArgsDict', 'outputs.RuntimeCpuConfiguration']]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  environment_variables: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  filesystem_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RuntimeFilesystemConfigurationArgs', 'RuntimeFilesystemConfigurationArgsDict', 'outputs.RuntimeFilesystemConfiguration']]]]] = None,
+                 hooks_configuration: pulumi.Input[Optional[Union['RuntimeHooksConfigurationArgs', 'RuntimeHooksConfigurationArgsDict', 'outputs.RuntimeHooksConfiguration']]] = None,
                  lifecycle_configuration: pulumi.Input[Optional[Union['RuntimeLifecycleConfigurationArgs', 'RuntimeLifecycleConfigurationArgsDict', 'outputs.RuntimeLifecycleConfiguration']]] = None,
                  network_configuration: pulumi.Input[Optional[Union['RuntimeNetworkConfigurationArgs', 'RuntimeNetworkConfigurationArgsDict', 'outputs.RuntimeNetworkConfiguration']]] = None,
                  platform_version: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol_configuration: pulumi.Input[Optional['RuntimeProtocolConfiguration']] = None,
                  request_header_configuration: pulumi.Input[Optional[Union['RuntimeRequestHeaderConfigurationArgs', 'RuntimeRequestHeaderConfigurationArgsDict', 'outputs.RuntimeRequestHeaderConfiguration']]] = None,
+                 resource_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['RuntimeResourceConfigurationArgs', 'RuntimeResourceConfigurationArgsDict', 'outputs.RuntimeResourceConfiguration']]]]] = None,
                  role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 workload_identity_template_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -345,18 +416,22 @@ class Runtime(pulumi.CustomResource):
             __props__.__dict__["agent_runtime_name"] = agent_runtime_name
             __props__.__dict__["authorizer_configuration"] = authorizer_configuration
             __props__.__dict__["capacity_provider_configuration"] = capacity_provider_configuration
+            __props__.__dict__["cpu_configurations"] = cpu_configurations
             __props__.__dict__["description"] = description
             __props__.__dict__["environment_variables"] = environment_variables
             __props__.__dict__["filesystem_configurations"] = filesystem_configurations
+            __props__.__dict__["hooks_configuration"] = hooks_configuration
             __props__.__dict__["lifecycle_configuration"] = lifecycle_configuration
             __props__.__dict__["network_configuration"] = network_configuration
             __props__.__dict__["platform_version"] = platform_version
             __props__.__dict__["protocol_configuration"] = protocol_configuration
             __props__.__dict__["request_header_configuration"] = request_header_configuration
+            __props__.__dict__["resource_configurations"] = resource_configurations
             if role_arn is None and not opts.urn:
                 raise TypeError("Missing required property 'role_arn'")
             __props__.__dict__["role_arn"] = role_arn
             __props__.__dict__["tags"] = tags
+            __props__.__dict__["workload_identity_template_arn"] = workload_identity_template_arn
             __props__.__dict__["agent_runtime_arn"] = None
             __props__.__dict__["agent_runtime_id"] = None
             __props__.__dict__["agent_runtime_version"] = None
@@ -365,7 +440,7 @@ class Runtime(pulumi.CustomResource):
             __props__.__dict__["last_updated_at"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["workload_identity_details"] = None
-        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["agentRuntimeName"])
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["agentRuntimeName", "cpuConfigurations[*]"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(Runtime, __self__).__init__(
             'aws-native:bedrockagentcore:Runtime',
@@ -396,21 +471,25 @@ class Runtime(pulumi.CustomResource):
         __props__.__dict__["agent_runtime_version"] = None
         __props__.__dict__["authorizer_configuration"] = None
         __props__.__dict__["capacity_provider_configuration"] = None
+        __props__.__dict__["cpu_configurations"] = None
         __props__.__dict__["created_at"] = None
         __props__.__dict__["description"] = None
         __props__.__dict__["environment_variables"] = None
         __props__.__dict__["failure_reason"] = None
         __props__.__dict__["filesystem_configurations"] = None
+        __props__.__dict__["hooks_configuration"] = None
         __props__.__dict__["last_updated_at"] = None
         __props__.__dict__["lifecycle_configuration"] = None
         __props__.__dict__["network_configuration"] = None
         __props__.__dict__["platform_version"] = None
         __props__.__dict__["protocol_configuration"] = None
         __props__.__dict__["request_header_configuration"] = None
+        __props__.__dict__["resource_configurations"] = None
         __props__.__dict__["role_arn"] = None
         __props__.__dict__["status"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["workload_identity_details"] = None
+        __props__.__dict__["workload_identity_template_arn"] = None
         return Runtime(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -476,6 +555,14 @@ class Runtime(pulumi.CustomResource):
         return pulumi.get(self, "capacity_provider_configuration")
 
     @_builtins.property
+    @pulumi.getter(name="cpuConfigurations")
+    def cpu_configurations(self) -> pulumi.Output[Optional[Sequence['outputs.RuntimeCpuConfiguration']]]:
+        """
+        CPU configurations for the agent runtime
+        """
+        return pulumi.get(self, "cpu_configurations")
+
+    @_builtins.property
     @pulumi.getter(name="createdAt")
     def created_at(self) -> pulumi.Output[_builtins.str]:
         """
@@ -514,6 +601,14 @@ class Runtime(pulumi.CustomResource):
         Filesystem configurations for the agent runtime
         """
         return pulumi.get(self, "filesystem_configurations")
+
+    @_builtins.property
+    @pulumi.getter(name="hooksConfiguration")
+    def hooks_configuration(self) -> pulumi.Output[Optional['outputs.RuntimeHooksConfiguration']]:
+        """
+        Lifecycle hooks for the agent runtime
+        """
+        return pulumi.get(self, "hooks_configuration")
 
     @_builtins.property
     @pulumi.getter(name="lastUpdatedAt")
@@ -564,6 +659,14 @@ class Runtime(pulumi.CustomResource):
         return pulumi.get(self, "request_header_configuration")
 
     @_builtins.property
+    @pulumi.getter(name="resourceConfigurations")
+    def resource_configurations(self) -> pulumi.Output[Optional[Sequence['outputs.RuntimeResourceConfiguration']]]:
+        """
+        Resource configurations for the agent runtime
+        """
+        return pulumi.get(self, "resource_configurations")
+
+    @_builtins.property
     @pulumi.getter(name="roleArn")
     def role_arn(self) -> pulumi.Output[_builtins.str]:
         """
@@ -594,4 +697,9 @@ class Runtime(pulumi.CustomResource):
         Workload identity details for the agent
         """
         return pulumi.get(self, "workload_identity_details")
+
+    @_builtins.property
+    @pulumi.getter(name="workloadIdentityTemplateArn")
+    def workload_identity_template_arn(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "workload_identity_template_arn")
 

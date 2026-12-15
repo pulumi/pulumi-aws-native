@@ -96,6 +96,14 @@ export class Workload extends pulumi.CustomResource {
      */
     declare public readonly notes: pulumi.Output<string | undefined>;
     /**
+     * The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+     */
+    declare public readonly pillarPriorities: pulumi.Output<string[] | undefined>;
+    /**
+     * The list of profile ARNs associated with the workload.
+     */
+    declare public readonly profileArns: pulumi.Output<string[] | undefined>;
+    /**
      * The review owner of the workload.
      */
     declare public readonly reviewOwner: pulumi.Output<string | undefined>;
@@ -147,6 +155,8 @@ export class Workload extends pulumi.CustomResource {
             resourceInputs["lenses"] = args?.lenses;
             resourceInputs["nonAwsRegions"] = args?.nonAwsRegions;
             resourceInputs["notes"] = args?.notes;
+            resourceInputs["pillarPriorities"] = args?.pillarPriorities;
+            resourceInputs["profileArns"] = args?.profileArns;
             resourceInputs["reviewOwner"] = args?.reviewOwner;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["workloadName"] = args?.workloadName;
@@ -166,6 +176,8 @@ export class Workload extends pulumi.CustomResource {
             resourceInputs["lenses"] = undefined /*out*/;
             resourceInputs["nonAwsRegions"] = undefined /*out*/;
             resourceInputs["notes"] = undefined /*out*/;
+            resourceInputs["pillarPriorities"] = undefined /*out*/;
+            resourceInputs["profileArns"] = undefined /*out*/;
             resourceInputs["reviewOwner"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["workloadArn"] = undefined /*out*/;
@@ -173,7 +185,7 @@ export class Workload extends pulumi.CustomResource {
             resourceInputs["workloadName"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["lenses[*]"] };
+        const replaceOnChanges = { replaceOnChanges: ["lenses[*]", "profileArns[*]"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(Workload.__pulumiType, name, resourceInputs, opts);
     }
@@ -227,6 +239,14 @@ export interface WorkloadArgs {
      * The notes associated with the workload.
      */
     notes?: pulumi.Input<string | undefined>;
+    /**
+     * The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+     */
+    pillarPriorities?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The list of profile ARNs associated with the workload.
+     */
+    profileArns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * The review owner of the workload.
      */

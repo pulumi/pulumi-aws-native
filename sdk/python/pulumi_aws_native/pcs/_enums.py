@@ -9,11 +9,17 @@ from enum import Enum
 __all__ = [
     'ClusterAccountingMode',
     'ClusterEndpointType',
+    'ClusterJobSubmitPluginType',
     'ClusterNetworkingPropertiesNetworkType',
     'ClusterSchedulerPropertiesType',
     'ClusterSize',
     'ClusterSlurmRestMode',
     'ClusterStatus',
+    'ComputeNodeGroupDeepHealthCheckOnStartProfile',
+    'ComputeNodeGroupDeepHealthCheckOnStartRepairAction',
+    'ComputeNodeGroupHealthMonitoringMode',
+    'ComputeNodeGroupHealthMonitoringRepairAction',
+    'ComputeNodeGroupLaunchTemplateMode',
     'ComputeNodeGroupNodeLifecycleActionsScriptCachingPolicy',
     'ComputeNodeGroupNodeLifecycleScriptExecutionPolicy',
     'ComputeNodeGroupNodeLifecycleScriptOnError',
@@ -41,6 +47,14 @@ class ClusterEndpointType(_builtins.str, Enum):
     SLURMCTLD = "SLURMCTLD"
     SLURMDBD = "SLURMDBD"
     SLURMRESTD = "SLURMRESTD"
+
+
+@pulumi.type_token("aws-native:pcs:ClusterJobSubmitPluginType")
+class ClusterJobSubmitPluginType(_builtins.str, Enum):
+    """
+    The runtime that runs the plugin script. The only supported value is `STARLARK`.
+    """
+    STARLARK = "STARLARK"
 
 
 @pulumi.type_token("aws-native:pcs:ClusterNetworkingPropertiesNetworkType")
@@ -91,6 +105,57 @@ class ClusterStatus(_builtins.str, Enum):
     CREATE_FAILED = "CREATE_FAILED"
     DELETE_FAILED = "DELETE_FAILED"
     UPDATE_FAILED = "UPDATE_FAILED"
+
+
+@pulumi.type_token("aws-native:pcs:ComputeNodeGroupDeepHealthCheckOnStartProfile")
+class ComputeNodeGroupDeepHealthCheckOnStartProfile(_builtins.str, Enum):
+    """
+    The depth of the deep health check (NONE, QUICK, MEDIUM or LONG).
+    """
+    NONE = "NONE"
+    QUICK = "QUICK"
+    MEDIUM = "MEDIUM"
+    LONG = "LONG"
+
+
+@pulumi.type_token("aws-native:pcs:ComputeNodeGroupDeepHealthCheckOnStartRepairAction")
+class ComputeNodeGroupDeepHealthCheckOnStartRepairAction(_builtins.str, Enum):
+    """
+    The action AWS PCS takes on an instance that fails the deep health check.
+    """
+    AUTO = "AUTO"
+    REPLACE = "REPLACE"
+    ISOLATE = "ISOLATE"
+    NONE = "NONE"
+
+
+@pulumi.type_token("aws-native:pcs:ComputeNodeGroupHealthMonitoringMode")
+class ComputeNodeGroupHealthMonitoringMode(_builtins.str, Enum):
+    """
+    Whether health monitoring is turned on (STANDARD) or off (NONE).
+    """
+    NONE = "NONE"
+    STANDARD = "STANDARD"
+
+
+@pulumi.type_token("aws-native:pcs:ComputeNodeGroupHealthMonitoringRepairAction")
+class ComputeNodeGroupHealthMonitoringRepairAction(_builtins.str, Enum):
+    """
+    The action AWS PCS takes on an instance that fails health monitoring.
+    """
+    AUTO = "AUTO"
+    REPLACE = "REPLACE"
+    ISOLATE = "ISOLATE"
+    NONE = "NONE"
+
+
+@pulumi.type_token("aws-native:pcs:ComputeNodeGroupLaunchTemplateMode")
+class ComputeNodeGroupLaunchTemplateMode(_builtins.str, Enum):
+    """
+    How AWS PCS gets the launch template for the compute node group. CUSTOM uses CustomLaunchTemplate. MANAGED has AWS PCS generate and manage the launch template from the instance settings; omit CustomLaunchTemplate. Defaults to CUSTOM on create.
+    """
+    CUSTOM = "CUSTOM"
+    MANAGED = "MANAGED"
 
 
 @pulumi.type_token("aws-native:pcs:ComputeNodeGroupNodeLifecycleActionsScriptCachingPolicy")

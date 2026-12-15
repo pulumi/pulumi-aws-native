@@ -16,18 +16,22 @@ namespace Pulumi.AwsNative.Route53Resolver.Outputs
     [OutputType]
     public sealed class FirewallRuleGroupFirewallRuleType
     {
+        public readonly Outputs.FirewallRuleGroupAutoAllowlistConfig? AutoAllowlist;
         public readonly Outputs.FirewallRuleGroupFirewallAdvancedContentCategoryConfig? FirewallAdvancedContentCategory;
         public readonly Outputs.FirewallRuleGroupFirewallAdvancedThreatCategoryConfig? FirewallAdvancedThreatCategory;
         public readonly Outputs.FirewallRuleGroupPartnerThreatProtectionConfig? PartnerThreatProtection;
 
         [OutputConstructor]
         private FirewallRuleGroupFirewallRuleType(
+            Outputs.FirewallRuleGroupAutoAllowlistConfig? autoAllowlist,
+
             Outputs.FirewallRuleGroupFirewallAdvancedContentCategoryConfig? firewallAdvancedContentCategory,
 
             Outputs.FirewallRuleGroupFirewallAdvancedThreatCategoryConfig? firewallAdvancedThreatCategory,
 
             Outputs.FirewallRuleGroupPartnerThreatProtectionConfig? partnerThreatProtection)
         {
+            AutoAllowlist = autoAllowlist;
             FirewallAdvancedContentCategory = firewallAdvancedContentCategory;
             FirewallAdvancedThreatCategory = firewallAdvancedThreatCategory;
             PartnerThreatProtection = partnerThreatProtection;

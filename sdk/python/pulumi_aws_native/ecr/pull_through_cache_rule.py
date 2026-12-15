@@ -24,7 +24,8 @@ class PullThroughCacheRuleArgs:
                  ecr_repository_prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  upstream_registry: pulumi.Input[Optional[_builtins.str]] = None,
                  upstream_registry_url: pulumi.Input[Optional[_builtins.str]] = None,
-                 upstream_repository_prefix: pulumi.Input[Optional[_builtins.str]] = None):
+                 upstream_repository_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 upstream_role_arn: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a PullThroughCacheRule resource.
 
@@ -47,6 +48,8 @@ class PullThroughCacheRuleArgs:
             pulumi.set(__self__, "upstream_registry_url", upstream_registry_url)
         if upstream_repository_prefix is not None:
             pulumi.set(__self__, "upstream_repository_prefix", upstream_repository_prefix)
+        if upstream_role_arn is not None:
+            pulumi.set(__self__, "upstream_role_arn", upstream_role_arn)
 
     @_builtins.property
     @pulumi.getter(name="credentialArn")
@@ -120,6 +123,15 @@ class PullThroughCacheRuleArgs:
     def upstream_repository_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "upstream_repository_prefix", value)
 
+    @_builtins.property
+    @pulumi.getter(name="upstreamRoleArn")
+    def upstream_role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "upstream_role_arn")
+
+    @upstream_role_arn.setter
+    def upstream_role_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "upstream_role_arn", value)
+
 
 @pulumi.type_token("aws-native:ecr:PullThroughCacheRule")
 class PullThroughCacheRule(pulumi.CustomResource):
@@ -133,6 +145,7 @@ class PullThroughCacheRule(pulumi.CustomResource):
                  upstream_registry: pulumi.Input[Optional[_builtins.str]] = None,
                  upstream_registry_url: pulumi.Input[Optional[_builtins.str]] = None,
                  upstream_repository_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 upstream_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
         The ``AWS::ECR::PullThroughCacheRule`` resource creates or updates a pull through cache rule. A pull through cache rule provides a way to cache images from an upstream registry in your Amazon ECR private registry.
@@ -226,6 +239,7 @@ class PullThroughCacheRule(pulumi.CustomResource):
                  upstream_registry: pulumi.Input[Optional[_builtins.str]] = None,
                  upstream_registry_url: pulumi.Input[Optional[_builtins.str]] = None,
                  upstream_repository_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 upstream_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -241,7 +255,8 @@ class PullThroughCacheRule(pulumi.CustomResource):
             __props__.__dict__["upstream_registry"] = upstream_registry
             __props__.__dict__["upstream_registry_url"] = upstream_registry_url
             __props__.__dict__["upstream_repository_prefix"] = upstream_repository_prefix
-        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["credentialArn", "customRoleArn", "ecrRepositoryPrefix", "upstreamRegistry", "upstreamRegistryUrl", "upstreamRepositoryPrefix"])
+            __props__.__dict__["upstream_role_arn"] = upstream_role_arn
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["credentialArn", "customRoleArn", "ecrRepositoryPrefix", "upstreamRegistry", "upstreamRegistryUrl", "upstreamRepositoryPrefix", "upstreamRoleArn"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(PullThroughCacheRule, __self__).__init__(
             'aws-native:ecr:PullThroughCacheRule',
@@ -271,6 +286,7 @@ class PullThroughCacheRule(pulumi.CustomResource):
         __props__.__dict__["upstream_registry"] = None
         __props__.__dict__["upstream_registry_url"] = None
         __props__.__dict__["upstream_repository_prefix"] = None
+        __props__.__dict__["upstream_role_arn"] = None
         return PullThroughCacheRule(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -326,4 +342,9 @@ class PullThroughCacheRule(pulumi.CustomResource):
         The upstream repository prefix associated with the pull through cache rule.
         """
         return pulumi.get(self, "upstream_repository_prefix")
+
+    @_builtins.property
+    @pulumi.getter(name="upstreamRoleArn")
+    def upstream_role_arn(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "upstream_role_arn")
 

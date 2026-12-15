@@ -76,6 +76,12 @@
       "properties" : {
         "RecoveryLatencyMode" : {
           "$ref" : "#/definitions/FabricLatencyMode"
+        },
+        "SwitchingMode" : {
+          "$ref" : "#/definitions/FabricSwitchingMode"
+        },
+        "SwitchingConfiguration" : {
+          "$ref" : "#/definitions/FabricSwitchingConfiguration"
         }
       },
       "required" : [ "RecoveryLatencyMode" ],
@@ -84,6 +90,34 @@
     "FabricLatencyMode" : {
       "type" : "string",
       "enum" : [ "BALANCED", "LOW_LATENCY" ]
+    },
+    "FabricSwitchingConfiguration" : {
+      "description" : "The configuration settings for switching between router inputs.",
+      "oneOf" : [ {
+        "type" : "object",
+        "title" : "Immediate",
+        "properties" : {
+          "Immediate" : {
+            "$ref" : "#/definitions/ImmediateFabricSwitchingConfiguration"
+          }
+        },
+        "required" : [ "Immediate" ],
+        "additionalProperties" : false
+      }, {
+        "type" : "object",
+        "title" : "KeyFrame",
+        "properties" : {
+          "KeyFrame" : {
+            "$ref" : "#/definitions/KeyFrameFabricSwitchingConfiguration"
+          }
+        },
+        "required" : [ "KeyFrame" ],
+        "additionalProperties" : false
+      } ]
+    },
+    "FabricSwitchingMode" : {
+      "type" : "string",
+      "enum" : [ "IMMEDIATE", "KEY_FRAME" ]
     },
     "FlowTransitEncryption" : {
       "type" : "object",
@@ -130,6 +164,24 @@
     "ForwardErrorCorrectionState" : {
       "type" : "string",
       "enum" : [ "ENABLED", "DISABLED" ]
+    },
+    "ImmediateFabricSwitchingConfiguration" : {
+      "type" : "object",
+      "description" : "The switching configuration where the router output switches to the new router input immediately. This type does not require any additional settings.",
+      "additionalProperties" : false
+    },
+    "KeyFrameFabricSwitchingConfiguration" : {
+      "type" : "object",
+      "description" : "The switching configuration where the router output waits for a key frame on the new router input before it switches.",
+      "properties" : {
+        "KeyFrameWaitMilliseconds" : {
+          "type" : "integer",
+          "maximum" : 10000,
+          "minimum" : 0,
+          "description" : "The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000."
+        }
+      },
+      "additionalProperties" : false
     },
     "MaintenanceConfiguration" : {
       "description" : "The configuration settings for maintenance operations, including preferred maintenance windows and schedules.",

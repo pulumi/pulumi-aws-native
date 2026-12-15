@@ -51,6 +51,7 @@ export class UserPool extends pulumi.CustomResource {
      * The available verified method a user can use to recover their password when they call `ForgotPassword` . You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email.
      */
     declare public readonly accountRecoverySetting: pulumi.Output<outputs.cognito.UserPoolAccountRecoverySetting | undefined>;
+    declare public readonly acrConfiguration: pulumi.Output<outputs.cognito.UserPoolAcrConfiguration | undefined>;
     /**
      * The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire.
      */
@@ -67,6 +68,7 @@ export class UserPool extends pulumi.CustomResource {
      * The attributes that you want your user pool to automatically verify. For more information, see [Verifying contact information at sign-up](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#allowing-users-to-sign-up-and-confirm-themselves) .
      */
     declare public readonly autoVerifiedAttributes: pulumi.Output<string[] | undefined>;
+    declare public readonly dcrConfiguration: pulumi.Output<outputs.cognito.UserPoolDcrConfiguration | undefined>;
     /**
      * When active, `DeletionProtection` prevents accidental deletion of your user
      * pool. Before you can delete a user pool that you have protected against deletion, you
@@ -219,9 +221,11 @@ export class UserPool extends pulumi.CustomResource {
         opts = opts || {};
         if (!opts.id) {
             resourceInputs["accountRecoverySetting"] = args?.accountRecoverySetting;
+            resourceInputs["acrConfiguration"] = args?.acrConfiguration;
             resourceInputs["adminCreateUserConfig"] = args?.adminCreateUserConfig;
             resourceInputs["aliasAttributes"] = args?.aliasAttributes;
             resourceInputs["autoVerifiedAttributes"] = args?.autoVerifiedAttributes;
+            resourceInputs["dcrConfiguration"] = args?.dcrConfiguration;
             resourceInputs["deletionProtection"] = args?.deletionProtection;
             resourceInputs["deviceConfiguration"] = args?.deviceConfiguration;
             resourceInputs["emailAuthenticationMessage"] = args?.emailAuthenticationMessage;
@@ -256,10 +260,12 @@ export class UserPool extends pulumi.CustomResource {
             resourceInputs["userPoolId"] = undefined /*out*/;
         } else {
             resourceInputs["accountRecoverySetting"] = undefined /*out*/;
+            resourceInputs["acrConfiguration"] = undefined /*out*/;
             resourceInputs["adminCreateUserConfig"] = undefined /*out*/;
             resourceInputs["aliasAttributes"] = undefined /*out*/;
             resourceInputs["arn"] = undefined /*out*/;
             resourceInputs["autoVerifiedAttributes"] = undefined /*out*/;
+            resourceInputs["dcrConfiguration"] = undefined /*out*/;
             resourceInputs["deletionProtection"] = undefined /*out*/;
             resourceInputs["deviceConfiguration"] = undefined /*out*/;
             resourceInputs["emailAuthenticationMessage"] = undefined /*out*/;
@@ -305,6 +311,7 @@ export interface UserPoolArgs {
      * The available verified method a user can use to recover their password when they call `ForgotPassword` . You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email.
      */
     accountRecoverySetting?: pulumi.Input<inputs.cognito.UserPoolAccountRecoverySettingArgs | undefined>;
+    acrConfiguration?: pulumi.Input<inputs.cognito.UserPoolAcrConfigurationArgs | undefined>;
     /**
      * The settings for administrator creation of users in a user pool. Contains settings for allowing user sign-up, customizing invitation messages to new users, and the amount of time before temporary passwords expire.
      */
@@ -317,6 +324,7 @@ export interface UserPoolArgs {
      * The attributes that you want your user pool to automatically verify. For more information, see [Verifying contact information at sign-up](https://docs.aws.amazon.com/cognito/latest/developerguide/signing-up-users-in-your-app.html#allowing-users-to-sign-up-and-confirm-themselves) .
      */
     autoVerifiedAttributes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    dcrConfiguration?: pulumi.Input<inputs.cognito.UserPoolDcrConfigurationArgs | undefined>;
     /**
      * When active, `DeletionProtection` prevents accidental deletion of your user
      * pool. Before you can delete a user pool that you have protected against deletion, you

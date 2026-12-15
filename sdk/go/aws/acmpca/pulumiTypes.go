@@ -2112,6 +2112,146 @@ func (o CertificateAuthorityRevocationConfigurationPtrOutput) OcspConfiguration(
 	}).(CertificateAuthorityOcspConfigurationPtrOutput)
 }
 
+// The service affiliation of a service-affiliated certificate authority. A service-affiliated certificate authority issues certificates only for the single AWS service named by its affiliation, and requires UsageMode to be set to SERVICE_AFFILIATED at creation. A certificate authority whose affiliation requires multiple Regions (for example, IAM_WORKLOAD_IDENTITY) is created as a multi-Region primary; its Region replicas are created and managed outside CloudFormation, and while any replica exists the certificate authority cannot be deleted, so stack deletion fails until every replica is removed.
+type CertificateAuthorityServiceAffiliation struct {
+	// The token that names the single AWS service permitted to issue from the CA.
+	ServiceAffiliationCode string `pulumi:"serviceAffiliationCode"`
+}
+
+// CertificateAuthorityServiceAffiliationInput is an input type that accepts CertificateAuthorityServiceAffiliationArgs and CertificateAuthorityServiceAffiliationOutput values.
+// You can construct a concrete instance of `CertificateAuthorityServiceAffiliationInput` via:
+//
+//	CertificateAuthorityServiceAffiliationArgs{...}
+type CertificateAuthorityServiceAffiliationInput interface {
+	pulumi.Input
+
+	ToCertificateAuthorityServiceAffiliationOutput() CertificateAuthorityServiceAffiliationOutput
+	ToCertificateAuthorityServiceAffiliationOutputWithContext(context.Context) CertificateAuthorityServiceAffiliationOutput
+}
+
+// The service affiliation of a service-affiliated certificate authority. A service-affiliated certificate authority issues certificates only for the single AWS service named by its affiliation, and requires UsageMode to be set to SERVICE_AFFILIATED at creation. A certificate authority whose affiliation requires multiple Regions (for example, IAM_WORKLOAD_IDENTITY) is created as a multi-Region primary; its Region replicas are created and managed outside CloudFormation, and while any replica exists the certificate authority cannot be deleted, so stack deletion fails until every replica is removed.
+type CertificateAuthorityServiceAffiliationArgs struct {
+	// The token that names the single AWS service permitted to issue from the CA.
+	ServiceAffiliationCode pulumi.StringInput `pulumi:"serviceAffiliationCode"`
+}
+
+func (CertificateAuthorityServiceAffiliationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CertificateAuthorityServiceAffiliation)(nil)).Elem()
+}
+
+func (i CertificateAuthorityServiceAffiliationArgs) ToCertificateAuthorityServiceAffiliationOutput() CertificateAuthorityServiceAffiliationOutput {
+	return i.ToCertificateAuthorityServiceAffiliationOutputWithContext(context.Background())
+}
+
+func (i CertificateAuthorityServiceAffiliationArgs) ToCertificateAuthorityServiceAffiliationOutputWithContext(ctx context.Context) CertificateAuthorityServiceAffiliationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CertificateAuthorityServiceAffiliationOutput)
+}
+
+func (i CertificateAuthorityServiceAffiliationArgs) ToCertificateAuthorityServiceAffiliationPtrOutput() CertificateAuthorityServiceAffiliationPtrOutput {
+	return i.ToCertificateAuthorityServiceAffiliationPtrOutputWithContext(context.Background())
+}
+
+func (i CertificateAuthorityServiceAffiliationArgs) ToCertificateAuthorityServiceAffiliationPtrOutputWithContext(ctx context.Context) CertificateAuthorityServiceAffiliationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CertificateAuthorityServiceAffiliationOutput).ToCertificateAuthorityServiceAffiliationPtrOutputWithContext(ctx)
+}
+
+// CertificateAuthorityServiceAffiliationPtrInput is an input type that accepts CertificateAuthorityServiceAffiliationArgs, CertificateAuthorityServiceAffiliationPtr and CertificateAuthorityServiceAffiliationPtrOutput values.
+// You can construct a concrete instance of `CertificateAuthorityServiceAffiliationPtrInput` via:
+//
+//	        CertificateAuthorityServiceAffiliationArgs{...}
+//
+//	or:
+//
+//	        nil
+type CertificateAuthorityServiceAffiliationPtrInput interface {
+	pulumi.Input
+
+	ToCertificateAuthorityServiceAffiliationPtrOutput() CertificateAuthorityServiceAffiliationPtrOutput
+	ToCertificateAuthorityServiceAffiliationPtrOutputWithContext(context.Context) CertificateAuthorityServiceAffiliationPtrOutput
+}
+
+type certificateAuthorityServiceAffiliationPtrType CertificateAuthorityServiceAffiliationArgs
+
+func CertificateAuthorityServiceAffiliationPtr(v *CertificateAuthorityServiceAffiliationArgs) CertificateAuthorityServiceAffiliationPtrInput {
+	return (*certificateAuthorityServiceAffiliationPtrType)(v)
+}
+
+func (*certificateAuthorityServiceAffiliationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CertificateAuthorityServiceAffiliation)(nil)).Elem()
+}
+
+func (i *certificateAuthorityServiceAffiliationPtrType) ToCertificateAuthorityServiceAffiliationPtrOutput() CertificateAuthorityServiceAffiliationPtrOutput {
+	return i.ToCertificateAuthorityServiceAffiliationPtrOutputWithContext(context.Background())
+}
+
+func (i *certificateAuthorityServiceAffiliationPtrType) ToCertificateAuthorityServiceAffiliationPtrOutputWithContext(ctx context.Context) CertificateAuthorityServiceAffiliationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CertificateAuthorityServiceAffiliationPtrOutput)
+}
+
+// The service affiliation of a service-affiliated certificate authority. A service-affiliated certificate authority issues certificates only for the single AWS service named by its affiliation, and requires UsageMode to be set to SERVICE_AFFILIATED at creation. A certificate authority whose affiliation requires multiple Regions (for example, IAM_WORKLOAD_IDENTITY) is created as a multi-Region primary; its Region replicas are created and managed outside CloudFormation, and while any replica exists the certificate authority cannot be deleted, so stack deletion fails until every replica is removed.
+type CertificateAuthorityServiceAffiliationOutput struct{ *pulumi.OutputState }
+
+func (CertificateAuthorityServiceAffiliationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CertificateAuthorityServiceAffiliation)(nil)).Elem()
+}
+
+func (o CertificateAuthorityServiceAffiliationOutput) ToCertificateAuthorityServiceAffiliationOutput() CertificateAuthorityServiceAffiliationOutput {
+	return o
+}
+
+func (o CertificateAuthorityServiceAffiliationOutput) ToCertificateAuthorityServiceAffiliationOutputWithContext(ctx context.Context) CertificateAuthorityServiceAffiliationOutput {
+	return o
+}
+
+func (o CertificateAuthorityServiceAffiliationOutput) ToCertificateAuthorityServiceAffiliationPtrOutput() CertificateAuthorityServiceAffiliationPtrOutput {
+	return o.ToCertificateAuthorityServiceAffiliationPtrOutputWithContext(context.Background())
+}
+
+func (o CertificateAuthorityServiceAffiliationOutput) ToCertificateAuthorityServiceAffiliationPtrOutputWithContext(ctx context.Context) CertificateAuthorityServiceAffiliationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CertificateAuthorityServiceAffiliation) *CertificateAuthorityServiceAffiliation {
+		return &v
+	}).(CertificateAuthorityServiceAffiliationPtrOutput)
+}
+
+// The token that names the single AWS service permitted to issue from the CA.
+func (o CertificateAuthorityServiceAffiliationOutput) ServiceAffiliationCode() pulumi.StringOutput {
+	return o.ApplyT(func(v CertificateAuthorityServiceAffiliation) string { return v.ServiceAffiliationCode }).(pulumi.StringOutput)
+}
+
+type CertificateAuthorityServiceAffiliationPtrOutput struct{ *pulumi.OutputState }
+
+func (CertificateAuthorityServiceAffiliationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CertificateAuthorityServiceAffiliation)(nil)).Elem()
+}
+
+func (o CertificateAuthorityServiceAffiliationPtrOutput) ToCertificateAuthorityServiceAffiliationPtrOutput() CertificateAuthorityServiceAffiliationPtrOutput {
+	return o
+}
+
+func (o CertificateAuthorityServiceAffiliationPtrOutput) ToCertificateAuthorityServiceAffiliationPtrOutputWithContext(ctx context.Context) CertificateAuthorityServiceAffiliationPtrOutput {
+	return o
+}
+
+func (o CertificateAuthorityServiceAffiliationPtrOutput) Elem() CertificateAuthorityServiceAffiliationOutput {
+	return o.ApplyT(func(v *CertificateAuthorityServiceAffiliation) CertificateAuthorityServiceAffiliation {
+		if v != nil {
+			return *v
+		}
+		var ret CertificateAuthorityServiceAffiliation
+		return ret
+	}).(CertificateAuthorityServiceAffiliationOutput)
+}
+
+// The token that names the single AWS service permitted to issue from the CA.
+func (o CertificateAuthorityServiceAffiliationPtrOutput) ServiceAffiliationCode() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CertificateAuthorityServiceAffiliation) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.ServiceAffiliationCode
+	}).(pulumi.StringPtrOutput)
+}
+
 // Structure that contains X.500 distinguished name information for your CA.
 type CertificateAuthoritySubject struct {
 	CommonName                 *string                               `pulumi:"commonName"`
@@ -4677,6 +4817,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CertificateAuthorityOtherNamePtrInput)(nil)).Elem(), CertificateAuthorityOtherNameArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CertificateAuthorityRevocationConfigurationInput)(nil)).Elem(), CertificateAuthorityRevocationConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CertificateAuthorityRevocationConfigurationPtrInput)(nil)).Elem(), CertificateAuthorityRevocationConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CertificateAuthorityServiceAffiliationInput)(nil)).Elem(), CertificateAuthorityServiceAffiliationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CertificateAuthorityServiceAffiliationPtrInput)(nil)).Elem(), CertificateAuthorityServiceAffiliationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CertificateAuthoritySubjectInput)(nil)).Elem(), CertificateAuthoritySubjectArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CertificateAuthoritySubjectPtrInput)(nil)).Elem(), CertificateAuthoritySubjectArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CertificateCustomAttributeInput)(nil)).Elem(), CertificateCustomAttributeArgs{})
@@ -4728,6 +4870,8 @@ func init() {
 	pulumi.RegisterOutputType(CertificateAuthorityOtherNamePtrOutput{})
 	pulumi.RegisterOutputType(CertificateAuthorityRevocationConfigurationOutput{})
 	pulumi.RegisterOutputType(CertificateAuthorityRevocationConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(CertificateAuthorityServiceAffiliationOutput{})
+	pulumi.RegisterOutputType(CertificateAuthorityServiceAffiliationPtrOutput{})
 	pulumi.RegisterOutputType(CertificateAuthoritySubjectOutput{})
 	pulumi.RegisterOutputType(CertificateAuthoritySubjectPtrOutput{})
 	pulumi.RegisterOutputType(CertificateCustomAttributeOutput{})

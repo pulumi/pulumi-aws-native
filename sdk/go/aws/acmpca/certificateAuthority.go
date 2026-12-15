@@ -277,6 +277,8 @@ type CertificateAuthority struct {
 	KeyStorageSecurityStandard pulumi.StringPtrOutput `pulumi:"keyStorageSecurityStandard"`
 	// Certificate revocation information used by the CreateCertificateAuthority and UpdateCertificateAuthority actions.
 	RevocationConfiguration CertificateAuthorityRevocationConfigurationPtrOutput `pulumi:"revocationConfiguration"`
+	// The service affiliation of a service-affiliated certificate authority (SACA).
+	ServiceAffiliation CertificateAuthorityServiceAffiliationPtrOutput `pulumi:"serviceAffiliation"`
 	// Algorithm your CA uses to sign certificate requests.
 	SigningAlgorithm pulumi.StringOutput `pulumi:"signingAlgorithm"`
 	// Structure that contains X.500 distinguished name information for your CA.
@@ -285,7 +287,7 @@ type CertificateAuthority struct {
 	Tags aws.TagArrayOutput `pulumi:"tags"`
 	// The type of the certificate authority.
 	Type pulumi.StringOutput `pulumi:"type"`
-	// Usage mode of the ceritificate authority.
+	// Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
 	UsageMode pulumi.StringPtrOutput `pulumi:"usageMode"`
 }
 
@@ -312,6 +314,7 @@ func NewCertificateAuthority(ctx *pulumi.Context,
 		"csrExtensions",
 		"keyAlgorithm",
 		"keyStorageSecurityStandard",
+		"serviceAffiliation",
 		"signingAlgorithm",
 		"subject",
 		"type",
@@ -365,6 +368,8 @@ type certificateAuthorityArgs struct {
 	KeyStorageSecurityStandard *string `pulumi:"keyStorageSecurityStandard"`
 	// Certificate revocation information used by the CreateCertificateAuthority and UpdateCertificateAuthority actions.
 	RevocationConfiguration *CertificateAuthorityRevocationConfiguration `pulumi:"revocationConfiguration"`
+	// The service affiliation of a service-affiliated certificate authority (SACA).
+	ServiceAffiliation *CertificateAuthorityServiceAffiliation `pulumi:"serviceAffiliation"`
 	// Algorithm your CA uses to sign certificate requests.
 	SigningAlgorithm string `pulumi:"signingAlgorithm"`
 	// Structure that contains X.500 distinguished name information for your CA.
@@ -373,7 +378,7 @@ type certificateAuthorityArgs struct {
 	Tags []aws.Tag `pulumi:"tags"`
 	// The type of the certificate authority.
 	Type string `pulumi:"type"`
-	// Usage mode of the ceritificate authority.
+	// Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
 	UsageMode *string `pulumi:"usageMode"`
 }
 
@@ -387,6 +392,8 @@ type CertificateAuthorityArgs struct {
 	KeyStorageSecurityStandard pulumi.StringPtrInput
 	// Certificate revocation information used by the CreateCertificateAuthority and UpdateCertificateAuthority actions.
 	RevocationConfiguration CertificateAuthorityRevocationConfigurationPtrInput
+	// The service affiliation of a service-affiliated certificate authority (SACA).
+	ServiceAffiliation CertificateAuthorityServiceAffiliationPtrInput
 	// Algorithm your CA uses to sign certificate requests.
 	SigningAlgorithm pulumi.StringInput
 	// Structure that contains X.500 distinguished name information for your CA.
@@ -395,7 +402,7 @@ type CertificateAuthorityArgs struct {
 	Tags aws.TagArrayInput
 	// The type of the certificate authority.
 	Type pulumi.StringInput
-	// Usage mode of the ceritificate authority.
+	// Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
 	UsageMode pulumi.StringPtrInput
 }
 
@@ -468,6 +475,13 @@ func (o CertificateAuthorityOutput) RevocationConfiguration() CertificateAuthori
 	}).(CertificateAuthorityRevocationConfigurationPtrOutput)
 }
 
+// The service affiliation of a service-affiliated certificate authority (SACA).
+func (o CertificateAuthorityOutput) ServiceAffiliation() CertificateAuthorityServiceAffiliationPtrOutput {
+	return o.ApplyT(func(v *CertificateAuthority) CertificateAuthorityServiceAffiliationPtrOutput {
+		return v.ServiceAffiliation
+	}).(CertificateAuthorityServiceAffiliationPtrOutput)
+}
+
 // Algorithm your CA uses to sign certificate requests.
 func (o CertificateAuthorityOutput) SigningAlgorithm() pulumi.StringOutput {
 	return o.ApplyT(func(v *CertificateAuthority) pulumi.StringOutput { return v.SigningAlgorithm }).(pulumi.StringOutput)
@@ -488,7 +502,7 @@ func (o CertificateAuthorityOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *CertificateAuthority) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// Usage mode of the ceritificate authority.
+// Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
 func (o CertificateAuthorityOutput) UsageMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CertificateAuthority) pulumi.StringPtrOutput { return v.UsageMode }).(pulumi.StringPtrOutput)
 }

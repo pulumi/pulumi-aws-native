@@ -464,6 +464,16 @@ export namespace acmpca {
     }
 
     /**
+     * The service affiliation of a service-affiliated certificate authority. A service-affiliated certificate authority issues certificates only for the single AWS service named by its affiliation, and requires UsageMode to be set to SERVICE_AFFILIATED at creation. A certificate authority whose affiliation requires multiple Regions (for example, IAM_WORKLOAD_IDENTITY) is created as a multi-Region primary; its Region replicas are created and managed outside CloudFormation, and while any replica exists the certificate authority cannot be deleted, so stack deletion fails until every replica is removed.
+     */
+    export interface CertificateAuthorityServiceAffiliation {
+        /**
+         * The token that names the single AWS service permitted to issue from the CA.
+         */
+        serviceAffiliationCode: string;
+    }
+
+    /**
      * Structure that contains X.500 distinguished name information for your CA.
      */
     export interface CertificateAuthoritySubject {
@@ -790,6 +800,16 @@ export namespace acmpca {
 
 export namespace agentregistry {
     /**
+     * The identifier value. Exactly one member is set.
+     */
+    export interface PublisherIdentifier {
+        /**
+         * The fully qualified domain name (RFC 1035/1123) with at least two labels, in lowercase. The service stores domain names in lowercase, so specify the value in lowercase to avoid drift.
+         */
+        domain: string;
+    }
+
+    /**
      * Configuration for the registry's record approval workflow.
      */
     export interface RegistryApprovalConfiguration {
@@ -852,7 +872,7 @@ export namespace agentregistry {
          */
         customClaims?: outputs.agentregistry.RegistryCustomClaimValidationType[];
         /**
-         * The OpenID Connect discovery URL used to retrieve the identity provider's metadata and signing keys.
+         * The OpenID Connect discovery or OAuth 2.0 authorization server metadata URL used to retrieve the identity provider's metadata and signing keys. The URL contains /.well-known/openid-configuration or /.well-known/oauth-authorization-server, respectively.
          */
         discoveryUrl: string;
     }
@@ -912,6 +932,14 @@ export namespace agentregistry {
      */
     export interface RegistryRecordAgentSkillsAdditionalData {
         skillMd?: outputs.agentregistry.RegistryRecordAgentSkillsMdDescriptor;
+        /**
+         * The source that the registry synchronizes the full skill package from. You can't set it together with SkillMd.Source or SkillMd Data.
+         */
+        skillPackage?: outputs.agentregistry.RegistryRecordAgentSkillsPackageDescriptor;
+        /**
+         * The provider-specific settings of the record's skill source.
+         */
+        sourceConfiguration?: outputs.agentregistry.RegistryRecordAgentSkillsSourceConfiguration;
     }
 
     /**
@@ -936,6 +964,36 @@ export namespace agentregistry {
          */
         dataSchemaVersion?: string;
         source?: outputs.agentregistry.RegistryRecordSkillMdSource;
+    }
+
+    /**
+     * The skill package descriptor. It names the source that the registry synchronizes a skill package (a ZIP archive that follows the Agent Skills specification) from. The registry validates the package, stores it, and sets SkillMd Data from the package's SKILL.md.
+     */
+    export interface RegistryRecordAgentSkillsPackageDescriptor {
+        /**
+         * The source of the skill package, as an s3:// URL of a ZIP object.
+         */
+        source?: outputs.agentregistry.RegistryRecordSkillMdSource;
+    }
+
+    /**
+     * The provider-specific settings of a skill source. Specify the member that matches the source's provider, such as S3 for an Amazon S3 source.
+     */
+    export interface RegistryRecordAgentSkillsSourceConfiguration {
+        /**
+         * The settings of an Amazon S3 source.
+         */
+        s3: outputs.agentregistry.RegistryRecordS3SourceConfiguration;
+    }
+
+    /**
+     * The skill package that the registry stores for the record.
+     */
+    export interface RegistryRecordArtifact {
+        /**
+         * The SHA-256 checksum of the skill package, as 64 lowercase hexadecimal characters.
+         */
+        sha256?: string;
     }
 
     /**
@@ -1070,20 +1128,76 @@ export namespace agentregistry {
     }
 
     /**
-     * Source configuration for a SkillMd document. Unlike MCP/A2A sources, SkillMd does not support credential providers.
+     * The settings of a skill source that the registry reads from Amazon S3.
+     */
+    export interface RegistryRecordS3SourceConfiguration {
+        /**
+         * The ID of the AWS account that owns the source bucket. The registry checks that the bucket belongs to this account each time it reads the source. If you omit it for a source that uses an IAM role, the registry expects the bucket in the role's account. A source without a credential provider, which the registry reads as a public object, requires it.
+         */
+        bucketOwnerAccountId?: string;
+    }
+
+    /**
+     * An Amazon S3 source that the registry synchronized the skill content from, and the object version that it read. At most one of VersionId and ETag is set.
+     */
+    export interface RegistryRecordS3SynchronizedSource {
+        /**
+         * The entity tag (ETag) of the object that the registry read, without quotes, when the object has no version ID. Not recorded for a SKILL.md source on a registry that is encrypted with a customer managed key.
+         */
+        eTag?: string;
+        /**
+         * The timestamp when the registry read the source.
+         */
+        synchronizedAt: string;
+        /**
+         * The version ID of the object that the registry read. Absent when the bucket isn't versioned.
+         */
+        versionId?: string;
+    }
+
+    /**
+     * The source that the registry synchronizes agent skills content from: a SKILL.md document in SkillMd.Source, or a skill package in SkillPackage.Source.
      */
     export interface RegistryRecordSkillMdSource {
         fromUrl?: outputs.agentregistry.RegistryRecordSkillMdSourceFromUrl;
     }
 
     /**
-     * URL-based source for SkillMd content (sync is skipped; content is provided inline via Data).
+     * URL-based source of agent skills content. With an s3:// URL, the registry reads the Amazon S3 object when the record is created, and again whenever the URL, the credential provider or the bucket owner changes. Each read replaces the SKILL.md Data and sets the record's Name and Description from the name and description in the SKILL.md frontmatter, so set Name and Description to the same values and don't set SkillMd Data. An https:// URL is a reference URL that the registry doesn't synchronize from: where Amazon S3 skill synchronization is available, the registry accepts an https:// URL only on a record that already stores it, with the content provided inline in SkillMd Data.
      */
     export interface RegistryRecordSkillMdSourceFromUrl {
         /**
-         * URL source for the SkillMd document.
+         * The credential provider that the registry uses to read the source. For an Amazon S3 source, specify an IAM role in your account that the agent-registry.amazonaws.com service principal can assume and that can read the object. Omit it to read a public object, and set SourceConfiguration.S3.BucketOwnerAccountId instead.
+         */
+        credentialProviderConfigurations?: outputs.agentregistry.RegistryRecordSkillSourceCredentialProviderConfiguration[];
+        /**
+         * The URL of the source. For synchronization, specify an s3://<bucket>/<key> URL that names one object in a bucket in the same AWS Region as the registry: a SKILL.md object for SkillMd, or a skill package ZIP object for SkillPackage.
          */
         url: string;
+    }
+
+    /**
+     * A credential provider configuration that the registry uses to read an agent skills source. An Amazon S3 source takes an IAM role.
+     */
+    export interface RegistryRecordSkillSourceCredentialProviderConfiguration {
+        /**
+         * The credential provider details.
+         */
+        credentialProvider: outputs.agentregistry.RegistryRecordSkillSourceCredentialProviderUnion;
+        /**
+         * The type of the credential provider.
+         */
+        credentialProviderType: enums.agentregistry.RegistryRecordSkillSourceCredentialProviderConfigurationCredentialProviderType;
+    }
+
+    /**
+     * The credential provider details of an agent skills source. Specify IamCredentialProvider.
+     */
+    export interface RegistryRecordSkillSourceCredentialProviderUnion {
+        /**
+         * The IAM role that the registry assumes to read the source. For an Amazon S3 source, omit Service or set it to s3, and omit Region or set it to the registry's Region.
+         */
+        iamCredentialProvider?: outputs.agentregistry.RegistryRecordIamCredentialProvider;
     }
 
     /**
@@ -1101,6 +1215,16 @@ export namespace agentregistry {
          * URL source for descriptor content.
          */
         url: string;
+    }
+
+    /**
+     * The source that the registry last synchronized the record's skill content from.
+     */
+    export interface RegistryRecordSynchronizedSource {
+        /**
+         * The Amazon S3 source that the registry read.
+         */
+        s3: outputs.agentregistry.RegistryRecordS3SynchronizedSource;
     }
 
     /**
@@ -1470,6 +1594,913 @@ export namespace amplify {
          * The prefix setting for the subdomain.
          */
         prefix: string;
+    }
+
+}
+
+export namespace amplifygen3 {
+    /**
+     * Delivery of access logs to CloudWatch Logs.
+     */
+    export interface AppAccessLogCloudWatchLogsConfig {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.AppAccessLogCloudWatchLogsConfigStatus;
+    }
+
+    /**
+     * Access log delivery settings.
+     */
+    export interface AppAccessLogConfig {
+        /**
+         * Delivery of access logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: outputs.amplifygen3.AppAccessLogCloudWatchLogsConfig;
+        /**
+         * Delivery of access logs to Amazon S3.
+         */
+        s3Config?: outputs.amplifygen3.AppAccessLogS3Config;
+    }
+
+    /**
+     * Delivery of access logs to Amazon S3.
+     */
+    export interface AppAccessLogS3Config {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.AppAccessLogS3ConfigStatus;
+    }
+
+    /**
+     * The app's backend. An empty object adds a backend with default settings. Removing it deletes the backend and its data.
+     */
+    export interface AppBackend {
+        /**
+         * Where the migration files are, as a path from the root of the source.
+         */
+        migrationsDirectory?: string;
+    }
+
+    /**
+     * How the app's frontend is built.
+     */
+    export interface AppBuildConfig {
+        /**
+         * The command that builds the app.
+         */
+        buildCommand: string;
+        /**
+         * The command that installs dependencies.
+         */
+        installCommand: string;
+        /**
+         * The directory that the build writes its output to.
+         */
+        outputDirectory: string;
+        /**
+         * The directory, relative to the repository root, that the build runs in.
+         */
+        rootDirectory?: string;
+    }
+
+    /**
+     * Delivery of database logs to CloudWatch Logs.
+     */
+    export interface AppDatabaseCloudWatchLogsConfig {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.AppDatabaseCloudWatchLogsConfigStatus;
+    }
+
+    /**
+     * Database settings for the environment's backend.
+     */
+    export interface AppDatabaseConfig {
+        /**
+         * The number of days to keep database backups.
+         */
+        backupRetentionDays?: number;
+        /**
+         * The maximum backend capacity units.
+         */
+        maxBackendCapacityUnits?: number;
+    }
+
+    /**
+     * Database log delivery settings.
+     */
+    export interface AppDatabaseLogConfig {
+        /**
+         * Delivery of database logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: outputs.amplifygen3.AppDatabaseCloudWatchLogsConfig;
+        /**
+         * Delivery of database logs to Amazon S3.
+         */
+        s3Config?: outputs.amplifygen3.AppDatabaseS3Config;
+    }
+
+    /**
+     * Delivery of database logs to Amazon S3.
+     */
+    export interface AppDatabaseS3Config {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.AppDatabaseS3ConfigStatus;
+    }
+
+    /**
+     * How the environment alias routes traffic.
+     */
+    export interface AppEnvironmentAliasConfig {
+        /**
+         * The routing mode.
+         */
+        routingMode?: enums.amplifygen3.AppEnvironmentAliasConfigRoutingMode;
+    }
+
+    /**
+     * Backend settings for the environment.
+     */
+    export interface AppEnvironmentBackend {
+        /**
+         * The authentication configuration document.
+         */
+        auth?: any;
+        /**
+         * Database settings for the environment's backend.
+         */
+        database?: outputs.amplifygen3.AppDatabaseConfig;
+        /**
+         * Database log delivery settings.
+         */
+        databaseLogConfig?: outputs.amplifygen3.AppDatabaseLogConfig;
+    }
+
+    /**
+     * The source configuration of the environment.
+     */
+    export interface AppEnvironmentSourceConfig {
+        /**
+         * The Git branches the environment deploys from.
+         */
+        gitSource: outputs.amplifygen3.AppGitSource;
+    }
+
+    /**
+     * An environment variable for one of the app's prescribed environments.
+     */
+    export interface AppEnvironmentVariable {
+        /**
+         * A comment about the environment variable.
+         */
+        comment?: string;
+        /**
+         * The name of the environment variable.
+         */
+        key: string;
+        /**
+         * Where the environment variable is available.
+         */
+        scope?: enums.amplifygen3.AppEnvironmentVariableScope;
+        /**
+         * Whether the value is plaintext or sensitive.
+         */
+        type: enums.amplifygen3.AppEnvironmentVariableType;
+        /**
+         * The write-only value of the environment variable.
+         */
+        value?: string;
+    }
+
+    /**
+     * Web hosting settings for the environment.
+     */
+    export interface AppEnvironmentWeb {
+        /**
+         * Access log delivery settings.
+         */
+        accessLogConfig?: outputs.amplifygen3.AppAccessLogConfig;
+        /**
+         * How the environment alias routes traffic.
+         */
+        environmentAliasConfig?: outputs.amplifygen3.AppEnvironmentAliasConfig;
+        /**
+         * Skew protection settings.
+         */
+        skewProtectionConfig?: outputs.amplifygen3.AppSkewProtectionConfig;
+    }
+
+    /**
+     * A GitHub repository source.
+     */
+    export interface AppGitHubSource {
+        /**
+         * The branch that the production environment deploys. CreateApp uses it only to set the branch patterns of the production and preview environments; the app does not keep it.
+         */
+        productionBranch: string;
+        /**
+         * The URL of the repository.
+         */
+        repositoryUrl: string;
+    }
+
+    /**
+     * A GitLab repository source.
+     */
+    export interface AppGitLabSource {
+        /**
+         * The owner of the repository.
+         */
+        owner: string;
+        /**
+         * The branch that the production environment deploys. CreateApp uses it only to set the branch patterns of the production and preview environments; the app does not keep it.
+         */
+        productionBranch: string;
+        /**
+         * The URL of the repository.
+         */
+        repositoryUrl: string;
+    }
+
+    /**
+     * The Git branches the environment deploys from.
+     */
+    export interface AppGitSource {
+        /**
+         * Patterns of the branches that the environment deploys.
+         */
+        branchMatchPatterns: string[];
+        /**
+         * The Git events that start a deployment.
+         */
+        deploymentTriggerEvents?: enums.amplifygen3.AppGitSourceDeploymentTriggerEventsItem[];
+    }
+
+    /**
+     * How deployments roll out to the environment.
+     */
+    export interface AppGradualRolloutConfig {
+        /**
+         * A preset gradual rollout strategy.
+         */
+        presetConfig: outputs.amplifygen3.AppPresetConfig;
+    }
+
+    /**
+     * The network connectors that the environment's build and runtime compute use.
+     */
+    export interface AppNetworkConfig {
+        /**
+         * The ARN of the network connector that builds use.
+         */
+        buildNetworkConnectorArn?: string;
+        /**
+         * The ARN of the network connector that runtime compute uses.
+         */
+        computeNetworkConnectorArn?: string;
+    }
+
+    /**
+     * Configuration of one of the two environments that every app has.
+     */
+    export interface AppPrescribedEnvironment {
+        /**
+         * Backend settings for the environment.
+         */
+        backend?: outputs.amplifygen3.AppEnvironmentBackend;
+        /**
+         * When the environment was created.
+         */
+        createdAt?: string;
+        /**
+         * The ARN of the environment.
+         */
+        environmentArn?: string;
+        /**
+         * The name of the environment.
+         */
+        environmentName?: string;
+        /**
+         * The ARN of the IAM role that the environment's compute assumes.
+         */
+        environmentRoleArn: string;
+        /**
+         * SCOPED limits the role with session policies; FULL assumes it with its full permissions.
+         */
+        environmentRolePermissionMode?: enums.amplifygen3.AppPrescribedEnvironmentEnvironmentRolePermissionMode;
+        /**
+         * Environment variables for the environment. Changes take effect on the next deployment.
+         */
+        environmentVariables?: outputs.amplifygen3.AppEnvironmentVariable[];
+        /**
+         * How deployments roll out to the environment.
+         */
+        gradualRolloutConfig?: outputs.amplifygen3.AppGradualRolloutConfig;
+        /**
+         * The network connectors that the environment's build and runtime compute use.
+         */
+        networkConfig?: outputs.amplifygen3.AppNetworkConfig;
+        /**
+         * The source configuration of the environment.
+         */
+        sourceConfig?: outputs.amplifygen3.AppEnvironmentSourceConfig;
+        /**
+         * WAF log delivery settings.
+         */
+        wafLogConfigs?: outputs.amplifygen3.AppWafLogConfig[];
+        /**
+         * Web hosting settings for the environment.
+         */
+        web?: outputs.amplifygen3.AppEnvironmentWeb;
+    }
+
+    /**
+     * A preset gradual rollout strategy.
+     */
+    export interface AppPresetConfig {
+        /**
+         * The rollout preset.
+         */
+        preset: enums.amplifygen3.AppPresetConfigPreset;
+    }
+
+    /**
+     * Skew protection settings.
+     */
+    export interface AppSkewProtectionConfig {
+        /**
+         * The maximum age of the skew protection cookie, in seconds.
+         */
+        cookieMaxAgeSeconds?: number;
+        /**
+         * Whether skew protection is enabled.
+         */
+        status?: enums.amplifygen3.AppSkewProtectionConfigStatus;
+    }
+
+    /**
+     * The Git repository the app builds from. Specify exactly one source.
+     */
+    export interface AppSourceConfig {
+        /**
+         * A GitHub repository source.
+         */
+        gitHubSource?: outputs.amplifygen3.AppGitHubSource;
+        /**
+         * A GitLab repository source.
+         */
+        gitLabSource?: outputs.amplifygen3.AppGitLabSource;
+    }
+
+    /**
+     * Delivery of WAF logs to CloudWatch Logs.
+     */
+    export interface AppWafCloudWatchLogsConfig {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Which requests to log.
+         */
+        scope?: enums.amplifygen3.AppWafCloudWatchLogsConfigScope;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.AppWafCloudWatchLogsConfigStatus;
+    }
+
+    /**
+     * WAF log delivery settings.
+     */
+    export interface AppWafLogConfig {
+        /**
+         * Delivery of WAF logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: outputs.amplifygen3.AppWafCloudWatchLogsConfig;
+        /**
+         * Delivery of WAF logs to Amazon S3.
+         */
+        s3Config?: outputs.amplifygen3.AppWafS3Config;
+    }
+
+    /**
+     * Delivery of WAF logs to Amazon S3.
+     */
+    export interface AppWafS3Config {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Which requests to log.
+         */
+        scope?: enums.amplifygen3.AppWafS3ConfigScope;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.AppWafS3ConfigStatus;
+    }
+
+    /**
+     * Web hosting settings for the app.
+     */
+    export interface AppWeb {
+        /**
+         * How the app's frontend is built.
+         */
+        buildConfig?: outputs.amplifygen3.AppBuildConfig;
+    }
+
+    /**
+     * Routes the domain to an alias of an environment.
+     */
+    export interface DomainAssociationAliasRouting {
+        /**
+         * The ARN of the alias.
+         */
+        aliasArn: string;
+    }
+
+    /**
+     * Redirects requests for the domain to a URL.
+     */
+    export interface DomainAssociationRedirectRouting {
+        /**
+         * The HTTP status code of the redirect.
+         */
+        statusCode: enums.amplifygen3.DomainAssociationRedirectRoutingStatusCode;
+        /**
+         * The URL to redirect to.
+         */
+        targetUrl: string;
+    }
+
+    /**
+     * Where requests for the domain go. Specify exactly one of Alias and Redirect.
+     */
+    export interface DomainAssociationRouting {
+        /**
+         * Routes the domain to an alias of an environment.
+         */
+        alias?: outputs.amplifygen3.DomainAssociationAliasRouting;
+        /**
+         * Redirects requests for the domain to a URL.
+         */
+        redirect?: outputs.amplifygen3.DomainAssociationRedirectRouting;
+    }
+
+    /**
+     * Delivery of access logs to CloudWatch Logs.
+     */
+    export interface EnvironmentAccessLogCloudWatchLogsConfig {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.EnvironmentAccessLogCloudWatchLogsConfigStatus;
+    }
+
+    /**
+     * Access log delivery settings.
+     */
+    export interface EnvironmentAccessLogConfig {
+        /**
+         * Delivery of access logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: outputs.amplifygen3.EnvironmentAccessLogCloudWatchLogsConfig;
+        /**
+         * Delivery of access logs to Amazon S3.
+         */
+        s3Config?: outputs.amplifygen3.EnvironmentAccessLogS3Config;
+    }
+
+    /**
+     * Delivery of access logs to Amazon S3.
+     */
+    export interface EnvironmentAccessLogS3Config {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.EnvironmentAccessLogS3ConfigStatus;
+    }
+
+    /**
+     * How the environment alias routes traffic.
+     */
+    export interface EnvironmentAliasConfig {
+        /**
+         * The routing mode.
+         */
+        routingMode?: enums.amplifygen3.EnvironmentAliasConfigRoutingMode;
+    }
+
+    /**
+     * Backend settings for the environment.
+     */
+    export interface EnvironmentBackend {
+        /**
+         * The authentication configuration document.
+         */
+        auth?: any;
+        /**
+         * Database settings for the environment's backend.
+         */
+        database?: outputs.amplifygen3.EnvironmentDatabaseConfig;
+        /**
+         * Database log delivery settings.
+         */
+        databaseLogConfig?: outputs.amplifygen3.EnvironmentDatabaseLogConfig;
+    }
+
+    /**
+     * Delivery of database logs to CloudWatch Logs.
+     */
+    export interface EnvironmentDatabaseCloudWatchLogsConfig {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.EnvironmentDatabaseCloudWatchLogsConfigStatus;
+    }
+
+    /**
+     * Database settings for the environment's backend.
+     */
+    export interface EnvironmentDatabaseConfig {
+        /**
+         * The number of days to keep database backups.
+         */
+        backupRetentionDays?: number;
+        /**
+         * The maximum backend capacity units.
+         */
+        maxBackendCapacityUnits?: number;
+    }
+
+    /**
+     * Database log delivery settings.
+     */
+    export interface EnvironmentDatabaseLogConfig {
+        /**
+         * Delivery of database logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: outputs.amplifygen3.EnvironmentDatabaseCloudWatchLogsConfig;
+        /**
+         * Delivery of database logs to Amazon S3.
+         */
+        s3Config?: outputs.amplifygen3.EnvironmentDatabaseS3Config;
+    }
+
+    /**
+     * Delivery of database logs to Amazon S3.
+     */
+    export interface EnvironmentDatabaseS3Config {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.EnvironmentDatabaseS3ConfigStatus;
+    }
+
+    /**
+     * The Git branches the environment deploys from.
+     */
+    export interface EnvironmentGitSource {
+        /**
+         * Patterns of the branches that the environment deploys.
+         */
+        branchMatchPatterns: string[];
+        /**
+         * The Git events that start a deployment.
+         */
+        deploymentTriggerEvents?: enums.amplifygen3.EnvironmentGitSourceDeploymentTriggerEventsItem[];
+    }
+
+    /**
+     * How deployments roll out to the environment.
+     */
+    export interface EnvironmentGradualRolloutConfig {
+        /**
+         * A preset gradual rollout strategy.
+         */
+        presetConfig: outputs.amplifygen3.EnvironmentPresetConfig;
+    }
+
+    /**
+     * The network connectors that the environment's build and runtime compute use.
+     */
+    export interface EnvironmentNetworkConfig {
+        /**
+         * The ARN of the network connector that builds use.
+         */
+        buildNetworkConnectorArn?: string;
+        /**
+         * The ARN of the network connector that runtime compute uses.
+         */
+        computeNetworkConnectorArn?: string;
+    }
+
+    /**
+     * A preset gradual rollout strategy.
+     */
+    export interface EnvironmentPresetConfig {
+        /**
+         * The rollout preset.
+         */
+        preset: enums.amplifygen3.EnvironmentPresetConfigPreset;
+    }
+
+    /**
+     * Skew protection settings.
+     */
+    export interface EnvironmentSkewProtectionConfig {
+        /**
+         * The maximum age of the skew protection cookie, in seconds.
+         */
+        cookieMaxAgeSeconds?: number;
+        /**
+         * Whether skew protection is enabled.
+         */
+        status?: enums.amplifygen3.EnvironmentSkewProtectionConfigStatus;
+    }
+
+    /**
+     * The source configuration of the environment.
+     */
+    export interface EnvironmentSourceConfig {
+        /**
+         * The Git branches the environment deploys from.
+         */
+        gitSource: outputs.amplifygen3.EnvironmentGitSource;
+    }
+
+    /**
+     * An environment variable for the environment.
+     */
+    export interface EnvironmentVariable {
+        /**
+         * A comment about the environment variable.
+         */
+        comment?: string;
+        /**
+         * The name of the environment variable.
+         */
+        key: string;
+        /**
+         * Where the environment variable is available.
+         */
+        scope?: enums.amplifygen3.EnvironmentVariableScope;
+        /**
+         * Whether the value is plaintext or sensitive.
+         */
+        type: enums.amplifygen3.EnvironmentVariableType;
+        /**
+         * The write-only value of the environment variable.
+         */
+        value?: string;
+    }
+
+    /**
+     * Delivery of WAF logs to CloudWatch Logs.
+     */
+    export interface EnvironmentWafCloudWatchLogsConfig {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Which requests to log.
+         */
+        scope?: enums.amplifygen3.EnvironmentWafCloudWatchLogsConfigScope;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.EnvironmentWafCloudWatchLogsConfigStatus;
+    }
+
+    /**
+     * WAF log delivery settings.
+     */
+    export interface EnvironmentWafLogConfig {
+        /**
+         * Delivery of WAF logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: outputs.amplifygen3.EnvironmentWafCloudWatchLogsConfig;
+        /**
+         * Delivery of WAF logs to Amazon S3.
+         */
+        s3Config?: outputs.amplifygen3.EnvironmentWafS3Config;
+    }
+
+    /**
+     * Delivery of WAF logs to Amazon S3.
+     */
+    export interface EnvironmentWafS3Config {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: string;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: number;
+        /**
+         * Which requests to log.
+         */
+        scope?: enums.amplifygen3.EnvironmentWafS3ConfigScope;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: enums.amplifygen3.EnvironmentWafS3ConfigStatus;
+    }
+
+    /**
+     * Web hosting settings for the environment.
+     */
+    export interface EnvironmentWeb {
+        /**
+         * Access log delivery settings.
+         */
+        accessLogConfig?: outputs.amplifygen3.EnvironmentAccessLogConfig;
+        /**
+         * How the environment alias routes traffic.
+         */
+        environmentAliasConfig?: outputs.amplifygen3.EnvironmentAliasConfig;
+        /**
+         * Skew protection settings.
+         */
+        skewProtectionConfig?: outputs.amplifygen3.EnvironmentSkewProtectionConfig;
+    }
+
+    /**
+     * An Amazon Bedrock model integration.
+     */
+    export interface IntegrationConfigurationBedrockConfiguration {
+        /**
+         * The ID of the foundation model or system-defined inference profile.
+         */
+        modelId?: string;
+        /**
+         * The Region that apps invoke Amazon Bedrock in.
+         */
+        regionName: string;
+    }
+
+    /**
+     * A custom resource integration.
+     */
+    export interface IntegrationConfigurationCustomConfiguration {
+        /**
+         * The ARN of the custom resource, when the target is ARN-addressable.
+         */
+        resourceArn?: string;
+    }
+
+    /**
+     * An Amazon Aurora DSQL cluster integration.
+     */
+    export interface IntegrationConfigurationDsqlConfiguration {
+        /**
+         * The ARN of the Aurora DSQL cluster.
+         */
+        clusterArn: string;
+        /**
+         * The database user that apps connect as.
+         */
+        databaseUser: string;
+    }
+
+    /**
+     * An environment variable the integration provides to connected apps. For a custom integration, the customer defines each variable with Value and Type. For other integration types, the type provides the variables, and an entry can only rename one with KeyOverride.
+     */
+    export interface IntegrationConfigurationEnvironmentVariable {
+        /**
+         * The name of a variable the integration type provides.
+         */
+        key: string;
+        /**
+         * The name that connected apps see the variable as, in place of Key. Must differ from Key. Required for integration types other than custom.
+         */
+        keyOverride?: string;
+        /**
+         * Whether a custom integration's variable value is plaintext or sensitive. Required for custom integrations and can't be changed for an existing Key. Not allowed for other integration types.
+         */
+        type?: enums.amplifygen3.IntegrationConfigurationEnvironmentVariableType;
+        /**
+         * The value of a custom integration's variable. Write-only. CloudFormation can't detect drift on it. Not allowed for other integration types.
+         */
+        value?: string;
+    }
+
+    /**
+     * The resource the integration targets. Specify exactly one member, matching IntegrationTypeId.
+     */
+    export interface IntegrationConfigurationResourceConfiguration {
+        /**
+         * An Amazon Bedrock model. Use with integration type aws:bedrock:model.
+         */
+        bedrock?: outputs.amplifygen3.IntegrationConfigurationBedrockConfiguration;
+        /**
+         * A custom resource. Use with integration type custom.
+         */
+        custom?: outputs.amplifygen3.IntegrationConfigurationCustomConfiguration;
+        /**
+         * An Aurora DSQL cluster. Use with integration type aws:dsql:cluster.
+         */
+        dsql?: outputs.amplifygen3.IntegrationConfigurationDsqlConfiguration;
+        /**
+         * An Amazon S3 bucket. Use with integration type aws:s3:bucket.
+         */
+        s3?: outputs.amplifygen3.IntegrationConfigurationS3Configuration;
+    }
+
+    /**
+     * An Amazon S3 bucket integration.
+     */
+    export interface IntegrationConfigurationS3Configuration {
+        /**
+         * The ARN of the Amazon S3 bucket.
+         */
+        bucketArn: string;
     }
 
 }
@@ -2155,6 +3186,51 @@ export namespace apigateway {
         stageName?: string;
     }
 
+    export interface AuthorizerJwtAdditionalClaim {
+        /**
+         * The claim name. Can't be iss, aud, exp, nbf, iat, scope or scp.
+         */
+        claimName: string;
+        /**
+         * The value the claim must have. Leave it out to check only that the claim is present.
+         */
+        expectedValues?: string[];
+        /**
+         * The claim's format. SINGLE_STRING is the only format.
+         */
+        format: string;
+        /**
+         * Whether the token must carry the claim. Defaults to false.
+         */
+        required?: boolean;
+    }
+
+    export interface AuthorizerJwtConfiguration {
+        /**
+         * The signing algorithms the authorizer accepts: RS256, RS384, RS512, ES256, ES384 or ES512.
+         */
+        defaultAlgorithms: string[];
+        /**
+         * The token issuers the authorizer accepts.
+         */
+        issuers: outputs.apigateway.AuthorizerJwtIssuer[];
+    }
+
+    export interface AuthorizerJwtIssuer {
+        /**
+         * Other claims the token must carry.
+         */
+        additionalClaims?: outputs.apigateway.AuthorizerJwtAdditionalClaim[];
+        /**
+         * The values that the token's aud claim must contain at least one of.
+         */
+        audiences: string[];
+        /**
+         * The HTTPS URL that the token's iss claim must match.
+         */
+        issuer: string;
+    }
+
     /**
      * The ``AccessLogSetting`` property type specifies settings for logging access in this stage.
      *  ``AccessLogSetting`` is a property of the [StageDescription](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigateway-deployment-stagedescription.html) property type.
@@ -2208,7 +3284,7 @@ export namespace apigateway {
     }
 
     /**
-     * The ``MethodSetting`` property type configures settings for all methods in a stage.
+     * The ``MethodSetting`` property type configures settings for all methods in a stage. If you modify this property type, you must create a new deployment for your API.
      *  The ``MethodSettings`` property of the [Amazon API Gateway Deployment StageDescription](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigateway-deployment-stagedescription.html) property type contains a list of ``MethodSetting`` property types.
      */
     export interface DeploymentMethodSetting {
@@ -3056,6 +4132,332 @@ export namespace apigatewayv2 {
          * Specifies the throttling rate limit.
          */
         throttlingRateLimit?: number;
+    }
+
+}
+
+export namespace apiportal {
+    /**
+     * Identifies a discovered API by its source resource, method, hostname, port, and path.
+     */
+    export interface ManagedApiApiSignature {
+        /**
+         * The front-door hostname of the API.
+         */
+        hostname: string;
+        /**
+         * The HTTP method of the API.
+         */
+        method: enums.apiportal.ManagedApiApiSignatureMethod;
+        /**
+         * The route path of the API.
+         */
+        path: string;
+        /**
+         * The port the API is served on.
+         */
+        port: number;
+        /**
+         * ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution).
+         */
+        resourceArn: string;
+    }
+
+    /**
+     * Scopes organization-wide discovery. Exactly one of ExclusionFilters or InclusionFilters is set.
+     */
+    export interface OrganizationDiscoveryConfigurationDiscoveryFilters {
+        exclusionFilters?: outputs.apiportal.OrganizationDiscoveryConfigurationExclusionFilters;
+        inclusionFilters?: outputs.apiportal.OrganizationDiscoveryConfigurationInclusionFilters;
+    }
+
+    /**
+     * Resources matching any of these filters are excluded from discovery.
+     */
+    export interface OrganizationDiscoveryConfigurationExclusionFilters {
+        /**
+         * AWS account IDs to exclude from discovery.
+         */
+        accountIds?: string[];
+        /**
+         * Organizational unit IDs to exclude from discovery.
+         */
+        organizationalUnitIds?: string[];
+        /**
+         * Resource ARNs to exclude from discovery.
+         */
+        resourceArns?: string[];
+    }
+
+    /**
+     * Only resources matching any of these filters are included in discovery.
+     */
+    export interface OrganizationDiscoveryConfigurationInclusionFilters {
+        /**
+         * AWS account IDs to include in discovery.
+         */
+        accountIds?: string[];
+        /**
+         * Organizational unit IDs to include in discovery.
+         */
+        organizationalUnitIds?: string[];
+    }
+
+    /**
+     * Represents a domain name and certificate for a portal.
+     */
+    export interface PortalAcmManaged {
+        /**
+         * The certificate ARN.
+         */
+        certificateArn: string;
+        /**
+         * The domain name.
+         */
+        domainName: string;
+    }
+
+    /**
+     * Represents an authorization configuration for a portal.
+     */
+    export interface PortalAuthorization {
+        authorizationConfig: outputs.apiportal.PortalAuthorizationConfig;
+        /**
+         * Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+         */
+        fineGrainedAccessControl: enums.apiportal.PortalAuthorizationFineGrainedAccessControl;
+    }
+
+    /**
+     * Exactly one of the members is set: None for no authorization, or CognitoConfig for Amazon Cognito.
+     */
+    export interface PortalAuthorizationConfig {
+        cognitoConfig?: outputs.apiportal.PortalCognitoConfig;
+        none?: outputs.apiportal.PortalNone;
+    }
+
+    /**
+     * The configuration for using Amazon Cognito user pools to control access to your portal.
+     */
+    export interface PortalCognitoConfig {
+        /**
+         * The app client ID.
+         */
+        appClientId: string;
+        /**
+         * The user pool ARN.
+         */
+        userPoolArn: string;
+        /**
+         * The user pool domain.
+         */
+        userPoolDomain: string;
+    }
+
+    /**
+     * Contains the content that is visible to portal consumers including the themes, display names, and description.
+     */
+    export interface PortalContent {
+        /**
+         * A description of the portal.
+         */
+        description?: string;
+        /**
+         * The display name for the portal.
+         */
+        displayName: string;
+        theme: outputs.apiportal.PortalTheme;
+    }
+
+    /**
+     * Represents custom colors for a published portal.
+     */
+    export interface PortalCustomColors {
+        accentColor: string;
+        backgroundColor: string;
+        errorValidationColor: string;
+        headerColor: string;
+        navigationColor: string;
+        textColor: string;
+    }
+
+    /**
+     * Represents an endpoint configuration for a portal.
+     */
+    export interface PortalEndpointConfiguration {
+        acmManaged?: outputs.apiportal.PortalAcmManaged;
+        /**
+         * The ARN of the ACM certificate.
+         */
+        certificateArn?: string;
+        /**
+         * The domain name.
+         */
+        domainName?: string;
+        none?: outputs.apiportal.PortalNone;
+        /**
+         * The portal default domain name. Generated and managed by API Portal.
+         */
+        portalDefaultDomainName?: string;
+        /**
+         * The portal domain hosted zone identifier.
+         */
+        portalDomainHostedZoneId?: string;
+    }
+
+    /**
+     * Provide no authorization for your portal. This makes your portal publicly accessible on the web.
+     */
+    export interface PortalNone {
+    }
+
+    /**
+     * Failure detail for the portal's publish status.
+     */
+    export interface PortalStatusException {
+        /**
+         * The reason the portal's last publish or disable failed.
+         */
+        exception?: enums.apiportal.PortalStatusExceptionException;
+        message?: string;
+    }
+
+    /**
+     * Defines the theme for a portal.
+     */
+    export interface PortalTheme {
+        customColors: outputs.apiportal.PortalCustomColors;
+        /**
+         * The timestamp when the logo was last uploaded.
+         */
+        logoUploadedAt?: string;
+    }
+
+    /**
+     * The route (Path + Method) on the source-service resource, resolved from the Managed API's signature. One ResourceArn covers API Gateway, ALB, and CloudFront.
+     */
+    export interface ProductApiPageApiId {
+        identifierParts: outputs.apiportal.ProductApiPageIdentifierParts;
+    }
+
+    /**
+     * Three-mode content: write with either Overrides or None; the service populates ApiUrl, OperationName and Body on Read.
+     */
+    export interface ProductApiPageDisplayContent {
+        /**
+         * Service-rendered API URL. Read-only.
+         */
+        apiUrl?: string;
+        /**
+         * Service-rendered documentation body. Read-only.
+         */
+        body?: string;
+        none?: outputs.apiportal.ProductApiPageNone;
+        /**
+         * Service-rendered operation name. Read-only.
+         */
+        operationName?: string;
+        overrides?: outputs.apiportal.ProductApiPageDisplayContentOverrides;
+    }
+
+    /**
+     * Customer-supplied overrides for the service-rendered API documentation.
+     */
+    export interface ProductApiPageDisplayContentOverrides {
+        /**
+         * Override for the API URL.
+         */
+        apiUrl?: string;
+        /**
+         * Override for the documentation body.
+         */
+        body?: string;
+        /**
+         * Override for the operation name.
+         */
+        operationName?: string;
+    }
+
+    export interface ProductApiPageIdentifierParts {
+        /**
+         * The HTTP method of the route.
+         */
+        method: string;
+        /**
+         * The route path within the source-service resource.
+         */
+        path: string;
+        /**
+         * ARN of the source-service resource (API Gateway RestApi+Stage, ALB, or CloudFront distribution).
+         */
+        resourceArn: string;
+    }
+
+    /**
+     * Marker selecting the default service-rendered content with no overrides.
+     */
+    export interface ProductApiPageNone {
+    }
+
+    /**
+     * Reported when Status is FAILED.
+     */
+    export interface ProductApiPageStatusException {
+        exception?: string;
+        message?: string;
+    }
+
+    /**
+     * Configuration controlling how APIs are selected for the product.
+     */
+    export interface ProductApiSelectionConfiguration {
+        /**
+         * The mode used to select APIs for the product.
+         */
+        apiSelectionMode: enums.apiportal.ProductApiSelectionConfigurationApiSelectionMode;
+        /**
+         * The filters that select the product's Managed APIs. Required for RULE_BASED, rejected for CUSTOM. Filters are combined with AND, the values within one filter with OR, and evaluated only over the account's Managed APIs. Replaced as a whole on update, not merged.
+         */
+        ruleFilters?: outputs.apiportal.ProductRuleFilter[];
+    }
+
+    /**
+     * A named grouping of ProductApiPage ARNs inside DisplayOrder.Contents. To represent a labeled placeholder section without endpoints, supply an empty ProductApiPageArns list.
+     */
+    export interface ProductDisplayOrderSection {
+        /**
+         * Ordered ProductApiPage ARNs shown under this section. Required; use an empty list for a placeholder section.
+         */
+        productApiPageArns: string[];
+        sectionName: string;
+    }
+
+    /**
+     * The displayed content of the product page.
+     */
+    export interface ProductPageDisplayContent {
+        /**
+         * Markdown-formatted body of the product page.
+         */
+        body: string;
+        /**
+         * The title of the product page.
+         */
+        title: string;
+    }
+
+    /**
+     * A filter that selects Managed APIs by one attribute. Values are compared to the attribute as literals: exact and case-sensitive, no wildcards.
+     */
+    export interface ProductRuleFilter {
+        /**
+         * The Managed API attribute to match on.
+         */
+        key: enums.apiportal.ProductRuleFilterKey;
+        /**
+         * The values to match. The filter matches when the attribute equals any of them.
+         */
+        values: string[];
     }
 
 }
@@ -4840,14 +6242,44 @@ export namespace appflow {
 }
 
 export namespace appintegrations {
+    /**
+     * The authentication settings that Connect Customer uses to call an external application endpoint.
+     */
+    export interface ApplicationAuthConfig {
+        /**
+         * The value that Connect Customer uses as the audience (aud) claim of the JSON Web Token (JWT) that it issues. You can specify it only when AuthType is CONNECT_JWT. If you don't specify it, the audience is the AccessUrl of the application. The value can't contain connect.amazonaws.com.
+         */
+        audienceOverride?: string;
+        /**
+         * The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
+         */
+        authType: enums.appintegrations.ApplicationAuthConfigAuthType;
+        /**
+         * The ARN of the AWS Secrets Manager secret that stores the credentials. The secret must be accessible to Connect Customer. Required when AuthType is API_KEY. Don't specify it when AuthType is CONNECT_JWT.
+         */
+        credentialProviderIdentifier?: string;
+    }
+
+    /**
+     * The configuration settings for the application.
+     */
     export interface ApplicationConfig {
         contactHandling?: outputs.appintegrations.ApplicationContactHandling;
     }
 
+    /**
+     * The contact handling configuration for the application.
+     */
     export interface ApplicationContactHandling {
-        scope: enums.appintegrations.ApplicationContactHandlingScope;
+        /**
+         * Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
+         */
+        scope?: enums.appintegrations.ApplicationContactHandlingScope;
     }
 
+    /**
+     * The external URL source for the application.
+     */
     export interface ApplicationExternalUrlConfig {
         /**
          * The URL to access the application.
@@ -4859,19 +6291,28 @@ export namespace appintegrations {
         approvedOrigins?: string[];
     }
 
+    /**
+     * The iframe configuration for the application.
+     */
     export interface ApplicationIframeConfig {
+        /**
+         * The list of features that are allowed in the iframe.
+         */
         allow?: string[];
+        /**
+         * The list of sandbox attributes for the iframe.
+         */
         sandbox?: string[];
     }
 
     /**
-     * Application source config
+     * The configuration for where the application should be loaded from.
      */
     export interface ApplicationSourceConfigProperties {
         /**
          * The external URL source for the application.
          */
-        externalUrlConfig: outputs.appintegrations.ApplicationExternalUrlConfig;
+        externalUrlConfig?: outputs.appintegrations.ApplicationExternalUrlConfig;
     }
 
     /**
@@ -6819,6 +8260,50 @@ export namespace appstream {
         vpceId: string;
     }
 
+    /**
+     * The configuration for agent access on an image builder. Agent access enables AI agents to interact with the image builder desktop.
+     */
+    export interface ImageBuilderAgentAccessConfig {
+        /**
+         * The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. Required when ScreenshotsUploadEnabled is true.
+         */
+        s3BucketArn?: string;
+        /**
+         * The image format for agent screen captures.
+         */
+        screenImageFormat: string;
+        /**
+         * The screen resolution for the agent streaming environment.
+         */
+        screenResolution: string;
+        /**
+         * Indicates whether screenshot uploads to Amazon S3 are enabled for agent sessions.
+         */
+        screenshotsUploadEnabled?: boolean;
+        /**
+         * The list of agent access settings that define permissions for each agent action. You must specify at least one setting. Agent actions that aren't listed are disabled, so list only the actions that you enable.
+         */
+        settings: outputs.appstream.ImageBuilderAgentAccessSetting[];
+        /**
+         * The user control mode for agent sessions. This setting determines how users can interact with agent sessions. Valid values are VIEW_ONLY, VIEW_STOP, and DISABLED.
+         */
+        userControlMode?: string;
+    }
+
+    /**
+     * A permission setting for an agent action. Each setting specifies an agent action and whether it is enabled or disabled.
+     */
+    export interface ImageBuilderAgentAccessSetting {
+        /**
+         * The agent action to configure. Valid values are COMPUTER_VISION, COMPUTER_INPUT, and FORWARD_MCP_TOOLS. COMPUTER_VISION allows agents to take screenshots of the desktop. COMPUTER_INPUT allows agents to click, type, and scroll on the desktop and requires COMPUTER_VISION to also be enabled. FORWARD_MCP_TOOLS allows agents to interact with applications and the desktop operating system through direct MCP calls rather than using computer use tools.
+         */
+        agentAction: string;
+        /**
+         * Whether the agent action is enabled or disabled.
+         */
+        permission: string;
+    }
+
     export interface ImageBuilderDomainJoinInfo {
         /**
          * The fully qualified name of the directory (for example, corp.example.com).
@@ -6864,7 +8349,15 @@ export namespace appstream {
      */
     export interface StackAgentAccessConfig {
         /**
-         * The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. Required when ScreenshotsUploadEnabled is true.
+         * The Amazon Resource Name (ARN) of the customer managed symmetric encryption KMS key that encrypts Replay Session artifacts while WorkSpaces Applications processes them. The key must be in the same Region as the stack, and ReplaySessionEnabled must be true. To remove the key, use AttributesToDelete with the AGENT_ACCESS_CONFIG_KMS_KEY_ARN value.
+         */
+        kmsKeyArn?: string;
+        /**
+         * Indicates whether Replay Session is enabled for agent sessions. WorkSpaces Applications delivers a video combining session screenshots, a transcript, and a report for each session. Requires the COMPUTER_VISION agent action. Setting this attribute to false also removes the KmsKeyArn value from the stack.
+         */
+        replaySessionEnabled?: boolean;
+        /**
+         * The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots and Replay Session artifacts are stored. Required when ScreenshotsUploadEnabled or ReplaySessionEnabled is true.
          */
         s3BucketArn?: string;
         /**
@@ -8329,6 +9822,31 @@ export namespace arczonalshift {
          * The alarm that you specify to monitor the health of your application during practice runs. When the outcome alarm goes into an `ALARM` state, the practice run is ended and the outcome is set to `FAILED` .
          */
         outcomeAlarms: outputs.arczonalshift.ZonalAutoshiftConfigurationControlCondition[];
+    }
+
+}
+
+export namespace assurance {
+    /**
+     * Identity store configuration for the environment. AWS Assurance creates and manages the IAM Identity Center application on the customer's behalf.
+     */
+    export interface EnvironmentIdentityStore {
+        /**
+         * ARN of the IAM Identity Center application created and managed by AWS Assurance.
+         */
+        applicationArn?: string;
+        /**
+         * IAM role assumed via Trusted Identity Propagation to vend credentials for Identity Center users.
+         */
+        identityCenterRole: string;
+        /**
+         * ARN of the customer's IAM Identity Center instance.
+         */
+        instanceArn: string;
+        /**
+         * Region of the IAM Identity Center instance.
+         */
+        region?: string;
     }
 
 }
@@ -11008,6 +12526,450 @@ export namespace backup {
 
 }
 
+export namespace backupexternal {
+    /**
+     * Network configuration for the appliance. Subnet-level settings are fixed at create time; DNS, NTP, and domain settings can be updated.
+     */
+    export interface ApplianceNetworkConfiguration {
+        /**
+         * The DNS servers for the appliance.
+         */
+        dnsServers?: string[];
+        /**
+         * The DNS domain name for the appliance.
+         */
+        domainName?: string;
+        /**
+         * The NTP servers for the appliance.
+         */
+        ntpServers?: string[];
+        /**
+         * The DNS search domains for the appliance.
+         */
+        searchDomains?: string[];
+        /**
+         * The gateway of the subnet the appliance nodes are attached to. Set at create time and immutable.
+         */
+        subnetGateway: string;
+        /**
+         * The subnet mask of the subnet the appliance nodes are attached to. Set at create time and immutable.
+         */
+        subnetMask: string;
+    }
+
+    /**
+     * The provider configuration. Exactly one member must be set, matching ProviderType.
+     */
+    export interface ResourceProviderConfiguration {
+        mssqlServer?: outputs.backupexternal.ResourceProviderMssqlServerConfiguration;
+        nasShare?: outputs.backupexternal.ResourceProviderNasShareConfiguration;
+        oracledbCluster?: outputs.backupexternal.ResourceProviderOracledbClusterConfiguration;
+        oracledbServer?: outputs.backupexternal.ResourceProviderOracledbServerConfiguration;
+        serverHost?: outputs.backupexternal.ResourceProviderServerHostConfiguration;
+        vmwareEsxi?: outputs.backupexternal.ResourceProviderVmwareEsxiConfiguration;
+        vmwareVcenter?: outputs.backupexternal.ResourceProviderVmwareVcenterConfiguration;
+    }
+
+    /**
+     * Target configuration for Microsoft SQL Server database targets discovered by this provider.
+     */
+    export interface ResourceProviderMssqlDatabaseTargetConfiguration {
+        /**
+         * Number of parallel streams to use for the backup.
+         */
+        backupStreamCount?: number;
+        /**
+         * Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days.
+         */
+        fullBackupAfterDays: number;
+        /**
+         * Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *).
+         */
+        fullBackupAfterScheduleExpression?: string;
+        /**
+         * Whether to take a copy-only backup, which does not disturb the normal backup sequence. Used during migration from another backup solution.
+         */
+        isCopyOnlyFull: boolean;
+        /**
+         * If log backup is enabled, the frequency for log backup in minutes.
+         */
+        logBackupFrequencyInMinutes?: number;
+    }
+
+    /**
+     * Provider configuration for a Microsoft SQL Server resource.
+     */
+    export interface ResourceProviderMssqlServerConfiguration {
+        /**
+         * The network endpoint (IP address, hostname, or FQDN) used to connect to the SQL Server.
+         */
+        endpoint: string;
+    }
+
+    /**
+     * Target configuration for NAS filesystem targets discovered by this provider.
+     */
+    export interface ResourceProviderNasFilesystemTargetConfiguration {
+        /**
+         * Whether to allow unencrypted data transfer when backing up the filesystem.
+         */
+        allowUnencryptedDataTransfer: boolean;
+    }
+
+    /**
+     * Provider configuration for a NAS share resource.
+     */
+    export interface ResourceProviderNasShareConfiguration {
+        /**
+         * The protocol used to connect to the NAS share.
+         */
+        protocol: enums.backupexternal.ResourceProviderNasShareConfigurationProtocol;
+        /**
+         * NAS share path (e.g. "10.0.0.1:/nfs_share" or "//10.0.0.1/smb_share").
+         */
+        sharePath: string;
+    }
+
+    /**
+     * Provider configuration for an Oracle RAC cluster resource.
+     */
+    export interface ResourceProviderOracledbClusterConfiguration {
+        /**
+         * Alternative endpoint used if the SCAN endpoint is not directly reachable.
+         */
+        alternativeEndpoint?: string;
+        /**
+         * The SCAN endpoint used to connect to the cluster.
+         */
+        endpoint: string;
+    }
+
+    /**
+     * Target configuration for Oracle Database targets discovered by this provider.
+     */
+    export interface ResourceProviderOracledbDatabaseTargetConfiguration {
+        /**
+         * Number of parallel channels to use for the backup.
+         */
+        backupChannelCount?: number;
+        /**
+         * Hostname of the node to use as the backup leader.
+         */
+        backupNodeHostName?: string;
+        /**
+         * Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days.
+         */
+        fullBackupAfterDays: number;
+        /**
+         * Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *).
+         */
+        fullBackupAfterScheduleExpression?: string;
+        /**
+         * If log backup is enabled, the frequency for log backup in minutes.
+         */
+        logBackupFrequencyInMinutes?: number;
+        /**
+         * The log retention period for the host in hours.
+         */
+        logRetentionOnHostInHours?: number;
+    }
+
+    /**
+     * Provider configuration for a standalone Oracle Database server resource.
+     */
+    export interface ResourceProviderOracledbServerConfiguration {
+        /**
+         * The network endpoint (IP address, hostname, or FQDN) used to connect to the Oracle Database server.
+         */
+        endpoint: string;
+    }
+
+    /**
+     * A script to run after a backup.
+     */
+    export interface ResourceProviderPostBackupScript {
+        /**
+         * Parameters passed to the script.
+         */
+        scriptParams?: string;
+        /**
+         * A relative path to a script within the user_scripts folder in the agent installation directory on the server.
+         */
+        scriptPath: string;
+        /**
+         * The timeout for the script in minutes.
+         */
+        timeoutInMinutes?: number;
+    }
+
+    /**
+     * A script to run before a backup.
+     */
+    export interface ResourceProviderPreBackupScript {
+        /**
+         * Whether to continue the backup even if the pre-backup script fails.
+         */
+        continueBackupOnScriptFailure: boolean;
+        /**
+         * Parameters passed to the script.
+         */
+        scriptParams?: string;
+        /**
+         * A relative path to a script within the user_scripts folder in the agent installation directory on the server.
+         */
+        scriptPath: string;
+        /**
+         * The timeout for the script in minutes.
+         */
+        timeoutInMinutes?: number;
+    }
+
+    /**
+     * Per-target-type configuration applied to targets this provider discovers.
+     */
+    export interface ResourceProviderResourceTargetConfigurations {
+        mssqlDatabase?: outputs.backupexternal.ResourceProviderMssqlDatabaseTargetConfiguration;
+        nasFilesystem?: outputs.backupexternal.ResourceProviderNasFilesystemTargetConfiguration;
+        oracledbDatabase?: outputs.backupexternal.ResourceProviderOracledbDatabaseTargetConfiguration;
+        serverFilesystem?: outputs.backupexternal.ResourceProviderServerFilesystemTargetConfiguration;
+        vmwareVm?: outputs.backupexternal.ResourceProviderVmwareVmTargetConfiguration;
+    }
+
+    /**
+     * Target configuration for server filesystem targets discovered by this provider.
+     */
+    export interface ResourceProviderServerFilesystemTargetConfiguration {
+        /**
+         * The backup consistency level to use for server filesystem targets.
+         */
+        backupConsistency?: enums.backupexternal.ResourceProviderServerFilesystemTargetConfigurationBackupConsistency;
+        postBackupScript?: outputs.backupexternal.ResourceProviderPostBackupScript;
+        preBackupScript?: outputs.backupexternal.ResourceProviderPreBackupScript;
+    }
+
+    /**
+     * Provider configuration for a server host resource (Windows or Linux).
+     */
+    export interface ResourceProviderServerHostConfiguration {
+        /**
+         * The network endpoint (IP address, hostname, or FQDN) used to connect to the server host.
+         */
+        endpoint: string;
+    }
+
+    /**
+     * A key-value pair to associate with the resource provider.
+     */
+    export interface ResourceProviderTag {
+        /**
+         * The key of the tag.
+         */
+        key: string;
+        /**
+         * The value of the tag.
+         */
+        value: string;
+    }
+
+    /**
+     * Provider configuration for a VMware ESXi resource.
+     */
+    export interface ResourceProviderVmwareEsxiConfiguration {
+        /**
+         * The network endpoint (IP address, hostname, or FQDN) used to connect to the ESXi host.
+         */
+        endpoint: string;
+        /**
+         * Maximum number of concurrent backup streams per datastore.
+         */
+        maxConcurrentStreamsPerDatastore?: number;
+        /**
+         * Minimum GB of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set.
+         */
+        minFreeDatastoreSpaceForBackupGb?: number;
+        /**
+         * Minimum percentage of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set.
+         */
+        minFreeDatastoreSpaceForBackupPercentage?: number;
+    }
+
+    /**
+     * Provider configuration for a VMware vCenter resource.
+     */
+    export interface ResourceProviderVmwareVcenterConfiguration {
+        /**
+         * The network endpoint (IP address, hostname, or FQDN) used to connect to the vCenter.
+         */
+        endpoint: string;
+        /**
+         * Maximum number of concurrent backup streams per datastore.
+         */
+        maxConcurrentStreamsPerDatastore?: number;
+        /**
+         * Maximum number of VMs that can be backed up concurrently from a vCenter.
+         */
+        maxConcurrentVmBackups?: number;
+        /**
+         * Minimum GB of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set.
+         */
+        minFreeDatastoreSpaceForBackupGb?: number;
+        /**
+         * Minimum percentage of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set.
+         */
+        minFreeDatastoreSpaceForBackupPercentage?: number;
+    }
+
+    /**
+     * Target configuration for VMware VM targets discovered by this provider.
+     */
+    export interface ResourceProviderVmwareVmTargetConfiguration {
+        /**
+         * The backup consistency level to use for VMware VM targets.
+         */
+        backupConsistency?: enums.backupexternal.ResourceProviderVmwareVmTargetConfigurationBackupConsistency;
+    }
+
+    /**
+     * Per-target-type backup configuration. Exactly one member is set, matching TargetType.
+     */
+    export interface ResourceTargetConfiguration {
+        mssqlDatabase?: outputs.backupexternal.ResourceTargetMssqlDatabaseTargetConfiguration;
+        nasFilesystem?: outputs.backupexternal.ResourceTargetNasFilesystemTargetConfiguration;
+        oracledbDatabase?: outputs.backupexternal.ResourceTargetOracledbDatabaseTargetConfiguration;
+        serverFilesystem?: outputs.backupexternal.ResourceTargetServerFilesystemTargetConfiguration;
+        vmwareVm?: outputs.backupexternal.ResourceTargetVmwareVmTargetConfiguration;
+    }
+
+    /**
+     * Target configuration for Microsoft SQL Server database targets.
+     */
+    export interface ResourceTargetMssqlDatabaseTargetConfiguration {
+        /**
+         * Number of parallel streams to use for the backup.
+         */
+        backupStreamCount?: number;
+        /**
+         * Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days.
+         */
+        fullBackupAfterDays: number;
+        /**
+         * Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *).
+         */
+        fullBackupAfterScheduleExpression?: string;
+        /**
+         * Whether to take a copy-only backup, which does not disturb the normal backup sequence. Used during migration from another backup solution.
+         */
+        isCopyOnlyFull: boolean;
+        /**
+         * If log backup is enabled, the frequency for log backup in minutes.
+         */
+        logBackupFrequencyInMinutes?: number;
+    }
+
+    /**
+     * Target configuration for NAS filesystem targets.
+     */
+    export interface ResourceTargetNasFilesystemTargetConfiguration {
+        /**
+         * Whether to allow unencrypted data transfer when backing up the filesystem.
+         */
+        allowUnencryptedDataTransfer: boolean;
+    }
+
+    /**
+     * Target configuration for Oracle Database targets.
+     */
+    export interface ResourceTargetOracledbDatabaseTargetConfiguration {
+        /**
+         * Number of parallel channels to use for the backup.
+         */
+        backupChannelCount?: number;
+        /**
+         * Hostname of the node to use as the backup leader.
+         */
+        backupNodeHostName?: string;
+        /**
+         * Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days.
+         */
+        fullBackupAfterDays: number;
+        /**
+         * Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *).
+         */
+        fullBackupAfterScheduleExpression?: string;
+        /**
+         * If log backup is enabled, the frequency for log backup in minutes.
+         */
+        logBackupFrequencyInMinutes?: number;
+        /**
+         * The log retention period for the host in hours.
+         */
+        logRetentionOnHostInHours?: number;
+    }
+
+    /**
+     * A script to run after a backup.
+     */
+    export interface ResourceTargetPostBackupScript {
+        /**
+         * Parameters passed to the script.
+         */
+        scriptParams?: string;
+        /**
+         * A relative path to a script within the user_scripts folder in the agent installation directory on the server.
+         */
+        scriptPath: string;
+        /**
+         * The timeout for the script in minutes.
+         */
+        timeoutInMinutes?: number;
+    }
+
+    /**
+     * A script to run before a backup.
+     */
+    export interface ResourceTargetPreBackupScript {
+        /**
+         * Whether to continue the backup even if the pre-backup script fails.
+         */
+        continueBackupOnScriptFailure: boolean;
+        /**
+         * Parameters passed to the script.
+         */
+        scriptParams?: string;
+        /**
+         * A relative path to a script within the user_scripts folder in the agent installation directory on the server.
+         */
+        scriptPath: string;
+        /**
+         * The timeout for the script in minutes.
+         */
+        timeoutInMinutes?: number;
+    }
+
+    /**
+     * Target configuration for server filesystem targets.
+     */
+    export interface ResourceTargetServerFilesystemTargetConfiguration {
+        /**
+         * The backup consistency level to use for server filesystem targets.
+         */
+        backupConsistency?: enums.backupexternal.ResourceTargetServerFilesystemTargetConfigurationBackupConsistency;
+        postBackupScript?: outputs.backupexternal.ResourceTargetPostBackupScript;
+        preBackupScript?: outputs.backupexternal.ResourceTargetPreBackupScript;
+    }
+
+    /**
+     * Target configuration for VMware VM targets.
+     */
+    export interface ResourceTargetVmwareVmTargetConfiguration {
+        /**
+         * The backup consistency level to use for VMware VM targets.
+         */
+        backupConsistency?: enums.backupexternal.ResourceTargetVmwareVmTargetConfigurationBackupConsistency;
+    }
+
+}
+
 export namespace backupgateway {
 }
 
@@ -11716,6 +13678,11 @@ export namespace batch {
         value?: string;
     }
 
+    export interface JobDefinitionEksContainerLinuxCapabilities {
+        add?: string[];
+        drop?: string[];
+    }
+
     export interface JobDefinitionEksContainerResourceRequirements {
         /**
          * The type and quantity of the resources to reserve for the container. The values vary based on the `name` that's specified. Resources can be requested using either the `limits` or the `requests` objects.
@@ -11744,6 +13711,7 @@ export namespace batch {
          * Whether or not a container or a Kubernetes pod is allowed to gain more privileges than its parent process. The default value is `false` .
          */
         allowPrivilegeEscalation?: boolean;
+        capabilities?: outputs.batch.JobDefinitionEksContainerLinuxCapabilities;
         /**
          * When this parameter is `true` , the container is given elevated permissions on the host container instance. The level of permissions are similar to the `root` user permissions. The default value is `false` . This parameter maps to `privileged` policy in the [Privileged pod security policies](https://docs.aws.amazon.com/https://kubernetes.io/docs/concepts/security/pod-security-policy/#privileged) in the *Kubernetes documentation* .
          */
@@ -11764,6 +13732,7 @@ export namespace batch {
          * When this parameter is specified, the container is run as the specified user ID ( `uid` ). If this parameter isn't specified, the default is the user that's specified in the image metadata. This parameter maps to `RunAsUser` and `MustRanAs` policy in the [Users and groups pod security policies](https://docs.aws.amazon.com/https://kubernetes.io/docs/concepts/security/pod-security-policy/#users-and-groups) in the *Kubernetes documentation* .
          */
         runAsUser?: number;
+        seccompProfile?: outputs.batch.JobDefinitionEksSeccompProfile;
     }
 
     export interface JobDefinitionEksContainerVolumeMount {
@@ -11879,6 +13848,7 @@ export namespace batch {
          * Metadata about the Kubernetes pod. For more information, see [Understanding Kubernetes Objects](https://docs.aws.amazon.com/https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/) in the *Kubernetes documentation* .
          */
         metadata?: outputs.batch.JobDefinitionEksMetadata;
+        securityContext?: outputs.batch.JobDefinitionEksPodSecurityContext;
         /**
          * The name of the service account that's used to run the pod. For more information, see [Kubernetes service accounts](https://docs.aws.amazon.com/eks/latest/userguide/service-accounts.html) and [Configure a Kubernetes service account to assume an IAM role](https://docs.aws.amazon.com/eks/latest/userguide/associate-service-account-role.html) in the *Amazon EKS User Guide* and [Configure service accounts for pods](https://docs.aws.amazon.com/https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/) in the *Kubernetes documentation* .
          */
@@ -11893,11 +13863,24 @@ export namespace batch {
         volumes?: outputs.batch.JobDefinitionEksVolume[];
     }
 
+    export interface JobDefinitionEksPodSecurityContext {
+        fsGroup?: number;
+        runAsGroup?: number;
+        runAsNonRoot?: boolean;
+        runAsUser?: number;
+        seccompProfile?: outputs.batch.JobDefinitionEksSeccompProfile;
+    }
+
     export interface JobDefinitionEksProperties {
         /**
          * The properties for the Kubernetes pod resources of a job.
          */
         podProperties?: outputs.batch.JobDefinitionEksPodProperties;
+    }
+
+    export interface JobDefinitionEksSeccompProfile {
+        localhostProfile?: string;
+        type: string;
     }
 
     export interface JobDefinitionEksSecret {
@@ -13043,6 +15026,11 @@ export namespace bcmdataexports {
 }
 
 export namespace bcmpricingcalculator {
+    export interface BillEstimateBillInterval {
+        end?: string;
+        start?: string;
+    }
+
     export interface BillScenarioBillInterval {
         end?: string;
         start?: string;
@@ -17958,6 +19946,16 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * The CPU options for the instances.
+     */
+    export interface CapacityProviderCpuOptions {
+        /**
+         * Indicates whether nested virtualization is enabled on the instances, which exposes hardware virtualization (KVM) to agents. Default: DISABLED.
+         */
+        nestedVirtualization?: enums.bedrockagentcore.CapacityProviderCpuOptionsNestedVirtualization;
+    }
+
+    /**
      * Configuration for an EBS-backed persistent volume.
      */
     export interface CapacityProviderEbsVolumeConfiguration {
@@ -18095,6 +20093,7 @@ export namespace bedrockagentcore {
      */
     export interface CapacityProviderLaunchParameters {
         capacityReservationSpecification?: outputs.bedrockagentcore.CapacityProviderCapacityReservationSpecification;
+        cpuOptions?: outputs.bedrockagentcore.CapacityProviderCpuOptions;
         /**
          * The block device mapping for ephemeral (instance store) volumes.
          */
@@ -18313,7 +20312,7 @@ export namespace bedrockagentcore {
      */
     export interface DatasetInlineExamplesSource {
         /**
-         * Examples to add. Each example is a free-form JSON document validated against the declared schemaType.
+         * Examples to add. Each example is a free-form JSON document validated against the scenario rules.
          */
         examples: any[];
     }
@@ -18541,6 +20540,14 @@ export namespace bedrockagentcore {
         claimMatchValue: outputs.bedrockagentcore.GatewayClaimMatchValueType0Properties | outputs.bedrockagentcore.GatewayClaimMatchValueType1Properties;
     }
 
+    export interface GatewayCertificateConfiguration0Properties {
+        s3: outputs.bedrockagentcore.GatewayS3CertificateConfiguration;
+    }
+
+    export interface GatewayCertificateConfiguration1Properties {
+        secretsManager: outputs.bedrockagentcore.GatewaySecretsManagerCertificateConfiguration;
+    }
+
     export interface GatewayClaimMatchValueType0Properties {
         matchValueString: string;
     }
@@ -18560,15 +20567,23 @@ export namespace bedrockagentcore {
         allowedAudience?: string[];
         allowedClients?: string[];
         allowedScopes?: string[];
+        certificateConfigurations?: (outputs.bedrockagentcore.GatewayCertificateConfiguration0Properties | outputs.bedrockagentcore.GatewayCertificateConfiguration1Properties)[];
         customClaims?: outputs.bedrockagentcore.GatewayCustomClaimValidationType[];
         discoveryUrl: string;
         privateEndpoint?: outputs.bedrockagentcore.GatewayPrivateEndpoint0Properties | outputs.bedrockagentcore.GatewayPrivateEndpoint1Properties;
+    }
+
+    export interface GatewayDomainOverride {
+        alternateDomains?: string[];
+        defaultDomain: string;
     }
 
     export interface GatewayInterceptorConfiguration {
         inputConfiguration?: outputs.bedrockagentcore.GatewayInterceptorInputConfiguration;
         interceptionPoints: enums.bedrockagentcore.GatewayInterceptionPoint[];
         interceptor: outputs.bedrockagentcore.InterceptorConfigurationProperties;
+        responseInterceptionMode?: enums.bedrockagentcore.GatewayResponseInterceptionMode;
+        responseStreamingConfiguration?: outputs.bedrockagentcore.GatewayResponseStreamingConfiguration;
     }
 
     export interface GatewayInterceptorInputConfiguration {
@@ -18648,6 +20663,10 @@ export namespace bedrockagentcore {
     export interface GatewayRateLimitRateConfig {
         period: enums.bedrockagentcore.GatewayRateLimitPeriod;
         rate: number;
+    }
+
+    export interface GatewayResponseStreamingConfiguration {
+        maxEventsPerInvocation?: number;
     }
 
     export interface GatewayRuleAction0Properties {
@@ -18781,6 +20800,15 @@ export namespace bedrockagentcore {
         trafficSplit: outputs.bedrockagentcore.GatewayRuleTargetTrafficSplitEntry[];
     }
 
+    export interface GatewayS3CertificateConfiguration {
+        bucketOwnerAccountId?: string;
+        uri: string;
+    }
+
+    export interface GatewaySecretsManagerCertificateConfiguration {
+        secretArn: string;
+    }
+
     export interface GatewaySelfManagedLatticeResourceProperties {
         resourceConfigurationIdentifier: string;
     }
@@ -18878,11 +20906,15 @@ export namespace bedrockagentcore {
         iamCredentialProvider: outputs.bedrockagentcore.GatewayTargetIamCredentialProvider;
     }
 
+    export interface GatewayTargetCredentialProvider3Properties {
+        svidCredentialProvider: outputs.bedrockagentcore.GatewayTargetSvidCredentialProvider;
+    }
+
     export interface GatewayTargetCredentialProviderConfiguration {
         /**
          * The credential provider for the gateway target.
          */
-        credentialProvider?: outputs.bedrockagentcore.GatewayTargetCredentialProvider0Properties | outputs.bedrockagentcore.GatewayTargetCredentialProvider1Properties | outputs.bedrockagentcore.GatewayTargetCredentialProvider2Properties;
+        credentialProvider?: outputs.bedrockagentcore.GatewayTargetCredentialProvider0Properties | outputs.bedrockagentcore.GatewayTargetCredentialProvider1Properties | outputs.bedrockagentcore.GatewayTargetCredentialProvider2Properties | outputs.bedrockagentcore.GatewayTargetCredentialProvider3Properties;
         /**
          * The credential provider type for the gateway target.
          */
@@ -19088,6 +21120,11 @@ export namespace bedrockagentcore {
     export interface GatewayTargetStickinessConfiguration {
         identifier: string;
         timeout?: number;
+    }
+
+    export interface GatewayTargetSvidCredentialProvider {
+        audiences?: string[];
+        signingAlgorithm?: enums.bedrockagentcore.GatewayTargetSvidSigningAlgorithm;
     }
 
     export interface GatewayTargetTargetConfiguration0Properties {
@@ -19376,6 +21413,20 @@ export namespace bedrockagentcore {
         sns?: outputs.bedrockagentcore.HarnessHookSnsTarget;
     }
 
+    /**
+     * IAM credentials used to SigV4-sign requests.
+     */
+    export interface HarnessIamCredentialProvider {
+        /**
+         * The AWS Region used for SigV4 signing.
+         */
+        region?: string;
+        /**
+         * The AWS service name used for SigV4 signing.
+         */
+        service: string;
+    }
+
     export interface HarnessInlineFunctionConfig {
         description: string;
         /**
@@ -19385,7 +21436,13 @@ export namespace bedrockagentcore {
     }
 
     export interface HarnessLifecycleConfiguration {
+        /**
+         * Timeout in seconds for idle runtime sessions. When a session remains idle for this duration, it will be automatically terminated. Valid range: 60 to 28800 seconds (8 hours), and must be less than or equal to MaxLifetime. Default: 900 seconds (15 minutes).
+         */
         idleRuntimeSessionTimeout?: number;
+        /**
+         * Maximum lifetime for the instance in seconds. Once reached, instances will be automatically terminated and replaced. Valid range: 60 to 28800 seconds (8 hours). Default: 28800 seconds (8 hours).
+         */
         maxLifetime?: number;
     }
 
@@ -19497,7 +21554,25 @@ export namespace bedrockagentcore {
 
     export interface HarnessRemoteMcpConfig {
         headers?: {[key: string]: string};
+        /**
+         * How the harness authenticates to this MCP endpoint. Defaults to None if omitted.
+         */
+        outboundAuth?: outputs.bedrockagentcore.HarnessRemoteMcpOutboundAuth;
         url: string;
+    }
+
+    /**
+     * Authentication method for calling a remote MCP server.
+     */
+    export interface HarnessRemoteMcpOutboundAuth {
+        /**
+         * SigV4-sign requests using the harness execution role. Region defaults to the harness Region if omitted.
+         */
+        awsIam?: outputs.bedrockagentcore.HarnessIamCredentialProvider;
+        /**
+         * No authentication.
+         */
+        none?: any;
     }
 
     /**
@@ -20001,6 +22076,14 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * A reference to a private CA certificate. Specify exactly one certificate source.
+     */
+    export interface OAuth2CredentialProviderCertificateConfiguration {
+        s3?: outputs.bedrockagentcore.OAuth2CredentialProviderS3CertificateConfiguration;
+        secretsManager?: outputs.bedrockagentcore.OAuth2CredentialProviderSecretsManagerCertificateConfiguration;
+    }
+
+    /**
      * Contains information about a secret in AWS Secrets Manager
      */
     export interface OAuth2CredentialProviderClientSecretArn {
@@ -20014,6 +22097,7 @@ export namespace bedrockagentcore {
      * Input configuration for a custom OAuth2 provider
      */
     export interface OAuth2CredentialProviderCustomOauth2ProviderConfigInput {
+        certificateConfigurations?: outputs.bedrockagentcore.OAuth2CredentialProviderCertificateConfiguration[];
         /**
          * The client authentication method to use when authenticating with the token endpoint
          */
@@ -20175,7 +22259,7 @@ export namespace bedrockagentcore {
     export interface OAuth2CredentialProviderOauth2Discovery {
         authorizationServerMetadata?: outputs.bedrockagentcore.OAuth2CredentialProviderOauth2AuthorizationServerMetadata;
         /**
-         * The discovery URL for the OAuth2 provider
+         * OpenID Connect discovery URL or OAuth 2.0 authorization server metadata URL
          */
         discoveryUrl?: string;
     }
@@ -20199,6 +22283,7 @@ export namespace bedrockagentcore {
      * Output configuration for an OAuth2 provider
      */
     export interface OAuth2CredentialProviderOauth2ProviderConfigOutput {
+        certificateConfigurations?: outputs.bedrockagentcore.OAuth2CredentialProviderCertificateConfiguration[];
         /**
          * The client authentication method used when authenticating with the token endpoint
          */
@@ -20265,6 +22350,20 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+     */
+    export interface OAuth2CredentialProviderS3CertificateConfiguration {
+        /**
+         * The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+         */
+        bucketOwnerAccountId?: string;
+        /**
+         * The URI of the Amazon S3 object that contains the PEM-encoded certificate
+         */
+        uri: string;
+    }
+
+    /**
      * Input configuration for a Salesforce OAuth2 provider
      */
     export interface OAuth2CredentialProviderSalesforceOauth2ProviderConfigInput {
@@ -20286,6 +22385,16 @@ export namespace bedrockagentcore {
          * The ID or ARN of the secret in AWS Secrets Manager
          */
         secretId: string;
+    }
+
+    /**
+     * A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+     */
+    export interface OAuth2CredentialProviderSecretsManagerCertificateConfiguration {
+        /**
+         * The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+         */
+        secretArn: string;
     }
 
     /**
@@ -20468,7 +22577,10 @@ export namespace bedrockagentcore {
     }
 
     export interface PaymentConnectorCredentialsProviderConfiguration {
+        amazonPay?: outputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfiguration;
         coinbaseCdp?: outputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfiguration;
+        payPal?: outputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfiguration;
+        stripe?: outputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfiguration;
         stripePrivy?: outputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfiguration;
     }
 
@@ -20477,6 +22589,50 @@ export namespace bedrockagentcore {
          * The ARN of the payment credential provider
          */
         credentialProviderArn: string;
+    }
+
+    /**
+     * Amazon Pay configuration with merchant identifiers and a delegated authorization token
+     */
+    export interface PaymentCredentialProviderAmazonPayConfigurationInput {
+        amazonPayRegion: enums.bedrockagentcore.PaymentCredentialProviderAmazonPayRegionType;
+        /**
+         * The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+         */
+        authorizationToken?: string;
+        authorizationTokenConfig?: outputs.bedrockagentcore.PaymentCredentialProviderSecretReference;
+        authorizationTokenSource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
+        environment: enums.bedrockagentcore.PaymentCredentialProviderAmazonPayEnvironmentType;
+        /**
+         * The Amazon Pay merchant (seller) ID
+         */
+        merchantId: string;
+        /**
+         * The Amazon Pay store (client) ID
+         */
+        storeId: string;
+    }
+
+    /**
+     * Amazon Pay configuration output with the authorization token secret ARN
+     */
+    export interface PaymentCredentialProviderAmazonPayConfigurationOutput {
+        amazonPayRegion?: enums.bedrockagentcore.PaymentCredentialProviderAmazonPayRegionType;
+        authorizationTokenArn: outputs.bedrockagentcore.PaymentCredentialProviderSecretInfo;
+        /**
+         * The JSON key within the secret that contains the authorization token value
+         */
+        authorizationTokenJsonKey?: string;
+        authorizationTokenSource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
+        environment: enums.bedrockagentcore.PaymentCredentialProviderAmazonPayEnvironmentType;
+        /**
+         * The Amazon Pay merchant (seller) ID
+         */
+        merchantId: string;
+        /**
+         * The Amazon Pay store (client) ID
+         */
+        storeId: string;
     }
 
     /**
@@ -20524,10 +22680,47 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * PayPal configuration with REST app credentials
+     */
+    export interface PaymentCredentialProviderPayPalConfigurationInput {
+        /**
+         * The PayPal REST app client ID
+         */
+        clientId: string;
+        /**
+         * The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+         */
+        clientSecret?: string;
+        clientSecretConfig?: outputs.bedrockagentcore.PaymentCredentialProviderSecretReference;
+        clientSecretSource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
+        environment: enums.bedrockagentcore.PaymentCredentialProviderPayPalEnvironmentType;
+    }
+
+    /**
+     * PayPal configuration output with the client secret ARN
+     */
+    export interface PaymentCredentialProviderPayPalConfigurationOutput {
+        /**
+         * The PayPal REST app client ID
+         */
+        clientId: string;
+        clientSecretArn: outputs.bedrockagentcore.PaymentCredentialProviderSecretInfo;
+        /**
+         * The JSON key within the secret that contains the client secret value
+         */
+        clientSecretJsonKey?: string;
+        clientSecretSource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
+        environment: enums.bedrockagentcore.PaymentCredentialProviderPayPalEnvironmentType;
+    }
+
+    /**
      * Provider configuration input containing secrets for creation/update
      */
     export interface PaymentCredentialProviderPaymentProviderConfigurationInput {
+        amazonPayConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderAmazonPayConfigurationInput;
         coinbaseCdpConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderCoinbaseCdpConfigurationInput;
+        payPalConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderPayPalConfigurationInput;
+        stripeConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderStripeConfigurationInput;
         stripePrivyConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderStripePrivyConfigurationInput;
     }
 
@@ -20535,7 +22728,10 @@ export namespace bedrockagentcore {
      * Provider configuration output containing secret ARNs (no raw secrets)
      */
     export interface PaymentCredentialProviderPaymentProviderConfigurationOutput {
+        amazonPayConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderAmazonPayConfigurationOutput;
         coinbaseCdpConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderCoinbaseCdpConfigurationOutput;
+        payPalConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderPayPalConfigurationOutput;
+        stripeConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderStripeConfigurationOutput;
         stripePrivyConfiguration?: outputs.bedrockagentcore.PaymentCredentialProviderStripePrivyConfigurationOutput;
     }
 
@@ -20561,6 +22757,38 @@ export namespace bedrockagentcore {
          * The ID or ARN of the secret in AWS Secrets Manager
          */
         secretId: string;
+    }
+
+    /**
+     * Stripe configuration with a restricted key, supplied inline (MANAGED) or as a Secrets Manager reference (EXTERNAL)
+     */
+    export interface PaymentCredentialProviderStripeConfigurationInput {
+        /**
+         * The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+         */
+        publishableKey?: string;
+        /**
+         * The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+         */
+        restrictedKey?: string;
+        restrictedKeyConfig?: outputs.bedrockagentcore.PaymentCredentialProviderSecretReference;
+        restrictedKeySource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
+    }
+
+    /**
+     * Stripe configuration output with the restricted key secret ARN
+     */
+    export interface PaymentCredentialProviderStripeConfigurationOutput {
+        /**
+         * The Stripe publishable key stored on the provider. Only present when one was supplied.
+         */
+        publishableKey?: string;
+        restrictedKeyArn: outputs.bedrockagentcore.PaymentCredentialProviderSecretInfo;
+        /**
+         * The JSON key within the secret that contains the restricted key value
+         */
+        restrictedKeyJsonKey?: string;
+        restrictedKeySource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
     }
 
     /**
@@ -20615,33 +22843,30 @@ export namespace bedrockagentcore {
         authorizationPrivateKeySource?: enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType;
     }
 
-    /**
-     * The authorizer configuration for the payment manager
-     */
     export interface PaymentManagerAuthorizerConfigurationProperties {
-        customJwtAuthorizer: outputs.bedrockagentcore.PaymentManagerCustomJwtAuthorizer;
+        customJwtAuthorizer: outputs.bedrockagentcore.PaymentManagerCustomJwtAuthorizerConfiguration;
     }
 
-    export interface PaymentManagerAuthorizingClaimMatchValue {
-        claimMatchOperator: enums.bedrockagentcore.PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator;
-        claimMatchValue: outputs.bedrockagentcore.PaymentManagerClaimMatchValue0Properties | outputs.bedrockagentcore.PaymentManagerClaimMatchValue1Properties;
+    export interface PaymentManagerAuthorizingClaimMatchValueType {
+        claimMatchOperator: enums.bedrockagentcore.PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator;
+        claimMatchValue: outputs.bedrockagentcore.PaymentManagerClaimMatchValueType0Properties | outputs.bedrockagentcore.PaymentManagerClaimMatchValueType1Properties;
     }
 
-    export interface PaymentManagerClaimMatchValue0Properties {
+    export interface PaymentManagerClaimMatchValueType0Properties {
         matchValueString: string;
     }
 
-    export interface PaymentManagerClaimMatchValue1Properties {
+    export interface PaymentManagerClaimMatchValueType1Properties {
         matchValueStringList: string[];
     }
 
     export interface PaymentManagerCustomClaimValidationType {
-        authorizingClaimMatchValue: outputs.bedrockagentcore.PaymentManagerAuthorizingClaimMatchValue;
+        authorizingClaimMatchValue: outputs.bedrockagentcore.PaymentManagerAuthorizingClaimMatchValueType;
         inboundTokenClaimName: string;
         inboundTokenClaimValueType: enums.bedrockagentcore.PaymentManagerCustomClaimValidationTypeInboundTokenClaimValueType;
     }
 
-    export interface PaymentManagerCustomJwtAuthorizer {
+    export interface PaymentManagerCustomJwtAuthorizerConfiguration {
         allowedAudience?: string[];
         allowedClients?: string[];
         allowedScopes?: string[];
@@ -20649,9 +22874,6 @@ export namespace bedrockagentcore {
         discoveryUrl: string;
     }
 
-    /**
-     * The workload identity details for the payment manager
-     */
     export interface PaymentManagerWorkloadIdentityDetails {
         workloadIdentityArn?: string;
     }
@@ -20672,6 +22894,42 @@ export namespace bedrockagentcore {
     export interface PolicyDefinition {
         cedar?: outputs.bedrockagentcore.PolicyCedarPolicy;
         policy?: outputs.bedrockagentcore.PolicyStatement;
+    }
+
+    /**
+     * An API key credential provider used by a policy information provider to authenticate outbound requests.
+     */
+    export interface PolicyEngineApiKeyCredentialProvider {
+        /**
+         * The ARN of the API key credential provider.
+         */
+        arn: string;
+    }
+
+    /**
+     * Marker indicating the policy information provider authenticates using the policy engine's IAM identity.
+     */
+    export interface PolicyEngineIamCredentials {
+    }
+
+    /**
+     * The configuration for a single policy information provider on the policy engine.
+     */
+    export interface PolicyEnginePolicyInformationProviderConfiguration {
+        credentialProvider: outputs.bedrockagentcore.PolicyEnginePolicyInformationProviderCredentialProvider;
+        settings?: {[key: string]: any};
+        /**
+         * The HTTPS endpoint the policy information provider calls.
+         */
+        url?: string;
+    }
+
+    /**
+     * The credential provider a policy information provider uses to authenticate outbound requests.
+     */
+    export interface PolicyEnginePolicyInformationProviderCredentialProvider {
+        apiKey?: outputs.bedrockagentcore.PolicyEngineApiKeyCredentialProvider;
+        iam?: outputs.bedrockagentcore.PolicyEngineIamCredentials;
     }
 
     /**
@@ -20719,10 +22977,18 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * Hooks that run while the platform builds a runtime version, before any session exists
+     */
+    export interface RuntimeBuildLifecycleHooks {
+        warmup?: outputs.bedrockagentcore.RuntimeLifecycleHook;
+    }
+
+    /**
      * Configuration for a capacity provider
      */
     export interface RuntimeCapacityProviderConfiguration {
         capacityProviderArn: string;
+        operatingSystemConfiguration?: outputs.bedrockagentcore.RuntimeOperatingSystemConfiguration;
     }
 
     /**
@@ -20731,6 +22997,14 @@ export namespace bedrockagentcore {
     export interface RuntimeCapacityProviderVolumeConfiguration {
         mountPath: string;
         volumeName: string;
+    }
+
+    /**
+     * A reference to a private CA certificate. Specify exactly one certificate source.
+     */
+    export interface RuntimeCertificateConfiguration {
+        s3?: outputs.bedrockagentcore.RuntimeS3CertificateConfiguration;
+        secretsManager?: outputs.bedrockagentcore.RuntimeSecretsManagerCertificateConfiguration;
     }
 
     /**
@@ -20765,6 +23039,13 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * CPU configuration for the agent runtime
+     */
+    export interface RuntimeCpuConfiguration {
+        architecture: enums.bedrockagentcore.RuntimeCpuArchitecture;
+    }
+
+    /**
      * Required custom claim
      */
     export interface RuntimeCustomClaimValidationType {
@@ -20787,6 +23068,7 @@ export namespace bedrockagentcore {
         allowedClients?: string[];
         allowedScopes?: string[];
         allowedWorkloadConfiguration?: outputs.bedrockagentcore.RuntimeAllowedWorkloadConfiguration;
+        certificateConfigurations?: outputs.bedrockagentcore.RuntimeCertificateConfiguration[];
         customClaims?: outputs.bedrockagentcore.RuntimeCustomClaimValidationType[];
         /**
          * The configuration authorization.
@@ -20810,8 +23092,16 @@ export namespace bedrockagentcore {
     export interface RuntimeFilesystemConfiguration {
         capacityProviderVolume?: outputs.bedrockagentcore.RuntimeCapacityProviderVolumeConfiguration;
         efsAccessPoint?: outputs.bedrockagentcore.RuntimeEfsAccessPointConfiguration;
+        s3BucketMount?: outputs.bedrockagentcore.RuntimeS3BucketMountConfiguration;
         s3FilesAccessPoint?: outputs.bedrockagentcore.RuntimeS3FilesAccessPointConfiguration;
         sessionStorage?: outputs.bedrockagentcore.RuntimeSessionStorageConfiguration;
+    }
+
+    /**
+     * Lifecycle hooks that the platform runs at fixed points in the runtime's lifecycle
+     */
+    export interface RuntimeHooksConfiguration {
+        build?: outputs.bedrockagentcore.RuntimeBuildLifecycleHooks;
     }
 
     /**
@@ -20822,6 +23112,17 @@ export namespace bedrockagentcore {
          * The ARN of the bedrock-agentcore hosting environment
          */
         arn: string;
+    }
+
+    /**
+     * Sends an HTTP POST to the agent's container. Any 2xx response ends the hook; anything else fails it. The path and port must not be a route the platform already calls on the container, such as the protocol's invocation path or the default health check.
+     */
+    export interface RuntimeHttpPostLifecycleHookAction {
+        path: string;
+        /**
+         * Port in the agent's container the platform sends the POST to. Defaults to the runtime's server port.
+         */
+        port?: number;
     }
 
     /**
@@ -20836,6 +23137,27 @@ export namespace bedrockagentcore {
          * Maximum lifetime in seconds for runtime sessions
          */
         maxLifetime?: number;
+    }
+
+    /**
+     * A lifecycle hook and the action it runs
+     */
+    export interface RuntimeLifecycleHook {
+        action: outputs.bedrockagentcore.RuntimeLifecycleHookAction;
+    }
+
+    /**
+     * The action a lifecycle hook runs. HttpPost is the only action.
+     */
+    export interface RuntimeLifecycleHookAction {
+        httpPost: outputs.bedrockagentcore.RuntimeHttpPostLifecycleHookAction;
+    }
+
+    /**
+     * Linux-specific operating system configuration
+     */
+    export interface RuntimeLinuxOperatingSystemConfiguration {
+        privilegeMode?: enums.bedrockagentcore.RuntimePrivilegeMode;
     }
 
     /**
@@ -20877,6 +23199,13 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * Operating system configuration for the agent runtime
+     */
+    export interface RuntimeOperatingSystemConfiguration {
+        linux?: outputs.bedrockagentcore.RuntimeLinuxOperatingSystemConfiguration;
+    }
+
+    /**
      * Private endpoint configuration. Exactly one of SelfManagedLatticeResource or ManagedVpcResource must be specified.
      */
     export interface RuntimePrivateEndpoint {
@@ -20903,6 +23232,53 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * Resource configuration for an agent runtime
+     */
+    export interface RuntimeResourceConfiguration {
+        /**
+         * The minimum amount of memory in MiB to allocate to the agent runtime
+         */
+        minimumMemoryInMiB: number;
+    }
+
+    /**
+     * Configuration for mounting an S3 bucket into the session with Mountpoint for Amazon S3
+     */
+    export interface RuntimeS3BucketMountConfiguration {
+        /**
+         * Name of the S3 bucket to mount
+         */
+        bucket: string;
+        mountPath: string;
+        /**
+         * S3 key prefix to mount. A trailing / is added if missing. May contain the {runtimeSessionId} placeholder, which is replaced with the session ID; that session ID must be 33-256 letters, digits, - or _, starting with a letter or digit. If omitted, the whole bucket is mounted
+         */
+        prefix?: string;
+        /**
+         * AWS account ID of the expected bucket owner. Defaults to the runtime's account
+         */
+        s3BucketOwner?: string;
+        /**
+         * Region of the S3 bucket. Defaults to the runtime's region
+         */
+        s3BucketRegion?: string;
+    }
+
+    /**
+     * A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+     */
+    export interface RuntimeS3CertificateConfiguration {
+        /**
+         * The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+         */
+        bucketOwnerAccountId?: string;
+        /**
+         * The URI of the Amazon S3 object that contains the PEM-encoded certificate
+         */
+        uri: string;
+    }
+
+    /**
      * Configuration for S3 Files access point filesystem
      */
     export interface RuntimeS3FilesAccessPointConfiguration {
@@ -20926,6 +23302,16 @@ export namespace bedrockagentcore {
          * S3 object version ID
          */
         versionId?: string;
+    }
+
+    /**
+     * A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+     */
+    export interface RuntimeSecretsManagerCertificateConfiguration {
+        /**
+         * The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+         */
+        secretArn: string;
     }
 
     /**
@@ -22342,6 +24728,13 @@ export namespace chime {
         timePeriod: number;
     }
 
+    export interface SipMediaApplicationEndpoint {
+        /**
+         * Valid Amazon Resource Name (ARN) of the Lambda function.
+         */
+        lambdaArn: string;
+    }
+
     /**
      * The configuration settings for the Kinesis video stream.
      */
@@ -23010,6 +25403,7 @@ export namespace cleanrooms {
          * The S3 prefix to unload the protected job results.
          */
         keyPrefix?: string;
+        resultFormat?: enums.cleanrooms.MembershipResultFormat;
     }
 
     export interface MembershipProtectedQueryOutputConfiguration {
@@ -23248,6 +25642,307 @@ export namespace cloud9 {
          * The clone URL of the AWS CodeCommit repository to be cloned.
          */
         repositoryUrl: string;
+    }
+
+}
+
+export namespace cloudextensions {
+    /**
+     * Defaults for the entries in this profile. An entry inherits each default it does not set.
+     */
+    export interface ExtensionDefaultsProperties {
+        /**
+         * The IAM role an extension assumes when calling AWS services.
+         */
+        executionRole?: string;
+        /**
+         * Defaults for the interfaces of the profile's entries, by interface type.
+         */
+        interfaceDefaults?: outputs.cloudextensions.ExtensionDefaultsPropertiesInterfaceDefaultsProperties;
+    }
+
+    /**
+     * Defaults for the interfaces of the profile's entries, by interface type.
+     */
+    export interface ExtensionDefaultsPropertiesInterfaceDefaultsProperties {
+        /**
+         * Defaults for HTTP interfaces.
+         */
+        http?: outputs.cloudextensions.ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesHttpProperties;
+    }
+
+    /**
+     * Defaults for HTTP interfaces.
+     */
+    export interface ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesHttpProperties {
+        /**
+         * How clients authenticate to HTTP interfaces. When omitted, clients sign with the runtime's AWS credentials (RuntimeCredentials).
+         */
+        authentication?: outputs.cloudextensions.ProfileAuthentication;
+    }
+
+    /**
+     * The defaults the entry inherits from its profile.
+     */
+    export interface InheritedProperties {
+        /**
+         * The execution role inherited from the profile.
+         */
+        executionRole?: string;
+        /**
+         * The interface defaults inherited from the profile.
+         */
+        interfaceDefaults?: outputs.cloudextensions.InheritedPropertiesInterfaceDefaultsProperties;
+    }
+
+    /**
+     * The interface defaults inherited from the profile.
+     */
+    export interface InheritedPropertiesInterfaceDefaultsProperties {
+        /**
+         * The defaults for HTTP interfaces.
+         */
+        http?: outputs.cloudextensions.ProfileEntryInheritedHttp;
+    }
+
+    /**
+     * Controls how clients identify themselves when interacting with an extension interface. Exactly one member is set.
+     */
+    export interface ProfileAuthentication {
+        /**
+         * Clients sign their requests with SigV4 using a key the service issues for the interface.
+         */
+        extensionKey?: outputs.cloudextensions.ProfileAuthenticationExtensionKeyProperties;
+        /**
+         * Whether clients may interact with the extension interface without authenticating.
+         */
+        none?: boolean;
+        /**
+         * Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
+         */
+        runtimeCredentials?: any;
+    }
+
+    /**
+     * Clients sign their requests with SigV4 using a key the service issues for the interface.
+     */
+    export interface ProfileAuthenticationExtensionKeyProperties {
+        /**
+         * The service-generated access key id.
+         */
+        accessKeyId?: string;
+        /**
+         * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+         */
+        secretKey?: outputs.cloudextensions.ProfileAuthenticationExtensionKeyPropertiesSecretKeyProperties;
+    }
+
+    /**
+     * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+     */
+    export interface ProfileAuthenticationExtensionKeyPropertiesSecretKeyProperties {
+        /**
+         * The secret key value supplied inline.
+         */
+        literal?: string;
+        /**
+         * The ARN of a Secrets Manager secret holding the secret key.
+         */
+        reference?: string;
+    }
+
+    /**
+     * Controls how clients identify themselves when interacting with an extension interface. Exactly one member is set.
+     */
+    export interface ProfileEntryAuthentication {
+        /**
+         * Clients sign their requests with SigV4 using a key the service issues for the interface.
+         */
+        extensionKey?: outputs.cloudextensions.ProfileEntryAuthenticationExtensionKeyProperties;
+        /**
+         * Whether clients may interact with the extension interface without authenticating.
+         */
+        none?: boolean;
+        /**
+         * Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
+         */
+        runtimeCredentials?: any;
+    }
+
+    /**
+     * Clients sign their requests with SigV4 using a key the service issues for the interface.
+     */
+    export interface ProfileEntryAuthenticationExtensionKeyProperties {
+        /**
+         * The service-generated access key id.
+         */
+        accessKeyId?: string;
+        /**
+         * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+         */
+        secretKey?: outputs.cloudextensions.ProfileEntryAuthenticationExtensionKeyPropertiesSecretKeyProperties;
+    }
+
+    /**
+     * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+     */
+    export interface ProfileEntryAuthenticationExtensionKeyPropertiesSecretKeyProperties {
+        /**
+         * The secret key value supplied inline.
+         */
+        literal?: string;
+        /**
+         * The ARN of a Secrets Manager secret holding the secret key.
+         */
+        reference?: string;
+    }
+
+    /**
+     * The definition for a requested capability. Exactly one member is set, indicating the capability type.
+     */
+    export interface ProfileEntryCapabilityDefinition {
+        /**
+         * Permission to call AWS service APIs.
+         */
+        aws?: outputs.cloudextensions.ProfileEntryCapabilityDefinitionAwsProperties;
+        /**
+         * Permission to execute a host command.
+         */
+        exec?: outputs.cloudextensions.ProfileEntryCapabilityDefinitionExecProperties;
+        /**
+         * Access to the host filesystem.
+         */
+        filesystem?: outputs.cloudextensions.ProfileEntryCapabilityDefinitionFilesystemProperties;
+    }
+
+    /**
+     * Permission to call AWS service APIs.
+     */
+    export interface ProfileEntryCapabilityDefinitionAwsProperties {
+        /**
+         * A map of AWS service names to the list of API operations the extension is allowed to invoke.
+         */
+        services: {[key: string]: string[]};
+    }
+
+    /**
+     * Permission to execute a host command.
+     */
+    export interface ProfileEntryCapabilityDefinitionExecProperties {
+        /**
+         * Arguments passed to the command.
+         */
+        args?: string[];
+        /**
+         * The command to execute.
+         */
+        command: string;
+        /**
+         * Maximum time in seconds the command is allowed to run before being terminated.
+         */
+        timeoutInSeconds?: number;
+    }
+
+    /**
+     * Access to the host filesystem.
+     */
+    export interface ProfileEntryCapabilityDefinitionFilesystemProperties {
+        /**
+         * The level of filesystem access requested.
+         */
+        accessMode: enums.cloudextensions.ProfileEntryCapabilityDefinitionFilesystemPropertiesAccessMode;
+        /**
+         * Controls the visibility of files created by the extension. Required when AccessMode is READ_WRITE.
+         */
+        createMode?: enums.cloudextensions.ProfileEntryCapabilityDefinitionFilesystemPropertiesCreateMode;
+        /**
+         * A base directory path. If provided, grants access to this directory and its contents.
+         */
+        directory?: string;
+        /**
+         * Specific file paths to grant access to.
+         */
+        paths?: string[];
+    }
+
+    /**
+     * The authentication an entry inherits. Exactly one member is set.
+     */
+    export interface ProfileEntryInheritedAuthentication {
+        /**
+         * Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
+         */
+        extensionKey?: outputs.cloudextensions.ProfileEntryInheritedExtensionKey;
+        /**
+         * Whether clients may interact with the extension interface without authenticating.
+         */
+        none?: boolean;
+        /**
+         * Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
+         */
+        runtimeCredentials?: any;
+    }
+
+    /**
+     * Clients sign their requests with SigV4 using a key the service issued for the profile. The secret key is never returned.
+     */
+    export interface ProfileEntryInheritedExtensionKey {
+        /**
+         * The service-generated access key id.
+         */
+        accessKeyId?: string;
+    }
+
+    /**
+     * The defaults for HTTP interfaces.
+     */
+    export interface ProfileEntryInheritedHttp {
+        /**
+         * The authentication inherited for HTTP interfaces.
+         */
+        authentication?: outputs.cloudextensions.ProfileEntryInheritedAuthentication;
+    }
+
+    /**
+     * Options for one interface the extension declares.
+     */
+    export interface ProfileEntryInterface {
+        /**
+         * Options for an HTTP interface.
+         */
+        http: outputs.cloudextensions.ProfileEntryInterfaceHttpProperties;
+        /**
+         * The id of an interface the extension declares.
+         */
+        interfaceId: string;
+    }
+
+    /**
+     * Options for an HTTP interface.
+     */
+    export interface ProfileEntryInterfaceHttpProperties {
+        /**
+         * How clients authenticate to the interface. When omitted, the interface uses the profile default.
+         */
+        authentication?: outputs.cloudextensions.ProfileEntryAuthentication;
+        /**
+         * The base path the service serves the interface under, one path segment without a slash.
+         */
+        basePath?: string;
+    }
+
+    /**
+     * Controls which extension version this entry tracks and how it adopts new releases.
+     */
+    export interface VersionPolicyProperties {
+        /**
+         * The update strategy to use when a new extension version is available.
+         */
+        updateStrategy?: enums.cloudextensions.ProfileEntryVersionPolicyPropertiesUpdateStrategy;
+        /**
+         * An optional version selector that constrains which extension versions are eligible.
+         */
+        versionSelector?: string;
     }
 
 }
@@ -23773,6 +26468,10 @@ export namespace cloudfront {
         keyValueStoreArn: string;
     }
 
+    export interface ConnectionGroupViewerFallback {
+        distributionId: string;
+    }
+
     /**
      * Contains the configuration for a continuous deployment policy.
      */
@@ -24269,6 +26968,7 @@ export namespace cloudfront {
          * Specifies which IP protocol CloudFront uses when connecting to your origin. If your origin uses both IPv4 and IPv6 protocols, you can choose ``dualstack`` to help optimize reliability.
          */
         ipAddressType?: enums.cloudfront.DistributionCustomOriginConfigIpAddressType;
+        originHttpVersion?: enums.cloudfront.DistributionCustomOriginConfigOriginHttpVersion;
         /**
          * Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds.
          *  For more information, see [Keep-alive timeout (custom origins only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout) in the *Amazon CloudFront Developer Guide*.
@@ -24880,6 +27580,11 @@ export namespace cloudfront {
         webAcl?: outputs.cloudfront.DistributionTenantWebAclCustomization;
     }
 
+    export interface DistributionTenantDomainMapping {
+        domain: string;
+        serveOn: enums.cloudfront.DistributionTenantDomainMappingServeOn;
+    }
+
     /**
      * The details about the domain result.
      */
@@ -24888,10 +27593,13 @@ export namespace cloudfront {
          * The specified domain.
          */
         domain?: string;
+        serveOn?: string;
         /**
          * Whether the domain is active or inactive.
          */
         status?: enums.cloudfront.DistributionTenantDomainResultStatus;
+        statusReason?: string;
+        statusReasonCode?: string;
     }
 
     /**
@@ -25056,6 +27764,7 @@ export namespace cloudfront {
      * An Amazon CloudFront VPC origin configuration.
      */
     export interface DistributionVpcOriginConfig {
+        originHttpVersion?: enums.cloudfront.DistributionVpcOriginConfigOriginHttpVersion;
         /**
          * Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds.
          *  For more information, see [Keep-alive timeout (custom origins only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout) in the *Amazon CloudFront Developer Guide*.
@@ -25074,6 +27783,106 @@ export namespace cloudfront {
          * The VPC origin ID.
          */
         vpcOriginId: string;
+    }
+
+    /**
+     * A content type paired with the field-level encryption profile that encrypts it.
+     */
+    export interface FieldLevelEncryptionConfigContentTypeProfile {
+        /**
+         * The content type CloudFront encrypts. The service accepts only application/x-www-form-urlencoded.
+         */
+        contentType: string;
+        /**
+         * The encryption format CloudFront uses for this content type.
+         */
+        format: enums.cloudfront.FieldLevelEncryptionConfigContentTypeProfileFormat;
+        /**
+         * The identifier of the field-level encryption profile CloudFront uses for this content type. Required, so that it cannot be omitted: the service accepts a content-type profile with the member absent on create and refuses one on update, and an update sends the whole profile list, so a configuration created that way could never be updated again. Supply an empty string to configure a content type and forward it WITHOUT field-level encryption. That mode is available through this resource and round-trips: create, update and read all accept and return the empty string, and it is the service's own encoding for the state -- asked for a content-type list with no items, CloudFront returns one item whose ProfileId is empty. Note that this is not the same as omitting the content type from the configuration, because ForwardWhenContentTypeIsUnknown governs only content types absent from it.
+         */
+        profileId: string;
+    }
+
+    /**
+     * How CloudFront handles content types, including the profile paired with each one.
+     */
+    export interface FieldLevelEncryptionConfigContentTypeProfileConfig {
+        /**
+         * The content types paired with a profile. Required, and at least one item, because the service synthesizes one default item when the list is absent or empty, so neither state round-trips.
+         */
+        contentTypeProfiles: outputs.cloudfront.FieldLevelEncryptionConfigContentTypeProfile[];
+        /**
+         * Whether CloudFront forwards a request when the content type names a profile that does not exist.
+         */
+        forwardWhenContentTypeIsUnknown: boolean;
+    }
+
+    /**
+     * A query argument paired with the field-level encryption profile that encrypts it.
+     */
+    export interface FieldLevelEncryptionConfigQueryArgProfile {
+        /**
+         * The identifier of the field-level encryption profile CloudFront uses for this query argument.
+         */
+        profileId: string;
+        /**
+         * The query argument that CloudFront encrypts with the paired profile.
+         */
+        queryArg: string;
+    }
+
+    /**
+     * How CloudFront handles query arguments, including the profile paired with each one.
+     */
+    export interface FieldLevelEncryptionConfigQueryArgProfileConfig {
+        /**
+         * Whether CloudFront forwards a request when the query argument names a profile that does not exist.
+         */
+        forwardWhenQueryArgProfileIsUnknown: boolean;
+        /**
+         * The query arguments paired with a profile. Required because the service returns an empty list rather than preserving absence, so an omitted value cannot round-trip. An empty list is accepted and is preserved.
+         */
+        queryArgProfiles: outputs.cloudfront.FieldLevelEncryptionConfigQueryArgProfile[];
+    }
+
+    /**
+     * The configuration of a field-level encryption profile.
+     */
+    export interface FieldLevelEncryptionProfileConfig {
+        /**
+         * A unique value that identifies the creation request. Caller references are unique within an AWS account and cannot be changed after creation.
+         */
+        callerReference: string;
+        /**
+         * An optional comment describing the field-level encryption profile.
+         */
+        comment?: string;
+        /**
+         * The encryption entities of the field-level encryption profile. At least one entity is required.
+         */
+        encryptionEntities: outputs.cloudfront.FieldLevelEncryptionProfileEncryptionEntity[];
+        /**
+         * The name of the field-level encryption profile. Names are unique within an AWS account.
+         */
+        name: string;
+    }
+
+    /**
+     * A public key, its provider identity, and the field patterns CloudFront encrypts with that key.
+     */
+    export interface FieldLevelEncryptionProfileEncryptionEntity {
+        /**
+         * The request-body field names to encrypt. A pattern is either a full field name or leading characters followed by a wildcard (*). Patterns are case-sensitive and must not overlap.
+         */
+        fieldPatterns: string[];
+        /**
+         * The provider associated with the public key. The same value must be supplied with the private key for an application to decrypt the data.
+         */
+        providerId: string;
+        /**
+         * The identifier of the CloudFront public key used to encrypt the fields that match the patterns.
+         */
+        publicKeyId: string;
     }
 
     /**
@@ -25191,10 +28000,11 @@ export namespace cloudfront {
          *   +  ``always`` – CloudFront signs all origin requests, overwriting the ``Authorization`` header from the viewer request if one exists.
          *   +  ``never`` – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.
          *   +  ``no-override`` – If the viewer request doesn't contain the ``Authorization`` header, then CloudFront signs the origin request. If the viewer request contains the ``Authorization`` header, then CloudFront doesn't sign the origin request and instead passes along the ``Authorization`` header from the viewer request. *WARNING: To pass along the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
+         *   +  ``always-amz-auth`` – CloudFront signs all origin requests with Amazon authentication headers. If the viewer request contains the ``Authorization`` header, then CloudFront also forwards that header to the origin. This value is only valid with Lambda-Web origins. *WARNING: To forward the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
          */
         signingBehavior: string;
         /**
-         * The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid value is ``sigv4``.
+         * The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid values are ``sigv4`` and ``sigv4a``.
          */
         signingProtocol: string;
     }
@@ -26110,9 +28920,12 @@ export namespace cloudwatch {
         resources?: outputs.cloudwatch.AccessGrantResourceScope[];
     }
 
+    /**
+     * Settings that change the content of the notifications and events that the alarm sends when its state changes.
+     */
     export interface AlarmActionConfiguration {
         /**
-         * Whether the alarm's tags are included in its action notifications and state-change events.
+         * Settings for including the alarm's tags in its action notifications and state-change events.
          */
         alarmTagsPropagation?: outputs.cloudwatch.AlarmTagsPropagation;
     }
@@ -26259,17 +29072,28 @@ export namespace cloudwatch {
         recoveryPeriod?: number;
     }
 
+    /**
+     * Includes the alarm's tags in the notifications that the alarm sends to SNS topics and LAMlong functions. The tags are also included in the alarm's state-change events in EVlong. Other types of alarm actions don't receive the tags.
+     *  By default, the alarm's tags aren't included.
+     *  Use this to route or filter notifications and events by tag, such as by team or environment. You can also use it to read the alarm's tags without looking them up separately.
+     *  To limit which tags are included, specify either ``IncludedTagKeys`` or ``ExcludedTagKeys``. You can't specify both. If you specify neither, all of the alarm's tags are included. This includes tags that you add to the alarm later.
+     */
     export interface AlarmTagsPropagation {
         /**
-         * Whether the alarm's tags are included in its action notifications and state-change events.
+         * Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.
+         *  When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
          */
         enabled: boolean;
         /**
-         * The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+         * The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+         *  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+         *  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
          */
         excludedTagKeys?: string[];
         /**
-         * The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+         * The tag keys to include. Only the alarm's tags with these keys are included.
+         *  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+         *  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
          */
         includedTagKeys?: string[];
     }
@@ -26301,6 +29125,200 @@ export namespace cloudwatch {
          *  You can change this value at any time, including after the warm-up period ends. If you change it after the warm-up period ends, the new value does not restart the warm-up period.
          */
         warmUpPeriodDurationInMinutes?: number;
+    }
+
+    /**
+     * The thresholds that set the alert's state. Specify at least one of WarningThreshold and CriticalThreshold.
+     */
+    export interface AlertCondition {
+        /**
+         * The comparison operator. Valid values: GT, GTE, LT, LTE (greater than, greater than or equal to, less than, less than or equal to).
+         */
+        comparator?: enums.cloudwatch.AlertConditionComparator;
+        /**
+         * The value at which the alert enters the CRITICAL state.
+         */
+        criticalThreshold?: number;
+        /**
+         * The result field to compare against the threshold. Required when ThresholdMode is FIELD_VALUE.
+         */
+        thresholdField?: string;
+        /**
+         * How the threshold is applied. COUNT_OF_RESULTS compares the number of rows the query returns. FIELD_VALUE compares the value of ThresholdField in each result row; each row is tracked separately.
+         */
+        thresholdMode?: enums.cloudwatch.AlertConditionThresholdMode;
+        /**
+         * The value at which the alert enters the WARNING state.
+         */
+        warningThreshold?: number;
+    }
+
+    /**
+     * How often the alert is evaluated, and how long a change must last before the state changes.
+     */
+    export interface AlertEvaluation {
+        /**
+         * The time between evaluations, in seconds. Valid values: 30, 60, 120, 300, 600, 900, 1800, 3600.
+         */
+        intervalSeconds: number;
+        /**
+         * How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+         */
+        pendingDurationSeconds?: number;
+        /**
+         * How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+         */
+        recoveryDurationSeconds?: number;
+    }
+
+    /**
+     * How the alert behaves when an evaluation returns no data. If omitted, the alert reports NODATA.
+     */
+    export interface AlertNoData {
+        /**
+         * The state to report when an evaluation returns no data. Valid values: OK, WARNING, CRITICAL, NODATA.
+         */
+        treatAs: enums.cloudwatch.AlertNoDataTreatAs;
+    }
+
+    /**
+     * A notification rule: which alert states trigger it, and where the notification is sent.
+     */
+    export interface AlertNotificationRule {
+        target: outputs.cloudwatch.AlertTarget;
+        trigger: outputs.cloudwatch.AlertTrigger;
+    }
+
+    /**
+     * The query the alert runs, and the language it is written in.
+     */
+    export interface AlertQuery {
+        /**
+         * The query expression. For PromQL, the series value is returned in a field named value.
+         */
+        expression: string;
+        /**
+         * The query language. Valid values: SQL, PROMQL.
+         */
+        language: enums.cloudwatch.AlertQueryLanguage;
+    }
+
+    /**
+     * The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
+     */
+    export interface AlertRule {
+        sloRule?: outputs.cloudwatch.AlertSloRule;
+        telemetryRule?: outputs.cloudwatch.AlertTelemetryRule;
+    }
+
+    /**
+     * What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+     */
+    export interface AlertSloAlertCondition {
+        burnRate?: outputs.cloudwatch.AlertSloBurnRateCondition;
+        errorBudget?: outputs.cloudwatch.AlertSloErrorBudgetCondition;
+    }
+
+    /**
+     * A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+     */
+    export interface AlertSloBurnRateCondition {
+        /**
+         * The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+         */
+        criticalThreshold?: number;
+        /**
+         * The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+         */
+        shortWindowMinutes?: number;
+        /**
+         * The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+         */
+        warningThreshold?: number;
+        /**
+         * The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+         */
+        windowMinutes: number;
+    }
+
+    /**
+     * An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+     */
+    export interface AlertSloErrorBudgetCondition {
+        /**
+         * The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+         */
+        criticalThreshold?: number;
+        /**
+         * The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+         */
+        warningThreshold?: number;
+    }
+
+    /**
+     * How often the alert is evaluated, and how long a change must last before the state changes.
+     */
+    export interface AlertSloEvaluation {
+        /**
+         * The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+         */
+        intervalSeconds: number;
+        /**
+         * How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+         */
+        pendingDurationSeconds?: number;
+        /**
+         * How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+         */
+        recoveryDurationSeconds?: number;
+    }
+
+    /**
+     * A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+     */
+    export interface AlertSloRule {
+        condition: outputs.cloudwatch.AlertSloAlertCondition;
+        evaluation: outputs.cloudwatch.AlertSloEvaluation;
+        noData?: outputs.cloudwatch.AlertNoData;
+        /**
+         * The ID of the SLO. It must be in the same space as the alert.
+         */
+        sloId: string;
+    }
+
+    /**
+     * Where the notification is sent.
+     */
+    export interface AlertTarget {
+        /**
+         * The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
+         */
+        arn: string;
+        metadata?: {[key: string]: string};
+        /**
+         * The target type. Valid values: sns, slack, pagerduty, investigation.
+         */
+        type: enums.cloudwatch.AlertTargetType;
+    }
+
+    /**
+     * A rule that queries telemetry, evaluates the result against a condition, and sets how missing data is handled.
+     */
+    export interface AlertTelemetryRule {
+        condition: outputs.cloudwatch.AlertCondition;
+        evaluation: outputs.cloudwatch.AlertEvaluation;
+        noData?: outputs.cloudwatch.AlertNoData;
+        query: outputs.cloudwatch.AlertQuery;
+    }
+
+    /**
+     * The alert states that trigger the notification rule.
+     */
+    export interface AlertTrigger {
+        /**
+         * The alert states that trigger this rule. A notification is sent when the alert enters any listed state. If omitted or empty, every state triggers the rule.
+         */
+        stateValues?: enums.cloudwatch.AlertTriggerStateValuesItem[];
     }
 
     /**
@@ -26395,6 +29413,92 @@ export namespace cloudwatch {
      */
     export interface DomainIdentityProviderConfiguration {
         identityCenterConfiguration?: outputs.cloudwatch.DomainIdentityCenterConfiguration;
+    }
+
+    /**
+     * An AgentCore Runtime target. Each run specifies one of its endpoints.
+     */
+    export interface ExperimentAgentCoreRuntimeDefinition {
+        /**
+         * The ARN of the AgentCore Runtime.
+         */
+        runtimeArn: string;
+    }
+
+    /**
+     * The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+     */
+    export interface ExperimentConfig {
+        dataset: outputs.cloudwatch.ExperimentDatasetExperimentConfig;
+    }
+
+    /**
+     * Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+     */
+    export interface ExperimentCustomDefinition {
+    }
+
+    /**
+     * Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+     */
+    export interface ExperimentDatasetExperimentConfig {
+        /**
+         * Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+         */
+        collectTraceStats?: boolean;
+        /**
+         * The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+         */
+        executionRoleArn: string;
+        /**
+         * The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+         */
+        resultsLogGroup: string;
+        /**
+         * The log groups that contain the target's spans, if they are not in aws/spans.
+         */
+        traceLogGroups?: string[];
+    }
+
+    /**
+     * A service target reached over HTTPS.
+     */
+    export interface ExperimentHttpsEndpointDefinition {
+        /**
+         * The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+         */
+        baseUrl: string;
+    }
+
+    /**
+     * The target that an experiment tests. Each run specifies the version of the target it tests.
+     */
+    export interface ExperimentTarget {
+        /**
+         * The kind of target and its identity. Cannot be changed after the experiment is created.
+         */
+        definition: outputs.cloudwatch.ExperimentTargetDefinition;
+        /**
+         * The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+         */
+        environment: string;
+        /**
+         * A display name for the target.
+         */
+        name?: string;
+        /**
+         * The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+         */
+        serviceName: string;
+    }
+
+    /**
+     * The kind of target, with its identity. Set exactly one member.
+     */
+    export interface ExperimentTargetDefinition {
+        agentCoreRuntime?: outputs.cloudwatch.ExperimentAgentCoreRuntimeDefinition;
+        custom?: outputs.cloudwatch.ExperimentCustomDefinition;
+        httpsEndpoint?: outputs.cloudwatch.ExperimentHttpsEndpointDefinition;
     }
 
     /**
@@ -26627,11 +29731,11 @@ export namespace cloudwatch {
      */
     export interface SpaceEncryptionConfiguration {
         /**
-         * Whether the space is encrypted with an AWS owned key or a customer managed key.
+         * Which kind of key to use. Required.
          */
         encryptionStrategy: enums.cloudwatch.SpaceEncryptionConfigurationEncryptionStrategy;
         /**
-         * The Amazon Resource Name (ARN) of the customer managed KMS key. Required when encryptionStrategy is CUSTOMER_MANAGED.
+         * Customer managed KMS key ARN. Required when encryptionStrategy is CUSTOMER_MANAGED, and must be omitted when it is AWS_OWNED. Must be a symmetric ENCRYPT_DECRYPT key in the caller's account and region.
          */
         kmsKeyArn?: string;
     }
@@ -28651,6 +31755,17 @@ export namespace cognito {
         recoveryMechanisms?: outputs.cognito.UserPoolRecoveryOption[];
     }
 
+    export interface UserPoolAcrConfiguration {
+        level1?: outputs.cognito.UserPoolAcrLevelConfig;
+        level2?: outputs.cognito.UserPoolAcrLevelConfig;
+        level3?: outputs.cognito.UserPoolAcrLevelConfig;
+        level4?: outputs.cognito.UserPoolAcrLevelConfig;
+    }
+
+    export interface UserPoolAcrLevelConfig {
+        acrValue: string;
+    }
+
     export interface UserPoolAddOns {
         /**
          * Threat protection configuration options for additional authentication types in your user pool, including custom authentication.
@@ -28724,6 +31839,16 @@ export namespace cognito {
         retryGracePeriodSeconds?: number;
     }
 
+    /**
+     * Managed login single sign-on session settings for the app client.
+     */
+    export interface UserPoolClientSessionConfigurationAttachmentSsoSession {
+        /**
+         * The maximum time in minutes since the last authentication during which this app client can reuse an existing managed login SSO session without asking the user to sign in again. 0 means the app client always asks the user to sign in.
+         */
+        maxValidityMinutes: number;
+    }
+
     export interface UserPoolClientTokenValidityUnits {
         /**
          * A time unit for the value that you set in the `AccessTokenValidity` parameter. The default `AccessTokenValidity` time unit is `hours` . `AccessTokenValidity` duration can range from five minutes to one day.
@@ -28763,6 +31888,14 @@ export namespace cognito {
          * You must use a `LambdaVersion` of `V1_0` with a custom sender function.
          */
         lambdaVersion?: string;
+    }
+
+    export interface UserPoolDcrConfiguration {
+        allowedScopes?: string[];
+        authenticatedGrantTypes?: string[];
+        enableStatus?: enums.cognito.UserPoolDcrConfigurationEnableStatus;
+        openDcrEnabled?: boolean;
+        openDcrGrantTypes?: string[];
     }
 
     export interface UserPoolDeviceConfiguration {
@@ -28847,6 +31980,13 @@ export namespace cognito {
         inTemplateId?: string;
         originationIdentity?: string;
         region?: string;
+    }
+
+    export interface UserPoolIdentityProviderAcrMapping {
+        level1?: string;
+        level2?: string;
+        level3?: string;
+        level4?: string;
     }
 
     export interface UserPoolInboundFederation {
@@ -29239,6 +32379,16 @@ export namespace cognito {
          * Specifies the constraints for an attribute of the string type.
          */
         stringAttributeConstraints?: outputs.cognito.UserPoolStringAttributeConstraints;
+    }
+
+    /**
+     * Token session settings that apply to every app client in the user pool.
+     */
+    export interface UserPoolSessionConfigurationAttachmentTokenSession {
+        /**
+         * The maximum number of concurrent token sessions per user across all app clients. When a new session would exceed this number, the least recently used session ends.
+         */
+        maxPerUser: number;
     }
 
     export interface UserPoolSignInPolicy {
@@ -29708,6 +32858,18 @@ export namespace computeoptimizer {
          */
         accountIds?: string[];
         /**
+         * List of account IDs to exclude from the organization rule. Excluded accounts take precedence over included organizational units and accounts.
+         */
+        excludedAccountIds?: string[];
+        /**
+         * List of organizational unit or organization root IDs to exclude from the organization rule. Exclusions include accounts in descendant organizational units and take precedence over included organizational units and accounts.
+         */
+        excludedOrganizationalUnitIds?: string[];
+        /**
+         * List of organizational unit or organization root IDs where the organization rule applies. The rule also applies to accounts in descendant organizational units.
+         */
+        organizationalUnitIds?: string[];
+        /**
          * When the rule should be applied relative to account rules
          */
         ruleApplyOrder?: enums.computeoptimizer.AutomationRuleOrganizationConfigurationRuleApplyOrder;
@@ -30121,6 +33283,30 @@ export namespace configuration {
     }
 
     /**
+     * The global tag scope of the managed conformance pack. If specified, only resources with this tag key and value pair are in scope of the conformance pack.
+     */
+    export interface ConformancePackScope {
+        /**
+         * The tag key of the tag scope. Only resources with this tag key are in scope of the conformance pack.
+         */
+        tagKey: string;
+        /**
+         * The tag value of the tag scope. If omitted, resources are in scope based on the presence of the tag key alone, regardless of its value.
+         */
+        tagValue?: string;
+    }
+
+    /**
+     * The source of a managed conformance pack. Specifying Source creates a managed conformance pack, whose Config rules are managed by AWS. You can only specify one of Source or the template body or template S3Uri fields.
+     */
+    export interface ConformancePackSource {
+        /**
+         * The identifier specifying which managed conformance pack is being deployed.
+         */
+        sourceIdentifier: string;
+    }
+
+    /**
      * Configuration for connecting to Microsoft Azure.
      */
     export interface ConnectorAzureConnectorConfiguration {
@@ -30135,13 +33321,35 @@ export namespace configuration {
     }
 
     /**
-     * The configuration for the connector. Specify the third-party cloud provider configuration.
+     * The configuration for the connector. Specify exactly one third-party cloud provider configuration: Azure or Gcp.
      */
     export interface ConnectorConfiguration {
         /**
          * The configuration for connecting to Microsoft Azure.
          */
         azure?: outputs.configuration.ConnectorAzureConnectorConfiguration;
+        /**
+         * The configuration for connecting to Google Cloud.
+         */
+        gcp?: outputs.configuration.ConnectorGcpConnectorConfiguration;
+    }
+
+    /**
+     * Configuration for connecting to Google Cloud.
+     */
+    export interface ConnectorGcpConnectorConfiguration {
+        /**
+         * The ID of the Google Cloud organization that contains the connector's management project, which is the project of the service account in ServiceAccountEmail. Required if the management project belongs to an organization. A connector needs an organization ID to record an entire organization or more than one project. Omit it only if the management project doesn't belong to an organization. In that case, the connector can record only the management project.
+         */
+        gcpOrganizationId?: string;
+        /**
+         * The email address of the Google Cloud service account that AWS Config uses.
+         */
+        serviceAccountEmail: string;
+        /**
+         * The full resource name of the workload identity pool provider that AWS Config uses to federate into Google Cloud.
+         */
+        workloadIdentityPoolProvider: string;
     }
 
     export interface DeliveryChannelConfigSnapshotDeliveryProperties {
@@ -30351,6 +33559,16 @@ export namespace connect {
         requiredFields?: outputs.connect.TaskTemplateRequiredFieldInfo[];
     }
 
+    /**
+     * The contact hooks for the task template.
+     */
+    export interface ContactHooksProperties {
+        /**
+         * The identifier (arn) of the flow module that runs when an agent attempts to disconnect from a task created by referencing this template. If no agent ever connects to the task, the flow module runs when the task is terminated.
+         */
+        wrapUpFlowArn?: string;
+    }
+
     export interface DataTableRecordProperties {
         primaryValues?: outputs.connect.DataTableRecordValue[];
         values: outputs.connect.DataTableRecordValue[];
@@ -30468,6 +33686,7 @@ export namespace connect {
      * An operand of the enablement condition.
      */
     export interface EvaluationFormItemEnablementConditionOperand {
+        condition?: outputs.connect.EvaluationFormItemEnablementCondition;
         /**
          * An expression of the enablement condition.
          */
@@ -30514,10 +33733,15 @@ export namespace connect {
      * An enablement expression source item.
      */
     export interface EvaluationFormItemEnablementSource {
+        aiMetricsField?: enums.connect.EvaluationFormAiMetricsField;
+        contactAttributeKey?: string;
+        contactField?: enums.connect.EvaluationFormContactField;
+        evaluationMetadataField?: enums.connect.EvaluationFormEvaluationMetadataField;
         /**
          * A referenceId of the source item.
          */
         refId?: string;
+        segmentAttributeKey?: string;
         /**
          * A type of source item.
          */
@@ -30528,10 +33752,13 @@ export namespace connect {
      * An enablement expression source value.
      */
     export interface EvaluationFormItemEnablementSourceValue {
+        booleanValue?: boolean;
+        numericValue?: number;
         /**
          * A referenceId of the source value.
          */
         refId?: string;
+        stringValue?: string;
         /**
          * A type of source item value.
          */
@@ -31672,16 +34899,13 @@ export namespace connect {
     }
 
     export interface RuleInAppNotificationRecipientType {
-        /**
-         * The list of recipients by user arns.
-         */
         userArns?: string[];
-        /**
-         * The collection of recipients who are identified by user tags
-         */
         userTags?: {[key: string]: string};
     }
 
+    /**
+     * A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
+     */
     export interface RuleNotificationContent {
         deDe?: string;
         enUs?: string;
@@ -31711,6 +34935,44 @@ export namespace connect {
     }
 
     /**
+     * A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
+     */
+    export interface RulePreEvaluationFilter {
+        /**
+         * The key of the attribute to filter on. For tag filters, this is the tag key.
+         */
+        filterKey: string;
+        /**
+         * The type of filter to apply. Valid values: ``TAG``.
+         */
+        filterType: enums.connect.RulePreEvaluationFilterFilterType;
+        /**
+         * The value to match against. For tag filters, this is the tag value.
+         */
+        filterValue: string;
+        /**
+         * The comparison operator for the filter condition. Valid values: ``EQUALS``.
+         */
+        operator: enums.connect.RulePreEvaluationFilterOperator;
+        /**
+         * The type of resource to filter on. Valid values:
+         *   +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+         *   +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
+         */
+        resourceType: enums.connect.RulePreEvaluationFilterResourceType;
+    }
+
+    /**
+     * The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+     */
+    export interface RulePreEvaluationFilters {
+        /**
+         * A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
+         */
+        andConditions?: outputs.connect.RulePreEvaluationFilter[];
+    }
+
+    /**
      * Information about the reference when the ``referenceType`` is ``URL``. Otherwise, null. (Supports variable injection in the ``Value`` field.)
      */
     export interface RuleReference {
@@ -31728,9 +34990,6 @@ export namespace connect {
     export interface RuleSendInAppNotificationAction {
         content: outputs.connect.RuleNotificationContent;
         exclusion?: outputs.connect.RuleInAppNotificationRecipientType;
-        /**
-         * The priority of the notification.
-         */
         priority?: enums.connect.RuleSendInAppNotificationActionPriority;
         recipient: outputs.connect.RuleInAppNotificationRecipientType;
     }
@@ -33042,6 +36301,21 @@ export namespace connectcampaignsv2 {
         agentlessConfig?: outputs.connectcampaignsv2.CampaignAgentlessConfig;
     }
 
+    /**
+     * Encryption config for the Connect instance. Sensitive data is always encrypted; if disabled the service encrypts with its own key, if enabled a KMS key must be provided and KMS charges apply.
+     */
+    export interface InstanceOnboardingEncryptionConfig {
+        /**
+         * Whether custom (KMS) encryption is enabled.
+         */
+        enabled: boolean;
+        encryptionType?: enums.connectcampaignsv2.InstanceOnboardingEncryptionType;
+        /**
+         * The KMS key ARN used when custom encryption is enabled.
+         */
+        keyArn?: string;
+    }
+
 }
 
 export namespace controltower {
@@ -33059,6 +36333,392 @@ export namespace controltower {
          * The value of a key/value pair. It can be of type `array` , `string` , `number` , `object` , or `boolean` . [Note: The *Type* field that follows may show a single type such as Number, which is only one possible type.]
          */
         value: (string | number | any | boolean)[] | string | number | any | boolean;
+    }
+
+}
+
+export namespace credentialbroker {
+    export interface CredentialProviderApiKeyCredentialProviderConfigurationInput {
+        apiKeySecretInput?: outputs.credentialbroker.CredentialProviderApiKeySecretInput0Properties | outputs.credentialbroker.CredentialProviderApiKeySecretInput1Properties;
+    }
+
+    export interface CredentialProviderApiKeyCredentialProviderConfigurationOutput {
+        apiKeySecretOutput?: outputs.credentialbroker.CredentialProviderApiKeySecretOutput;
+    }
+
+    export interface CredentialProviderApiKeySecretInput0Properties {
+        /**
+         * An API key a credential provider presents to a third party. Write-only on the control plane:
+         * supply it when creating or updating a provider and the service stores it in AWS Secrets
+         * Manager, where reads return only the ARN of the secret holding it.
+         */
+        apiKey: string;
+    }
+
+    export interface CredentialProviderApiKeySecretInput1Properties {
+        apiKeySecretReference: outputs.credentialbroker.CredentialProviderSecretReference;
+    }
+
+    export interface CredentialProviderApiKeySecretOutput {
+        apiKeySecretArn: string;
+        apiKeySecretJsonKey?: string;
+        apiKeySecretSource: enums.credentialbroker.CredentialProviderApiKeySecretOutputApiKeySecretSource;
+    }
+
+    export interface CredentialProviderAtlassianOAuthConfigurationInput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInput;
+    }
+
+    export interface CredentialProviderAtlassianOAuthConfigurationOutput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutput;
+        oauthDiscovery?: outputs.credentialbroker.CredentialProviderOAuthDiscovery0Properties | outputs.credentialbroker.CredentialProviderOAuthDiscovery1Properties;
+    }
+
+    export interface CredentialProviderAuthorizationServerMetadata {
+        authorizationEndpoint?: string;
+        issuer: string;
+        tokenEndpoint: string;
+    }
+
+    export interface CredentialProviderClientAuthenticationConfigurationInput {
+        clientAuthenticationMethod?: enums.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputClientAuthenticationMethod;
+        clientId: string;
+        clientSecret?: outputs.credentialbroker.CredentialProviderClientSecretInput0Properties | outputs.credentialbroker.CredentialProviderClientSecretInput1Properties;
+    }
+
+    export interface CredentialProviderClientAuthenticationConfigurationOutput {
+        clientAuthenticationMethod?: enums.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutputClientAuthenticationMethod;
+        clientId?: string;
+        clientSecretArn?: string;
+        clientSecretJsonKey?: string;
+        clientSecretSource?: enums.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutputClientSecretSource;
+    }
+
+    export interface CredentialProviderClientSecretInput0Properties {
+        clientSecret: string;
+    }
+
+    export interface CredentialProviderClientSecretInput1Properties {
+        clientSecretReference: outputs.credentialbroker.CredentialProviderSecretReference;
+    }
+
+    export interface CredentialProviderCognitoOAuthConfigurationInput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInput;
+        cognitoRegion?: string;
+        onBehalfOfTokenExchangeConfiguration?: outputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationInput;
+        userPoolId: string;
+    }
+
+    export interface CredentialProviderCognitoOAuthConfigurationOutput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutput;
+        oauthDiscovery?: outputs.credentialbroker.CredentialProviderOAuthDiscovery0Properties | outputs.credentialbroker.CredentialProviderOAuthDiscovery1Properties;
+        onBehalfOfTokenExchangeConfiguration?: outputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationOutput;
+    }
+
+    export interface CredentialProviderConfigurationInput0Properties {
+        oauthConfiguration: outputs.credentialbroker.CredentialProviderOAuthCredentialProviderConfigurationInput;
+    }
+
+    export interface CredentialProviderConfigurationInput1Properties {
+        apiKeyConfiguration: outputs.credentialbroker.CredentialProviderApiKeyCredentialProviderConfigurationInput;
+    }
+
+    export interface CredentialProviderConfigurationOutput0Properties {
+        oauthConfiguration: outputs.credentialbroker.CredentialProviderOAuthCredentialProviderConfigurationOutput;
+    }
+
+    export interface CredentialProviderConfigurationOutput1Properties {
+        apiKeyConfiguration: outputs.credentialbroker.CredentialProviderApiKeyCredentialProviderConfigurationOutput;
+    }
+
+    export interface CredentialProviderCustomOAuthConfigurationInput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInput;
+        oauthDiscovery: outputs.credentialbroker.CredentialProviderOAuthDiscovery0Properties | outputs.credentialbroker.CredentialProviderOAuthDiscovery1Properties;
+        onBehalfOfTokenExchangeConfiguration?: outputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationInput;
+    }
+
+    export interface CredentialProviderCustomOAuthConfigurationOutput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutput;
+        oauthDiscovery?: outputs.credentialbroker.CredentialProviderOAuthDiscovery0Properties | outputs.credentialbroker.CredentialProviderOAuthDiscovery1Properties;
+        onBehalfOfTokenExchangeConfiguration?: outputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationOutput;
+    }
+
+    export interface CredentialProviderCustomerManagedEncryption {
+        kmsKeyIdentifier: string;
+    }
+
+    export interface CredentialProviderEncryptionConfiguration0Properties {
+        customerManaged: outputs.credentialbroker.CredentialProviderCustomerManagedEncryption;
+    }
+
+    export interface CredentialProviderEncryptionConfiguration1Properties {
+        serviceManaged: any;
+    }
+
+    export interface CredentialProviderGithubOAuthConfigurationInput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInput;
+    }
+
+    export interface CredentialProviderGithubOAuthConfigurationOutput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutput;
+        oauthDiscovery?: outputs.credentialbroker.CredentialProviderOAuthDiscovery0Properties | outputs.credentialbroker.CredentialProviderOAuthDiscovery1Properties;
+    }
+
+    export interface CredentialProviderGoogleOAuthConfigurationInput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInput;
+    }
+
+    export interface CredentialProviderGoogleOAuthConfigurationOutput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutput;
+        oauthDiscovery?: outputs.credentialbroker.CredentialProviderOAuthDiscovery0Properties | outputs.credentialbroker.CredentialProviderOAuthDiscovery1Properties;
+    }
+
+    export interface CredentialProviderLinkedinOAuthConfigurationInput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInput;
+    }
+
+    export interface CredentialProviderLinkedinOAuthConfigurationOutput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutput;
+        oauthDiscovery?: outputs.credentialbroker.CredentialProviderOAuthDiscovery0Properties | outputs.credentialbroker.CredentialProviderOAuthDiscovery1Properties;
+    }
+
+    export interface CredentialProviderMicrosoftOAuthConfigurationInput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInput;
+        onBehalfOfTokenExchangeConfiguration?: outputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationInput;
+        tenantId?: string;
+    }
+
+    export interface CredentialProviderMicrosoftOAuthConfigurationOutput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutput;
+        oauthDiscovery?: outputs.credentialbroker.CredentialProviderOAuthDiscovery0Properties | outputs.credentialbroker.CredentialProviderOAuthDiscovery1Properties;
+        onBehalfOfTokenExchangeConfiguration?: outputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationOutput;
+    }
+
+    export interface CredentialProviderOAuthCredentialProviderConfigurationInput {
+        allowedGrantTypes?: enums.credentialbroker.CredentialProviderOAuthCredentialProviderConfigurationInputAllowedGrantTypesItem[];
+        allowedSessionBindingUrls?: string[];
+        providerEncryptionConfiguration?: outputs.credentialbroker.CredentialProviderProviderEncryptionConfiguration0Properties | outputs.credentialbroker.CredentialProviderProviderEncryptionConfiguration1Properties;
+        vendorConfigurationInput?: outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput0Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput1Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput2Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput3Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput4Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput5Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput6Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput7Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput8Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput9Properties;
+    }
+
+    export interface CredentialProviderOAuthCredentialProviderConfigurationOutput {
+        allowedGrantTypes: enums.credentialbroker.CredentialProviderOAuthCredentialProviderConfigurationOutputAllowedGrantTypesItem[];
+        allowedSessionBindingUrls?: string[];
+        callbackUrls?: string[];
+        encryptionConfiguration?: outputs.credentialbroker.CredentialProviderEncryptionConfiguration0Properties | outputs.credentialbroker.CredentialProviderEncryptionConfiguration1Properties;
+        encryptionSource?: enums.credentialbroker.CredentialProviderOAuthCredentialProviderConfigurationOutputEncryptionSource;
+        idcInstanceArn?: string;
+        identityCenterApplicationArn?: string;
+        vendorConfigurationOutput?: outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationOutput0Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationOutput1Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationOutput2Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationOutput3Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationOutput4Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationOutput5Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationOutput6Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationOutput7Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationOutput8Properties | outputs.credentialbroker.CredentialProviderOAuthVendorConfigurationOutput9Properties;
+    }
+
+    export interface CredentialProviderOAuthDiscovery0Properties {
+        discoveryUrl: string;
+    }
+
+    export interface CredentialProviderOAuthDiscovery1Properties {
+        authorizationServerMetadata: outputs.credentialbroker.CredentialProviderAuthorizationServerMetadata;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput0Properties {
+        githubConfiguration: outputs.credentialbroker.CredentialProviderGithubOAuthConfigurationInput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput1Properties {
+        googleConfiguration: outputs.credentialbroker.CredentialProviderGoogleOAuthConfigurationInput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput2Properties {
+        cognitoConfiguration: outputs.credentialbroker.CredentialProviderCognitoOAuthConfigurationInput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput3Properties {
+        microsoftConfiguration: outputs.credentialbroker.CredentialProviderMicrosoftOAuthConfigurationInput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput4Properties {
+        atlassianConfiguration: outputs.credentialbroker.CredentialProviderAtlassianOAuthConfigurationInput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput5Properties {
+        oktaConfiguration: outputs.credentialbroker.CredentialProviderOktaOAuthConfigurationInput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput6Properties {
+        slackConfiguration: outputs.credentialbroker.CredentialProviderSlackOAuthConfigurationInput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput7Properties {
+        salesforceConfiguration: outputs.credentialbroker.CredentialProviderSalesforceOAuthConfigurationInput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput8Properties {
+        linkedinConfiguration: outputs.credentialbroker.CredentialProviderLinkedinOAuthConfigurationInput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput9Properties {
+        customConfiguration: outputs.credentialbroker.CredentialProviderCustomOAuthConfigurationInput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationOutput0Properties {
+        githubConfiguration: outputs.credentialbroker.CredentialProviderGithubOAuthConfigurationOutput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationOutput1Properties {
+        googleConfiguration: outputs.credentialbroker.CredentialProviderGoogleOAuthConfigurationOutput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationOutput2Properties {
+        cognitoConfiguration: outputs.credentialbroker.CredentialProviderCognitoOAuthConfigurationOutput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationOutput3Properties {
+        microsoftConfiguration: outputs.credentialbroker.CredentialProviderMicrosoftOAuthConfigurationOutput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationOutput4Properties {
+        atlassianConfiguration: outputs.credentialbroker.CredentialProviderAtlassianOAuthConfigurationOutput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationOutput5Properties {
+        oktaConfiguration: outputs.credentialbroker.CredentialProviderOktaOAuthConfigurationOutput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationOutput6Properties {
+        slackConfiguration: outputs.credentialbroker.CredentialProviderSlackOAuthConfigurationOutput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationOutput7Properties {
+        salesforceConfiguration: outputs.credentialbroker.CredentialProviderSalesforceOAuthConfigurationOutput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationOutput8Properties {
+        linkedinConfiguration: outputs.credentialbroker.CredentialProviderLinkedinOAuthConfigurationOutput;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationOutput9Properties {
+        customConfiguration: outputs.credentialbroker.CredentialProviderCustomOAuthConfigurationOutput;
+    }
+
+    export interface CredentialProviderOktaOAuthConfigurationInput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInput;
+        oktaDomain: string;
+        onBehalfOfTokenExchangeConfiguration?: outputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationInput;
+    }
+
+    export interface CredentialProviderOktaOAuthConfigurationOutput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutput;
+        oauthDiscovery?: outputs.credentialbroker.CredentialProviderOAuthDiscovery0Properties | outputs.credentialbroker.CredentialProviderOAuthDiscovery1Properties;
+        onBehalfOfTokenExchangeConfiguration?: outputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationOutput;
+    }
+
+    export interface CredentialProviderOnBehalfOfTokenExchangeConfigurationInput {
+        subjectTokenSource: outputs.credentialbroker.CredentialProviderSubjectTokenSourceConfiguration0Properties | outputs.credentialbroker.CredentialProviderSubjectTokenSourceConfiguration1Properties | outputs.credentialbroker.CredentialProviderSubjectTokenSourceConfiguration2Properties;
+        tokenExchangeActorConfiguration?: outputs.credentialbroker.CredentialProviderTokenExchangeActorConfigurationInput;
+        tokenExchangeRequesterConfiguration?: outputs.credentialbroker.CredentialProviderTokenExchangeRequesterConfigurationInput0Properties | outputs.credentialbroker.CredentialProviderTokenExchangeRequesterConfigurationInput1Properties;
+    }
+
+    export interface CredentialProviderOnBehalfOfTokenExchangeConfigurationOutput {
+        subjectTokenSource: outputs.credentialbroker.CredentialProviderSubjectTokenSourceConfiguration0Properties | outputs.credentialbroker.CredentialProviderSubjectTokenSourceConfiguration1Properties | outputs.credentialbroker.CredentialProviderSubjectTokenSourceConfiguration2Properties;
+        tokenExchangeActorConfiguration?: outputs.credentialbroker.CredentialProviderTokenExchangeActorConfigurationOutput;
+        tokenExchangeRequesterConfiguration?: outputs.credentialbroker.CredentialProviderTokenExchangeRequesterConfigurationOutput0Properties | outputs.credentialbroker.CredentialProviderTokenExchangeRequesterConfigurationOutput1Properties;
+    }
+
+    export interface CredentialProviderPoolCustomerManagedEncryption {
+        /**
+         * The ARN of the customer managed AWS KMS key. A key ID, alias name or alias ARN is not accepted.
+         */
+        kmsKeyIdentifier: string;
+    }
+
+    export interface CredentialProviderPoolEncryptionConfiguration0Properties {
+        customerManaged: outputs.credentialbroker.CredentialProviderPoolCustomerManagedEncryption;
+    }
+
+    export interface CredentialProviderPoolEncryptionConfiguration1Properties {
+        serviceManaged: any;
+    }
+
+    export interface CredentialProviderPoolIdentityCenterConfiguration {
+        idcInstanceArn: string;
+    }
+
+    export interface CredentialProviderProviderEncryptionConfiguration0Properties {
+        customerManaged: outputs.credentialbroker.CredentialProviderCustomerManagedEncryption;
+    }
+
+    export interface CredentialProviderProviderEncryptionConfiguration1Properties {
+        inheritFromPool: any;
+    }
+
+    export interface CredentialProviderSalesforceOAuthConfigurationInput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInput;
+        instanceUrl: string;
+        onBehalfOfTokenExchangeConfiguration?: outputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationInput;
+    }
+
+    export interface CredentialProviderSalesforceOAuthConfigurationOutput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutput;
+        oauthDiscovery?: outputs.credentialbroker.CredentialProviderOAuthDiscovery0Properties | outputs.credentialbroker.CredentialProviderOAuthDiscovery1Properties;
+        onBehalfOfTokenExchangeConfiguration?: outputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationOutput;
+    }
+
+    export interface CredentialProviderSecretReference {
+        jsonKey: string;
+        secretId: string;
+    }
+
+    export interface CredentialProviderSlackOAuthConfigurationInput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInput;
+    }
+
+    export interface CredentialProviderSlackOAuthConfigurationOutput {
+        clientAuthenticationConfiguration?: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutput;
+        oauthDiscovery?: outputs.credentialbroker.CredentialProviderOAuthDiscovery0Properties | outputs.credentialbroker.CredentialProviderOAuthDiscovery1Properties;
+    }
+
+    export interface CredentialProviderSubjectTokenSourceConfiguration0Properties {
+        iamIdentityCenter: any;
+    }
+
+    export interface CredentialProviderSubjectTokenSourceConfiguration1Properties {
+        /**
+         * Amazon Resource Name of a credential provider. Service-generated and stable for the life of
+         * the provider. The ARN embeds the parent pool, so it identifies the provider on its own without
+         * a separate pool identifier. Use it in IAM policies and anywhere an operation accepts a
+         * credential provider identifier.
+         */
+        credentialProvider: string;
+    }
+
+    export interface CredentialProviderSubjectTokenSourceConfiguration2Properties {
+        credentialProviderSelf: any;
+    }
+
+    export interface CredentialProviderTokenExchangeActorConfigurationInput {
+        actorTokenContent: enums.credentialbroker.CredentialProviderTokenExchangeActorConfigurationInputActorTokenContent;
+        actorTokenScopes?: string[];
+    }
+
+    export interface CredentialProviderTokenExchangeActorConfigurationOutput {
+        actorTokenContent: enums.credentialbroker.CredentialProviderTokenExchangeActorConfigurationOutputActorTokenContent;
+        actorTokenScopes?: string[];
+    }
+
+    export interface CredentialProviderTokenExchangeRequesterConfigurationInput0Properties {
+        requesterClientAuthenticationConfiguration: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInput;
+    }
+
+    export interface CredentialProviderTokenExchangeRequesterConfigurationInput1Properties {
+        noClient: any;
+    }
+
+    export interface CredentialProviderTokenExchangeRequesterConfigurationOutput0Properties {
+        requesterClientAuthenticationConfiguration: outputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationOutput;
+    }
+
+    export interface CredentialProviderTokenExchangeRequesterConfigurationOutput1Properties {
+        noClient: any;
     }
 
 }
@@ -33104,6 +36764,49 @@ export namespace customerprofiles {
     }
 
     /**
+     * Defines how to filter the objects coming in for calculated attributes.
+     */
+    export interface CalculatedAttributeDefinitionFilter {
+        /**
+         * Holds the list of Filter groups within the Filter definition.
+         */
+        groups: outputs.customerprofiles.CalculatedAttributeDefinitionFilterGroup[];
+        include: enums.customerprofiles.CalculatedAttributeDefinitionFilterInclude;
+    }
+
+    /**
+     * Object that defines how to filter the incoming objects for the calculated attribute.
+     */
+    export interface CalculatedAttributeDefinitionFilterAttributeDimension {
+        dimensionType: enums.customerprofiles.CalculatedAttributeDefinitionFilterDimensionType;
+        /**
+         * The values to apply the DimensionType on.
+         */
+        values: string[];
+    }
+
+    /**
+     * Contains the map of attribute names to attribute dimensions.
+     */
+    export interface CalculatedAttributeDefinitionFilterDimension {
+        /**
+         * Is the attribute within the FilterDimension map
+         */
+        attributes: {[key: string]: outputs.customerprofiles.CalculatedAttributeDefinitionFilterAttributeDimension};
+    }
+
+    /**
+     * Object that holds the dimensions to filter on.
+     */
+    export interface CalculatedAttributeDefinitionFilterGroup {
+        /**
+         * Object that holds the attributes to filter on.
+         */
+        dimensions: outputs.customerprofiles.CalculatedAttributeDefinitionFilterDimension[];
+        type: enums.customerprofiles.CalculatedAttributeDefinitionFilterGroupType;
+    }
+
+    /**
      * The relative time period over which data is included in the aggregation.
      */
     export interface CalculatedAttributeDefinitionRange {
@@ -33118,7 +36821,7 @@ export namespace customerprofiles {
         /**
          * The unit of time.
          */
-        unit: enums.customerprofiles.CalculatedAttributeDefinitionRangeUnit;
+        unit?: enums.customerprofiles.CalculatedAttributeDefinitionRangeUnit;
         /**
          * The amount of time of the specified unit.
          */
@@ -36631,6 +40334,7 @@ export namespace datazone {
         projectDesignation?: string;
         projectGrantFilter?: outputs.datazone.PolicyGrantProjectGrantFilterProperties;
         projectIdentifier?: string;
+        userCreatedDesignationId?: string;
     }
 
     export interface PolicyGrantUnit {
@@ -36684,6 +40388,7 @@ export namespace datazone {
     export interface ProjectMembershipAssignment {
         designation: string;
         member: outputs.datazone.ProjectMember;
+        userCreatedDesignationId?: string;
     }
 
     export interface ProjectMembershipMember0Properties {
@@ -36841,6 +40546,16 @@ export namespace datazone {
          * The username of the SSO User Profile.
          */
         username?: string;
+    }
+
+}
+
+export namespace dax {
+    export interface ClusterSseSpecification {
+        /**
+         * Indicates whether server-side encryption is enabled (true) or disabled (false) on the cluster.
+         */
+        sseEnabled?: boolean;
     }
 
 }
@@ -37016,12 +40731,24 @@ export namespace deadline {
         min: number;
     }
 
+    export interface FleetMultiRegionConfiguration {
+        regionSelection: outputs.deadline.FleetRegionSelectionConfiguration;
+    }
+
     export interface FleetPersistentVolumeConfiguration {
         iops?: number;
         lastUsedTtlHours?: number;
         mountPath: string;
         sizeGiB?: number;
         throughputMiB?: number;
+    }
+
+    export interface FleetRegionConfiguration {
+        region: string;
+    }
+
+    export interface FleetRegionSelectionConfiguration {
+        regions: outputs.deadline.FleetRegionConfiguration[];
     }
 
     export interface FleetServiceManagedEc2AutoScalingConfiguration {
@@ -37034,6 +40761,7 @@ export namespace deadline {
         autoScalingConfiguration?: outputs.deadline.FleetServiceManagedEc2AutoScalingConfiguration;
         instanceCapabilities: outputs.deadline.FleetServiceManagedEc2InstanceCapabilities;
         instanceMarketOptions: outputs.deadline.FleetServiceManagedEc2InstanceMarketOptions;
+        multiRegionConfiguration?: outputs.deadline.FleetMultiRegionConfiguration;
         persistentVolumeConfiguration?: outputs.deadline.FleetPersistentVolumeConfiguration;
         storageProfileId?: string;
         vpcConfiguration?: outputs.deadline.FleetVpcConfiguration;
@@ -37071,6 +40799,7 @@ export namespace deadline {
     }
 
     export interface QueueJobAttachmentSettings {
+        multiRegionSettings?: outputs.deadline.QueueMultiRegionJobAttachmentSettings;
         /**
          * The root prefix.
          */
@@ -37096,6 +40825,10 @@ export namespace deadline {
         windows?: outputs.deadline.QueueWindowsUser;
     }
 
+    export interface QueueMultiRegionJobAttachmentSettings {
+        regions: outputs.deadline.QueueRegionalJobAttachmentSetting[];
+    }
+
     export interface QueuePosixUser {
         /**
          * The name of the POSIX user's group.
@@ -37112,6 +40845,12 @@ export namespace deadline {
     }
 
     export interface QueuePriorityFifoSchedulingConfiguration {
+    }
+
+    export interface QueueRegionalJobAttachmentSetting {
+        region: string;
+        rootPrefix: string;
+        s3BucketName: string;
     }
 
     export interface QueueSchedulingConfiguration {
@@ -37350,6 +41089,16 @@ export namespace devopsagent {
     }
 
     /**
+     * Configuration of the code change risk analysis automated testing capability. This capability does not support trigger filter groups.
+     */
+    export interface AssociationAutomatedTestingCapabilityConfiguration {
+        /**
+         * Whether the capability is enabled for this association
+         */
+        enabled?: boolean;
+    }
+
+    /**
      * AWS association for 'monitor' account
      */
     export interface AssociationAwsConfiguration {
@@ -37402,6 +41151,34 @@ export namespace devopsagent {
     }
 
     /**
+     * Automated AWS DevOps Agent capabilities for the repository in this association. Code change risk analysis analyzes pull requests and merge requests for deployment risk, and automated testing extends that analysis by running tests against the change. Capabilities are supported for GitHub and GitLab associations. When this property is set, it fully defines both capabilities below: a capability omitted here is removed from the association. Removing this property from a template that previously set it disables both capabilities. Capabilities configured outside CloudFormation are left unchanged only while this property has never been set. On rollback, both capabilities are restored to the previous template's values, not to settings made outside CloudFormation. Other capabilities on the association are not affected. Updates read and rewrite the association's full capability set, so a capability change made outside CloudFormation while a stack update is in progress may be overwritten.
+     */
+    export interface AssociationCapabilities {
+        /**
+         * Configuration for code change risk analysis, in which AWS DevOps Agent automatically analyzes pull requests and merge requests for deployment risk.
+         */
+        codeChangeRiskAnalysis?: outputs.devopsagent.AssociationCapabilityConfiguration;
+        /**
+         * Configuration for code change risk analysis automated testing, in which AWS DevOps Agent also runs tests against the change during the analysis.
+         */
+        codeChangeRiskAnalysisAutomatedTesting?: outputs.devopsagent.AssociationAutomatedTestingCapabilityConfiguration;
+    }
+
+    /**
+     * Configuration of a single capability
+     */
+    export interface AssociationCapabilityConfiguration {
+        /**
+         * Whether the capability is enabled for this association
+         */
+        enabled?: boolean;
+        /**
+         * Filter groups controlling when the capability triggers automatically. The capability triggers when any group matches. When omitted, all applicable events trigger the capability. Retained while the capability is disabled.
+         */
+        triggerFilterGroups?: outputs.devopsagent.AssociationTriggerFilterGroup[];
+    }
+
+    /**
      * Dynatrace monitoring configuration
      */
     export interface AssociationDynatraceConfiguration {
@@ -37442,6 +41219,10 @@ export namespace devopsagent {
          */
         ownerType: enums.devopsagent.AssociationGitHubConfigurationOwnerType;
         /**
+         * The ID of the release management association that this repository uses for automated testing
+         */
+        releaseManagementAssociationId?: string;
+        /**
          * Associated Github repo ID
          */
         repoId: string;
@@ -37471,6 +41252,10 @@ export namespace devopsagent {
          * Full GitLab project path (e.g., namespace/project-name)
          */
         projectPath: string;
+        /**
+         * The ID of the release management association that this project uses for automated testing
+         */
+        releaseManagementAssociationId?: string;
     }
 
     /**
@@ -37602,6 +41387,13 @@ export namespace devopsagent {
     }
 
     /**
+     * Specifies how AWS DevOps Agent reaches your application using a release management environment. Exactly one access type must be specified.
+     */
+    export interface AssociationNetworkAccessConfiguration {
+        privateAccess?: outputs.devopsagent.AssociationPrivateNetworkAccess;
+    }
+
+    /**
      * PagerDuty integration configuration
      */
     export interface AssociationPagerDutyConfiguration {
@@ -37617,6 +41409,44 @@ export namespace devopsagent {
          * List of PagerDuty service IDs available for the association
          */
         services: string[];
+    }
+
+    /**
+     * A regex-based match condition. Passes when the value matches any pattern.
+     */
+    export interface AssociationPatternFilter {
+        /**
+         * Anchored full-match regex patterns, for example 'main' or 'release/.*'
+         */
+        patterns: string[];
+    }
+
+    /**
+     * Private network access to your application inside a VPC, reached through a private connection
+     */
+    export interface AssociationPrivateNetworkAccess {
+        /**
+         * Name of the private connection that supplies the VPC configuration for this release management environment
+         */
+        privateConnectionName: string;
+        /**
+         * Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC
+         */
+        runtimeRoleArn: string;
+    }
+
+    /**
+     * Configuration for a release management environment. A release management environment defines how AWS DevOps Agent reaches your application, and other associations reference it to run automatic verification testing against that application.
+     */
+    export interface AssociationReleaseManagementConfiguration {
+        /**
+         * The name for this release management environment
+         */
+        name: string;
+        /**
+         * Specifies how AWS DevOps Agent reaches your application using this release management environment
+         */
+        networkAccess: outputs.devopsagent.AssociationNetworkAccessConfiguration;
     }
 
     /**
@@ -37636,6 +41466,7 @@ export namespace devopsagent {
         mcpServerSigV4?: outputs.devopsagent.AssociationMcpServerSigV4Configuration;
         mcpServerSplunk?: outputs.devopsagent.AssociationMcpServerSplunkConfiguration;
         pagerDuty?: outputs.devopsagent.AssociationPagerDutyConfiguration;
+        releaseManagement?: outputs.devopsagent.AssociationReleaseManagementConfiguration;
         serviceNow?: outputs.devopsagent.AssociationServiceNowConfiguration;
         slack?: outputs.devopsagent.AssociationSlackConfiguration;
         sourceAws?: outputs.devopsagent.AssociationSourceAwsConfiguration;
@@ -37731,6 +41562,20 @@ export namespace devopsagent {
         assumableRoleArn: string;
         resources?: outputs.devopsagent.AssociationAwsResource[];
         tags?: outputs.devopsagent.AssociationKeyValuePair[];
+    }
+
+    /**
+     * A group of trigger conditions. The group matches when all present conditions pass. At least one condition must be present.
+     */
+    export interface AssociationTriggerFilterGroup {
+        /**
+         * Passes when the webhook event is one of the listed events
+         */
+        events?: enums.devopsagent.AssociationTriggerFilterGroupEventsItem[];
+        /**
+         * Passes when the change request target branch matches
+         */
+        targetBranches?: outputs.devopsagent.AssociationPatternFilter;
     }
 
     /**
@@ -40487,6 +44332,14 @@ export namespace dms {
         certificateArn?: string;
         databaseName: string;
         port: number;
+        /**
+         * The ARN for the role the application uses to access its Amazon S3 bucket.
+         */
+        s3AccessRoleArn?: string;
+        /**
+         * The path for the Amazon S3 bucket that the application uses for accessing the user-defined schema.
+         */
+        s3Path?: string;
         secretsManagerOracleAsmAccessRoleArn?: string;
         secretsManagerOracleAsmSecretId?: string;
         secretsManagerSecurityDbEncryptionAccessRoleArn?: string;
@@ -40573,6 +44426,52 @@ export namespace drs {
 
 export namespace dsql {
     /**
+     * An Advanced monitoring metric group.
+     */
+    export interface ClusterMetricGroup {
+        /**
+         * The name of the metric group. Valid values: STATEMENT_STATISTICS.
+         */
+        metricGroup: enums.dsql.ClusterMetricGroupMetricGroup;
+    }
+
+    /**
+     * Restores the cluster from a source cluster's data at a point in time.
+     */
+    export interface ClusterPointInTimeSource {
+        /**
+         * The ID or ARN of the source cluster, in the same account and Region. A deleted cluster that is still inside its recovery window can be a source.
+         */
+        sourceClusterIdentifier: string;
+        target: outputs.dsql.ClusterPointInTimeTarget;
+    }
+
+    /**
+     * The point in the source cluster's history to restore. Specify exactly one of Timestamp or Timespec.
+     */
+    export interface ClusterPointInTimeTarget {
+        timespec?: outputs.dsql.ClusterTimespec;
+        /**
+         * An instant in RFC 3339 format, for example 2026-06-13T18:30:00Z. Fractional seconds are kept to the millisecond.
+         */
+        timestamp?: string;
+    }
+
+    /**
+     * An instant as seconds and nanoseconds since 1970-01-01T00:00:00Z.
+     */
+    export interface ClusterTimespec {
+        /**
+         * Nanoseconds added to Seconds, from 0 to 999999999. Defaults to 0.
+         */
+        nanoseconds?: number;
+        /**
+         * Whole seconds since 1970-01-01T00:00:00Z.
+         */
+        seconds: number;
+    }
+
+    /**
      * The encryption configuration details for the cluster.
      */
     export interface EncryptionDetailsProperties {
@@ -40602,6 +44501,37 @@ export namespace dsql {
          * The witness region in a multi-region cluster.
          */
         witnessRegion?: string;
+    }
+
+    /**
+     * Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+     */
+    export interface SourceProperties {
+        pointInTime: outputs.dsql.ClusterPointInTimeSource;
+    }
+
+    /**
+     * Kinesis stream target configuration.
+     */
+    export interface StreamKinesisTargetDefinition {
+        /**
+         * The ARN of the IAM role that grants permission to write to the Kinesis stream. This can be a standard role (arn:aws:iam::account-id:role/role-name) or a role with a path prefix (arn:aws:iam::account-id:role/service-role/role-name), such as roles auto-created by the console.
+         */
+        roleArn: string;
+        /**
+         * The ARN of the Kinesis stream.
+         */
+        streamArn: string;
+    }
+
+    /**
+     * The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.
+     */
+    export interface StreamTargetDefinition {
+        /**
+         * The Amazon Kinesis Data Streams target: the ARN of the Kinesis data stream and the ARN of the IAM role that Aurora DSQL assumes to write to it.
+         */
+        kinesis: outputs.dsql.StreamKinesisTargetDefinition;
     }
 
 }
@@ -41299,8 +45229,19 @@ export namespace dynamodb {
         s3KeyPrefix?: string;
     }
 
+    /**
+     * An element in the search schema of a vector index.
+     */
     export interface TableSearchSchemaElement {
+        /**
+         * The name of the attribute. This attribute must also be declared in the table's ``AttributeDefinitions``.
+         */
         attributeName: string;
+        /**
+         * The role of the attribute in the search schema. Valid values:
+         *   +  ``HASH`` - A partition key that partitions the vector index for independent scaling. When specified, you must provide this attribute's value in the ``SearchConditionExpression``.
+         *   +  ``INLINE_FILTER`` - An attribute projected into the vector index for filtering at the storage layer during search. Inline filters are optional in the ``SearchConditionExpression``.
+         */
         searchSchemaElementType: enums.dynamodb.TableSearchSchemaElementSearchSchemaElementType;
     }
 
@@ -41380,16 +45321,44 @@ export namespace dynamodb {
         enabled: boolean;
     }
 
+    /**
+     * The definition of a vector attribute for a vector index.
+     */
     export interface TableVectorAttribute {
+        /**
+         * The name of the vector attribute.
+         */
         attributeName: string;
     }
 
+    /**
+     * Contains the configuration settings for a vector index, including the index name, vector attribute, dimensions, distance function, search schema, and projection.
+     */
     export interface TableVectorIndex {
+        /**
+         * The number of dimensions in each vector.
+         */
         dimensions: number;
+        /**
+         * The distance function used to calculate similarity between vectors. Valid values: ``COSINE``, ``EUCLIDEAN``, ``DOT_PRODUCT``.
+         */
         distanceFunction: enums.dynamodb.TableVectorIndexDistanceFunction;
+        /**
+         * The name of the vector index.
+         */
         indexName: string;
+        /**
+         * Specifies attributes that are copied (projected) from the table into the vector index.
+         */
         projection: outputs.dynamodb.TableProjection;
+        /**
+         * The search schema that defines partition key and inline filter attributes for the vector index.
+         *  Every attribute that you reference in ``SearchSchema`` must also be declared in the table's ``AttributeDefinitions``, the same way key attributes are declared for a global secondary index. Otherwise, the request fails with a ``ValidationException``.
+         */
         searchSchema?: outputs.dynamodb.TableSearchSchemaElement[];
+        /**
+         * The vector attribute configuration for the index.
+         */
         vectorAttribute: outputs.dynamodb.TableVectorAttribute;
     }
 
@@ -41520,6 +45489,175 @@ export namespace ec2 {
          * The tags to apply to the resource.
          */
         tags?: outputs.ec2.CapacityReservationTag[];
+    }
+
+    export interface ClientVpnEndpointAuthorizationPolicy {
+        /**
+         * A brief description of the authorization policy.
+         */
+        description?: string;
+        /**
+         * The Cedar policy document.
+         */
+        policyDocument: string;
+        /**
+         * Whether the authorization policy runs in shadow (observe-only) mode.
+         */
+        shadowMode?: string;
+    }
+
+    export interface ClientVpnEndpointCertificateAuthenticationRequest {
+        /**
+         * The ARN of the client certificate. The certificate must be signed by a certificate authority (CA) and it must be provisioned in Certificate Manager (ACM).
+         */
+        clientRootCertificateChainArn: string;
+    }
+
+    export interface ClientVpnEndpointClientAuthenticationRequest {
+        /**
+         * Information about the Active Directory to be used, if applicable. You must provide this information if *Type* is `directory-service-authentication` .
+         */
+        activeDirectory?: outputs.ec2.ClientVpnEndpointDirectoryServiceAuthenticationRequest;
+        /**
+         * Information about the IAM SAML identity provider, if applicable.
+         */
+        federatedAuthentication?: outputs.ec2.ClientVpnEndpointFederatedAuthenticationRequest;
+        /**
+         * Information about the authentication certificates to be used, if applicable. You must provide this information if *Type* is `certificate-authentication` .
+         */
+        mutualAuthentication?: outputs.ec2.ClientVpnEndpointCertificateAuthenticationRequest;
+        /**
+         * The type of client authentication to be used.
+         */
+        type: string;
+    }
+
+    export interface ClientVpnEndpointClientConnectOptions {
+        /**
+         * Indicates whether client connect options are enabled. The default is `false` (not enabled).
+         */
+        enabled: boolean;
+        /**
+         * The Amazon Resource Name (ARN) of the AWS Lambda function used for connection authorization.
+         */
+        lambdaFunctionArn?: string;
+    }
+
+    export interface ClientVpnEndpointClientLoginBannerOptions {
+        /**
+         * Customizable text that will be displayed in a banner on AWS provided clients when a VPN session is established. UTF-8 encoded characters only. Maximum of 1400 characters.
+         */
+        bannerText?: string;
+        /**
+         * Enable or disable a customizable text banner that will be displayed on AWS provided clients when a VPN session is established.
+         *
+         * Valid values: `true | false`
+         *
+         * Default value: `false`
+         */
+        enabled: boolean;
+    }
+
+    export interface ClientVpnEndpointClientRouteEnforcementOptions {
+        /**
+         * Enable or disable Client Route Enforcement. The state can either be `true` (enabled) or `false` (disabled). The default is `false` .
+         *
+         * Valid values: `true | false`
+         *
+         * Default value: `false`
+         */
+        enforced?: boolean;
+    }
+
+    export interface ClientVpnEndpointConnectionLogOptions {
+        /**
+         * The name of the CloudWatch Logs log group. Required if connection logging is enabled.
+         */
+        cloudwatchLogGroup?: string;
+        /**
+         * The name of the CloudWatch Logs log stream to which the connection data is published.
+         */
+        cloudwatchLogStream?: string;
+        /**
+         * Indicates whether connection logging is enabled.
+         */
+        enabled: boolean;
+        /**
+         * Indicates whether authorization-policy evaluation context is included in the connection logs.
+         */
+        includeAuthorizationPolicyContext?: boolean;
+    }
+
+    export interface ClientVpnEndpointDevicePostureOptions {
+        /**
+         * Whether device posture is enabled for the Client VPN endpoint.
+         */
+        enabled: boolean;
+        /**
+         * The device-posture trust providers.
+         */
+        trustProviders: outputs.ec2.ClientVpnEndpointDevicePostureTrustProvider[];
+    }
+
+    export interface ClientVpnEndpointDevicePostureTrustProvider {
+        /**
+         * The URL of the public signing key. Conditionally required by the provider type and enforced server-side (crowdstrike/jumpcloud require it, jamf rejects it).
+         */
+        publicSigningKeyUrl?: string;
+        /**
+         * The tenant identifier registered with the trust provider.
+         */
+        tenantId: string;
+        /**
+         * The device-posture trust provider type.
+         */
+        trustProviderType: string;
+    }
+
+    export interface ClientVpnEndpointDirectoryServiceAuthenticationRequest {
+        /**
+         * The ID of the Active Directory to be used for authentication.
+         */
+        directoryId: string;
+    }
+
+    export interface ClientVpnEndpointFederatedAuthenticationRequest {
+        /**
+         * The Amazon Resource Name (ARN) of the IAM SAML identity provider.
+         */
+        samlProviderArn: string;
+        /**
+         * The Amazon Resource Name (ARN) of the IAM SAML identity provider for the self-service portal.
+         */
+        selfServiceSamlProviderArn?: string;
+    }
+
+    export interface ClientVpnEndpointTag {
+        /**
+         * The tag key.
+         */
+        key: string;
+        /**
+         * The tag value.
+         */
+        value: string;
+    }
+
+    export interface ClientVpnEndpointTagSpecification {
+        /**
+         * The type of resource to tag. To tag a Client VPN endpoint, `ResourceType` must be `client-vpn-endpoint` .
+         */
+        resourceType: string;
+        /**
+         * The tags to apply to the resource.
+         */
+        tags: outputs.ec2.ClientVpnEndpointTag[];
+    }
+
+    export interface ClientVpnEndpointTransitGatewayConfiguration {
+        availabilityZoneIds?: string[];
+        availabilityZones?: string[];
+        transitGatewayId: string;
     }
 
     export interface CommitmentInfoProperties {
@@ -42475,6 +46613,61 @@ export namespace ec2 {
         enabled?: boolean;
     }
 
+    /**
+     * A single CIDR range to label mapping.
+     */
+    export interface FcaPolicyCidrMapping {
+        /**
+         * The label for the CIDR range.
+         */
+        cidrLabel: string;
+        /**
+         * The CIDR range.
+         */
+        cidrRange: string;
+    }
+
+    /**
+     * CIDR range specifications, used when the reporting granularity is 'cidr'.
+     */
+    export interface FcaPolicyCidrRangeSpecifications {
+        /**
+         * The CIDR range to label mappings.
+         */
+        prefixes: outputs.ec2.FcaPolicyCidrMapping[];
+        /**
+         * The type of prefixes the mappings apply to.
+         */
+        prefixesType: string;
+    }
+
+    /**
+     * The FCA policy document for EC2 instance cost allocation.
+     */
+    export interface FcaPolicyInstanceFcaPolicyDocument {
+        cidrRangeSpecifications?: outputs.ec2.FcaPolicyCidrRangeSpecifications;
+        dimensions: enums.ec2.FcaPolicyDimensionListItem[];
+        reportingGranularity: enums.ec2.FcaPolicyReportingGranularityListItem[];
+    }
+
+    /**
+     * The FCA policy document for NAT gateway cost allocation.
+     */
+    export interface FcaPolicyNatFcaPolicyDocument {
+        cidrRangeSpecifications?: outputs.ec2.FcaPolicyCidrRangeSpecifications;
+        dimensions: enums.ec2.FcaPolicyDimensionListItem[];
+        reportingGranularity: enums.ec2.FcaPolicyReportingGranularityListItem[];
+    }
+
+    /**
+     * The FCA policy document for VPC peering connection cost allocation.
+     */
+    export interface FcaPolicyPcxFcaPolicyDocument {
+        cidrRangeSpecifications?: outputs.ec2.FcaPolicyCidrRangeSpecifications;
+        dimensions: enums.ec2.FcaPolicyDimensionListItem[];
+        reportingGranularity: enums.ec2.FcaPolicyReportingGranularityListItem[];
+    }
+
     export interface FlowLogTagFieldSpecification {
         resourceType: string;
         tagKeys: string[];
@@ -42591,6 +46784,10 @@ export namespace ec2 {
          * The ID of the snapshot.
          */
         snapshotId?: string;
+        /**
+         * The throughput that the volume supports, in MiB/s. This parameter is valid only for gp3 volumes. Valid Range: minimum value of 125, maximum value of 2000.
+         */
+        throughput?: number;
         /**
          * The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.
          */
@@ -46183,6 +50380,17 @@ export namespace ec2 {
         transitGatewayAsn?: number;
     }
 
+    export interface TransitGatewayPeeringAttachmentOptions {
+        /**
+         * Whether to enable MultipathResilience on this side of the peering attachment.
+         */
+        allowMultipathResilience?: boolean;
+        /**
+         * The MultipathResilience mode. Only valid when AllowMultipathResilience is true.
+         */
+        multipathResilienceMode?: enums.ec2.TransitGatewayPeeringAttachmentOptionsMultipathResilienceMode;
+    }
+
     export interface TransitGatewayPeeringAttachmentPeeringAttachmentStatus {
         /**
          * The status code.
@@ -46551,6 +50759,32 @@ export namespace ec2 {
         userInfoEndpoint?: string;
     }
 
+    export interface VolumeMultiAvailabilityZoneConfiguration {
+        /**
+         * The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone.
+         */
+        configurationType?: string;
+        /**
+         * Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume.
+         */
+        forceDetachStandby?: boolean;
+        /**
+         * The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value.
+         */
+        standbyAvailabilityZones?: outputs.ec2.VolumeStandbyAvailabilityZone[];
+    }
+
+    export interface VolumeStandbyAvailabilityZone {
+        /**
+         * The name of the standby Availability Zone. For example, us-east-1a.
+         */
+        availabilityZone?: string;
+        /**
+         * The ID of the standby Availability Zone. For example, use1-az1.
+         */
+        availabilityZoneId?: string;
+    }
+
     /**
      * Describes the configuration and state of VPC encryption controls.
      *  For more information, see [Enforce VPC encryption in transit](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-encryption-controls.html) in the *Amazon VPC User Guide*.
@@ -46641,6 +50875,7 @@ export namespace ec2 {
     }
 
     export interface VpcEncryptionControlResourceExclusions {
+        apiGatewayV2?: outputs.ec2.VpcEncryptionControlExclusion;
         /**
          * Specifies whether to exclude egress-only internet gateway traffic from encryption enforcement.
          */
@@ -46649,6 +50884,7 @@ export namespace ec2 {
          * Specifies whether to exclude Elastic File System traffic from encryption enforcement.
          */
         elasticFileSystem?: outputs.ec2.VpcEncryptionControlExclusion;
+        globalAccelerator?: outputs.ec2.VpcEncryptionControlExclusion;
         /**
          * Specifies whether to exclude internet gateway traffic from encryption enforcement.
          */
@@ -46702,6 +50938,21 @@ export namespace ec2 {
         state?: string;
         type?: string;
         value?: string;
+    }
+
+    export interface VpcPeeringConnectionOptions {
+        /**
+         * If true, enables a local VPC to resolve public DNS hostnames to private IP addresses when queried from instances in the peer VPC.
+         */
+        allowDnsResolutionFromRemoteVpc?: boolean;
+        /**
+         * If true, allows multipath resilience on this side of the peering connection. Multipath resilience is enabled only when both the requester and accepter sides allow it; MultipathResilienceStatus reports the result.
+         */
+        allowMultipathResilience?: boolean;
+        /**
+         * The mode of multipath resilience on the peering connection. Applies when AllowMultipathResilience is true.
+         */
+        multipathResilienceMode?: enums.ec2.VpcPeeringConnectionOptionsMultipathResilienceMode;
     }
 
     /**
@@ -46847,6 +51098,7 @@ export namespace ec2 {
          * Options for logging VPN tunnel activity.
          */
         logOptions?: outputs.ec2.VpnConnectionVpnTunnelLogOptionsSpecification;
+        phase1AdditionalKeyExchanges?: any[];
         /**
          * One or more encryption algorithms that are permitted for the VPN tunnel for phase 1 IKE negotiations.
          *  Valid values: ``AES128`` | ``AES256`` | ``AES128-GCM-16`` | ``AES256-GCM-16``
@@ -46868,6 +51120,7 @@ export namespace ec2 {
          *  Valid values: ``2`` | ``14`` | ``15`` | ``16`` | ``17`` | ``18`` | ``19`` | ``20`` | ``21`` | ``22`` | ``23`` | ``24``
          */
         phase1dhGroupNumbers?: outputs.ec2.VpnConnectionPhase1dhGroupNumbersRequestListValue[];
+        phase2AdditionalKeyExchanges?: any[];
         /**
          * One or more encryption algorithms that are permitted for the VPN tunnel for phase 2 IKE negotiations.
          *  Valid values: ``AES128`` | ``AES256`` | ``AES128-GCM-16`` | ``AES256-GCM-16``
@@ -46979,6 +51232,16 @@ export namespace ecr {
     }
 
     /**
+     * The delete replication configuration for a replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals in the source registry to the replication destinations.
+     */
+    export interface ReplicationConfigurationDeleteReplication {
+        /**
+         * Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals.
+         */
+        enabled: boolean;
+    }
+
+    /**
      * An array of objects representing the destination for a replication rule.
      */
     export interface ReplicationConfigurationReplicationDestination {
@@ -46996,6 +51259,10 @@ export namespace ecr {
      * An array of objects representing the replication destinations and repository filters for a replication configuration.
      */
     export interface ReplicationConfigurationReplicationRule {
+        /**
+         * The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
+         */
+        deleteReplication?: outputs.ecr.ReplicationConfigurationDeleteReplication;
         /**
          * An array of objects representing the destination for a replication rule.
          */
@@ -47261,6 +51528,7 @@ export namespace ecs {
          * The network configuration for Amazon ECS Managed Instances. This specifies the subnets and security groups that instances use for network connectivity.
          */
         networkConfiguration: outputs.ecs.CapacityProviderManagedInstancesNetworkConfiguration;
+        nitroEnclavesEnabled?: boolean;
         /**
          * The storage configuration for Amazon ECS Managed Instances. This defines the root volume size and type for the instances.
          */
@@ -47877,7 +52145,6 @@ export namespace ecs {
      *  Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
      *  You must use the following platforms for the Fargate launch type:
      *   +  Linux platform version ``1.4.0`` or later.
-     *   +  Windows platform version ``1.0.0`` or later.
      *
      *  Consider the following when using the Fargate launch type:
      *   +  The file is handled like a native Docker env-file.
@@ -48072,6 +52339,7 @@ export namespace ecs {
      *   +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
      *       For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
      *       For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+     *       For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
      *   +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
      *   +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
      *   +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -48081,6 +52349,7 @@ export namespace ecs {
          * The log driver to use for the container.
          *  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
          *  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+         *  For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
          *  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
          *  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
          *   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -48105,6 +52374,17 @@ export namespace ecs {
          * The secrets to pass to the log configuration. For more information, see [Specifying sensitive data](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html) in the *Amazon Elastic Container Service Developer Guide*.
          */
         secretOptions?: outputs.ecs.DaemonTaskDefinitionSecret[];
+    }
+
+    /**
+     * The configuration for a log driver volume in a daemon task definition. The volume contains the log files for each container on the container instance that uses the specified log driver in its ``logConfiguration``. Containers that use a different log driver don't write log files to the volume.
+     *  For the ``json-file`` log driver, the volume has one directory for each container, named with the container ID. Each directory contains the container's log file, ``<container-id>-json.log``, and any rotated log files. After a container stops and Amazon ECS removes it, Amazon ECS deletes the container's directory. Read the log files before the container is removed.
+     */
+    export interface DaemonTaskDefinitionLogDriverVolumeConfiguration {
+        /**
+         * The log driver whose log files the volume contains. The only supported value is ``json-file``.
+         */
+        driver: string;
     }
 
     /**
@@ -48237,6 +52517,7 @@ export namespace ecs {
          *  Windows containers can mount whole directories on the same drive as ``$env:ProgramData``. Windows containers can't mount directories on a different drive, and mount point can't be across drives. For example, you can mount ``C:\my\path:C:\my\path`` and ``D:\:D:\``, but not ``D:\my\path:C:\my\path`` or ``D:\:C:\my\path``.
          */
         host?: outputs.ecs.DaemonTaskDefinitionHostVolumeProperties;
+        logDriverVolumeConfiguration?: outputs.ecs.DaemonTaskDefinitionLogDriverVolumeConfiguration;
         /**
          * The name of the volume. Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed.
          *  When using a volume configured at launch, the ``name`` is required and must also be specified as the volume name in the ``ServiceVolumeConfiguration`` or ``TaskVolumeConfiguration`` parameter when creating your service or standalone task.
@@ -48693,6 +52974,10 @@ export namespace ecs {
          *   To enable access logs, you must also specify a ``logConfiguration`` in the ``serviceConnectConfiguration``.
          */
         accessLogConfiguration?: outputs.ecs.ServiceConnectAccessLogConfiguration;
+        /**
+         * The settings for the Service Connect proxy container that Amazon ECS adds to each task in this service. Each object in the list sets exactly one setting, and each setting can appear only once in the list.
+         *  Your changes to these settings apply only to tasks that Amazon ECS launches after you update the service. Your running tasks keep their existing settings until Amazon ECS replaces them. If you update the ``serviceConnectConfiguration`` of your service and don't include ``containerConfigurations``, the proxy container settings return to their defaults.
+         */
         containerConfigurations?: outputs.ecs.ServiceConnectContainerConfiguration[];
         /**
          * Specifies whether to use Service Connect with this service.
@@ -48705,6 +52990,7 @@ export namespace ecs {
          *   +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
          *       For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
          *       For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+         *       For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
          *   +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
          *   +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
          *   +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -48722,7 +53008,13 @@ export namespace ecs {
         services?: outputs.ecs.ServiceConnectService[];
     }
 
+    /**
+     * Contains a configuration setting for the Service Connect proxy container, such as the log level. Specify exactly one member in each object.
+     */
     export interface ServiceConnectContainerConfiguration {
+        /**
+         * The log level of the Service Connect proxy container. Set the log level to ``debug`` to collect more detailed proxy logs when you troubleshoot connectivity issues between services, and set it back to ``info`` when you finish. Debug logging increases the volume of logs that the proxy container writes. If you don't specify a log level, the default is ``info``.
+         */
         logLevel?: enums.ecs.ServiceConnectContainerConfigurationLogLevel;
     }
 
@@ -49093,29 +53385,103 @@ export namespace ecs {
         forceNewDeploymentNonce?: string;
     }
 
+    /**
+     * A gateway connector that attaches an Amazon ECS service to a gateway ingress path. The connector specifies the service port that receives gateway-managed ingress traffic, along with the health check and traffic filters that the gateway applies. A service can have at most one gateway connector.
+     */
     export interface ServiceGatewayConnector {
+        /**
+         * The deregistration delay settings for the targets of this connector.
+         */
+        deregistrationDelay?: outputs.ecs.ServiceGatewayConnectorDeregistrationDelay;
+        /**
+         * The filters that control which gateway ingress paths the connector applies to.
+         */
         filters?: outputs.ecs.ServiceGatewayConnectorFilters;
+        /**
+         * The health check that the gateway uses to determine whether the targets for this connector are healthy.
+         */
         healthCheck?: outputs.ecs.ServiceGatewayConnectorHealthCheck;
+        /**
+         * The name of the service port that the gateway routes ingress traffic to.
+         */
         portName: string;
     }
 
+    /**
+     * The amount of time to allow in-flight requests to complete before a deregistering target is removed.
+     */
+    export interface ServiceGatewayConnectorDeregistrationDelay {
+        /**
+         * The amount of time, in seconds, to wait before a deregistering target is removed. A value of ``0`` removes the target immediately. The valid range is 0-3600 seconds. The default value is 300 seconds.
+         */
+        timeoutSeconds?: number;
+    }
+
+    /**
+     * The filters that determine which gateway ingress paths a connector applies to.
+     */
     export interface ServiceGatewayConnectorFilters {
+        /**
+         * The access types of the gateway ingress paths that the connector applies to.
+         *  The access type can be one of the following values:
+         *   +  ``PUBLIC`` - The ingress path is publicly accessible.
+         *   +  ``PRIVATE`` - The ingress path is only accessible privately.
+         */
         accessTypes?: enums.ecs.ServiceGatewayConnectorFiltersAccessTypesItem[];
     }
 
+    /**
+     * The health check configuration that a gateway uses to evaluate the targets associated with a gateway connector.
+     */
     export interface ServiceGatewayConnectorHealthCheck {
+        /**
+         * The approximate amount of time, in seconds, between health checks of an individual target.
+         */
         healthCheckIntervalSeconds?: number;
+        /**
+         * The destination path for health check requests.
+         */
         healthCheckPath?: string;
+        /**
+         * The port that the gateway uses to perform health checks on the targets.
+         */
         healthCheckPort?: number;
+        /**
+         * The protocol that the gateway uses to perform health checks.
+         *  Valid values:
+         *   +  ``HTTP`` - Health checks are performed over HTTP.
+         *   +  ``HTTPS`` - Health checks are performed over HTTPS.
+         */
         healthCheckProtocol?: enums.ecs.ServiceGatewayConnectorHealthCheckHealthCheckProtocol;
+        /**
+         * The amount of time, in seconds, during which no response from a target means a failed health check.
+         */
         healthCheckTimeoutSeconds?: number;
+        /**
+         * The number of consecutive successful health checks that a target must pass before the gateway considers it healthy.
+         */
         healthyThresholdCount?: number;
+        /**
+         * The HTTP or gRPC codes that indicate a successful health check response from a target.
+         */
         matcher?: outputs.ecs.ServiceGatewayConnectorHealthCheckMatcher;
+        /**
+         * The number of consecutive failed health checks that a target must fail before the gateway considers it unhealthy.
+         */
         unhealthyThresholdCount?: number;
     }
 
+    /**
+     * The codes that indicate a successful health check response from a target.
+     */
     export interface ServiceGatewayConnectorHealthCheckMatcher {
+        /**
+         * The gRPC codes that indicate a successful response from a target.
+         */
         grpcCode?: string;
+        /**
+         * The HTTP codes that indicate a successful response from a target.
+         */
         httpCode?: string;
     }
 
@@ -49187,6 +53553,7 @@ export namespace ecs {
      *   +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
      *       For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
      *       For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+     *       For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
      *   +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
      *   +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
      *   +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -49196,6 +53563,7 @@ export namespace ecs {
          * The log driver to use for the container.
          *  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
          *  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+         *  For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
          *  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
          *  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
          *   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -49889,7 +54257,6 @@ export namespace ecs {
      *  Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
      *  You must use the following platforms for the Fargate launch type:
      *   +  Linux platform version ``1.4.0`` or later.
-     *   +  Windows platform version ``1.0.0`` or later.
      *
      *  Consider the following when using the Fargate launch type:
      *   +  The file is handled like a native Docker env-file.
@@ -49911,7 +54278,6 @@ export namespace ecs {
      * The amount of ephemeral storage to allocate for the task. This parameter is used to expand the total amount of ephemeral storage available, beyond the default amount, for tasks hosted on FARGATElong. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon ECS Developer Guide;*.
      *   For tasks using the Fargate launch type, the task requires the following platforms:
      *   +  Linux platform version ``1.4.0`` or later.
-     *   +  Windows platform version ``1.0.0`` or later.
      */
     export interface TaskDefinitionEphemeralStorage {
         /**
@@ -50127,6 +54493,7 @@ export namespace ecs {
          * The log driver to use for the container.
          *  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
          *  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+         *  For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
          *  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
          *  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
          *   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -50171,13 +54538,17 @@ export namespace ecs {
         sourceVolume?: string;
     }
 
+    /**
+     * The GPU memory and compute limits for a container that shares a GPU by using NVIDIA Multi-Process Service (MPS). Amazon ECS assigns the container a single GPU that has enough memory available. Other containers that use MPS can share the same GPU.
+     */
     export interface TaskDefinitionNvidiaMpsAllocation {
         /**
-         * The maximum percentage of the GPU's compute capacity that the container can use.
+         * The maximum percentage of the GPU's compute capacity that the container can use. Amazon ECS sets the ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE`` environment variable in the container to this value. This value is a limit, not a reservation.
+         *  If you don't specify this parameter, Amazon ECS doesn't set ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE``, and the active thread percentage of the MPS server on the container instance applies. By default, this is 100 percent.
          */
         maxComputePercent?: number;
         /**
-         * The amount of GPU memory, in MiB, allocated to the container.
+         * The amount of GPU memory, in MiB, to allocate to the container. Amazon ECS assigns the container a GPU that has at least the specified amount of memory available, and sets the ``CUDA_MPS_PINNED_DEVICE_MEM_LIMIT`` environment variable in the container to limit its memory to this amount. The memory must be available on a single GPU. If more than one container in a task uses ``nvidiaMps``, Amazon ECS assigns them the same GPU, which must have enough memory available for all of them.
          */
         memory: number;
     }
@@ -50302,6 +54673,10 @@ export namespace ecs {
      * The type and amount of a resource to assign to a container. The supported resource types are GPUs, Neuron devices, and Elastic Inference accelerators. For more information, see [Working with GPUs on Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-gpu.html) or [Working with Amazon Elastic Inference on Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-inference.html) in the *Amazon Elastic Container Service Developer Guide*
      */
     export interface TaskDefinitionResourceRequirement {
+        /**
+         * The strategy that the container uses to share a GPU with other containers. Specify a sharing strategy only when the type is ``GPU``. For a GPU resource requirement, specify either ``value`` or ``sharingStrategy``, but not both. If you don't specify a sharing strategy, the container has exclusive use of each GPU that Amazon ECS assigns to it. The containers in a task that request GPUs must all use the same option.
+         *  You can use GPU sharing with tasks that run on Amazon EC2 instances or Amazon ECS Managed Instances. Task definitions that require ``EXTERNAL`` compatibility don't support GPU sharing.
+         */
         sharingStrategy?: outputs.ecs.TaskDefinitionSharingStrategy;
         /**
          * The type of resource to assign to a container.
@@ -50309,6 +54684,7 @@ export namespace ecs {
         type: string;
         /**
          * The value for the specified resource type.
+         *  You must specify this parameter unless the type is ``GPU`` and you specify ``sharingStrategy``.
          *  When the type is ``GPU``, the value is the number of physical ``GPUs`` the Amazon ECS container agent reserves for the container. The number of GPUs that's reserved for all containers in a task can't exceed the number of available GPUs on the container instance that the task is launched on. You can also specify ``ALL`` to allocate all available GPUs on the instance to the container.
          *  When the type is ``NeuronDevice``, the value must be ``ALL``. This allocates all available Neuron devices on the instance to the container. Only one container in a task can specify ``NeuronDevice`` resources. This resource type is only supported on Managed Instances.
          *  When the type is ``InferenceAccelerator``, the ``value`` matches the ``deviceName`` for an [InferenceAccelerator](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_InferenceAccelerator.html) specified in a task definition.
@@ -50394,7 +54770,13 @@ export namespace ecs {
         valueFrom: string;
     }
 
+    /**
+     * The strategy that a container uses to share a GPU with other containers. Specify exactly one member.
+     */
     export interface TaskDefinitionSharingStrategy {
+        /**
+         * Shares a GPU between containers by using NVIDIA Multi-Process Service (MPS). You specify the GPU memory to allocate to the container and, optionally, the maximum percentage of the GPU's compute capacity that the container can use.
+         */
         nvidiaMps: outputs.ecs.TaskDefinitionNvidiaMpsAllocation;
     }
 
@@ -50442,6 +54824,24 @@ export namespace ecs {
          * The maximum size (in MiB) of the tmpfs volume.
          */
         size: number;
+    }
+
+    /**
+     * The trusted execution configuration for a task. This configuration controls the isolation mode and attestation policy. You set this configuration when you register a task definition.
+     *   Trusted execution is supported only for Amazon ECS Managed Instances.
+     */
+    export interface TaskDefinitionTrustedExecutionConfiguration {
+        /**
+         * The base64-encoded attestation policy envelope for the task. The policy specifies which containers are allowed to run and the runtime configuration that is cryptographically attested. This parameter is required when ``isolationMode`` is ``CONFIDENTIAL_SANDBOX``.
+         */
+        attestationPolicy?: string;
+        /**
+         * The isolation mode for tasks that use this task definition. The isolation mode determines how a task is isolated from other tasks on the same Amazon EC2 instance.
+         *   +  ``SHARED``: The task shares the underlying Amazon EC2 instance with other tasks. This is the default isolation mode.
+         *   +  ``ISOLATED_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System. Each task's sandbox is isolated from every other task's sandbox on the same Amazon EC2 instance, so one task can't access another task's memory or storage. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+         *   +  ``CONFIDENTIAL_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System, with cryptographic attestation. The host can't access the sandbox's memory or storage, and only the approved workload can decrypt data that you encrypt with your KMSlong key. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+         */
+        isolationMode: enums.ecs.TaskDefinitionTrustedExecutionConfigurationIsolationMode;
     }
 
     /**
@@ -50995,11 +55395,11 @@ export namespace eks {
     }
 
     /**
-     * Todo: add description
+     * Indicates the current configuration of the block storage capability on your EKS Auto Mode cluster. For example, if the capability is enabled or disabled. If the block storage capability is enabled, EKS Auto Mode will create and delete EBS volumes in your AWS account.
      */
     export interface ClusterBlockStorage {
         /**
-         * Todo: add description
+         * Indicates if the block storage capability is enabled on your EKS Auto Mode cluster. If the block storage capability is enabled, EKS Auto Mode will create and delete EBS volumes in your AWS account.
          */
         enabled?: boolean;
     }
@@ -51016,19 +55416,19 @@ export namespace eks {
     }
 
     /**
-     * Todo: add description
+     * Indicates the current configuration of the compute capability on your EKS Auto Mode cluster. For example, if the capability is enabled or disabled. If the compute capability is enabled, EKS Auto Mode will create and delete EC2 Managed Instances in your AWS account.
      */
     export interface ClusterComputeConfig {
         /**
-         * Todo: add description
+         * Request to enable or disable the compute capability on your EKS Auto Mode cluster. If the compute capability is enabled, EKS Auto Mode will create and delete EC2 Managed Instances in your AWS account.
          */
         enabled?: boolean;
         /**
-         * Todo: add description
+         * Configuration for node pools that defines the compute resources for your EKS Auto Mode cluster. Valid values are general-purpose and system.
          */
         nodePools?: string[];
         /**
-         * Todo: add description
+         * The ARN of the IAM Role EKS will assign to EC2 Managed Instances in your EKS Auto Mode cluster. This value cannot be changed after the compute capability of EKS Auto Mode is enabled.
          */
         nodeRoleArn?: string;
     }
@@ -51058,11 +55458,11 @@ export namespace eks {
     }
 
     /**
-     * Todo: add description
+     * Indicates the current configuration of the load balancing capability on your EKS Auto Mode cluster. For example, if the capability is enabled or disabled.
      */
     export interface ClusterElasticLoadBalancing {
         /**
-         * Todo: add description
+         * Indicates if the load balancing capability is enabled on your EKS Auto Mode cluster. If the load balancing capability is enabled, EKS Auto Mode will create and delete load balancers in your AWS account.
          */
         enabled?: boolean;
         /**
@@ -51156,7 +55556,7 @@ export namespace eks {
      */
     export interface ClusterKubernetesNetworkConfig {
         /**
-         * Todo: add description
+         * Request to enable or disable the load balancing capability on your EKS Auto Mode cluster.
          */
         elasticLoadBalancing?: outputs.eks.ClusterElasticLoadBalancing;
         /**
@@ -51362,11 +55762,11 @@ export namespace eks {
     }
 
     /**
-     * Todo: add description
+     * Request to update the configuration of the storage capability of your EKS Auto Mode cluster. For example, enable the capability.
      */
     export interface ClusterStorageConfig {
         /**
-         * Todo: add description
+         * Request to configure EBS Block Storage settings for your EKS Auto Mode cluster.
          */
         blockStorage?: outputs.eks.ClusterBlockStorage;
     }
@@ -51656,6 +56056,24 @@ export namespace eks {
          * Whether to return instances to the warm pool during scale-in instead of terminating them.
          */
         reuseOnScaleIn?: boolean;
+    }
+
+    /**
+     * The workload identity configuration of the pod identity association. When enabled, the association also provisions a SPIFFE identity for the workload. Setting Enabled to false disables workload identity and keeps the ARNs. Removing the property from the template leaves the association unchanged; set Enabled to false to disable workload identity.
+     */
+    export interface PodIdentityAssociationWorkloadIdentityConfig {
+        /**
+         * Whether workload identity is enabled for the association. Enabling it requires TemplateArn and ProviderArn, and cannot be combined with TargetRoleArn.
+         */
+        enabled: boolean;
+        /**
+         * The ARN of the customer-owned IAM workload identity provider that produces the trusted context assertion for the workload.
+         */
+        providerArn?: string;
+        /**
+         * The ARN of the customer-owned IAM workload identity template that renders the workload's SPIFFE identity.
+         */
+        templateArn?: string;
     }
 
 }
@@ -52359,6 +56777,97 @@ export namespace elasticloadbalancing {
          * The owner of the source security group.
          */
         ownerAlias?: string;
+    }
+
+}
+
+export namespace elasticloadbalancingproxy {
+    /**
+     * A configurable proxy attribute. Attributes you do not specify are set to their service-assigned default values.
+     */
+    export interface ProxyAttribute {
+        /**
+         * The name of the attribute.
+         */
+        key: string;
+        /**
+         * The value of the attribute.
+         */
+        value: string;
+    }
+
+    /**
+     * The configuration archive for the proxy. This is a bundle of the files referenced by the configuration file.
+     */
+    export interface ProxyConfigurationArchive {
+        /**
+         * The base64-encoded contents of the proxy configuration archive. The decoded contents must be a valid ZIP archive with at least one entry. The archive can be at most 10 MB (10,485,760 bytes), with at most 50 entries and at most 50 MB (52,428,800 bytes) of uncompressed content.
+         */
+        configurationBytes: string;
+    }
+
+    /**
+     * The configuration file for the proxy.
+     */
+    export interface ProxyConfigurationFile {
+        /**
+         * The base64-encoded contents of the proxy configuration file. The decoded contents must be a valid Envoy bootstrap configuration for the requested proxy version, and can be at most 128 KB (131,072 bytes).
+         */
+        configurationBytes: string;
+    }
+
+    /**
+     * Metadata describing the currently applied proxy configuration.
+     */
+    export interface ProxyConfigurationMetadata {
+        /**
+         * The hash of the currently applied configuration archive. Absent when the proxy does not have a configuration archive.
+         */
+        configArchiveHash?: string;
+        /**
+         * The time when the configuration archive was last updated.
+         */
+        configArchiveLastUpdatedAt?: string;
+        /**
+         * The hash of the currently applied configuration file.
+         */
+        configFileHash?: string;
+        /**
+         * The time when the configuration file was last updated.
+         */
+        configFileLastUpdatedAt?: string;
+    }
+
+    /**
+     * The IP addressing configuration of the proxy. This configuration cannot be changed after the proxy is created.
+     */
+    export interface ProxyIpAddressingConfiguration {
+        /**
+         * The IPv4 addressability of the proxy.
+         */
+        ipv4Addressability: enums.elasticloadbalancingproxy.ProxyIpAddressingConfigurationIpv4Addressability;
+        /**
+         * The IPv6 addressability of the proxy.
+         */
+        ipv6Addressability: enums.elasticloadbalancingproxy.ProxyIpAddressingConfigurationIpv6Addressability;
+    }
+
+    /**
+     * A subnet the proxy is deployed into, together with the Availability Zone that contains it.
+     */
+    export interface ProxySubnetAndZone {
+        /**
+         * The ID of the subnet.
+         */
+        subnetId: string;
+        /**
+         * The ID of the Availability Zone that contains the subnet.
+         */
+        zoneId: string;
+        /**
+         * The name of the Availability Zone that contains the subnet.
+         */
+        zoneName?: string;
     }
 
 }
@@ -53317,6 +57826,210 @@ export namespace elasticloadbalancingv2 {
 
 }
 
+export namespace elasticsearch {
+    export interface DomainAdvancedSecurityOptionsInput {
+        anonymousAuthEnabled?: boolean;
+        /**
+         * True to enable fine-grained access control. You must also enable encryption of data at rest and node-to-node encryption.
+         */
+        enabled?: boolean;
+        /**
+         * True to enable the internal user database.
+         */
+        internalUserDatabaseEnabled?: boolean;
+        /**
+         * Specifies information about the master user.
+         */
+        masterUserOptions?: outputs.elasticsearch.DomainMasterUserOptions;
+    }
+
+    export interface DomainCognitoOptions {
+        /**
+         * Whether to enable or disable Amazon Cognito authentication for OpenSearch Dashboards. See [Amazon Cognito authentication for OpenSearch Dashboards](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cognito-auth.html) .
+         */
+        enabled?: boolean;
+        /**
+         * The Amazon Cognito identity pool ID that you want OpenSearch Service to use for OpenSearch Dashboards authentication. Required if you enable Cognito authentication.
+         */
+        identityPoolId?: string;
+        /**
+         * The `AmazonESCognitoAccess` role that allows OpenSearch Service to configure your user pool and identity pool. Required if you enable Cognito authentication.
+         */
+        roleArn?: string;
+        /**
+         * The Amazon Cognito user pool ID that you want OpenSearch Service to use for OpenSearch Dashboards authentication. Required if you enable Cognito authentication.
+         */
+        userPoolId?: string;
+    }
+
+    export interface DomainColdStorageOptions {
+        /**
+         * Whether to enable or disable cold storage on the domain. You must enable UltraWarm storage in order to enable cold storage.
+         */
+        enabled?: boolean;
+    }
+
+    export interface DomainEbsOptions {
+        /**
+         * Specifies whether Amazon EBS volumes are attached to data nodes in the OpenSearch Service domain.
+         */
+        ebsEnabled?: boolean;
+        /**
+         * The number of I/O operations per second (IOPS) that the volume supports. This property applies only to provisioned IOPS EBS volume types.
+         */
+        iops?: number;
+        /**
+         * The size (in GiB) of the EBS volume for each data node. The minimum and maximum size of an EBS volume depends on the EBS volume type and the instance type to which it is attached. For more information, see [EBS volume size limits](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/limits.html#ebsresource) in the *Amazon OpenSearch Service Developer Guide* .
+         */
+        volumeSize?: number;
+        /**
+         * The EBS volume type to use with the OpenSearch Service domain, such as standard, gp2, or io1. For more information about each type, see [Amazon EBS volume types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html) in the *Amazon EC2 User Guide for Linux Instances* .
+         */
+        volumeType?: string;
+    }
+
+    export interface DomainElasticsearchClusterConfig {
+        /**
+         * Specifies cold storage options for the domain.
+         */
+        coldStorageOptions?: outputs.elasticsearch.DomainColdStorageOptions;
+        /**
+         * The number of instances to use for the master node. If you specify this property, you must specify true for the DedicatedMasterEnabled property.
+         */
+        dedicatedMasterCount?: number;
+        /**
+         * Indicates whether to use a dedicated master node for the OpenSearch Service domain. A dedicated master node is a cluster node that performs cluster management tasks, but doesn't hold data or respond to data upload requests. Dedicated master nodes offload cluster management tasks to increase the stability of your search clusters. See [Dedicated master nodes in Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-dedicatedmasternodes.html) .
+         */
+        dedicatedMasterEnabled?: boolean;
+        /**
+         * The hardware configuration of the computer that hosts the dedicated master node, such as `m3.medium.elasticsearch` . If you specify this property, you must specify true for the `DedicatedMasterEnabled` property. For valid values, see [Supported instance types in Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/supported-instance-types.html) .
+         */
+        dedicatedMasterType?: string;
+        /**
+         * The number of data nodes (instances) to use in the OpenSearch Service domain.
+         */
+        instanceCount?: number;
+        /**
+         * The instance type for your data nodes, such as `m3.medium.elasticsearch` . For valid values, see [Supported instance types in Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/supported-instance-types.html) .
+         */
+        instanceType?: string;
+        /**
+         * The number of warm nodes in the cluster. Required if you enable warm storage.
+         */
+        warmCount?: number;
+        /**
+         * Whether to enable warm storage for the cluster.
+         */
+        warmEnabled?: boolean;
+        /**
+         * The instance type for the cluster's warm nodes. Required if you enable warm storage.
+         */
+        warmType?: string;
+        /**
+         * Specifies zone awareness configuration options. Only use if `ZoneAwarenessEnabled` is `true` .
+         */
+        zoneAwarenessConfig?: outputs.elasticsearch.DomainZoneAwarenessConfig;
+        /**
+         * Indicates whether to enable zone awareness for the OpenSearch Service domain. When you enable zone awareness, OpenSearch Service allocates the nodes and replica index shards that belong to a cluster across two Availability Zones (AZs) in the same region to prevent data loss and minimize downtime in the event of node or data center failure. Don't enable zone awareness if your cluster has no replica index shards or is a single-node cluster. For more information, see [Configuring a multi-AZ domain in Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-multiaz.html) .
+         */
+        zoneAwarenessEnabled?: boolean;
+    }
+
+    export interface DomainEncryptionAtRestOptions {
+        /**
+         * Specify `true` to enable encryption at rest.
+         */
+        enabled?: boolean;
+        /**
+         * The KMS key ID. Takes the form `1a2a3a4-1a2a-3a4a-5a6a-1a2a3a4a5a6a` . Required if you enable encryption at rest.
+         */
+        kmsKeyId?: string;
+    }
+
+    export interface DomainEndpointOptions {
+        /**
+         * The fully qualified URL for your custom endpoint. Required if you enabled a custom endpoint for the domain.
+         */
+        customEndpoint?: string;
+        /**
+         * The Certificate Manager ARN for your domain's SSL/TLS certificate. Required if you enabled a custom endpoint for the domain.
+         */
+        customEndpointCertificateArn?: string;
+        /**
+         * True to enable a custom endpoint for the domain. If enabled, you must also provide values for `CustomEndpoint` and `CustomEndpointCertificateArn` .
+         */
+        customEndpointEnabled?: boolean;
+        /**
+         * True to require that all traffic to the domain arrive over HTTPS.
+         */
+        enforceHttps?: boolean;
+        /**
+         * The minimum TLS version required for traffic to the domain. Valid values are TLS 1.3 (recommended) or 1.2:
+         *
+         * - `Policy-Min-TLS-1-0-2019-07`
+         * - `Policy-Min-TLS-1-2-2019-07`
+         */
+        tlsSecurityPolicy?: string;
+    }
+
+    export interface DomainLogPublishingOption {
+        cloudWatchLogsLogGroupArn?: string;
+        enabled?: boolean;
+    }
+
+    export interface DomainMasterUserOptions {
+        /**
+         * ARN for the master user. Only specify if `InternalUserDatabaseEnabled` is false in `AdvancedSecurityOptions` .
+         */
+        masterUserArn?: string;
+        /**
+         * Username for the master user. Only specify if `InternalUserDatabaseEnabled` is true in `AdvancedSecurityOptions` .
+         */
+        masterUserName?: string;
+        /**
+         * Password for the master user. Only specify if `InternalUserDatabaseEnabled` is true in `AdvancedSecurityOptions` .
+         */
+        masterUserPassword?: string;
+    }
+
+    export interface DomainNodeToNodeEncryptionOptions {
+        /**
+         * Specifies whether node-to-node encryption is enabled, as a Boolean.
+         */
+        enabled?: boolean;
+    }
+
+    export interface DomainSnapshotOptions {
+        /**
+         * The hour in UTC during which the service takes an automated daily snapshot of the indices in the OpenSearch Service domain. For example, if you specify 0, OpenSearch Service takes an automated snapshot everyday between midnight and 1 am. You can specify a value between 0 and 23.
+         */
+        automatedSnapshotStartHour?: number;
+    }
+
+    export interface DomainVpcOptions {
+        /**
+         * The list of security group IDs that are associated with the VPC endpoints for the domain. If you don't provide a security group ID, OpenSearch Service uses the default security group for the VPC. To learn more, see [Security groups for your VPC](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html) in the *Amazon VPC User Guide* .
+         */
+        securityGroupIds?: string[];
+        /**
+         * Provide one subnet ID for each Availability Zone that your domain uses. For example, you must specify three subnet IDs for a three Availability Zone domain. To learn more, see [VPCs and subnets](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Subnets.html) in the *Amazon VPC User Guide* .
+         *
+         * Required if you're creating your domain inside a VPC.
+         */
+        subnetIds?: string[];
+    }
+
+    export interface DomainZoneAwarenessConfig {
+        /**
+         * If you enabled multiple Availability Zones (AZs), the number of AZs that you want the domain to use.
+         *
+         * Valid values are `2` and `3` . Default is 2.
+         */
+        availabilityZoneCount?: number;
+    }
+
+}
+
 export namespace elementalinference {
     export interface FeedAspectRatio {
         height: number;
@@ -53376,6 +58089,670 @@ export namespace elementalinference {
 }
 
 export namespace emr {
+    export interface ClusterApplication {
+        /**
+         * This option is for advanced users only. This is meta information about third-party applications that third-party vendors use for testing purposes.
+         */
+        additionalInfo?: {[key: string]: string};
+        /**
+         * Arguments for Amazon EMR to pass to the application
+         */
+        args?: string[];
+        /**
+         * The name of the application.
+         */
+        name?: string;
+        /**
+         * The version of the application.
+         */
+        version?: string;
+    }
+
+    export interface ClusterAutoScalingPolicy {
+        /**
+         * The upper and lower Amazon EC2 instance limits for an automatic scaling policy. Automatic scaling activity will not cause an instance group to grow above or below these limits.
+         */
+        constraints: outputs.emr.ClusterScalingConstraints;
+        /**
+         * The scale-in and scale-out rules that comprise the automatic scaling policy.
+         */
+        rules: outputs.emr.ClusterScalingRule[];
+    }
+
+    export interface ClusterAutoTerminationPolicy {
+        /**
+         * Specifies the amount of idle time in seconds after which the cluster automatically terminates. You can specify a minimum of 60 seconds and a maximum of 604800 seconds (seven days)
+         */
+        idleTimeout?: number;
+    }
+
+    export interface ClusterBootstrapActionConfig {
+        /**
+         * The name of the bootstrap action.
+         */
+        name: string;
+        /**
+         * The script run by the bootstrap action.
+         */
+        scriptBootstrapAction: outputs.emr.ClusterScriptBootstrapActionConfig;
+    }
+
+    export interface ClusterCloudWatchAlarmDefinition {
+        /**
+         * Determines how the metric specified by MetricName is compared to the value specified by Threshold.
+         */
+        comparisonOperator: enums.emr.ClusterCloudWatchAlarmDefinitionComparisonOperator;
+        /**
+         * A CloudWatch metric dimension.
+         */
+        dimensions?: outputs.emr.ClusterMetricDimension[];
+        /**
+         * The number of periods, in five-minute increments, during which the alarm condition must exist before the alarm triggers automatic scaling activity. The default value is 1.
+         */
+        evaluationPeriods?: number;
+        /**
+         * The name of the CloudWatch metric that is watched to determine an alarm condition.
+         */
+        metricName: string;
+        /**
+         * The namespace for the CloudWatch metric. The default is AWS/ElasticMapReduce.
+         */
+        namespace?: string;
+        /**
+         * The period, in seconds, over which the statistic is applied. EMR CloudWatch metrics are emitted every five minutes (300 seconds), so if an EMR CloudWatch metric is specified, specify 300.
+         */
+        period: number;
+        /**
+         * The statistic to apply to the metric associated with the alarm. The default is AVERAGE.
+         */
+        statistic?: enums.emr.ClusterCloudWatchAlarmDefinitionStatistic;
+        /**
+         * The value against which the specified statistic is compared.
+         */
+        threshold: number;
+        /**
+         * The unit of measure associated with the CloudWatch metric being watched. The value specified for Unit must correspond to the units specified in the CloudWatch metric.
+         */
+        unit?: enums.emr.ClusterCloudWatchAlarmDefinitionUnit;
+    }
+
+    /**
+     * Holds CloudWatch log configuration settings and metadata that specify settings like log files to monitor and where to send them.
+     */
+    export interface ClusterCloudWatchLogConfiguration {
+        /**
+         * Specifies if CloudWatch logging is enabled.
+         */
+        enabled: boolean;
+        /**
+         * The ARN of the encryption key used to encrypt the logs.
+         */
+        encryptionKeyArn?: string;
+        /**
+         * The name of the CloudWatch log group where logs are published.
+         */
+        logGroupName?: string;
+        /**
+         * The prefix of the log stream name.
+         */
+        logStreamNamePrefix?: string;
+        /**
+         * A map of log types to file names for publishing logs to the standard output or standard error streams for CloudWatch. Valid log types include STEP_LOGS, SPARK_DRIVER, and SPARK_EXECUTOR. Valid file names for each type include STDOUT and STDERR.
+         */
+        logTypes?: {[key: string]: string[]};
+    }
+
+    export interface ClusterComputeLimits {
+        /**
+         *  The upper boundary of EC2 units. It is measured through vCPU cores or instances for instance groups and measured through units for instance fleets. Managed scaling activities are not allowed beyond this boundary. The limit only applies to the core and task nodes. The master node cannot be scaled after initial configuration.
+         */
+        maximumCapacityUnits: number;
+        /**
+         * The upper boundary of EC2 units for core node type in a cluster. It is measured through vCPU cores or instances for instance groups and measured through units for instance fleets. The core units are not allowed to scale beyond this boundary. The parameter is used to split capacity allocation between core and task nodes.
+         */
+        maximumCoreCapacityUnits?: number;
+        /**
+         *  The upper boundary of On-Demand EC2 units. It is measured through vCPU cores or instances for instance groups and measured through units for instance fleets. The On-Demand units are not allowed to scale beyond this boundary. The parameter is used to split capacity allocation between On-Demand and Spot Instances.
+         */
+        maximumOnDemandCapacityUnits?: number;
+        /**
+         * The lower boundary of EC2 units. It is measured through vCPU cores or instances for instance groups and measured through units for instance fleets. Managed scaling activities are not allowed beyond this boundary. The limit only applies to the core and task nodes. The master node cannot be scaled after initial configuration.
+         */
+        minimumCapacityUnits: number;
+        /**
+         * The unit type used for specifying a managed scaling policy.
+         */
+        unitType: enums.emr.ClusterComputeLimitsUnitType;
+    }
+
+    export interface ClusterEbsBlockDeviceConfig {
+        /**
+         * EBS volume specifications such as volume type, IOPS, size (GiB) and throughput (MiB/s) that are requested for the EBS volume attached to an Amazon EC2 instance in the cluster.
+         */
+        volumeSpecification: outputs.emr.ClusterVolumeSpecification;
+        /**
+         * Number of EBS volumes with a specific volume configuration that are associated with every instance in the instance group. Use of this property can confuse CloudFormation drift detection. The EbsBlockDeviceConfigs read from the system may return a list with one entry per volume,replacing any entry specified in the template with a VolumesPerInstance greater than one by that many entries containing only the VolumeSpecification.Thus to avoid false drift detection, it is recommended to supply repeated entries in EbsBlockDeviceConfigs for any VolumeSpecification which is intended to be repeated and not to use this property.
+         */
+        volumesPerInstance?: number;
+    }
+
+    export interface ClusterEbsConfiguration {
+        /**
+         * An array of Amazon EBS volume specifications attached to a cluster instance.
+         */
+        ebsBlockDeviceConfigs?: outputs.emr.ClusterEbsBlockDeviceConfig[];
+        /**
+         * Indicates whether an Amazon EBS volume is EBS-optimized.
+         */
+        ebsOptimized?: boolean;
+    }
+
+    export interface ClusterEmrConfiguration {
+        /**
+         * The classification within a configuration.
+         */
+        classification?: string;
+        configurationProperties?: {[key: string]: string};
+        configurations?: outputs.emr.ClusterEmrConfiguration[];
+    }
+
+    export interface ClusterHadoopJarStepConfig {
+        /**
+         * A list of command line arguments passed to the JAR file's main function when executed.
+         */
+        args?: string[];
+        /**
+         * A path to a JAR file run during the step.
+         */
+        jar: string;
+        /**
+         * The name of the main class in the specified Java file. If not specified, the JAR file should specify a Main-Class in its manifest file.
+         */
+        mainClass?: string;
+        /**
+         * A list of Java properties that are set when the step runs. You can use these properties to pass key-value pairs to your main function.
+         */
+        stepProperties?: outputs.emr.ClusterKeyValue[];
+    }
+
+    export interface ClusterInstanceFleetConfig {
+        /**
+         * The instance type configurations that define the Amazon EC2 instances in the instance fleet.
+         */
+        instanceTypeConfigs?: outputs.emr.ClusterInstanceTypeConfig[];
+        /**
+         * The launch specification for the instance fleet.
+         */
+        launchSpecifications?: outputs.emr.ClusterInstanceFleetProvisioningSpecifications;
+        /**
+         * The friendly name of the instance fleet.
+         */
+        name?: string;
+        /**
+         * The resize specification for the instance fleet.
+         */
+        resizeSpecifications?: outputs.emr.ClusterInstanceFleetResizingSpecifications;
+        /**
+         * The target capacity of On-Demand units for the instance fleet, which determines how many On-Demand Instances to provision
+         */
+        targetOnDemandCapacity?: number;
+        /**
+         * The target capacity of Spot units for the instance fleet, which determines how many Spot Instances to provision.
+         */
+        targetSpotCapacity?: number;
+    }
+
+    export interface ClusterInstanceFleetProvisioningSpecifications {
+        /**
+         * The launch specification for On-Demand Instances in the instance fleet, which determines the allocation strategy and capacity reservation options.
+         *
+         * > The instance fleet configuration is available only in Amazon EMR releases 4.8.0 and later, excluding 5.0.x versions. On-Demand Instances allocation strategy is available in Amazon EMR releases 5.12.1 and later.
+         */
+        onDemandSpecification?: outputs.emr.ClusterOnDemandProvisioningSpecification;
+        /**
+         * The launch specification for Spot instances in the fleet, which determines the allocation strategy, defined duration, and provisioning timeout behavior.
+         */
+        spotSpecification?: outputs.emr.ClusterSpotProvisioningSpecification;
+    }
+
+    export interface ClusterInstanceFleetResizingSpecifications {
+        /**
+         * The resize specification for On-Demand Instances in the instance fleet, which contains the allocation strategy, capacity reservation options, and the resize timeout period.
+         */
+        onDemandResizeSpecification?: outputs.emr.ClusterOnDemandResizingSpecification;
+        /**
+         * The resize specification for Spot Instances in the instance fleet, which contains the allocation strategy and the resize timeout period.
+         */
+        spotResizeSpecification?: outputs.emr.ClusterSpotResizingSpecification;
+    }
+
+    export interface ClusterInstanceGroupConfig {
+        /**
+         * An automatic scaling policy for a core instance group or task instance group in an Amazon EMR cluster. The automatic scaling policy defines how an instance group dynamically adds and terminates EC2 instances in response to the value of a CloudWatch metric.
+         */
+        autoScalingPolicy?: outputs.emr.ClusterAutoScalingPolicy;
+        /**
+         * If specified, indicates that the instance group uses Spot Instances. This is the maximum price you are willing to pay for Spot Instances. Specify OnDemandPrice to set the amount equal to the On-Demand price, or specify an amount in USD.
+         */
+        bidPrice?: string;
+        /**
+         * The list of configurations supplied for an EMR cluster instance group. You can specify a separate configuration for each instance group (master, core, and task).
+         */
+        configurations?: outputs.emr.ClusterEmrConfiguration[];
+        /**
+         * The custom AMI ID to use for the provisioned instance group.
+         */
+        customAmiId?: string;
+        /**
+         * EBS configurations that will be attached to each EC2 instance in the instance group.
+         */
+        ebsConfiguration?: outputs.emr.ClusterEbsConfiguration;
+        /**
+         * Target number of instances for the instance group.
+         */
+        instanceCount: number;
+        /**
+         * The EC2 instance type for all instances in the instance group.
+         */
+        instanceType: string;
+        /**
+         * Market type of the EC2 instances used to create a cluster node.
+         */
+        market?: enums.emr.ClusterInstanceGroupConfigMarket;
+        /**
+         * Friendly name given to the instance group.
+         */
+        name?: string;
+    }
+
+    export interface ClusterInstanceTypeConfig {
+        /**
+         * The bid price for each EC2 Spot Instance type as defined by InstanceType. Expressed in USD. If neither BidPrice nor BidPriceAsPercentageOfOnDemandPrice is provided, BidPriceAsPercentageOfOnDemandPrice defaults to 100%.
+         */
+        bidPrice?: string;
+        /**
+         * The bid price, as a percentage of On-Demand price, for each EC2 Spot Instance as defined by InstanceType. Expressed as a number (for example, 20 specifies 20%). If neither BidPrice nor BidPriceAsPercentageOfOnDemandPrice is provided, BidPriceAsPercentageOfOnDemandPrice defaults to 100%.
+         */
+        bidPriceAsPercentageOfOnDemandPrice?: number;
+        /**
+         * A configuration classification that applies when provisioning cluster instances, which can include configurations for applications and software that run on the cluster.
+         */
+        configurations?: outputs.emr.ClusterEmrConfiguration[];
+        /**
+         * The custom AMI ID to use for the instance type.
+         */
+        customAmiId?: string;
+        /**
+         * The configuration of Amazon Elastic Block Store (Amazon EBS) attached to each instance as defined by InstanceType.
+         */
+        ebsConfiguration?: outputs.emr.ClusterEbsConfiguration;
+        /**
+         * An EC2 instance type, such as m3.xlarge.
+         */
+        instanceType: string;
+        /**
+         * The priority at which Amazon EMR launches the Amazon EC2 instances with this instance type. Priority starts at 0, which is the highest priority. Amazon EMR considers the highest priority first.
+         */
+        priority?: number;
+        /**
+         * The number of units that a provisioned instance of this type provides toward fulfilling the target capacities defined in InstanceFleetConfig. This value is 1 for a master instance fleet, and must be 1 or greater for core and task instance fleets. Defaults to 1 if not specified.
+         */
+        weightedCapacity?: number;
+    }
+
+    export interface ClusterJobFlowInstancesConfig {
+        /**
+         * A list of additional Amazon EC2 security group IDs for the master node.
+         */
+        additionalMasterSecurityGroups?: string[];
+        /**
+         * A list of additional Amazon EC2 security group IDs for the core and task nodes.
+         */
+        additionalSlaveSecurityGroups?: string[];
+        /**
+         * Describes the EC2 instances and instance configurations for the core instance fleet when using clusters with the instance fleet configuration.
+         */
+        coreInstanceFleet?: outputs.emr.ClusterInstanceFleetConfig;
+        /**
+         * Configuration for the instance groups in a cluster.
+         */
+        coreInstanceGroup?: outputs.emr.ClusterInstanceGroupConfig;
+        /**
+         * The name of the EC2 key pair that can be used to connect to the master node using SSH as the user called 'hadoop'.
+         */
+        ec2KeyName?: string;
+        /**
+         * Applies to clusters that use the uniform instance group configuration. To launch the cluster in Amazon Virtual Private Cloud (Amazon VPC), set this parameter to the identifier of the Amazon VPC subnet where you want the cluster to launch. If you do not specify this value and your account supports EC2-Classic, the cluster launches in EC2-Classic.
+         */
+        ec2SubnetId?: string;
+        /**
+         * Applies to clusters that use the instance fleet configuration. When multiple EC2 subnet IDs are specified, Amazon EMR evaluates them and launches instances in the optimal subnet.
+         */
+        ec2SubnetIds?: string[];
+        /**
+         * The identifier of the Amazon EC2 security group for the master node. If you specify EmrManagedMasterSecurityGroup, you must also specify EmrManagedSlaveSecurityGroup.
+         */
+        emrManagedMasterSecurityGroup?: string;
+        /**
+         * The identifier of the Amazon EC2 security group for the core and task nodes. If you specify EmrManagedSlaveSecurityGroup, you must also specify EmrManagedMasterSecurityGroup.
+         */
+        emrManagedSlaveSecurityGroup?: string;
+        /**
+         * Applies only to Amazon EMR release versions earlier than 4.0. The Hadoop version for the cluster. Valid inputs are "0.18" (no longer maintained), "0.20" (no longer maintained), "0.20.205" (no longer maintained), "1.0.3", "2.2.0", or "2.4.0". If you do not set this value, the default of 0.18 is used, unless the AmiVersion parameter is set in the RunJobFlow call, in which case the default version of Hadoop for that AMI version is used.
+         */
+        hadoopVersion?: string;
+        /**
+         * Specifies whether the cluster should remain available after completing all steps. Defaults to true. For more information about configuring cluster termination, see Control Cluster Termination in the EMR Management Guide.
+         */
+        keepJobFlowAliveWhenNoSteps?: boolean;
+        /**
+         * Describes the EC2 instances and instance configurations for the master instance fleet when using clusters with the instance fleet configuration.
+         */
+        masterInstanceFleet?: outputs.emr.ClusterInstanceFleetConfig;
+        /**
+         * Configuration for the instance groups in a cluster.
+         */
+        masterInstanceGroup?: outputs.emr.ClusterInstanceGroupConfig;
+        /**
+         * The Availability Zone in which the cluster runs.
+         */
+        placement?: outputs.emr.ClusterPlacementType;
+        /**
+         * The identifier of the Amazon EC2 security group for the Amazon EMR service to access clusters in VPC private subnets.
+         */
+        serviceAccessSecurityGroup?: string;
+        /**
+         * Describes the EC2 instances and instance configurations for the task instance fleets when using clusters with the instance fleet configuration. These task instance fleets are added to the cluster as part of the cluster launch. Each task instance fleet must have a unique name specified so that CloudFormation can differentiate between the task instance fleets.
+         *
+         * > You can currently specify only one task instance fleet for a cluster. After creating the cluster, you can only modify the mutable properties of `InstanceFleetConfig` , which are `TargetOnDemandCapacity` and `TargetSpotCapacity` . Modifying any other property results in cluster replacement. > To allow a maximum of 30 Amazon EC2 instance types per fleet, include `TaskInstanceFleets` when you create your cluster. If you create your cluster without `TaskInstanceFleets` , Amazon EMR uses its default allocation strategy, which allows for a maximum of five Amazon EC2 instance types.
+         */
+        taskInstanceFleets?: outputs.emr.ClusterInstanceFleetConfig[];
+        /**
+         * Configuration for the instance groups in a cluster.
+         */
+        taskInstanceGroups?: outputs.emr.ClusterInstanceGroupConfig[];
+        /**
+         * Specifies whether to lock the cluster to prevent the Amazon EC2 instances from being terminated by API call, user intervention, or in the event of a job-flow error.
+         */
+        terminationProtected?: boolean;
+        /**
+         * Indicates whether Amazon EMR should gracefully replace core nodes that have degraded within the cluster.
+         */
+        unhealthyNodeReplacement?: boolean;
+    }
+
+    export interface ClusterKerberosAttributes {
+        /**
+         * The Active Directory password for ADDomainJoinUser.
+         */
+        adDomainJoinPassword?: string;
+        /**
+         * Required only when establishing a cross-realm trust with an Active Directory domain. A user with sufficient privileges to join resources to the domain.
+         */
+        adDomainJoinUser?: string;
+        /**
+         * Required only when establishing a cross-realm trust with a KDC in a different realm. The cross-realm principal password, which must be identical across realms.
+         */
+        crossRealmTrustPrincipalPassword?: string;
+        /**
+         * The password used within the cluster for the kadmin service on the cluster-dedicated KDC, which maintains Kerberos principals, password policies, and keytabs for the cluster.
+         */
+        kdcAdminPassword: string;
+        /**
+         * The name of the Kerberos realm to which all nodes in a cluster belong. For example, EC2.INTERNAL.
+         */
+        realm: string;
+    }
+
+    export interface ClusterKeyValue {
+        /**
+         * The unique identifier of a key-value pair.
+         */
+        key?: string;
+        /**
+         * The value part of the identified key.
+         */
+        value?: string;
+    }
+
+    export interface ClusterManagedScalingPolicy {
+        /**
+         * The Amazon EC2 unit limits for a managed scaling policy. The managed scaling activity of a cluster is not allowed to go above or below these limits. The limit only applies to the core and task nodes. The master node cannot be scaled after initial configuration.
+         */
+        computeLimits?: outputs.emr.ClusterComputeLimits;
+        /**
+         * Determines whether a custom scaling utilization performance index can be set. Possible values include *ADVANCED* or *DEFAULT* .
+         */
+        scalingStrategy?: string;
+        /**
+         * An integer value that represents an advanced scaling strategy. Setting a higher value optimizes for performance. Setting a lower value optimizes for resource conservation. Setting the value to 50 balances performance and resource conservation. Possible values are 1, 25, 50, 75, and 100.
+         */
+        utilizationPerformanceIndex?: number;
+    }
+
+    export interface ClusterMetricDimension {
+        /**
+         * The dimension name.
+         */
+        key: string;
+        /**
+         * The dimension value.
+         */
+        value: string;
+    }
+
+    /**
+     * Contains CloudWatch log configuration metadata and settings.
+     */
+    export interface ClusterMonitoringConfiguration {
+        cloudWatchLogConfiguration?: outputs.emr.ClusterCloudWatchLogConfiguration;
+    }
+
+    export interface ClusterOnDemandCapacityReservationOptions {
+        /**
+         * Supported values: none, open
+         */
+        capacityReservationPreference?: string;
+        /**
+         * The ARN of the Capacity Reservation resource group in which to run the instance.
+         */
+        capacityReservationResourceGroupArn?: string;
+        /**
+         * Supported values: use-capacity-reservations-first
+         */
+        usageStrategy?: string;
+    }
+
+    export interface ClusterOnDemandProvisioningSpecification {
+        /**
+         * Specifies the strategy to use in launching On-Demand instance fleets. Currently, the only option is lowest-price (the default), which launches the lowest price first.
+         */
+        allocationStrategy: string;
+        /**
+         * The launch specification for On-Demand instances in the instance fleet, which determines the allocation strategy.
+         */
+        capacityReservationOptions?: outputs.emr.ClusterOnDemandCapacityReservationOptions;
+    }
+
+    export interface ClusterOnDemandResizingSpecification {
+        /**
+         * Specifies the allocation strategy to use to launch On-Demand instances during a resize. The default is `lowest-price` .
+         */
+        allocationStrategy?: string;
+        capacityReservationOptions?: outputs.emr.ClusterOnDemandCapacityReservationOptions;
+        /**
+         * On-Demand resize timeout in minutes. If On-Demand Instances are not provisioned within this time, the resize workflow stops. The minimum value is 5 minutes, and the maximum value is 10,080 minutes (7 days). The timeout applies to all resize workflows on the Instance Fleet. The resize could be triggered by Amazon EMR Managed Scaling or by the customer (via Amazon EMR Console, Amazon EMR CLI modify-instance-fleet or Amazon EMR SDK ModifyInstanceFleet API) or by Amazon EMR due to Amazon EC2 Spot Reclamation.
+         */
+        timeoutDurationMinutes?: number;
+    }
+
+    export interface ClusterPlacementGroupConfig {
+        /**
+         * Role of the instance in the cluster.
+         */
+        instanceRole: enums.emr.ClusterPlacementGroupConfigInstanceRole;
+        /**
+         * Amazon EC2 Placement Group strategy associated with instance role.
+         */
+        placementStrategy?: enums.emr.ClusterPlacementGroupConfigPlacementStrategy;
+    }
+
+    export interface ClusterPlacementType {
+        /**
+         * The Amazon EC2 Availability Zone for the cluster. AvailabilityZone is used for uniform instance groups, while AvailabilityZones (plural) is used for instance fleets.
+         */
+        availabilityZone: string;
+    }
+
+    export interface ClusterScalingAction {
+        /**
+         * Not available for instance groups. Instance groups use the market type specified for the group.
+         */
+        market?: enums.emr.ClusterScalingActionMarket;
+        /**
+         * The type of adjustment the automatic scaling activity makes when triggered, and the periodicity of the adjustment.
+         */
+        simpleScalingPolicyConfiguration: outputs.emr.ClusterSimpleScalingPolicyConfiguration;
+    }
+
+    export interface ClusterScalingConstraints {
+        /**
+         * The upper boundary of EC2 instances in an instance group beyond which scaling activities are not allowed to grow. Scale-out activities will not add instances beyond this boundary.
+         */
+        maxCapacity: number;
+        /**
+         * The lower boundary of EC2 instances in an instance group below which scaling activities are not allowed to shrink. Scale-in activities will not terminate instances below this boundary.
+         */
+        minCapacity: number;
+    }
+
+    export interface ClusterScalingRule {
+        /**
+         * The conditions that trigger an automatic scaling activity.
+         */
+        action: outputs.emr.ClusterScalingAction;
+        /**
+         * A friendly, more verbose description of the automatic scaling rule.
+         */
+        description?: string;
+        /**
+         * The name used to identify an automatic scaling rule. Rule names must be unique within a scaling policy.
+         */
+        name: string;
+        /**
+         * The CloudWatch alarm definition that determines when automatic scaling activity is triggered.
+         */
+        trigger: outputs.emr.ClusterScalingTrigger;
+    }
+
+    export interface ClusterScalingTrigger {
+        /**
+         * The definition of a CloudWatch metric alarm. When the defined alarm conditions are met along with other trigger parameters, scaling activity begins.
+         */
+        cloudWatchAlarmDefinition: outputs.emr.ClusterCloudWatchAlarmDefinition;
+    }
+
+    export interface ClusterScriptBootstrapActionConfig {
+        /**
+         * A list of command line arguments to pass to the bootstrap action script.
+         */
+        args?: string[];
+        /**
+         * Location in Amazon S3 of the script to run during a bootstrap action.
+         */
+        path: string;
+    }
+
+    export interface ClusterSimpleScalingPolicyConfiguration {
+        /**
+         * The way in which EC2 instances are added (if ScalingAdjustment is a positive number) or terminated (if ScalingAdjustment is a negative number) each time the scaling activity is triggered. CHANGE_IN_CAPACITY is the default. CHANGE_IN_CAPACITY indicates that the EC2 instance count increments or decrements by ScalingAdjustment, which should be expressed as an integer. PERCENT_CHANGE_IN_CAPACITY indicates the instance count increments or decrements by the percentage specified by ScalingAdjustment, which should be expressed as an integer. For example, 20 indicates an increase in 20% increments of cluster capacity. EXACT_CAPACITY indicates the scaling activity results in an instance group with the number of EC2 instances specified by ScalingAdjustment, which should be expressed as a positive integer.
+         */
+        adjustmentType?: enums.emr.ClusterSimpleScalingPolicyConfigurationAdjustmentType;
+        /**
+         * The amount of time, in seconds, after a scaling activity completes before any further trigger-related scaling activities can start. The default value is 0.
+         */
+        coolDown?: number;
+        /**
+         * The amount by which to scale in or scale out, based on the specified AdjustmentType. A positive value adds to the instance group's EC2 instance count while a negative number removes instances. If AdjustmentType is set to EXACT_CAPACITY, the number should only be a positive integer. If AdjustmentType is set to PERCENT_CHANGE_IN_CAPACITY, the value should express the percentage as an integer. For example, -20 indicates a decrease in 20% increments of cluster capacity.
+         */
+        scalingAdjustment: number;
+    }
+
+    export interface ClusterSpotProvisioningSpecification {
+        /**
+         * Specifies the strategy to use in launching Spot Instance fleets. Currently, the only option is capacity-optimized (the default), which launches instances from Spot Instance pools with optimal capacity for the number of instances that are launching.
+         */
+        allocationStrategy?: string;
+        /**
+         * The defined duration for Spot Instances (also known as Spot blocks) in minutes. When specified, the Spot Instance does not terminate before the defined duration expires, and defined duration pricing for Spot Instances applies. Valid values are 60, 120, 180, 240, 300, or 360. The duration period starts as soon as a Spot Instance receives its instance ID. At the end of the duration, Amazon EC2 marks the Spot Instance for termination and provides a Spot Instance termination notice, which gives the instance a two-minute warning before it terminates.
+         */
+        blockDurationMinutes?: number;
+        /**
+         * The action to take when TargetSpotCapacity has not been fulfilled when the TimeoutDurationMinutes has expired; that is, when all Spot Instances could not be provisioned within the Spot provisioning timeout. Valid values are TERMINATE_CLUSTER and SWITCH_TO_ON_DEMAND. SWITCH_TO_ON_DEMAND specifies that if no Spot Instances are available, On-Demand Instances should be provisioned to fulfill any remaining Spot capacity.
+         */
+        timeoutAction: enums.emr.ClusterSpotProvisioningSpecificationTimeoutAction;
+        /**
+         * The spot provisioning timeout period in minutes. If Spot Instances are not provisioned within this time period, the TimeOutAction is taken. Minimum value is 5 and maximum value is 1440. The timeout applies only during initial provisioning, when the cluster is first created.
+         */
+        timeoutDurationMinutes: number;
+    }
+
+    export interface ClusterSpotResizingSpecification {
+        /**
+         * Specifies the allocation strategy to use to launch Spot instances during a resize. If you run Amazon EMR releases 6.9.0 or higher, the default is `price-capacity-optimized` . If you run Amazon EMR releases 6.8.0 or lower, the default is `capacity-optimized` .
+         */
+        allocationStrategy?: string;
+        /**
+         * Spot resize timeout in minutes. If Spot Instances are not provisioned within this time, the resize workflow will stop provisioning of Spot instances. Minimum value is 5 minutes and maximum value is 10,080 minutes (7 days). The timeout applies to all resize workflows on the Instance Fleet. The resize could be triggered by Amazon EMR Managed Scaling or by the customer (via Amazon EMR Console, Amazon EMR CLI modify-instance-fleet or Amazon EMR SDK ModifyInstanceFleet API) or by Amazon EMR due to Amazon EC2 Spot Reclamation.
+         */
+        timeoutDurationMinutes?: number;
+    }
+
+    export interface ClusterStepConfig {
+        /**
+         * The action to take when the step fails. Use one of the following values:
+         *
+         *     TERMINATE_CLUSTER - Shuts down the cluster.
+         *     
+         *     CANCEL_AND_WAIT - Cancels any pending steps and returns the cluster to the WAITING state.
+         *     
+         *     CONTINUE - Continues to the next step in the queue.
+         *     
+         *     TERMINATE_JOB_FLOW - Shuts down the cluster. TERMINATE_JOB_FLOW is provided for backward compatibility. We recommend using TERMINATE_CLUSTER instead.
+         *  If a cluster's StepConcurrencyLevel is greater than 1, do not use AddJobFlowSteps to submit a step with this parameter set to CANCEL_AND_WAIT or TERMINATE_CLUSTER. The step is not submitted and the action fails with a message that the ActionOnFailure setting is not valid.
+         *
+         * If you change a cluster's StepConcurrencyLevel to be greater than 1 while a step is running, the ActionOnFailure parameter may not behave as you expect. In this case, for a step that fails with this parameter set to CANCEL_AND_WAIT, pending steps and the running step are not canceled; for a step that fails with this parameter set to TERMINATE_CLUSTER, the cluster does not terminate.
+         */
+        actionOnFailure?: enums.emr.ClusterStepConfigActionOnFailure;
+        /**
+         * The JAR file used for the step.
+         */
+        hadoopJarStep: outputs.emr.ClusterHadoopJarStepConfig;
+        /**
+         * The name of the step.
+         */
+        name: string;
+    }
+
+    export interface ClusterVolumeSpecification {
+        /**
+         * The number of I/O operations per second (IOPS) that the volume supports.
+         */
+        iops?: number;
+        /**
+         * The volume size, in gibibytes (GiB). This can be a number from 1 - 1024. If the volume type is EBS-optimized, the minimum value is 10.
+         */
+        sizeInGb: number;
+        /**
+         * The throughput, in mebibyte per second (MiB/s). This optional parameter can be a number from 125 - 1000 and is valid only for gp3 volumes.
+         */
+        throughput?: number;
+        /**
+         * The volume type. Volume types supported are gp3, gp2, io1, st1, sc1, and standard.
+         */
+        volumeType: string;
+    }
+
     /**
      * Configuration specifies optional configurations for customizing open-source big data applications and environment parameters.
      */
@@ -54238,6 +59615,10 @@ export namespace emrserverless {
          * The IAM IdentityCenter instance arn
          */
         identityCenterInstanceArn?: string;
+        /**
+         * Enables user background sessions for this application so sessions can continue running after users log out of their interactive notebook or their Identity Center sessions expire.
+         */
+        userBackgroundSessionsEnabled?: boolean;
     }
 
     /**
@@ -55483,7 +60864,7 @@ export namespace eventsv2 {
     }
 
     /**
-     * Event source configuration. Exactly one of the two variants must be set.
+     * Event source configuration. Exactly one of the three variants must be set.
      */
     export interface EventSourceConfiguration {
         /**
@@ -55494,6 +60875,47 @@ export namespace eventsv2 {
          * Configuration for forwarding a partner event source's events.
          */
         partnerEventsConfiguration?: outputs.eventsv2.EventSourcePartnerEventsConfiguration;
+        /**
+         * Configuration for receiving events that an external provider sends to a webhook URL.
+         */
+        webhookEventsConfiguration?: outputs.eventsv2.EventSourceWebhookEventsConfiguration;
+    }
+
+    /**
+     * Values Amazon EventBridge generated for the event source that depend on its type. Only the member for the event source's type is set.
+     */
+    export interface EventSourceDetails {
+        /**
+         * Values generated for a webhook event source.
+         */
+        webhookDetails?: outputs.eventsv2.EventSourceWebhookDetails;
+    }
+
+    /**
+     * Log settings for the webhook requests an event source receives.
+     */
+    export interface EventSourceLogConfiguration {
+        /**
+         * Specifies whether the webhook request payload is included in emitted log records.
+         *
+         * Valid values:
+         * - FULL - The payload is included in every emitted record.
+         * - ON_ERROR_ONLY - The payload is included only in error records.
+         *
+         * If you do not specify a value, EventBridge uses ON_ERROR_ONLY.
+         */
+        includePayload?: enums.eventsv2.EventSourceLogConfigurationIncludePayload;
+        /**
+         * The minimum level of the log records EventBridge emits.
+         *
+         * Valid values:
+         * - OFF - No log records are emitted.
+         * - ERROR - Only error records are emitted.
+         * - INFO - Error and informational records are emitted.
+         *
+         * If you do not specify a level, EventBridge uses OFF.
+         */
+        level?: enums.eventsv2.EventSourceLogConfigurationLevel;
     }
 
     /**
@@ -55526,6 +60948,176 @@ export namespace eventsv2 {
          * A filter pattern, as a JSON string, that defines which events from the specified partner event source are forwarded to the event bus. If you do not specify a pattern, all events from the partner event source are forwarded.
          */
         pattern?: string;
+    }
+
+    /**
+     * How the provider authenticates its webhook requests. Exactly one of the three variants must be set.
+     */
+    export interface EventSourceWebhookAuthConfiguration {
+        /**
+         * The provider sends HTTP Basic authentication credentials.
+         */
+        basicHttpAuthConfiguration?: outputs.eventsv2.EventSourceWebhookBasicHttpAuthConfiguration;
+        /**
+         * The provider signs each request with a hash-based message authentication code (HMAC) of the secret.
+         */
+        hmacAuthConfiguration?: outputs.eventsv2.EventSourceWebhookHmacAuthConfiguration;
+        /**
+         * The provider sends the secret as the value of an HTTP header.
+         */
+        staticTokenAuthConfiguration?: outputs.eventsv2.EventSourceWebhookStaticTokenAuthConfiguration;
+    }
+
+    /**
+     * The provider sends HTTP Basic authentication credentials: an Authorization header with the value "Basic " followed by the Base64 encoding of username:password. Specify both Username and Password, or omit both and Amazon EventBridge generates the pair. Specifying only one fails the request. EventBridge stores both only in AWS Secrets Manager and never returns them.
+     */
+    export interface EventSourceWebhookBasicHttpAuthConfiguration {
+        /**
+         * The password. Set on create only: changing this value in a template has no effect. To change the password, call RotateWebhookCredentials. The username and the webhook URL do not change.
+         */
+        password?: string;
+        /**
+         * The username. Cannot contain a colon or whitespace. Changing the username requires replacing the event source, which also requires a new Name and gives the event source a new webhook URL. RotateWebhookCredentials cannot change the username.
+         */
+        username?: string;
+    }
+
+    /**
+     * Deduplication settings for a webhook event source's events.
+     */
+    export interface EventSourceWebhookDeduplicationConfiguration {
+        /**
+         * How EventBridge detects duplicate events.
+         *
+         * Valid values:
+         * - CONTENT_BASED - Detects duplicates by a hash of the event content.
+         */
+        deduplicationType: enums.eventsv2.EventSourceWebhookDeduplicationConfigurationDeduplicationType;
+    }
+
+    /**
+     * Values Amazon EventBridge generated for a webhook event source.
+     */
+    export interface EventSourceWebhookDetails {
+        /**
+         * The ARN of the AWS Secrets Manager secret, in your account, that holds the webhook credential.
+         */
+        secretArn?: string;
+        /**
+         * The HTTPS URL to configure at the event provider. The URL does not change for the life of the event source. Treat the URL as a credential. The URL appears in stack describe output and in drift detection results.
+         */
+        webhookUrl?: string;
+    }
+
+    /**
+     * Receive events from an external provider, such as a SaaS application, that sends them as HTTPS POST requests to a webhook URL. The provider authenticates with an HTTP scheme instead of AWS credentials.
+     */
+    export interface EventSourceWebhookEventsConfiguration {
+        /**
+         * How the provider authenticates its requests. Set exactly one authentication type. You can't change the type after you create the event source.
+         */
+        authConfiguration: outputs.eventsv2.EventSourceWebhookAuthConfiguration;
+        /**
+         * Deduplicates the event source's events on the event bus. If you do not specify a configuration, EventBridge does not deduplicate events.
+         */
+        deduplicationConfiguration?: outputs.eventsv2.EventSourceWebhookDeduplicationConfiguration;
+        /**
+         * The AWS KMS key that encrypts the event source's secret in AWS Secrets Manager. If you do not specify a key, the secret is encrypted with the AWS managed key aws/secretsmanager. A key you specify must be an enabled customer managed key in your account and Region. Changing the key re-encrypts the secret under the new key. The previous key can still decrypt the stored versions until the credential is next rotated.
+         */
+        kmsKeyIdentifier?: string;
+        /**
+         * The log records Amazon EventBridge delivers for the webhook requests this event source receives. If you do not specify a configuration, EventBridge delivers no logs. Logs are delivered to the destinations you configure with Amazon CloudWatch Logs vended log delivery.
+         */
+        logConfiguration?: outputs.eventsv2.EventSourceLogConfiguration;
+        /**
+         * The HTTP request headers to add to each event's metadata, up to 20. Header names are case-insensitive and cannot repeat. Amazon EventBridge adds each header under its lowercase name. If you do not specify headers, EventBridge adds none. You cannot list headers that carry credentials or describe the network path, or the header that carries the static token.
+         */
+        metadataHttpHeaders?: string[];
+        /**
+         * The ARN of the IAM role that Amazon EventBridge assumes to put the webhook's events on the event bus. The role must belong to the calling account.
+         */
+        roleArn: string;
+    }
+
+    /**
+     * The provider signs each request with a hash-based message authentication code (HMAC) of the secret. Amazon EventBridge accepts the request if any signature in SignatureHttpHeader matches.
+     */
+    export interface EventSourceWebhookHmacAuthConfiguration {
+        /**
+         * The hash algorithm the provider uses to compute the signature.
+         *
+         * Valid values:
+         * - SHA256 - SHA-256.
+         * - SHA1 - SHA-1. Not recommended. Use SHA1 only for interoperability with a provider that cannot sign with SHA-256.
+         */
+        algorithm: enums.eventsv2.EventSourceWebhookHmacAuthConfigurationAlgorithm;
+        /**
+         * The separator between parts of the signature header value, for example a comma for a header value of t=1727816400,v1=<signature>, or a space when the header carries several signatures. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
+         */
+        delimiter?: string;
+        /**
+         * How the provider encodes the signature in the header.
+         *
+         * Valid values:
+         * - HEX - Hexadecimal.
+         * - BASE64 - Base64.
+         */
+        encoding: enums.eventsv2.EventSourceWebhookHmacAuthConfigurationEncoding;
+        /**
+         * The name of the header that carries the message ID. Required when SignedMessageComposition is MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY.
+         */
+        messageIdHttpHeader?: string;
+        /**
+         * How the secret is encoded. RAW uses the secret's characters as the signing key. BASE64 decodes the secret first, as required by providers that issue Base64-encoded signing keys, such as those following the Standard Webhooks specification. If you do not specify an encoding, EventBridge uses RAW. Changing the encoding replaces the event source.
+         */
+        secretEncoding?: enums.eventsv2.EventSourceWebhookHmacAuthConfigurationSecretEncoding;
+        /**
+         * The signing key shared with the provider. If you do not specify a key, EventBridge generates one. EventBridge stores the key only in AWS Secrets Manager and never returns it. Set on create only: changing this value in a template has no effect. To change the key, call RotateWebhookCredentials. The webhook URL does not change.
+         */
+        secretValue?: string;
+        /**
+         * The name of the header that carries the signature, for example X-Hub-Signature-256. When TimestampHttpHeader names the same header, Delimiter, SignaturePrefix and TimestampPrefix are all required.
+         */
+        signatureHttpHeader: string;
+        /**
+         * The text that precedes the signature in the header value, for example sha256=. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
+         */
+        signaturePrefix?: string;
+        /**
+         * How the provider assembles the message it signs from the request.
+         *
+         * Valid values:
+         * - BODY - The request body alone.
+         * - TIMESTAMP_DOT_BODY - <timestamp>.<body>. Requires TimestampHttpHeader.
+         * - MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY - <messageId>.<timestamp>.<body>, as in the Standard Webhooks specification. Requires TimestampHttpHeader and MessageIdHttpHeader.
+         */
+        signedMessageComposition: enums.eventsv2.EventSourceWebhookHmacAuthConfigurationSignedMessageComposition;
+        /**
+         * The name of the header that carries the request timestamp. Required when SignedMessageComposition is TIMESTAMP_DOT_BODY or MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY, or when TimestampToleranceInSeconds is set. When it names the same header as SignatureHttpHeader, Delimiter, SignaturePrefix and TimestampPrefix are all required.
+         */
+        timestampHttpHeader?: string;
+        /**
+         * The text that precedes the timestamp in the header value, for example t=. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
+         */
+        timestampPrefix?: string;
+        /**
+         * The maximum difference, in seconds, allowed between the request timestamp and the time EventBridge receives the request. Requests outside this window are rejected. If you do not specify a tolerance, EventBridge uses 300 seconds. Requires TimestampHttpHeader.
+         */
+        timestampToleranceInSeconds?: number;
+    }
+
+    /**
+     * The provider sends the secret as the value of an HTTP header.
+     */
+    export interface EventSourceWebhookStaticTokenAuthConfiguration {
+        /**
+         * The token the provider sends in the header. If you do not specify a token, Amazon EventBridge generates one. EventBridge stores the token only in AWS Secrets Manager and never returns it. Set on create only: changing this value in a template has no effect. To change the token, call RotateWebhookCredentials. The webhook URL does not change.
+         */
+        secretValue?: string;
+        /**
+         * The name of the header that carries the secret, for example X-Webhook-Secret. Must be a valid header name as defined in RFC 7230.
+         */
+        tokenHttpHeader: string;
     }
 
     /**
@@ -55614,6 +61206,10 @@ export namespace eventsv2 {
          * Parameters for invoking an AWS Lambda function target.
          */
         lambdaParameters?: outputs.eventsv2.SubscriberInvokeConfigurationLambdaParametersProperties;
+        /**
+         * Parameters for producing events to an Amazon Managed Streaming for Apache Kafka (Amazon MSK) cluster, used when TargetArn is an Amazon MSK cluster ARN.
+         */
+        mskParameters?: outputs.eventsv2.SubscriberInvokeConfigurationMskParametersProperties;
         /**
          * The ARN of the IAM role the service assumes to invoke the target. The role must belong to the same account as the subscriber.
          */
@@ -55718,6 +61314,40 @@ export namespace eventsv2 {
          * The tenant identifier for multi-tenant Lambda functions. Accepts a literal value or a JSONata expression.
          */
         tenantId?: string;
+    }
+
+    /**
+     * Parameters for producing events to an Amazon Managed Streaming for Apache Kafka (Amazon MSK) cluster, used when TargetArn is an Amazon MSK cluster ARN.
+     */
+    export interface SubscriberInvokeConfigurationMskParametersProperties {
+        /**
+         * Producer acknowledgement mode. ALL waits for all in-sync replicas. LEADER waits for the partition leader only. Defaults to ALL.
+         */
+        acks?: enums.eventsv2.SubscriberInvokeConfigurationMskParametersPropertiesAcks;
+        /**
+         * Producer client.id passed to the Kafka broker. A literal, not a JSONata expression.
+         */
+        clientId?: string;
+        /**
+         * Producer compression codec applied to the record batch. Defaults to NONE.
+         */
+        compression?: enums.eventsv2.SubscriberInvokeConfigurationMskParametersPropertiesCompression;
+        /**
+         * Specifies how the service connects to the Amazon MSK cluster. PUBLIC connects through the cluster's public access. PRIVATE connects through the cluster's multi-VPC private connectivity. You must turn on the chosen connectivity path, with IAM access control, on the cluster.
+         */
+        connectivity: enums.eventsv2.SubscriberInvokeConfigurationMskParametersPropertiesConnectivity;
+        /**
+         * Kafka record headers attached to each produced record.
+         */
+        headers?: outputs.eventsv2.SubscriberMskHeader[];
+        /**
+         * Kafka record key. Accepts a literal or a JSONata expression; the resolved value selects the destination partition.
+         */
+        partitionKey?: string;
+        /**
+         * Name of the Kafka topic events are produced to. Accepts a literal or a JSONata expression.
+         */
+        topicName: string;
     }
 
     /**
@@ -55848,6 +61478,14 @@ export namespace eventsv2 {
          * The attribute value for the String and Number data types (and String.Array for Amazon SNS targets).
          */
         stringValue?: string;
+    }
+
+    /**
+     * A single Kafka record header. Key and Value each accept a literal or a JSONata expression.
+     */
+    export interface SubscriberMskHeader {
+        key: string;
+        value?: string;
     }
 
     /**
@@ -57332,6 +62970,20 @@ export namespace frauddetector {
 
 export namespace fsx {
     /**
+     * The authentication status of the cluster peer relationship in ONTAP.
+     */
+    export interface ClusterPeerAuthenticationStatus {
+        /**
+         * The authentication method in use, for example ok.
+         */
+        inUse?: string;
+        /**
+         * The authentication state, for example ok.
+         */
+        state?: string;
+    }
+
+    /**
      * Specifies the type of updated objects (new, changed, deleted) that will be automatically exported from your file system to the linked S3 bucket.
      */
     export interface DataRepositoryAssociationAutoExportPolicy {
@@ -57515,6 +63167,85 @@ export namespace fsx {
     }
 
     /**
+     * A rule that retains snapshots with a SnapMirror label on the destination.
+     */
+    export interface SnapmirrorPolicyRetentionRule {
+        /**
+         * The number of snapshots with this label to retain on the destination.
+         */
+        count: number;
+        /**
+         * The name of an ONTAP job schedule that creates snapshots with this label on the destination.
+         */
+        creationSchedule?: string;
+        /**
+         * The SnapMirror label of the snapshots this rule retains.
+         */
+        label: string;
+    }
+
+    /**
+     * The destination of the SnapMirror relationship.
+     */
+    export interface SnapmirrorRelationshipDestination {
+        /**
+         * The destination volume, as <svm-name>:<volume-name>.
+         */
+        path?: string;
+        /**
+         * The ID of the destination volume. It must be a data-protection (DP) volume.
+         */
+        volumeId: string;
+    }
+
+    /**
+     * The source of the SnapMirror relationship.
+     */
+    export interface SnapmirrorRelationshipSource {
+        /**
+         * The source volume, as <svm-name>:<volume-name>. For a source on the destination SVM, use that SVM's name. For a source on a peered SVM, use the peer SVM name or its local alias, as seen from the destination SVM.
+         */
+        path: string;
+    }
+
+    /**
+     * How long to retain snapshots created by a schedule.
+     */
+    export interface SnapshotPolicyRetentionPeriod {
+        /**
+         * The unit of the retention period, or INFINITE to retain snapshots indefinitely.
+         */
+        type: enums.fsx.SnapshotPolicyRetentionPeriodType;
+        /**
+         * The length of the retention period, in the unit given by Type.
+         */
+        value?: number;
+    }
+
+    /**
+     * A schedule within a snapshot policy.
+     */
+    export interface SnapshotPolicySchedule {
+        /**
+         * The maximum number of snapshots to retain for this schedule.
+         */
+        count: number;
+        /**
+         * The name of the ONTAP job schedule that triggers snapshot creation, for example hourly, daily, or weekly.
+         */
+        name: string;
+        /**
+         * The prefix applied to the names of snapshots created by this schedule.
+         */
+        prefix?: string;
+        retentionPeriod?: outputs.fsx.SnapshotPolicyRetentionPeriod;
+        /**
+         * The SnapMirror label applied to snapshots created by this schedule. SnapMirror policies use this label to select snapshots to replicate.
+         */
+        snapmirrorLabel?: string;
+    }
+
+    /**
      * Describes the self-managed Microsoft Active Directory to which you want to join the SVM.
      */
     export interface StorageVirtualMachineActiveDirectoryConfiguration {
@@ -57592,6 +63323,20 @@ export namespace fsx {
         options: string[];
     }
 
+    /**
+     * Creates the volume as an ONTAP FlexClone of an existing volume in the same SVM. After the volume is created, changing or removing CloneConfiguration isn't supported: the update fails and the clone is unchanged.
+     */
+    export interface VolumeCloneConfiguration {
+        /**
+         * The ID of the volume to clone. It must be in the same storage virtual machine (SVM) as the new volume.
+         */
+        parentVolumeId: string;
+        /**
+         * The ID of a snapshot of the parent volume to clone from. If you omit it, the clone is created from the parent volume's current state. Required when this volume's OntapVolumeType is DP (the parent volume must then also be DP).
+         */
+        snapshotId?: string;
+    }
+
     export interface VolumeNfsExports {
         /**
          * The configuration object for mounting a Network File System (NFS) file system.
@@ -57604,6 +63349,10 @@ export namespace fsx {
          * Used to specify the configuration options for an FSx for ONTAP volume's storage aggregate or aggregates.
          */
         aggregateConfiguration?: outputs.fsx.VolumeAggregateConfiguration;
+        /**
+         * Creates the volume as an ONTAP FlexClone of an existing volume. The clone takes SizeInMegabytes and StorageEfficiencyEnabled from the parent volume: omit them, or set them to the parent's values.
+         */
+        cloneConfiguration?: outputs.fsx.VolumeCloneConfiguration;
         /**
          * A boolean flag indicating whether tags for the volume should be copied to backups.
          */
@@ -58535,6 +64284,20 @@ export namespace gamelift {
     }
 
     /**
+     * The destination to deliver a game session queue's placement logs to. Omit DestinationArn for a CLOUDWATCH or S3 destination to have GameLift create one; FIREHOSE requires DestinationArn.
+     */
+    export interface GameSessionQueueDeliveryDestination {
+        /**
+         * The Amazon Resource Name (ARN) of the resource that receives the placement logs. The resource type must match LogDestination (a CloudWatch Logs log group, S3 bucket, or Firehose delivery stream). Required for FIREHOSE; optional for CLOUDWATCH and S3.
+         */
+        destinationArn?: string;
+        /**
+         * The type of service that receives the game session queue's placement logs.
+         */
+        logDestination: enums.gamelift.GameSessionQueueDeliveryDestinationLogDestination;
+    }
+
+    /**
      * A fleet or alias designated in a game session queue.
      */
     export interface GameSessionQueueDestination {
@@ -58549,6 +64312,16 @@ export namespace gamelift {
          * A list of locations to allow game session placement in, in the form of AWS Region codes such as `us-west-2` .
          */
         allowedLocations?: string[];
+    }
+
+    /**
+     * A policy that determines where a game session queue's placement logs are delivered.
+     */
+    export interface GameSessionQueueLogConfiguration {
+        /**
+         * The set of destinations that receive the game session queue's placement logs. A queue can deliver logs to between 1 and 3 destinations.
+         */
+        deliveryDestinations: outputs.gamelift.GameSessionQueueDeliveryDestination[];
     }
 
     /**
@@ -58741,6 +64514,21 @@ export namespace globalaccelerator {
 
 export namespace glue {
     /**
+     * Configuration for synchronizing assets from the external data source. Omitting this property on an update leaves the stored configuration unchanged; set Status to DISABLED to stop synchronizing assets.
+     */
+    export interface CatalogAssetsSyncConfiguration {
+        managedCrawlerDetails?: outputs.glue.CatalogManagedCrawlerDetails;
+        /**
+         * How often the crawler synchronizes assets, in minutes. Glue enforces a service-side minimum that may be higher than the minimum accepted here.
+         */
+        refreshIntervalMinutes?: number;
+        /**
+         * Whether asset synchronization is enabled.
+         */
+        status: enums.glue.CatalogAssetsSyncConfigurationStatus;
+    }
+
+    /**
      * Data lake access properties for the catalog.
      */
     export interface CatalogDataLakeAccessProperties {
@@ -58789,6 +64577,20 @@ export namespace glue {
     }
 
     /**
+     * Details about an error.
+     */
+    export interface CatalogErrorDetail {
+        /**
+         * The code associated with this error.
+         */
+        errorCode?: string;
+        /**
+         * A message describing the error.
+         */
+        errorMessage?: string;
+    }
+
+    /**
      * A FederatedCatalog structure that references an entity outside the Glue Data Catalog.
      */
     export interface CatalogFederatedCatalog {
@@ -58797,9 +64599,44 @@ export namespace glue {
          */
         connectionName?: string;
         /**
+         * The type of connection used to access the federated catalog. Synchronization is only supported for certain connection types.
+         */
+        connectionType?: string;
+        /**
          * A unique identifier for the federated catalog.
          */
         identifier?: string;
+        syncConfiguration?: outputs.glue.CatalogSyncConfiguration;
+    }
+
+    /**
+     * Configuration for synchronizing lineage from the external data source. Omitting this property on an update leaves the stored configuration unchanged; set Status to DISABLED to stop synchronizing lineage.
+     */
+    export interface CatalogLineageSyncConfiguration {
+        managedCrawlerDetails?: outputs.glue.CatalogManagedCrawlerDetails;
+        /**
+         * How often the crawler synchronizes lineage, in minutes. Glue enforces a service-side minimum that may be higher than the minimum accepted here.
+         */
+        refreshIntervalMinutes?: number;
+        /**
+         * Whether lineage synchronization is enabled.
+         */
+        status: enums.glue.CatalogLineageSyncConfigurationStatus;
+    }
+
+    /**
+     * The state of the crawler Glue manages on your behalf for a synchronization mode. Returned by the service; Glue rejects it as input.
+     */
+    export interface CatalogManagedCrawlerDetails {
+        /**
+         * The Amazon Resource Name (ARN) of the crawler.
+         */
+        crawlerArn?: string;
+        error?: outputs.glue.CatalogErrorDetail;
+        /**
+         * The provisioning state of the crawler.
+         */
+        status?: enums.glue.CatalogManagedCrawlerDetailsStatus;
     }
 
     /**
@@ -58822,6 +64659,18 @@ export namespace glue {
          */
         customProperties?: {[key: string]: string};
         dataLakeAccessProperties?: outputs.glue.CatalogDataLakeAccessProperties;
+    }
+
+    /**
+     * Configuration for synchronizing a federated catalog with its external data source. Removing this property does not disable synchronization: Glue keeps the stored configuration for anything omitted from an update. To stop synchronizing, set the Status of each mode to DISABLED.
+     */
+    export interface CatalogSyncConfiguration {
+        assetsSyncConfiguration?: outputs.glue.CatalogAssetsSyncConfiguration;
+        lineageSyncConfiguration?: outputs.glue.CatalogLineageSyncConfiguration;
+        /**
+         * The IAM role, in the catalog owner's account, that the crawlers Glue manages on your behalf assume.
+         */
+        roleArn: string;
     }
 
     /**
@@ -61075,6 +66924,10 @@ export namespace glue {
      */
     export interface UserDefinedFunctionResourceUri {
         /**
+         * The time at which Glue recorded the resource as last modified in Amazon S3 for a Lake Formation governed function.
+         */
+        lastModified?: string;
+        /**
          * The type of the resource.
          */
         resourceType?: enums.glue.UserDefinedFunctionResourceUriResourceType;
@@ -62586,6 +68439,42 @@ export namespace iam {
     }
 
     /**
+     * Configuration that maps claims from an OIDC identity provider token into trusted context.
+     */
+    export interface OidcProviderContextProvider {
+        /**
+         * The list of key definitions that map source keys from the identity provider to target context keys.
+         */
+        keyDefinitionList?: outputs.iam.OidcProviderContextProviderKeyDefinition[];
+        /**
+         * The source key from the identity provider token used to derive the subject.
+         */
+        subjectSourceKey: string;
+        /**
+         * The source key from the identity provider token used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+         */
+        subjectTypeSourceKey?: string;
+        /**
+         * The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+         */
+        subjectTypeValue?: string;
+    }
+
+    /**
+     * A mapping from a source key in the identity provider token to a target context key.
+     */
+    export interface OidcProviderContextProviderKeyDefinition {
+        /**
+         * The key in the identity provider token.
+         */
+        sourceKey: string;
+        /**
+         * The target context key the source key maps to.
+         */
+        targetKey?: string;
+    }
+
+    /**
      * Contains information about an attached policy.
      *  An attached policy is a managed policy that has been attached to a user, group, or role.
      *  For more information about managed policies, refer to [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.
@@ -62599,6 +68488,42 @@ export namespace iam {
          * The friendly name (not ARN) identifying the policy.
          */
         policyName: string;
+    }
+
+    /**
+     * The context provider configuration for the SAML provider (Trusted Context Injection).
+     */
+    export interface SamlProviderContextProvider {
+        /**
+         * A list of source-to-target key mappings, up to 10. Order is not significant.
+         */
+        keyDefinitionList?: outputs.iam.SamlProviderContextProviderKeyDefinition[];
+        /**
+         * The source key from the identity provider assertion used to derive the subject.
+         */
+        subjectSourceKey: string;
+        /**
+         * The source key from the identity provider assertion used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+         */
+        subjectTypeSourceKey?: string;
+        /**
+         * The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+         */
+        subjectTypeValue?: string;
+    }
+
+    /**
+     * A source-to-target key mapping for the context provider.
+     */
+    export interface SamlProviderContextProviderKeyDefinition {
+        /**
+         * The source key in the identity provider assertion.
+         */
+        sourceKey: string;
+        /**
+         * The target key to map the source key to.
+         */
+        targetKey?: string;
     }
 
     /**
@@ -63135,6 +69060,14 @@ export namespace imagebuilder {
          * This sets whether Image Builder keeps a snapshot of the vulnerability scans that Amazon Inspector runs against the test instance when you create a new image.
          */
         imageScanningEnabled?: boolean;
+        /**
+         * The type of vulnerability scan that Image Builder runs for AMI output when ImageScanningEnabled is true. Specify a single value. If you omit ImageScanningTypes, Image Builder uses TEST_INSTANCE_CVE. With TEST_INSTANCE_CVE, Amazon Inspector scans the test instance during image tests, and you must activate Amazon Inspector for Amazon EC2 scanning in your account. With ON_DEMAND_AMI_CVE, Amazon Inspector starts an on-demand scan of the output AMI during image tests. You must build from an image recipe, but you do not need to activate Amazon Inspector in your account.
+         */
+        imageScanningTypes?: enums.imagebuilder.ImagePipelineImageScanningConfigurationImageScanningTypesItem[];
+        /**
+         * The condition that the output AMI's scan results must meet for the image to pass. You can set ScanResultCondition only when ImageScanningTypes is ON_DEMAND_AMI_CVE. If you omit it, Image Builder starts the scan but does not wait for it or use its results to pass or fail the image.
+         */
+        scanResultCondition?: outputs.imagebuilder.ImagePipelineScanResultCondition;
     }
 
     /**
@@ -63163,6 +69096,20 @@ export namespace imagebuilder {
          * The name of the log group for pipeline execution logs.
          */
         pipelineLogGroupName?: string;
+    }
+
+    /**
+     * The condition that the output AMI's scan results must meet for the image to pass. When you set it, the test phase waits for the scan to finish, and Image Builder fails the image if a counted finding exceeds MaximumSeverityLabel.
+     */
+    export interface ImagePipelineScanResultCondition {
+        /**
+         * Specifies whether only findings that have a fix available count toward MaximumSeverityLabel. When false, Image Builder counts every finding. The default is true.
+         */
+        fixAvailable?: boolean;
+        /**
+         * The maximum severity allowed for findings on the output AMI. A finding above this severity fails the image, unless FixAvailable excludes it.
+         */
+        maximumSeverityLabel: enums.imagebuilder.ImagePipelineScanResultConditionMaximumSeverityLabel;
     }
 
     /**
@@ -63358,6 +69305,20 @@ export namespace imagebuilder {
     }
 
     /**
+     * The condition that the output AMI's scan results must meet for the image to pass. When you set it, the test phase waits for the scan to finish, and Image Builder fails the image if a counted finding exceeds MaximumSeverityLabel.
+     */
+    export interface ImageScanResultCondition {
+        /**
+         * Specifies whether only findings that have a fix available count toward MaximumSeverityLabel. When false, Image Builder counts every finding. The default is true.
+         */
+        fixAvailable?: boolean;
+        /**
+         * The maximum severity allowed for findings on the output AMI. A finding above this severity fails the image, unless FixAvailable excludes it.
+         */
+        maximumSeverityLabel: enums.imagebuilder.ImageScanResultConditionMaximumSeverityLabel;
+    }
+
+    /**
      * Contains settings for Image Builder image resource and container image scans.
      */
     export interface ImageScanningConfiguration {
@@ -63369,6 +69330,14 @@ export namespace imagebuilder {
          * This sets whether Image Builder keeps a snapshot of the vulnerability scans that Amazon Inspector runs against the test instance when you create a new image.
          */
         imageScanningEnabled?: boolean;
+        /**
+         * The type of vulnerability scan that Image Builder runs for AMI output when ImageScanningEnabled is true. Specify a single value. If you omit ImageScanningTypes, Image Builder uses TEST_INSTANCE_CVE. With TEST_INSTANCE_CVE, Amazon Inspector scans the test instance during image tests, and you must activate Amazon Inspector for Amazon EC2 scanning in your account. With ON_DEMAND_AMI_CVE, Amazon Inspector starts an on-demand scan of the output AMI during image tests. You must build from an image recipe, but you do not need to activate Amazon Inspector in your account.
+         */
+        imageScanningTypes?: enums.imagebuilder.ImageScanningConfigurationImageScanningTypesItem[];
+        /**
+         * The condition that the output AMI's scan results must meet for the image to pass. You can set ScanResultCondition only when ImageScanningTypes is ON_DEMAND_AMI_CVE. If you omit it, Image Builder starts the scan but does not wait for it or use its results to pass or fail the image.
+         */
+        scanResultCondition?: outputs.imagebuilder.ImageScanResultCondition;
     }
 
     /**
@@ -63747,10 +69716,16 @@ export namespace inspectorv2 {
     }
 
     export interface CodeSecurityIntegrationCreateDetails {
+        githubEnterprise?: outputs.inspectorv2.CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail;
         /**
          * Details specific to creating an integration with a self-managed GitLab instance.
          */
-        gitlabSelfManaged: outputs.inspectorv2.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail;
+        gitlabSelfManaged?: outputs.inspectorv2.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail;
+    }
+
+    export interface CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetail {
+        instanceUrl: string;
+        vpcConfiguration?: outputs.inspectorv2.CodeSecurityIntegrationVpcConfiguration;
     }
 
     export interface CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetail {
@@ -63762,6 +69737,11 @@ export namespace inspectorv2 {
          * The URL of the self-managed GitLab instance.
          */
         instanceUrl: string;
+        vpcConfiguration?: outputs.inspectorv2.CodeSecurityIntegrationVpcConfiguration;
+    }
+
+    export interface CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail {
+        manifestCode: string;
     }
 
     export interface CodeSecurityIntegrationUpdateDetails {
@@ -63769,10 +69749,22 @@ export namespace inspectorv2 {
          * Details specific to updating an integration with GitHub.
          */
         github?: outputs.inspectorv2.CodeSecurityIntegrationUpdateGitHubIntegrationDetail;
+        githubEnterpriseServer?: outputs.inspectorv2.CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail;
         /**
          * Details specific to updating an integration with a self-managed GitLab instance.
          */
         gitlabSelfManaged?: outputs.inspectorv2.CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail;
+    }
+
+    export interface CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail {
+        code: string;
+        installationId: string;
+        stateToken?: string;
+    }
+
+    export interface CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail {
+        appInstallation?: outputs.inspectorv2.CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetail;
+        appRegistration?: outputs.inspectorv2.CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetail;
     }
 
     export interface CodeSecurityIntegrationUpdateGitHubIntegrationDetail {
@@ -63784,6 +69776,7 @@ export namespace inspectorv2 {
          * The installation ID of the GitHub App associated with the integration.
          */
         installationId: string;
+        stateToken?: string;
     }
 
     export interface CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail {
@@ -63791,6 +69784,16 @@ export namespace inspectorv2 {
          * The authorization code received from the self-managed GitLab instance to update the integration.
          */
         authCode: string;
+        stateToken?: string;
+    }
+
+    export interface CodeSecurityIntegrationVpcConfiguration {
+        codeConnectionsHostArn?: string;
+        securityGroups?: string[];
+        subnetIds?: string[];
+        tlsCertificate?: string;
+        vpcEndpointId: string;
+        vpcId: string;
     }
 
     export interface CodeSecurityScanConfiguration {
@@ -63860,23 +69863,52 @@ export namespace inspectorv2 {
         vmScanning?: outputs.inspectorv2.ConnectorScopeConfiguration;
     }
 
+    export interface ConnectorGcpProviderConfiguration {
+        /**
+         * Whether to automatically install the VM scanner. Defaults to true.
+         */
+        autoInstallVmScanner?: boolean;
+        /**
+         * The ARN of the AWS Config connector used for GCP resource discovery.
+         */
+        awsConfigConnectorArn: string;
+        /**
+         * List of GCP regions to scan (e.g. us-central1).
+         */
+        gcpRegions: string[];
+        scopeConfiguration: outputs.inspectorv2.ConnectorGcpScopeConfigurationMap;
+    }
+
+    /**
+     * Defines which GCP resource types to scan and at what scope level. GCP supports multiple capabilities per connector.
+     */
+    export interface ConnectorGcpScopeConfigurationMap {
+        containerImageScanning?: outputs.inspectorv2.ConnectorScopeConfiguration;
+        serverlessScanning?: outputs.inspectorv2.ConnectorScopeConfiguration;
+        vmScanning?: outputs.inspectorv2.ConnectorScopeConfiguration;
+    }
+
     export interface ConnectorHealth {
         connectorStatus?: enums.inspectorv2.ConnectorHealthStatus;
         lastCheckedAt?: string;
         message?: string;
     }
 
+    /**
+     * Provider-specific configuration. Exactly one of Azure or Gcp must be set, matching the top-level Provider field.
+     */
     export interface ConnectorProviderConfiguration {
-        azure: outputs.inspectorv2.ConnectorAzureProviderConfiguration;
+        azure?: outputs.inspectorv2.ConnectorAzureProviderConfiguration;
+        gcp?: outputs.inspectorv2.ConnectorGcpProviderConfiguration;
     }
 
     /**
-     * Defines the scope of Azure resources to monitor for a specific resource type.
+     * Defines the scope of cloud resources to monitor for a specific resource type.
      */
     export interface ConnectorScopeConfiguration {
         scopeType: enums.inspectorv2.ConnectorScopeType;
         /**
-         * List of subscription IDs. Empty for TENANT scope.
+         * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
          */
         scopeValues?: string[];
         state?: enums.inspectorv2.ConnectorScopeState;
@@ -64046,7 +70078,10 @@ export namespace inspectorv2 {
         epoch?: outputs.inspectorv2.FilterNumberFilter;
         filePath?: outputs.inspectorv2.FilterStringFilter;
         name?: outputs.inspectorv2.FilterStringFilter;
+        purlQualifier?: outputs.inspectorv2.FilterPurlQualifierFilter;
         release?: outputs.inspectorv2.FilterStringFilter;
+        runtimeReachability?: outputs.inspectorv2.FilterRuntimeReachabilityFilter;
+        runtimeReachabilityReason?: outputs.inspectorv2.FilterRuntimeReachabilityReasonFilter;
         sourceLambdaLayerArn?: outputs.inspectorv2.FilterStringFilter;
         sourceLayerHash?: outputs.inspectorv2.FilterStringFilter;
         version?: outputs.inspectorv2.FilterStringFilter;
@@ -64055,6 +70090,22 @@ export namespace inspectorv2 {
     export interface FilterPortRangeFilter {
         beginInclusive?: number;
         endInclusive?: number;
+    }
+
+    export interface FilterPurlQualifierFilter {
+        comparison: enums.inspectorv2.FilterMapComparison;
+        key: enums.inspectorv2.FilterPurlQualifierKey;
+        value?: string;
+    }
+
+    export interface FilterRuntimeReachabilityFilter {
+        comparison: enums.inspectorv2.FilterRuntimeReachabilityComparison;
+        value: enums.inspectorv2.FilterRuntimeReachability;
+    }
+
+    export interface FilterRuntimeReachabilityReasonFilter {
+        comparison: enums.inspectorv2.FilterRuntimeReachabilityComparison;
+        value: enums.inspectorv2.FilterRuntimeReachabilityReason;
     }
 
     export interface FilterStringFilter {
@@ -71378,6 +77429,62 @@ export namespace kinesis {
     }
 
     /**
+     * Mutable attributes that control queue consumption behavior.
+     */
+    export interface QueueAttributes {
+        /**
+         * The dead-letter configuration applied to records that exceed the maximum receive count.
+         */
+        deadLetterConfiguration?: outputs.kinesis.QueueDeadLetterConfiguration;
+        /**
+         * The duration, in seconds, that a received record is hidden from subsequent receive calls after being handed out to a consumer. Defaults to 30 seconds.
+         */
+        visibilityTimeoutSeconds?: number;
+    }
+
+    /**
+     * Configuration controlling where records are sent after exceeding the maximum receive count.
+     */
+    export interface QueueDeadLetterConfiguration {
+        /**
+         * The maximum number of times a record can be received before it is moved to the dead-letter target. Required when TargetType is BUILT_IN.
+         */
+        maxReceiveCount?: number;
+        /**
+         * The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+         */
+        targetType: enums.kinesis.QueueDeadLetterConfigurationTargetType;
+    }
+
+    /**
+     * The starting position in the source stream from which the queue reads records.
+     */
+    export interface QueueStartingPosition {
+        /**
+         * The timestamp to start reading from. Required when Type is AT_TIMESTAMP; the timestamp must not be in the future.
+         */
+        timestamp?: string;
+        /**
+         * The starting position type.
+         */
+        type: enums.kinesis.QueueStartingPositionType;
+    }
+
+    /**
+     * The configuration of the Kinesis stream that the queue reads from.
+     */
+    export interface QueueStreamConfiguration {
+        /**
+         * The position in the stream from which the queue starts reading records.
+         */
+        startingPosition?: outputs.kinesis.QueueStartingPosition;
+        /**
+         * The Amazon resource name (ARN) of the Kinesis data stream that the queue reads from.
+         */
+        streamArn: string;
+    }
+
+    /**
      * When specified, enables or updates server-side encryption using an AWS KMS key for a specified stream. Removing this property from your stack template and updating your stack disables encryption.
      */
     export interface StreamEncryption {
@@ -71824,6 +77931,82 @@ export namespace kinesisanalyticsv2 {
          * The verbosity of the CloudWatch Logs for an application. You can set it to `INFO`, `WARN`, `ERROR`, or `DEBUG`.
          */
         logLevel?: enums.kinesisanalyticsv2.ApplicationZeppelinMonitoringConfigurationLogLevel;
+    }
+
+    /**
+     * A KMS encryption configuration for snapshot data: the key type, and the key when it is a customer managed key.
+     */
+    export interface SnapshotEncryptionConfigurationDescription {
+        /**
+         * The ARN of the customer managed KMS key. Required when KeyType is CUSTOMER_MANAGED_KEY; must be omitted for AWS_OWNED_KEY.
+         */
+        keyId?: string;
+        /**
+         * The type of KMS key: AWS_OWNED_KEY or CUSTOMER_MANAGED_KEY.
+         */
+        keyType: enums.kinesisanalyticsv2.SnapshotEncryptionConfigurationDescriptionKeyType;
+    }
+
+    /**
+     * The Amazon S3 location to import a snapshot from, and the role the service assumes to read it.
+     */
+    export interface SnapshotImportSourceConfiguration {
+        /**
+         * The ARN of the IAM role that the service assumes to read the snapshot files from Amazon S3 (and to decrypt them, if they are encrypted with a customer managed key).
+         */
+        importRoleArn: string;
+        /**
+         * The encryption of the snapshot files in Amazon S3.
+         */
+        sourceEncryptionConfiguration?: outputs.kinesisanalyticsv2.SnapshotEncryptionConfigurationDescription;
+        /**
+         * The Amazon S3 bucket and key prefix that hold the snapshot files, for example the prefix an ExportSnapshot operation wrote them to.
+         */
+        sourceS3PrefixLocation: outputs.kinesisanalyticsv2.SnapshotS3PrefixLocation;
+        /**
+         * The type of storage the snapshot is imported from.
+         */
+        sourceType: enums.kinesisanalyticsv2.SnapshotImportSourceConfigurationSourceType;
+    }
+
+    /**
+     * An Amazon S3 prefix location.
+     */
+    export interface SnapshotS3PrefixLocation {
+        /**
+         * The ARN of the S3 bucket.
+         */
+        bucketArn: string;
+        /**
+         * The S3 key prefix.
+         */
+        keyPrefix: string;
+    }
+
+    /**
+     * Details about the application the snapshot was taken from.
+     */
+    export interface SnapshotSourceApplicationDescription {
+        /**
+         * The time at which the source application was created.
+         */
+        applicationCreationTimestamp: string;
+        /**
+         * The name of the source application.
+         */
+        applicationName: string;
+        /**
+         * The version of the source application captured in the snapshot.
+         */
+        applicationVersionId: number;
+    }
+
+    /**
+     * Details about the source (application and/or S3 location) the snapshot was taken from. Populated by DescribeSnapshot.
+     */
+    export interface SnapshotSourceDescription {
+        s3PrefixLocation?: outputs.kinesisanalyticsv2.SnapshotS3PrefixLocation;
+        sourceApplicationDescription?: outputs.kinesisanalyticsv2.SnapshotSourceApplicationDescription;
     }
 
 }
@@ -73111,6 +79294,24 @@ export namespace lakeformation {
         filterExpression?: string;
     }
 
+    export interface DataLakeSettingsDataLakePrincipal {
+        /**
+         * An identifier for the Lake Formation principal.
+         */
+        dataLakePrincipalIdentifier: string;
+    }
+
+    export interface DataLakeSettingsPrincipalPermissions {
+        /**
+         * The permissions that are granted to the principal.
+         */
+        permissions: string[];
+        /**
+         * The principal who is granted permissions.
+         */
+        principal: outputs.lakeformation.DataLakeSettingsDataLakePrincipal;
+    }
+
     /**
      * A structure for the catalog object.
      *   This is an object with no properties that effectively behaves as a true or false. A valid input for this property type in both yaml or json is null or ``{}``.
@@ -73484,7 +79685,7 @@ export namespace lambda {
      */
     export interface BuildConfigPropertiesRuntimeConfigProperties {
         /**
-         * The runtime identifier.
+         * The runtime identifier. Either a short runtime name (for example, nodejs24.x) or a Lambda runtime ARN.
          */
         runtime: string;
     }
@@ -73494,7 +79695,7 @@ export namespace lambda {
      */
     export interface CapacityProviderInstanceRequirements {
         /**
-         * A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+         * A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
          */
         allowedInstanceTypes?: string[];
         /**
@@ -73502,7 +79703,7 @@ export namespace lambda {
          */
         architectures?: enums.lambda.CapacityProviderArchitecture[];
         /**
-         * A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+         * A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
          */
         excludedInstanceTypes?: string[];
     }
@@ -73582,7 +79783,7 @@ export namespace lambda {
      */
     export interface CapacityProviderTargetTrackingScalingPolicy {
         /**
-         * The predefined metric type to track for scaling decisions.
+         * The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances.
          */
         predefinedMetricType: enums.lambda.CapacityProviderPredefinedMetricType;
         /**
@@ -73819,6 +80020,10 @@ export namespace lambda {
     export interface EventSourceMappingSchemaRegistryAccessConfig {
         /**
          * The type of authentication Lambda uses to access your schema registry.
+         *   +  ``BASIC_AUTH`` – The Secrets Manager ARN of your secret key used for basic authentication with your Confluent schema registry.
+         *   +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication with your Confluent schema registry.
+         *   +  ``SERVER_ROOT_CA_CERTIFICATE`` – The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption with your Confluent schema registry.
+         *   +  ``OAUTHBEARER_AUTH`` – The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses to acquire an access token for your Confluent schema registry. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
          */
         type?: enums.lambda.EventSourceMappingSchemaRegistryAccessConfigType;
         /**
@@ -73881,6 +80086,15 @@ export namespace lambda {
          * The identifier for the Kafka consumer group to join. The consumer group ID must be unique among all your Kafka event sources. After creating a Kafka event source mapping with the consumer group ID specified, you cannot update this value. For more information, see [Customizable consumer group ID](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-process.html#services-smaa-topic-add).
          */
         consumerGroupId?: string;
+        /**
+         * The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+         *   +  ``Stream`` (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+         *   +  ``Queue`` – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+         *
+         *  If you omit this parameter, Lambda uses ``Stream``.
+         *  You cannot change ``ConsumptionMode`` after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+         *  When ``ConsumptionMode`` is ``Queue``, the ``StartingPosition``, ``StartingPositionTimestamp``, and ``MaximumBatchingWindowInSeconds`` parameters are not supported.
+         */
         consumptionMode?: enums.lambda.EventSourceMappingConsumptionMode;
         /**
          * Specific configuration settings for a Kafka schema registry.
@@ -73903,12 +80117,26 @@ export namespace lambda {
          *   +  ``VIRTUAL_HOST`` –- (RabbitMQ) The name of the virtual host in your RabbitMQ broker. Lambda uses this RabbitMQ host as the event source. This property cannot be specified in an UpdateEventSourceMapping API call.
          *   +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – (Amazon MSK, self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication of your MSK/Apache Kafka brokers.
          *   +  ``SERVER_ROOT_CA_CERTIFICATE`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption of your Apache Kafka brokers.
+         *   +  ``OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses for SASL/OAUTHBEARER authentication with your Apache Kafka brokers. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
+         *   +  ``OAUTHBEARER_SCOPE`` – (Self-managed Apache Kafka) The OAuth 2.0 scope that Lambda requests when it acquires an access token. The ``URI`` field holds the scope value, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+         *   +  ``OAUTHBEARER_AUDIENCE`` – (Self-managed Apache Kafka) The OAuth 2.0 audience that Lambda requests when it acquires an access token. The ``URI`` field holds the audience value, not a secret ARN. This type requires either ``OAUTHBEARER_AUTH`` or ``IAM_OAUTHBEARER_AUTH``.
+         *   +  ``OAUTHBEARER_LOGICAL_CLUSTER`` – (Self-managed Apache Kafka) The logical cluster identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+         *   +  ``OAUTHBEARER_IDENTITY_POOL`` – (Self-managed Apache Kafka) The identity pool identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+         *   +  ``IAM_AUTH`` – (Self-managed Apache Kafka) Authenticate with IAMlong (IAM). Your function's execution role signs each connection, so there is no secret to provide. Omit the ``URI`` field for this type.
+         *   +  ``IAM_OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) Authenticate with an AWS web identity token over SASL/OAUTHBEARER. Lambda requests the token for your function's execution role, so there is no secret to provide. Omit the ``URI`` field for this type. This type requires ``OAUTHBEARER_AUDIENCE`` and does not support the other ``OAUTHBEARER`` types.
          */
         type?: enums.lambda.EventSourceMappingSourceAccessConfigurationType;
         /**
          * The value for your chosen configuration in ``Type``. For example: ``"URI": "arn:aws:secretsmanager:us-east-1:01234567890:secret:MyBrokerSecretName"``.
          */
         uri?: string;
+    }
+
+    export interface FunctionAcceleratorConfig {
+        /**
+         * The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.
+         */
+        acceleratorMemorySize: number;
     }
 
     /**
@@ -74084,6 +80312,17 @@ export namespace lambda {
          * Set this property to filter the system logs for your function that Lambda sends to CloudWatch. Lambda only sends system logs at the selected level of detail and lower, where ``DEBUG`` is the highest level and ``WARN`` is the lowest.
          */
         systemLogLevel?: enums.lambda.FunctionLoggingConfigSystemLogLevel;
+    }
+
+    export interface FunctionRuntimeConfig {
+        /**
+         * The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
+         */
+        runtimeAlias: string;
+        /**
+         * The Amazon Resource Name (ARN) of the runtime that the function uses.
+         */
+        runtimeArn: string;
     }
 
     /**
@@ -74277,6 +80516,16 @@ export namespace lambda {
     }
 
     /**
+     * Specifies whether Lambda assigns an Elastic IP address to each of the network connector's elastic network interfaces (ENIs). If you don't specify an Elastic IP configuration, no Elastic IP address is assigned. When you update this configuration, the change applies to the ENIs of the new connector version.
+     */
+    export interface NetworkConnectorElasticIpConfiguration {
+        /**
+         * The Elastic IP address type for the connector's ENIs. With None, Lambda doesn't assign an Elastic IP address. With ServiceManaged, Lambda allocates a service-managed Elastic IP address in your account for each ENI, associates it with that ENI, and releases it when it deletes the ENI. The connector's operator role must allow the ec2:AllocateAddress and ec2:AssociateAddress actions on Elastic IP addresses and on the connector's ENIs.
+         */
+        type: enums.lambda.NetworkConnectorElasticIpConfigurationType;
+    }
+
+    /**
      * The VPC egress configuration for the network connector. Specifies the subnets, security groups, and network protocol for routing outbound traffic through your VPC.
      */
     export interface NetworkConnectorVpcEgressConfiguration {
@@ -74284,6 +80533,7 @@ export namespace lambda {
          * The types of Lambda compute resources that can use this connector. Supported values are MicroVm and WebFunction.
          */
         associatedComputeResourceTypes: enums.lambda.NetworkConnectorVpcEgressConfigurationAssociatedComputeResourceTypesItem[];
+        elasticIpConfiguration?: outputs.lambda.NetworkConnectorElasticIpConfiguration;
         /**
          * The network protocol for the connector. Specify IPv4 for IPv4-only networking, or DualStack for both IPv4 and IPv6.
          */
@@ -74296,6 +80546,86 @@ export namespace lambda {
          * The IDs of the VPC subnets where Lambda provisions elastic network interfaces (ENIs). Specify 1 to 16 subnets. All subnets must be in the same VPC.
          */
         subnetIds: string[];
+    }
+
+    /**
+     * Compatibility matrix for the runtime version the alias points to.
+     */
+    export interface RuntimeAliasCompatibility {
+        architectures?: enums.lambda.RuntimeAliasCompatibilityArchitecturesItem[];
+        integrationModels?: enums.lambda.RuntimeAliasCompatibilityIntegrationModelsItem[];
+        managedInstances?: enums.lambda.RuntimeAliasCompatibilityManagedInstances;
+    }
+
+    /**
+     * The publisher's lifecycle declaration for the alias. Omitting it removes any stored declaration.
+     */
+    export interface RuntimeAliasReleaseLifecycle {
+        /**
+         * The date on which the alias becomes deprecated. A UTC calendar date in yyyy-mm-dd format.
+         */
+        deprecationDate?: string;
+        /**
+         * The date on which creating new functions on this alias is blocked. A UTC calendar date in yyyy-mm-dd format.
+         */
+        functionCreateBlockDate?: string;
+        /**
+         * The date on which updating existing functions on this alias is blocked. A UTC calendar date in yyyy-mm-dd format.
+         */
+        functionUpdateBlockDate?: string;
+        /**
+         * The release state of the alias. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+         */
+        releaseState?: enums.lambda.RuntimeAliasReleaseLifecycleReleaseState;
+    }
+
+    /**
+     * The publisher's lifecycle declaration for the runtime. Omitting it removes any stored declaration.
+     */
+    export interface RuntimeReleaseLifecycle {
+        /**
+         * The date on which the runtime becomes deprecated. A UTC calendar date in yyyy-mm-dd format.
+         */
+        deprecationDate?: string;
+        /**
+         * The date on which creating new functions on this runtime is blocked. A UTC calendar date in yyyy-mm-dd format.
+         */
+        functionCreateBlockDate?: string;
+        /**
+         * The date on which updating existing functions on this runtime is blocked. A UTC calendar date in yyyy-mm-dd format.
+         */
+        functionUpdateBlockDate?: string;
+        /**
+         * The release state of the runtime. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+         */
+        releaseState?: enums.lambda.RuntimeReleaseLifecycleReleaseState;
+    }
+
+    /**
+     * Compatibility matrix for the runtime version: supported integration models, architectures, and feature policies.
+     */
+    export interface RuntimeVersionCompatibility {
+        /**
+         * Supported CPU architectures for the runtime version.
+         */
+        architectures?: enums.lambda.RuntimeVersionCompatibilityArchitecturesItem[];
+        /**
+         * Supported integration models for the runtime version.
+         */
+        integrationModels?: enums.lambda.RuntimeVersionCompatibilityIntegrationModelsItem[];
+        /**
+         * Whether the runtime version supports managed instances.
+         */
+        managedInstances?: enums.lambda.RuntimeVersionCompatibilityManagedInstances;
+    }
+
+    /**
+     * A resolved OCI image platform descriptor.
+     */
+    export interface RuntimeVersionPlatform {
+        architecture: string;
+        digest: string;
+        os: string;
     }
 
     /**
@@ -76192,6 +82522,56 @@ export namespace licensemanager {
         end: string;
     }
 
+    /**
+     * Details of the license configurations and asset groups that this generator reports on.
+     */
+    export interface ReportGeneratorReportContext {
+        /**
+         * Amazon Resource Names (ARNs) of the license asset groups to include in the report.
+         */
+        licenseAssetGroupArns?: string[];
+        /**
+         * Amazon Resource Names (ARNs) of the license configurations that this generator reports on.
+         */
+        licenseConfigurationArns?: string[];
+        /**
+         * End date for the report data collection period.
+         */
+        reportEndDate?: string;
+        /**
+         * Start date for the report data collection period.
+         */
+        reportStartDate?: string;
+    }
+
+    /**
+     * Details about how frequently reports are generated.
+     */
+    export interface ReportGeneratorReportFrequency {
+        /**
+         * Time period between each report. The period can be daily, weekly, or monthly.
+         */
+        period?: enums.licensemanager.ReportGeneratorReportFrequencyPeriod;
+        /**
+         * Number of times within the frequency period that a report is generated. The only supported value is 1.
+         */
+        value?: number;
+    }
+
+    /**
+     * Details of the S3 bucket that report generator reports are published to.
+     */
+    export interface ReportGeneratorS3Location {
+        /**
+         * Name of the S3 bucket reports are published to.
+         */
+        bucket?: string;
+        /**
+         * Prefix of the S3 bucket reports are published to.
+         */
+        keyPrefix?: string;
+    }
+
 }
 
 export namespace licensemanagerlinuxsubscriptions {
@@ -77992,6 +84372,12 @@ export namespace mediaconnect {
     }
 
     /**
+     * The automatic RTMP naming configuration, where MediaConnect generates the application and stream names. This type does not require any additional settings.
+     */
+    export interface FlowAutomaticRtmpPushNamingConfiguration {
+    }
+
+    /**
      * Configures settings for the BlackFrames metric.
      */
     export interface FlowBlackFrames {
@@ -78227,6 +84613,20 @@ export namespace mediaconnect {
          * UTC time when the maintenance will happen. Use 24-hour HH:MM format. Minutes must be 00. Example: 13:00. The default value is 02:00.
          */
         maintenanceStartHour: string;
+    }
+
+    /**
+     * The manual RTMP naming configuration, where you specify the application and stream names.
+     */
+    export interface FlowManualRtmpPushNamingConfiguration {
+        /**
+         * The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://ingestAddress/applicationName/streamName.
+         */
+        applicationName: string;
+        /**
+         * The name of the RTMP stream. The stream name forms the final segment of the RTMP URL path.
+         */
+        streamName: string;
     }
 
     /**
@@ -78507,6 +84907,27 @@ export namespace mediaconnect {
     }
 
     /**
+     * The TLS encryption configuration for destinations that present a certificate from a publicly trusted certificate authority. This type does not require any additional settings.
+     */
+    export interface FlowOutputPublicTlsEncryptionConfiguration {
+    }
+
+    /**
+     * The settings for an output that pushes a stream to a destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS encryption is specified. These settings include the application and stream names, and optional TLS encryption configuration.
+     */
+    export interface FlowOutputRtmpPushSettings {
+        /**
+         * The name of the RTMP application on the destination server. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://destinationAddress/applicationName/streamName.
+         */
+        applicationName: string;
+        /**
+         * The name of the RTMP stream that the output publishes to the destination application. The stream name forms the final segment of the RTMP URL path.
+         */
+        streamName: string;
+        tlsEncryption?: outputs.mediaconnect.FlowOutputTlsEncryption;
+    }
+
+    /**
      * The configuration settings for transit encryption of a flow output using AWS Secrets Manager, including the secret ARN and role ARN.
      */
     export interface FlowOutputSecretsManagerEncryptionKeyConfiguration {
@@ -78521,6 +84942,21 @@ export namespace mediaconnect {
     }
 
     /**
+     * The Transport Layer Security (TLS) encryption settings used to establish a secure connection to a destination.
+     */
+    export interface FlowOutputTlsEncryption {
+        encryptionConfiguration: outputs.mediaconnect.FlowOutputTlsEncryptionConfigurationProperties;
+        encryptionType?: enums.mediaconnect.FlowOutputTlsEncryptionType;
+    }
+
+    /**
+     * The configuration settings for TLS encryption.
+     */
+    export interface FlowOutputTlsEncryptionConfigurationProperties {
+        public: outputs.mediaconnect.FlowOutputPublicTlsEncryptionConfiguration;
+    }
+
+    /**
      * The settings for attaching a VPC interface to an output.
      */
     export interface FlowOutputVpcInterfaceAttachment {
@@ -78528,6 +84964,41 @@ export namespace mediaconnect {
          * The name of the VPC interface to use for this output.
          */
         vpcInterfaceName?: string;
+    }
+
+    /**
+     * The read-only details for the RTMP (Real-Time Messaging Protocol) source.
+     */
+    export interface FlowRtmpPushDetails {
+        /**
+         * The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://ingestAddress/applicationName/streamName.
+         */
+        applicationName: string;
+        /**
+         * The name of the RTMP stream. The stream name forms the final segment of the RTMP URL path.
+         */
+        streamName: string;
+    }
+
+    /**
+     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
+     */
+    export interface FlowRtmpPushNamingConfiguration0Properties {
+        manual: outputs.mediaconnect.FlowManualRtmpPushNamingConfiguration;
+    }
+
+    /**
+     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
+     */
+    export interface FlowRtmpPushNamingConfiguration1Properties {
+        automatic: outputs.mediaconnect.FlowAutomaticRtmpPushNamingConfiguration;
+    }
+
+    /**
+     * The settings for the RTMP (Real-Time Messaging Protocol) source.
+     */
+    export interface FlowRtmpPushSettings {
+        namingConfiguration: outputs.mediaconnect.FlowRtmpPushNamingConfiguration0Properties | outputs.mediaconnect.FlowRtmpPushNamingConfiguration1Properties;
     }
 
     /**
@@ -78626,6 +85097,8 @@ export namespace mediaconnect {
          * The decryption configuration for the flow source when router integration is enabled.
          */
         routerIntegrationTransitDecryption?: outputs.mediaconnect.FlowTransitEncryption;
+        rtmpPushDetails?: outputs.mediaconnect.FlowRtmpPushDetails;
+        rtmpPushSettings?: outputs.mediaconnect.FlowRtmpPushSettings;
         /**
          * The port that the flow uses to send outbound requests to initiate connection with the sender for fujitsu-qos protocol.
          */
@@ -78666,6 +85139,12 @@ export namespace mediaconnect {
          * The range of IP addresses that should be allowed to contribute content to your source. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.
          */
         whitelistCidr?: string;
+    }
+
+    /**
+     * The automatic RTMP naming configuration, where MediaConnect generates the application and stream names. This type does not require any additional settings.
+     */
+    export interface FlowSourceAutomaticRtmpPushNamingConfiguration {
     }
 
     /**
@@ -78725,6 +85204,20 @@ export namespace mediaconnect {
     }
 
     /**
+     * The manual RTMP naming configuration, where you specify the application and stream names.
+     */
+    export interface FlowSourceManualRtmpPushNamingConfiguration {
+        /**
+         * The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://ingestAddress/applicationName/streamName.
+         */
+        applicationName: string;
+        /**
+         * The name of the RTMP stream. The stream name forms the final segment of the RTMP URL path.
+         */
+        streamName: string;
+    }
+
+    /**
      * The settings for source monitoring.
      */
     export interface FlowSourceMonitoringConfig {
@@ -78744,6 +85237,41 @@ export namespace mediaconnect {
          * Contains the settings for video stream metrics monitoring.
          */
         videoMonitoringSettings?: outputs.mediaconnect.FlowVideoMonitoringSetting[];
+    }
+
+    /**
+     * The read-only details for the RTMP (Real-Time Messaging Protocol) source.
+     */
+    export interface FlowSourceRtmpPushDetails {
+        /**
+         * The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://ingestAddress/applicationName/streamName.
+         */
+        applicationName: string;
+        /**
+         * The name of the RTMP stream. The stream name forms the final segment of the RTMP URL path.
+         */
+        streamName: string;
+    }
+
+    /**
+     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
+     */
+    export interface FlowSourceRtmpPushNamingConfiguration0Properties {
+        manual: outputs.mediaconnect.FlowSourceManualRtmpPushNamingConfiguration;
+    }
+
+    /**
+     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
+     */
+    export interface FlowSourceRtmpPushNamingConfiguration1Properties {
+        automatic: outputs.mediaconnect.FlowSourceAutomaticRtmpPushNamingConfiguration;
+    }
+
+    /**
+     * The settings for the RTMP (Real-Time Messaging Protocol) source.
+     */
+    export interface FlowSourceRtmpPushSettings {
+        namingConfiguration: outputs.mediaconnect.FlowSourceRtmpPushNamingConfiguration0Properties | outputs.mediaconnect.FlowSourceRtmpPushNamingConfiguration1Properties;
     }
 
     /**
@@ -78868,6 +85396,12 @@ export namespace mediaconnect {
     }
 
     /**
+     * The automatic RTMP naming configuration, where MediaConnect generates the application and stream names. This type does not require any additional settings.
+     */
+    export interface RouterInputAutomaticRtmpPushNamingConfiguration {
+    }
+
+    /**
      * Detects black frames in the router input's source content and reports them through a CloudWatch metric, an EventBridge event, and a router input message.
      */
     export interface RouterInputBlackFramesConfiguration {
@@ -78945,6 +85479,12 @@ export namespace mediaconnect {
     }
 
     /**
+     * Configuration details for a router input stream that is represented by a destination endpoint.
+     */
+    export interface RouterInputDestinationEndpointRouterInputStreamDetails {
+    }
+
+    /**
      * The encryption settings for an endpoint connection. This is a union type, so exactly one of its members is set: secretsManager when you store the encryption key or passphrase in Secrets Manager, or automatic when you let MediaConnect determine the encryption key when the endpoint connects.
      */
     export interface RouterInputEndpointEncryptionConfiguration0Properties {
@@ -78983,8 +85523,19 @@ export namespace mediaconnect {
         /**
          * A list of exactly two protocol configurations for the failover input sources. Both must use the same protocol type.
          */
-        protocolConfigurations: (outputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration0Properties | outputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration1Properties | outputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration2Properties | outputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration3Properties)[];
+        protocolConfigurations: (outputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration0Properties | outputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration1Properties | outputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration2Properties | outputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration3Properties | outputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration4Properties)[];
         sourcePriorityMode: enums.mediaconnect.RouterInputFailoverInputSourcePriorityMode;
+    }
+
+    /**
+     * Configuration details for an indexed stream in a failover router input setup.
+     */
+    export interface RouterInputFailoverRouterInputIndexedStreamDetails {
+        rtmpPush?: outputs.mediaconnect.RouterInputRtmpPushStreamDetails;
+        /**
+         * The index number (0 or 1) assigned to this source in the failover configuration.
+         */
+        sourceIndex: number;
     }
 
     /**
@@ -79005,14 +85556,29 @@ export namespace mediaconnect {
      * Protocol configuration settings for failover router inputs.
      */
     export interface RouterInputFailoverRouterInputProtocolConfiguration2Properties {
-        srtCaller: outputs.mediaconnect.RouterInputSrtCallerRouterInputConfiguration;
+        rtmpPush: outputs.mediaconnect.RouterInputRtmpPushRouterInputConfiguration;
     }
 
     /**
      * Protocol configuration settings for failover router inputs.
      */
     export interface RouterInputFailoverRouterInputProtocolConfiguration3Properties {
+        srtCaller: outputs.mediaconnect.RouterInputSrtCallerRouterInputConfiguration;
+    }
+
+    /**
+     * Protocol configuration settings for failover router inputs.
+     */
+    export interface RouterInputFailoverRouterInputProtocolConfiguration4Properties {
         rtp: outputs.mediaconnect.RouterInputRtpRouterInputConfiguration;
+    }
+
+    /**
+     * Configuration details for a failover router input that can automatically switch between two sources.
+     */
+    export interface RouterInputFailoverRouterInputStreamDetails {
+        sourceIndexOneStreamDetails: outputs.mediaconnect.RouterInputFailoverRouterInputIndexedStreamDetails;
+        sourceIndexZeroStreamDetails: outputs.mediaconnect.RouterInputFailoverRouterInputIndexedStreamDetails;
     }
 
     /**
@@ -79063,6 +85629,20 @@ export namespace mediaconnect {
     }
 
     /**
+     * The manual RTMP naming configuration, where you specify the application and stream names.
+     */
+    export interface RouterInputManualRtmpPushNamingConfiguration {
+        /**
+         * The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://ingestAddress/applicationName/streamName.
+         */
+        applicationName: string;
+        /**
+         * The name of the RTMP stream. The stream name forms the final segment of the RTMP URL path.
+         */
+        streamName: string;
+    }
+
+    /**
      * Configuration settings for connecting a router input to a flow output. To connect the router input to the flow output, provide both flowArn and flowOutputArn. To disconnect it, call the update operation and omit both fields while keeping this configuration object. You can't change sourceTransitDecryption while the router input is connected to a flow output. To change it, first disconnect the router input, then update the decryption.
      */
     export interface RouterInputMediaConnectFlowRouterInputConfiguration {
@@ -79075,6 +85655,12 @@ export namespace mediaconnect {
          */
         flowOutputArn?: string;
         sourceTransitDecryption: outputs.mediaconnect.RouterInputFlowTransitEncryption;
+    }
+
+    /**
+     * Configuration details for a MediaConnect flow when used as a router input source.
+     */
+    export interface RouterInputMediaConnectFlowRouterInputStreamDetails {
     }
 
     /**
@@ -79091,6 +85677,12 @@ export namespace mediaconnect {
         mediaLiveChannelOutputName?: string;
         mediaLivePipelineId?: enums.mediaconnect.RouterInputMediaLiveChannelPipelineId;
         sourceTransitDecryption: outputs.mediaconnect.RouterInputMediaLiveTransitEncryption;
+    }
+
+    /**
+     * Configuration details for a MediaLive channel when used as a router input source.
+     */
+    export interface RouterInputMediaLiveChannelRouterInputStreamDetails {
     }
 
     /**
@@ -79130,7 +85722,17 @@ export namespace mediaconnect {
         /**
          * A list of exactly two protocol configurations for the merge input sources. Both must use the same protocol type.
          */
-        protocolConfigurations: (outputs.mediaconnect.RouterInputMergeRouterInputProtocolConfiguration0Properties | outputs.mediaconnect.RouterInputMergeRouterInputProtocolConfiguration1Properties)[];
+        protocolConfigurations: (outputs.mediaconnect.RouterInputMergeRouterInputProtocolConfiguration0Properties | outputs.mediaconnect.RouterInputMergeRouterInputProtocolConfiguration1Properties | outputs.mediaconnect.RouterInputMergeRouterInputProtocolConfiguration2Properties | outputs.mediaconnect.RouterInputMergeRouterInputProtocolConfiguration3Properties)[];
+    }
+
+    /**
+     * Configuration details for an indexed stream in a merge router input setup.
+     */
+    export interface RouterInputMergeRouterInputIndexedStreamDetails {
+        /**
+         * The index number (0 or 1) assigned to this source in the merge configuration.
+         */
+        sourceIndex: number;
     }
 
     /**
@@ -79145,6 +85747,28 @@ export namespace mediaconnect {
      */
     export interface RouterInputMergeRouterInputProtocolConfiguration1Properties {
         rist: outputs.mediaconnect.RouterInputRistRouterInputConfiguration;
+    }
+
+    /**
+     * Protocol configuration settings for merge router inputs.
+     */
+    export interface RouterInputMergeRouterInputProtocolConfiguration2Properties {
+        srtListener: outputs.mediaconnect.RouterInputSrtListenerRouterInputConfiguration;
+    }
+
+    /**
+     * Protocol configuration settings for merge router inputs.
+     */
+    export interface RouterInputMergeRouterInputProtocolConfiguration3Properties {
+        srtCaller: outputs.mediaconnect.RouterInputSrtCallerRouterInputConfiguration;
+    }
+
+    /**
+     * Configuration details for a merge router input that combines two input sources.
+     */
+    export interface RouterInputMergeRouterInputStreamDetails {
+        sourceIndexOneStreamDetails: outputs.mediaconnect.RouterInputMergeRouterInputIndexedStreamDetails;
+        sourceIndexZeroStreamDetails: outputs.mediaconnect.RouterInputMergeRouterInputIndexedStreamDetails;
     }
 
     /**
@@ -79176,13 +85800,20 @@ export namespace mediaconnect {
      * The protocol configuration settings for a router input.
      */
     export interface RouterInputProtocolConfiguration2Properties {
-        srtCaller: outputs.mediaconnect.RouterInputSrtCallerRouterInputConfiguration;
+        rtmpPush: outputs.mediaconnect.RouterInputRtmpPushRouterInputConfiguration;
     }
 
     /**
      * The protocol configuration settings for a router input.
      */
     export interface RouterInputProtocolConfiguration3Properties {
+        srtCaller: outputs.mediaconnect.RouterInputSrtCallerRouterInputConfiguration;
+    }
+
+    /**
+     * The protocol configuration settings for a router input.
+     */
+    export interface RouterInputProtocolConfiguration4Properties {
         rtp: outputs.mediaconnect.RouterInputRtpRouterInputConfiguration;
     }
 
@@ -79205,6 +85836,46 @@ export namespace mediaconnect {
      */
     export interface RouterInputRouterContentQualityAnalysisConfigurationProperties {
         contentLevel: outputs.mediaconnect.RouterInputContentQualityAnalysisFeatureConfiguration;
+    }
+
+    /**
+     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
+     */
+    export interface RouterInputRtmpPushNamingConfiguration0Properties {
+        manual: outputs.mediaconnect.RouterInputManualRtmpPushNamingConfiguration;
+    }
+
+    /**
+     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
+     */
+    export interface RouterInputRtmpPushNamingConfiguration1Properties {
+        automatic: outputs.mediaconnect.RouterInputAutomaticRtmpPushNamingConfiguration;
+    }
+
+    /**
+     * The configuration settings for a router input using the RTMP (Real-Time Messaging Protocol) protocol.
+     */
+    export interface RouterInputRtmpPushRouterInputConfiguration {
+        namingConfiguration: outputs.mediaconnect.RouterInputRtmpPushNamingConfiguration0Properties | outputs.mediaconnect.RouterInputRtmpPushNamingConfiguration1Properties;
+        namingType?: enums.mediaconnect.RouterInputRtmpPushNamingType;
+        /**
+         * The port number for the RTMP protocol. The only valid value is 1935.
+         */
+        port: number;
+    }
+
+    /**
+     * Configuration details for an RTMP (Real-Time Messaging Protocol) router input stream, including the application and stream names.
+     */
+    export interface RouterInputRtmpPushStreamDetails {
+        /**
+         * The name of the RTMP application.
+         */
+        applicationName: string;
+        /**
+         * The name of the RTMP stream.
+         */
+        streamName: string;
     }
 
     /**
@@ -79305,7 +85976,56 @@ export namespace mediaconnect {
          */
         networkInterfaceArn: string;
         protocol?: enums.mediaconnect.RouterInputProtocol;
-        protocolConfiguration: outputs.mediaconnect.RouterInputProtocolConfiguration0Properties | outputs.mediaconnect.RouterInputProtocolConfiguration1Properties | outputs.mediaconnect.RouterInputProtocolConfiguration2Properties | outputs.mediaconnect.RouterInputProtocolConfiguration3Properties;
+        protocolConfiguration: outputs.mediaconnect.RouterInputProtocolConfiguration0Properties | outputs.mediaconnect.RouterInputProtocolConfiguration1Properties | outputs.mediaconnect.RouterInputProtocolConfiguration2Properties | outputs.mediaconnect.RouterInputProtocolConfiguration3Properties | outputs.mediaconnect.RouterInputProtocolConfiguration4Properties;
+    }
+
+    /**
+     * Configuration details for a standard router input stream type.
+     */
+    export interface RouterInputStandardRouterInputStreamDetails {
+        rtmpPush?: outputs.mediaconnect.RouterInputRtmpPushStreamDetails;
+    }
+
+    /**
+     * Configuration details for the router input stream.
+     */
+    export interface RouterInputStreamDetails0Properties {
+        destinationEndpoint: outputs.mediaconnect.RouterInputDestinationEndpointRouterInputStreamDetails;
+    }
+
+    /**
+     * Configuration details for the router input stream.
+     */
+    export interface RouterInputStreamDetails1Properties {
+        standard: outputs.mediaconnect.RouterInputStandardRouterInputStreamDetails;
+    }
+
+    /**
+     * Configuration details for the router input stream.
+     */
+    export interface RouterInputStreamDetails2Properties {
+        mediaLiveChannel: outputs.mediaconnect.RouterInputMediaLiveChannelRouterInputStreamDetails;
+    }
+
+    /**
+     * Configuration details for the router input stream.
+     */
+    export interface RouterInputStreamDetails3Properties {
+        failover: outputs.mediaconnect.RouterInputFailoverRouterInputStreamDetails;
+    }
+
+    /**
+     * Configuration details for the router input stream.
+     */
+    export interface RouterInputStreamDetails4Properties {
+        mediaConnectFlow: outputs.mediaconnect.RouterInputMediaConnectFlowRouterInputStreamDetails;
+    }
+
+    /**
+     * Configuration details for the router input stream.
+     */
+    export interface RouterInputStreamDetails5Properties {
+        merge: outputs.mediaconnect.RouterInputMergeRouterInputStreamDetails;
     }
 
     /**
@@ -79425,6 +86145,22 @@ export namespace mediaconnect {
      */
     export interface RouterOutputResourceFabricConfiguration {
         recoveryLatencyMode: enums.mediaconnect.RouterOutputResourceFabricLatencyMode;
+        switchingConfiguration?: outputs.mediaconnect.RouterOutputResourceFabricSwitchingConfiguration0Properties | outputs.mediaconnect.RouterOutputResourceFabricSwitchingConfiguration1Properties;
+        switchingMode?: enums.mediaconnect.RouterOutputResourceFabricSwitchingMode;
+    }
+
+    /**
+     * The configuration settings for switching between router inputs.
+     */
+    export interface RouterOutputResourceFabricSwitchingConfiguration0Properties {
+        immediate: outputs.mediaconnect.RouterOutputResourceImmediateFabricSwitchingConfiguration;
+    }
+
+    /**
+     * The configuration settings for switching between router inputs.
+     */
+    export interface RouterOutputResourceFabricSwitchingConfiguration1Properties {
+        keyFrame: outputs.mediaconnect.RouterOutputResourceKeyFrameFabricSwitchingConfiguration;
     }
 
     /**
@@ -79447,6 +86183,22 @@ export namespace mediaconnect {
      */
     export interface RouterOutputResourceFlowTransitEncryptionKeyConfiguration1Properties {
         automatic: outputs.mediaconnect.RouterOutputResourceAutomaticEncryptionKeyConfiguration;
+    }
+
+    /**
+     * The switching configuration where the router output switches to the new router input immediately. This type does not require any additional settings.
+     */
+    export interface RouterOutputResourceImmediateFabricSwitchingConfiguration {
+    }
+
+    /**
+     * The switching configuration where the router output waits for a key frame on the new router input before it switches.
+     */
+    export interface RouterOutputResourceKeyFrameFabricSwitchingConfiguration {
+        /**
+         * The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000.
+         */
+        keyFrameWaitMilliseconds?: number;
     }
 
     /**
@@ -80138,6 +86890,14 @@ export namespace medialive {
      * Pair of multicast url and source ip address (optional) that make up a multicast source.
      */
     export interface InputMulticastSource {
+        /**
+         * This represents the ip address of the device sending the secondary multicast stream.
+         */
+        secondarySourceIp?: string;
+        /**
+         * This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
+         */
+        secondaryUrl?: string;
         /**
          * This represents the ip address of the device sending the multicast stream.
          */
@@ -81495,6 +88255,7 @@ export namespace mediapackagev2 {
     export interface OriginEndpointDashManifestConfiguration {
         audioTimelinePattern?: enums.mediapackagev2.OriginEndpointDashAudioTimelinePattern;
         availabilityStartTimeConfiguration?: outputs.mediapackagev2.OriginEndpointDashAvailabilityStartTimeConfigurationProperties;
+        bandwidthReportingMode?: enums.mediapackagev2.OriginEndpointDashBandwidthReportingMode;
         /**
          * <p>The base URL to use for retrieving segments.</p>
          */
@@ -83275,6 +90036,20 @@ export namespace mgn {
     }
 
     /**
+     * Maps a source CIDR range to the corresponding target CIDR range to use in the target network.
+     */
+    export interface NetworkMigrationDefinitionCidrMapping {
+        /**
+         * The original CIDR range in the source network.
+         */
+        originalCidr: string;
+        /**
+         * The updated CIDR range to use in the target network.
+         */
+        updatedCidr: string;
+    }
+
+    /**
      * Configuration for a migration source environment.
      */
     export interface NetworkMigrationDefinitionSourceConfiguration {
@@ -83623,6 +90398,12 @@ export namespace msk {
         topicArn: string;
     }
 
+    export interface ClusterAuthorizerLogs {
+        cloudWatchLogs?: outputs.msk.ClusterCloudWatchLogs;
+        firehose?: outputs.msk.ClusterFirehose;
+        s3?: outputs.msk.ClusterS3;
+    }
+
     export interface ClusterBrokerLogs {
         cloudWatchLogs?: outputs.msk.ClusterCloudWatchLogs;
         /**
@@ -83678,6 +90459,7 @@ export namespace msk {
          * Contains information about storage volumes attached to Amazon MSK broker nodes.
          */
         storageInfo?: outputs.msk.ClusterStorageInfo;
+        topicReassignment?: enums.msk.ClusterBrokerNodeGroupInfoTopicReassignment;
     }
 
     export interface ClusterClientAuthentication {
@@ -83803,10 +90585,11 @@ export namespace msk {
     }
 
     export interface ClusterLoggingInfo {
+        authorizerLogs?: outputs.msk.ClusterAuthorizerLogs;
         /**
          * You can configure your MSK cluster to send broker logs to different destination types. This configuration specifies the details of these destinations.
          */
-        brokerLogs: outputs.msk.ClusterBrokerLogs;
+        brokerLogs?: outputs.msk.ClusterBrokerLogs;
     }
 
     export interface ClusterNodeExporter {
@@ -84478,6 +91261,13 @@ export namespace mwaaserverless {
         type: enums.mwaaserverless.WorkflowEncryptionConfigurationType;
     }
 
+    /**
+     * Contains the environment variables that tasks in a workflow use during execution.
+     */
+    export interface WorkflowEnvironment {
+        variables: {[key: string]: string};
+    }
+
     export interface WorkflowLoggingConfiguration {
         logGroupName: string;
     }
@@ -84665,6 +91455,24 @@ export namespace networkfirewall {
          * The protocol the proxy listener uses.
          */
         type?: enums.networkfirewall.FirewallListenerPropertyType;
+    }
+
+    /**
+     * A request for Network Firewall to create a NAT gateway for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates the NAT gateway in the specified subnet and the firewall proxies egress traffic through it. The NAT subnet must be a different subnet than the firewall endpoint subnet in the same Availability Zone.
+     */
+    export interface FirewallNatGatewayCreateMapping {
+        /**
+         * The allocation IDs of the Elastic IP addresses to assign to the NAT gateway. At least one is required.
+         */
+        allocationIds: string[];
+        /**
+         * The private IPv4 addresses for the NAT gateway, from the NAT subnet's range. Specify one for each Elastic IP in AllocationIds.
+         */
+        privateIps?: string[];
+        /**
+         * The unique identifier of the subnet that Network Firewall creates the NAT gateway in. This must be a public subnet with a route to an internet gateway.
+         */
+        subnetId: string;
     }
 
     /**
@@ -84883,7 +91691,7 @@ export namespace networkfirewall {
     }
 
     /**
-     * The VPC and subnets for a proxy-mode firewall's endpoint. Provide this instead of the top-level VpcId and SubnetMappings when NoSourcePreservation is true.
+     * The VPC and endpoint subnets for a proxy-mode firewall. To create a proxy-mode firewall, provide this and NatGatewayCreateMappings instead of the top-level VpcId and SubnetMappings. VpcId can't be changed after creation. To add an Availability Zone, add an endpoint subnet in that zone here together with a matching NatGatewayCreateMappings entry; to remove an Availability Zone, remove its endpoint subnet.
      */
     export interface FirewallVpcEndpoint {
         subnetMappings?: outputs.networkfirewall.FirewallSubnetMapping[];
@@ -84961,6 +91769,10 @@ export namespace networkfirewall {
          * For more information about CIDR notation, see the Wikipedia entry [Classless Inter-Domain Routing](https://docs.aws.amazon.com/https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) .
          */
         addressDefinition: string;
+    }
+
+    export interface RuleGroupContextSet {
+        definition: string[];
     }
 
     export interface RuleGroupCustomAction {
@@ -85132,6 +91944,7 @@ export namespace networkfirewall {
     }
 
     export interface RuleGroupRuleVariables {
+        contextSets?: {[key: string]: outputs.networkfirewall.RuleGroupContextSet};
         /**
          * A list of IP addresses and address ranges, in CIDR notation.
          */
@@ -85346,6 +92159,10 @@ export namespace networkfirewall {
 
     export interface TlsInspectionConfigurationServerCertificateScope {
         /**
+         * Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+         */
+        deploymentMode?: enums.networkfirewall.TlsInspectionConfigurationServerCertificateScopeDeploymentMode;
+        /**
          * The destination ports to decrypt for inspection, in Transmission Control Protocol (TCP) format. If not specified, this matches with any destination port.
          *
          * You can specify individual ports, for example `1994` , and you can specify port ranges, such as `1990:1994` .
@@ -85425,6 +92242,20 @@ export namespace networkflowmonitor {
     }
 
     /**
+     * A target that is monitored by a performance monitor.
+     */
+    export interface PerformanceMonitorTarget {
+        /**
+         * The identifier of the target.
+         */
+        identifier: string;
+        /**
+         * The type of the target.
+         */
+        type: enums.networkflowmonitor.PerformanceMonitorTargetType;
+    }
+
+    /**
      * A target ID is an internally-generated identifier for a target.
      */
     export interface ScopeTargetId {
@@ -85459,6 +92290,24 @@ export namespace networkflowmonitor {
 }
 
 export namespace networkmanager {
+    /**
+     * A NAT gateway rule on the attachment.
+     */
+    export interface ConnectAttachmentNatRule {
+        /**
+         * The IPv4 CIDR that source traffic is matched against for translation.
+         */
+        matchSourceCidr: string;
+        /**
+         * The IPv4 CIDR that matched source traffic is translated into. Must have the same prefix length as MatchSourceCidr.
+         */
+        natCidr: string;
+        /**
+         * The rule number that uniquely identifies the NAT rule on the attachment.
+         */
+        ruleNumber: number;
+    }
+
     /**
      * Connect attachment options for protocol
      */
@@ -85660,6 +92509,24 @@ export namespace networkmanager {
     }
 
     /**
+     * A NAT gateway rule on the attachment.
+     */
+    export interface DirectConnectGatewayAttachmentNatRule {
+        /**
+         * The IPv4 CIDR that source traffic is matched against for translation.
+         */
+        matchSourceCidr: string;
+        /**
+         * The IPv4 CIDR that matched source traffic is translated into. Must have the same prefix length as MatchSourceCidr.
+         */
+        natCidr: string;
+        /**
+         * The rule number that uniquely identifies the NAT rule on the attachment.
+         */
+        ruleNumber: number;
+    }
+
+    /**
      * The attachment to move from one network function group to another.
      */
     export interface DirectConnectGatewayAttachmentProposedNetworkFunctionGroupChange {
@@ -85742,6 +92609,24 @@ export namespace networkmanager {
     }
 
     /**
+     * A NAT gateway rule on the attachment.
+     */
+    export interface SiteToSiteVpnAttachmentNatRule {
+        /**
+         * The IPv4 CIDR that source traffic is matched against for translation.
+         */
+        matchSourceCidr: string;
+        /**
+         * The IPv4 CIDR that matched source traffic is translated into. Must have the same prefix length as MatchSourceCidr.
+         */
+        natCidr: string;
+        /**
+         * The rule number that uniquely identifies the NAT rule on the attachment.
+         */
+        ruleNumber: number;
+    }
+
+    /**
      * The attachment to move from one network function group to another.
      */
     export interface SiteToSiteVpnAttachmentProposedNetworkFunctionGroupChange {
@@ -85792,6 +92677,13 @@ export namespace networkmanager {
     }
 
     /**
+     * A region participating in an SSE connect and its per-region peer health status.
+     */
+    export interface SseConnectSseRegion {
+        regionName: string;
+    }
+
+    /**
      * The attachment to move from one network function group to another.
      */
     export interface TransitGatewayRouteTableAttachmentProposedNetworkFunctionGroupChange {
@@ -85839,6 +92731,24 @@ export namespace networkmanager {
          * The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
          */
         value: string;
+    }
+
+    /**
+     * A NAT gateway rule on the attachment.
+     */
+    export interface VpcAttachmentNatRule {
+        /**
+         * The IPv4 CIDR that source traffic is matched against for translation.
+         */
+        matchSourceCidr: string;
+        /**
+         * The IPv4 CIDR that matched source traffic is translated into. Must have the same prefix length as MatchSourceCidr.
+         */
+        natCidr: string;
+        /**
+         * The rule number that uniquely identifies the NAT rule on the attachment.
+         */
+        ruleNumber: number;
     }
 
     /**
@@ -85919,6 +92829,30 @@ export namespace networkmonitor {
 }
 
 export namespace networksecuritymanager {
+    export interface DeploymentAssociatedPolicy {
+        /**
+         * ARN of the associated policy.
+         */
+        policyArn: string;
+    }
+
+    export interface DeploymentAssociatedScope {
+        /**
+         * ARN of the associated scope.
+         */
+        scopeArn: string;
+    }
+
+    /**
+     * Configuration settings for the deployment.
+     */
+    export interface DeploymentConfiguration {
+        /**
+         * Whether cross-account visibility is enabled for the deployment.
+         */
+        enableCrossAccountVisibility: boolean;
+    }
+
     /**
      * Associates either a template or a rule with a policy.
      */
@@ -85937,6 +92871,7 @@ export namespace networksecuritymanager {
      * Configuration settings for policy behavior.
      */
     export interface PolicyConfiguration {
+        igwFirewallConfig?: outputs.networksecuritymanager.PolicyIgwFirewallConfig;
         /**
          * Controls automatic remediation of non-compliant resources.
          */
@@ -85946,6 +92881,34 @@ export namespace networksecuritymanager {
          */
         resourcesCleanUp?: boolean;
         wafConfig?: outputs.networksecuritymanager.PolicyWafConfig;
+    }
+
+    /**
+     * Internet gateway firewall policy settings. Populated only for IGW_FIREWALL firewall type policies.
+     */
+    export interface PolicyIgwFirewallConfig {
+        /**
+         * The default internet connectivity treatment applied to subnets in scope unless a subnet connectivity override applies. Required for IGW_FIREWALL policies.
+         */
+        defaultSubnetConnectivity?: enums.networksecuritymanager.PolicyIgwFirewallConfigDefaultSubnetConnectivity;
+        /**
+         * An ordered list of subnet connectivity overrides. When a subnet matches more than one override, the first match applies. At most one override per connectivity type.
+         */
+        subnetConnectivityOverrides?: outputs.networksecuritymanager.PolicySubnetConnectivityOverride[];
+    }
+
+    /**
+     * Applies a connectivity treatment other than the policy default to the subnets that the referenced scope selects.
+     */
+    export interface PolicySubnetConnectivityOverride {
+        /**
+         * The connectivity treatment applied to the subnets that the referenced scope selects.
+         */
+        connectivityType: enums.networksecuritymanager.PolicySubnetConnectivityOverrideConnectivityType;
+        /**
+         * The ARN of the IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE scope whose selected subnets receive ConnectivityType.
+         */
+        scopes: string[];
     }
 
     /**
@@ -86113,6 +93076,205 @@ export namespace oam {
 }
 
 export namespace observabilityadmin {
+    /**
+     * The Azure tenant and application the connector authenticates as.
+     */
+    export interface ConnectorAzureConnectorConfiguration {
+        /**
+         * The client ID of the Azure application.
+         */
+        clientIdentifier: string;
+        /**
+         * The Azure tenant ID.
+         */
+        tenantIdentifier: string;
+    }
+
+    /**
+     * An Azure Event Hubs namespace configuration.
+     */
+    export interface ConnectorAzureEventHubConfiguration {
+        /**
+         * The number of partitions.
+         */
+        partitionCount: number;
+        /**
+         * The Event Hubs tier.
+         */
+        tier: enums.observabilityadmin.ConnectorAzureEventHubConfigurationTier;
+    }
+
+    /**
+     * Flow log storage accounts in one region.
+     */
+    export interface ConnectorAzureFlowLogStorageAccountScope {
+        /**
+         * An Azure region name, for example eastus.
+         */
+        region: string;
+        /**
+         * The storage account resource IDs.
+         */
+        storageAccountIds: string[];
+    }
+
+    /**
+     * Where Azure flow logs are stored.
+     */
+    export interface ConnectorAzureFlowLogsInfrastructure {
+        /**
+         * Flow logs in storage that AWS manages.
+         */
+        awsManaged?: outputs.observabilityadmin.ConnectorAzureFlowLogsInfrastructureAwsManagedProperties;
+        /**
+         * Flow logs in storage accounts you manage.
+         */
+        customerManaged?: outputs.observabilityadmin.ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties;
+    }
+
+    /**
+     * Flow logs in storage that AWS manages.
+     */
+    export interface ConnectorAzureFlowLogsInfrastructureAwsManagedProperties {
+        /**
+         * How many days to keep the flow logs.
+         */
+        retentionDays: number;
+    }
+
+    /**
+     * Flow logs in storage accounts you manage.
+     */
+    export interface ConnectorAzureFlowLogsInfrastructureCustomerManagedProperties {
+        /**
+         * The storage accounts, grouped by region.
+         */
+        storageAccounts: outputs.observabilityadmin.ConnectorAzureFlowLogStorageAccountScope[];
+    }
+
+    /**
+     * The Azure infrastructure that carries the telemetry.
+     */
+    export interface ConnectorAzureInfrastructure {
+        /**
+         * The Event Hubs configuration.
+         */
+        eventHubs?: outputs.observabilityadmin.ConnectorAzureEventHubConfiguration[];
+        flowLogs?: outputs.observabilityadmin.ConnectorAzureFlowLogsInfrastructure;
+        /**
+         * An Azure subscription ID.
+         */
+        subscriptionId?: string;
+    }
+
+    /**
+     * Azure resources in one region.
+     */
+    export interface ConnectorAzureResourceIdScope {
+        /**
+         * An Azure region name, for example eastus.
+         */
+        region: string;
+        /**
+         * The Azure resource IDs.
+         */
+        resourceIds: string[];
+    }
+
+    /**
+     * The Azure resources to collect telemetry from.
+     */
+    export interface ConnectorAzureScope {
+        /**
+         * The Azure regions.
+         */
+        regions?: string[];
+        /**
+         * The Azure resource types.
+         */
+        resourceTypes?: string[];
+        /**
+         * Specific Azure resources, grouped by region.
+         */
+        resources?: outputs.observabilityadmin.ConnectorAzureResourceIdScope[];
+        subscriptions?: outputs.observabilityadmin.ConnectorAzureSubscriptionScope;
+        /**
+         * Azure resource tag filters.
+         */
+        tagFilters?: outputs.observabilityadmin.ConnectorTagFilter[];
+    }
+
+    /**
+     * A set of Azure telemetry types and the scope to collect them from.
+     */
+    export interface ConnectorAzureScopeItem {
+        scope: outputs.observabilityadmin.ConnectorAzureScope;
+        /**
+         * The Azure telemetry types.
+         */
+        telemetryTypes: enums.observabilityadmin.ConnectorAzureScopeItemTelemetryTypesItem[];
+    }
+
+    /**
+     * All subscriptions, or a list of subscription IDs.
+     */
+    export interface ConnectorAzureSubscriptionScope {
+        /**
+         * Every subscription the connector can access.
+         */
+        all?: any;
+        /**
+         * The subscription IDs.
+         */
+        ids?: string[];
+    }
+
+    /**
+     * The provider-specific configuration of the connector.
+     */
+    export interface ConnectorConfiguration {
+        azure?: outputs.observabilityadmin.ConnectorAzureConnectorConfiguration;
+    }
+
+    /**
+     * Matches Azure resources that have a tag key with one of the values.
+     */
+    export interface ConnectorTagFilter {
+        /**
+         * The tag key.
+         */
+        key: string;
+        /**
+         * The tag values.
+         */
+        values: string[];
+    }
+
+    /**
+     * Which Azure telemetry the connector collects, and the Azure infrastructure that carries it.
+     */
+    export interface ConnectorTelemetryManifest {
+        infrastructure?: outputs.observabilityadmin.ConnectorTelemetryManifestInfrastructure;
+        source: outputs.observabilityadmin.ConnectorTelemetryManifestSource;
+    }
+
+    /**
+     * The Azure infrastructure for the telemetry.
+     */
+    export interface ConnectorTelemetryManifestInfrastructure {
+        azure?: outputs.observabilityadmin.ConnectorAzureInfrastructure;
+    }
+
+    /**
+     * The telemetry sources.
+     */
+    export interface ConnectorTelemetryManifestSource {
+        /**
+         * The Azure telemetry types to collect and the scope to collect them from.
+         */
+        azure?: outputs.observabilityadmin.ConnectorAzureScopeItem[];
+    }
+
     export interface OrganizationCentralizationRuleCentralizationRule {
         /**
          * Configuration determining where the telemetry data should be centralized, backed up, as well as encryption configuration for the primary and backup destinations.
@@ -86161,6 +93323,10 @@ export namespace observabilityadmin {
          * Configuration defining the backup region and an optional KMS key for the backup destination.
          */
         backupConfiguration?: outputs.observabilityadmin.OrganizationCentralizationRuleLogsBackupConfiguration;
+        /**
+         * Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+         */
+        logGroupDeletionProtection?: enums.observabilityadmin.OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection;
         logGroupNameConfiguration?: outputs.observabilityadmin.OrganizationCentralizationRuleLogGroupNameConfiguration;
         /**
          * The encryption configuration for centralization destination log groups.
@@ -86934,6 +94100,390 @@ export namespace observabilityadmin {
 
 export namespace odb {
     /**
+     * The AWS Secrets Manager configuration for the ADMIN password.
+     */
+    export interface AutonomousDatabaseAdminPasswordSourceConfiguration {
+        /**
+         * The type of external ID used for the role assumption.
+         */
+        externalIdType?: enums.odb.AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType;
+        /**
+         * The ARN of the IAM role that grants access to the secret.
+         */
+        iamRoleArn?: string;
+        /**
+         * The ARN of the AWS Secrets Manager secret that contains the ADMIN password.
+         */
+        secretArn: string;
+    }
+
+    /**
+     * Oracle APEX Application Development details.
+     */
+    export interface AutonomousDatabaseApex {
+        /**
+         * The Oracle APEX version.
+         */
+        apexVersion?: string;
+        /**
+         * The Oracle REST Data Services (ORDS) version.
+         */
+        ordsVersion?: string;
+    }
+
+    /**
+     * The AWS KMS encryption key configuration for the Autonomous Database.
+     */
+    export interface AutonomousDatabaseAwsEncryptionKeyConfiguration {
+        /**
+         * The type of external ID used for the role assumption.
+         */
+        externalIdType?: enums.odb.AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType;
+        /**
+         * The ARN of the IAM role that grants access to the AWS KMS key.
+         */
+        iamRoleArn?: string;
+        /**
+         * The ID or ARN of the AWS KMS key.
+         */
+        kmsKeyId?: string;
+    }
+
+    /**
+     * Configuration for creating a refreshable clone.
+     */
+    export interface AutonomousDatabaseCloneToRefreshableConfiguration {
+        /**
+         * The frequency of automatic refresh, in seconds.
+         */
+        autoRefreshFrequencyInSeconds?: number;
+        /**
+         * The maximum lag for automatic refresh, in seconds.
+         */
+        autoRefreshPointLagInSeconds?: number;
+        /**
+         * The type of clone to create.
+         */
+        cloneType?: enums.odb.AutonomousDatabaseCloneToRefreshableConfigurationCloneType;
+        /**
+         * The open mode of the clone.
+         */
+        openMode?: enums.odb.AutonomousDatabaseCloneToRefreshableConfigurationOpenMode;
+        /**
+         * The refresh mode of the clone.
+         */
+        refreshableMode?: enums.odb.AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode;
+        /**
+         * The ID or ARN of the source Autonomous Database.
+         */
+        sourceAutonomousDatabaseId: string;
+        /**
+         * The time at which automatic refresh starts.
+         */
+        timeOfAutoRefreshStart?: string;
+    }
+
+    /**
+     * The connection strings for the Autonomous Database.
+     */
+    export interface AutonomousDatabaseConnectionStrings {
+        /**
+         * The dedicated connection string.
+         */
+        dedicated?: string;
+        /**
+         * The high connection string.
+         */
+        high?: string;
+        /**
+         * The low connection string.
+         */
+        low?: string;
+        /**
+         * The medium connection string.
+         */
+        medium?: string;
+    }
+
+    /**
+     * The connection URLs for the Autonomous Database.
+     */
+    export interface AutonomousDatabaseConnectionUrls {
+        /**
+         * The Oracle Application Express (APEX) URL.
+         */
+        apexUrl?: string;
+        /**
+         * The Graph Studio URL.
+         */
+        graphStudioUrl?: string;
+        /**
+         * The Machine Learning Notebook URL.
+         */
+        machineLearningNotebookUrl?: string;
+        /**
+         * The MongoDB API URL.
+         */
+        mongoDbUrl?: string;
+        /**
+         * The Oracle REST Data Services (ORDS) URL.
+         */
+        ordsUrl?: string;
+        /**
+         * The SQL Developer Web URL.
+         */
+        sqlDevWebUrl?: string;
+    }
+
+    /**
+     * Configuration for creating a cross-Region Autonomous Data Guard standby.
+     */
+    export interface AutonomousDatabaseCrossRegionDataGuardConfiguration {
+        /**
+         * The ARN of the source Autonomous Database.
+         */
+        sourceAutonomousDatabaseArn: string;
+    }
+
+    /**
+     * Configuration for creating a cross-Region disaster recovery peer.
+     */
+    export interface AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration {
+        /**
+         * Indicates whether automatic backups are replicated to the peer.
+         */
+        isReplicateAutomaticBackups?: boolean;
+        /**
+         * The type of disaster recovery.
+         */
+        remoteDisasterRecoveryType: enums.odb.AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType;
+        /**
+         * The ARN of the source Autonomous Database.
+         */
+        sourceAutonomousDatabaseArn: string;
+    }
+
+    /**
+     * A contact to receive notification from Oracle about maintenance updates.
+     */
+    export interface AutonomousDatabaseCustomerContact {
+        /**
+         * The email address of the contact.
+         */
+        email?: string;
+    }
+
+    /**
+     * Configuration for cloning an existing Autonomous Database.
+     */
+    export interface AutonomousDatabaseDatabaseCloneConfiguration {
+        /**
+         * The type of clone to create.
+         */
+        cloneType: enums.odb.AutonomousDatabaseDatabaseCloneConfigurationCloneType;
+        /**
+         * The ID or ARN of the source Autonomous Database to clone from.
+         */
+        sourceAutonomousDatabaseId: string;
+    }
+
+    /**
+     * Summary information about the standby database.
+     */
+    export interface AutonomousDatabaseDatabaseStandbySummary {
+        /**
+         * The lag time, in seconds.
+         */
+        lagTimeInSeconds?: number;
+        /**
+         * The current status of the standby database.
+         */
+        status?: enums.odb.AutonomousDatabaseDatabaseStandbySummaryStatus;
+        /**
+         * Additional information about the status.
+         */
+        statusReason?: string;
+    }
+
+    /**
+     * Information about a database tool.
+     */
+    export interface AutonomousDatabaseDatabaseTool {
+        /**
+         * The compute count for the tool.
+         */
+        computeCount?: number;
+        /**
+         * Indicates whether the tool is enabled.
+         */
+        isEnabled?: boolean;
+        /**
+         * The maximum idle time, in minutes.
+         */
+        maxIdleTimeInMinutes?: number;
+        /**
+         * The name of the database tool.
+         */
+        name?: string;
+    }
+
+    /**
+     * The disaster recovery configuration.
+     */
+    export interface AutonomousDatabaseDisasterRecoveryConfiguration {
+        /**
+         * The type of disaster recovery.
+         */
+        disasterRecoveryType?: enums.odb.AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType;
+        /**
+         * Indicates whether automatic backups are replicated.
+         */
+        isReplicateAutomaticBackups?: boolean;
+        /**
+         * Indicates whether the standby is a snapshot standby.
+         */
+        isSnapshotStandby?: boolean;
+    }
+
+    /**
+     * The customer-managed encryption key configuration for the Autonomous Database.
+     */
+    export interface AutonomousDatabaseEncryptionKeyConfiguration {
+        /**
+         * The AWS KMS encryption key configuration.
+         */
+        awsEncryptionKey?: outputs.odb.AutonomousDatabaseAwsEncryptionKeyConfiguration;
+    }
+
+    /**
+     * The long-term backup schedule configuration.
+     */
+    export interface AutonomousDatabaseLongTermBackupSchedule {
+        /**
+         * Indicates whether the long-term backup schedule is disabled.
+         */
+        isDisabled?: boolean;
+        /**
+         * The repeat cadence of the long-term backup schedule.
+         */
+        repeatCadence?: enums.odb.AutonomousDatabaseLongTermBackupScheduleRepeatCadence;
+        /**
+         * The retention period, in days, for long-term backups.
+         */
+        retentionPeriodInDays?: number;
+        /**
+         * The time of the backup.
+         */
+        timeOfBackup?: string;
+    }
+
+    /**
+     * Configuration for creating an Autonomous Database from a point in time.
+     */
+    export interface AutonomousDatabasePointInTimeRestoreConfiguration {
+        /**
+         * The list of tablespace numbers to clone.
+         */
+        cloneTableSpaceList?: number[];
+        /**
+         * The type of clone to create.
+         */
+        cloneType: enums.odb.AutonomousDatabasePointInTimeRestoreConfigurationCloneType;
+        /**
+         * The ID or ARN of the source Autonomous Database.
+         */
+        sourceAutonomousDatabaseId: string;
+        /**
+         * The point in time to which the Autonomous Database is restored.
+         */
+        timestamp?: string;
+        /**
+         * Indicates whether to restore to the latest available backup timestamp.
+         */
+        useLatestAvailableBackupTimestamp?: boolean;
+    }
+
+    /**
+     * Summary information about the elastic resource pool.
+     */
+    export interface AutonomousDatabaseResourcePoolSummary {
+        /**
+         * Indicates whether the resource pool is disabled.
+         */
+        isDisabled?: boolean;
+        /**
+         * The size of the resource pool.
+         */
+        poolSize?: number;
+    }
+
+    /**
+     * Configuration for creating an Autonomous Database from a backup.
+     */
+    export interface AutonomousDatabaseRestoreFromBackupConfiguration {
+        /**
+         * The ID or ARN of the Autonomous Database backup to restore from.
+         */
+        autonomousDatabaseBackupId: string;
+        /**
+         * The list of tablespace numbers to clone.
+         */
+        cloneTableSpaceList?: number[];
+        /**
+         * The type of clone to create.
+         */
+        cloneType: enums.odb.AutonomousDatabaseRestoreFromBackupConfigurationCloneType;
+    }
+
+    /**
+     * The scheduling details for a scheduled start or stop of the Autonomous Database.
+     */
+    export interface AutonomousDatabaseScheduledOperationDetails {
+        /**
+         * The day of the week for the scheduled operation.
+         */
+        dayOfWeek: enums.odb.AutonomousDatabaseScheduledOperationDetailsDayOfWeek;
+        /**
+         * The scheduled start time, in hh:mm format.
+         */
+        scheduledStartTime?: string;
+        /**
+         * The scheduled stop time, in hh:mm format.
+         */
+        scheduledStopTime?: string;
+    }
+
+    /**
+     * The source configuration used to create the Autonomous Database from an existing database, a backup, or a cross-Region peer. Specify exactly one member, matching the Source property.
+     */
+    export interface AutonomousDatabaseSourceConfiguration {
+        /**
+         * Configuration for creating a refreshable clone.
+         */
+        cloneToRefreshable?: outputs.odb.AutonomousDatabaseCloneToRefreshableConfiguration;
+        /**
+         * Configuration for creating a cross-Region Autonomous Data Guard standby.
+         */
+        crossRegionDataGuard?: outputs.odb.AutonomousDatabaseCrossRegionDataGuardConfiguration;
+        /**
+         * Configuration for creating a cross-Region disaster recovery peer.
+         */
+        crossRegionDisasterRecovery?: outputs.odb.AutonomousDatabaseCrossRegionDisasterRecoveryConfiguration;
+        /**
+         * Configuration for cloning an existing Autonomous Database.
+         */
+        databaseClone?: outputs.odb.AutonomousDatabaseDatabaseCloneConfiguration;
+        /**
+         * Configuration for creating an Autonomous Database from a point in time.
+         */
+        pointInTimeRestore?: outputs.odb.AutonomousDatabasePointInTimeRestoreConfiguration;
+        /**
+         * Configuration for creating an Autonomous Database from a backup.
+         */
+        restoreFromBackup?: outputs.odb.AutonomousDatabaseRestoreFromBackupConfiguration;
+    }
+
+    /**
      * An AWS Identity and Access Management (IAM) service role associated with the Autonomous VM cluster.
      */
     export interface CloudAutonomousVmClusterIamRole {
@@ -87594,6 +95144,30 @@ export namespace opensearch {
      */
     export interface DataSourceType {
         s3GlueDataCatalog?: outputs.opensearch.DataSourceS3GlueDataCatalog;
+    }
+
+}
+
+export namespace opensearchmemory {
+    export interface SpaceEncryptionConfiguration {
+        kmsKeyArn?: string;
+    }
+
+    export interface SpaceMemoryStrategy {
+        configuration?: outputs.opensearchmemory.SpaceMemoryStrategyConfiguration;
+        description?: string;
+        name: string;
+        type: enums.opensearchmemory.SpaceMemoryStrategyType;
+    }
+
+    export interface SpaceMemoryStrategyConfiguration {
+        consolidationEnabled?: boolean;
+        extractEveryNMessages?: number;
+        extractEveryNTokens?: number;
+        extractionPrompt?: string;
+        extractionSeedRecentN?: number;
+        extractionSeedTopK?: number;
+        idleTimeoutSeconds?: number;
     }
 
 }
@@ -88444,6 +96018,20 @@ export namespace osis {
     }
 
     /**
+     * Configuration settings for the VPC endpoint.
+     */
+    export interface PipelineEndpointVpcOptions {
+        /**
+         * A list of security group IDs that control network access to the pipeline endpoint.
+         */
+        securityGroupIds?: string[];
+        /**
+         * A list of subnet IDs where the pipeline endpoint network interfaces are created.
+         */
+        subnetIds?: string[];
+    }
+
+    /**
      * Key-value pairs to configure log publishing.
      */
     export interface PipelineLogPublishingOptions {
@@ -88661,14 +96249,8 @@ export namespace paymentcryptography {
     }
 
     export interface KeyReplicationStatusType {
-        /**
-         * The ARN of the AWS KMS key that protects the replica in this region.
-         */
-        kmsKeyArn?: string;
-        /**
-         * The AWS KMS key requested for this region, when replication failed before its ARN was known.
-         */
-        kmsKeyId?: string;
+        kmsEncryptionKeyArn?: string;
+        kmsEncryptionKeyId?: string;
         /**
          * The current status of key replication in this AWS Region .
          *
@@ -89013,6 +96595,27 @@ export namespace pcs {
     }
 
     /**
+     * The deep health check that runs when an instance starts.
+     */
+    export interface ComputeNodeGroupDeepHealthCheckOnStart {
+        /**
+         * The depth of the deep health check (NONE, QUICK, MEDIUM or LONG).
+         */
+        profile: enums.pcs.ComputeNodeGroupDeepHealthCheckOnStartProfile;
+        /**
+         * The action AWS PCS takes on an instance that fails the deep health check.
+         */
+        repairAction?: enums.pcs.ComputeNodeGroupDeepHealthCheckOnStartRepairAction;
+    }
+
+    /**
+     * Deep health checks that run at defined points in an instance's lifecycle.
+     */
+    export interface ComputeNodeGroupDeepHealthChecks {
+        onStart: outputs.pcs.ComputeNodeGroupDeepHealthCheckOnStart;
+    }
+
+    /**
      * An error that occurred during resource provisioning.
      */
     export interface ComputeNodeGroupErrorInfo {
@@ -89027,6 +96630,20 @@ export namespace pcs {
     }
 
     /**
+     * Continuous health monitoring of running instances.
+     */
+    export interface ComputeNodeGroupHealthMonitoring {
+        /**
+         * Whether health monitoring is turned on (STANDARD) or off (NONE).
+         */
+        mode: enums.pcs.ComputeNodeGroupHealthMonitoringMode;
+        /**
+         * The action AWS PCS takes on an instance that fails health monitoring.
+         */
+        repairAction?: enums.pcs.ComputeNodeGroupHealthMonitoringRepairAction;
+    }
+
+    /**
      * An EC2 instance configuration AWS PCS uses to launch compute nodes.
      */
     export interface ComputeNodeGroupInstanceConfig {
@@ -89034,6 +96651,14 @@ export namespace pcs {
          * The EC2 instance type that AWS PCS can provision in the compute node group.
          */
         instanceType?: string;
+    }
+
+    /**
+     * Health checks that AWS PCS runs on the compute node group's instances.
+     */
+    export interface ComputeNodeGroupInstanceHealthChecks {
+        deepHealthChecks?: outputs.pcs.ComputeNodeGroupDeepHealthChecks;
+        healthMonitoring?: outputs.pcs.ComputeNodeGroupHealthMonitoring;
     }
 
     /**
@@ -91579,10 +99204,12 @@ export namespace quicksight {
     }
 
     export interface AnalysisAssetOptions {
+        customActionDefaults?: outputs.quicksight.AnalysisVisualCustomActionDefaults;
         /**
          * Determines the timezone for the analysis.
          */
         timezone?: string;
+        visualMessages?: outputs.quicksight.AnalysisVisualMessages;
         /**
          * Determines the week start day for an analysis.
          */
@@ -98461,10 +106088,10 @@ export namespace quicksight {
          *             following:</p>
          *          <ul>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+         *                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
          *             </li>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+         *                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
          *             </li>
          *             <li>
          *                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -98878,7 +106505,7 @@ export namespace quicksight {
 
     /**
      * <p>A <i>sheet</i>, which is an object that contains a set of visuals that
-     *             are viewed together on one page in Amazon Quick. Every analysis and dashboard
+     *             are viewed together on one page in Quick. Every analysis and dashboard
      *             contains at least one sheet. Each sheet contains at least one visualization widget, for
      *             example a chart, pivot table, or narrative insight. Sheets can be associated with other
      *             components, such as controls, filters, and so on.</p>
@@ -98928,6 +106555,7 @@ export namespace quicksight {
          * - `INTERACTIVE` : Creates a sheet for an interactive dashboard.
          */
         contentType?: enums.quicksight.AnalysisSheetContentType;
+        customActionDefaults?: outputs.quicksight.AnalysisVisualCustomActionDefaults;
         /**
          * A description of the sheet.
          */
@@ -100558,6 +108186,10 @@ export namespace quicksight {
         trigger: enums.quicksight.AnalysisVisualCustomActionTrigger;
     }
 
+    export interface AnalysisVisualCustomActionDefaults {
+        highlightOperation?: outputs.quicksight.AnalysisVisualHighlightOperation;
+    }
+
     export interface AnalysisVisualCustomActionOperation {
         /**
          * The filter operation that filters data included in a visual or in an entire sheet.
@@ -100577,6 +108209,10 @@ export namespace quicksight {
         urlOperation?: outputs.quicksight.AnalysisCustomActionUrlOperation;
     }
 
+    export interface AnalysisVisualHighlightOperation {
+        trigger: enums.quicksight.AnalysisVisualHighlightTrigger;
+    }
+
     export interface AnalysisVisualInteractionOptions {
         /**
          * The context menu options for a visual.
@@ -100593,6 +108229,21 @@ export namespace quicksight {
          * The availaiblity status of a visual's menu options.
          */
         availabilityStatus?: enums.quicksight.AnalysisDashboardBehavior;
+    }
+
+    export interface AnalysisVisualMessageConfiguration {
+        description?: string;
+        descriptionVisibility?: enums.quicksight.AnalysisVisibility;
+        enabled?: boolean;
+        linkText?: string;
+        linkUrl?: string;
+        linkVisibility?: enums.quicksight.AnalysisVisibility;
+        title?: string;
+        titleVisibility?: enums.quicksight.AnalysisVisibility;
+    }
+
+    export interface AnalysisVisualMessages {
+        noDataMessage?: outputs.quicksight.AnalysisVisualMessageConfiguration;
     }
 
     export interface AnalysisVisualPalette {
@@ -101580,6 +109231,7 @@ export namespace quicksight {
     }
 
     export interface DashboardAssetOptions {
+        customActionDefaults?: outputs.quicksight.DashboardVisualCustomActionDefaults;
         /**
          * A list of dataset ARNS to exclude from Dashboard Q&A.
          */
@@ -101592,6 +109244,7 @@ export namespace quicksight {
          * Determines the timezone for the analysis.
          */
         timezone?: string;
+        visualMessages?: outputs.quicksight.DashboardVisualMessages;
         /**
          * Determines the week start day for an analysis.
          */
@@ -108609,10 +116262,10 @@ export namespace quicksight {
          *             following:</p>
          *          <ul>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+         *                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
          *             </li>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+         *                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
          *             </li>
          *             <li>
          *                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -109026,7 +116679,7 @@ export namespace quicksight {
 
     /**
      * <p>A <i>sheet</i>, which is an object that contains a set of visuals that
-     *             are viewed together on one page in Amazon Quick. Every analysis and dashboard
+     *             are viewed together on one page in Quick. Every analysis and dashboard
      *             contains at least one sheet. Each sheet contains at least one visualization widget, for
      *             example a chart, pivot table, or narrative insight. Sheets can be associated with other
      *             components, such as controls, filters, and so on.</p>
@@ -109086,6 +116739,7 @@ export namespace quicksight {
          * - `INTERACTIVE` : Creates a sheet for an interactive dashboard.
          */
         contentType?: enums.quicksight.DashboardSheetContentType;
+        customActionDefaults?: outputs.quicksight.DashboardVisualCustomActionDefaults;
         /**
          * A description of the sheet.
          */
@@ -110821,6 +118475,10 @@ export namespace quicksight {
         trigger: enums.quicksight.DashboardVisualCustomActionTrigger;
     }
 
+    export interface DashboardVisualCustomActionDefaults {
+        highlightOperation?: outputs.quicksight.DashboardVisualHighlightOperation;
+    }
+
     export interface DashboardVisualCustomActionOperation {
         /**
          * The filter operation that filters data included in a visual or in an entire sheet.
@@ -110840,6 +118498,10 @@ export namespace quicksight {
         urlOperation?: outputs.quicksight.DashboardCustomActionUrlOperation;
     }
 
+    export interface DashboardVisualHighlightOperation {
+        trigger: enums.quicksight.DashboardVisualHighlightTrigger;
+    }
+
     export interface DashboardVisualInteractionOptions {
         /**
          * The context menu options for a visual.
@@ -110856,6 +118518,21 @@ export namespace quicksight {
          * The availaiblity status of a visual's menu options.
          */
         availabilityStatus?: enums.quicksight.DashboardBehavior;
+    }
+
+    export interface DashboardVisualMessageConfiguration {
+        description?: string;
+        descriptionVisibility?: enums.quicksight.DashboardVisibility;
+        enabled?: boolean;
+        linkText?: string;
+        linkUrl?: string;
+        linkVisibility?: enums.quicksight.DashboardVisibility;
+        title?: string;
+        titleVisibility?: enums.quicksight.DashboardVisibility;
+    }
+
+    export interface DashboardVisualMessages {
+        noDataMessage?: outputs.quicksight.DashboardVisualMessageConfiguration;
     }
 
     export interface DashboardVisualPalette {
@@ -113798,10 +121475,12 @@ export namespace quicksight {
     }
 
     export interface TemplateAssetOptions {
+        customActionDefaults?: outputs.quicksight.TemplateVisualCustomActionDefaults;
         /**
          * Determines the timezone for the analysis.
          */
         timezone?: string;
+        visualMessages?: outputs.quicksight.TemplateVisualMessages;
         /**
          * Determines the week start day for an analysis.
          */
@@ -120389,10 +128068,10 @@ export namespace quicksight {
          *             following:</p>
          *          <ul>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+         *                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
          *             </li>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+         *                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
          *             </li>
          *             <li>
          *                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -120806,7 +128485,7 @@ export namespace quicksight {
 
     /**
      * <p>A <i>sheet</i>, which is an object that contains a set of visuals that
-     *             are viewed together on one page in Amazon Quick. Every analysis and dashboard
+     *             are viewed together on one page in Quick. Every analysis and dashboard
      *             contains at least one sheet. Each sheet contains at least one visualization widget, for
      *             example a chart, pivot table, or narrative insight. Sheets can be associated with other
      *             components, such as controls, filters, and so on.</p>
@@ -120856,6 +128535,7 @@ export namespace quicksight {
          * - `INTERACTIVE` : Creates a sheet for an interactive dashboard.
          */
         contentType?: enums.quicksight.TemplateSheetContentType;
+        customActionDefaults?: outputs.quicksight.TemplateVisualCustomActionDefaults;
         /**
          * A description of the sheet.
          */
@@ -122552,6 +130232,10 @@ export namespace quicksight {
         trigger: enums.quicksight.TemplateVisualCustomActionTrigger;
     }
 
+    export interface TemplateVisualCustomActionDefaults {
+        highlightOperation?: outputs.quicksight.TemplateVisualHighlightOperation;
+    }
+
     export interface TemplateVisualCustomActionOperation {
         /**
          * The filter operation that filters data included in a visual or in an entire sheet.
@@ -122571,6 +130255,10 @@ export namespace quicksight {
         urlOperation?: outputs.quicksight.TemplateCustomActionUrlOperation;
     }
 
+    export interface TemplateVisualHighlightOperation {
+        trigger: enums.quicksight.TemplateVisualHighlightTrigger;
+    }
+
     export interface TemplateVisualInteractionOptions {
         /**
          * The context menu options for a visual.
@@ -122587,6 +130275,21 @@ export namespace quicksight {
          * The availaiblity status of a visual's menu options.
          */
         availabilityStatus?: enums.quicksight.TemplateDashboardBehavior;
+    }
+
+    export interface TemplateVisualMessageConfiguration {
+        description?: string;
+        descriptionVisibility?: enums.quicksight.TemplateVisibility;
+        enabled?: boolean;
+        linkText?: string;
+        linkUrl?: string;
+        linkVisibility?: enums.quicksight.TemplateVisibility;
+        title?: string;
+        titleVisibility?: enums.quicksight.TemplateVisibility;
+    }
+
+    export interface TemplateVisualMessages {
+        noDataMessage?: outputs.quicksight.TemplateVisualMessageConfiguration;
     }
 
     export interface TemplateVisualPalette {
@@ -123051,10 +130754,10 @@ export namespace quicksight {
          *             following:</p>
          *          <ul>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+         *                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
          *             </li>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+         *                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
          *             </li>
          *             <li>
          *                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -123136,7 +130839,7 @@ export namespace quicksight {
     /**
      * <p>The theme colors that apply to UI and to charts, excluding data colors. The colors
      *             description is a hexadecimal color code that consists of six alphanumerical characters,
-     *             prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Amazon Quick</a> in the <i>Amazon Quick User
+     *             prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Quick</a> in the <i>Quick User
      *                 Guide.</i>
      *          </p>
      */
@@ -123226,7 +130929,7 @@ export namespace quicksight {
          */
         arn?: string;
         /**
-         * <p>The Amazon Quick-defined ID of the theme that a custom theme inherits from. All
+         * <p>The Quick-defined ID of the theme that a custom theme inherits from. All
          *             themes initially inherit from a default Quick theme.</p>
          */
         baseThemeId?: string;
@@ -124308,6 +132011,25 @@ export namespace rds {
         address?: string;
     }
 
+    export interface IntegrationStatistics {
+        /**
+         * The replication lag of the integration, in milliseconds.
+         */
+        replicationLagMilliseconds?: number;
+        /**
+         * The number of tables that have been dropped from replication.
+         */
+        tablesDropped?: number;
+        /**
+         * The number of tables that are in an error state.
+         */
+        tablesErrored?: number;
+        /**
+         * The number of tables that are replicating.
+         */
+        tablesReplicating?: number;
+    }
+
     /**
      * The ``OptionConfiguration`` property type specifies an individual option, and its settings, within an ``AWS::RDS::OptionGroup`` resource.
      */
@@ -124491,6 +132213,81 @@ export namespace redshift {
 }
 
 export namespace redshiftserverless {
+    /**
+     * The endpoint used to connect to Amazon Redshift Serverless with express configuration. The port is always 5439. Not returned in AWS Regions where the endpoint is not yet available.
+     */
+    export interface EndpointProperties {
+        /**
+         * The DNS address of the endpoint.
+         */
+        address?: string;
+        /**
+         * The port that Amazon Redshift Serverless listens on. The value is always 5439.
+         */
+        port?: number;
+    }
+
+    export interface ExpressConfigurationConfigParameter {
+        parameterKey?: string;
+        parameterValue?: string;
+    }
+
+    /**
+     * The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
+     */
+    export interface LoggingConfigurationProperties {
+        /**
+         * The destination type for log publishing.
+         */
+        logDestinationType?: enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType;
+        /**
+         * The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+         */
+        logExports?: enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem[];
+        /**
+         * Whether to enable or disable S3 Tables log publishing.
+         */
+        s3TableAction?: enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesS3TableAction;
+        /**
+         * The scope for S3 Tables publishing.
+         */
+        s3TableGranularity?: enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity;
+        /**
+         * The KMS key used to encrypt the published S3 Tables.
+         */
+        s3TableKmsKeyId?: string;
+        /**
+         * The system tables (or "all") to publish to S3 Tables.
+         */
+        s3TableNames?: string[];
+        /**
+         * The current state of S3 Tables log publishing.
+         */
+        s3TablePublishStatus?: outputs.redshiftserverless.LoggingConfigurationPropertiesS3TablePublishStatusProperties;
+    }
+
+    /**
+     * The current state of S3 Tables log publishing.
+     */
+    export interface LoggingConfigurationPropertiesS3TablePublishStatusProperties {
+        /**
+         * True when enrolled in every current and future system table rather than an explicit list.
+         */
+        enabledAll?: boolean;
+        /**
+         * Map of system table name to the last ingestion time (ISO-8601).
+         */
+        lastIngestionTimes?: {[key: string]: string};
+        /**
+         * The identifier of the namespace in the S3 table bucket that holds the published tables.
+         */
+        s3TableNamespace?: string;
+        /**
+         * The system tables currently being published.
+         */
+        s3Tables?: string[];
+    }
+
     export interface Namespace {
         /**
          * The Amazon Resource Name (ARN) for the namespace's admin user credentials secret.
@@ -125607,6 +133404,10 @@ export namespace route53 {
          */
         enableSni?: boolean;
         /**
+         * Whether the health check targets a public endpoint or a private endpoint inside a VPC. Defaults to PUBLIC. Adding this property to an existing health check's template replaces the health check; leave it unset for existing public health checks.
+         */
+        endpointType?: enums.route53.HealthCheckConfigPropertiesEndpointType;
+        /**
          * The number of consecutive health checks that an endpoint must pass or fail for Amazon Route 53 to change the current status of the endpoint from unhealthy to healthy or vice versa. For more information, see [How Amazon Route 53 Determines Whether an Endpoint Is Healthy](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html) in the *Amazon Route 53 Developer Guide* .
          *
          * `FailureThreshold` is not supported when you specify a value for `Type` of `RECOVERY_CONTROL` .
@@ -125642,6 +133443,10 @@ export namespace route53 {
          * In addition, if the value that you specify for `Type` is `HTTP` , `HTTPS` , `HTTP_STR_MATCH` , or `HTTPS_STR_MATCH` , Route 53 passes the value of `FullyQualifiedDomainName` in the `Host` header, as it does when you specify a value for `IPAddress` . If the value of `Type` is `TCP` , Route 53 doesn't pass a `Host` header.
          */
         fullyQualifiedDomainName?: string;
+        /**
+         * The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
+         */
+        healthCheckSourceId?: string;
         /**
          * The number of child health checks that are associated with a `CALCULATED` health check that Amazon Route 53 must consider healthy for the `CALCULATED` health check to be considered healthy. To specify the child health checks that you want to associate with a `CALCULATED` health check, use the [ChildHealthChecks](https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHealthCheck.html#Route53-UpdateHealthCheck-request-ChildHealthChecks) element.
          *
@@ -125760,20 +133565,97 @@ export namespace route53 {
     }
 
     /**
-     * A complex type that contains an optional comment about your hosted zone. If you don't want to specify a comment, omit both the ``HostedZoneConfig`` and ``Comment`` elements.
+     * <p>A complex type that contains the VPC, subnets, and security groups for a health check source. You can't change these values after you create the source.</p>
+     */
+    export interface HealthCheckSourceConfig {
+        /**
+         * <p>A complex type that contains one <code>SubnetConfiguration</code> element for each Availability Zone that Route 53 uses for private endpoint health checks in the Amazon Web Services Region. Each element must be in a different Availability Zone. Most Regions require three elements. Regions that have only two such Availability Zones, such as US West (N. California), require two elements. Route 53 creates network interfaces in each subnet and sends health check requests from all of them.</p>
+         */
+        subnetConfigurationList: outputs.route53.HealthCheckSourceSubnetConfiguration[];
+        /**
+         * <p>The ID of the VPC that contains the subnets for the health check source. All subnets in <code>SubnetConfigurationList</code> must belong to this VPC.</p>
+         */
+        vpcId: string;
+    }
+
+    /**
+     * <p>A complex type that identifies one subnet for a health check source and the security groups that Route 53 associates with the network interfaces that it creates in that subnet.</p>
+     */
+    export interface HealthCheckSourceSubnetConfiguration {
+        /**
+         * <p>The ID of the Availability Zone that contains the subnet, for example <code>use1-az1</code>. Specify the Availability Zone ID, not the Availability Zone name. Each subnet in a health check source must be in a different Availability Zone.</p>
+         */
+        availabilityZoneId: string;
+        /**
+         * <p>The IDs of one to ten security groups in the same VPC to associate with the network interfaces that Route 53 creates in this subnet. The security groups must allow outbound traffic to the endpoints that the health checks monitor.</p>
+         */
+        securityGroupIdList: string[];
+        /**
+         * <p>The ID of the subnet. The subnet must have free IP addresses for the network interfaces that Route 53 creates.</p>
+         */
+        subnetId: string;
+    }
+
+    /**
+     * A Change Guardrail setting for a hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change.
+     */
+    export interface HostedZoneChangeGuardrail {
+        /**
+         * The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
+         */
+        name: enums.route53.HostedZoneChangeGuardrailName;
+        /**
+         * The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.
+         */
+        status: enums.route53.HostedZoneChangeGuardrailStatus;
+    }
+
+    /**
+     * The change history feature of a hosted zone. This complex type is read-only and reports whether change history is enabled and, when enabled, the earliest time the hosted zone's change history can be read from.
+     */
+    export interface HostedZoneChangeHistory {
+        /**
+         * The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when ``Status`` is ``ENABLED``.
+         */
+        retentionStartsAt?: string;
+        /**
+         * Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.
+         */
+        status?: enums.route53.HostedZoneChangeHistoryStatus;
+    }
+
+    /**
+     * A complex type that contains an optional comment about your hosted zone and the hosted zone's service tier. If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
      */
     export interface HostedZoneConfig {
         /**
          * Any comments that you want to include about the hosted zone.
          */
         comment?: string;
+        /**
+         * The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.
+         */
+        hostedZoneTier?: enums.route53.HostedZoneConfigHostedZoneTier;
     }
 
     /**
      * Represents the features configuration for a hosted zone, including the status of various features and any associated failure reasons.
      */
     export interface HostedZoneFeatures {
+        /**
+         * The Change Guardrail settings for the hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other guardrails are available only on the advanced tier.
+         */
+        changeGuardrails?: outputs.route53.HostedZoneChangeGuardrail[];
+        /**
+         * The change history setting for the hosted zone. This property is read-only and reports whether change history is enabled for the hosted zone.
+         */
+        changeHistory?: outputs.route53.HostedZoneChangeHistory;
         enableAcceleratedRecovery?: boolean;
+        /**
+         * Enables public DNS fallback for a private hosted zone. When a query for a name in the private hosted zone matches no existing name, Route 53 falls back to public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.
+         *  Supported on private hosted zones only, and only when the hosted zone is on the advanced tier.
+         */
+        enablePublicDnsFallback?: boolean;
     }
 
     /**
@@ -125818,6 +133700,17 @@ export namespace route53 {
         hostedZoneId: string;
     }
 
+    export interface RecordSetAzAffinity {
+        /**
+         * The ID of the location, for example an Availability Zone ID such as use1-az1, or a Region such as us-east-1.
+         */
+        locationId: string;
+        /**
+         * The type of the source location that the record set's answers apply to.
+         */
+        locationType: enums.route53.RecordSetAzAffinityLocationType;
+    }
+
     export interface RecordSetCidrRoutingConfig {
         /**
          * The CIDR collection ID.
@@ -125847,6 +133740,26 @@ export namespace route53 {
 }
 
 export namespace route53globalresolver {
+    /**
+     * A private DNS IP address of the core network endpoint. Specify exactly one of Ipv4Address or Ipv6Address. The IP address is the key of the entry: changing it adds the new address and then removes the old one.
+     */
+    export interface CoreNetworkEndpointIpAddress {
+        /**
+         * Lowercase DNS label for the IP address. The service appends the endpoint ID to build the DNS name. The label of an existing IP address cannot be changed; to use a new label, change the IP address too.
+         */
+        dnsLabel: string;
+        ipv4Address?: string;
+        ipv6Address?: string;
+        /**
+         * ALL to serve the IP address in every available region of the endpoint, or REGIONAL to serve it only in Regions.
+         */
+        regionScope: enums.route53globalresolver.CoreNetworkEndpointRegionScope;
+        /**
+         * Regions that serve the IP address. Required when RegionScope is REGIONAL and not allowed when it is ALL. Must be a subset of AvailableRegions.
+         */
+        regions?: string[];
+    }
+
 }
 
 export namespace route53profiles {
@@ -126008,6 +133921,24 @@ export namespace route53recoveryreadiness {
 
 export namespace route53resolver {
     /**
+     * Configuration for an AutoAllowlist rule, which observes the domains resolved in the DNS traffic of the VPCs associated with the rule group. To review the observed domains, call ListFirewallRuleDomains. The rule allows only the domains on its managed domain list: the domains copied from ImportFromFirewallDomainListId when the rule is created and the domains that you add with UpdateFirewallDomains, such as suggestions that you approve. The rule is ALLOW-only, takes no Qtype or block settings, and uses INSPECT_REDIRECTION_DOMAIN. If CloudFormation replaces the rule group, for example when you change Name, or you remove this rule, DNS Firewall deletes the rule's domain list and the domains you added to it, and a new rule starts without the old rule's suggestions or denied domains; set UpdateReplacePolicy to Retain to keep the old rule group and its list. An AutoAllowlist rule that this stack did not create, for example one in an imported rule group, is left in place with its domain list when you remove it from the template; delete it with DeleteFirewallRule. If an update that removes the rule later rolls back, CloudFormation can recreate the rule but cannot restore the removed managed list or its domains.
+     */
+    export interface FirewallRuleGroupAutoAllowlistConfig {
+        /**
+         * The ID of the managed domain list that DNS Firewall creates for the rule; the rule allows the domains on this list. Read-only.
+         */
+        autoAllowlistFirewallDomainListId?: string;
+        /**
+         * Optional ID of a domain list in this account whose domains DNS Firewall copies onto the rule's domain list after it creates the rule. It must be a standard, regional list that you own. When the stack creates the rule, it waits while the source is importing or updating, and fails if the source is in a terminal state other than COMPLETE. If the stack operation that creates the rule group also creates the source list with Domains, add a DependsOn on the list: with a Ref alone, CloudFormation can start the rule group before the list's domains are added, and the stack can then fail or the rule can copy none of them. DNS Firewall uses it only for that copy: changing or removing it later does not modify the rule, which keeps reporting the ID it was created with. Drift detection reports a changed or added ID until the template matches the rule again; it does not report a removed ID. When the stack creates the rule, it also waits for the copy: the operation stays in progress until GetFirewallDomainList on AutoAllowlistFirewallDomainListId reports COMPLETE, and fails, rolling the change back, if the copy ends in COMPLETE_IMPORT_FAILED; this needs the route53resolver:GetFirewallDomainList permission. While the copy runs, the rule allows only the domains copied so far, so when you replace a rule that allows the source list, keep that rule in the same update and remove it in a later stack update. If the rule group already has an AutoAllowlist rule, for example one created with the console, the stack takes that rule over instead: it changes at most its Priority, reads no source, copies nothing and does not wait, and the rule keeps its own domain list; a template whose ImportFromFirewallDomainListId differs from the one that rule was created with is rejected. Before you remove a rule that allows the source list, add those domains to the AutoAllowlistFirewallDomainListId list with UpdateFirewallDomains.
+         */
+        importFromFirewallDomainListId?: string;
+        /**
+         * The look-back window, in hours (1 to 168), of DNS traffic that DNS Firewall uses for the initial set of observed domains, from the VPCs associated with the rule group when the rule is created. It does not add domains to the rule's domain list. A rule created together with its rule group has no associated VPCs yet; the stack does not wait for the analysis, so associations created in the same stack are usually included. When the stack creates the rule with ImportFromFirewallDomainListId, it first waits for the copy, so those associations can miss the initial suggestions when the copy takes more than about two minutes, for example for a large list. To be certain, add the rule in a stack update after the rule group is associated. Cannot be changed after creation: because this is not a create-only property, CloudFormation accepts a changed value in a change set and the stack update then fails while it runs.
+         */
+        initialDataTimeframeHours: number;
+    }
+
+    /**
      * Configuration for an advanced content category rule type.
      */
     export interface FirewallRuleGroupFirewallAdvancedContentCategoryConfig {
@@ -126093,6 +134024,7 @@ export namespace route53resolver {
      * Firewall rule type union. Exactly one member must be set. Mutually exclusive with FirewallDomainListId and DnsThreatProtection/ConfidenceThreshold.
      */
     export interface FirewallRuleGroupFirewallRuleType {
+        autoAllowlist?: outputs.route53resolver.FirewallRuleGroupAutoAllowlistConfig;
         firewallAdvancedContentCategory?: outputs.route53resolver.FirewallRuleGroupFirewallAdvancedContentCategoryConfig;
         firewallAdvancedThreatCategory?: outputs.route53resolver.FirewallRuleGroupFirewallAdvancedThreatCategoryConfig;
         partnerThreatProtection?: outputs.route53resolver.FirewallRuleGroupPartnerThreatProtectionConfig;
@@ -126642,11 +134574,11 @@ export namespace rum {
 export namespace s3 {
     export interface AccessGrantGrantee {
         /**
-         * The unique identifier of the Grantee
+         * The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
          */
         granteeIdentifier: string;
         /**
-         * Configures the transfer acceleration state for an Amazon S3 bucket.
+         * The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
          */
         granteeType: enums.s3.AccessGrantGranteeGranteeType;
     }
@@ -128162,6 +136094,7 @@ export namespace s3 {
          * This property contains the details of the AWS Organization for the S3 Storage Lens configuration.
          */
         awsOrg?: outputs.s3.StorageLensAwsOrg;
+        costAndUsageReportsPublish?: outputs.s3.StorageLensCostAndUsageReportsPublish;
         /**
          * This property contains the details of this S3 Storage Lens configuration's metrics export.
          */
@@ -128182,6 +136115,7 @@ export namespace s3 {
          * This property contains the details of the bucket and or Regions included for Amazon S3 Storage Lens configuration.
          */
         include?: outputs.s3.StorageLensBucketsAndRegions;
+        intAccessTiers?: outputs.s3.StorageLensIntAccessTiers;
         /**
          * Specifies whether the Amazon S3 Storage Lens configuration is enabled or disabled.
          */
@@ -128194,6 +136128,38 @@ export namespace s3 {
          * The ARN for the Amazon S3 Storage Lens configuration.
          */
         storageLensArn?: string;
+    }
+
+    /**
+     * Prefix-level settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+     */
+    export interface StorageLensCostAndUsageReportsPrefixLevel {
+        /**
+         * Specifies whether publishing prefix-level metrics to AWS Cost and Usage Reports is enabled or disabled.
+         */
+        isEnabled: boolean;
+        selectionCriteria?: outputs.s3.StorageLensCostAndUsageReportsSelectionCriteria;
+    }
+
+    /**
+     * Settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+     */
+    export interface StorageLensCostAndUsageReportsPublish {
+        prefixLevel?: outputs.s3.StorageLensCostAndUsageReportsPrefixLevel;
+    }
+
+    /**
+     * Selection criteria for the data that Amazon S3 Storage Lens publishes to AWS Cost and Usage Reports.
+     */
+    export interface StorageLensCostAndUsageReportsSelectionCriteria {
+        /**
+         * The maximum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MaxDepth defaults to 3.
+         */
+        maxDepth?: number;
+        /**
+         * The minimum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MinDepth defaults to 1.
+         */
+        minDepth?: number;
     }
 
     /**
@@ -128390,6 +136356,16 @@ export namespace s3 {
     export interface StorageLensGroupTag {
         key: string;
         value: string;
+    }
+
+    /**
+     * Metric breakdown per Intelligent-Tiering access tiers.
+     */
+    export interface StorageLensIntAccessTiers {
+        /**
+         * Specifies whether metric breakdown per Intelligent-Tiering access tiers is enabled or disabled.
+         */
+        isEnabled?: boolean;
     }
 
     /**
@@ -128972,6 +136948,101 @@ export namespace s3outposts {
 
 export namespace s3tables {
     /**
+     * Specifies the AWS Organization for an organization-level Storage Lens configuration.
+     */
+    export interface StorageLensAwsOrg {
+        /**
+         * The ARN of the AWS Organization.
+         */
+        arn: string;
+    }
+
+    /**
+     * Specifies whether Storage Lens metrics are published to CloudWatch.
+     */
+    export interface StorageLensCloudWatchMetrics {
+        /**
+         * Indicates whether CloudWatch publishing is enabled.
+         */
+        isEnabled: boolean;
+    }
+
+    /**
+     * Specifies where Storage Lens metrics are exported.
+     */
+    export interface StorageLensDataExport {
+        cloudWatchMetrics?: outputs.s3tables.StorageLensCloudWatchMetrics;
+        s3BucketDestination?: outputs.s3tables.StorageLensS3BucketDestination;
+        storageLensTableDestination?: outputs.s3tables.StorageLensTableDestination;
+    }
+
+    /**
+     * Specifies encryption settings for an export destination
+     */
+    export interface StorageLensEncryptionConfiguration {
+        /**
+         * ARN of the KMS key to use for encryption
+         */
+        kmsKeyArn?: string;
+        /**
+         * Server-side encryption algorithm
+         */
+        sseAlgorithm: enums.s3tables.StorageLensEncryptionConfigurationSseAlgorithm;
+    }
+
+    /**
+     * Specifies the general purpose S3 bucket destination for the Storage Lens metrics export.
+     */
+    export interface StorageLensS3BucketDestination {
+        /**
+         * The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration.
+         */
+        accountId: string;
+        /**
+         * The ARN of the destination bucket.
+         */
+        arn: string;
+        encryption?: outputs.s3tables.StorageLensEncryptionConfiguration;
+        /**
+         * The export format.
+         */
+        format: enums.s3tables.StorageLensS3BucketDestinationFormat;
+        /**
+         * The schema version of the export file.
+         */
+        outputSchemaVersion: enums.s3tables.StorageLensS3BucketDestinationOutputSchemaVersion;
+        /**
+         * The prefix under which the export is written.
+         */
+        prefix?: string;
+    }
+
+    /**
+     * Specifies a set of table buckets and regions that scope the Storage Lens configuration. Include and Exclude cannot both be set.
+     */
+    export interface StorageLensScope {
+        /**
+         * The list of AWS Regions.
+         */
+        regions?: string[];
+        /**
+         * The list of table bucket ARNs.
+         */
+        tableBuckets?: string[];
+    }
+
+    /**
+     * Specifies whether Storage Lens metrics are exported to S3 Tables in the account.
+     */
+    export interface StorageLensTableDestination {
+        encryption?: outputs.s3tables.StorageLensEncryptionConfiguration;
+        /**
+         * Indicates whether the S3 Tables export is enabled.
+         */
+        isEnabled: boolean;
+    }
+
+    /**
      * Specifies encryption settings for the table bucket
      */
     export interface TableBucketEncryptionConfiguration {
@@ -128986,6 +137057,21 @@ export namespace s3tables {
     }
 
     /**
+     * Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a table bucket.
+     */
+    export interface TableBucketLoggingConfiguration {
+        /**
+         * The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the table bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple table buckets to the same target bucket. In this case, choose a different TargetPrefix for each table bucket so that you can tell their log objects apart.
+         */
+        targetBucket: string;
+        targetObjectKeyFormat: outputs.s3tables.TableBucketTargetObjectKeyFormat;
+        /**
+         * The prefix for the keys of the log objects that are delivered to the target bucket.
+         */
+        targetPrefix: string;
+    }
+
+    /**
      * Settings governing the Metric configuration for the table bucket.
      */
     export interface TableBucketMetricsConfiguration {
@@ -128993,6 +137079,16 @@ export namespace s3tables {
          * Indicates whether Metrics are enabled.
          */
         status?: enums.s3tables.TableBucketMetricsConfigurationStatus;
+    }
+
+    /**
+     * Amazon S3 keys for log objects are partitioned in the following format: [TargetPrefix][SourceAccountId]/[SourceRegion]/[SourceTableBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+     */
+    export interface TableBucketPartitionedPrefix {
+        /**
+         * The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+         */
+        partitionDateSource: enums.s3tables.TableBucketPartitionedPrefixPartitionDateSource;
     }
 
     /**
@@ -129043,6 +137139,13 @@ export namespace s3tables {
          * The storage class for the table bucket
          */
         storageClass?: enums.s3tables.TableBucketStorageClassConfigurationStorageClass;
+    }
+
+    /**
+     * The key format of the log objects. Only PartitionedPrefix is supported.
+     */
+    export interface TableBucketTargetObjectKeyFormat {
+        partitionedPrefix: outputs.s3tables.TableBucketPartitionedPrefix;
     }
 
     /**
@@ -129305,6 +137408,12 @@ export namespace s3vectors {
          * Non-filterable metadata keys allow you to enrich vectors with additional context during storage and retrieval. Unlike default metadata keys, these keys cannot be used as query filters. Non-filterable metadata keys can be retrieved but cannot be searched, queried, or filtered. You can access non-filterable metadata keys of your vectors after finding the vectors.
          */
         nonFilterableMetadataKeys?: string[];
+        textSearchConfigurations?: outputs.s3vectors.IndexTextSearchConfiguration[];
+    }
+
+    export interface IndexTextSearchConfiguration {
+        language?: enums.s3vectors.IndexTextSearchConfigurationLanguage;
+        metadataKey: string;
     }
 
     /**
@@ -130037,6 +138146,38 @@ export namespace sagemaker {
          * A cron expression that specifies the schedule that SageMaker follows when updating the AMI.
          */
         scheduleExpression: string;
+    }
+
+    /**
+     * Priority class configuration.
+     */
+    export interface ClusterSchedulerConfigPriorityClass {
+        /**
+         * Name of the priority class.
+         */
+        name: string;
+        /**
+         * Weight of the priority class. Range 0-100, default 0.
+         */
+        weight: number;
+    }
+
+    /**
+     * Cluster policy configuration.
+     */
+    export interface ClusterSchedulerConfigSchedulerConfig {
+        /**
+         * When enabled, entities borrow idle compute based on assigned FairShareWeight.
+         */
+        fairShare?: enums.sagemaker.ClusterSchedulerConfigSchedulerConfigFairShare;
+        /**
+         * Configuration for sharing idle compute resources across entities.
+         */
+        idleResourceSharing?: enums.sagemaker.ClusterSchedulerConfigSchedulerConfigIdleResourceSharing;
+        /**
+         * List of priority class configurations.
+         */
+        priorityClasses?: outputs.sagemaker.ClusterSchedulerConfigPriorityClass[];
     }
 
     /**
@@ -131353,6 +139494,20 @@ export namespace sagemaker {
     }
 
     /**
+     * Limits the requests per second that the endpoint accepts from other AWS Regions. The limit is MaxCrossRegionPercentPerEndpoint percent of MaxInvocationsPerSecondPerInstance multiplied by the number of InService instances, shared by all production variants and inference components of the endpoint. Requests from the endpoint's own Region are not counted. Not supported with serverless variants or AsyncInferenceConfig. If you don't specify it, requests from other Regions are not limited.
+     */
+    export interface EndpointConfigCrossRegionTrafficConfig {
+        /**
+         * The percentage of the endpoint's capacity (MaxInvocationsPerSecondPerInstance multiplied by the number of InService instances) that requests from other Regions can use. Valid values are 1 to 100.
+         */
+        maxCrossRegionPercentPerEndpoint: number;
+        /**
+         * The number of invocations per second that one InService instance can serve, used to size the limit on requests from other Regions. One value applies to every production variant, whatever its instance type. Valid values are 1 to 10000.
+         */
+        maxInvocationsPerSecondPerInstance: number;
+    }
+
+    /**
      * Specifies how to capture endpoint data for model monitor. The data capture configuration applies to all production variants hosted at the endpoint.
      */
     export interface EndpointConfigDataCaptureConfig {
@@ -131669,6 +139824,20 @@ export namespace sagemaker {
     export interface ExperimentTrialComponentStatus {
         message?: string;
         primaryStatus?: string;
+    }
+
+    /**
+     * The number of cluster nodes that the extension applies to, and how many of them run the requested extension version.
+     */
+    export interface ExtensionNodeSummary {
+        /**
+         * The number of cluster nodes that run the requested extension version.
+         */
+        activeCount: number;
+        /**
+         * The number of cluster nodes that the extension applies to.
+         */
+        totalCount: number;
     }
 
     export interface FeatureGroupDataCatalogConfig {
@@ -132183,6 +140352,86 @@ export namespace sagemaker {
          * The name of the shadow variant.
          */
         shadowModelVariantName: string;
+    }
+
+    /**
+     * How the Inference Router submits a request to a destination.
+     */
+    export interface InferenceRouterAsyncInferenceClientConfig {
+        /**
+         * How long, in seconds, a request can wait for a destination to pick it up before it expires. The default is 900.
+         */
+        maxTimeInBacklogSeconds?: number;
+    }
+
+    /**
+     * Set this when the routing target's destinations are asynchronous inference endpoints. A routing target without it serves real-time requests.
+     */
+    export interface InferenceRouterAsyncInferenceConfig {
+        clientConfig?: outputs.sagemaker.InferenceRouterAsyncInferenceClientConfig;
+        outputConfig: outputs.sagemaker.InferenceRouterAsyncInferenceOutputConfig;
+    }
+
+    /**
+     * The SNS topics the Inference Router publishes a completion to. The notification carries the location of the result, not the result.
+     */
+    export interface InferenceRouterAsyncInferenceNotificationConfig {
+        /**
+         * The ARN of a standard (not FIFO) SNS topic to notify when a request fails. It can be in any Region.
+         */
+        errorTopic?: string;
+        /**
+         * The ARN of a standard (not FIFO) SNS topic to notify when a request succeeds. It can be in any Region.
+         */
+        successTopic?: string;
+    }
+
+    /**
+     * Where the results of asynchronous requests are written. Every destination of the routing target writes to these paths.
+     */
+    export interface InferenceRouterAsyncInferenceOutputConfig {
+        /**
+         * The AWS KMS key that encrypts the results. If any destination is in a different account or Region from the Inference Router, use a key ARN or an alias ARN.
+         */
+        kmsKeyId?: string;
+        notificationConfig?: outputs.sagemaker.InferenceRouterAsyncInferenceNotificationConfig;
+        /**
+         * The Amazon S3 location for failed requests. It can be in any Region and account.
+         */
+        s3FailurePath: string;
+        /**
+         * The Amazon S3 location for successful results. It can be in any Region and account.
+         */
+        s3OutputPath: string;
+    }
+
+    /**
+     * One placement of a routing target's model. ResourceArn is the destination's identity: changing it is a removal plus an addition.
+     */
+    export interface InferenceRouterDestination {
+        /**
+         * The ARN of a SageMaker endpoint or inference component that serves the routing target. It can be in any Region and account within the Inference Router's partition.
+         */
+        resourceArn: string;
+    }
+
+    /**
+     * A named logical model within the Inference Router. Callers pass Name on the inference request to select which model serves it.
+     */
+    export interface InferenceRouterRoutingTarget {
+        asyncInferenceConfig?: outputs.sagemaker.InferenceRouterAsyncInferenceConfig;
+        /**
+         * The endpoints and inference components that serve this routing target.
+         */
+        destinations: outputs.sagemaker.InferenceRouterDestination[];
+        /**
+         * The logical model name a caller passes at invoke time. Unique within an Inference Router.
+         */
+        name: string;
+        /**
+         * How the router prefers this routing target's destinations. LocalRegionFirst (the default) uses destinations in the router's Region first, then the others, each group in the order listed. InstancePoolOrder, for asynchronous routing targets only, tries destinations in order of the best instance pool they can serve from now. In both, degraded destinations are used after the others. If omitted, LocalRegionFirst is used and returned.
+         */
+        routingPreference?: enums.sagemaker.InferenceRouterRoutingTargetRoutingPreference;
     }
 
     /**
@@ -136234,6 +144483,27 @@ export namespace scheduler {
     }
 
     /**
+     * EventBridge PutEvent V2 predefined target type
+     */
+    export interface ScheduleEventBridgePutEventsV2Parameters {
+        /**
+         * Free-form string, with a maximum of 128 characters, used to decide what fields to expect in the event detail.
+         */
+        detailType: string;
+        /**
+         * The source of the event.
+         */
+        source: string;
+    }
+
+    /**
+     * EventBridge PutRawEvent predefined target type
+     */
+    export interface ScheduleEventBridgePutRawEventsParameters {
+        metadata?: {[key: string]: string};
+    }
+
+    /**
      * Flexible time window allows configuration of a window within which a schedule can be invoked
      */
     export interface ScheduleFlexibleTimeWindow {
@@ -136365,6 +144635,8 @@ export namespace scheduler {
          * The templated target type for the EventBridge [`PutEvents`](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PutEvents.html) API operation.
          */
         eventBridgeParameters?: outputs.scheduler.ScheduleEventBridgeParameters;
+        eventBridgePutEventsV2Parameters?: outputs.scheduler.ScheduleEventBridgePutEventsV2Parameters;
+        eventBridgePutRawEventsParameters?: outputs.scheduler.ScheduleEventBridgePutRawEventsParameters;
         /**
          * The text, or well-formed JSON, passed to the target. If you are configuring a templated Lambda, AWS Step Functions, or Amazon EventBridge target, the input must be a well-formed JSON. For all other target types, a JSON is not required. If you do not specify anything for this field, EventBridge Scheduler delivers a default notification to the target.
          */
@@ -136425,6 +144697,14 @@ export namespace secretsmanager {
          * The ARN of the KMS key that Secrets Manager used to encrypt the superuser secret, if you use the alternating users strategy and the superuser secret is encrypted with a customer managed key. You don't need to specify this property if the superuser secret is encrypted using the key aws/secretsmanager. CloudFormation grants the execution role for the Lambda rotation function Decrypt, DescribeKey, and GenerateDataKey permission to the key in this property.
          */
         masterSecretKmsKeyArn?: string;
+        /**
+         * The ARN of an IAM managed policy to use as the permissions boundary for the execution role that CloudFormation creates for the Lambda rotation function.
+         */
+        permissionsBoundaryArn?: string;
+        /**
+         * The ARN of an IAM role to use as this function's execution role. If a role isn't specified, one is created for you automatically. This parameter cannot be used together with PermissionsBoundaryArn.
+         */
+        roleArn?: string;
         /**
          * The name of the Lambda rotation function.
          */
@@ -136932,6 +145212,10 @@ export namespace securityagent {
          */
         actors?: outputs.securityagent.PentestActor[];
         /**
+         * Client certificates that AWS Security Agent presents to target hosts that require mutual TLS (mTLS)
+         */
+        clientCertificates?: outputs.securityagent.PentestClientCertificate[];
+        /**
          * List of documents providing additional context for the pentest
          */
         documents?: outputs.securityagent.PentestDocumentInfo[];
@@ -136993,6 +145277,24 @@ export namespace securityagent {
          * Whether CI/CD pentesting is enabled. When enabled, the pentest must have at least one entry in Assets.IntegratedRepositories
          */
         enabled: boolean;
+    }
+
+    /**
+     * Client certificate presented during the TLS handshake to the hosts it applies to
+     */
+    export interface PentestClientCertificate {
+        /**
+         * Name of the client certificate, unique within the pentest
+         */
+        name: string;
+        /**
+         * Target hosts the certificate applies to, as https://host[:port] origins
+         */
+        origins: string[];
+        /**
+         * ARN of the Secrets Manager secret that holds the certificate and private key
+         */
+        secretArn: string;
     }
 
     /**
@@ -137476,7 +145778,8 @@ export namespace securityhub {
         /**
          * The condition to apply to a string value when filtering Security Hub CSPM findings.
          *  To search for values that have the filter value, use one of the following comparison operators:
-         *   +  To search for values that include the filter value, use ``CONTAINS``. For example, the filter ``Title CONTAINS CloudFront`` matches findings that have a ``Title`` that includes the string CloudFront.
+         *   +  To search for values that include the filter value, use ``CONTAINS``. For example, the filter ``Title CONTAINS CloudFront`` matches findings that have a ``Title`` that includes the string ``CloudFront``.
+         *   +  To search for values that contain a word matching the filter value, regardless of case, use ``CONTAINS_WORD``. For example, the filter ``Title CONTAINS_WORD lambda`` matches a finding whose ``Title`` is ``GuardDuty Lambda Protection``, because the ``Title`` contains the word Lambda. Including special characters in the filter value might produce unexpected search results.
          *   +  To search for values that exactly match the filter value, use ``EQUALS``. For example, the filter ``AwsAccountId EQUALS 123456789012`` only matches findings that have an account ID of ``123456789012``.
          *   +  To search for values that start with the filter value, use ``PREFIX``. For example, the filter ``ResourceRegion PREFIX us`` matches findings that have a ``ResourceRegion`` that starts with ``us``. A ``ResourceRegion`` that starts with a different value, such as ``af``, ``ap``, or ``ca``, doesn't match.
          *
@@ -138174,6 +146477,17 @@ export namespace securityhub {
         scopeValues?: string[];
     }
 
+    export interface ConnectorGcpProviderConfiguration {
+        awsConfigConnectorArn: string;
+        gcpRegions: string[];
+        scopeConfiguration: outputs.securityhub.ConnectorGcpScopeConfiguration;
+    }
+
+    export interface ConnectorGcpScopeConfiguration {
+        scopeType: enums.securityhub.ConnectorGcpScopeConfigurationScopeType;
+        scopeValues?: string[];
+    }
+
     /**
      * Represents a specific health issue detected for a connector.
      */
@@ -138188,8 +146502,12 @@ export namespace securityhub {
         message: string;
     }
 
+    /**
+     * The CSPM provider configuration for the connector
+     */
     export interface ConnectorProvider {
-        azure: outputs.securityhub.ConnectorAzureProviderConfiguration;
+        azure?: outputs.securityhub.ConnectorAzureProviderConfiguration;
+        gcp?: outputs.securityhub.ConnectorGcpProviderConfiguration;
     }
 
     /**
@@ -138217,6 +146535,35 @@ export namespace securityhub {
         scopeType: enums.securityhub.ConnectorV2AzureScopeConfigurationScopeType;
         /**
          * The list of scope values for the Azure connector
+         */
+        scopeValues?: string[];
+    }
+
+    /**
+     * The configuration settings required to establish an integration between AWS Security Hub and GCP
+     */
+    export interface ConnectorV2GcpProviderConfiguration {
+        /**
+         * The ARN of the AWS Config connector used for the GCP integration
+         */
+        awsConfigConnectorArn: string;
+        /**
+         * The list of GCP regions to include in the connector scope
+         */
+        gcpRegions: string[];
+        scopeConfiguration: outputs.securityhub.ConnectorV2GcpScopeConfiguration;
+    }
+
+    /**
+     * The scope configuration for a GCP connector
+     */
+    export interface ConnectorV2GcpScopeConfiguration {
+        /**
+         * The scope type for the GCP connector
+         */
+        scopeType: enums.securityhub.ConnectorV2GcpScopeConfigurationScopeType;
+        /**
+         * The list of scope values for the GCP connector
          */
         scopeValues?: string[];
     }
@@ -138250,6 +146597,7 @@ export namespace securityhub {
      */
     export interface ConnectorV2Provider {
         azure?: outputs.securityhub.ConnectorV2AzureProviderConfiguration;
+        gcp?: outputs.securityhub.ConnectorV2GcpProviderConfiguration;
         jiraCloud?: outputs.securityhub.ConnectorV2JiraCloudProviderConfiguration;
         serviceNow?: outputs.securityhub.ConnectorV2ServiceNowProviderConfiguration;
     }
@@ -138269,7 +146617,7 @@ export namespace securityhub {
     }
 
     /**
-     * Configuration for the Network Scanning opt-in feature of Security Hub V2. Network Scanning is available in the AWS commercial partition only; specifying this property in another partition, such as AWS GovCloud (US) or China, fails. This property is desired state: if you remove it from a stack that previously set it, the feature is disabled. If a stack has never set it, the feature is left as-is, so a stack that does not manage Network Scanning will not disable it. Network Scanning requires Security Hub V2 to be enabled in the same account and Region.
+     * Configuration for the Network Scanning opt-in feature of Security Hub V2. Network Scanning is available in the AWS commercial and AWS GovCloud (US) partitions only; specifying this property in another partition, such as China, fails. This property is desired state: if you remove it from a stack that previously set it, the feature is disabled. If a stack has never set it, the feature is left as-is. A rollback enables it again when the restored template declares it ENABLED, unless an organization policy or the account's current Security Hub configuration prevents it, and leaves it as-is when no template declared it. Network Scanning requires Security Hub V2 to be enabled in the same account and Region.
      */
     export interface HubV2NetworkScanning {
         /**
@@ -140797,10 +149145,11 @@ export namespace ssm {
     }
 
     /**
-     * The configuration for the cloud connector. Currently supports Azure.
+     * The configuration for the cloud connector. Exactly one of AzureConfiguration or GcpConfiguration.
      */
     export interface CloudConnectorConfiguration {
-        azureConfiguration: outputs.ssm.CloudConnectorAzureConfiguration;
+        azureConfiguration?: outputs.ssm.CloudConnectorAzureConfiguration;
+        gcpConfiguration?: outputs.ssm.CloudConnectorGcpConfiguration;
     }
 
     /**
@@ -140811,6 +149160,49 @@ export namespace ssm {
          * List of Azure subscriptions.
          */
         subscriptions: outputs.ssm.CloudConnectorAzureSubscription[];
+    }
+
+    /**
+     * Configuration for connecting to Google Cloud.
+     */
+    export interface CloudConnectorGcpConfiguration {
+        /**
+         * The GCP organization ID. Required when Targets is omitted, which targets the entire organization. Cannot be changed after creation.
+         */
+        organizationId?: string;
+        /**
+         * The GCP service account the connector impersonates. Its project is the connector's management project. Cannot be changed after creation.
+         */
+        serviceAccountEmail: string;
+        targets?: outputs.ssm.CloudConnectorGcpConfigurationTargets;
+        /**
+         * The resource name of the workload identity pool provider that trusts the connector's IAM role.
+         */
+        workloadIdentityPoolProvider: string;
+    }
+
+    /**
+     * The targets for the cloud connector. If omitted, the entire organization is targeted.
+     */
+    export interface CloudConnectorGcpConfigurationTargets {
+        /**
+         * List of GCP projects.
+         */
+        projects: outputs.ssm.CloudConnectorGcpProject[];
+    }
+
+    /**
+     * A GCP project with its ID and optional display name.
+     */
+    export interface CloudConnectorGcpProject {
+        /**
+         * The display name of the GCP project.
+         */
+        projectDisplayName?: string;
+        /**
+         * The GCP project ID.
+         */
+        projectId: string;
     }
 
     export interface DocumentAttachmentsSource {
@@ -142583,6 +150975,59 @@ export namespace textract {
 
 export namespace timestream {
     /**
+     * The cluster configuration of the resource at the time of backup.
+     */
+    export interface InfluxDbBackupClusterConfiguration {
+        /**
+         * Indicates if the compactor instance is a standalone instance or not.
+         */
+        dedicatedCompactor?: boolean;
+        /**
+         * The number of ingest and query instances in the cluster.
+         */
+        ingestQueryInstances?: number;
+        /**
+         * The number of query-only instances in the cluster.
+         */
+        queryOnlyInstances?: number;
+    }
+
+    /**
+     * The log delivery configuration of the resource at the time of backup.
+     */
+    export interface InfluxDbBackupLogDeliveryConfiguration {
+        s3Configuration: outputs.timestream.InfluxDbBackupS3Configuration;
+    }
+
+    /**
+     * The maintenance schedule of the resource at the time of backup.
+     */
+    export interface InfluxDbBackupMaintenanceSchedule {
+        /**
+         * The preferred maintenance window in the format ddd:HH:MM-ddd:HH:MM.
+         */
+        preferredMaintenanceWindow: string;
+        /**
+         * The IANA timezone identifier for the maintenance window.
+         */
+        timezone: string;
+    }
+
+    /**
+     * Configuration for S3 bucket log delivery.
+     */
+    export interface InfluxDbBackupS3Configuration {
+        /**
+         * The name of the S3 bucket to deliver logs to.
+         */
+        bucketName: string;
+        /**
+         * Indicates whether log delivery to the S3 bucket is enabled.
+         */
+        enabled: boolean;
+    }
+
+    /**
      * The maintenance schedule for the InfluxDB cluster.
      */
     export interface InfluxDbClusterMaintenanceSchedule {
@@ -142594,6 +151039,20 @@ export namespace timestream {
          * The IANA timezone identifier for the maintenance schedule.
          */
         timezone: string;
+    }
+
+    /**
+     * The number of DB cluster members reporting one instance mode.
+     */
+    export interface InfluxDbClusterMemberModeCount {
+        /**
+         * The number of DB cluster members reporting this instance mode.
+         */
+        count: number;
+        /**
+         * The instance mode reported by DB cluster members.
+         */
+        mode: enums.timestream.InfluxDbClusterMemberModeCountMode;
     }
 
     /**
@@ -143126,6 +151585,7 @@ export namespace transfer {
          * > If you want to preserve the original timestamp for your file, and modify other file attributes using `SETSTAT` , you can use Amazon EFS as backend storage with Transfer Family.
          */
         setStatOption?: enums.transfer.ServerSetStatOption;
+        sftpPorts?: outputs.transfer.ServerSftpPortWithOptions[];
         /**
          * A property used with Transfer Family servers that use the FTPS protocol. TLS Session Resumption provides a mechanism to resume or share a negotiated secret key between the control and data connection for an FTPS session. `TlsSessionResumptionMode` determines whether or not the server resumes recent, negotiated sessions through a unique session ID. This property is available during `CreateServer` and `UpdateServer` calls. If a `TlsSessionResumptionMode` value is not specified during `CreateServer` , it is set to `ENFORCED` by default.
          *
@@ -143152,6 +151612,11 @@ export namespace transfer {
          * By default, home directory mappings have a `TYPE` of `DIRECTORY` . If you enable this option, you would then need to explicitly set the `HomeDirectoryMapEntry` `Type` to `FILE` if you want a mapping to have a file target.
          */
         directoryListingOptimization?: enums.transfer.ServerDirectoryListingOptimization;
+    }
+
+    export interface ServerSftpPortWithOptions {
+        communicationMode?: enums.transfer.ServerCommunicationMode;
+        sftpPort: number;
     }
 
     export interface ServerWorkflowDetail {
@@ -143718,7 +152183,13 @@ export namespace vpclattice {
         weight?: number;
     }
 
+    /**
+     * The CIDR ranges that make up a CIDR resource configuration. Only valid when ResourceConfigurationType is CIDR, and the resource gateway must have ResourceConfigDnsResolution set to IN_VPC.
+     */
     export interface ResourceConfigurationCidrResource {
+        /**
+         * The IPv4 CIDR ranges reachable through this resource configuration, in CIDR notation (for example, 10.0.0.0/24).
+         */
         cidrRanges: string[];
     }
 
@@ -144286,6 +152757,30 @@ export namespace wafv2 {
     }
 
     /**
+     * Per-chain price configuration for a connected account. The deposit address is provisioned by the payments provider and is not specified here.
+     */
+    export interface RuleGroupConnectedAccountChainConfig {
+        chain: enums.wafv2.RuleGroupConnectedAccountChain;
+        prices: outputs.wafv2.RuleGroupConnectedAccountPrice[];
+    }
+
+    /**
+     * Configuration for a single connected account and the chains it accepts payment on.
+     */
+    export interface RuleGroupConnectedAccountConfig {
+        connectedAccountArn: string;
+        paymentNetworks: outputs.wafv2.RuleGroupConnectedAccountChainConfig[];
+    }
+
+    /**
+     * A connected-account price configuration. The payment provider rejects amounts below $0.01 and does not support sub-cent amounts.
+     */
+    export interface RuleGroupConnectedAccountPrice {
+        amount: string;
+        currency: enums.wafv2.RuleGroupCryptoCurrency;
+    }
+
+    /**
      * The pattern to look for in the request cookies.
      */
     export interface RuleGroupCookieMatchPattern {
@@ -144805,6 +153300,7 @@ export namespace wafv2 {
      * Configures monetization for the web ACL or rule group.
      */
     export interface RuleGroupMonetizationConfig {
+        connectedAccountConfigs?: outputs.wafv2.RuleGroupConnectedAccountConfig[];
         cryptoConfig?: outputs.wafv2.RuleGroupCryptoConfig;
         currencyMode?: enums.wafv2.RuleGroupCurrencyMode;
     }
@@ -145478,6 +153974,13 @@ export namespace wafv2 {
         customRequestHandling?: outputs.wafv2.WebAclCustomRequestHandling;
     }
 
+    /**
+     * Configures whether AWS WAF may store request logs for this web ACL outside its origin Region for analytics. Omit to use the default for the scope.
+     */
+    export interface WebAclAnalyticsConfig {
+        mode: enums.wafv2.WebAclAnalyticsMode;
+    }
+
     export interface WebAclAndStatement {
         /**
          * The statements to combine with AND logic. You can use any statements that can be nested.
@@ -145518,6 +154021,7 @@ export namespace wafv2 {
      * AssociationConfig for body inspection
      */
     export interface WebAclAssociationConfig {
+        challengeJavascriptSdkInjection?: {[key: string]: outputs.wafv2.WebAclChallengeJavascriptSdkInjectionConfig};
         /**
          * Customizes the maximum size of the request body that your protected CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified Access resources forward to AWS WAF for inspection. The default size is 16 KB (16,384 bytes). You can change the setting for any of the available resource types.
          *
@@ -145772,6 +154276,12 @@ export namespace wafv2 {
     }
 
     /**
+     * Configures the challenge JavaScript SDK injection for the associated resource.
+     */
+    export interface WebAclChallengeJavascriptSdkInjectionConfig {
+    }
+
+    /**
      * Client side action config for AntiDDOS AMR.
      */
     export interface WebAclClientSideAction {
@@ -145833,6 +154343,30 @@ export namespace wafv2 {
          * You can enable or disable the use of these rules, and you can configure how to use them when they are enabled.
          */
         challenge: outputs.wafv2.WebAclClientSideAction;
+    }
+
+    /**
+     * Per-chain price configuration for a connected account. The deposit address is provisioned by the payments provider and is not specified here.
+     */
+    export interface WebAclConnectedAccountChainConfig {
+        chain: enums.wafv2.WebAclConnectedAccountChain;
+        prices: outputs.wafv2.WebAclConnectedAccountPrice[];
+    }
+
+    /**
+     * Configuration for a single connected account and the chains it accepts payment on.
+     */
+    export interface WebAclConnectedAccountConfig {
+        connectedAccountArn: string;
+        paymentNetworks: outputs.wafv2.WebAclConnectedAccountChainConfig[];
+    }
+
+    /**
+     * A connected-account price configuration. The payment provider rejects amounts below $0.01 and does not support sub-cent amounts.
+     */
+    export interface WebAclConnectedAccountPrice {
+        amount: string;
+        currency: enums.wafv2.WebAclCryptoCurrency;
     }
 
     /**
@@ -146492,6 +155026,7 @@ export namespace wafv2 {
      * Configures monetization for the web ACL or rule group.
      */
     export interface WebAclMonetizationConfig {
+        connectedAccountConfigs?: outputs.wafv2.WebAclConnectedAccountConfig[];
         cryptoConfig?: outputs.wafv2.WebAclCryptoConfig;
         currencyMode?: enums.wafv2.WebAclCurrencyMode;
     }
@@ -148041,6 +156576,13 @@ export namespace wisdom {
          * The custom word text.
          */
         text: string;
+    }
+
+    export interface AiPromptAiPromptInferenceConfiguration {
+        maxTokensToSample?: number;
+        temperature?: number;
+        topK?: number;
+        topP?: number;
     }
 
     export interface AiPromptAiPromptTemplateConfiguration {

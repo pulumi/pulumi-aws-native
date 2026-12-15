@@ -51,6 +51,7 @@ __all__ = [
     'CampaignWhatsAppChannelSubtypeConfig',
     'CampaignWhatsAppOutboundConfig',
     'CampaignWhatsAppOutboundMode',
+    'InstanceOnboardingEncryptionConfig',
 ]
 
 @pulumi.output_type
@@ -1891,5 +1892,67 @@ class CampaignWhatsAppOutboundMode(dict):
     @pulumi.getter(name="agentlessConfig")
     def agentless_config(self) -> Optional['outputs.CampaignAgentlessConfig']:
         return pulumi.get(self, "agentless_config")
+
+
+@pulumi.output_type
+class InstanceOnboardingEncryptionConfig(dict):
+    """
+    Encryption config for the Connect instance. Sensitive data is always encrypted; if disabled the service encrypts with its own key, if enabled a KMS key must be provided and KMS charges apply.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "encryptionType":
+            suggest = "encryption_type"
+        elif key == "keyArn":
+            suggest = "key_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InstanceOnboardingEncryptionConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InstanceOnboardingEncryptionConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InstanceOnboardingEncryptionConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enabled: _builtins.bool,
+                 encryption_type: Optional['InstanceOnboardingEncryptionType'] = None,
+                 key_arn: Optional[_builtins.str] = None):
+        """
+        Encryption config for the Connect instance. Sensitive data is always encrypted; if disabled the service encrypts with its own key, if enabled a KMS key must be provided and KMS charges apply.
+
+        :param _builtins.bool enabled: Whether custom (KMS) encryption is enabled.
+        :param _builtins.str key_arn: The KMS key ARN used when custom encryption is enabled.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+        if encryption_type is not None:
+            pulumi.set(__self__, "encryption_type", encryption_type)
+        if key_arn is not None:
+            pulumi.set(__self__, "key_arn", key_arn)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether custom (KMS) encryption is enabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="encryptionType")
+    def encryption_type(self) -> Optional['InstanceOnboardingEncryptionType']:
+        return pulumi.get(self, "encryption_type")
+
+    @_builtins.property
+    @pulumi.getter(name="keyArn")
+    def key_arn(self) -> Optional[_builtins.str]:
+        """
+        The KMS key ARN used when custom encryption is enabled.
+        """
+        return pulumi.get(self, "key_arn")
 
 

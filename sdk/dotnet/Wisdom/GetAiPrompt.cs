@@ -91,6 +91,7 @@ namespace Pulumi.AwsNative.Wisdom
         /// The description of the AI Prompt.
         /// </summary>
         public readonly string? Description;
+        public readonly Outputs.AiPromptAiPromptInferenceConfiguration? InferenceConfiguration;
         /// <summary>
         /// The identifier of the model used for this AI Prompt. The following model Ids are supported:
         /// 
@@ -115,6 +116,10 @@ namespace Pulumi.AwsNative.Wisdom
         public readonly string? ModelId;
         public readonly double? ModifiedTimeSeconds;
         /// <summary>
+        /// The tags used to organize, track, or control access for this resource.
+        /// </summary>
+        public readonly ImmutableDictionary<string, string>? Tags;
+        /// <summary>
         /// The configuration of the prompt template for this AI Prompt.
         /// </summary>
         public readonly Outputs.AiPromptAiPromptTemplateConfiguration? TemplateConfiguration;
@@ -129,9 +134,13 @@ namespace Pulumi.AwsNative.Wisdom
 
             string? description,
 
+            Outputs.AiPromptAiPromptInferenceConfiguration? inferenceConfiguration,
+
             string? modelId,
 
             double? modifiedTimeSeconds,
+
+            ImmutableDictionary<string, string>? tags,
 
             Outputs.AiPromptAiPromptTemplateConfiguration? templateConfiguration)
         {
@@ -139,8 +148,10 @@ namespace Pulumi.AwsNative.Wisdom
             AiPromptId = aiPromptId;
             AssistantArn = assistantArn;
             Description = description;
+            InferenceConfiguration = inferenceConfiguration;
             ModelId = modelId;
             ModifiedTimeSeconds = modifiedTimeSeconds;
+            Tags = tags;
             TemplateConfiguration = templateConfiguration;
         }
     }

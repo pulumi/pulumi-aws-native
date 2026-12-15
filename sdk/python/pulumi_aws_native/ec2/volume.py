@@ -13,8 +13,10 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from .. import _inputs as _root_inputs
 from .. import outputs as _root_outputs
+from ._inputs import *
 
 __all__ = ['VolumeArgs', 'Volume']
 
@@ -28,12 +30,14 @@ class VolumeArgs:
                  iops: pulumi.Input[Optional[_builtins.int]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  multi_attach_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 multi_availability_zone_configuration: pulumi.Input[Optional['VolumeMultiAvailabilityZoneConfigurationArgs']] = None,
                  outpost_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.int]] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
                  throughput: pulumi.Input[Optional[_builtins.int]] = None,
+                 trim_on_attach: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_initialization_rate: pulumi.Input[Optional[_builtins.int]] = None,
                  volume_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -119,6 +123,8 @@ class VolumeArgs:
             pulumi.set(__self__, "kms_key_id", kms_key_id)
         if multi_attach_enabled is not None:
             pulumi.set(__self__, "multi_attach_enabled", multi_attach_enabled)
+        if multi_availability_zone_configuration is not None:
+            pulumi.set(__self__, "multi_availability_zone_configuration", multi_availability_zone_configuration)
         if outpost_arn is not None:
             pulumi.set(__self__, "outpost_arn", outpost_arn)
         if size is not None:
@@ -131,6 +137,8 @@ class VolumeArgs:
             pulumi.set(__self__, "tags", tags)
         if throughput is not None:
             pulumi.set(__self__, "throughput", throughput)
+        if trim_on_attach is not None:
+            pulumi.set(__self__, "trim_on_attach", trim_on_attach)
         if volume_initialization_rate is not None:
             pulumi.set(__self__, "volume_initialization_rate", volume_initialization_rate)
         if volume_type is not None:
@@ -241,6 +249,15 @@ class VolumeArgs:
         pulumi.set(self, "multi_attach_enabled", value)
 
     @_builtins.property
+    @pulumi.getter(name="multiAvailabilityZoneConfiguration")
+    def multi_availability_zone_configuration(self) -> pulumi.Input[Optional['VolumeMultiAvailabilityZoneConfigurationArgs']]:
+        return pulumi.get(self, "multi_availability_zone_configuration")
+
+    @multi_availability_zone_configuration.setter
+    def multi_availability_zone_configuration(self, value: pulumi.Input[Optional['VolumeMultiAvailabilityZoneConfigurationArgs']]):
+        pulumi.set(self, "multi_availability_zone_configuration", value)
+
+    @_builtins.property
     @pulumi.getter(name="outpostArn")
     def outpost_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -327,6 +344,15 @@ class VolumeArgs:
         pulumi.set(self, "throughput", value)
 
     @_builtins.property
+    @pulumi.getter(name="trimOnAttach")
+    def trim_on_attach(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "trim_on_attach")
+
+    @trim_on_attach.setter
+    def trim_on_attach(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "trim_on_attach", value)
+
+    @_builtins.property
     @pulumi.getter(name="volumeInitializationRate")
     def volume_initialization_rate(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -380,12 +406,14 @@ class Volume(pulumi.CustomResource):
                  iops: pulumi.Input[Optional[_builtins.int]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  multi_attach_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 multi_availability_zone_configuration: pulumi.Input[Optional[Union['VolumeMultiAvailabilityZoneConfigurationArgs', 'VolumeMultiAvailabilityZoneConfigurationArgsDict', 'outputs.VolumeMultiAvailabilityZoneConfiguration']]] = None,
                  outpost_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.int]] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  throughput: pulumi.Input[Optional[_builtins.int]] = None,
+                 trim_on_attach: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_initialization_rate: pulumi.Input[Optional[_builtins.int]] = None,
                  volume_type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -519,12 +547,14 @@ class Volume(pulumi.CustomResource):
                  iops: pulumi.Input[Optional[_builtins.int]] = None,
                  kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
                  multi_attach_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 multi_availability_zone_configuration: pulumi.Input[Optional[Union['VolumeMultiAvailabilityZoneConfigurationArgs', 'VolumeMultiAvailabilityZoneConfigurationArgsDict', 'outputs.VolumeMultiAvailabilityZoneConfiguration']]] = None,
                  outpost_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  size: pulumi.Input[Optional[_builtins.int]] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None,
                  source_volume_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  throughput: pulumi.Input[Optional[_builtins.int]] = None,
+                 trim_on_attach: pulumi.Input[Optional[_builtins.str]] = None,
                  volume_initialization_rate: pulumi.Input[Optional[_builtins.int]] = None,
                  volume_type: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -543,12 +573,14 @@ class Volume(pulumi.CustomResource):
             __props__.__dict__["iops"] = iops
             __props__.__dict__["kms_key_id"] = kms_key_id
             __props__.__dict__["multi_attach_enabled"] = multi_attach_enabled
+            __props__.__dict__["multi_availability_zone_configuration"] = multi_availability_zone_configuration
             __props__.__dict__["outpost_arn"] = outpost_arn
             __props__.__dict__["size"] = size
             __props__.__dict__["snapshot_id"] = snapshot_id
             __props__.__dict__["source_volume_id"] = source_volume_id
             __props__.__dict__["tags"] = tags
             __props__.__dict__["throughput"] = throughput
+            __props__.__dict__["trim_on_attach"] = trim_on_attach
             __props__.__dict__["volume_initialization_rate"] = volume_initialization_rate
             __props__.__dict__["volume_type"] = volume_type
             __props__.__dict__["volume_id"] = None
@@ -581,12 +613,14 @@ class Volume(pulumi.CustomResource):
         __props__.__dict__["iops"] = None
         __props__.__dict__["kms_key_id"] = None
         __props__.__dict__["multi_attach_enabled"] = None
+        __props__.__dict__["multi_availability_zone_configuration"] = None
         __props__.__dict__["outpost_arn"] = None
         __props__.__dict__["size"] = None
         __props__.__dict__["snapshot_id"] = None
         __props__.__dict__["source_volume_id"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["throughput"] = None
+        __props__.__dict__["trim_on_attach"] = None
         __props__.__dict__["volume_id"] = None
         __props__.__dict__["volume_initialization_rate"] = None
         __props__.__dict__["volume_type"] = None
@@ -675,6 +709,11 @@ class Volume(pulumi.CustomResource):
         return pulumi.get(self, "multi_attach_enabled")
 
     @_builtins.property
+    @pulumi.getter(name="multiAvailabilityZoneConfiguration")
+    def multi_availability_zone_configuration(self) -> pulumi.Output[Optional['outputs.VolumeMultiAvailabilityZoneConfiguration']]:
+        return pulumi.get(self, "multi_availability_zone_configuration")
+
+    @_builtins.property
     @pulumi.getter(name="outpostArn")
     def outpost_arn(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
@@ -735,6 +774,11 @@ class Volume(pulumi.CustomResource):
          The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).
         """
         return pulumi.get(self, "throughput")
+
+    @_builtins.property
+    @pulumi.getter(name="trimOnAttach")
+    def trim_on_attach(self) -> pulumi.Output[Optional[_builtins.str]]:
+        return pulumi.get(self, "trim_on_attach")
 
     @_builtins.property
     @pulumi.getter(name="volumeId")

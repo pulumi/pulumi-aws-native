@@ -6982,6 +6982,7 @@ const (
 	FlowOutputProtocolSt2110Jpegxs = FlowOutputProtocol("st2110-jpegxs")
 	FlowOutputProtocolCdi          = FlowOutputProtocol("cdi")
 	FlowOutputProtocolNdiSpeedHq   = FlowOutputProtocol("ndi-speed-hq")
+	FlowOutputProtocolRtmpPush     = FlowOutputProtocol("rtmp-push")
 )
 
 func (FlowOutputProtocol) ElementType() reflect.Type {
@@ -7116,6 +7117,7 @@ func (o FlowOutputProtocolPtrOutput) ToStringPtrOutputWithContext(ctx context.Co
 //	FlowOutputProtocolSt2110Jpegxs
 //	FlowOutputProtocolCdi
 //	FlowOutputProtocolNdiSpeedHq
+//	FlowOutputProtocolRtmpPush
 type FlowOutputProtocolInput interface {
 	pulumi.Input
 
@@ -7313,6 +7315,169 @@ func (in *flowOutputRouterIntegrationStatePtr) ToFlowOutputRouterIntegrationStat
 
 func (in *flowOutputRouterIntegrationStatePtr) ToFlowOutputRouterIntegrationStatePtrOutputWithContext(ctx context.Context) FlowOutputRouterIntegrationStatePtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(FlowOutputRouterIntegrationStatePtrOutput)
+}
+
+type FlowOutputTlsEncryptionType string
+
+const (
+	FlowOutputTlsEncryptionTypePublic = FlowOutputTlsEncryptionType("PUBLIC")
+)
+
+func (FlowOutputTlsEncryptionType) ElementType() reflect.Type {
+	return reflect.TypeOf((*FlowOutputTlsEncryptionType)(nil)).Elem()
+}
+
+func (e FlowOutputTlsEncryptionType) ToFlowOutputTlsEncryptionTypeOutput() FlowOutputTlsEncryptionTypeOutput {
+	return pulumi.ToOutput(e).(FlowOutputTlsEncryptionTypeOutput)
+}
+
+func (e FlowOutputTlsEncryptionType) ToFlowOutputTlsEncryptionTypeOutputWithContext(ctx context.Context) FlowOutputTlsEncryptionTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(FlowOutputTlsEncryptionTypeOutput)
+}
+
+func (e FlowOutputTlsEncryptionType) ToFlowOutputTlsEncryptionTypePtrOutput() FlowOutputTlsEncryptionTypePtrOutput {
+	return e.ToFlowOutputTlsEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (e FlowOutputTlsEncryptionType) ToFlowOutputTlsEncryptionTypePtrOutputWithContext(ctx context.Context) FlowOutputTlsEncryptionTypePtrOutput {
+	return FlowOutputTlsEncryptionType(e).ToFlowOutputTlsEncryptionTypeOutputWithContext(ctx).ToFlowOutputTlsEncryptionTypePtrOutputWithContext(ctx)
+}
+
+func (e FlowOutputTlsEncryptionType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FlowOutputTlsEncryptionType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FlowOutputTlsEncryptionType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e FlowOutputTlsEncryptionType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type FlowOutputTlsEncryptionTypeOutput struct{ *pulumi.OutputState }
+
+func (FlowOutputTlsEncryptionTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FlowOutputTlsEncryptionType)(nil)).Elem()
+}
+
+func (o FlowOutputTlsEncryptionTypeOutput) ToFlowOutputTlsEncryptionTypeOutput() FlowOutputTlsEncryptionTypeOutput {
+	return o
+}
+
+func (o FlowOutputTlsEncryptionTypeOutput) ToFlowOutputTlsEncryptionTypeOutputWithContext(ctx context.Context) FlowOutputTlsEncryptionTypeOutput {
+	return o
+}
+
+func (o FlowOutputTlsEncryptionTypeOutput) ToFlowOutputTlsEncryptionTypePtrOutput() FlowOutputTlsEncryptionTypePtrOutput {
+	return o.ToFlowOutputTlsEncryptionTypePtrOutputWithContext(context.Background())
+}
+
+func (o FlowOutputTlsEncryptionTypeOutput) ToFlowOutputTlsEncryptionTypePtrOutputWithContext(ctx context.Context) FlowOutputTlsEncryptionTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FlowOutputTlsEncryptionType) *FlowOutputTlsEncryptionType {
+		return &v
+	}).(FlowOutputTlsEncryptionTypePtrOutput)
+}
+
+func (o FlowOutputTlsEncryptionTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o FlowOutputTlsEncryptionTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FlowOutputTlsEncryptionType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o FlowOutputTlsEncryptionTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FlowOutputTlsEncryptionTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FlowOutputTlsEncryptionType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type FlowOutputTlsEncryptionTypePtrOutput struct{ *pulumi.OutputState }
+
+func (FlowOutputTlsEncryptionTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FlowOutputTlsEncryptionType)(nil)).Elem()
+}
+
+func (o FlowOutputTlsEncryptionTypePtrOutput) ToFlowOutputTlsEncryptionTypePtrOutput() FlowOutputTlsEncryptionTypePtrOutput {
+	return o
+}
+
+func (o FlowOutputTlsEncryptionTypePtrOutput) ToFlowOutputTlsEncryptionTypePtrOutputWithContext(ctx context.Context) FlowOutputTlsEncryptionTypePtrOutput {
+	return o
+}
+
+func (o FlowOutputTlsEncryptionTypePtrOutput) Elem() FlowOutputTlsEncryptionTypeOutput {
+	return o.ApplyT(func(v *FlowOutputTlsEncryptionType) FlowOutputTlsEncryptionType {
+		if v != nil {
+			return *v
+		}
+		var ret FlowOutputTlsEncryptionType
+		return ret
+	}).(FlowOutputTlsEncryptionTypeOutput)
+}
+
+func (o FlowOutputTlsEncryptionTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FlowOutputTlsEncryptionTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *FlowOutputTlsEncryptionType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// FlowOutputTlsEncryptionTypeInput is an input type that accepts values of the FlowOutputTlsEncryptionType enum
+// A concrete instance of `FlowOutputTlsEncryptionTypeInput` can be one of the following:
+//
+//	FlowOutputTlsEncryptionTypePublic
+type FlowOutputTlsEncryptionTypeInput interface {
+	pulumi.Input
+
+	ToFlowOutputTlsEncryptionTypeOutput() FlowOutputTlsEncryptionTypeOutput
+	ToFlowOutputTlsEncryptionTypeOutputWithContext(context.Context) FlowOutputTlsEncryptionTypeOutput
+}
+
+var flowOutputTlsEncryptionTypePtrType = reflect.TypeOf((**FlowOutputTlsEncryptionType)(nil)).Elem()
+
+type FlowOutputTlsEncryptionTypePtrInput interface {
+	pulumi.Input
+
+	ToFlowOutputTlsEncryptionTypePtrOutput() FlowOutputTlsEncryptionTypePtrOutput
+	ToFlowOutputTlsEncryptionTypePtrOutputWithContext(context.Context) FlowOutputTlsEncryptionTypePtrOutput
+}
+
+type flowOutputTlsEncryptionTypePtr string
+
+func FlowOutputTlsEncryptionTypePtr(v string) FlowOutputTlsEncryptionTypePtrInput {
+	return (*flowOutputTlsEncryptionTypePtr)(&v)
+}
+
+func (*flowOutputTlsEncryptionTypePtr) ElementType() reflect.Type {
+	return flowOutputTlsEncryptionTypePtrType
+}
+
+func (in *flowOutputTlsEncryptionTypePtr) ToFlowOutputTlsEncryptionTypePtrOutput() FlowOutputTlsEncryptionTypePtrOutput {
+	return pulumi.ToOutput(in).(FlowOutputTlsEncryptionTypePtrOutput)
+}
+
+func (in *flowOutputTlsEncryptionTypePtr) ToFlowOutputTlsEncryptionTypePtrOutputWithContext(ctx context.Context) FlowOutputTlsEncryptionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(FlowOutputTlsEncryptionTypePtrOutput)
 }
 
 // Indicates whether the SilentAudio metric is enabled or disabled.
@@ -8330,6 +8495,7 @@ const (
 	FlowSourceProtocolSt2110Jpegxs = FlowSourceProtocol("st2110-jpegxs")
 	FlowSourceProtocolCdi          = FlowSourceProtocol("cdi")
 	FlowSourceProtocolNdiSpeedHq   = FlowSourceProtocol("ndi-speed-hq")
+	FlowSourceProtocolRtmpPush     = FlowSourceProtocol("rtmp-push")
 )
 
 func (FlowSourceProtocol) ElementType() reflect.Type {
@@ -8463,6 +8629,7 @@ func (o FlowSourceProtocolPtrOutput) ToStringPtrOutputWithContext(ctx context.Co
 //	FlowSourceProtocolSt2110Jpegxs
 //	FlowSourceProtocolCdi
 //	FlowSourceProtocolNdiSpeedHq
+//	FlowSourceProtocolRtmpPush
 type FlowSourceProtocolInput interface {
 	pulumi.Input
 
@@ -10850,6 +11017,7 @@ const (
 	RouterInputProtocolRist        = RouterInputProtocol("RIST")
 	RouterInputProtocolSrtCaller   = RouterInputProtocol("SRT_CALLER")
 	RouterInputProtocolSrtListener = RouterInputProtocol("SRT_LISTENER")
+	RouterInputProtocolRtmpPush    = RouterInputProtocol("RTMP_PUSH")
 )
 
 func (RouterInputProtocol) ElementType() reflect.Type {
@@ -10978,6 +11146,7 @@ func (o RouterInputProtocolPtrOutput) ToStringPtrOutputWithContext(ctx context.C
 //	RouterInputProtocolRist
 //	RouterInputProtocolSrtCaller
 //	RouterInputProtocolSrtListener
+//	RouterInputProtocolRtmpPush
 type RouterInputProtocolInput interface {
 	pulumi.Input
 
@@ -11264,6 +11433,171 @@ func (in *routerInputRoutingScopePtr) ToRouterInputRoutingScopePtrOutput() Route
 
 func (in *routerInputRoutingScopePtr) ToRouterInputRoutingScopePtrOutputWithContext(ctx context.Context) RouterInputRoutingScopePtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(RouterInputRoutingScopePtrOutput)
+}
+
+type RouterInputRtmpPushNamingType string
+
+const (
+	RouterInputRtmpPushNamingTypeManual    = RouterInputRtmpPushNamingType("MANUAL")
+	RouterInputRtmpPushNamingTypeAutomatic = RouterInputRtmpPushNamingType("AUTOMATIC")
+)
+
+func (RouterInputRtmpPushNamingType) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterInputRtmpPushNamingType)(nil)).Elem()
+}
+
+func (e RouterInputRtmpPushNamingType) ToRouterInputRtmpPushNamingTypeOutput() RouterInputRtmpPushNamingTypeOutput {
+	return pulumi.ToOutput(e).(RouterInputRtmpPushNamingTypeOutput)
+}
+
+func (e RouterInputRtmpPushNamingType) ToRouterInputRtmpPushNamingTypeOutputWithContext(ctx context.Context) RouterInputRtmpPushNamingTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(RouterInputRtmpPushNamingTypeOutput)
+}
+
+func (e RouterInputRtmpPushNamingType) ToRouterInputRtmpPushNamingTypePtrOutput() RouterInputRtmpPushNamingTypePtrOutput {
+	return e.ToRouterInputRtmpPushNamingTypePtrOutputWithContext(context.Background())
+}
+
+func (e RouterInputRtmpPushNamingType) ToRouterInputRtmpPushNamingTypePtrOutputWithContext(ctx context.Context) RouterInputRtmpPushNamingTypePtrOutput {
+	return RouterInputRtmpPushNamingType(e).ToRouterInputRtmpPushNamingTypeOutputWithContext(ctx).ToRouterInputRtmpPushNamingTypePtrOutputWithContext(ctx)
+}
+
+func (e RouterInputRtmpPushNamingType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RouterInputRtmpPushNamingType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RouterInputRtmpPushNamingType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e RouterInputRtmpPushNamingType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type RouterInputRtmpPushNamingTypeOutput struct{ *pulumi.OutputState }
+
+func (RouterInputRtmpPushNamingTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterInputRtmpPushNamingType)(nil)).Elem()
+}
+
+func (o RouterInputRtmpPushNamingTypeOutput) ToRouterInputRtmpPushNamingTypeOutput() RouterInputRtmpPushNamingTypeOutput {
+	return o
+}
+
+func (o RouterInputRtmpPushNamingTypeOutput) ToRouterInputRtmpPushNamingTypeOutputWithContext(ctx context.Context) RouterInputRtmpPushNamingTypeOutput {
+	return o
+}
+
+func (o RouterInputRtmpPushNamingTypeOutput) ToRouterInputRtmpPushNamingTypePtrOutput() RouterInputRtmpPushNamingTypePtrOutput {
+	return o.ToRouterInputRtmpPushNamingTypePtrOutputWithContext(context.Background())
+}
+
+func (o RouterInputRtmpPushNamingTypeOutput) ToRouterInputRtmpPushNamingTypePtrOutputWithContext(ctx context.Context) RouterInputRtmpPushNamingTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouterInputRtmpPushNamingType) *RouterInputRtmpPushNamingType {
+		return &v
+	}).(RouterInputRtmpPushNamingTypePtrOutput)
+}
+
+func (o RouterInputRtmpPushNamingTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o RouterInputRtmpPushNamingTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RouterInputRtmpPushNamingType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o RouterInputRtmpPushNamingTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RouterInputRtmpPushNamingTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RouterInputRtmpPushNamingType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type RouterInputRtmpPushNamingTypePtrOutput struct{ *pulumi.OutputState }
+
+func (RouterInputRtmpPushNamingTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouterInputRtmpPushNamingType)(nil)).Elem()
+}
+
+func (o RouterInputRtmpPushNamingTypePtrOutput) ToRouterInputRtmpPushNamingTypePtrOutput() RouterInputRtmpPushNamingTypePtrOutput {
+	return o
+}
+
+func (o RouterInputRtmpPushNamingTypePtrOutput) ToRouterInputRtmpPushNamingTypePtrOutputWithContext(ctx context.Context) RouterInputRtmpPushNamingTypePtrOutput {
+	return o
+}
+
+func (o RouterInputRtmpPushNamingTypePtrOutput) Elem() RouterInputRtmpPushNamingTypeOutput {
+	return o.ApplyT(func(v *RouterInputRtmpPushNamingType) RouterInputRtmpPushNamingType {
+		if v != nil {
+			return *v
+		}
+		var ret RouterInputRtmpPushNamingType
+		return ret
+	}).(RouterInputRtmpPushNamingTypeOutput)
+}
+
+func (o RouterInputRtmpPushNamingTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RouterInputRtmpPushNamingTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RouterInputRtmpPushNamingType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// RouterInputRtmpPushNamingTypeInput is an input type that accepts values of the RouterInputRtmpPushNamingType enum
+// A concrete instance of `RouterInputRtmpPushNamingTypeInput` can be one of the following:
+//
+//	RouterInputRtmpPushNamingTypeManual
+//	RouterInputRtmpPushNamingTypeAutomatic
+type RouterInputRtmpPushNamingTypeInput interface {
+	pulumi.Input
+
+	ToRouterInputRtmpPushNamingTypeOutput() RouterInputRtmpPushNamingTypeOutput
+	ToRouterInputRtmpPushNamingTypeOutputWithContext(context.Context) RouterInputRtmpPushNamingTypeOutput
+}
+
+var routerInputRtmpPushNamingTypePtrType = reflect.TypeOf((**RouterInputRtmpPushNamingType)(nil)).Elem()
+
+type RouterInputRtmpPushNamingTypePtrInput interface {
+	pulumi.Input
+
+	ToRouterInputRtmpPushNamingTypePtrOutput() RouterInputRtmpPushNamingTypePtrOutput
+	ToRouterInputRtmpPushNamingTypePtrOutputWithContext(context.Context) RouterInputRtmpPushNamingTypePtrOutput
+}
+
+type routerInputRtmpPushNamingTypePtr string
+
+func RouterInputRtmpPushNamingTypePtr(v string) RouterInputRtmpPushNamingTypePtrInput {
+	return (*routerInputRtmpPushNamingTypePtr)(&v)
+}
+
+func (*routerInputRtmpPushNamingTypePtr) ElementType() reflect.Type {
+	return routerInputRtmpPushNamingTypePtrType
+}
+
+func (in *routerInputRtmpPushNamingTypePtr) ToRouterInputRtmpPushNamingTypePtrOutput() RouterInputRtmpPushNamingTypePtrOutput {
+	return pulumi.ToOutput(in).(RouterInputRtmpPushNamingTypePtrOutput)
+}
+
+func (in *routerInputRtmpPushNamingTypePtr) ToRouterInputRtmpPushNamingTypePtrOutputWithContext(ctx context.Context) RouterInputRtmpPushNamingTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(RouterInputRtmpPushNamingTypePtrOutput)
 }
 
 type RouterInputStateEnum string
@@ -12815,6 +13149,171 @@ func (in *routerOutputResourceFabricLatencyModePtr) ToRouterOutputResourceFabric
 
 func (in *routerOutputResourceFabricLatencyModePtr) ToRouterOutputResourceFabricLatencyModePtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricLatencyModePtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(RouterOutputResourceFabricLatencyModePtrOutput)
+}
+
+type RouterOutputResourceFabricSwitchingMode string
+
+const (
+	RouterOutputResourceFabricSwitchingModeImmediate = RouterOutputResourceFabricSwitchingMode("IMMEDIATE")
+	RouterOutputResourceFabricSwitchingModeKeyFrame  = RouterOutputResourceFabricSwitchingMode("KEY_FRAME")
+)
+
+func (RouterOutputResourceFabricSwitchingMode) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterOutputResourceFabricSwitchingMode)(nil)).Elem()
+}
+
+func (e RouterOutputResourceFabricSwitchingMode) ToRouterOutputResourceFabricSwitchingModeOutput() RouterOutputResourceFabricSwitchingModeOutput {
+	return pulumi.ToOutput(e).(RouterOutputResourceFabricSwitchingModeOutput)
+}
+
+func (e RouterOutputResourceFabricSwitchingMode) ToRouterOutputResourceFabricSwitchingModeOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingModeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(RouterOutputResourceFabricSwitchingModeOutput)
+}
+
+func (e RouterOutputResourceFabricSwitchingMode) ToRouterOutputResourceFabricSwitchingModePtrOutput() RouterOutputResourceFabricSwitchingModePtrOutput {
+	return e.ToRouterOutputResourceFabricSwitchingModePtrOutputWithContext(context.Background())
+}
+
+func (e RouterOutputResourceFabricSwitchingMode) ToRouterOutputResourceFabricSwitchingModePtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingModePtrOutput {
+	return RouterOutputResourceFabricSwitchingMode(e).ToRouterOutputResourceFabricSwitchingModeOutputWithContext(ctx).ToRouterOutputResourceFabricSwitchingModePtrOutputWithContext(ctx)
+}
+
+func (e RouterOutputResourceFabricSwitchingMode) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RouterOutputResourceFabricSwitchingMode) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RouterOutputResourceFabricSwitchingMode) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e RouterOutputResourceFabricSwitchingMode) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type RouterOutputResourceFabricSwitchingModeOutput struct{ *pulumi.OutputState }
+
+func (RouterOutputResourceFabricSwitchingModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RouterOutputResourceFabricSwitchingMode)(nil)).Elem()
+}
+
+func (o RouterOutputResourceFabricSwitchingModeOutput) ToRouterOutputResourceFabricSwitchingModeOutput() RouterOutputResourceFabricSwitchingModeOutput {
+	return o
+}
+
+func (o RouterOutputResourceFabricSwitchingModeOutput) ToRouterOutputResourceFabricSwitchingModeOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingModeOutput {
+	return o
+}
+
+func (o RouterOutputResourceFabricSwitchingModeOutput) ToRouterOutputResourceFabricSwitchingModePtrOutput() RouterOutputResourceFabricSwitchingModePtrOutput {
+	return o.ToRouterOutputResourceFabricSwitchingModePtrOutputWithContext(context.Background())
+}
+
+func (o RouterOutputResourceFabricSwitchingModeOutput) ToRouterOutputResourceFabricSwitchingModePtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RouterOutputResourceFabricSwitchingMode) *RouterOutputResourceFabricSwitchingMode {
+		return &v
+	}).(RouterOutputResourceFabricSwitchingModePtrOutput)
+}
+
+func (o RouterOutputResourceFabricSwitchingModeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o RouterOutputResourceFabricSwitchingModeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RouterOutputResourceFabricSwitchingMode) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o RouterOutputResourceFabricSwitchingModeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RouterOutputResourceFabricSwitchingModeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RouterOutputResourceFabricSwitchingMode) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type RouterOutputResourceFabricSwitchingModePtrOutput struct{ *pulumi.OutputState }
+
+func (RouterOutputResourceFabricSwitchingModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RouterOutputResourceFabricSwitchingMode)(nil)).Elem()
+}
+
+func (o RouterOutputResourceFabricSwitchingModePtrOutput) ToRouterOutputResourceFabricSwitchingModePtrOutput() RouterOutputResourceFabricSwitchingModePtrOutput {
+	return o
+}
+
+func (o RouterOutputResourceFabricSwitchingModePtrOutput) ToRouterOutputResourceFabricSwitchingModePtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingModePtrOutput {
+	return o
+}
+
+func (o RouterOutputResourceFabricSwitchingModePtrOutput) Elem() RouterOutputResourceFabricSwitchingModeOutput {
+	return o.ApplyT(func(v *RouterOutputResourceFabricSwitchingMode) RouterOutputResourceFabricSwitchingMode {
+		if v != nil {
+			return *v
+		}
+		var ret RouterOutputResourceFabricSwitchingMode
+		return ret
+	}).(RouterOutputResourceFabricSwitchingModeOutput)
+}
+
+func (o RouterOutputResourceFabricSwitchingModePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RouterOutputResourceFabricSwitchingModePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RouterOutputResourceFabricSwitchingMode) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// RouterOutputResourceFabricSwitchingModeInput is an input type that accepts values of the RouterOutputResourceFabricSwitchingMode enum
+// A concrete instance of `RouterOutputResourceFabricSwitchingModeInput` can be one of the following:
+//
+//	RouterOutputResourceFabricSwitchingModeImmediate
+//	RouterOutputResourceFabricSwitchingModeKeyFrame
+type RouterOutputResourceFabricSwitchingModeInput interface {
+	pulumi.Input
+
+	ToRouterOutputResourceFabricSwitchingModeOutput() RouterOutputResourceFabricSwitchingModeOutput
+	ToRouterOutputResourceFabricSwitchingModeOutputWithContext(context.Context) RouterOutputResourceFabricSwitchingModeOutput
+}
+
+var routerOutputResourceFabricSwitchingModePtrType = reflect.TypeOf((**RouterOutputResourceFabricSwitchingMode)(nil)).Elem()
+
+type RouterOutputResourceFabricSwitchingModePtrInput interface {
+	pulumi.Input
+
+	ToRouterOutputResourceFabricSwitchingModePtrOutput() RouterOutputResourceFabricSwitchingModePtrOutput
+	ToRouterOutputResourceFabricSwitchingModePtrOutputWithContext(context.Context) RouterOutputResourceFabricSwitchingModePtrOutput
+}
+
+type routerOutputResourceFabricSwitchingModePtr string
+
+func RouterOutputResourceFabricSwitchingModePtr(v string) RouterOutputResourceFabricSwitchingModePtrInput {
+	return (*routerOutputResourceFabricSwitchingModePtr)(&v)
+}
+
+func (*routerOutputResourceFabricSwitchingModePtr) ElementType() reflect.Type {
+	return routerOutputResourceFabricSwitchingModePtrType
+}
+
+func (in *routerOutputResourceFabricSwitchingModePtr) ToRouterOutputResourceFabricSwitchingModePtrOutput() RouterOutputResourceFabricSwitchingModePtrOutput {
+	return pulumi.ToOutput(in).(RouterOutputResourceFabricSwitchingModePtrOutput)
+}
+
+func (in *routerOutputResourceFabricSwitchingModePtr) ToRouterOutputResourceFabricSwitchingModePtrOutputWithContext(ctx context.Context) RouterOutputResourceFabricSwitchingModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(RouterOutputResourceFabricSwitchingModePtrOutput)
 }
 
 type RouterOutputResourceFlowTransitEncryptionKeyType string
@@ -15560,6 +16059,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FlowOutputProtocolPtrInput)(nil)).Elem(), FlowOutputProtocol("zixi-push"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FlowOutputRouterIntegrationStateInput)(nil)).Elem(), FlowOutputRouterIntegrationState("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FlowOutputRouterIntegrationStatePtrInput)(nil)).Elem(), FlowOutputRouterIntegrationState("ENABLED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FlowOutputTlsEncryptionTypeInput)(nil)).Elem(), FlowOutputTlsEncryptionType("PUBLIC"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FlowOutputTlsEncryptionTypePtrInput)(nil)).Elem(), FlowOutputTlsEncryptionType("PUBLIC"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FlowSilentAudioStateInput)(nil)).Elem(), FlowSilentAudioState("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FlowSilentAudioStatePtrInput)(nil)).Elem(), FlowSilentAudioState("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FlowSizeInput)(nil)).Elem(), FlowSize("MEDIUM"))
@@ -15604,6 +16105,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterInputProtocolPtrInput)(nil)).Elem(), RouterInputProtocol("RTP"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterInputRoutingScopeInput)(nil)).Elem(), RouterInputRoutingScope("REGIONAL"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterInputRoutingScopePtrInput)(nil)).Elem(), RouterInputRoutingScope("REGIONAL"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterInputRtmpPushNamingTypeInput)(nil)).Elem(), RouterInputRtmpPushNamingType("MANUAL"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterInputRtmpPushNamingTypePtrInput)(nil)).Elem(), RouterInputRtmpPushNamingType("MANUAL"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterInputTierInput)(nil)).Elem(), RouterInputTier("INPUT_100"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterInputTierPtrInput)(nil)).Elem(), RouterInputTier("INPUT_100"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterInputTransitEncryptionKeyTypeInput)(nil)).Elem(), RouterInputTransitEncryptionKeyType("SECRETS_MANAGER"))
@@ -15618,6 +16121,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceEndpointLifecyclePtrInput)(nil)).Elem(), RouterOutputResourceEndpointLifecycle("MANAGED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFabricLatencyModeInput)(nil)).Elem(), RouterOutputResourceFabricLatencyMode("BALANCED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFabricLatencyModePtrInput)(nil)).Elem(), RouterOutputResourceFabricLatencyMode("BALANCED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFabricSwitchingModeInput)(nil)).Elem(), RouterOutputResourceFabricSwitchingMode("IMMEDIATE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFabricSwitchingModePtrInput)(nil)).Elem(), RouterOutputResourceFabricSwitchingMode("IMMEDIATE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFlowTransitEncryptionKeyTypeInput)(nil)).Elem(), RouterOutputResourceFlowTransitEncryptionKeyType("SECRETS_MANAGER"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceFlowTransitEncryptionKeyTypePtrInput)(nil)).Elem(), RouterOutputResourceFlowTransitEncryptionKeyType("SECRETS_MANAGER"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RouterOutputResourceForwardErrorCorrectionStateInput)(nil)).Elem(), RouterOutputResourceForwardErrorCorrectionState("ENABLED"))
@@ -15732,6 +16237,8 @@ func init() {
 	pulumi.RegisterOutputType(FlowOutputProtocolPtrOutput{})
 	pulumi.RegisterOutputType(FlowOutputRouterIntegrationStateOutput{})
 	pulumi.RegisterOutputType(FlowOutputRouterIntegrationStatePtrOutput{})
+	pulumi.RegisterOutputType(FlowOutputTlsEncryptionTypeOutput{})
+	pulumi.RegisterOutputType(FlowOutputTlsEncryptionTypePtrOutput{})
 	pulumi.RegisterOutputType(FlowSilentAudioStateOutput{})
 	pulumi.RegisterOutputType(FlowSilentAudioStatePtrOutput{})
 	pulumi.RegisterOutputType(FlowSizeOutput{})
@@ -15782,6 +16289,8 @@ func init() {
 	pulumi.RegisterOutputType(RouterInputRouterContentQualityAnalysisTypePtrOutput{})
 	pulumi.RegisterOutputType(RouterInputRoutingScopeOutput{})
 	pulumi.RegisterOutputType(RouterInputRoutingScopePtrOutput{})
+	pulumi.RegisterOutputType(RouterInputRtmpPushNamingTypeOutput{})
+	pulumi.RegisterOutputType(RouterInputRtmpPushNamingTypePtrOutput{})
 	pulumi.RegisterOutputType(RouterInputStateEnumOutput{})
 	pulumi.RegisterOutputType(RouterInputStateEnumPtrOutput{})
 	pulumi.RegisterOutputType(RouterInputTierOutput{})
@@ -15804,6 +16313,8 @@ func init() {
 	pulumi.RegisterOutputType(RouterOutputResourceEndpointLifecyclePtrOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceFabricLatencyModeOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceFabricLatencyModePtrOutput{})
+	pulumi.RegisterOutputType(RouterOutputResourceFabricSwitchingModeOutput{})
+	pulumi.RegisterOutputType(RouterOutputResourceFabricSwitchingModePtrOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceFlowTransitEncryptionKeyTypeOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceFlowTransitEncryptionKeyTypePtrOutput{})
 	pulumi.RegisterOutputType(RouterOutputResourceForwardErrorCorrectionStateOutput{})

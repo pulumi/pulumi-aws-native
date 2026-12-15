@@ -10,19 +10,30 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.CloudWatch.Outputs
 {
 
+    /// <summary>
+    /// Includes the alarm's tags in the notifications that the alarm sends to SNS topics and LAMlong functions. The tags are also included in the alarm's state-change events in EVlong. Other types of alarm actions don't receive the tags.
+    ///  By default, the alarm's tags aren't included.
+    ///  Use this to route or filter notifications and events by tag, such as by team or environment. You can also use it to read the alarm's tags without looking them up separately.
+    ///  To limit which tags are included, specify either ``IncludedTagKeys`` or ``ExcludedTagKeys``. You can't specify both. If you specify neither, all of the alarm's tags are included. This includes tags that you add to the alarm later.
+    /// </summary>
     [OutputType]
     public sealed class AlarmTagsPropagation
     {
         /// <summary>
-        /// Whether the alarm's tags are included in its action notifications and state-change events.
+        /// Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.
+        ///  When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+        /// The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+        ///  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+        ///  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
         /// </summary>
         public readonly ImmutableArray<string> ExcludedTagKeys;
         /// <summary>
-        /// The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+        /// The tag keys to include. Only the alarm's tags with these keys are included.
+        ///  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+        ///  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
         /// </summary>
         public readonly ImmutableArray<string> IncludedTagKeys;
 

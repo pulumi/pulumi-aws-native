@@ -91,6 +91,9 @@ namespace Pulumi.AwsNative.Ecr
         [Output("upstreamRepositoryPrefix")]
         public Output<string?> UpstreamRepositoryPrefix { get; private set; } = null!;
 
+        [Output("upstreamRoleArn")]
+        public Output<string?> UpstreamRoleArn { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a PullThroughCacheRule resource with the given unique name, arguments, and options.
@@ -122,6 +125,7 @@ namespace Pulumi.AwsNative.Ecr
                     "upstreamRegistry",
                     "upstreamRegistryUrl",
                     "upstreamRepositoryPrefix",
+                    "upstreamRoleArn",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -180,6 +184,9 @@ namespace Pulumi.AwsNative.Ecr
         /// </summary>
         [Input("upstreamRepositoryPrefix")]
         public Input<string>? UpstreamRepositoryPrefix { get; set; }
+
+        [Input("upstreamRoleArn")]
+        public Input<string>? UpstreamRoleArn { get; set; }
 
         public PullThroughCacheRuleArgs()
         {

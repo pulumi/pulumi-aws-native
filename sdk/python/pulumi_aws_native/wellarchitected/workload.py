@@ -35,6 +35,8 @@ class WorkloadArgs:
                  industry_type: pulumi.Input[Optional[_builtins.str]] = None,
                  non_aws_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 pillar_priorities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 profile_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  review_owner: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
                  workload_name: pulumi.Input[Optional[_builtins.str]] = None):
@@ -52,6 +54,8 @@ class WorkloadArgs:
         :param pulumi.Input[_builtins.str] industry_type: The industry type for the workload.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] non_aws_regions: The list of non-Amazon Web Services Regions associated with the workload.
         :param pulumi.Input[_builtins.str] notes: The notes associated with the workload.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pillar_priorities: The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] profile_arns: The list of profile ARNs associated with the workload.
         :param pulumi.Input[_builtins.str] review_owner: The review owner of the workload.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags associated with the workload.
         :param pulumi.Input[_builtins.str] workload_name: The name of the workload.
@@ -75,6 +79,10 @@ class WorkloadArgs:
             pulumi.set(__self__, "non_aws_regions", non_aws_regions)
         if notes is not None:
             pulumi.set(__self__, "notes", notes)
+        if pillar_priorities is not None:
+            pulumi.set(__self__, "pillar_priorities", pillar_priorities)
+        if profile_arns is not None:
+            pulumi.set(__self__, "profile_arns", profile_arns)
         if review_owner is not None:
             pulumi.set(__self__, "review_owner", review_owner)
         if tags is not None:
@@ -215,6 +223,30 @@ class WorkloadArgs:
         pulumi.set(self, "notes", value)
 
     @_builtins.property
+    @pulumi.getter(name="pillarPriorities")
+    def pillar_priorities(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+        """
+        return pulumi.get(self, "pillar_priorities")
+
+    @pillar_priorities.setter
+    def pillar_priorities(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "pillar_priorities", value)
+
+    @_builtins.property
+    @pulumi.getter(name="profileArns")
+    def profile_arns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The list of profile ARNs associated with the workload.
+        """
+        return pulumi.get(self, "profile_arns")
+
+    @profile_arns.setter
+    def profile_arns(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "profile_arns", value)
+
+    @_builtins.property
     @pulumi.getter(name="reviewOwner")
     def review_owner(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -268,6 +300,8 @@ class Workload(pulumi.CustomResource):
                  lenses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  non_aws_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 pillar_priorities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 profile_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  review_owner: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  workload_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -288,6 +322,8 @@ class Workload(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] lenses: The list of lenses associated with the workload.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] non_aws_regions: The list of non-Amazon Web Services Regions associated with the workload.
         :param pulumi.Input[_builtins.str] notes: The notes associated with the workload.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pillar_priorities: The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] profile_arns: The list of profile ARNs associated with the workload.
         :param pulumi.Input[_builtins.str] review_owner: The review owner of the workload.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags associated with the workload.
         :param pulumi.Input[_builtins.str] workload_name: The name of the workload.
@@ -327,6 +363,8 @@ class Workload(pulumi.CustomResource):
                  lenses: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  non_aws_regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  notes: pulumi.Input[Optional[_builtins.str]] = None,
+                 pillar_priorities: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 profile_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  review_owner: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  workload_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -356,13 +394,15 @@ class Workload(pulumi.CustomResource):
             __props__.__dict__["lenses"] = lenses
             __props__.__dict__["non_aws_regions"] = non_aws_regions
             __props__.__dict__["notes"] = notes
+            __props__.__dict__["pillar_priorities"] = pillar_priorities
+            __props__.__dict__["profile_arns"] = profile_arns
             __props__.__dict__["review_owner"] = review_owner
             __props__.__dict__["tags"] = tags
             __props__.__dict__["workload_name"] = workload_name
             __props__.__dict__["improvement_status"] = None
             __props__.__dict__["workload_arn"] = None
             __props__.__dict__["workload_id"] = None
-        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["lenses[*]"])
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["lenses[*]", "profileArns[*]"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(Workload, __self__).__init__(
             'aws-native:wellarchitected:Workload',
@@ -398,6 +438,8 @@ class Workload(pulumi.CustomResource):
         __props__.__dict__["lenses"] = None
         __props__.__dict__["non_aws_regions"] = None
         __props__.__dict__["notes"] = None
+        __props__.__dict__["pillar_priorities"] = None
+        __props__.__dict__["profile_arns"] = None
         __props__.__dict__["review_owner"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["workload_arn"] = None
@@ -506,6 +548,22 @@ class Workload(pulumi.CustomResource):
         The notes associated with the workload.
         """
         return pulumi.get(self, "notes")
+
+    @_builtins.property
+    @pulumi.getter(name="pillarPriorities")
+    def pillar_priorities(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+        """
+        return pulumi.get(self, "pillar_priorities")
+
+    @_builtins.property
+    @pulumi.getter(name="profileArns")
+    def profile_arns(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        The list of profile ARNs associated with the workload.
+        """
+        return pulumi.get(self, "profile_arns")
 
     @_builtins.property
     @pulumi.getter(name="reviewOwner")

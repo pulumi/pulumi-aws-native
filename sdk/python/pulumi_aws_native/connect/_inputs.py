@@ -20,6 +20,8 @@ __all__ = [
     'AttributeConfigurationPropertiesArgsDict',
     'ConstraintsPropertiesArgs',
     'ConstraintsPropertiesArgsDict',
+    'ContactHooksPropertiesArgs',
+    'ContactHooksPropertiesArgsDict',
     'DataTableRecordPropertiesArgs',
     'DataTableRecordPropertiesArgsDict',
     'DataTableRecordValueArgs',
@@ -206,6 +208,10 @@ __all__ = [
     'RuleNotificationContentArgsDict',
     'RuleNotificationRecipientTypeArgs',
     'RuleNotificationRecipientTypeArgsDict',
+    'RulePreEvaluationFilterArgs',
+    'RulePreEvaluationFilterArgsDict',
+    'RulePreEvaluationFiltersArgs',
+    'RulePreEvaluationFiltersArgsDict',
     'RuleReferenceArgs',
     'RuleReferenceArgsDict',
     'RuleSendInAppNotificationActionArgs',
@@ -436,6 +442,40 @@ class ConstraintsPropertiesArgs:
     @required_fields.setter
     def required_fields(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TaskTemplateRequiredFieldInfoArgs']]]]):
         pulumi.set(self, "required_fields", value)
+
+
+class ContactHooksPropertiesArgsDict(TypedDict):
+    """
+    The contact hooks for the task template.
+    """
+    wrap_up_flow_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The identifier (arn) of the flow module that runs when an agent attempts to disconnect from a task created by referencing this template. If no agent ever connects to the task, the flow module runs when the task is terminated.
+    """
+
+@pulumi.input_type
+class ContactHooksPropertiesArgs:
+    def __init__(__self__, *,
+                 wrap_up_flow_arn: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        The contact hooks for the task template.
+
+        :param pulumi.Input[_builtins.str] wrap_up_flow_arn: The identifier (arn) of the flow module that runs when an agent attempts to disconnect from a task created by referencing this template. If no agent ever connects to the task, the flow module runs when the task is terminated.
+        """
+        if wrap_up_flow_arn is not None:
+            pulumi.set(__self__, "wrap_up_flow_arn", wrap_up_flow_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="wrapUpFlowArn")
+    def wrap_up_flow_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The identifier (arn) of the flow module that runs when an agent attempts to disconnect from a task created by referencing this template. If no agent ever connects to the task, the flow module runs when the task is terminated.
+        """
+        return pulumi.get(self, "wrap_up_flow_arn")
+
+    @wrap_up_flow_arn.setter
+    def wrap_up_flow_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "wrap_up_flow_arn", value)
 
 
 class DataTableRecordPropertiesArgsDict(TypedDict):
@@ -879,6 +919,7 @@ class EvaluationFormItemEnablementConditionOperandArgsDict(TypedDict):
     """
     An operand of the enablement condition.
     """
+    condition: NotRequired[pulumi.Input[Optional['EvaluationFormItemEnablementConditionArgsDict']]]
     expression: NotRequired[pulumi.Input[Optional['EvaluationFormItemEnablementExpressionArgsDict']]]
     """
     An expression of the enablement condition.
@@ -887,14 +928,26 @@ class EvaluationFormItemEnablementConditionOperandArgsDict(TypedDict):
 @pulumi.input_type
 class EvaluationFormItemEnablementConditionOperandArgs:
     def __init__(__self__, *,
+                 condition: pulumi.Input[Optional['EvaluationFormItemEnablementConditionArgs']] = None,
                  expression: pulumi.Input[Optional['EvaluationFormItemEnablementExpressionArgs']] = None):
         """
         An operand of the enablement condition.
 
         :param pulumi.Input['EvaluationFormItemEnablementExpressionArgs'] expression: An expression of the enablement condition.
         """
+        if condition is not None:
+            pulumi.set(__self__, "condition", condition)
         if expression is not None:
             pulumi.set(__self__, "expression", expression)
+
+    @_builtins.property
+    @pulumi.getter
+    def condition(self) -> pulumi.Input[Optional['EvaluationFormItemEnablementConditionArgs']]:
+        return pulumi.get(self, "condition")
+
+    @condition.setter
+    def condition(self, value: pulumi.Input[Optional['EvaluationFormItemEnablementConditionArgs']]):
+        pulumi.set(self, "condition", value)
 
     @_builtins.property
     @pulumi.getter
@@ -1060,16 +1113,26 @@ class EvaluationFormItemEnablementSourceArgsDict(TypedDict):
     """
     A type of source item.
     """
+    ai_metrics_field: NotRequired[pulumi.Input[Optional['EvaluationFormAiMetricsField']]]
+    contact_attribute_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    contact_field: NotRequired[pulumi.Input[Optional['EvaluationFormContactField']]]
+    evaluation_metadata_field: NotRequired[pulumi.Input[Optional['EvaluationFormEvaluationMetadataField']]]
     ref_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A referenceId of the source item.
     """
+    segment_attribute_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class EvaluationFormItemEnablementSourceArgs:
     def __init__(__self__, *,
                  type: pulumi.Input['EvaluationFormItemEnablementSourceType'],
-                 ref_id: pulumi.Input[Optional[_builtins.str]] = None):
+                 ai_metrics_field: pulumi.Input[Optional['EvaluationFormAiMetricsField']] = None,
+                 contact_attribute_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 contact_field: pulumi.Input[Optional['EvaluationFormContactField']] = None,
+                 evaluation_metadata_field: pulumi.Input[Optional['EvaluationFormEvaluationMetadataField']] = None,
+                 ref_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 segment_attribute_key: pulumi.Input[Optional[_builtins.str]] = None):
         """
         An enablement expression source item.
 
@@ -1077,8 +1140,18 @@ class EvaluationFormItemEnablementSourceArgs:
         :param pulumi.Input[_builtins.str] ref_id: A referenceId of the source item.
         """
         pulumi.set(__self__, "type", type)
+        if ai_metrics_field is not None:
+            pulumi.set(__self__, "ai_metrics_field", ai_metrics_field)
+        if contact_attribute_key is not None:
+            pulumi.set(__self__, "contact_attribute_key", contact_attribute_key)
+        if contact_field is not None:
+            pulumi.set(__self__, "contact_field", contact_field)
+        if evaluation_metadata_field is not None:
+            pulumi.set(__self__, "evaluation_metadata_field", evaluation_metadata_field)
         if ref_id is not None:
             pulumi.set(__self__, "ref_id", ref_id)
+        if segment_attribute_key is not None:
+            pulumi.set(__self__, "segment_attribute_key", segment_attribute_key)
 
     @_builtins.property
     @pulumi.getter
@@ -1093,6 +1166,42 @@ class EvaluationFormItemEnablementSourceArgs:
         pulumi.set(self, "type", value)
 
     @_builtins.property
+    @pulumi.getter(name="aiMetricsField")
+    def ai_metrics_field(self) -> pulumi.Input[Optional['EvaluationFormAiMetricsField']]:
+        return pulumi.get(self, "ai_metrics_field")
+
+    @ai_metrics_field.setter
+    def ai_metrics_field(self, value: pulumi.Input[Optional['EvaluationFormAiMetricsField']]):
+        pulumi.set(self, "ai_metrics_field", value)
+
+    @_builtins.property
+    @pulumi.getter(name="contactAttributeKey")
+    def contact_attribute_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "contact_attribute_key")
+
+    @contact_attribute_key.setter
+    def contact_attribute_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "contact_attribute_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="contactField")
+    def contact_field(self) -> pulumi.Input[Optional['EvaluationFormContactField']]:
+        return pulumi.get(self, "contact_field")
+
+    @contact_field.setter
+    def contact_field(self, value: pulumi.Input[Optional['EvaluationFormContactField']]):
+        pulumi.set(self, "contact_field", value)
+
+    @_builtins.property
+    @pulumi.getter(name="evaluationMetadataField")
+    def evaluation_metadata_field(self) -> pulumi.Input[Optional['EvaluationFormEvaluationMetadataField']]:
+        return pulumi.get(self, "evaluation_metadata_field")
+
+    @evaluation_metadata_field.setter
+    def evaluation_metadata_field(self, value: pulumi.Input[Optional['EvaluationFormEvaluationMetadataField']]):
+        pulumi.set(self, "evaluation_metadata_field", value)
+
+    @_builtins.property
     @pulumi.getter(name="refId")
     def ref_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1104,15 +1213,27 @@ class EvaluationFormItemEnablementSourceArgs:
     def ref_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ref_id", value)
 
+    @_builtins.property
+    @pulumi.getter(name="segmentAttributeKey")
+    def segment_attribute_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "segment_attribute_key")
+
+    @segment_attribute_key.setter
+    def segment_attribute_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "segment_attribute_key", value)
+
 
 class EvaluationFormItemEnablementSourceValueArgsDict(TypedDict):
     """
     An enablement expression source value.
     """
+    boolean_value: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    numeric_value: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     ref_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     A referenceId of the source value.
     """
+    string_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     type: NotRequired[pulumi.Input[Optional['EvaluationFormItemEnablementSourceValueType']]]
     """
     A type of source item value.
@@ -1121,7 +1242,10 @@ class EvaluationFormItemEnablementSourceValueArgsDict(TypedDict):
 @pulumi.input_type
 class EvaluationFormItemEnablementSourceValueArgs:
     def __init__(__self__, *,
+                 boolean_value: pulumi.Input[Optional[_builtins.bool]] = None,
+                 numeric_value: pulumi.Input[Optional[_builtins.float]] = None,
                  ref_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 string_value: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional['EvaluationFormItemEnablementSourceValueType']] = None):
         """
         An enablement expression source value.
@@ -1129,10 +1253,34 @@ class EvaluationFormItemEnablementSourceValueArgs:
         :param pulumi.Input[_builtins.str] ref_id: A referenceId of the source value.
         :param pulumi.Input['EvaluationFormItemEnablementSourceValueType'] type: A type of source item value.
         """
+        if boolean_value is not None:
+            pulumi.set(__self__, "boolean_value", boolean_value)
+        if numeric_value is not None:
+            pulumi.set(__self__, "numeric_value", numeric_value)
         if ref_id is not None:
             pulumi.set(__self__, "ref_id", ref_id)
+        if string_value is not None:
+            pulumi.set(__self__, "string_value", string_value)
         if type is not None:
             pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="booleanValue")
+    def boolean_value(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "boolean_value")
+
+    @boolean_value.setter
+    def boolean_value(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "boolean_value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="numericValue")
+    def numeric_value(self) -> pulumi.Input[Optional[_builtins.float]]:
+        return pulumi.get(self, "numeric_value")
+
+    @numeric_value.setter
+    def numeric_value(self, value: pulumi.Input[Optional[_builtins.float]]):
+        pulumi.set(self, "numeric_value", value)
 
     @_builtins.property
     @pulumi.getter(name="refId")
@@ -1145,6 +1293,15 @@ class EvaluationFormItemEnablementSourceValueArgs:
     @ref_id.setter
     def ref_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "ref_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="stringValue")
+    def string_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "string_value")
+
+    @string_value.setter
+    def string_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "string_value", value)
 
     @_builtins.property
     @pulumi.getter
@@ -6042,23 +6199,13 @@ class RuleFieldValueArgs:
 
 class RuleInAppNotificationRecipientTypeArgsDict(TypedDict):
     user_arns: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
-    """
-    The list of recipients by user arns.
-    """
     user_tags: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
-    """
-    The collection of recipients who are identified by user tags
-    """
 
 @pulumi.input_type
 class RuleInAppNotificationRecipientTypeArgs:
     def __init__(__self__, *,
                  user_arns: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  user_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
-        """
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] user_arns: The list of recipients by user arns.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] user_tags: The collection of recipients who are identified by user tags
-        """
         if user_arns is not None:
             pulumi.set(__self__, "user_arns", user_arns)
         if user_tags is not None:
@@ -6067,9 +6214,6 @@ class RuleInAppNotificationRecipientTypeArgs:
     @_builtins.property
     @pulumi.getter(name="userArns")
     def user_arns(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
-        """
-        The list of recipients by user arns.
-        """
         return pulumi.get(self, "user_arns")
 
     @user_arns.setter
@@ -6079,9 +6223,6 @@ class RuleInAppNotificationRecipientTypeArgs:
     @_builtins.property
     @pulumi.getter(name="userTags")
     def user_tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        The collection of recipients who are identified by user tags
-        """
         return pulumi.get(self, "user_tags")
 
     @user_tags.setter
@@ -6090,6 +6231,9 @@ class RuleInAppNotificationRecipientTypeArgs:
 
 
 class RuleNotificationContentArgsDict(TypedDict):
+    """
+    A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
+    """
     de_de: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     en_us: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     es_es: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -6116,6 +6260,9 @@ class RuleNotificationContentArgs:
                  pt_br: pulumi.Input[Optional[_builtins.str]] = None,
                  zh_cn: pulumi.Input[Optional[_builtins.str]] = None,
                  zh_tw: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
+        """
         if de_de is not None:
             pulumi.set(__self__, "de_de", de_de)
         if en_us is not None:
@@ -6293,6 +6440,155 @@ class RuleNotificationRecipientTypeArgs:
         pulumi.set(self, "user_tags", value)
 
 
+class RulePreEvaluationFilterArgsDict(TypedDict):
+    """
+    A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
+    """
+    filter_key: pulumi.Input[_builtins.str]
+    """
+    The key of the attribute to filter on. For tag filters, this is the tag key.
+    """
+    filter_type: pulumi.Input['RulePreEvaluationFilterFilterType']
+    """
+    The type of filter to apply. Valid values: ``TAG``.
+    """
+    filter_value: pulumi.Input[_builtins.str]
+    """
+    The value to match against. For tag filters, this is the tag value.
+    """
+    operator: pulumi.Input['RulePreEvaluationFilterOperator']
+    """
+    The comparison operator for the filter condition. Valid values: ``EQUALS``.
+    """
+    resource_type: pulumi.Input['RulePreEvaluationFilterResourceType']
+    """
+    The type of resource to filter on. Valid values:
+      +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+      +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
+    """
+
+@pulumi.input_type
+class RulePreEvaluationFilterArgs:
+    def __init__(__self__, *,
+                 filter_key: pulumi.Input[_builtins.str],
+                 filter_type: pulumi.Input['RulePreEvaluationFilterFilterType'],
+                 filter_value: pulumi.Input[_builtins.str],
+                 operator: pulumi.Input['RulePreEvaluationFilterOperator'],
+                 resource_type: pulumi.Input['RulePreEvaluationFilterResourceType']):
+        """
+        A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
+
+        :param pulumi.Input[_builtins.str] filter_key: The key of the attribute to filter on. For tag filters, this is the tag key.
+        :param pulumi.Input['RulePreEvaluationFilterFilterType'] filter_type: The type of filter to apply. Valid values: ``TAG``.
+        :param pulumi.Input[_builtins.str] filter_value: The value to match against. For tag filters, this is the tag value.
+        :param pulumi.Input['RulePreEvaluationFilterOperator'] operator: The comparison operator for the filter condition. Valid values: ``EQUALS``.
+        :param pulumi.Input['RulePreEvaluationFilterResourceType'] resource_type: The type of resource to filter on. Valid values:
+                 +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+                 +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
+        """
+        pulumi.set(__self__, "filter_key", filter_key)
+        pulumi.set(__self__, "filter_type", filter_type)
+        pulumi.set(__self__, "filter_value", filter_value)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "resource_type", resource_type)
+
+    @_builtins.property
+    @pulumi.getter(name="filterKey")
+    def filter_key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The key of the attribute to filter on. For tag filters, this is the tag key.
+        """
+        return pulumi.get(self, "filter_key")
+
+    @filter_key.setter
+    def filter_key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "filter_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="filterType")
+    def filter_type(self) -> pulumi.Input['RulePreEvaluationFilterFilterType']:
+        """
+        The type of filter to apply. Valid values: ``TAG``.
+        """
+        return pulumi.get(self, "filter_type")
+
+    @filter_type.setter
+    def filter_type(self, value: pulumi.Input['RulePreEvaluationFilterFilterType']):
+        pulumi.set(self, "filter_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="filterValue")
+    def filter_value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The value to match against. For tag filters, this is the tag value.
+        """
+        return pulumi.get(self, "filter_value")
+
+    @filter_value.setter
+    def filter_value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "filter_value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> pulumi.Input['RulePreEvaluationFilterOperator']:
+        """
+        The comparison operator for the filter condition. Valid values: ``EQUALS``.
+        """
+        return pulumi.get(self, "operator")
+
+    @operator.setter
+    def operator(self, value: pulumi.Input['RulePreEvaluationFilterOperator']):
+        pulumi.set(self, "operator", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> pulumi.Input['RulePreEvaluationFilterResourceType']:
+        """
+        The type of resource to filter on. Valid values:
+          +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+          +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @resource_type.setter
+    def resource_type(self, value: pulumi.Input['RulePreEvaluationFilterResourceType']):
+        pulumi.set(self, "resource_type", value)
+
+
+class RulePreEvaluationFiltersArgsDict(TypedDict):
+    """
+    The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+    """
+    and_conditions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RulePreEvaluationFilterArgsDict']]]]]
+    """
+    A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
+    """
+
+@pulumi.input_type
+class RulePreEvaluationFiltersArgs:
+    def __init__(__self__, *,
+                 and_conditions: pulumi.Input[Optional[Sequence[pulumi.Input['RulePreEvaluationFilterArgs']]]] = None):
+        """
+        The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+
+        :param pulumi.Input[Sequence[pulumi.Input['RulePreEvaluationFilterArgs']]] and_conditions: A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
+        """
+        if and_conditions is not None:
+            pulumi.set(__self__, "and_conditions", and_conditions)
+
+    @_builtins.property
+    @pulumi.getter(name="andConditions")
+    def and_conditions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RulePreEvaluationFilterArgs']]]]:
+        """
+        A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
+        """
+        return pulumi.get(self, "and_conditions")
+
+    @and_conditions.setter
+    def and_conditions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RulePreEvaluationFilterArgs']]]]):
+        pulumi.set(self, "and_conditions", value)
+
+
 class RuleReferenceArgsDict(TypedDict):
     """
     Information about the reference when the ``referenceType`` is ``URL``. Otherwise, null. (Supports variable injection in the ``Value`` field.)
@@ -6353,9 +6649,6 @@ class RuleSendInAppNotificationActionArgsDict(TypedDict):
     recipient: pulumi.Input['RuleInAppNotificationRecipientTypeArgsDict']
     exclusion: NotRequired[pulumi.Input[Optional['RuleInAppNotificationRecipientTypeArgsDict']]]
     priority: NotRequired[pulumi.Input[Optional['RuleSendInAppNotificationActionPriority']]]
-    """
-    The priority of the notification.
-    """
 
 @pulumi.input_type
 class RuleSendInAppNotificationActionArgs:
@@ -6364,9 +6657,6 @@ class RuleSendInAppNotificationActionArgs:
                  recipient: pulumi.Input['RuleInAppNotificationRecipientTypeArgs'],
                  exclusion: pulumi.Input[Optional['RuleInAppNotificationRecipientTypeArgs']] = None,
                  priority: pulumi.Input[Optional['RuleSendInAppNotificationActionPriority']] = None):
-        """
-        :param pulumi.Input['RuleSendInAppNotificationActionPriority'] priority: The priority of the notification.
-        """
         pulumi.set(__self__, "content", content)
         pulumi.set(__self__, "recipient", recipient)
         if exclusion is not None:
@@ -6404,9 +6694,6 @@ class RuleSendInAppNotificationActionArgs:
     @_builtins.property
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional['RuleSendInAppNotificationActionPriority']]:
-        """
-        The priority of the notification.
-        """
         return pulumi.get(self, "priority")
 
     @priority.setter

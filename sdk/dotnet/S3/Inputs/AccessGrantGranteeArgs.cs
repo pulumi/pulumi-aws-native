@@ -13,13 +13,13 @@ namespace Pulumi.AwsNative.S3.Inputs
     public sealed class AccessGrantGranteeArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The unique identifier of the Grantee
+        /// The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
         /// </summary>
         [Input("granteeIdentifier", required: true)]
         public Input<string> GranteeIdentifier { get; set; } = null!;
 
         /// <summary>
-        /// Configures the transfer acceleration state for an Amazon S3 bucket.
+        /// The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
         /// </summary>
         [Input("granteeType", required: true)]
         public Input<Pulumi.AwsNative.S3.AccessGrantGranteeGranteeType> GranteeType { get; set; } = null!;

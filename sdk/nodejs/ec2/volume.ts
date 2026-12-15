@@ -109,6 +109,7 @@ export class Volume extends pulumi.CustomResource {
      *  CFNlong does not currently support updating a single-attach volume to be multi-attach enabled, updating a multi-attach enabled volume to be single-attach, or updating the size or number of I/O operations per second (IOPS) of a multi-attach enabled volume.
      */
     declare public readonly multiAttachEnabled: pulumi.Output<boolean | undefined>;
+    declare public readonly multiAvailabilityZoneConfiguration: pulumi.Output<outputs.ec2.VolumeMultiAvailabilityZoneConfiguration | undefined>;
     /**
      * The Amazon Resource Name (ARN) of the Outpost on which to create the volume.
      *  If you intend to use a volume with an instance running on an outpost, then you must create the volume on the same outpost as the instance. You can't use a volume created in an AWS Region with an instance on an AWS outpost, or the other way around.
@@ -147,6 +148,7 @@ export class Volume extends pulumi.CustomResource {
      *  The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).
      */
     declare public readonly throughput: pulumi.Output<number | undefined>;
+    declare public readonly trimOnAttach: pulumi.Output<string | undefined>;
     /**
      * The ID of the volume.
      */
@@ -194,12 +196,14 @@ export class Volume extends pulumi.CustomResource {
             resourceInputs["iops"] = args?.iops;
             resourceInputs["kmsKeyId"] = args?.kmsKeyId;
             resourceInputs["multiAttachEnabled"] = args?.multiAttachEnabled;
+            resourceInputs["multiAvailabilityZoneConfiguration"] = args?.multiAvailabilityZoneConfiguration;
             resourceInputs["outpostArn"] = args?.outpostArn;
             resourceInputs["size"] = args?.size;
             resourceInputs["snapshotId"] = args?.snapshotId;
             resourceInputs["sourceVolumeId"] = args?.sourceVolumeId;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["throughput"] = args?.throughput;
+            resourceInputs["trimOnAttach"] = args?.trimOnAttach;
             resourceInputs["volumeInitializationRate"] = args?.volumeInitializationRate;
             resourceInputs["volumeType"] = args?.volumeType;
             resourceInputs["volumeId"] = undefined /*out*/;
@@ -211,12 +215,14 @@ export class Volume extends pulumi.CustomResource {
             resourceInputs["iops"] = undefined /*out*/;
             resourceInputs["kmsKeyId"] = undefined /*out*/;
             resourceInputs["multiAttachEnabled"] = undefined /*out*/;
+            resourceInputs["multiAvailabilityZoneConfiguration"] = undefined /*out*/;
             resourceInputs["outpostArn"] = undefined /*out*/;
             resourceInputs["size"] = undefined /*out*/;
             resourceInputs["snapshotId"] = undefined /*out*/;
             resourceInputs["sourceVolumeId"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["throughput"] = undefined /*out*/;
+            resourceInputs["trimOnAttach"] = undefined /*out*/;
             resourceInputs["volumeId"] = undefined /*out*/;
             resourceInputs["volumeInitializationRate"] = undefined /*out*/;
             resourceInputs["volumeType"] = undefined /*out*/;
@@ -278,6 +284,7 @@ export interface VolumeArgs {
      *  CFNlong does not currently support updating a single-attach volume to be multi-attach enabled, updating a multi-attach enabled volume to be single-attach, or updating the size or number of I/O operations per second (IOPS) of a multi-attach enabled volume.
      */
     multiAttachEnabled?: pulumi.Input<boolean | undefined>;
+    multiAvailabilityZoneConfiguration?: pulumi.Input<inputs.ec2.VolumeMultiAvailabilityZoneConfigurationArgs | undefined>;
     /**
      * The Amazon Resource Name (ARN) of the Outpost on which to create the volume.
      *  If you intend to use a volume with an instance running on an outpost, then you must create the volume on the same outpost as the instance. You can't use a volume created in an AWS Region with an instance on an AWS outpost, or the other way around.
@@ -316,6 +323,7 @@ export interface VolumeArgs {
      *  The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).
      */
     throughput?: pulumi.Input<number | undefined>;
+    trimOnAttach?: pulumi.Input<string | undefined>;
     /**
      * Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as *volume initialization*. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.
      *  This parameter is supported only for volumes created from snapshots. Omit this parameter if:

@@ -40,6 +40,10 @@ __all__ = [
     'ManagedLoginBrandingAssetTypeArgsDict',
     'UserPoolAccountRecoverySettingArgs',
     'UserPoolAccountRecoverySettingArgsDict',
+    'UserPoolAcrConfigurationArgs',
+    'UserPoolAcrConfigurationArgsDict',
+    'UserPoolAcrLevelConfigArgs',
+    'UserPoolAcrLevelConfigArgsDict',
     'UserPoolAddOnsArgs',
     'UserPoolAddOnsArgsDict',
     'UserPoolAdminCreateUserConfigArgs',
@@ -50,12 +54,16 @@ __all__ = [
     'UserPoolClientAnalyticsConfigurationArgsDict',
     'UserPoolClientRefreshTokenRotationArgs',
     'UserPoolClientRefreshTokenRotationArgsDict',
+    'UserPoolClientSessionConfigurationAttachmentSsoSessionArgs',
+    'UserPoolClientSessionConfigurationAttachmentSsoSessionArgsDict',
     'UserPoolClientTokenValidityUnitsArgs',
     'UserPoolClientTokenValidityUnitsArgsDict',
     'UserPoolCustomEmailSenderArgs',
     'UserPoolCustomEmailSenderArgsDict',
     'UserPoolCustomSmsSenderArgs',
     'UserPoolCustomSmsSenderArgsDict',
+    'UserPoolDcrConfigurationArgs',
+    'UserPoolDcrConfigurationArgsDict',
     'UserPoolDeviceConfigurationArgs',
     'UserPoolDeviceConfigurationArgsDict',
     'UserPoolDomainCustomDomainConfigTypeArgs',
@@ -68,6 +76,8 @@ __all__ = [
     'UserPoolEmailConfigurationArgsDict',
     'UserPoolEumsSmsConfigurationArgs',
     'UserPoolEumsSmsConfigurationArgsDict',
+    'UserPoolIdentityProviderAcrMappingArgs',
+    'UserPoolIdentityProviderAcrMappingArgsDict',
     'UserPoolInboundFederationArgs',
     'UserPoolInboundFederationArgsDict',
     'UserPoolInviteMessageTemplateArgs',
@@ -124,6 +134,8 @@ __all__ = [
     'UserPoolRiskConfigurationAttachmentRiskExceptionConfigurationTypeArgsDict',
     'UserPoolSchemaAttributeArgs',
     'UserPoolSchemaAttributeArgsDict',
+    'UserPoolSessionConfigurationAttachmentTokenSessionArgs',
+    'UserPoolSessionConfigurationAttachmentTokenSessionArgsDict',
     'UserPoolSignInPolicyArgs',
     'UserPoolSignInPolicyArgsDict',
     'UserPoolSmsConfigurationArgs',
@@ -699,6 +711,84 @@ class UserPoolAccountRecoverySettingArgs:
         pulumi.set(self, "recovery_mechanisms", value)
 
 
+class UserPoolAcrConfigurationArgsDict(TypedDict):
+    level1: NotRequired[pulumi.Input[Optional['UserPoolAcrLevelConfigArgsDict']]]
+    level2: NotRequired[pulumi.Input[Optional['UserPoolAcrLevelConfigArgsDict']]]
+    level3: NotRequired[pulumi.Input[Optional['UserPoolAcrLevelConfigArgsDict']]]
+    level4: NotRequired[pulumi.Input[Optional['UserPoolAcrLevelConfigArgsDict']]]
+
+@pulumi.input_type
+class UserPoolAcrConfigurationArgs:
+    def __init__(__self__, *,
+                 level1: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']] = None,
+                 level2: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']] = None,
+                 level3: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']] = None,
+                 level4: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']] = None):
+        if level1 is not None:
+            pulumi.set(__self__, "level1", level1)
+        if level2 is not None:
+            pulumi.set(__self__, "level2", level2)
+        if level3 is not None:
+            pulumi.set(__self__, "level3", level3)
+        if level4 is not None:
+            pulumi.set(__self__, "level4", level4)
+
+    @_builtins.property
+    @pulumi.getter
+    def level1(self) -> pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]:
+        return pulumi.get(self, "level1")
+
+    @level1.setter
+    def level1(self, value: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]):
+        pulumi.set(self, "level1", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level2(self) -> pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]:
+        return pulumi.get(self, "level2")
+
+    @level2.setter
+    def level2(self, value: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]):
+        pulumi.set(self, "level2", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level3(self) -> pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]:
+        return pulumi.get(self, "level3")
+
+    @level3.setter
+    def level3(self, value: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]):
+        pulumi.set(self, "level3", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level4(self) -> pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]:
+        return pulumi.get(self, "level4")
+
+    @level4.setter
+    def level4(self, value: pulumi.Input[Optional['UserPoolAcrLevelConfigArgs']]):
+        pulumi.set(self, "level4", value)
+
+
+class UserPoolAcrLevelConfigArgsDict(TypedDict):
+    acr_value: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class UserPoolAcrLevelConfigArgs:
+    def __init__(__self__, *,
+                 acr_value: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "acr_value", acr_value)
+
+    @_builtins.property
+    @pulumi.getter(name="acrValue")
+    def acr_value(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "acr_value")
+
+    @acr_value.setter
+    def acr_value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "acr_value", value)
+
+
 class UserPoolAddOnsArgsDict(TypedDict):
     advanced_security_additional_flows: NotRequired[pulumi.Input[Optional['UserPoolAdvancedSecurityAdditionalFlowsArgsDict']]]
     """
@@ -1022,6 +1112,39 @@ class UserPoolClientRefreshTokenRotationArgs:
         pulumi.set(self, "retry_grace_period_seconds", value)
 
 
+class UserPoolClientSessionConfigurationAttachmentSsoSessionArgsDict(TypedDict):
+    """
+    Managed login single sign-on session settings for the app client.
+    """
+    max_validity_minutes: pulumi.Input[_builtins.int]
+    """
+    The maximum time in minutes since the last authentication during which this app client can reuse an existing managed login SSO session without asking the user to sign in again. 0 means the app client always asks the user to sign in.
+    """
+
+@pulumi.input_type
+class UserPoolClientSessionConfigurationAttachmentSsoSessionArgs:
+    def __init__(__self__, *,
+                 max_validity_minutes: pulumi.Input[_builtins.int]):
+        """
+        Managed login single sign-on session settings for the app client.
+
+        :param pulumi.Input[_builtins.int] max_validity_minutes: The maximum time in minutes since the last authentication during which this app client can reuse an existing managed login SSO session without asking the user to sign in again. 0 means the app client always asks the user to sign in.
+        """
+        pulumi.set(__self__, "max_validity_minutes", max_validity_minutes)
+
+    @_builtins.property
+    @pulumi.getter(name="maxValidityMinutes")
+    def max_validity_minutes(self) -> pulumi.Input[_builtins.int]:
+        """
+        The maximum time in minutes since the last authentication during which this app client can reuse an existing managed login SSO session without asking the user to sign in again. 0 means the app client always asks the user to sign in.
+        """
+        return pulumi.get(self, "max_validity_minutes")
+
+    @max_validity_minutes.setter
+    def max_validity_minutes(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "max_validity_minutes", value)
+
+
 class UserPoolClientTokenValidityUnitsArgsDict(TypedDict):
     access_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1199,6 +1322,78 @@ class UserPoolCustomSmsSenderArgs:
     @lambda_version.setter
     def lambda_version(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "lambda_version", value)
+
+
+class UserPoolDcrConfigurationArgsDict(TypedDict):
+    allowed_scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    authenticated_grant_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    enable_status: NotRequired[pulumi.Input[Optional['UserPoolDcrConfigurationEnableStatus']]]
+    open_dcr_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    open_dcr_grant_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+
+@pulumi.input_type
+class UserPoolDcrConfigurationArgs:
+    def __init__(__self__, *,
+                 allowed_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 authenticated_grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 enable_status: pulumi.Input[Optional['UserPoolDcrConfigurationEnableStatus']] = None,
+                 open_dcr_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 open_dcr_grant_types: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        if allowed_scopes is not None:
+            pulumi.set(__self__, "allowed_scopes", allowed_scopes)
+        if authenticated_grant_types is not None:
+            pulumi.set(__self__, "authenticated_grant_types", authenticated_grant_types)
+        if enable_status is not None:
+            pulumi.set(__self__, "enable_status", enable_status)
+        if open_dcr_enabled is not None:
+            pulumi.set(__self__, "open_dcr_enabled", open_dcr_enabled)
+        if open_dcr_grant_types is not None:
+            pulumi.set(__self__, "open_dcr_grant_types", open_dcr_grant_types)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedScopes")
+    def allowed_scopes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "allowed_scopes")
+
+    @allowed_scopes.setter
+    def allowed_scopes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "allowed_scopes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authenticatedGrantTypes")
+    def authenticated_grant_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "authenticated_grant_types")
+
+    @authenticated_grant_types.setter
+    def authenticated_grant_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "authenticated_grant_types", value)
+
+    @_builtins.property
+    @pulumi.getter(name="enableStatus")
+    def enable_status(self) -> pulumi.Input[Optional['UserPoolDcrConfigurationEnableStatus']]:
+        return pulumi.get(self, "enable_status")
+
+    @enable_status.setter
+    def enable_status(self, value: pulumi.Input[Optional['UserPoolDcrConfigurationEnableStatus']]):
+        pulumi.set(self, "enable_status", value)
+
+    @_builtins.property
+    @pulumi.getter(name="openDcrEnabled")
+    def open_dcr_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "open_dcr_enabled")
+
+    @open_dcr_enabled.setter
+    def open_dcr_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "open_dcr_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="openDcrGrantTypes")
+    def open_dcr_grant_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "open_dcr_grant_types")
+
+    @open_dcr_grant_types.setter
+    def open_dcr_grant_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "open_dcr_grant_types", value)
 
 
 class UserPoolDeviceConfigurationArgsDict(TypedDict):
@@ -1616,6 +1811,65 @@ class UserPoolEumsSmsConfigurationArgs:
     @region.setter
     def region(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "region", value)
+
+
+class UserPoolIdentityProviderAcrMappingArgsDict(TypedDict):
+    level1: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level2: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level3: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    level4: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class UserPoolIdentityProviderAcrMappingArgs:
+    def __init__(__self__, *,
+                 level1: pulumi.Input[Optional[_builtins.str]] = None,
+                 level2: pulumi.Input[Optional[_builtins.str]] = None,
+                 level3: pulumi.Input[Optional[_builtins.str]] = None,
+                 level4: pulumi.Input[Optional[_builtins.str]] = None):
+        if level1 is not None:
+            pulumi.set(__self__, "level1", level1)
+        if level2 is not None:
+            pulumi.set(__self__, "level2", level2)
+        if level3 is not None:
+            pulumi.set(__self__, "level3", level3)
+        if level4 is not None:
+            pulumi.set(__self__, "level4", level4)
+
+    @_builtins.property
+    @pulumi.getter
+    def level1(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level1")
+
+    @level1.setter
+    def level1(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level1", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level2(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level2")
+
+    @level2.setter
+    def level2(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level2", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level3(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level3")
+
+    @level3.setter
+    def level3(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level3", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def level4(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "level4")
+
+    @level4.setter
+    def level4(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "level4", value)
 
 
 class UserPoolInboundFederationArgsDict(TypedDict):
@@ -3706,6 +3960,39 @@ class UserPoolSchemaAttributeArgs:
     @string_attribute_constraints.setter
     def string_attribute_constraints(self, value: pulumi.Input[Optional['UserPoolStringAttributeConstraintsArgs']]):
         pulumi.set(self, "string_attribute_constraints", value)
+
+
+class UserPoolSessionConfigurationAttachmentTokenSessionArgsDict(TypedDict):
+    """
+    Token session settings that apply to every app client in the user pool.
+    """
+    max_per_user: pulumi.Input[_builtins.int]
+    """
+    The maximum number of concurrent token sessions per user across all app clients. When a new session would exceed this number, the least recently used session ends.
+    """
+
+@pulumi.input_type
+class UserPoolSessionConfigurationAttachmentTokenSessionArgs:
+    def __init__(__self__, *,
+                 max_per_user: pulumi.Input[_builtins.int]):
+        """
+        Token session settings that apply to every app client in the user pool.
+
+        :param pulumi.Input[_builtins.int] max_per_user: The maximum number of concurrent token sessions per user across all app clients. When a new session would exceed this number, the least recently used session ends.
+        """
+        pulumi.set(__self__, "max_per_user", max_per_user)
+
+    @_builtins.property
+    @pulumi.getter(name="maxPerUser")
+    def max_per_user(self) -> pulumi.Input[_builtins.int]:
+        """
+        The maximum number of concurrent token sessions per user across all app clients. When a new session would exceed this number, the least recently used session ends.
+        """
+        return pulumi.get(self, "max_per_user")
+
+    @max_per_user.setter
+    def max_per_user(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "max_per_user", value)
 
 
 class UserPoolSignInPolicyArgsDict(TypedDict):

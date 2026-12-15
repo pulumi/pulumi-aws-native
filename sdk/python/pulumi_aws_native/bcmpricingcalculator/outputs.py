@@ -16,8 +16,30 @@ from .. import _utilities
 from ._enums import *
 
 __all__ = [
+    'BillEstimateBillInterval',
     'BillScenarioBillInterval',
 ]
+
+@pulumi.output_type
+class BillEstimateBillInterval(dict):
+    def __init__(__self__, *,
+                 end: Optional[_builtins.str] = None,
+                 start: Optional[_builtins.str] = None):
+        if end is not None:
+            pulumi.set(__self__, "end", end)
+        if start is not None:
+            pulumi.set(__self__, "start", start)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "end")
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "start")
+
 
 @pulumi.output_type
 class BillScenarioBillInterval(dict):

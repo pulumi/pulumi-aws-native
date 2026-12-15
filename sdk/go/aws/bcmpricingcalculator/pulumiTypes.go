@@ -13,6 +13,80 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type BillEstimateBillInterval struct {
+	End   *string `pulumi:"end"`
+	Start *string `pulumi:"start"`
+}
+
+type BillEstimateBillIntervalOutput struct{ *pulumi.OutputState }
+
+func (BillEstimateBillIntervalOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BillEstimateBillInterval)(nil)).Elem()
+}
+
+func (o BillEstimateBillIntervalOutput) ToBillEstimateBillIntervalOutput() BillEstimateBillIntervalOutput {
+	return o
+}
+
+func (o BillEstimateBillIntervalOutput) ToBillEstimateBillIntervalOutputWithContext(ctx context.Context) BillEstimateBillIntervalOutput {
+	return o
+}
+
+func (o BillEstimateBillIntervalOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BillEstimateBillInterval) *string { return v.End }).(pulumi.StringPtrOutput)
+}
+
+func (o BillEstimateBillIntervalOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BillEstimateBillInterval) *string { return v.Start }).(pulumi.StringPtrOutput)
+}
+
+type BillEstimateBillIntervalPtrOutput struct{ *pulumi.OutputState }
+
+func (BillEstimateBillIntervalPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BillEstimateBillInterval)(nil)).Elem()
+}
+
+func (o BillEstimateBillIntervalPtrOutput) ToBillEstimateBillIntervalPtrOutput() BillEstimateBillIntervalPtrOutput {
+	return o
+}
+
+func (o BillEstimateBillIntervalPtrOutput) ToBillEstimateBillIntervalPtrOutputWithContext(ctx context.Context) BillEstimateBillIntervalPtrOutput {
+	return o
+}
+
+func (o BillEstimateBillIntervalPtrOutput) Elem() BillEstimateBillIntervalOutput {
+	return o.ApplyT(func(v *BillEstimateBillInterval) BillEstimateBillInterval {
+		if v != nil {
+			return *v
+		}
+		var ret BillEstimateBillInterval
+		return ret
+	}).(BillEstimateBillIntervalOutput)
+}
+
+func (o BillEstimateBillIntervalPtrOutput) End() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BillEstimateBillInterval) *string {
+		if v == nil {
+			return nil
+		}
+		return v.End
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o BillEstimateBillIntervalPtrOutput) Start() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BillEstimateBillInterval) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Start
+	}).(pulumi.StringPtrOutput)
+}
+
+type BillEstimateTag struct {
+	Key   string `pulumi:"key"`
+	Value string `pulumi:"value"`
+}
+
 type BillScenarioBillInterval struct {
 	End   *string `pulumi:"end"`
 	Start *string `pulumi:"start"`
@@ -87,7 +161,14 @@ type BillScenarioTag struct {
 	Value string `pulumi:"value"`
 }
 
+type WorkloadEstimateTag struct {
+	Key   string `pulumi:"key"`
+	Value string `pulumi:"value"`
+}
+
 func init() {
+	pulumi.RegisterOutputType(BillEstimateBillIntervalOutput{})
+	pulumi.RegisterOutputType(BillEstimateBillIntervalPtrOutput{})
 	pulumi.RegisterOutputType(BillScenarioBillIntervalOutput{})
 	pulumi.RegisterOutputType(BillScenarioBillIntervalPtrOutput{})
 }

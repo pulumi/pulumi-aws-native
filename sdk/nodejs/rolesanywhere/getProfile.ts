@@ -29,6 +29,11 @@ export interface GetProfileResult {
      * Used to determine if a custom role session name will be accepted in a temporary credential request.
      */
     readonly acceptRoleSessionName?: boolean;
+    readonly aliasArn?: string;
+    /**
+     * The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+     */
+    readonly aliasName?: string;
     /**
      * A mapping applied to the authenticating end-entity certificate.
      */

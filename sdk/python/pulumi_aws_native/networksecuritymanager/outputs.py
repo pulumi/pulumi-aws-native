@@ -17,11 +17,126 @@ from . import outputs
 from ._enums import *
 
 __all__ = [
+    'DeploymentAssociatedPolicy',
+    'DeploymentAssociatedScope',
+    'DeploymentConfiguration',
     'PolicyAssociatedTemplateAndRule',
     'PolicyConfiguration',
+    'PolicyIgwFirewallConfig',
+    'PolicySubnetConnectivityOverride',
     'PolicyWafConfig',
     'TemplateAssociatedRule',
 ]
+
+@pulumi.output_type
+class DeploymentAssociatedPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "policyArn":
+            suggest = "policy_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeploymentAssociatedPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeploymentAssociatedPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeploymentAssociatedPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 policy_arn: _builtins.str):
+        """
+        :param _builtins.str policy_arn: ARN of the associated policy.
+        """
+        pulumi.set(__self__, "policy_arn", policy_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="policyArn")
+    def policy_arn(self) -> _builtins.str:
+        """
+        ARN of the associated policy.
+        """
+        return pulumi.get(self, "policy_arn")
+
+
+@pulumi.output_type
+class DeploymentAssociatedScope(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "scopeArn":
+            suggest = "scope_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeploymentAssociatedScope. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeploymentAssociatedScope.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeploymentAssociatedScope.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 scope_arn: _builtins.str):
+        """
+        :param _builtins.str scope_arn: ARN of the associated scope.
+        """
+        pulumi.set(__self__, "scope_arn", scope_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="scopeArn")
+    def scope_arn(self) -> _builtins.str:
+        """
+        ARN of the associated scope.
+        """
+        return pulumi.get(self, "scope_arn")
+
+
+@pulumi.output_type
+class DeploymentConfiguration(dict):
+    """
+    Configuration settings for the deployment.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "enableCrossAccountVisibility":
+            suggest = "enable_cross_account_visibility"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DeploymentConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DeploymentConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DeploymentConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 enable_cross_account_visibility: _builtins.bool):
+        """
+        Configuration settings for the deployment.
+
+        :param _builtins.bool enable_cross_account_visibility: Whether cross-account visibility is enabled for the deployment.
+        """
+        pulumi.set(__self__, "enable_cross_account_visibility", enable_cross_account_visibility)
+
+    @_builtins.property
+    @pulumi.getter(name="enableCrossAccountVisibility")
+    def enable_cross_account_visibility(self) -> _builtins.bool:
+        """
+        Whether cross-account visibility is enabled for the deployment.
+        """
+        return pulumi.get(self, "enable_cross_account_visibility")
+
 
 @pulumi.output_type
 class PolicyAssociatedTemplateAndRule(dict):
@@ -86,7 +201,9 @@ class PolicyConfiguration(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "remediationEnabled":
+        if key == "igwFirewallConfig":
+            suggest = "igw_firewall_config"
+        elif key == "remediationEnabled":
             suggest = "remediation_enabled"
         elif key == "resourcesCleanUp":
             suggest = "resources_clean_up"
@@ -105,6 +222,7 @@ class PolicyConfiguration(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 igw_firewall_config: Optional['outputs.PolicyIgwFirewallConfig'] = None,
                  remediation_enabled: Optional[_builtins.bool] = None,
                  resources_clean_up: Optional[_builtins.bool] = None,
                  waf_config: Optional['outputs.PolicyWafConfig'] = None):
@@ -114,12 +232,19 @@ class PolicyConfiguration(dict):
         :param _builtins.bool remediation_enabled: Controls automatic remediation of non-compliant resources.
         :param _builtins.bool resources_clean_up: Controls automatic cleanup of unused resources.
         """
+        if igw_firewall_config is not None:
+            pulumi.set(__self__, "igw_firewall_config", igw_firewall_config)
         if remediation_enabled is not None:
             pulumi.set(__self__, "remediation_enabled", remediation_enabled)
         if resources_clean_up is not None:
             pulumi.set(__self__, "resources_clean_up", resources_clean_up)
         if waf_config is not None:
             pulumi.set(__self__, "waf_config", waf_config)
+
+    @_builtins.property
+    @pulumi.getter(name="igwFirewallConfig")
+    def igw_firewall_config(self) -> Optional['outputs.PolicyIgwFirewallConfig']:
+        return pulumi.get(self, "igw_firewall_config")
 
     @_builtins.property
     @pulumi.getter(name="remediationEnabled")
@@ -141,6 +266,112 @@ class PolicyConfiguration(dict):
     @pulumi.getter(name="wafConfig")
     def waf_config(self) -> Optional['outputs.PolicyWafConfig']:
         return pulumi.get(self, "waf_config")
+
+
+@pulumi.output_type
+class PolicyIgwFirewallConfig(dict):
+    """
+    Internet gateway firewall policy settings. Populated only for IGW_FIREWALL firewall type policies.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "defaultSubnetConnectivity":
+            suggest = "default_subnet_connectivity"
+        elif key == "subnetConnectivityOverrides":
+            suggest = "subnet_connectivity_overrides"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PolicyIgwFirewallConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PolicyIgwFirewallConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PolicyIgwFirewallConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 default_subnet_connectivity: Optional['PolicyIgwFirewallConfigDefaultSubnetConnectivity'] = None,
+                 subnet_connectivity_overrides: Optional[Sequence['outputs.PolicySubnetConnectivityOverride']] = None):
+        """
+        Internet gateway firewall policy settings. Populated only for IGW_FIREWALL firewall type policies.
+
+        :param 'PolicyIgwFirewallConfigDefaultSubnetConnectivity' default_subnet_connectivity: The default internet connectivity treatment applied to subnets in scope unless a subnet connectivity override applies. Required for IGW_FIREWALL policies.
+        :param Sequence['PolicySubnetConnectivityOverride'] subnet_connectivity_overrides: An ordered list of subnet connectivity overrides. When a subnet matches more than one override, the first match applies. At most one override per connectivity type.
+        """
+        if default_subnet_connectivity is not None:
+            pulumi.set(__self__, "default_subnet_connectivity", default_subnet_connectivity)
+        if subnet_connectivity_overrides is not None:
+            pulumi.set(__self__, "subnet_connectivity_overrides", subnet_connectivity_overrides)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultSubnetConnectivity")
+    def default_subnet_connectivity(self) -> Optional['PolicyIgwFirewallConfigDefaultSubnetConnectivity']:
+        """
+        The default internet connectivity treatment applied to subnets in scope unless a subnet connectivity override applies. Required for IGW_FIREWALL policies.
+        """
+        return pulumi.get(self, "default_subnet_connectivity")
+
+    @_builtins.property
+    @pulumi.getter(name="subnetConnectivityOverrides")
+    def subnet_connectivity_overrides(self) -> Optional[Sequence['outputs.PolicySubnetConnectivityOverride']]:
+        """
+        An ordered list of subnet connectivity overrides. When a subnet matches more than one override, the first match applies. At most one override per connectivity type.
+        """
+        return pulumi.get(self, "subnet_connectivity_overrides")
+
+
+@pulumi.output_type
+class PolicySubnetConnectivityOverride(dict):
+    """
+    Applies a connectivity treatment other than the policy default to the subnets that the referenced scope selects.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectivityType":
+            suggest = "connectivity_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PolicySubnetConnectivityOverride. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PolicySubnetConnectivityOverride.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PolicySubnetConnectivityOverride.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connectivity_type: 'PolicySubnetConnectivityOverrideConnectivityType',
+                 scopes: Sequence[_builtins.str]):
+        """
+        Applies a connectivity treatment other than the policy default to the subnets that the referenced scope selects.
+
+        :param 'PolicySubnetConnectivityOverrideConnectivityType' connectivity_type: The connectivity treatment applied to the subnets that the referenced scope selects.
+        :param Sequence[_builtins.str] scopes: The ARN of the IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE scope whose selected subnets receive ConnectivityType.
+        """
+        pulumi.set(__self__, "connectivity_type", connectivity_type)
+        pulumi.set(__self__, "scopes", scopes)
+
+    @_builtins.property
+    @pulumi.getter(name="connectivityType")
+    def connectivity_type(self) -> 'PolicySubnetConnectivityOverrideConnectivityType':
+        """
+        The connectivity treatment applied to the subnets that the referenced scope selects.
+        """
+        return pulumi.get(self, "connectivity_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def scopes(self) -> Sequence[_builtins.str]:
+        """
+        The ARN of the IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE scope whose selected subnets receive ConnectivityType.
+        """
+        return pulumi.get(self, "scopes")
 
 
 @pulumi.output_type

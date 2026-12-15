@@ -2,6 +2,16 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const HealthCheckConfigPropertiesEndpointType = {
+    Public: "PUBLIC",
+    Private: "PRIVATE",
+} as const;
+
+/**
+ * Whether the health check targets a public endpoint or a private endpoint inside a VPC. Defaults to PUBLIC. Adding this property to an existing health check's template replaces the health check; leave it unset for existing public health checks.
+ */
+export type HealthCheckConfigPropertiesEndpointType = (typeof HealthCheckConfigPropertiesEndpointType)[keyof typeof HealthCheckConfigPropertiesEndpointType];
+
 export const HealthCheckConfigPropertiesInsufficientDataHealthStatus = {
     Healthy: "Healthy",
     LastKnownStatus: "LastKnownStatus",
@@ -54,6 +64,91 @@ export const HealthCheckConfigPropertiesType = {
  */
 export type HealthCheckConfigPropertiesType = (typeof HealthCheckConfigPropertiesType)[keyof typeof HealthCheckConfigPropertiesType];
 
+export const HealthCheckSourceStatus = {
+    CreatePending: "CREATE_PENDING",
+    CreateInProgress: "CREATE_IN_PROGRESS",
+    CreateCompleted: "CREATE_COMPLETED",
+    CreateFailed: "CREATE_FAILED",
+    DeletePending: "DELETE_PENDING",
+    DeleteInProgress: "DELETE_IN_PROGRESS",
+    DeleteCompleted: "DELETE_COMPLETED",
+    DeleteFailed: "DELETE_FAILED",
+} as const;
+
+/**
+ * <p>The current status of the health check source. The health check source status can have one of the following values:</p>
+ *          <dl>
+ *             <dt>CREATE_PENDING, CREATE_IN_PROGRESS</dt>
+ *             <dd>
+ *                <p>Route 53 is creating the source. Health checks that reference the source don't send requests yet.</p>
+ *             </dd>
+ *             <dt>CREATE_COMPLETED</dt>
+ *             <dd>
+ *                <p>The source is ready to use.</p>
+ *             </dd>
+ *             <dt>CREATE_FAILED</dt>
+ *             <dd>
+ *                <p>Route 53 couldn't create the source. <code>StatusReasonCode</code> and <code>StatusReason</code> explain why.</p>
+ *             </dd>
+ *             <dt>DELETE_PENDING, DELETE_IN_PROGRESS</dt>
+ *             <dd>
+ *                <p>Route 53 is deleting the source.</p>
+ *             </dd>
+ *             <dt>DELETE_COMPLETED</dt>
+ *             <dd>
+ *                <p>Route 53 has deleted the source.</p>
+ *             </dd>
+ *             <dt>DELETE_FAILED</dt>
+ *             <dd>
+ *                <p>Route 53 couldn't delete the source. <code>StatusReasonCode</code> and <code>StatusReason</code> explain why.</p>
+ *             </dd>
+ *          </dl>
+ *          <p>If the status is <code>CREATE_FAILED</code>, delete the source and create a new one. If the status is <code>DELETE_FAILED</code>, retry the <code>DeleteHealthCheckSource</code> request.</p>
+ */
+export type HealthCheckSourceStatus = (typeof HealthCheckSourceStatus)[keyof typeof HealthCheckSourceStatus];
+
+export const HostedZoneChangeGuardrailName = {
+    NsOcclusionCheck: "NS_OCCLUSION_CHECK",
+    AliasTargetCheck: "ALIAS_TARGET_CHECK",
+    ActiveRecordCheck: "ACTIVE_RECORD_CHECK",
+    ActiveDelegationCheck: "ACTIVE_DELEGATION_CHECK",
+} as const;
+
+/**
+ * The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
+ */
+export type HostedZoneChangeGuardrailName = (typeof HostedZoneChangeGuardrailName)[keyof typeof HostedZoneChangeGuardrailName];
+
+export const HostedZoneChangeGuardrailStatus = {
+    Enabled: "ENABLED",
+    Disabled: "DISABLED",
+} as const;
+
+/**
+ * The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.
+ */
+export type HostedZoneChangeGuardrailStatus = (typeof HostedZoneChangeGuardrailStatus)[keyof typeof HostedZoneChangeGuardrailStatus];
+
+export const HostedZoneChangeHistoryStatus = {
+    Enabled: "ENABLED",
+    Disabled: "DISABLED",
+} as const;
+
+/**
+ * Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.
+ */
+export type HostedZoneChangeHistoryStatus = (typeof HostedZoneChangeHistoryStatus)[keyof typeof HostedZoneChangeHistoryStatus];
+
+export const HostedZoneConfigHostedZoneTier = {
+    Standard: "STANDARD",
+    Advanced: "ADVANCED",
+} as const;
+
+/**
+ * The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.
+ */
+export type HostedZoneConfigHostedZoneTier = (typeof HostedZoneConfigHostedZoneTier)[keyof typeof HostedZoneConfigHostedZoneTier];
+
 export const KeySigningKeyStatus = {
     Active: "ACTIVE",
     Inactive: "INACTIVE",
@@ -64,12 +159,50 @@ export const KeySigningKeyStatus = {
  */
 export type KeySigningKeyStatus = (typeof KeySigningKeyStatus)[keyof typeof KeySigningKeyStatus];
 
+export const RecordSetAzAffinityLocationType = {
+    AvailabilityZone: "AvailabilityZone",
+    AvailabilityZoneGroup: "AvailabilityZoneGroup",
+    Region: "Region",
+    Partition: "Partition",
+    Global: "Global",
+} as const;
+
+/**
+ * The type of the source location that the record set's answers apply to.
+ */
+export type RecordSetAzAffinityLocationType = (typeof RecordSetAzAffinityLocationType)[keyof typeof RecordSetAzAffinityLocationType];
+
 export const RecordSetFailover = {
     Primary: "PRIMARY",
     Secondary: "SECONDARY",
 } as const;
 
 export type RecordSetFailover = (typeof RecordSetFailover)[keyof typeof RecordSetFailover];
+
+export const TrafficPolicyInstanceTrafficPolicyType = {
+    Soa: "SOA",
+    A: "A",
+    Txt: "TXT",
+    Ns: "NS",
+    Cname: "CNAME",
+    Mx: "MX",
+    Naptr: "NAPTR",
+    Ptr: "PTR",
+    Srv: "SRV",
+    Spf: "SPF",
+    Aaaa: "AAAA",
+    Caa: "CAA",
+    Ds: "DS",
+    Tlsa: "TLSA",
+    Sshfp: "SSHFP",
+    Svcb: "SVCB",
+    Https: "HTTPS",
+} as const;
+
+/**
+ * The DNS type that Amazon Route 53 assigned to all of the resource record sets that it created for this traffic policy instance. Route 53 derives it from the referenced traffic policy.
+ */
+export type TrafficPolicyInstanceTrafficPolicyType = (typeof TrafficPolicyInstanceTrafficPolicyType)[keyof typeof TrafficPolicyInstanceTrafficPolicyType];
 
 export const TrafficPolicyType = {
     Soa: "SOA",

@@ -41,9 +41,80 @@
       "items" : {
         "$ref" : "#/definitions/Tag"
       }
+    },
+    "ContextProvider" : {
+      "description" : "The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.",
+      "$ref" : "#/definitions/ContextProvider"
+    },
+    "IdentityCenterInstanceArn" : {
+      "description" : "The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.",
+      "minLength" : 10,
+      "maxLength" : 1224,
+      "type" : "string"
+    },
+    "IdentityStoreArn" : {
+      "description" : "The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance.",
+      "minLength" : 62,
+      "maxLength" : 93,
+      "type" : "string"
     }
   },
   "definitions" : {
+    "ContextProvider" : {
+      "description" : "Configuration that maps claims from an OIDC identity provider token into trusted context.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "KeyDefinitionList" : {
+          "description" : "The list of key definitions that map source keys from the identity provider to target context keys.",
+          "type" : "array",
+          "insertionOrder" : false,
+          "items" : {
+            "$ref" : "#/definitions/ContextProviderKeyDefinition"
+          },
+          "maxItems" : 10
+        },
+        "SubjectSourceKey" : {
+          "description" : "The source key from the identity provider token used to derive the subject.",
+          "minLength" : 1,
+          "maxLength" : 128,
+          "type" : "string"
+        },
+        "SubjectTypeValue" : {
+          "description" : "The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.",
+          "minLength" : 0,
+          "maxLength" : 128,
+          "type" : "string"
+        },
+        "SubjectTypeSourceKey" : {
+          "description" : "The source key from the identity provider token used to derive the subject type. Mutually exclusive with SubjectTypeValue.",
+          "minLength" : 1,
+          "maxLength" : 128,
+          "type" : "string"
+        }
+      },
+      "required" : [ "SubjectSourceKey" ]
+    },
+    "ContextProviderKeyDefinition" : {
+      "description" : "A mapping from a source key in the identity provider token to a target context key.",
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "SourceKey" : {
+          "description" : "The key in the identity provider token.",
+          "minLength" : 1,
+          "maxLength" : 128,
+          "type" : "string"
+        },
+        "TargetKey" : {
+          "description" : "The target context key the source key maps to.",
+          "minLength" : 1,
+          "maxLength" : 128,
+          "type" : "string"
+        }
+      },
+      "required" : [ "SourceKey" ]
+    },
     "Tag" : {
       "description" : "A key-value pair to associate with a resource.",
       "type" : "object",
@@ -66,17 +137,17 @@
     }
   },
   "createOnlyProperties" : [ "/properties/Url" ],
-  "readOnlyProperties" : [ "/properties/Arn" ],
+  "readOnlyProperties" : [ "/properties/Arn", "/properties/IdentityStoreArn" ],
   "primaryIdentifier" : [ "/properties/Arn" ],
   "handlers" : {
     "create" : {
-      "permissions" : [ "iam:CreateOpenIDConnectProvider", "iam:TagOpenIDConnectProvider", "iam:GetOpenIDConnectProvider" ]
+      "permissions" : [ "iam:CreateOpenIDConnectProvider", "iam:TagOpenIDConnectProvider", "iam:GetOpenIDConnectProvider", "sso:ListInstances" ]
     },
     "read" : {
       "permissions" : [ "iam:GetOpenIDConnectProvider" ]
     },
     "update" : {
-      "permissions" : [ "iam:UpdateOpenIDConnectProviderThumbprint", "iam:RemoveClientIDFromOpenIDConnectProvider", "iam:AddClientIDToOpenIDConnectProvider", "iam:GetOpenIDConnectProvider", "iam:TagOpenIDConnectProvider", "iam:UntagOpenIDConnectProvider", "iam:ListOpenIDConnectProviderTags" ]
+      "permissions" : [ "iam:UpdateOpenIDConnectProviderThumbprint", "iam:UpdateOpenIDConnectProvider", "iam:RemoveClientIDFromOpenIDConnectProvider", "iam:AddClientIDToOpenIDConnectProvider", "iam:GetOpenIDConnectProvider", "iam:TagOpenIDConnectProvider", "iam:UntagOpenIDConnectProvider", "iam:ListOpenIDConnectProviderTags", "sso:ListInstances" ]
     },
     "delete" : {
       "permissions" : [ "iam:DeleteOpenIDConnectProvider" ]

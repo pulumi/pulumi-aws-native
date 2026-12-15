@@ -2,20 +2,34 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const ApplicationAuthConfigAuthType = {
+    ApiKey: "API_KEY",
+    ConnectJwt: "CONNECT_JWT",
+} as const;
+
+/**
+ * The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
+ */
+export type ApplicationAuthConfigAuthType = (typeof ApplicationAuthConfigAuthType)[keyof typeof ApplicationAuthConfigAuthType];
+
 export const ApplicationContactHandlingScope = {
     CrossContacts: "CROSS_CONTACTS",
     PerContact: "PER_CONTACT",
 } as const;
 
+/**
+ * Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
+ */
 export type ApplicationContactHandlingScope = (typeof ApplicationContactHandlingScope)[keyof typeof ApplicationContactHandlingScope];
 
 export const ApplicationType = {
     Standard: "STANDARD",
     Service: "SERVICE",
     McpServer: "MCP_SERVER",
+    A2aServer: "A2A_SERVER",
 } as const;
 
 /**
- * The type of application
+ * The type of application.
  */
 export type ApplicationType = (typeof ApplicationType)[keyof typeof ApplicationType];

@@ -40,6 +40,8 @@ __all__ = [
     'CapacityProviderCapacityReservationTargetArgsDict',
     'CapacityProviderComputeConfigurationArgs',
     'CapacityProviderComputeConfigurationArgsDict',
+    'CapacityProviderCpuOptionsArgs',
+    'CapacityProviderCpuOptionsArgsDict',
     'CapacityProviderEbsVolumeConfigurationArgs',
     'CapacityProviderEbsVolumeConfigurationArgsDict',
     'CapacityProviderEc2ConfigurationArgs',
@@ -122,6 +124,10 @@ __all__ = [
     'GatewayAuthorizerConfigurationPropertiesArgsDict',
     'GatewayAuthorizingClaimMatchValueTypeArgs',
     'GatewayAuthorizingClaimMatchValueTypeArgsDict',
+    'GatewayCertificateConfiguration0PropertiesArgs',
+    'GatewayCertificateConfiguration0PropertiesArgsDict',
+    'GatewayCertificateConfiguration1PropertiesArgs',
+    'GatewayCertificateConfiguration1PropertiesArgsDict',
     'GatewayClaimMatchValueType0PropertiesArgs',
     'GatewayClaimMatchValueType0PropertiesArgsDict',
     'GatewayClaimMatchValueType1PropertiesArgs',
@@ -130,6 +136,8 @@ __all__ = [
     'GatewayCustomClaimValidationTypeArgsDict',
     'GatewayCustomJwtAuthorizerConfigurationArgs',
     'GatewayCustomJwtAuthorizerConfigurationArgsDict',
+    'GatewayDomainOverrideArgs',
+    'GatewayDomainOverrideArgsDict',
     'GatewayInterceptorConfigurationArgs',
     'GatewayInterceptorConfigurationArgsDict',
     'GatewayInterceptorInputConfigurationArgs',
@@ -156,6 +164,8 @@ __all__ = [
     'GatewayRateLimitLimitEntryArgsDict',
     'GatewayRateLimitRateConfigArgs',
     'GatewayRateLimitRateConfigArgsDict',
+    'GatewayResponseStreamingConfigurationArgs',
+    'GatewayResponseStreamingConfigurationArgsDict',
     'GatewayRuleAction0PropertiesArgs',
     'GatewayRuleAction0PropertiesArgsDict',
     'GatewayRuleAction1PropertiesArgs',
@@ -208,6 +218,10 @@ __all__ = [
     'GatewayRuleWeightedOverrideArgsDict',
     'GatewayRuleWeightedRouteArgs',
     'GatewayRuleWeightedRouteArgsDict',
+    'GatewayS3CertificateConfigurationArgs',
+    'GatewayS3CertificateConfigurationArgsDict',
+    'GatewaySecretsManagerCertificateConfigurationArgs',
+    'GatewaySecretsManagerCertificateConfigurationArgsDict',
     'GatewaySelfManagedLatticeResourcePropertiesArgs',
     'GatewaySelfManagedLatticeResourcePropertiesArgsDict',
     'GatewaySessionConfigurationArgs',
@@ -246,6 +260,8 @@ __all__ = [
     'GatewayTargetCredentialProvider1PropertiesArgsDict',
     'GatewayTargetCredentialProvider2PropertiesArgs',
     'GatewayTargetCredentialProvider2PropertiesArgsDict',
+    'GatewayTargetCredentialProvider3PropertiesArgs',
+    'GatewayTargetCredentialProvider3PropertiesArgsDict',
     'GatewayTargetCredentialProviderConfigurationArgs',
     'GatewayTargetCredentialProviderConfigurationArgsDict',
     'GatewayTargetHttpApiSchemaConfigurationArgs',
@@ -326,6 +342,8 @@ __all__ = [
     'GatewayTargetSelfManagedLatticeResourcePropertiesArgsDict',
     'GatewayTargetStickinessConfigurationArgs',
     'GatewayTargetStickinessConfigurationArgsDict',
+    'GatewayTargetSvidCredentialProviderArgs',
+    'GatewayTargetSvidCredentialProviderArgsDict',
     'GatewayTargetTargetConfiguration0PropertiesArgs',
     'GatewayTargetTargetConfiguration0PropertiesArgsDict',
     'GatewayTargetTargetConfiguration1PropertiesArgs',
@@ -398,6 +416,8 @@ __all__ = [
     'HarnessHookSnsTargetArgsDict',
     'HarnessHookTargetArgs',
     'HarnessHookTargetArgsDict',
+    'HarnessIamCredentialProviderArgs',
+    'HarnessIamCredentialProviderArgsDict',
     'HarnessInlineFunctionConfigArgs',
     'HarnessInlineFunctionConfigArgsDict',
     'HarnessLifecycleConfigurationArgs',
@@ -424,6 +444,8 @@ __all__ = [
     'HarnessPrivateEndpointOverrideArgsDict',
     'HarnessRemoteMcpConfigArgs',
     'HarnessRemoteMcpConfigArgsDict',
+    'HarnessRemoteMcpOutboundAuthArgs',
+    'HarnessRemoteMcpOutboundAuthArgsDict',
     'HarnessS3FilesAccessPointConfigurationArgs',
     'HarnessS3FilesAccessPointConfigurationArgsDict',
     'HarnessSelfManagedLatticeResourceArgs',
@@ -544,6 +566,8 @@ __all__ = [
     'MemoryValidationArgsDict',
     'OAuth2CredentialProviderAtlassianOauth2ProviderConfigInputArgs',
     'OAuth2CredentialProviderAtlassianOauth2ProviderConfigInputArgsDict',
+    'OAuth2CredentialProviderCertificateConfigurationArgs',
+    'OAuth2CredentialProviderCertificateConfigurationArgsDict',
     'OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs',
     'OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgsDict',
     'OAuth2CredentialProviderGithubOauth2ProviderConfigInputArgs',
@@ -576,10 +600,14 @@ __all__ = [
     'OAuth2CredentialProviderPrivateKeyJwtConfigArgsDict',
     'OAuth2CredentialProviderPrivateKeySourceArgs',
     'OAuth2CredentialProviderPrivateKeySourceArgsDict',
+    'OAuth2CredentialProviderS3CertificateConfigurationArgs',
+    'OAuth2CredentialProviderS3CertificateConfigurationArgsDict',
     'OAuth2CredentialProviderSalesforceOauth2ProviderConfigInputArgs',
     'OAuth2CredentialProviderSalesforceOauth2ProviderConfigInputArgsDict',
     'OAuth2CredentialProviderSecretReferenceArgs',
     'OAuth2CredentialProviderSecretReferenceArgsDict',
+    'OAuth2CredentialProviderSecretsManagerCertificateConfigurationArgs',
+    'OAuth2CredentialProviderSecretsManagerCertificateConfigurationArgsDict',
     'OAuth2CredentialProviderSelfManagedLatticeResourceArgs',
     'OAuth2CredentialProviderSelfManagedLatticeResourceArgsDict',
     'OAuth2CredentialProviderSlackOauth2ProviderConfigInputArgs',
@@ -614,30 +642,44 @@ __all__ = [
     'PaymentConnectorCredentialsProviderConfigurationArgsDict',
     'PaymentConnectorPaymentCredentialProviderConfigurationArgs',
     'PaymentConnectorPaymentCredentialProviderConfigurationArgsDict',
+    'PaymentCredentialProviderAmazonPayConfigurationInputArgs',
+    'PaymentCredentialProviderAmazonPayConfigurationInputArgsDict',
     'PaymentCredentialProviderCoinbaseCdpConfigurationInputArgs',
     'PaymentCredentialProviderCoinbaseCdpConfigurationInputArgsDict',
+    'PaymentCredentialProviderPayPalConfigurationInputArgs',
+    'PaymentCredentialProviderPayPalConfigurationInputArgsDict',
     'PaymentCredentialProviderPaymentProviderConfigurationInputArgs',
     'PaymentCredentialProviderPaymentProviderConfigurationInputArgsDict',
     'PaymentCredentialProviderSecretReferenceArgs',
     'PaymentCredentialProviderSecretReferenceArgsDict',
+    'PaymentCredentialProviderStripeConfigurationInputArgs',
+    'PaymentCredentialProviderStripeConfigurationInputArgsDict',
     'PaymentCredentialProviderStripePrivyConfigurationInputArgs',
     'PaymentCredentialProviderStripePrivyConfigurationInputArgsDict',
     'PaymentManagerAuthorizerConfigurationPropertiesArgs',
     'PaymentManagerAuthorizerConfigurationPropertiesArgsDict',
-    'PaymentManagerAuthorizingClaimMatchValueArgs',
-    'PaymentManagerAuthorizingClaimMatchValueArgsDict',
-    'PaymentManagerClaimMatchValue0PropertiesArgs',
-    'PaymentManagerClaimMatchValue0PropertiesArgsDict',
-    'PaymentManagerClaimMatchValue1PropertiesArgs',
-    'PaymentManagerClaimMatchValue1PropertiesArgsDict',
+    'PaymentManagerAuthorizingClaimMatchValueTypeArgs',
+    'PaymentManagerAuthorizingClaimMatchValueTypeArgsDict',
+    'PaymentManagerClaimMatchValueType0PropertiesArgs',
+    'PaymentManagerClaimMatchValueType0PropertiesArgsDict',
+    'PaymentManagerClaimMatchValueType1PropertiesArgs',
+    'PaymentManagerClaimMatchValueType1PropertiesArgsDict',
     'PaymentManagerCustomClaimValidationTypeArgs',
     'PaymentManagerCustomClaimValidationTypeArgsDict',
-    'PaymentManagerCustomJwtAuthorizerArgs',
-    'PaymentManagerCustomJwtAuthorizerArgsDict',
+    'PaymentManagerCustomJwtAuthorizerConfigurationArgs',
+    'PaymentManagerCustomJwtAuthorizerConfigurationArgsDict',
     'PolicyCedarPolicyArgs',
     'PolicyCedarPolicyArgsDict',
     'PolicyDefinitionArgs',
     'PolicyDefinitionArgsDict',
+    'PolicyEngineApiKeyCredentialProviderArgs',
+    'PolicyEngineApiKeyCredentialProviderArgsDict',
+    'PolicyEngineIamCredentialsArgs',
+    'PolicyEngineIamCredentialsArgsDict',
+    'PolicyEnginePolicyInformationProviderConfigurationArgs',
+    'PolicyEnginePolicyInformationProviderConfigurationArgsDict',
+    'PolicyEnginePolicyInformationProviderCredentialProviderArgs',
+    'PolicyEnginePolicyInformationProviderCredentialProviderArgsDict',
     'PolicyStatementArgs',
     'PolicyStatementArgsDict',
     'RuntimeAgentRuntimeArtifactArgs',
@@ -648,10 +690,14 @@ __all__ = [
     'RuntimeAuthorizerConfigurationArgsDict',
     'RuntimeAuthorizingClaimMatchValueTypeArgs',
     'RuntimeAuthorizingClaimMatchValueTypeArgsDict',
+    'RuntimeBuildLifecycleHooksArgs',
+    'RuntimeBuildLifecycleHooksArgsDict',
     'RuntimeCapacityProviderConfigurationArgs',
     'RuntimeCapacityProviderConfigurationArgsDict',
     'RuntimeCapacityProviderVolumeConfigurationArgs',
     'RuntimeCapacityProviderVolumeConfigurationArgsDict',
+    'RuntimeCertificateConfigurationArgs',
+    'RuntimeCertificateConfigurationArgsDict',
     'RuntimeClaimMatchValueTypeArgs',
     'RuntimeClaimMatchValueTypeArgsDict',
     'RuntimeCodeArgs',
@@ -660,6 +706,8 @@ __all__ = [
     'RuntimeCodeConfigurationArgsDict',
     'RuntimeContainerConfigurationArgs',
     'RuntimeContainerConfigurationArgsDict',
+    'RuntimeCpuConfigurationArgs',
+    'RuntimeCpuConfigurationArgsDict',
     'RuntimeCustomClaimValidationTypeArgs',
     'RuntimeCustomClaimValidationTypeArgsDict',
     'RuntimeCustomJwtAuthorizerConfigurationArgs',
@@ -668,24 +716,44 @@ __all__ = [
     'RuntimeEfsAccessPointConfigurationArgsDict',
     'RuntimeFilesystemConfigurationArgs',
     'RuntimeFilesystemConfigurationArgsDict',
+    'RuntimeHooksConfigurationArgs',
+    'RuntimeHooksConfigurationArgsDict',
     'RuntimeHostingEnvironmentArgs',
     'RuntimeHostingEnvironmentArgsDict',
+    'RuntimeHttpPostLifecycleHookActionArgs',
+    'RuntimeHttpPostLifecycleHookActionArgsDict',
     'RuntimeLifecycleConfigurationArgs',
     'RuntimeLifecycleConfigurationArgsDict',
+    'RuntimeLifecycleHookArgs',
+    'RuntimeLifecycleHookArgsDict',
+    'RuntimeLifecycleHookActionArgs',
+    'RuntimeLifecycleHookActionArgsDict',
+    'RuntimeLinuxOperatingSystemConfigurationArgs',
+    'RuntimeLinuxOperatingSystemConfigurationArgsDict',
     'RuntimeManagedVpcResourceArgs',
     'RuntimeManagedVpcResourceArgsDict',
     'RuntimeNetworkConfigurationArgs',
     'RuntimeNetworkConfigurationArgsDict',
+    'RuntimeOperatingSystemConfigurationArgs',
+    'RuntimeOperatingSystemConfigurationArgsDict',
     'RuntimePrivateEndpointArgs',
     'RuntimePrivateEndpointArgsDict',
     'RuntimePrivateEndpointOverrideArgs',
     'RuntimePrivateEndpointOverrideArgsDict',
     'RuntimeRequestHeaderConfigurationArgs',
     'RuntimeRequestHeaderConfigurationArgsDict',
+    'RuntimeResourceConfigurationArgs',
+    'RuntimeResourceConfigurationArgsDict',
+    'RuntimeS3BucketMountConfigurationArgs',
+    'RuntimeS3BucketMountConfigurationArgsDict',
+    'RuntimeS3CertificateConfigurationArgs',
+    'RuntimeS3CertificateConfigurationArgsDict',
     'RuntimeS3FilesAccessPointConfigurationArgs',
     'RuntimeS3FilesAccessPointConfigurationArgsDict',
     'RuntimeS3LocationArgs',
     'RuntimeS3LocationArgsDict',
+    'RuntimeSecretsManagerCertificateConfigurationArgs',
+    'RuntimeSecretsManagerCertificateConfigurationArgsDict',
     'RuntimeSelfManagedLatticeResourceArgs',
     'RuntimeSelfManagedLatticeResourceArgsDict',
     'RuntimeSessionStorageConfigurationArgs',
@@ -1188,6 +1256,40 @@ class CapacityProviderComputeConfigurationArgs:
     @ec2_configuration.setter
     def ec2_configuration(self, value: pulumi.Input['CapacityProviderEc2ConfigurationArgs']):
         pulumi.set(self, "ec2_configuration", value)
+
+
+class CapacityProviderCpuOptionsArgsDict(TypedDict):
+    """
+    The CPU options for the instances.
+    """
+    nested_virtualization: NotRequired[pulumi.Input[Optional['CapacityProviderCpuOptionsNestedVirtualization']]]
+    """
+    Indicates whether nested virtualization is enabled on the instances, which exposes hardware virtualization (KVM) to agents. Default: DISABLED.
+    """
+
+@pulumi.input_type
+class CapacityProviderCpuOptionsArgs:
+    def __init__(__self__, *,
+                 nested_virtualization: pulumi.Input[Optional['CapacityProviderCpuOptionsNestedVirtualization']] = None):
+        """
+        The CPU options for the instances.
+
+        :param pulumi.Input['CapacityProviderCpuOptionsNestedVirtualization'] nested_virtualization: Indicates whether nested virtualization is enabled on the instances, which exposes hardware virtualization (KVM) to agents. Default: DISABLED.
+        """
+        if nested_virtualization is not None:
+            pulumi.set(__self__, "nested_virtualization", nested_virtualization)
+
+    @_builtins.property
+    @pulumi.getter(name="nestedVirtualization")
+    def nested_virtualization(self) -> pulumi.Input[Optional['CapacityProviderCpuOptionsNestedVirtualization']]:
+        """
+        Indicates whether nested virtualization is enabled on the instances, which exposes hardware virtualization (KVM) to agents. Default: DISABLED.
+        """
+        return pulumi.get(self, "nested_virtualization")
+
+    @nested_virtualization.setter
+    def nested_virtualization(self, value: pulumi.Input[Optional['CapacityProviderCpuOptionsNestedVirtualization']]):
+        pulumi.set(self, "nested_virtualization", value)
 
 
 class CapacityProviderEbsVolumeConfigurationArgsDict(TypedDict):
@@ -1804,6 +1906,7 @@ class CapacityProviderLaunchParametersArgsDict(TypedDict):
     The operating system and CPU architecture for the instances.
     """
     capacity_reservation_specification: NotRequired[pulumi.Input[Optional['CapacityProviderCapacityReservationSpecificationArgsDict']]]
+    cpu_options: NotRequired[pulumi.Input[Optional['CapacityProviderCpuOptionsArgsDict']]]
     ephemeral_volumes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['CapacityProviderEphemeralBlockDeviceMappingArgsDict']]]]]
     """
     The block device mapping for ephemeral (instance store) volumes.
@@ -1835,6 +1938,7 @@ class CapacityProviderLaunchParametersArgs:
                  instance_requirements: pulumi.Input['CapacityProviderInstanceRequirementsArgs'],
                  operating_system: pulumi.Input['CapacityProviderLaunchParametersOperatingSystem'],
                  capacity_reservation_specification: pulumi.Input[Optional['CapacityProviderCapacityReservationSpecificationArgs']] = None,
+                 cpu_options: pulumi.Input[Optional['CapacityProviderCpuOptionsArgs']] = None,
                  ephemeral_volumes: pulumi.Input[Optional[Sequence[pulumi.Input['CapacityProviderEphemeralBlockDeviceMappingArgs']]]] = None,
                  instance_profile_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  license_specifications: pulumi.Input[Optional[Sequence[pulumi.Input['CapacityProviderLicenseSpecificationArgs']]]] = None,
@@ -1856,6 +1960,8 @@ class CapacityProviderLaunchParametersArgs:
         pulumi.set(__self__, "operating_system", operating_system)
         if capacity_reservation_specification is not None:
             pulumi.set(__self__, "capacity_reservation_specification", capacity_reservation_specification)
+        if cpu_options is not None:
+            pulumi.set(__self__, "cpu_options", cpu_options)
         if ephemeral_volumes is not None:
             pulumi.set(__self__, "ephemeral_volumes", ephemeral_volumes)
         if instance_profile_arn is not None:
@@ -1898,6 +2004,15 @@ class CapacityProviderLaunchParametersArgs:
     @capacity_reservation_specification.setter
     def capacity_reservation_specification(self, value: pulumi.Input[Optional['CapacityProviderCapacityReservationSpecificationArgs']]):
         pulumi.set(self, "capacity_reservation_specification", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cpuOptions")
+    def cpu_options(self) -> pulumi.Input[Optional['CapacityProviderCpuOptionsArgs']]:
+        return pulumi.get(self, "cpu_options")
+
+    @cpu_options.setter
+    def cpu_options(self, value: pulumi.Input[Optional['CapacityProviderCpuOptionsArgs']]):
+        pulumi.set(self, "cpu_options", value)
 
     @_builtins.property
     @pulumi.getter(name="ephemeralVolumes")
@@ -2638,7 +2753,7 @@ class DatasetInlineExamplesSourceArgsDict(TypedDict):
     """
     examples: pulumi.Input[Sequence[Any]]
     """
-    Examples to add. Each example is a free-form JSON document validated against the declared schemaType.
+    Examples to add. Each example is a free-form JSON document validated against the scenario rules.
     """
 
 @pulumi.input_type
@@ -2648,7 +2763,7 @@ class DatasetInlineExamplesSourceArgs:
         """
         Inline examples provided directly in the request body.
 
-        :param pulumi.Input[Sequence[Any]] examples: Examples to add. Each example is a free-form JSON document validated against the declared schemaType.
+        :param pulumi.Input[Sequence[Any]] examples: Examples to add. Each example is a free-form JSON document validated against the scenario rules.
         """
         pulumi.set(__self__, "examples", examples)
 
@@ -2656,7 +2771,7 @@ class DatasetInlineExamplesSourceArgs:
     @pulumi.getter
     def examples(self) -> pulumi.Input[Sequence[Any]]:
         """
-        Examples to add. Each example is a free-form JSON document validated against the declared schemaType.
+        Examples to add. Each example is a free-form JSON document validated against the scenario rules.
         """
         return pulumi.get(self, "examples")
 
@@ -3620,6 +3735,44 @@ class GatewayAuthorizingClaimMatchValueTypeArgs:
         pulumi.set(self, "claim_match_value", value)
 
 
+class GatewayCertificateConfiguration0PropertiesArgsDict(TypedDict):
+    s3: pulumi.Input['GatewayS3CertificateConfigurationArgsDict']
+
+@pulumi.input_type
+class GatewayCertificateConfiguration0PropertiesArgs:
+    def __init__(__self__, *,
+                 s3: pulumi.Input['GatewayS3CertificateConfigurationArgs']):
+        pulumi.set(__self__, "s3", s3)
+
+    @_builtins.property
+    @pulumi.getter
+    def s3(self) -> pulumi.Input['GatewayS3CertificateConfigurationArgs']:
+        return pulumi.get(self, "s3")
+
+    @s3.setter
+    def s3(self, value: pulumi.Input['GatewayS3CertificateConfigurationArgs']):
+        pulumi.set(self, "s3", value)
+
+
+class GatewayCertificateConfiguration1PropertiesArgsDict(TypedDict):
+    secrets_manager: pulumi.Input['GatewaySecretsManagerCertificateConfigurationArgsDict']
+
+@pulumi.input_type
+class GatewayCertificateConfiguration1PropertiesArgs:
+    def __init__(__self__, *,
+                 secrets_manager: pulumi.Input['GatewaySecretsManagerCertificateConfigurationArgs']):
+        pulumi.set(__self__, "secrets_manager", secrets_manager)
+
+    @_builtins.property
+    @pulumi.getter(name="secretsManager")
+    def secrets_manager(self) -> pulumi.Input['GatewaySecretsManagerCertificateConfigurationArgs']:
+        return pulumi.get(self, "secrets_manager")
+
+    @secrets_manager.setter
+    def secrets_manager(self, value: pulumi.Input['GatewaySecretsManagerCertificateConfigurationArgs']):
+        pulumi.set(self, "secrets_manager", value)
+
+
 class GatewayClaimMatchValueType0PropertiesArgsDict(TypedDict):
     match_value_string: pulumi.Input[_builtins.str]
 
@@ -3707,6 +3860,7 @@ class GatewayCustomJwtAuthorizerConfigurationArgsDict(TypedDict):
     allowed_audience: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     allowed_clients: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     allowed_scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    certificate_configurations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayCertificateConfiguration0PropertiesArgsDict', 'GatewayCertificateConfiguration1PropertiesArgsDict']]]]]]
     custom_claims: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GatewayCustomClaimValidationTypeArgsDict']]]]]
     private_endpoint: NotRequired[pulumi.Input[Optional[Union['GatewayPrivateEndpoint0PropertiesArgsDict', 'GatewayPrivateEndpoint1PropertiesArgsDict']]]]
 
@@ -3718,6 +3872,7 @@ class GatewayCustomJwtAuthorizerConfigurationArgs:
                  allowed_audience: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_clients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 certificate_configurations: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayCertificateConfiguration0PropertiesArgs', 'GatewayCertificateConfiguration1PropertiesArgs']]]]] = None,
                  custom_claims: pulumi.Input[Optional[Sequence[pulumi.Input['GatewayCustomClaimValidationTypeArgs']]]] = None,
                  private_endpoint: pulumi.Input[Optional[Union['GatewayPrivateEndpoint0PropertiesArgs', 'GatewayPrivateEndpoint1PropertiesArgs']]] = None):
         pulumi.set(__self__, "discovery_url", discovery_url)
@@ -3729,6 +3884,8 @@ class GatewayCustomJwtAuthorizerConfigurationArgs:
             pulumi.set(__self__, "allowed_clients", allowed_clients)
         if allowed_scopes is not None:
             pulumi.set(__self__, "allowed_scopes", allowed_scopes)
+        if certificate_configurations is not None:
+            pulumi.set(__self__, "certificate_configurations", certificate_configurations)
         if custom_claims is not None:
             pulumi.set(__self__, "custom_claims", custom_claims)
         if private_endpoint is not None:
@@ -3780,6 +3937,15 @@ class GatewayCustomJwtAuthorizerConfigurationArgs:
         pulumi.set(self, "allowed_scopes", value)
 
     @_builtins.property
+    @pulumi.getter(name="certificateConfigurations")
+    def certificate_configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayCertificateConfiguration0PropertiesArgs', 'GatewayCertificateConfiguration1PropertiesArgs']]]]]:
+        return pulumi.get(self, "certificate_configurations")
+
+    @certificate_configurations.setter
+    def certificate_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[Union['GatewayCertificateConfiguration0PropertiesArgs', 'GatewayCertificateConfiguration1PropertiesArgs']]]]]):
+        pulumi.set(self, "certificate_configurations", value)
+
+    @_builtins.property
     @pulumi.getter(name="customClaims")
     def custom_claims(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['GatewayCustomClaimValidationTypeArgs']]]]:
         return pulumi.get(self, "custom_claims")
@@ -3798,21 +3964,61 @@ class GatewayCustomJwtAuthorizerConfigurationArgs:
         pulumi.set(self, "private_endpoint", value)
 
 
+class GatewayDomainOverrideArgsDict(TypedDict):
+    default_domain: pulumi.Input[_builtins.str]
+    alternate_domains: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+
+@pulumi.input_type
+class GatewayDomainOverrideArgs:
+    def __init__(__self__, *,
+                 default_domain: pulumi.Input[_builtins.str],
+                 alternate_domains: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        pulumi.set(__self__, "default_domain", default_domain)
+        if alternate_domains is not None:
+            pulumi.set(__self__, "alternate_domains", alternate_domains)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultDomain")
+    def default_domain(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "default_domain")
+
+    @default_domain.setter
+    def default_domain(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "default_domain", value)
+
+    @_builtins.property
+    @pulumi.getter(name="alternateDomains")
+    def alternate_domains(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "alternate_domains")
+
+    @alternate_domains.setter
+    def alternate_domains(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "alternate_domains", value)
+
+
 class GatewayInterceptorConfigurationArgsDict(TypedDict):
     interception_points: pulumi.Input[Sequence[pulumi.Input['GatewayInterceptionPoint']]]
     interceptor: pulumi.Input['InterceptorConfigurationPropertiesArgsDict']
     input_configuration: NotRequired[pulumi.Input[Optional['GatewayInterceptorInputConfigurationArgsDict']]]
+    response_interception_mode: NotRequired[pulumi.Input[Optional['GatewayResponseInterceptionMode']]]
+    response_streaming_configuration: NotRequired[pulumi.Input[Optional['GatewayResponseStreamingConfigurationArgsDict']]]
 
 @pulumi.input_type
 class GatewayInterceptorConfigurationArgs:
     def __init__(__self__, *,
                  interception_points: pulumi.Input[Sequence[pulumi.Input['GatewayInterceptionPoint']]],
                  interceptor: pulumi.Input['InterceptorConfigurationPropertiesArgs'],
-                 input_configuration: pulumi.Input[Optional['GatewayInterceptorInputConfigurationArgs']] = None):
+                 input_configuration: pulumi.Input[Optional['GatewayInterceptorInputConfigurationArgs']] = None,
+                 response_interception_mode: pulumi.Input[Optional['GatewayResponseInterceptionMode']] = None,
+                 response_streaming_configuration: pulumi.Input[Optional['GatewayResponseStreamingConfigurationArgs']] = None):
         pulumi.set(__self__, "interception_points", interception_points)
         pulumi.set(__self__, "interceptor", interceptor)
         if input_configuration is not None:
             pulumi.set(__self__, "input_configuration", input_configuration)
+        if response_interception_mode is not None:
+            pulumi.set(__self__, "response_interception_mode", response_interception_mode)
+        if response_streaming_configuration is not None:
+            pulumi.set(__self__, "response_streaming_configuration", response_streaming_configuration)
 
     @_builtins.property
     @pulumi.getter(name="interceptionPoints")
@@ -3840,6 +4046,24 @@ class GatewayInterceptorConfigurationArgs:
     @input_configuration.setter
     def input_configuration(self, value: pulumi.Input[Optional['GatewayInterceptorInputConfigurationArgs']]):
         pulumi.set(self, "input_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="responseInterceptionMode")
+    def response_interception_mode(self) -> pulumi.Input[Optional['GatewayResponseInterceptionMode']]:
+        return pulumi.get(self, "response_interception_mode")
+
+    @response_interception_mode.setter
+    def response_interception_mode(self, value: pulumi.Input[Optional['GatewayResponseInterceptionMode']]):
+        pulumi.set(self, "response_interception_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="responseStreamingConfiguration")
+    def response_streaming_configuration(self) -> pulumi.Input[Optional['GatewayResponseStreamingConfigurationArgs']]:
+        return pulumi.get(self, "response_streaming_configuration")
+
+    @response_streaming_configuration.setter
+    def response_streaming_configuration(self, value: pulumi.Input[Optional['GatewayResponseStreamingConfigurationArgs']]):
+        pulumi.set(self, "response_streaming_configuration", value)
 
 
 class GatewayInterceptorInputConfigurationArgsDict(TypedDict):
@@ -4307,6 +4531,26 @@ class GatewayRateLimitRateConfigArgs:
     @rate.setter
     def rate(self, value: pulumi.Input[_builtins.float]):
         pulumi.set(self, "rate", value)
+
+
+class GatewayResponseStreamingConfigurationArgsDict(TypedDict):
+    max_events_per_invocation: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+
+@pulumi.input_type
+class GatewayResponseStreamingConfigurationArgs:
+    def __init__(__self__, *,
+                 max_events_per_invocation: pulumi.Input[Optional[_builtins.int]] = None):
+        if max_events_per_invocation is not None:
+            pulumi.set(__self__, "max_events_per_invocation", max_events_per_invocation)
+
+    @_builtins.property
+    @pulumi.getter(name="maxEventsPerInvocation")
+    def max_events_per_invocation(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "max_events_per_invocation")
+
+    @max_events_per_invocation.setter
+    def max_events_per_invocation(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_events_per_invocation", value)
 
 
 class GatewayRuleAction0PropertiesArgsDict(TypedDict):
@@ -5098,6 +5342,57 @@ class GatewayRuleWeightedRouteArgs:
         pulumi.set(self, "traffic_split", value)
 
 
+class GatewayS3CertificateConfigurationArgsDict(TypedDict):
+    uri: pulumi.Input[_builtins.str]
+    bucket_owner_account_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class GatewayS3CertificateConfigurationArgs:
+    def __init__(__self__, *,
+                 uri: pulumi.Input[_builtins.str],
+                 bucket_owner_account_id: pulumi.Input[Optional[_builtins.str]] = None):
+        pulumi.set(__self__, "uri", uri)
+        if bucket_owner_account_id is not None:
+            pulumi.set(__self__, "bucket_owner_account_id", bucket_owner_account_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "uri")
+
+    @uri.setter
+    def uri(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "uri", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bucketOwnerAccountId")
+    def bucket_owner_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "bucket_owner_account_id")
+
+    @bucket_owner_account_id.setter
+    def bucket_owner_account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bucket_owner_account_id", value)
+
+
+class GatewaySecretsManagerCertificateConfigurationArgsDict(TypedDict):
+    secret_arn: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class GatewaySecretsManagerCertificateConfigurationArgs:
+    def __init__(__self__, *,
+                 secret_arn: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "secret_arn", secret_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="secretArn")
+    def secret_arn(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "secret_arn")
+
+    @secret_arn.setter
+    def secret_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "secret_arn", value)
+
+
 class GatewaySelfManagedLatticeResourcePropertiesArgsDict(TypedDict):
     resource_configuration_identifier: pulumi.Input[_builtins.str]
 
@@ -5677,12 +5972,31 @@ class GatewayTargetCredentialProvider2PropertiesArgs:
         pulumi.set(self, "iam_credential_provider", value)
 
 
+class GatewayTargetCredentialProvider3PropertiesArgsDict(TypedDict):
+    svid_credential_provider: pulumi.Input['GatewayTargetSvidCredentialProviderArgsDict']
+
+@pulumi.input_type
+class GatewayTargetCredentialProvider3PropertiesArgs:
+    def __init__(__self__, *,
+                 svid_credential_provider: pulumi.Input['GatewayTargetSvidCredentialProviderArgs']):
+        pulumi.set(__self__, "svid_credential_provider", svid_credential_provider)
+
+    @_builtins.property
+    @pulumi.getter(name="svidCredentialProvider")
+    def svid_credential_provider(self) -> pulumi.Input['GatewayTargetSvidCredentialProviderArgs']:
+        return pulumi.get(self, "svid_credential_provider")
+
+    @svid_credential_provider.setter
+    def svid_credential_provider(self, value: pulumi.Input['GatewayTargetSvidCredentialProviderArgs']):
+        pulumi.set(self, "svid_credential_provider", value)
+
+
 class GatewayTargetCredentialProviderConfigurationArgsDict(TypedDict):
     credential_provider_type: pulumi.Input['GatewayTargetCredentialProviderType']
     """
     The credential provider type for the gateway target.
     """
-    credential_provider: NotRequired[pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgsDict', 'GatewayTargetCredentialProvider1PropertiesArgsDict', 'GatewayTargetCredentialProvider2PropertiesArgsDict']]]]
+    credential_provider: NotRequired[pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgsDict', 'GatewayTargetCredentialProvider1PropertiesArgsDict', 'GatewayTargetCredentialProvider2PropertiesArgsDict', 'GatewayTargetCredentialProvider3PropertiesArgsDict']]]]
     """
     The credential provider for the gateway target.
     """
@@ -5691,10 +6005,10 @@ class GatewayTargetCredentialProviderConfigurationArgsDict(TypedDict):
 class GatewayTargetCredentialProviderConfigurationArgs:
     def __init__(__self__, *,
                  credential_provider_type: pulumi.Input['GatewayTargetCredentialProviderType'],
-                 credential_provider: pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs']]] = None):
+                 credential_provider: pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs', 'GatewayTargetCredentialProvider3PropertiesArgs']]] = None):
         """
         :param pulumi.Input['GatewayTargetCredentialProviderType'] credential_provider_type: The credential provider type for the gateway target.
-        :param pulumi.Input[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs']] credential_provider: The credential provider for the gateway target.
+        :param pulumi.Input[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs', 'GatewayTargetCredentialProvider3PropertiesArgs']] credential_provider: The credential provider for the gateway target.
         """
         pulumi.set(__self__, "credential_provider_type", credential_provider_type)
         if credential_provider is not None:
@@ -5714,14 +6028,14 @@ class GatewayTargetCredentialProviderConfigurationArgs:
 
     @_builtins.property
     @pulumi.getter(name="credentialProvider")
-    def credential_provider(self) -> pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs']]]:
+    def credential_provider(self) -> pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs', 'GatewayTargetCredentialProvider3PropertiesArgs']]]:
         """
         The credential provider for the gateway target.
         """
         return pulumi.get(self, "credential_provider")
 
     @credential_provider.setter
-    def credential_provider(self, value: pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs']]]):
+    def credential_provider(self, value: pulumi.Input[Optional[Union['GatewayTargetCredentialProvider0PropertiesArgs', 'GatewayTargetCredentialProvider1PropertiesArgs', 'GatewayTargetCredentialProvider2PropertiesArgs', 'GatewayTargetCredentialProvider3PropertiesArgs']]]):
         pulumi.set(self, "credential_provider", value)
 
 
@@ -6905,6 +7219,39 @@ class GatewayTargetStickinessConfigurationArgs:
     @timeout.setter
     def timeout(self, value: pulumi.Input[Optional[_builtins.float]]):
         pulumi.set(self, "timeout", value)
+
+
+class GatewayTargetSvidCredentialProviderArgsDict(TypedDict):
+    audiences: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    signing_algorithm: NotRequired[pulumi.Input[Optional['GatewayTargetSvidSigningAlgorithm']]]
+
+@pulumi.input_type
+class GatewayTargetSvidCredentialProviderArgs:
+    def __init__(__self__, *,
+                 audiences: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 signing_algorithm: pulumi.Input[Optional['GatewayTargetSvidSigningAlgorithm']] = None):
+        if audiences is not None:
+            pulumi.set(__self__, "audiences", audiences)
+        if signing_algorithm is not None:
+            pulumi.set(__self__, "signing_algorithm", signing_algorithm)
+
+    @_builtins.property
+    @pulumi.getter
+    def audiences(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "audiences")
+
+    @audiences.setter
+    def audiences(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "audiences", value)
+
+    @_builtins.property
+    @pulumi.getter(name="signingAlgorithm")
+    def signing_algorithm(self) -> pulumi.Input[Optional['GatewayTargetSvidSigningAlgorithm']]:
+        return pulumi.get(self, "signing_algorithm")
+
+    @signing_algorithm.setter
+    def signing_algorithm(self, value: pulumi.Input[Optional['GatewayTargetSvidSigningAlgorithm']]):
+        pulumi.set(self, "signing_algorithm", value)
 
 
 class GatewayTargetTargetConfiguration0PropertiesArgsDict(TypedDict):
@@ -8470,6 +8817,59 @@ class HarnessHookTargetArgs:
         pulumi.set(self, "sns", value)
 
 
+class HarnessIamCredentialProviderArgsDict(TypedDict):
+    """
+    IAM credentials used to SigV4-sign requests.
+    """
+    service: pulumi.Input[_builtins.str]
+    """
+    The AWS service name used for SigV4 signing.
+    """
+    region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The AWS Region used for SigV4 signing.
+    """
+
+@pulumi.input_type
+class HarnessIamCredentialProviderArgs:
+    def __init__(__self__, *,
+                 service: pulumi.Input[_builtins.str],
+                 region: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        IAM credentials used to SigV4-sign requests.
+
+        :param pulumi.Input[_builtins.str] service: The AWS service name used for SigV4 signing.
+        :param pulumi.Input[_builtins.str] region: The AWS Region used for SigV4 signing.
+        """
+        pulumi.set(__self__, "service", service)
+        if region is not None:
+            pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter
+    def service(self) -> pulumi.Input[_builtins.str]:
+        """
+        The AWS service name used for SigV4 signing.
+        """
+        return pulumi.get(self, "service")
+
+    @service.setter
+    def service(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "service", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The AWS Region used for SigV4 signing.
+        """
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "region", value)
+
+
 class HarnessInlineFunctionConfigArgsDict(TypedDict):
     description: pulumi.Input[_builtins.str]
     input_schema: Any
@@ -8512,13 +8912,23 @@ class HarnessInlineFunctionConfigArgs:
 
 class HarnessLifecycleConfigurationArgsDict(TypedDict):
     idle_runtime_session_timeout: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Timeout in seconds for idle runtime sessions. When a session remains idle for this duration, it will be automatically terminated. Valid range: 60 to 28800 seconds (8 hours), and must be less than or equal to MaxLifetime. Default: 900 seconds (15 minutes).
+    """
     max_lifetime: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Maximum lifetime for the instance in seconds. Once reached, instances will be automatically terminated and replaced. Valid range: 60 to 28800 seconds (8 hours). Default: 28800 seconds (8 hours).
+    """
 
 @pulumi.input_type
 class HarnessLifecycleConfigurationArgs:
     def __init__(__self__, *,
                  idle_runtime_session_timeout: pulumi.Input[Optional[_builtins.int]] = None,
                  max_lifetime: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        :param pulumi.Input[_builtins.int] idle_runtime_session_timeout: Timeout in seconds for idle runtime sessions. When a session remains idle for this duration, it will be automatically terminated. Valid range: 60 to 28800 seconds (8 hours), and must be less than or equal to MaxLifetime. Default: 900 seconds (15 minutes).
+        :param pulumi.Input[_builtins.int] max_lifetime: Maximum lifetime for the instance in seconds. Once reached, instances will be automatically terminated and replaced. Valid range: 60 to 28800 seconds (8 hours). Default: 28800 seconds (8 hours).
+        """
         if idle_runtime_session_timeout is not None:
             pulumi.set(__self__, "idle_runtime_session_timeout", idle_runtime_session_timeout)
         if max_lifetime is not None:
@@ -8527,6 +8937,9 @@ class HarnessLifecycleConfigurationArgs:
     @_builtins.property
     @pulumi.getter(name="idleRuntimeSessionTimeout")
     def idle_runtime_session_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Timeout in seconds for idle runtime sessions. When a session remains idle for this duration, it will be automatically terminated. Valid range: 60 to 28800 seconds (8 hours), and must be less than or equal to MaxLifetime. Default: 900 seconds (15 minutes).
+        """
         return pulumi.get(self, "idle_runtime_session_timeout")
 
     @idle_runtime_session_timeout.setter
@@ -8536,6 +8949,9 @@ class HarnessLifecycleConfigurationArgs:
     @_builtins.property
     @pulumi.getter(name="maxLifetime")
     def max_lifetime(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Maximum lifetime for the instance in seconds. Once reached, instances will be automatically terminated and replaced. Valid range: 60 to 28800 seconds (8 hours). Default: 28800 seconds (8 hours).
+        """
         return pulumi.get(self, "max_lifetime")
 
     @max_lifetime.setter
@@ -9242,15 +9658,25 @@ class HarnessPrivateEndpointOverrideArgs:
 class HarnessRemoteMcpConfigArgsDict(TypedDict):
     url: pulumi.Input[_builtins.str]
     headers: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    outbound_auth: NotRequired[pulumi.Input[Optional['HarnessRemoteMcpOutboundAuthArgsDict']]]
+    """
+    How the harness authenticates to this MCP endpoint. Defaults to None if omitted.
+    """
 
 @pulumi.input_type
 class HarnessRemoteMcpConfigArgs:
     def __init__(__self__, *,
                  url: pulumi.Input[_builtins.str],
-                 headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
+                 headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 outbound_auth: pulumi.Input[Optional['HarnessRemoteMcpOutboundAuthArgs']] = None):
+        """
+        :param pulumi.Input['HarnessRemoteMcpOutboundAuthArgs'] outbound_auth: How the harness authenticates to this MCP endpoint. Defaults to None if omitted.
+        """
         pulumi.set(__self__, "url", url)
         if headers is not None:
             pulumi.set(__self__, "headers", headers)
+        if outbound_auth is not None:
+            pulumi.set(__self__, "outbound_auth", outbound_auth)
 
     @_builtins.property
     @pulumi.getter
@@ -9269,6 +9695,72 @@ class HarnessRemoteMcpConfigArgs:
     @headers.setter
     def headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "headers", value)
+
+    @_builtins.property
+    @pulumi.getter(name="outboundAuth")
+    def outbound_auth(self) -> pulumi.Input[Optional['HarnessRemoteMcpOutboundAuthArgs']]:
+        """
+        How the harness authenticates to this MCP endpoint. Defaults to None if omitted.
+        """
+        return pulumi.get(self, "outbound_auth")
+
+    @outbound_auth.setter
+    def outbound_auth(self, value: pulumi.Input[Optional['HarnessRemoteMcpOutboundAuthArgs']]):
+        pulumi.set(self, "outbound_auth", value)
+
+
+class HarnessRemoteMcpOutboundAuthArgsDict(TypedDict):
+    """
+    Authentication method for calling a remote MCP server.
+    """
+    aws_iam: NotRequired[pulumi.Input[Optional['HarnessIamCredentialProviderArgsDict']]]
+    """
+    SigV4-sign requests using the harness execution role. Region defaults to the harness Region if omitted.
+    """
+    none: NotRequired[Any]
+    """
+    No authentication.
+    """
+
+@pulumi.input_type
+class HarnessRemoteMcpOutboundAuthArgs:
+    def __init__(__self__, *,
+                 aws_iam: pulumi.Input[Optional['HarnessIamCredentialProviderArgs']] = None,
+                 none: Optional[Any] = None):
+        """
+        Authentication method for calling a remote MCP server.
+
+        :param pulumi.Input['HarnessIamCredentialProviderArgs'] aws_iam: SigV4-sign requests using the harness execution role. Region defaults to the harness Region if omitted.
+        :param Any none: No authentication.
+        """
+        if aws_iam is not None:
+            pulumi.set(__self__, "aws_iam", aws_iam)
+        if none is not None:
+            pulumi.set(__self__, "none", none)
+
+    @_builtins.property
+    @pulumi.getter(name="awsIam")
+    def aws_iam(self) -> pulumi.Input[Optional['HarnessIamCredentialProviderArgs']]:
+        """
+        SigV4-sign requests using the harness execution role. Region defaults to the harness Region if omitted.
+        """
+        return pulumi.get(self, "aws_iam")
+
+    @aws_iam.setter
+    def aws_iam(self, value: pulumi.Input[Optional['HarnessIamCredentialProviderArgs']]):
+        pulumi.set(self, "aws_iam", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def none(self) -> Optional[Any]:
+        """
+        No authentication.
+        """
+        return pulumi.get(self, "none")
+
+    @none.setter
+    def none(self, value: Optional[Any]):
+        pulumi.set(self, "none", value)
 
 
 class HarnessS3FilesAccessPointConfigurationArgsDict(TypedDict):
@@ -12345,11 +12837,51 @@ class OAuth2CredentialProviderAtlassianOauth2ProviderConfigInputArgs:
         pulumi.set(self, "client_secret_source", value)
 
 
+class OAuth2CredentialProviderCertificateConfigurationArgsDict(TypedDict):
+    """
+    A reference to a private CA certificate. Specify exactly one certificate source.
+    """
+    s3: NotRequired[pulumi.Input[Optional['OAuth2CredentialProviderS3CertificateConfigurationArgsDict']]]
+    secrets_manager: NotRequired[pulumi.Input[Optional['OAuth2CredentialProviderSecretsManagerCertificateConfigurationArgsDict']]]
+
+@pulumi.input_type
+class OAuth2CredentialProviderCertificateConfigurationArgs:
+    def __init__(__self__, *,
+                 s3: pulumi.Input[Optional['OAuth2CredentialProviderS3CertificateConfigurationArgs']] = None,
+                 secrets_manager: pulumi.Input[Optional['OAuth2CredentialProviderSecretsManagerCertificateConfigurationArgs']] = None):
+        """
+        A reference to a private CA certificate. Specify exactly one certificate source.
+        """
+        if s3 is not None:
+            pulumi.set(__self__, "s3", s3)
+        if secrets_manager is not None:
+            pulumi.set(__self__, "secrets_manager", secrets_manager)
+
+    @_builtins.property
+    @pulumi.getter
+    def s3(self) -> pulumi.Input[Optional['OAuth2CredentialProviderS3CertificateConfigurationArgs']]:
+        return pulumi.get(self, "s3")
+
+    @s3.setter
+    def s3(self, value: pulumi.Input[Optional['OAuth2CredentialProviderS3CertificateConfigurationArgs']]):
+        pulumi.set(self, "s3", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretsManager")
+    def secrets_manager(self) -> pulumi.Input[Optional['OAuth2CredentialProviderSecretsManagerCertificateConfigurationArgs']]:
+        return pulumi.get(self, "secrets_manager")
+
+    @secrets_manager.setter
+    def secrets_manager(self, value: pulumi.Input[Optional['OAuth2CredentialProviderSecretsManagerCertificateConfigurationArgs']]):
+        pulumi.set(self, "secrets_manager", value)
+
+
 class OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgsDict(TypedDict):
     """
     Input configuration for a custom OAuth2 provider
     """
     oauth_discovery: pulumi.Input['OAuth2CredentialProviderOauth2DiscoveryArgsDict']
+    certificate_configurations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['OAuth2CredentialProviderCertificateConfigurationArgsDict']]]]]
     client_authentication_method: NotRequired[pulumi.Input[Optional['OAuth2CredentialProviderCustomOauth2ProviderConfigInputClientAuthenticationMethod']]]
     """
     The client authentication method to use when authenticating with the token endpoint
@@ -12379,6 +12911,7 @@ class OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgsDict(TypedDict)
 class OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs:
     def __init__(__self__, *,
                  oauth_discovery: pulumi.Input['OAuth2CredentialProviderOauth2DiscoveryArgs'],
+                 certificate_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['OAuth2CredentialProviderCertificateConfigurationArgs']]]] = None,
                  client_authentication_method: pulumi.Input[Optional['OAuth2CredentialProviderCustomOauth2ProviderConfigInputClientAuthenticationMethod']] = None,
                  client_id: pulumi.Input[Optional[_builtins.str]] = None,
                  client_secret: pulumi.Input[Optional[_builtins.str]] = None,
@@ -12398,6 +12931,8 @@ class OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs:
         :param pulumi.Input[Sequence[pulumi.Input['OAuth2CredentialProviderPrivateEndpointOverrideArgs']]] private_endpoint_overrides: A list of private endpoint overrides. Each override maps a specific domain to a private endpoint, enabling secure connectivity through VPC Lattice resource configurations.
         """
         pulumi.set(__self__, "oauth_discovery", oauth_discovery)
+        if certificate_configurations is not None:
+            pulumi.set(__self__, "certificate_configurations", certificate_configurations)
         if client_authentication_method is not None:
             pulumi.set(__self__, "client_authentication_method", client_authentication_method)
         if client_id is not None:
@@ -12425,6 +12960,15 @@ class OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs:
     @oauth_discovery.setter
     def oauth_discovery(self, value: pulumi.Input['OAuth2CredentialProviderOauth2DiscoveryArgs']):
         pulumi.set(self, "oauth_discovery", value)
+
+    @_builtins.property
+    @pulumi.getter(name="certificateConfigurations")
+    def certificate_configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['OAuth2CredentialProviderCertificateConfigurationArgs']]]]:
+        return pulumi.get(self, "certificate_configurations")
+
+    @certificate_configurations.setter
+    def certificate_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['OAuth2CredentialProviderCertificateConfigurationArgs']]]]):
+        pulumi.set(self, "certificate_configurations", value)
 
     @_builtins.property
     @pulumi.getter(name="clientAuthenticationMethod")
@@ -13187,7 +13731,7 @@ class OAuth2CredentialProviderOauth2DiscoveryArgsDict(TypedDict):
     authorization_server_metadata: NotRequired[pulumi.Input[Optional['OAuth2CredentialProviderOauth2AuthorizationServerMetadataArgsDict']]]
     discovery_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The discovery URL for the OAuth2 provider
+    OpenID Connect discovery URL or OAuth 2.0 authorization server metadata URL
     """
 
 @pulumi.input_type
@@ -13198,7 +13742,7 @@ class OAuth2CredentialProviderOauth2DiscoveryArgs:
         """
         Discovery information for an OAuth2 provider
 
-        :param pulumi.Input[_builtins.str] discovery_url: The discovery URL for the OAuth2 provider
+        :param pulumi.Input[_builtins.str] discovery_url: OpenID Connect discovery URL or OAuth 2.0 authorization server metadata URL
         """
         if authorization_server_metadata is not None:
             pulumi.set(__self__, "authorization_server_metadata", authorization_server_metadata)
@@ -13218,7 +13762,7 @@ class OAuth2CredentialProviderOauth2DiscoveryArgs:
     @pulumi.getter(name="discoveryUrl")
     def discovery_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The discovery URL for the OAuth2 provider
+        OpenID Connect discovery URL or OAuth 2.0 authorization server metadata URL
         """
         return pulumi.get(self, "discovery_url")
 
@@ -13586,6 +14130,59 @@ class OAuth2CredentialProviderPrivateKeySourceArgs:
         pulumi.set(self, "kms_key_source", value)
 
 
+class OAuth2CredentialProviderS3CertificateConfigurationArgsDict(TypedDict):
+    """
+    A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+    """
+    uri: pulumi.Input[_builtins.str]
+    """
+    The URI of the Amazon S3 object that contains the PEM-encoded certificate
+    """
+    bucket_owner_account_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+    """
+
+@pulumi.input_type
+class OAuth2CredentialProviderS3CertificateConfigurationArgs:
+    def __init__(__self__, *,
+                 uri: pulumi.Input[_builtins.str],
+                 bucket_owner_account_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+
+        :param pulumi.Input[_builtins.str] uri: The URI of the Amazon S3 object that contains the PEM-encoded certificate
+        :param pulumi.Input[_builtins.str] bucket_owner_account_id: The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+        """
+        pulumi.set(__self__, "uri", uri)
+        if bucket_owner_account_id is not None:
+            pulumi.set(__self__, "bucket_owner_account_id", bucket_owner_account_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> pulumi.Input[_builtins.str]:
+        """
+        The URI of the Amazon S3 object that contains the PEM-encoded certificate
+        """
+        return pulumi.get(self, "uri")
+
+    @uri.setter
+    def uri(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "uri", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bucketOwnerAccountId")
+    def bucket_owner_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+        """
+        return pulumi.get(self, "bucket_owner_account_id")
+
+    @bucket_owner_account_id.setter
+    def bucket_owner_account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bucket_owner_account_id", value)
+
+
 class OAuth2CredentialProviderSalesforceOauth2ProviderConfigInputArgsDict(TypedDict):
     """
     Input configuration for a Salesforce OAuth2 provider
@@ -13700,6 +14297,39 @@ class OAuth2CredentialProviderSecretReferenceArgs:
     @secret_id.setter
     def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
+
+
+class OAuth2CredentialProviderSecretsManagerCertificateConfigurationArgsDict(TypedDict):
+    """
+    A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+    """
+    secret_arn: pulumi.Input[_builtins.str]
+    """
+    The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+    """
+
+@pulumi.input_type
+class OAuth2CredentialProviderSecretsManagerCertificateConfigurationArgs:
+    def __init__(__self__, *,
+                 secret_arn: pulumi.Input[_builtins.str]):
+        """
+        A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+
+        :param pulumi.Input[_builtins.str] secret_arn: The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+        """
+        pulumi.set(__self__, "secret_arn", secret_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="secretArn")
+    def secret_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+        """
+        return pulumi.get(self, "secret_arn")
+
+    @secret_arn.setter
+    def secret_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "secret_arn", value)
 
 
 class OAuth2CredentialProviderSelfManagedLatticeResourceArgsDict(TypedDict):
@@ -14413,18 +15043,39 @@ class OnlineEvaluationConfigSessionConfigArgs:
 
 
 class PaymentConnectorCredentialsProviderConfigurationArgsDict(TypedDict):
+    amazon_pay: NotRequired[pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgsDict']]]
     coinbase_cdp: NotRequired[pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgsDict']]]
+    pay_pal: NotRequired[pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgsDict']]]
+    stripe: NotRequired[pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgsDict']]]
     stripe_privy: NotRequired[pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgsDict']]]
 
 @pulumi.input_type
 class PaymentConnectorCredentialsProviderConfigurationArgs:
     def __init__(__self__, *,
+                 amazon_pay: pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgs']] = None,
                  coinbase_cdp: pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgs']] = None,
+                 pay_pal: pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgs']] = None,
+                 stripe: pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgs']] = None,
                  stripe_privy: pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgs']] = None):
+        if amazon_pay is not None:
+            pulumi.set(__self__, "amazon_pay", amazon_pay)
         if coinbase_cdp is not None:
             pulumi.set(__self__, "coinbase_cdp", coinbase_cdp)
+        if pay_pal is not None:
+            pulumi.set(__self__, "pay_pal", pay_pal)
+        if stripe is not None:
+            pulumi.set(__self__, "stripe", stripe)
         if stripe_privy is not None:
             pulumi.set(__self__, "stripe_privy", stripe_privy)
+
+    @_builtins.property
+    @pulumi.getter(name="amazonPay")
+    def amazon_pay(self) -> pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgs']]:
+        return pulumi.get(self, "amazon_pay")
+
+    @amazon_pay.setter
+    def amazon_pay(self, value: pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgs']]):
+        pulumi.set(self, "amazon_pay", value)
 
     @_builtins.property
     @pulumi.getter(name="coinbaseCdp")
@@ -14434,6 +15085,24 @@ class PaymentConnectorCredentialsProviderConfigurationArgs:
     @coinbase_cdp.setter
     def coinbase_cdp(self, value: pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgs']]):
         pulumi.set(self, "coinbase_cdp", value)
+
+    @_builtins.property
+    @pulumi.getter(name="payPal")
+    def pay_pal(self) -> pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgs']]:
+        return pulumi.get(self, "pay_pal")
+
+    @pay_pal.setter
+    def pay_pal(self, value: pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgs']]):
+        pulumi.set(self, "pay_pal", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def stripe(self) -> pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgs']]:
+        return pulumi.get(self, "stripe")
+
+    @stripe.setter
+    def stripe(self, value: pulumi.Input[Optional['PaymentConnectorPaymentCredentialProviderConfigurationArgs']]):
+        pulumi.set(self, "stripe", value)
 
     @_builtins.property
     @pulumi.getter(name="stripePrivy")
@@ -14471,6 +15140,128 @@ class PaymentConnectorPaymentCredentialProviderConfigurationArgs:
     @credential_provider_arn.setter
     def credential_provider_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "credential_provider_arn", value)
+
+
+class PaymentCredentialProviderAmazonPayConfigurationInputArgsDict(TypedDict):
+    """
+    Amazon Pay configuration with merchant identifiers and a delegated authorization token
+    """
+    amazon_pay_region: pulumi.Input['PaymentCredentialProviderAmazonPayRegionType']
+    environment: pulumi.Input['PaymentCredentialProviderAmazonPayEnvironmentType']
+    merchant_id: pulumi.Input[_builtins.str]
+    """
+    The Amazon Pay merchant (seller) ID
+    """
+    store_id: pulumi.Input[_builtins.str]
+    """
+    The Amazon Pay store (client) ID
+    """
+    authorization_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+    """
+    authorization_token_config: NotRequired[pulumi.Input[Optional['PaymentCredentialProviderSecretReferenceArgsDict']]]
+    authorization_token_source: NotRequired[pulumi.Input[Optional['PaymentCredentialProviderSecretSourceType']]]
+
+@pulumi.input_type
+class PaymentCredentialProviderAmazonPayConfigurationInputArgs:
+    def __init__(__self__, *,
+                 amazon_pay_region: pulumi.Input['PaymentCredentialProviderAmazonPayRegionType'],
+                 environment: pulumi.Input['PaymentCredentialProviderAmazonPayEnvironmentType'],
+                 merchant_id: pulumi.Input[_builtins.str],
+                 store_id: pulumi.Input[_builtins.str],
+                 authorization_token: pulumi.Input[Optional[_builtins.str]] = None,
+                 authorization_token_config: pulumi.Input[Optional['PaymentCredentialProviderSecretReferenceArgs']] = None,
+                 authorization_token_source: pulumi.Input[Optional['PaymentCredentialProviderSecretSourceType']] = None):
+        """
+        Amazon Pay configuration with merchant identifiers and a delegated authorization token
+
+        :param pulumi.Input[_builtins.str] merchant_id: The Amazon Pay merchant (seller) ID
+        :param pulumi.Input[_builtins.str] store_id: The Amazon Pay store (client) ID
+        :param pulumi.Input[_builtins.str] authorization_token: The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+        """
+        pulumi.set(__self__, "amazon_pay_region", amazon_pay_region)
+        pulumi.set(__self__, "environment", environment)
+        pulumi.set(__self__, "merchant_id", merchant_id)
+        pulumi.set(__self__, "store_id", store_id)
+        if authorization_token is not None:
+            pulumi.set(__self__, "authorization_token", authorization_token)
+        if authorization_token_config is not None:
+            pulumi.set(__self__, "authorization_token_config", authorization_token_config)
+        if authorization_token_source is not None:
+            pulumi.set(__self__, "authorization_token_source", authorization_token_source)
+
+    @_builtins.property
+    @pulumi.getter(name="amazonPayRegion")
+    def amazon_pay_region(self) -> pulumi.Input['PaymentCredentialProviderAmazonPayRegionType']:
+        return pulumi.get(self, "amazon_pay_region")
+
+    @amazon_pay_region.setter
+    def amazon_pay_region(self, value: pulumi.Input['PaymentCredentialProviderAmazonPayRegionType']):
+        pulumi.set(self, "amazon_pay_region", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def environment(self) -> pulumi.Input['PaymentCredentialProviderAmazonPayEnvironmentType']:
+        return pulumi.get(self, "environment")
+
+    @environment.setter
+    def environment(self, value: pulumi.Input['PaymentCredentialProviderAmazonPayEnvironmentType']):
+        pulumi.set(self, "environment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="merchantId")
+    def merchant_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Amazon Pay merchant (seller) ID
+        """
+        return pulumi.get(self, "merchant_id")
+
+    @merchant_id.setter
+    def merchant_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "merchant_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storeId")
+    def store_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Amazon Pay store (client) ID
+        """
+        return pulumi.get(self, "store_id")
+
+    @store_id.setter
+    def store_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "store_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationToken")
+    def authorization_token(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+        """
+        return pulumi.get(self, "authorization_token")
+
+    @authorization_token.setter
+    def authorization_token(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "authorization_token", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationTokenConfig")
+    def authorization_token_config(self) -> pulumi.Input[Optional['PaymentCredentialProviderSecretReferenceArgs']]:
+        return pulumi.get(self, "authorization_token_config")
+
+    @authorization_token_config.setter
+    def authorization_token_config(self, value: pulumi.Input[Optional['PaymentCredentialProviderSecretReferenceArgs']]):
+        pulumi.set(self, "authorization_token_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizationTokenSource")
+    def authorization_token_source(self) -> pulumi.Input[Optional['PaymentCredentialProviderSecretSourceType']]:
+        return pulumi.get(self, "authorization_token_source")
+
+    @authorization_token_source.setter
+    def authorization_token_source(self, value: pulumi.Input[Optional['PaymentCredentialProviderSecretSourceType']]):
+        pulumi.set(self, "authorization_token_source", value)
 
 
 class PaymentCredentialProviderCoinbaseCdpConfigurationInputArgsDict(TypedDict):
@@ -14598,25 +15389,137 @@ class PaymentCredentialProviderCoinbaseCdpConfigurationInputArgs:
         pulumi.set(self, "wallet_secret_source", value)
 
 
+class PaymentCredentialProviderPayPalConfigurationInputArgsDict(TypedDict):
+    """
+    PayPal configuration with REST app credentials
+    """
+    client_id: pulumi.Input[_builtins.str]
+    """
+    The PayPal REST app client ID
+    """
+    environment: pulumi.Input['PaymentCredentialProviderPayPalEnvironmentType']
+    client_secret: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+    """
+    client_secret_config: NotRequired[pulumi.Input[Optional['PaymentCredentialProviderSecretReferenceArgsDict']]]
+    client_secret_source: NotRequired[pulumi.Input[Optional['PaymentCredentialProviderSecretSourceType']]]
+
+@pulumi.input_type
+class PaymentCredentialProviderPayPalConfigurationInputArgs:
+    def __init__(__self__, *,
+                 client_id: pulumi.Input[_builtins.str],
+                 environment: pulumi.Input['PaymentCredentialProviderPayPalEnvironmentType'],
+                 client_secret: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_secret_config: pulumi.Input[Optional['PaymentCredentialProviderSecretReferenceArgs']] = None,
+                 client_secret_source: pulumi.Input[Optional['PaymentCredentialProviderSecretSourceType']] = None):
+        """
+        PayPal configuration with REST app credentials
+
+        :param pulumi.Input[_builtins.str] client_id: The PayPal REST app client ID
+        :param pulumi.Input[_builtins.str] client_secret: The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+        """
+        pulumi.set(__self__, "client_id", client_id)
+        pulumi.set(__self__, "environment", environment)
+        if client_secret is not None:
+            pulumi.set(__self__, "client_secret", client_secret)
+        if client_secret_config is not None:
+            pulumi.set(__self__, "client_secret_config", client_secret_config)
+        if client_secret_source is not None:
+            pulumi.set(__self__, "client_secret_source", client_secret_source)
+
+    @_builtins.property
+    @pulumi.getter(name="clientId")
+    def client_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The PayPal REST app client ID
+        """
+        return pulumi.get(self, "client_id")
+
+    @client_id.setter
+    def client_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "client_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def environment(self) -> pulumi.Input['PaymentCredentialProviderPayPalEnvironmentType']:
+        return pulumi.get(self, "environment")
+
+    @environment.setter
+    def environment(self, value: pulumi.Input['PaymentCredentialProviderPayPalEnvironmentType']):
+        pulumi.set(self, "environment", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecret")
+    def client_secret(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+        """
+        return pulumi.get(self, "client_secret")
+
+    @client_secret.setter
+    def client_secret(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "client_secret", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretConfig")
+    def client_secret_config(self) -> pulumi.Input[Optional['PaymentCredentialProviderSecretReferenceArgs']]:
+        return pulumi.get(self, "client_secret_config")
+
+    @client_secret_config.setter
+    def client_secret_config(self, value: pulumi.Input[Optional['PaymentCredentialProviderSecretReferenceArgs']]):
+        pulumi.set(self, "client_secret_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretSource")
+    def client_secret_source(self) -> pulumi.Input[Optional['PaymentCredentialProviderSecretSourceType']]:
+        return pulumi.get(self, "client_secret_source")
+
+    @client_secret_source.setter
+    def client_secret_source(self, value: pulumi.Input[Optional['PaymentCredentialProviderSecretSourceType']]):
+        pulumi.set(self, "client_secret_source", value)
+
+
 class PaymentCredentialProviderPaymentProviderConfigurationInputArgsDict(TypedDict):
     """
     Provider configuration input containing secrets for creation/update
     """
+    amazon_pay_configuration: NotRequired[pulumi.Input[Optional['PaymentCredentialProviderAmazonPayConfigurationInputArgsDict']]]
     coinbase_cdp_configuration: NotRequired[pulumi.Input[Optional['PaymentCredentialProviderCoinbaseCdpConfigurationInputArgsDict']]]
+    pay_pal_configuration: NotRequired[pulumi.Input[Optional['PaymentCredentialProviderPayPalConfigurationInputArgsDict']]]
+    stripe_configuration: NotRequired[pulumi.Input[Optional['PaymentCredentialProviderStripeConfigurationInputArgsDict']]]
     stripe_privy_configuration: NotRequired[pulumi.Input[Optional['PaymentCredentialProviderStripePrivyConfigurationInputArgsDict']]]
 
 @pulumi.input_type
 class PaymentCredentialProviderPaymentProviderConfigurationInputArgs:
     def __init__(__self__, *,
+                 amazon_pay_configuration: pulumi.Input[Optional['PaymentCredentialProviderAmazonPayConfigurationInputArgs']] = None,
                  coinbase_cdp_configuration: pulumi.Input[Optional['PaymentCredentialProviderCoinbaseCdpConfigurationInputArgs']] = None,
+                 pay_pal_configuration: pulumi.Input[Optional['PaymentCredentialProviderPayPalConfigurationInputArgs']] = None,
+                 stripe_configuration: pulumi.Input[Optional['PaymentCredentialProviderStripeConfigurationInputArgs']] = None,
                  stripe_privy_configuration: pulumi.Input[Optional['PaymentCredentialProviderStripePrivyConfigurationInputArgs']] = None):
         """
         Provider configuration input containing secrets for creation/update
         """
+        if amazon_pay_configuration is not None:
+            pulumi.set(__self__, "amazon_pay_configuration", amazon_pay_configuration)
         if coinbase_cdp_configuration is not None:
             pulumi.set(__self__, "coinbase_cdp_configuration", coinbase_cdp_configuration)
+        if pay_pal_configuration is not None:
+            pulumi.set(__self__, "pay_pal_configuration", pay_pal_configuration)
+        if stripe_configuration is not None:
+            pulumi.set(__self__, "stripe_configuration", stripe_configuration)
         if stripe_privy_configuration is not None:
             pulumi.set(__self__, "stripe_privy_configuration", stripe_privy_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="amazonPayConfiguration")
+    def amazon_pay_configuration(self) -> pulumi.Input[Optional['PaymentCredentialProviderAmazonPayConfigurationInputArgs']]:
+        return pulumi.get(self, "amazon_pay_configuration")
+
+    @amazon_pay_configuration.setter
+    def amazon_pay_configuration(self, value: pulumi.Input[Optional['PaymentCredentialProviderAmazonPayConfigurationInputArgs']]):
+        pulumi.set(self, "amazon_pay_configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="coinbaseCdpConfiguration")
@@ -14626,6 +15529,24 @@ class PaymentCredentialProviderPaymentProviderConfigurationInputArgs:
     @coinbase_cdp_configuration.setter
     def coinbase_cdp_configuration(self, value: pulumi.Input[Optional['PaymentCredentialProviderCoinbaseCdpConfigurationInputArgs']]):
         pulumi.set(self, "coinbase_cdp_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="payPalConfiguration")
+    def pay_pal_configuration(self) -> pulumi.Input[Optional['PaymentCredentialProviderPayPalConfigurationInputArgs']]:
+        return pulumi.get(self, "pay_pal_configuration")
+
+    @pay_pal_configuration.setter
+    def pay_pal_configuration(self, value: pulumi.Input[Optional['PaymentCredentialProviderPayPalConfigurationInputArgs']]):
+        pulumi.set(self, "pay_pal_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="stripeConfiguration")
+    def stripe_configuration(self) -> pulumi.Input[Optional['PaymentCredentialProviderStripeConfigurationInputArgs']]:
+        return pulumi.get(self, "stripe_configuration")
+
+    @stripe_configuration.setter
+    def stripe_configuration(self, value: pulumi.Input[Optional['PaymentCredentialProviderStripeConfigurationInputArgs']]):
+        pulumi.set(self, "stripe_configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="stripePrivyConfiguration")
@@ -14687,6 +15608,86 @@ class PaymentCredentialProviderSecretReferenceArgs:
     @secret_id.setter
     def secret_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "secret_id", value)
+
+
+class PaymentCredentialProviderStripeConfigurationInputArgsDict(TypedDict):
+    """
+    Stripe configuration with a restricted key, supplied inline (MANAGED) or as a Secrets Manager reference (EXTERNAL)
+    """
+    publishable_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+    """
+    restricted_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+    """
+    restricted_key_config: NotRequired[pulumi.Input[Optional['PaymentCredentialProviderSecretReferenceArgsDict']]]
+    restricted_key_source: NotRequired[pulumi.Input[Optional['PaymentCredentialProviderSecretSourceType']]]
+
+@pulumi.input_type
+class PaymentCredentialProviderStripeConfigurationInputArgs:
+    def __init__(__self__, *,
+                 publishable_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 restricted_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 restricted_key_config: pulumi.Input[Optional['PaymentCredentialProviderSecretReferenceArgs']] = None,
+                 restricted_key_source: pulumi.Input[Optional['PaymentCredentialProviderSecretSourceType']] = None):
+        """
+        Stripe configuration with a restricted key, supplied inline (MANAGED) or as a Secrets Manager reference (EXTERNAL)
+
+        :param pulumi.Input[_builtins.str] publishable_key: The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+        :param pulumi.Input[_builtins.str] restricted_key: The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+        """
+        if publishable_key is not None:
+            pulumi.set(__self__, "publishable_key", publishable_key)
+        if restricted_key is not None:
+            pulumi.set(__self__, "restricted_key", restricted_key)
+        if restricted_key_config is not None:
+            pulumi.set(__self__, "restricted_key_config", restricted_key_config)
+        if restricted_key_source is not None:
+            pulumi.set(__self__, "restricted_key_source", restricted_key_source)
+
+    @_builtins.property
+    @pulumi.getter(name="publishableKey")
+    def publishable_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+        """
+        return pulumi.get(self, "publishable_key")
+
+    @publishable_key.setter
+    def publishable_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "publishable_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="restrictedKey")
+    def restricted_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+        """
+        return pulumi.get(self, "restricted_key")
+
+    @restricted_key.setter
+    def restricted_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "restricted_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="restrictedKeyConfig")
+    def restricted_key_config(self) -> pulumi.Input[Optional['PaymentCredentialProviderSecretReferenceArgs']]:
+        return pulumi.get(self, "restricted_key_config")
+
+    @restricted_key_config.setter
+    def restricted_key_config(self, value: pulumi.Input[Optional['PaymentCredentialProviderSecretReferenceArgs']]):
+        pulumi.set(self, "restricted_key_config", value)
+
+    @_builtins.property
+    @pulumi.getter(name="restrictedKeySource")
+    def restricted_key_source(self) -> pulumi.Input[Optional['PaymentCredentialProviderSecretSourceType']]:
+        return pulumi.get(self, "restricted_key_source")
+
+    @restricted_key_source.setter
+    def restricted_key_source(self, value: pulumi.Input[Optional['PaymentCredentialProviderSecretSourceType']]):
+        pulumi.set(self, "restricted_key_source", value)
 
 
 class PaymentCredentialProviderStripePrivyConfigurationInputArgsDict(TypedDict):
@@ -14834,66 +15835,60 @@ class PaymentCredentialProviderStripePrivyConfigurationInputArgs:
 
 
 class PaymentManagerAuthorizerConfigurationPropertiesArgsDict(TypedDict):
-    """
-    The authorizer configuration for the payment manager
-    """
-    custom_jwt_authorizer: pulumi.Input['PaymentManagerCustomJwtAuthorizerArgsDict']
+    custom_jwt_authorizer: pulumi.Input['PaymentManagerCustomJwtAuthorizerConfigurationArgsDict']
 
 @pulumi.input_type
 class PaymentManagerAuthorizerConfigurationPropertiesArgs:
     def __init__(__self__, *,
-                 custom_jwt_authorizer: pulumi.Input['PaymentManagerCustomJwtAuthorizerArgs']):
-        """
-        The authorizer configuration for the payment manager
-        """
+                 custom_jwt_authorizer: pulumi.Input['PaymentManagerCustomJwtAuthorizerConfigurationArgs']):
         pulumi.set(__self__, "custom_jwt_authorizer", custom_jwt_authorizer)
 
     @_builtins.property
     @pulumi.getter(name="customJwtAuthorizer")
-    def custom_jwt_authorizer(self) -> pulumi.Input['PaymentManagerCustomJwtAuthorizerArgs']:
+    def custom_jwt_authorizer(self) -> pulumi.Input['PaymentManagerCustomJwtAuthorizerConfigurationArgs']:
         return pulumi.get(self, "custom_jwt_authorizer")
 
     @custom_jwt_authorizer.setter
-    def custom_jwt_authorizer(self, value: pulumi.Input['PaymentManagerCustomJwtAuthorizerArgs']):
+    def custom_jwt_authorizer(self, value: pulumi.Input['PaymentManagerCustomJwtAuthorizerConfigurationArgs']):
         pulumi.set(self, "custom_jwt_authorizer", value)
 
 
-class PaymentManagerAuthorizingClaimMatchValueArgsDict(TypedDict):
-    claim_match_operator: pulumi.Input['PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator']
-    claim_match_value: pulumi.Input[Union['PaymentManagerClaimMatchValue0PropertiesArgsDict', 'PaymentManagerClaimMatchValue1PropertiesArgsDict']]
+class PaymentManagerAuthorizingClaimMatchValueTypeArgsDict(TypedDict):
+    claim_match_operator: pulumi.Input['PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator']
+    claim_match_value: pulumi.Input[Union['PaymentManagerClaimMatchValueType0PropertiesArgsDict', 'PaymentManagerClaimMatchValueType1PropertiesArgsDict']]
 
 @pulumi.input_type
-class PaymentManagerAuthorizingClaimMatchValueArgs:
+class PaymentManagerAuthorizingClaimMatchValueTypeArgs:
     def __init__(__self__, *,
-                 claim_match_operator: pulumi.Input['PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator'],
-                 claim_match_value: pulumi.Input[Union['PaymentManagerClaimMatchValue0PropertiesArgs', 'PaymentManagerClaimMatchValue1PropertiesArgs']]):
+                 claim_match_operator: pulumi.Input['PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator'],
+                 claim_match_value: pulumi.Input[Union['PaymentManagerClaimMatchValueType0PropertiesArgs', 'PaymentManagerClaimMatchValueType1PropertiesArgs']]):
         pulumi.set(__self__, "claim_match_operator", claim_match_operator)
         pulumi.set(__self__, "claim_match_value", claim_match_value)
 
     @_builtins.property
     @pulumi.getter(name="claimMatchOperator")
-    def claim_match_operator(self) -> pulumi.Input['PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator']:
+    def claim_match_operator(self) -> pulumi.Input['PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator']:
         return pulumi.get(self, "claim_match_operator")
 
     @claim_match_operator.setter
-    def claim_match_operator(self, value: pulumi.Input['PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator']):
+    def claim_match_operator(self, value: pulumi.Input['PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator']):
         pulumi.set(self, "claim_match_operator", value)
 
     @_builtins.property
     @pulumi.getter(name="claimMatchValue")
-    def claim_match_value(self) -> pulumi.Input[Union['PaymentManagerClaimMatchValue0PropertiesArgs', 'PaymentManagerClaimMatchValue1PropertiesArgs']]:
+    def claim_match_value(self) -> pulumi.Input[Union['PaymentManagerClaimMatchValueType0PropertiesArgs', 'PaymentManagerClaimMatchValueType1PropertiesArgs']]:
         return pulumi.get(self, "claim_match_value")
 
     @claim_match_value.setter
-    def claim_match_value(self, value: pulumi.Input[Union['PaymentManagerClaimMatchValue0PropertiesArgs', 'PaymentManagerClaimMatchValue1PropertiesArgs']]):
+    def claim_match_value(self, value: pulumi.Input[Union['PaymentManagerClaimMatchValueType0PropertiesArgs', 'PaymentManagerClaimMatchValueType1PropertiesArgs']]):
         pulumi.set(self, "claim_match_value", value)
 
 
-class PaymentManagerClaimMatchValue0PropertiesArgsDict(TypedDict):
+class PaymentManagerClaimMatchValueType0PropertiesArgsDict(TypedDict):
     match_value_string: pulumi.Input[_builtins.str]
 
 @pulumi.input_type
-class PaymentManagerClaimMatchValue0PropertiesArgs:
+class PaymentManagerClaimMatchValueType0PropertiesArgs:
     def __init__(__self__, *,
                  match_value_string: pulumi.Input[_builtins.str]):
         pulumi.set(__self__, "match_value_string", match_value_string)
@@ -14908,11 +15903,11 @@ class PaymentManagerClaimMatchValue0PropertiesArgs:
         pulumi.set(self, "match_value_string", value)
 
 
-class PaymentManagerClaimMatchValue1PropertiesArgsDict(TypedDict):
+class PaymentManagerClaimMatchValueType1PropertiesArgsDict(TypedDict):
     match_value_string_list: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
 
 @pulumi.input_type
-class PaymentManagerClaimMatchValue1PropertiesArgs:
+class PaymentManagerClaimMatchValueType1PropertiesArgs:
     def __init__(__self__, *,
                  match_value_string_list: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(__self__, "match_value_string_list", match_value_string_list)
@@ -14928,14 +15923,14 @@ class PaymentManagerClaimMatchValue1PropertiesArgs:
 
 
 class PaymentManagerCustomClaimValidationTypeArgsDict(TypedDict):
-    authorizing_claim_match_value: pulumi.Input['PaymentManagerAuthorizingClaimMatchValueArgsDict']
+    authorizing_claim_match_value: pulumi.Input['PaymentManagerAuthorizingClaimMatchValueTypeArgsDict']
     inbound_token_claim_name: pulumi.Input[_builtins.str]
     inbound_token_claim_value_type: pulumi.Input['PaymentManagerCustomClaimValidationTypeInboundTokenClaimValueType']
 
 @pulumi.input_type
 class PaymentManagerCustomClaimValidationTypeArgs:
     def __init__(__self__, *,
-                 authorizing_claim_match_value: pulumi.Input['PaymentManagerAuthorizingClaimMatchValueArgs'],
+                 authorizing_claim_match_value: pulumi.Input['PaymentManagerAuthorizingClaimMatchValueTypeArgs'],
                  inbound_token_claim_name: pulumi.Input[_builtins.str],
                  inbound_token_claim_value_type: pulumi.Input['PaymentManagerCustomClaimValidationTypeInboundTokenClaimValueType']):
         pulumi.set(__self__, "authorizing_claim_match_value", authorizing_claim_match_value)
@@ -14944,11 +15939,11 @@ class PaymentManagerCustomClaimValidationTypeArgs:
 
     @_builtins.property
     @pulumi.getter(name="authorizingClaimMatchValue")
-    def authorizing_claim_match_value(self) -> pulumi.Input['PaymentManagerAuthorizingClaimMatchValueArgs']:
+    def authorizing_claim_match_value(self) -> pulumi.Input['PaymentManagerAuthorizingClaimMatchValueTypeArgs']:
         return pulumi.get(self, "authorizing_claim_match_value")
 
     @authorizing_claim_match_value.setter
-    def authorizing_claim_match_value(self, value: pulumi.Input['PaymentManagerAuthorizingClaimMatchValueArgs']):
+    def authorizing_claim_match_value(self, value: pulumi.Input['PaymentManagerAuthorizingClaimMatchValueTypeArgs']):
         pulumi.set(self, "authorizing_claim_match_value", value)
 
     @_builtins.property
@@ -14970,7 +15965,7 @@ class PaymentManagerCustomClaimValidationTypeArgs:
         pulumi.set(self, "inbound_token_claim_value_type", value)
 
 
-class PaymentManagerCustomJwtAuthorizerArgsDict(TypedDict):
+class PaymentManagerCustomJwtAuthorizerConfigurationArgsDict(TypedDict):
     discovery_url: pulumi.Input[_builtins.str]
     allowed_audience: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     allowed_clients: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
@@ -14978,7 +15973,7 @@ class PaymentManagerCustomJwtAuthorizerArgsDict(TypedDict):
     custom_claims: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['PaymentManagerCustomClaimValidationTypeArgsDict']]]]]
 
 @pulumi.input_type
-class PaymentManagerCustomJwtAuthorizerArgs:
+class PaymentManagerCustomJwtAuthorizerConfigurationArgs:
     def __init__(__self__, *,
                  discovery_url: pulumi.Input[_builtins.str],
                  allowed_audience: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
@@ -15111,6 +16106,152 @@ class PolicyDefinitionArgs:
     @policy.setter
     def policy(self, value: pulumi.Input[Optional['PolicyStatementArgs']]):
         pulumi.set(self, "policy", value)
+
+
+class PolicyEngineApiKeyCredentialProviderArgsDict(TypedDict):
+    """
+    An API key credential provider used by a policy information provider to authenticate outbound requests.
+    """
+    arn: pulumi.Input[_builtins.str]
+    """
+    The ARN of the API key credential provider.
+    """
+
+@pulumi.input_type
+class PolicyEngineApiKeyCredentialProviderArgs:
+    def __init__(__self__, *,
+                 arn: pulumi.Input[_builtins.str]):
+        """
+        An API key credential provider used by a policy information provider to authenticate outbound requests.
+
+        :param pulumi.Input[_builtins.str] arn: The ARN of the API key credential provider.
+        """
+        pulumi.set(__self__, "arn", arn)
+
+    @_builtins.property
+    @pulumi.getter
+    def arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ARN of the API key credential provider.
+        """
+        return pulumi.get(self, "arn")
+
+    @arn.setter
+    def arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "arn", value)
+
+
+class PolicyEngineIamCredentialsArgsDict(TypedDict):
+    """
+    Marker indicating the policy information provider authenticates using the policy engine's IAM identity.
+    """
+    pass
+
+@pulumi.input_type
+class PolicyEngineIamCredentialsArgs:
+    def __init__(__self__):
+        """
+        Marker indicating the policy information provider authenticates using the policy engine's IAM identity.
+        """
+        pass
+
+
+class PolicyEnginePolicyInformationProviderConfigurationArgsDict(TypedDict):
+    """
+    The configuration for a single policy information provider on the policy engine.
+    """
+    credential_provider: pulumi.Input['PolicyEnginePolicyInformationProviderCredentialProviderArgsDict']
+    settings: NotRequired[pulumi.Input[Optional[Mapping[str, Any]]]]
+    url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The HTTPS endpoint the policy information provider calls.
+    """
+
+@pulumi.input_type
+class PolicyEnginePolicyInformationProviderConfigurationArgs:
+    def __init__(__self__, *,
+                 credential_provider: pulumi.Input['PolicyEnginePolicyInformationProviderCredentialProviderArgs'],
+                 settings: pulumi.Input[Optional[Mapping[str, Any]]] = None,
+                 url: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        The configuration for a single policy information provider on the policy engine.
+
+        :param pulumi.Input[_builtins.str] url: The HTTPS endpoint the policy information provider calls.
+        """
+        pulumi.set(__self__, "credential_provider", credential_provider)
+        if settings is not None:
+            pulumi.set(__self__, "settings", settings)
+        if url is not None:
+            pulumi.set(__self__, "url", url)
+
+    @_builtins.property
+    @pulumi.getter(name="credentialProvider")
+    def credential_provider(self) -> pulumi.Input['PolicyEnginePolicyInformationProviderCredentialProviderArgs']:
+        return pulumi.get(self, "credential_provider")
+
+    @credential_provider.setter
+    def credential_provider(self, value: pulumi.Input['PolicyEnginePolicyInformationProviderCredentialProviderArgs']):
+        pulumi.set(self, "credential_provider", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def settings(self) -> pulumi.Input[Optional[Mapping[str, Any]]]:
+        return pulumi.get(self, "settings")
+
+    @settings.setter
+    def settings(self, value: pulumi.Input[Optional[Mapping[str, Any]]]):
+        pulumi.set(self, "settings", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def url(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The HTTPS endpoint the policy information provider calls.
+        """
+        return pulumi.get(self, "url")
+
+    @url.setter
+    def url(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "url", value)
+
+
+class PolicyEnginePolicyInformationProviderCredentialProviderArgsDict(TypedDict):
+    """
+    The credential provider a policy information provider uses to authenticate outbound requests.
+    """
+    api_key: NotRequired[pulumi.Input[Optional['PolicyEngineApiKeyCredentialProviderArgsDict']]]
+    iam: NotRequired[pulumi.Input[Optional['PolicyEngineIamCredentialsArgsDict']]]
+
+@pulumi.input_type
+class PolicyEnginePolicyInformationProviderCredentialProviderArgs:
+    def __init__(__self__, *,
+                 api_key: pulumi.Input[Optional['PolicyEngineApiKeyCredentialProviderArgs']] = None,
+                 iam: pulumi.Input[Optional['PolicyEngineIamCredentialsArgs']] = None):
+        """
+        The credential provider a policy information provider uses to authenticate outbound requests.
+        """
+        if api_key is not None:
+            pulumi.set(__self__, "api_key", api_key)
+        if iam is not None:
+            pulumi.set(__self__, "iam", iam)
+
+    @_builtins.property
+    @pulumi.getter(name="apiKey")
+    def api_key(self) -> pulumi.Input[Optional['PolicyEngineApiKeyCredentialProviderArgs']]:
+        return pulumi.get(self, "api_key")
+
+    @api_key.setter
+    def api_key(self, value: pulumi.Input[Optional['PolicyEngineApiKeyCredentialProviderArgs']]):
+        pulumi.set(self, "api_key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def iam(self) -> pulumi.Input[Optional['PolicyEngineIamCredentialsArgs']]:
+        return pulumi.get(self, "iam")
+
+    @iam.setter
+    def iam(self, value: pulumi.Input[Optional['PolicyEngineIamCredentialsArgs']]):
+        pulumi.set(self, "iam", value)
 
 
 class PolicyStatementArgsDict(TypedDict):
@@ -15298,20 +16439,50 @@ class RuntimeAuthorizingClaimMatchValueTypeArgs:
         pulumi.set(self, "claim_match_value", value)
 
 
+class RuntimeBuildLifecycleHooksArgsDict(TypedDict):
+    """
+    Hooks that run while the platform builds a runtime version, before any session exists
+    """
+    warmup: NotRequired[pulumi.Input[Optional['RuntimeLifecycleHookArgsDict']]]
+
+@pulumi.input_type
+class RuntimeBuildLifecycleHooksArgs:
+    def __init__(__self__, *,
+                 warmup: pulumi.Input[Optional['RuntimeLifecycleHookArgs']] = None):
+        """
+        Hooks that run while the platform builds a runtime version, before any session exists
+        """
+        if warmup is not None:
+            pulumi.set(__self__, "warmup", warmup)
+
+    @_builtins.property
+    @pulumi.getter
+    def warmup(self) -> pulumi.Input[Optional['RuntimeLifecycleHookArgs']]:
+        return pulumi.get(self, "warmup")
+
+    @warmup.setter
+    def warmup(self, value: pulumi.Input[Optional['RuntimeLifecycleHookArgs']]):
+        pulumi.set(self, "warmup", value)
+
+
 class RuntimeCapacityProviderConfigurationArgsDict(TypedDict):
     """
     Configuration for a capacity provider
     """
     capacity_provider_arn: pulumi.Input[_builtins.str]
+    operating_system_configuration: NotRequired[pulumi.Input[Optional['RuntimeOperatingSystemConfigurationArgsDict']]]
 
 @pulumi.input_type
 class RuntimeCapacityProviderConfigurationArgs:
     def __init__(__self__, *,
-                 capacity_provider_arn: pulumi.Input[_builtins.str]):
+                 capacity_provider_arn: pulumi.Input[_builtins.str],
+                 operating_system_configuration: pulumi.Input[Optional['RuntimeOperatingSystemConfigurationArgs']] = None):
         """
         Configuration for a capacity provider
         """
         pulumi.set(__self__, "capacity_provider_arn", capacity_provider_arn)
+        if operating_system_configuration is not None:
+            pulumi.set(__self__, "operating_system_configuration", operating_system_configuration)
 
     @_builtins.property
     @pulumi.getter(name="capacityProviderArn")
@@ -15321,6 +16492,15 @@ class RuntimeCapacityProviderConfigurationArgs:
     @capacity_provider_arn.setter
     def capacity_provider_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "capacity_provider_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="operatingSystemConfiguration")
+    def operating_system_configuration(self) -> pulumi.Input[Optional['RuntimeOperatingSystemConfigurationArgs']]:
+        return pulumi.get(self, "operating_system_configuration")
+
+    @operating_system_configuration.setter
+    def operating_system_configuration(self, value: pulumi.Input[Optional['RuntimeOperatingSystemConfigurationArgs']]):
+        pulumi.set(self, "operating_system_configuration", value)
 
 
 class RuntimeCapacityProviderVolumeConfigurationArgsDict(TypedDict):
@@ -15358,6 +16538,45 @@ class RuntimeCapacityProviderVolumeConfigurationArgs:
     @volume_name.setter
     def volume_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "volume_name", value)
+
+
+class RuntimeCertificateConfigurationArgsDict(TypedDict):
+    """
+    A reference to a private CA certificate. Specify exactly one certificate source.
+    """
+    s3: NotRequired[pulumi.Input[Optional['RuntimeS3CertificateConfigurationArgsDict']]]
+    secrets_manager: NotRequired[pulumi.Input[Optional['RuntimeSecretsManagerCertificateConfigurationArgsDict']]]
+
+@pulumi.input_type
+class RuntimeCertificateConfigurationArgs:
+    def __init__(__self__, *,
+                 s3: pulumi.Input[Optional['RuntimeS3CertificateConfigurationArgs']] = None,
+                 secrets_manager: pulumi.Input[Optional['RuntimeSecretsManagerCertificateConfigurationArgs']] = None):
+        """
+        A reference to a private CA certificate. Specify exactly one certificate source.
+        """
+        if s3 is not None:
+            pulumi.set(__self__, "s3", s3)
+        if secrets_manager is not None:
+            pulumi.set(__self__, "secrets_manager", secrets_manager)
+
+    @_builtins.property
+    @pulumi.getter
+    def s3(self) -> pulumi.Input[Optional['RuntimeS3CertificateConfigurationArgs']]:
+        return pulumi.get(self, "s3")
+
+    @s3.setter
+    def s3(self, value: pulumi.Input[Optional['RuntimeS3CertificateConfigurationArgs']]):
+        pulumi.set(self, "s3", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretsManager")
+    def secrets_manager(self) -> pulumi.Input[Optional['RuntimeSecretsManagerCertificateConfigurationArgs']]:
+        return pulumi.get(self, "secrets_manager")
+
+    @secrets_manager.setter
+    def secrets_manager(self, value: pulumi.Input[Optional['RuntimeSecretsManagerCertificateConfigurationArgs']]):
+        pulumi.set(self, "secrets_manager", value)
 
 
 class RuntimeClaimMatchValueTypeArgsDict(TypedDict):
@@ -15502,6 +16721,31 @@ class RuntimeContainerConfigurationArgs:
         pulumi.set(self, "container_uri", value)
 
 
+class RuntimeCpuConfigurationArgsDict(TypedDict):
+    """
+    CPU configuration for the agent runtime
+    """
+    architecture: pulumi.Input['RuntimeCpuArchitecture']
+
+@pulumi.input_type
+class RuntimeCpuConfigurationArgs:
+    def __init__(__self__, *,
+                 architecture: pulumi.Input['RuntimeCpuArchitecture']):
+        """
+        CPU configuration for the agent runtime
+        """
+        pulumi.set(__self__, "architecture", architecture)
+
+    @_builtins.property
+    @pulumi.getter
+    def architecture(self) -> pulumi.Input['RuntimeCpuArchitecture']:
+        return pulumi.get(self, "architecture")
+
+    @architecture.setter
+    def architecture(self, value: pulumi.Input['RuntimeCpuArchitecture']):
+        pulumi.set(self, "architecture", value)
+
+
 class RuntimeCustomClaimValidationTypeArgsDict(TypedDict):
     """
     Required custom claim
@@ -15569,6 +16813,7 @@ class RuntimeCustomJwtAuthorizerConfigurationArgsDict(TypedDict):
     """
     allowed_scopes: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     allowed_workload_configuration: NotRequired[pulumi.Input[Optional['RuntimeAllowedWorkloadConfigurationArgsDict']]]
+    certificate_configurations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeCertificateConfigurationArgsDict']]]]]
     custom_claims: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeCustomClaimValidationTypeArgsDict']]]]]
     private_endpoint: NotRequired[pulumi.Input[Optional['RuntimePrivateEndpointArgsDict']]]
     private_endpoint_overrides: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RuntimePrivateEndpointOverrideArgsDict']]]]]
@@ -15581,6 +16826,7 @@ class RuntimeCustomJwtAuthorizerConfigurationArgs:
                  allowed_clients: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_scopes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allowed_workload_configuration: pulumi.Input[Optional['RuntimeAllowedWorkloadConfigurationArgs']] = None,
+                 certificate_configurations: pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeCertificateConfigurationArgs']]]] = None,
                  custom_claims: pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeCustomClaimValidationTypeArgs']]]] = None,
                  private_endpoint: pulumi.Input[Optional['RuntimePrivateEndpointArgs']] = None,
                  private_endpoint_overrides: pulumi.Input[Optional[Sequence[pulumi.Input['RuntimePrivateEndpointOverrideArgs']]]] = None):
@@ -15600,6 +16846,8 @@ class RuntimeCustomJwtAuthorizerConfigurationArgs:
             pulumi.set(__self__, "allowed_scopes", allowed_scopes)
         if allowed_workload_configuration is not None:
             pulumi.set(__self__, "allowed_workload_configuration", allowed_workload_configuration)
+        if certificate_configurations is not None:
+            pulumi.set(__self__, "certificate_configurations", certificate_configurations)
         if custom_claims is not None:
             pulumi.set(__self__, "custom_claims", custom_claims)
         if private_endpoint is not None:
@@ -15660,6 +16908,15 @@ class RuntimeCustomJwtAuthorizerConfigurationArgs:
     @allowed_workload_configuration.setter
     def allowed_workload_configuration(self, value: pulumi.Input[Optional['RuntimeAllowedWorkloadConfigurationArgs']]):
         pulumi.set(self, "allowed_workload_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="certificateConfigurations")
+    def certificate_configurations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeCertificateConfigurationArgs']]]]:
+        return pulumi.get(self, "certificate_configurations")
+
+    @certificate_configurations.setter
+    def certificate_configurations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['RuntimeCertificateConfigurationArgs']]]]):
+        pulumi.set(self, "certificate_configurations", value)
 
     @_builtins.property
     @pulumi.getter(name="customClaims")
@@ -15732,6 +16989,7 @@ class RuntimeFilesystemConfigurationArgsDict(TypedDict):
     """
     capacity_provider_volume: NotRequired[pulumi.Input[Optional['RuntimeCapacityProviderVolumeConfigurationArgsDict']]]
     efs_access_point: NotRequired[pulumi.Input[Optional['RuntimeEfsAccessPointConfigurationArgsDict']]]
+    s3_bucket_mount: NotRequired[pulumi.Input[Optional['RuntimeS3BucketMountConfigurationArgsDict']]]
     s3_files_access_point: NotRequired[pulumi.Input[Optional['RuntimeS3FilesAccessPointConfigurationArgsDict']]]
     session_storage: NotRequired[pulumi.Input[Optional['RuntimeSessionStorageConfigurationArgsDict']]]
 
@@ -15740,6 +16998,7 @@ class RuntimeFilesystemConfigurationArgs:
     def __init__(__self__, *,
                  capacity_provider_volume: pulumi.Input[Optional['RuntimeCapacityProviderVolumeConfigurationArgs']] = None,
                  efs_access_point: pulumi.Input[Optional['RuntimeEfsAccessPointConfigurationArgs']] = None,
+                 s3_bucket_mount: pulumi.Input[Optional['RuntimeS3BucketMountConfigurationArgs']] = None,
                  s3_files_access_point: pulumi.Input[Optional['RuntimeS3FilesAccessPointConfigurationArgs']] = None,
                  session_storage: pulumi.Input[Optional['RuntimeSessionStorageConfigurationArgs']] = None):
         """
@@ -15749,6 +17008,8 @@ class RuntimeFilesystemConfigurationArgs:
             pulumi.set(__self__, "capacity_provider_volume", capacity_provider_volume)
         if efs_access_point is not None:
             pulumi.set(__self__, "efs_access_point", efs_access_point)
+        if s3_bucket_mount is not None:
+            pulumi.set(__self__, "s3_bucket_mount", s3_bucket_mount)
         if s3_files_access_point is not None:
             pulumi.set(__self__, "s3_files_access_point", s3_files_access_point)
         if session_storage is not None:
@@ -15773,6 +17034,15 @@ class RuntimeFilesystemConfigurationArgs:
         pulumi.set(self, "efs_access_point", value)
 
     @_builtins.property
+    @pulumi.getter(name="s3BucketMount")
+    def s3_bucket_mount(self) -> pulumi.Input[Optional['RuntimeS3BucketMountConfigurationArgs']]:
+        return pulumi.get(self, "s3_bucket_mount")
+
+    @s3_bucket_mount.setter
+    def s3_bucket_mount(self, value: pulumi.Input[Optional['RuntimeS3BucketMountConfigurationArgs']]):
+        pulumi.set(self, "s3_bucket_mount", value)
+
+    @_builtins.property
     @pulumi.getter(name="s3FilesAccessPoint")
     def s3_files_access_point(self) -> pulumi.Input[Optional['RuntimeS3FilesAccessPointConfigurationArgs']]:
         return pulumi.get(self, "s3_files_access_point")
@@ -15789,6 +17059,32 @@ class RuntimeFilesystemConfigurationArgs:
     @session_storage.setter
     def session_storage(self, value: pulumi.Input[Optional['RuntimeSessionStorageConfigurationArgs']]):
         pulumi.set(self, "session_storage", value)
+
+
+class RuntimeHooksConfigurationArgsDict(TypedDict):
+    """
+    Lifecycle hooks that the platform runs at fixed points in the runtime's lifecycle
+    """
+    build: NotRequired[pulumi.Input[Optional['RuntimeBuildLifecycleHooksArgsDict']]]
+
+@pulumi.input_type
+class RuntimeHooksConfigurationArgs:
+    def __init__(__self__, *,
+                 build: pulumi.Input[Optional['RuntimeBuildLifecycleHooksArgs']] = None):
+        """
+        Lifecycle hooks that the platform runs at fixed points in the runtime's lifecycle
+        """
+        if build is not None:
+            pulumi.set(__self__, "build", build)
+
+    @_builtins.property
+    @pulumi.getter
+    def build(self) -> pulumi.Input[Optional['RuntimeBuildLifecycleHooksArgs']]:
+        return pulumi.get(self, "build")
+
+    @build.setter
+    def build(self, value: pulumi.Input[Optional['RuntimeBuildLifecycleHooksArgs']]):
+        pulumi.set(self, "build", value)
 
 
 class RuntimeHostingEnvironmentArgsDict(TypedDict):
@@ -15822,6 +17118,52 @@ class RuntimeHostingEnvironmentArgs:
     @arn.setter
     def arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "arn", value)
+
+
+class RuntimeHttpPostLifecycleHookActionArgsDict(TypedDict):
+    """
+    Sends an HTTP POST to the agent's container. Any 2xx response ends the hook; anything else fails it. The path and port must not be a route the platform already calls on the container, such as the protocol's invocation path or the default health check.
+    """
+    path: pulumi.Input[_builtins.str]
+    port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    Port in the agent's container the platform sends the POST to. Defaults to the runtime's server port.
+    """
+
+@pulumi.input_type
+class RuntimeHttpPostLifecycleHookActionArgs:
+    def __init__(__self__, *,
+                 path: pulumi.Input[_builtins.str],
+                 port: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        Sends an HTTP POST to the agent's container. Any 2xx response ends the hook; anything else fails it. The path and port must not be a route the platform already calls on the container, such as the protocol's invocation path or the default health check.
+
+        :param pulumi.Input[_builtins.int] port: Port in the agent's container the platform sends the POST to. Defaults to the runtime's server port.
+        """
+        pulumi.set(__self__, "path", path)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "path")
+
+    @path.setter
+    def path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "path", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        Port in the agent's container the platform sends the POST to. Defaults to the runtime's server port.
+        """
+        return pulumi.get(self, "port")
+
+    @port.setter
+    def port(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "port", value)
 
 
 class RuntimeLifecycleConfigurationArgsDict(TypedDict):
@@ -15876,6 +17218,82 @@ class RuntimeLifecycleConfigurationArgs:
     @max_lifetime.setter
     def max_lifetime(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "max_lifetime", value)
+
+
+class RuntimeLifecycleHookArgsDict(TypedDict):
+    """
+    A lifecycle hook and the action it runs
+    """
+    action: pulumi.Input['RuntimeLifecycleHookActionArgsDict']
+
+@pulumi.input_type
+class RuntimeLifecycleHookArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input['RuntimeLifecycleHookActionArgs']):
+        """
+        A lifecycle hook and the action it runs
+        """
+        pulumi.set(__self__, "action", action)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input['RuntimeLifecycleHookActionArgs']:
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input['RuntimeLifecycleHookActionArgs']):
+        pulumi.set(self, "action", value)
+
+
+class RuntimeLifecycleHookActionArgsDict(TypedDict):
+    """
+    The action a lifecycle hook runs. HttpPost is the only action.
+    """
+    http_post: pulumi.Input['RuntimeHttpPostLifecycleHookActionArgsDict']
+
+@pulumi.input_type
+class RuntimeLifecycleHookActionArgs:
+    def __init__(__self__, *,
+                 http_post: pulumi.Input['RuntimeHttpPostLifecycleHookActionArgs']):
+        """
+        The action a lifecycle hook runs. HttpPost is the only action.
+        """
+        pulumi.set(__self__, "http_post", http_post)
+
+    @_builtins.property
+    @pulumi.getter(name="httpPost")
+    def http_post(self) -> pulumi.Input['RuntimeHttpPostLifecycleHookActionArgs']:
+        return pulumi.get(self, "http_post")
+
+    @http_post.setter
+    def http_post(self, value: pulumi.Input['RuntimeHttpPostLifecycleHookActionArgs']):
+        pulumi.set(self, "http_post", value)
+
+
+class RuntimeLinuxOperatingSystemConfigurationArgsDict(TypedDict):
+    """
+    Linux-specific operating system configuration
+    """
+    privilege_mode: NotRequired[pulumi.Input[Optional['RuntimePrivilegeMode']]]
+
+@pulumi.input_type
+class RuntimeLinuxOperatingSystemConfigurationArgs:
+    def __init__(__self__, *,
+                 privilege_mode: pulumi.Input[Optional['RuntimePrivilegeMode']] = None):
+        """
+        Linux-specific operating system configuration
+        """
+        if privilege_mode is not None:
+            pulumi.set(__self__, "privilege_mode", privilege_mode)
+
+    @_builtins.property
+    @pulumi.getter(name="privilegeMode")
+    def privilege_mode(self) -> pulumi.Input[Optional['RuntimePrivilegeMode']]:
+        return pulumi.get(self, "privilege_mode")
+
+    @privilege_mode.setter
+    def privilege_mode(self, value: pulumi.Input[Optional['RuntimePrivilegeMode']]):
+        pulumi.set(self, "privilege_mode", value)
 
 
 class RuntimeManagedVpcResourceArgsDict(TypedDict):
@@ -16050,6 +17468,32 @@ class RuntimeNetworkConfigurationArgs:
         pulumi.set(self, "network_mode_config", value)
 
 
+class RuntimeOperatingSystemConfigurationArgsDict(TypedDict):
+    """
+    Operating system configuration for the agent runtime
+    """
+    linux: NotRequired[pulumi.Input[Optional['RuntimeLinuxOperatingSystemConfigurationArgsDict']]]
+
+@pulumi.input_type
+class RuntimeOperatingSystemConfigurationArgs:
+    def __init__(__self__, *,
+                 linux: pulumi.Input[Optional['RuntimeLinuxOperatingSystemConfigurationArgs']] = None):
+        """
+        Operating system configuration for the agent runtime
+        """
+        if linux is not None:
+            pulumi.set(__self__, "linux", linux)
+
+    @_builtins.property
+    @pulumi.getter
+    def linux(self) -> pulumi.Input[Optional['RuntimeLinuxOperatingSystemConfigurationArgs']]:
+        return pulumi.get(self, "linux")
+
+    @linux.setter
+    def linux(self, value: pulumi.Input[Optional['RuntimeLinuxOperatingSystemConfigurationArgs']]):
+        pulumi.set(self, "linux", value)
+
+
 class RuntimePrivateEndpointArgsDict(TypedDict):
     """
     Private endpoint configuration. Exactly one of SelfManagedLatticeResource or ManagedVpcResource must be specified.
@@ -16160,6 +17604,197 @@ class RuntimeRequestHeaderConfigurationArgs:
         pulumi.set(self, "request_header_allowlist", value)
 
 
+class RuntimeResourceConfigurationArgsDict(TypedDict):
+    """
+    Resource configuration for an agent runtime
+    """
+    minimum_memory_in_mi_b: pulumi.Input[_builtins.int]
+    """
+    The minimum amount of memory in MiB to allocate to the agent runtime
+    """
+
+@pulumi.input_type
+class RuntimeResourceConfigurationArgs:
+    def __init__(__self__, *,
+                 minimum_memory_in_mi_b: pulumi.Input[_builtins.int]):
+        """
+        Resource configuration for an agent runtime
+
+        :param pulumi.Input[_builtins.int] minimum_memory_in_mi_b: The minimum amount of memory in MiB to allocate to the agent runtime
+        """
+        pulumi.set(__self__, "minimum_memory_in_mi_b", minimum_memory_in_mi_b)
+
+    @_builtins.property
+    @pulumi.getter(name="minimumMemoryInMiB")
+    def minimum_memory_in_mi_b(self) -> pulumi.Input[_builtins.int]:
+        """
+        The minimum amount of memory in MiB to allocate to the agent runtime
+        """
+        return pulumi.get(self, "minimum_memory_in_mi_b")
+
+    @minimum_memory_in_mi_b.setter
+    def minimum_memory_in_mi_b(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "minimum_memory_in_mi_b", value)
+
+
+class RuntimeS3BucketMountConfigurationArgsDict(TypedDict):
+    """
+    Configuration for mounting an S3 bucket into the session with Mountpoint for Amazon S3
+    """
+    bucket: pulumi.Input[_builtins.str]
+    """
+    Name of the S3 bucket to mount
+    """
+    mount_path: pulumi.Input[_builtins.str]
+    prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    S3 key prefix to mount. A trailing / is added if missing. May contain the {runtimeSessionId} placeholder, which is replaced with the session ID; that session ID must be 33-256 letters, digits, - or _, starting with a letter or digit. If omitted, the whole bucket is mounted
+    """
+    s3_bucket_owner: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    AWS account ID of the expected bucket owner. Defaults to the runtime's account
+    """
+    s3_bucket_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Region of the S3 bucket. Defaults to the runtime's region
+    """
+
+@pulumi.input_type
+class RuntimeS3BucketMountConfigurationArgs:
+    def __init__(__self__, *,
+                 bucket: pulumi.Input[_builtins.str],
+                 mount_path: pulumi.Input[_builtins.str],
+                 prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 s3_bucket_owner: pulumi.Input[Optional[_builtins.str]] = None,
+                 s3_bucket_region: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        Configuration for mounting an S3 bucket into the session with Mountpoint for Amazon S3
+
+        :param pulumi.Input[_builtins.str] bucket: Name of the S3 bucket to mount
+        :param pulumi.Input[_builtins.str] prefix: S3 key prefix to mount. A trailing / is added if missing. May contain the {runtimeSessionId} placeholder, which is replaced with the session ID; that session ID must be 33-256 letters, digits, - or _, starting with a letter or digit. If omitted, the whole bucket is mounted
+        :param pulumi.Input[_builtins.str] s3_bucket_owner: AWS account ID of the expected bucket owner. Defaults to the runtime's account
+        :param pulumi.Input[_builtins.str] s3_bucket_region: Region of the S3 bucket. Defaults to the runtime's region
+        """
+        pulumi.set(__self__, "bucket", bucket)
+        pulumi.set(__self__, "mount_path", mount_path)
+        if prefix is not None:
+            pulumi.set(__self__, "prefix", prefix)
+        if s3_bucket_owner is not None:
+            pulumi.set(__self__, "s3_bucket_owner", s3_bucket_owner)
+        if s3_bucket_region is not None:
+            pulumi.set(__self__, "s3_bucket_region", s3_bucket_region)
+
+    @_builtins.property
+    @pulumi.getter
+    def bucket(self) -> pulumi.Input[_builtins.str]:
+        """
+        Name of the S3 bucket to mount
+        """
+        return pulumi.get(self, "bucket")
+
+    @bucket.setter
+    def bucket(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "bucket", value)
+
+    @_builtins.property
+    @pulumi.getter(name="mountPath")
+    def mount_path(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "mount_path")
+
+    @mount_path.setter
+    def mount_path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "mount_path", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        S3 key prefix to mount. A trailing / is added if missing. May contain the {runtimeSessionId} placeholder, which is replaced with the session ID; that session ID must be 33-256 letters, digits, - or _, starting with a letter or digit. If omitted, the whole bucket is mounted
+        """
+        return pulumi.get(self, "prefix")
+
+    @prefix.setter
+    def prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "prefix", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3BucketOwner")
+    def s3_bucket_owner(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        AWS account ID of the expected bucket owner. Defaults to the runtime's account
+        """
+        return pulumi.get(self, "s3_bucket_owner")
+
+    @s3_bucket_owner.setter
+    def s3_bucket_owner(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "s3_bucket_owner", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3BucketRegion")
+    def s3_bucket_region(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Region of the S3 bucket. Defaults to the runtime's region
+        """
+        return pulumi.get(self, "s3_bucket_region")
+
+    @s3_bucket_region.setter
+    def s3_bucket_region(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "s3_bucket_region", value)
+
+
+class RuntimeS3CertificateConfigurationArgsDict(TypedDict):
+    """
+    A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+    """
+    uri: pulumi.Input[_builtins.str]
+    """
+    The URI of the Amazon S3 object that contains the PEM-encoded certificate
+    """
+    bucket_owner_account_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+    """
+
+@pulumi.input_type
+class RuntimeS3CertificateConfigurationArgs:
+    def __init__(__self__, *,
+                 uri: pulumi.Input[_builtins.str],
+                 bucket_owner_account_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+
+        :param pulumi.Input[_builtins.str] uri: The URI of the Amazon S3 object that contains the PEM-encoded certificate
+        :param pulumi.Input[_builtins.str] bucket_owner_account_id: The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+        """
+        pulumi.set(__self__, "uri", uri)
+        if bucket_owner_account_id is not None:
+            pulumi.set(__self__, "bucket_owner_account_id", bucket_owner_account_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def uri(self) -> pulumi.Input[_builtins.str]:
+        """
+        The URI of the Amazon S3 object that contains the PEM-encoded certificate
+        """
+        return pulumi.get(self, "uri")
+
+    @uri.setter
+    def uri(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "uri", value)
+
+    @_builtins.property
+    @pulumi.getter(name="bucketOwnerAccountId")
+    def bucket_owner_account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+        """
+        return pulumi.get(self, "bucket_owner_account_id")
+
+    @bucket_owner_account_id.setter
+    def bucket_owner_account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "bucket_owner_account_id", value)
+
+
 class RuntimeS3FilesAccessPointConfigurationArgsDict(TypedDict):
     """
     Configuration for S3 Files access point filesystem
@@ -16267,6 +17902,39 @@ class RuntimeS3LocationArgs:
     @version_id.setter
     def version_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "version_id", value)
+
+
+class RuntimeSecretsManagerCertificateConfigurationArgsDict(TypedDict):
+    """
+    A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+    """
+    secret_arn: pulumi.Input[_builtins.str]
+    """
+    The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+    """
+
+@pulumi.input_type
+class RuntimeSecretsManagerCertificateConfigurationArgs:
+    def __init__(__self__, *,
+                 secret_arn: pulumi.Input[_builtins.str]):
+        """
+        A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+
+        :param pulumi.Input[_builtins.str] secret_arn: The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+        """
+        pulumi.set(__self__, "secret_arn", secret_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="secretArn")
+    def secret_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+        """
+        return pulumi.get(self, "secret_arn")
+
+    @secret_arn.setter
+    def secret_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "secret_arn", value)
 
 
 class RuntimeSelfManagedLatticeResourceArgsDict(TypedDict):

@@ -29,6 +29,184 @@ type FirewallRuleGroupAssociationTag struct {
 	Value string `pulumi:"value"`
 }
 
+// Configuration for an AutoAllowlist rule, which observes the domains resolved in the DNS traffic of the VPCs associated with the rule group. To review the observed domains, call ListFirewallRuleDomains. The rule allows only the domains on its managed domain list: the domains copied from ImportFromFirewallDomainListId when the rule is created and the domains that you add with UpdateFirewallDomains, such as suggestions that you approve. The rule is ALLOW-only, takes no Qtype or block settings, and uses INSPECT_REDIRECTION_DOMAIN. If CloudFormation replaces the rule group, for example when you change Name, or you remove this rule, DNS Firewall deletes the rule's domain list and the domains you added to it, and a new rule starts without the old rule's suggestions or denied domains; set UpdateReplacePolicy to Retain to keep the old rule group and its list. An AutoAllowlist rule that this stack did not create, for example one in an imported rule group, is left in place with its domain list when you remove it from the template; delete it with DeleteFirewallRule. If an update that removes the rule later rolls back, CloudFormation can recreate the rule but cannot restore the removed managed list or its domains.
+type FirewallRuleGroupAutoAllowlistConfig struct {
+	// The ID of the managed domain list that DNS Firewall creates for the rule; the rule allows the domains on this list. Read-only.
+	AutoAllowlistFirewallDomainListId *string `pulumi:"autoAllowlistFirewallDomainListId"`
+	// Optional ID of a domain list in this account whose domains DNS Firewall copies onto the rule's domain list after it creates the rule. It must be a standard, regional list that you own. When the stack creates the rule, it waits while the source is importing or updating, and fails if the source is in a terminal state other than COMPLETE. If the stack operation that creates the rule group also creates the source list with Domains, add a DependsOn on the list: with a Ref alone, CloudFormation can start the rule group before the list's domains are added, and the stack can then fail or the rule can copy none of them. DNS Firewall uses it only for that copy: changing or removing it later does not modify the rule, which keeps reporting the ID it was created with. Drift detection reports a changed or added ID until the template matches the rule again; it does not report a removed ID. When the stack creates the rule, it also waits for the copy: the operation stays in progress until GetFirewallDomainList on AutoAllowlistFirewallDomainListId reports COMPLETE, and fails, rolling the change back, if the copy ends in COMPLETE_IMPORT_FAILED; this needs the route53resolver:GetFirewallDomainList permission. While the copy runs, the rule allows only the domains copied so far, so when you replace a rule that allows the source list, keep that rule in the same update and remove it in a later stack update. If the rule group already has an AutoAllowlist rule, for example one created with the console, the stack takes that rule over instead: it changes at most its Priority, reads no source, copies nothing and does not wait, and the rule keeps its own domain list; a template whose ImportFromFirewallDomainListId differs from the one that rule was created with is rejected. Before you remove a rule that allows the source list, add those domains to the AutoAllowlistFirewallDomainListId list with UpdateFirewallDomains.
+	ImportFromFirewallDomainListId *string `pulumi:"importFromFirewallDomainListId"`
+	// The look-back window, in hours (1 to 168), of DNS traffic that DNS Firewall uses for the initial set of observed domains, from the VPCs associated with the rule group when the rule is created. It does not add domains to the rule's domain list. A rule created together with its rule group has no associated VPCs yet; the stack does not wait for the analysis, so associations created in the same stack are usually included. When the stack creates the rule with ImportFromFirewallDomainListId, it first waits for the copy, so those associations can miss the initial suggestions when the copy takes more than about two minutes, for example for a large list. To be certain, add the rule in a stack update after the rule group is associated. Cannot be changed after creation: because this is not a create-only property, CloudFormation accepts a changed value in a change set and the stack update then fails while it runs.
+	InitialDataTimeframeHours int `pulumi:"initialDataTimeframeHours"`
+}
+
+// FirewallRuleGroupAutoAllowlistConfigInput is an input type that accepts FirewallRuleGroupAutoAllowlistConfigArgs and FirewallRuleGroupAutoAllowlistConfigOutput values.
+// You can construct a concrete instance of `FirewallRuleGroupAutoAllowlistConfigInput` via:
+//
+//	FirewallRuleGroupAutoAllowlistConfigArgs{...}
+type FirewallRuleGroupAutoAllowlistConfigInput interface {
+	pulumi.Input
+
+	ToFirewallRuleGroupAutoAllowlistConfigOutput() FirewallRuleGroupAutoAllowlistConfigOutput
+	ToFirewallRuleGroupAutoAllowlistConfigOutputWithContext(context.Context) FirewallRuleGroupAutoAllowlistConfigOutput
+}
+
+// Configuration for an AutoAllowlist rule, which observes the domains resolved in the DNS traffic of the VPCs associated with the rule group. To review the observed domains, call ListFirewallRuleDomains. The rule allows only the domains on its managed domain list: the domains copied from ImportFromFirewallDomainListId when the rule is created and the domains that you add with UpdateFirewallDomains, such as suggestions that you approve. The rule is ALLOW-only, takes no Qtype or block settings, and uses INSPECT_REDIRECTION_DOMAIN. If CloudFormation replaces the rule group, for example when you change Name, or you remove this rule, DNS Firewall deletes the rule's domain list and the domains you added to it, and a new rule starts without the old rule's suggestions or denied domains; set UpdateReplacePolicy to Retain to keep the old rule group and its list. An AutoAllowlist rule that this stack did not create, for example one in an imported rule group, is left in place with its domain list when you remove it from the template; delete it with DeleteFirewallRule. If an update that removes the rule later rolls back, CloudFormation can recreate the rule but cannot restore the removed managed list or its domains.
+type FirewallRuleGroupAutoAllowlistConfigArgs struct {
+	// The ID of the managed domain list that DNS Firewall creates for the rule; the rule allows the domains on this list. Read-only.
+	AutoAllowlistFirewallDomainListId pulumi.StringPtrInput `pulumi:"autoAllowlistFirewallDomainListId"`
+	// Optional ID of a domain list in this account whose domains DNS Firewall copies onto the rule's domain list after it creates the rule. It must be a standard, regional list that you own. When the stack creates the rule, it waits while the source is importing or updating, and fails if the source is in a terminal state other than COMPLETE. If the stack operation that creates the rule group also creates the source list with Domains, add a DependsOn on the list: with a Ref alone, CloudFormation can start the rule group before the list's domains are added, and the stack can then fail or the rule can copy none of them. DNS Firewall uses it only for that copy: changing or removing it later does not modify the rule, which keeps reporting the ID it was created with. Drift detection reports a changed or added ID until the template matches the rule again; it does not report a removed ID. When the stack creates the rule, it also waits for the copy: the operation stays in progress until GetFirewallDomainList on AutoAllowlistFirewallDomainListId reports COMPLETE, and fails, rolling the change back, if the copy ends in COMPLETE_IMPORT_FAILED; this needs the route53resolver:GetFirewallDomainList permission. While the copy runs, the rule allows only the domains copied so far, so when you replace a rule that allows the source list, keep that rule in the same update and remove it in a later stack update. If the rule group already has an AutoAllowlist rule, for example one created with the console, the stack takes that rule over instead: it changes at most its Priority, reads no source, copies nothing and does not wait, and the rule keeps its own domain list; a template whose ImportFromFirewallDomainListId differs from the one that rule was created with is rejected. Before you remove a rule that allows the source list, add those domains to the AutoAllowlistFirewallDomainListId list with UpdateFirewallDomains.
+	ImportFromFirewallDomainListId pulumi.StringPtrInput `pulumi:"importFromFirewallDomainListId"`
+	// The look-back window, in hours (1 to 168), of DNS traffic that DNS Firewall uses for the initial set of observed domains, from the VPCs associated with the rule group when the rule is created. It does not add domains to the rule's domain list. A rule created together with its rule group has no associated VPCs yet; the stack does not wait for the analysis, so associations created in the same stack are usually included. When the stack creates the rule with ImportFromFirewallDomainListId, it first waits for the copy, so those associations can miss the initial suggestions when the copy takes more than about two minutes, for example for a large list. To be certain, add the rule in a stack update after the rule group is associated. Cannot be changed after creation: because this is not a create-only property, CloudFormation accepts a changed value in a change set and the stack update then fails while it runs.
+	InitialDataTimeframeHours pulumi.IntInput `pulumi:"initialDataTimeframeHours"`
+}
+
+func (FirewallRuleGroupAutoAllowlistConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallRuleGroupAutoAllowlistConfig)(nil)).Elem()
+}
+
+func (i FirewallRuleGroupAutoAllowlistConfigArgs) ToFirewallRuleGroupAutoAllowlistConfigOutput() FirewallRuleGroupAutoAllowlistConfigOutput {
+	return i.ToFirewallRuleGroupAutoAllowlistConfigOutputWithContext(context.Background())
+}
+
+func (i FirewallRuleGroupAutoAllowlistConfigArgs) ToFirewallRuleGroupAutoAllowlistConfigOutputWithContext(ctx context.Context) FirewallRuleGroupAutoAllowlistConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FirewallRuleGroupAutoAllowlistConfigOutput)
+}
+
+func (i FirewallRuleGroupAutoAllowlistConfigArgs) ToFirewallRuleGroupAutoAllowlistConfigPtrOutput() FirewallRuleGroupAutoAllowlistConfigPtrOutput {
+	return i.ToFirewallRuleGroupAutoAllowlistConfigPtrOutputWithContext(context.Background())
+}
+
+func (i FirewallRuleGroupAutoAllowlistConfigArgs) ToFirewallRuleGroupAutoAllowlistConfigPtrOutputWithContext(ctx context.Context) FirewallRuleGroupAutoAllowlistConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FirewallRuleGroupAutoAllowlistConfigOutput).ToFirewallRuleGroupAutoAllowlistConfigPtrOutputWithContext(ctx)
+}
+
+// FirewallRuleGroupAutoAllowlistConfigPtrInput is an input type that accepts FirewallRuleGroupAutoAllowlistConfigArgs, FirewallRuleGroupAutoAllowlistConfigPtr and FirewallRuleGroupAutoAllowlistConfigPtrOutput values.
+// You can construct a concrete instance of `FirewallRuleGroupAutoAllowlistConfigPtrInput` via:
+//
+//	        FirewallRuleGroupAutoAllowlistConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type FirewallRuleGroupAutoAllowlistConfigPtrInput interface {
+	pulumi.Input
+
+	ToFirewallRuleGroupAutoAllowlistConfigPtrOutput() FirewallRuleGroupAutoAllowlistConfigPtrOutput
+	ToFirewallRuleGroupAutoAllowlistConfigPtrOutputWithContext(context.Context) FirewallRuleGroupAutoAllowlistConfigPtrOutput
+}
+
+type firewallRuleGroupAutoAllowlistConfigPtrType FirewallRuleGroupAutoAllowlistConfigArgs
+
+func FirewallRuleGroupAutoAllowlistConfigPtr(v *FirewallRuleGroupAutoAllowlistConfigArgs) FirewallRuleGroupAutoAllowlistConfigPtrInput {
+	return (*firewallRuleGroupAutoAllowlistConfigPtrType)(v)
+}
+
+func (*firewallRuleGroupAutoAllowlistConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**FirewallRuleGroupAutoAllowlistConfig)(nil)).Elem()
+}
+
+func (i *firewallRuleGroupAutoAllowlistConfigPtrType) ToFirewallRuleGroupAutoAllowlistConfigPtrOutput() FirewallRuleGroupAutoAllowlistConfigPtrOutput {
+	return i.ToFirewallRuleGroupAutoAllowlistConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *firewallRuleGroupAutoAllowlistConfigPtrType) ToFirewallRuleGroupAutoAllowlistConfigPtrOutputWithContext(ctx context.Context) FirewallRuleGroupAutoAllowlistConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(FirewallRuleGroupAutoAllowlistConfigPtrOutput)
+}
+
+// Configuration for an AutoAllowlist rule, which observes the domains resolved in the DNS traffic of the VPCs associated with the rule group. To review the observed domains, call ListFirewallRuleDomains. The rule allows only the domains on its managed domain list: the domains copied from ImportFromFirewallDomainListId when the rule is created and the domains that you add with UpdateFirewallDomains, such as suggestions that you approve. The rule is ALLOW-only, takes no Qtype or block settings, and uses INSPECT_REDIRECTION_DOMAIN. If CloudFormation replaces the rule group, for example when you change Name, or you remove this rule, DNS Firewall deletes the rule's domain list and the domains you added to it, and a new rule starts without the old rule's suggestions or denied domains; set UpdateReplacePolicy to Retain to keep the old rule group and its list. An AutoAllowlist rule that this stack did not create, for example one in an imported rule group, is left in place with its domain list when you remove it from the template; delete it with DeleteFirewallRule. If an update that removes the rule later rolls back, CloudFormation can recreate the rule but cannot restore the removed managed list or its domains.
+type FirewallRuleGroupAutoAllowlistConfigOutput struct{ *pulumi.OutputState }
+
+func (FirewallRuleGroupAutoAllowlistConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallRuleGroupAutoAllowlistConfig)(nil)).Elem()
+}
+
+func (o FirewallRuleGroupAutoAllowlistConfigOutput) ToFirewallRuleGroupAutoAllowlistConfigOutput() FirewallRuleGroupAutoAllowlistConfigOutput {
+	return o
+}
+
+func (o FirewallRuleGroupAutoAllowlistConfigOutput) ToFirewallRuleGroupAutoAllowlistConfigOutputWithContext(ctx context.Context) FirewallRuleGroupAutoAllowlistConfigOutput {
+	return o
+}
+
+func (o FirewallRuleGroupAutoAllowlistConfigOutput) ToFirewallRuleGroupAutoAllowlistConfigPtrOutput() FirewallRuleGroupAutoAllowlistConfigPtrOutput {
+	return o.ToFirewallRuleGroupAutoAllowlistConfigPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallRuleGroupAutoAllowlistConfigOutput) ToFirewallRuleGroupAutoAllowlistConfigPtrOutputWithContext(ctx context.Context) FirewallRuleGroupAutoAllowlistConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FirewallRuleGroupAutoAllowlistConfig) *FirewallRuleGroupAutoAllowlistConfig {
+		return &v
+	}).(FirewallRuleGroupAutoAllowlistConfigPtrOutput)
+}
+
+// The ID of the managed domain list that DNS Firewall creates for the rule; the rule allows the domains on this list. Read-only.
+func (o FirewallRuleGroupAutoAllowlistConfigOutput) AutoAllowlistFirewallDomainListId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FirewallRuleGroupAutoAllowlistConfig) *string { return v.AutoAllowlistFirewallDomainListId }).(pulumi.StringPtrOutput)
+}
+
+// Optional ID of a domain list in this account whose domains DNS Firewall copies onto the rule's domain list after it creates the rule. It must be a standard, regional list that you own. When the stack creates the rule, it waits while the source is importing or updating, and fails if the source is in a terminal state other than COMPLETE. If the stack operation that creates the rule group also creates the source list with Domains, add a DependsOn on the list: with a Ref alone, CloudFormation can start the rule group before the list's domains are added, and the stack can then fail or the rule can copy none of them. DNS Firewall uses it only for that copy: changing or removing it later does not modify the rule, which keeps reporting the ID it was created with. Drift detection reports a changed or added ID until the template matches the rule again; it does not report a removed ID. When the stack creates the rule, it also waits for the copy: the operation stays in progress until GetFirewallDomainList on AutoAllowlistFirewallDomainListId reports COMPLETE, and fails, rolling the change back, if the copy ends in COMPLETE_IMPORT_FAILED; this needs the route53resolver:GetFirewallDomainList permission. While the copy runs, the rule allows only the domains copied so far, so when you replace a rule that allows the source list, keep that rule in the same update and remove it in a later stack update. If the rule group already has an AutoAllowlist rule, for example one created with the console, the stack takes that rule over instead: it changes at most its Priority, reads no source, copies nothing and does not wait, and the rule keeps its own domain list; a template whose ImportFromFirewallDomainListId differs from the one that rule was created with is rejected. Before you remove a rule that allows the source list, add those domains to the AutoAllowlistFirewallDomainListId list with UpdateFirewallDomains.
+func (o FirewallRuleGroupAutoAllowlistConfigOutput) ImportFromFirewallDomainListId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v FirewallRuleGroupAutoAllowlistConfig) *string { return v.ImportFromFirewallDomainListId }).(pulumi.StringPtrOutput)
+}
+
+// The look-back window, in hours (1 to 168), of DNS traffic that DNS Firewall uses for the initial set of observed domains, from the VPCs associated with the rule group when the rule is created. It does not add domains to the rule's domain list. A rule created together with its rule group has no associated VPCs yet; the stack does not wait for the analysis, so associations created in the same stack are usually included. When the stack creates the rule with ImportFromFirewallDomainListId, it first waits for the copy, so those associations can miss the initial suggestions when the copy takes more than about two minutes, for example for a large list. To be certain, add the rule in a stack update after the rule group is associated. Cannot be changed after creation: because this is not a create-only property, CloudFormation accepts a changed value in a change set and the stack update then fails while it runs.
+func (o FirewallRuleGroupAutoAllowlistConfigOutput) InitialDataTimeframeHours() pulumi.IntOutput {
+	return o.ApplyT(func(v FirewallRuleGroupAutoAllowlistConfig) int { return v.InitialDataTimeframeHours }).(pulumi.IntOutput)
+}
+
+type FirewallRuleGroupAutoAllowlistConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (FirewallRuleGroupAutoAllowlistConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FirewallRuleGroupAutoAllowlistConfig)(nil)).Elem()
+}
+
+func (o FirewallRuleGroupAutoAllowlistConfigPtrOutput) ToFirewallRuleGroupAutoAllowlistConfigPtrOutput() FirewallRuleGroupAutoAllowlistConfigPtrOutput {
+	return o
+}
+
+func (o FirewallRuleGroupAutoAllowlistConfigPtrOutput) ToFirewallRuleGroupAutoAllowlistConfigPtrOutputWithContext(ctx context.Context) FirewallRuleGroupAutoAllowlistConfigPtrOutput {
+	return o
+}
+
+func (o FirewallRuleGroupAutoAllowlistConfigPtrOutput) Elem() FirewallRuleGroupAutoAllowlistConfigOutput {
+	return o.ApplyT(func(v *FirewallRuleGroupAutoAllowlistConfig) FirewallRuleGroupAutoAllowlistConfig {
+		if v != nil {
+			return *v
+		}
+		var ret FirewallRuleGroupAutoAllowlistConfig
+		return ret
+	}).(FirewallRuleGroupAutoAllowlistConfigOutput)
+}
+
+// The ID of the managed domain list that DNS Firewall creates for the rule; the rule allows the domains on this list. Read-only.
+func (o FirewallRuleGroupAutoAllowlistConfigPtrOutput) AutoAllowlistFirewallDomainListId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FirewallRuleGroupAutoAllowlistConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AutoAllowlistFirewallDomainListId
+	}).(pulumi.StringPtrOutput)
+}
+
+// Optional ID of a domain list in this account whose domains DNS Firewall copies onto the rule's domain list after it creates the rule. It must be a standard, regional list that you own. When the stack creates the rule, it waits while the source is importing or updating, and fails if the source is in a terminal state other than COMPLETE. If the stack operation that creates the rule group also creates the source list with Domains, add a DependsOn on the list: with a Ref alone, CloudFormation can start the rule group before the list's domains are added, and the stack can then fail or the rule can copy none of them. DNS Firewall uses it only for that copy: changing or removing it later does not modify the rule, which keeps reporting the ID it was created with. Drift detection reports a changed or added ID until the template matches the rule again; it does not report a removed ID. When the stack creates the rule, it also waits for the copy: the operation stays in progress until GetFirewallDomainList on AutoAllowlistFirewallDomainListId reports COMPLETE, and fails, rolling the change back, if the copy ends in COMPLETE_IMPORT_FAILED; this needs the route53resolver:GetFirewallDomainList permission. While the copy runs, the rule allows only the domains copied so far, so when you replace a rule that allows the source list, keep that rule in the same update and remove it in a later stack update. If the rule group already has an AutoAllowlist rule, for example one created with the console, the stack takes that rule over instead: it changes at most its Priority, reads no source, copies nothing and does not wait, and the rule keeps its own domain list; a template whose ImportFromFirewallDomainListId differs from the one that rule was created with is rejected. Before you remove a rule that allows the source list, add those domains to the AutoAllowlistFirewallDomainListId list with UpdateFirewallDomains.
+func (o FirewallRuleGroupAutoAllowlistConfigPtrOutput) ImportFromFirewallDomainListId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *FirewallRuleGroupAutoAllowlistConfig) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ImportFromFirewallDomainListId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The look-back window, in hours (1 to 168), of DNS traffic that DNS Firewall uses for the initial set of observed domains, from the VPCs associated with the rule group when the rule is created. It does not add domains to the rule's domain list. A rule created together with its rule group has no associated VPCs yet; the stack does not wait for the analysis, so associations created in the same stack are usually included. When the stack creates the rule with ImportFromFirewallDomainListId, it first waits for the copy, so those associations can miss the initial suggestions when the copy takes more than about two minutes, for example for a large list. To be certain, add the rule in a stack update after the rule group is associated. Cannot be changed after creation: because this is not a create-only property, CloudFormation accepts a changed value in a change set and the stack update then fails while it runs.
+func (o FirewallRuleGroupAutoAllowlistConfigPtrOutput) InitialDataTimeframeHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *FirewallRuleGroupAutoAllowlistConfig) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.InitialDataTimeframeHours
+	}).(pulumi.IntPtrOutput)
+}
+
 // Configuration for an advanced content category rule type.
 type FirewallRuleGroupFirewallAdvancedContentCategoryConfig struct {
 	// The content category value.
@@ -538,6 +716,7 @@ func (o FirewallRuleGroupFirewallRuleArrayOutput) Index(i pulumi.IntInput) Firew
 
 // Firewall rule type union. Exactly one member must be set. Mutually exclusive with FirewallDomainListId and DnsThreatProtection/ConfidenceThreshold.
 type FirewallRuleGroupFirewallRuleType struct {
+	AutoAllowlist                   *FirewallRuleGroupAutoAllowlistConfig                   `pulumi:"autoAllowlist"`
 	FirewallAdvancedContentCategory *FirewallRuleGroupFirewallAdvancedContentCategoryConfig `pulumi:"firewallAdvancedContentCategory"`
 	FirewallAdvancedThreatCategory  *FirewallRuleGroupFirewallAdvancedThreatCategoryConfig  `pulumi:"firewallAdvancedThreatCategory"`
 	PartnerThreatProtection         *FirewallRuleGroupPartnerThreatProtectionConfig         `pulumi:"partnerThreatProtection"`
@@ -556,6 +735,7 @@ type FirewallRuleGroupFirewallRuleTypeInput interface {
 
 // Firewall rule type union. Exactly one member must be set. Mutually exclusive with FirewallDomainListId and DnsThreatProtection/ConfidenceThreshold.
 type FirewallRuleGroupFirewallRuleTypeArgs struct {
+	AutoAllowlist                   FirewallRuleGroupAutoAllowlistConfigPtrInput                   `pulumi:"autoAllowlist"`
 	FirewallAdvancedContentCategory FirewallRuleGroupFirewallAdvancedContentCategoryConfigPtrInput `pulumi:"firewallAdvancedContentCategory"`
 	FirewallAdvancedThreatCategory  FirewallRuleGroupFirewallAdvancedThreatCategoryConfigPtrInput  `pulumi:"firewallAdvancedThreatCategory"`
 	PartnerThreatProtection         FirewallRuleGroupPartnerThreatProtectionConfigPtrInput         `pulumi:"partnerThreatProtection"`
@@ -639,6 +819,12 @@ func (o FirewallRuleGroupFirewallRuleTypeOutput) ToFirewallRuleGroupFirewallRule
 	}).(FirewallRuleGroupFirewallRuleTypePtrOutput)
 }
 
+func (o FirewallRuleGroupFirewallRuleTypeOutput) AutoAllowlist() FirewallRuleGroupAutoAllowlistConfigPtrOutput {
+	return o.ApplyT(func(v FirewallRuleGroupFirewallRuleType) *FirewallRuleGroupAutoAllowlistConfig {
+		return v.AutoAllowlist
+	}).(FirewallRuleGroupAutoAllowlistConfigPtrOutput)
+}
+
 func (o FirewallRuleGroupFirewallRuleTypeOutput) FirewallAdvancedContentCategory() FirewallRuleGroupFirewallAdvancedContentCategoryConfigPtrOutput {
 	return o.ApplyT(func(v FirewallRuleGroupFirewallRuleType) *FirewallRuleGroupFirewallAdvancedContentCategoryConfig {
 		return v.FirewallAdvancedContentCategory
@@ -679,6 +865,15 @@ func (o FirewallRuleGroupFirewallRuleTypePtrOutput) Elem() FirewallRuleGroupFire
 		var ret FirewallRuleGroupFirewallRuleType
 		return ret
 	}).(FirewallRuleGroupFirewallRuleTypeOutput)
+}
+
+func (o FirewallRuleGroupFirewallRuleTypePtrOutput) AutoAllowlist() FirewallRuleGroupAutoAllowlistConfigPtrOutput {
+	return o.ApplyT(func(v *FirewallRuleGroupFirewallRuleType) *FirewallRuleGroupAutoAllowlistConfig {
+		if v == nil {
+			return nil
+		}
+		return v.AutoAllowlist
+	}).(FirewallRuleGroupAutoAllowlistConfigPtrOutput)
 }
 
 func (o FirewallRuleGroupFirewallRuleTypePtrOutput) FirewallAdvancedContentCategory() FirewallRuleGroupFirewallAdvancedContentCategoryConfigPtrOutput {
@@ -1135,6 +1330,8 @@ func (o ResolverRuleTargetAddressArrayOutput) Index(i pulumi.IntInput) ResolverR
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleGroupAutoAllowlistConfigInput)(nil)).Elem(), FirewallRuleGroupAutoAllowlistConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleGroupAutoAllowlistConfigPtrInput)(nil)).Elem(), FirewallRuleGroupAutoAllowlistConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleGroupFirewallAdvancedContentCategoryConfigInput)(nil)).Elem(), FirewallRuleGroupFirewallAdvancedContentCategoryConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleGroupFirewallAdvancedContentCategoryConfigPtrInput)(nil)).Elem(), FirewallRuleGroupFirewallAdvancedContentCategoryConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallRuleGroupFirewallAdvancedThreatCategoryConfigInput)(nil)).Elem(), FirewallRuleGroupFirewallAdvancedThreatCategoryConfigArgs{})
@@ -1149,6 +1346,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ResolverEndpointIpAddressRequestArrayInput)(nil)).Elem(), ResolverEndpointIpAddressRequestArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ResolverRuleTargetAddressInput)(nil)).Elem(), ResolverRuleTargetAddressArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ResolverRuleTargetAddressArrayInput)(nil)).Elem(), ResolverRuleTargetAddressArray{})
+	pulumi.RegisterOutputType(FirewallRuleGroupAutoAllowlistConfigOutput{})
+	pulumi.RegisterOutputType(FirewallRuleGroupAutoAllowlistConfigPtrOutput{})
 	pulumi.RegisterOutputType(FirewallRuleGroupFirewallAdvancedContentCategoryConfigOutput{})
 	pulumi.RegisterOutputType(FirewallRuleGroupFirewallAdvancedContentCategoryConfigPtrOutput{})
 	pulumi.RegisterOutputType(FirewallRuleGroupFirewallAdvancedThreatCategoryConfigOutput{})

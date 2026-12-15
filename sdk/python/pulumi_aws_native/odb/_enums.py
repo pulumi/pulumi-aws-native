@@ -7,6 +7,42 @@ import pulumi
 from enum import Enum
 
 __all__ = [
+    'AutonomousDatabaseAdminPasswordSource',
+    'AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType',
+    'AutonomousDatabaseAutonomousMaintenanceScheduleType',
+    'AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType',
+    'AutonomousDatabaseBackupStatus',
+    'AutonomousDatabaseBackupType',
+    'AutonomousDatabaseCloneToRefreshableConfigurationCloneType',
+    'AutonomousDatabaseCloneToRefreshableConfigurationOpenMode',
+    'AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode',
+    'AutonomousDatabaseComputeModel',
+    'AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType',
+    'AutonomousDatabaseDataSafeStatus',
+    'AutonomousDatabaseDatabaseCloneConfigurationCloneType',
+    'AutonomousDatabaseDatabaseEdition',
+    'AutonomousDatabaseDatabaseManagementStatus',
+    'AutonomousDatabaseDatabaseStandbySummaryStatus',
+    'AutonomousDatabaseDatabaseType',
+    'AutonomousDatabaseDbWorkload',
+    'AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType',
+    'AutonomousDatabaseEncryptionKeyProvider',
+    'AutonomousDatabaseLicenseModel',
+    'AutonomousDatabaseLocalDisasterRecoveryType',
+    'AutonomousDatabaseLongTermBackupScheduleRepeatCadence',
+    'AutonomousDatabaseNetServicesArchitecture',
+    'AutonomousDatabaseOpenMode',
+    'AutonomousDatabaseOperationsInsightsStatus',
+    'AutonomousDatabasePermissionLevel',
+    'AutonomousDatabasePointInTimeRestoreConfigurationCloneType',
+    'AutonomousDatabaseRefreshableMode',
+    'AutonomousDatabaseRefreshableStatus',
+    'AutonomousDatabaseRestoreFromBackupConfigurationCloneType',
+    'AutonomousDatabaseRole',
+    'AutonomousDatabaseScheduledOperationDetailsDayOfWeek',
+    'AutonomousDatabaseSource',
+    'AutonomousDatabaseStandbyAllowlistedIpsSource',
+    'AutonomousDatabaseStatus',
     'CloudAutonomousVmClusterComputeModel',
     'CloudAutonomousVmClusterLicenseModel',
     'CloudAutonomousVmClusterMaintenanceWindowDaysOfWeekItem',
@@ -22,6 +58,411 @@ __all__ = [
     'OdbNetworkStsAccess',
     'OdbNetworkZeroEtlAccess',
 ]
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseAdminPasswordSource")
+class AutonomousDatabaseAdminPasswordSource(_builtins.str, Enum):
+    """
+    The source of the ADMIN password. Only passwords stored in AWS Secrets Manager are supported through CloudFormation.
+    """
+    CUSTOMER_MANAGED_AWS_SECRET = "CUSTOMER_MANAGED_AWS_SECRET"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType")
+class AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType(_builtins.str, Enum):
+    """
+    The type of external ID used for the role assumption.
+    """
+    DATABASE_OCID = "database_ocid"
+    COMPARTMENT_OCID = "compartment_ocid"
+    TENANT_OCID = "tenant_ocid"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseAutonomousMaintenanceScheduleType")
+class AutonomousDatabaseAutonomousMaintenanceScheduleType(_builtins.str, Enum):
+    """
+    The maintenance schedule type.
+    """
+    EARLY = "EARLY"
+    REGULAR = "REGULAR"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType")
+class AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType(_builtins.str, Enum):
+    """
+    The type of external ID used for the role assumption.
+    """
+    DATABASE_OCID = "database_ocid"
+    COMPARTMENT_OCID = "compartment_ocid"
+    TENANT_OCID = "tenant_ocid"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseBackupStatus")
+class AutonomousDatabaseBackupStatus(_builtins.str, Enum):
+    """
+    The current status of the Autonomous Database backup.
+    """
+    ACTIVE = "ACTIVE"
+    CREATING = "CREATING"
+    UPDATING = "UPDATING"
+    DELETING = "DELETING"
+    FAILED = "FAILED"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseBackupType")
+class AutonomousDatabaseBackupType(_builtins.str, Enum):
+    """
+    The type of the Autonomous Database backup.
+    """
+    INCREMENTAL = "INCREMENTAL"
+    FULL = "FULL"
+    LONGTERM = "LONGTERM"
+    VIRTUAL_FULL = "VIRTUAL_FULL"
+    CUMULATIVE_INCREMENTAL = "CUMULATIVE_INCREMENTAL"
+    ROLL_FORWARD_IMAGE_COPY = "ROLL_FORWARD_IMAGE_COPY"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseCloneToRefreshableConfigurationCloneType")
+class AutonomousDatabaseCloneToRefreshableConfigurationCloneType(_builtins.str, Enum):
+    """
+    The type of clone to create.
+    """
+    FULL = "FULL"
+    METADATA = "METADATA"
+    PARTIAL = "PARTIAL"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseCloneToRefreshableConfigurationOpenMode")
+class AutonomousDatabaseCloneToRefreshableConfigurationOpenMode(_builtins.str, Enum):
+    """
+    The open mode of the clone.
+    """
+    READ_ONLY = "READ_ONLY"
+    READ_WRITE = "READ_WRITE"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode")
+class AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode(_builtins.str, Enum):
+    """
+    The refresh mode of the clone.
+    """
+    AUTOMATIC = "AUTOMATIC"
+    MANUAL = "MANUAL"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseComputeModel")
+class AutonomousDatabaseComputeModel(_builtins.str, Enum):
+    """
+    The compute model of the Autonomous Database.
+    """
+    ECPU = "ECPU"
+    OCPU = "OCPU"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType")
+class AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType(_builtins.str, Enum):
+    """
+    The type of disaster recovery.
+    """
+    ADG = "ADG"
+    BACKUP_BASED = "BACKUP_BASED"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseDataSafeStatus")
+class AutonomousDatabaseDataSafeStatus(_builtins.str, Enum):
+    """
+    The status of the Data Safe registration.
+    """
+    REGISTERING = "REGISTERING"
+    REGISTERED = "REGISTERED"
+    DEREGISTERING = "DEREGISTERING"
+    NOT_REGISTERED = "NOT_REGISTERED"
+    FAILED = "FAILED"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseDatabaseCloneConfigurationCloneType")
+class AutonomousDatabaseDatabaseCloneConfigurationCloneType(_builtins.str, Enum):
+    """
+    The type of clone to create.
+    """
+    FULL = "FULL"
+    METADATA = "METADATA"
+    PARTIAL = "PARTIAL"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseDatabaseEdition")
+class AutonomousDatabaseDatabaseEdition(_builtins.str, Enum):
+    """
+    The Oracle Database edition that applies to the Autonomous Database.
+    """
+    STANDARD_EDITION = "STANDARD_EDITION"
+    ENTERPRISE_EDITION = "ENTERPRISE_EDITION"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseDatabaseManagementStatus")
+class AutonomousDatabaseDatabaseManagementStatus(_builtins.str, Enum):
+    """
+    The status of Database Management.
+    """
+    ENABLING = "ENABLING"
+    ENABLED = "ENABLED"
+    DISABLING = "DISABLING"
+    NOT_ENABLED = "NOT_ENABLED"
+    FAILED_ENABLING = "FAILED_ENABLING"
+    FAILED_DISABLING = "FAILED_DISABLING"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseDatabaseStandbySummaryStatus")
+class AutonomousDatabaseDatabaseStandbySummaryStatus(_builtins.str, Enum):
+    """
+    The current status of the standby database.
+    """
+    AVAILABLE = "AVAILABLE"
+    FAILED = "FAILED"
+    PROVISIONING = "PROVISIONING"
+    TERMINATED = "TERMINATED"
+    TERMINATING = "TERMINATING"
+    UPDATING = "UPDATING"
+    MAINTENANCE_IN_PROGRESS = "MAINTENANCE_IN_PROGRESS"
+    STOPPING = "STOPPING"
+    STOPPED = "STOPPED"
+    STARTING = "STARTING"
+    UNAVAILABLE = "UNAVAILABLE"
+    RESTORE_IN_PROGRESS = "RESTORE_IN_PROGRESS"
+    RESTORE_FAILED = "RESTORE_FAILED"
+    BACKUP_IN_PROGRESS = "BACKUP_IN_PROGRESS"
+    SCALE_IN_PROGRESS = "SCALE_IN_PROGRESS"
+    AVAILABLE_NEEDS_ATTENTION = "AVAILABLE_NEEDS_ATTENTION"
+    RESTARTING = "RESTARTING"
+    RECREATING = "RECREATING"
+    ROLE_CHANGE_IN_PROGRESS = "ROLE_CHANGE_IN_PROGRESS"
+    UPGRADING = "UPGRADING"
+    INACCESSIBLE = "INACCESSIBLE"
+    STANDBY = "STANDBY"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseDatabaseType")
+class AutonomousDatabaseDatabaseType(_builtins.str, Enum):
+    """
+    The type of the Autonomous Database.
+    """
+    REGULAR = "REGULAR"
+    CLONE = "CLONE"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseDbWorkload")
+class AutonomousDatabaseDbWorkload(_builtins.str, Enum):
+    """
+    The Autonomous Database workload type.
+    """
+    OLTP = "OLTP"
+    AJD = "AJD"
+    APEX = "APEX"
+    LH = "LH"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType")
+class AutonomousDatabaseDisasterRecoveryConfigurationDisasterRecoveryType(_builtins.str, Enum):
+    """
+    The type of disaster recovery.
+    """
+    ADG = "ADG"
+    BACKUP_BASED = "BACKUP_BASED"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseEncryptionKeyProvider")
+class AutonomousDatabaseEncryptionKeyProvider(_builtins.str, Enum):
+    """
+    The provider of the encryption key for the Autonomous Database.
+    """
+    ORACLE_MANAGED = "ORACLE_MANAGED"
+    AWS_KMS = "AWS_KMS"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseLicenseModel")
+class AutonomousDatabaseLicenseModel(_builtins.str, Enum):
+    """
+    The Oracle license model that applies to the Autonomous Database.
+    """
+    BRING_YOUR_OWN_LICENSE = "BRING_YOUR_OWN_LICENSE"
+    LICENSE_INCLUDED = "LICENSE_INCLUDED"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseLocalDisasterRecoveryType")
+class AutonomousDatabaseLocalDisasterRecoveryType(_builtins.str, Enum):
+    """
+    The local disaster recovery type.
+    """
+    ADG = "ADG"
+    BACKUP_BASED = "BACKUP_BASED"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseLongTermBackupScheduleRepeatCadence")
+class AutonomousDatabaseLongTermBackupScheduleRepeatCadence(_builtins.str, Enum):
+    """
+    The repeat cadence of the long-term backup schedule.
+    """
+    ONE_TIME = "ONE_TIME"
+    WEEKLY = "WEEKLY"
+    MONTHLY = "MONTHLY"
+    YEARLY = "YEARLY"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseNetServicesArchitecture")
+class AutonomousDatabaseNetServicesArchitecture(_builtins.str, Enum):
+    """
+    The net services architecture.
+    """
+    DEDICATED = "DEDICATED"
+    SHARED = "SHARED"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseOpenMode")
+class AutonomousDatabaseOpenMode(_builtins.str, Enum):
+    """
+    The open mode of the Autonomous Database.
+    """
+    READ_ONLY = "READ_ONLY"
+    READ_WRITE = "READ_WRITE"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseOperationsInsightsStatus")
+class AutonomousDatabaseOperationsInsightsStatus(_builtins.str, Enum):
+    """
+    The status of Operations Insights.
+    """
+    ENABLING = "ENABLING"
+    ENABLED = "ENABLED"
+    DISABLING = "DISABLING"
+    NOT_ENABLED = "NOT_ENABLED"
+    FAILED_ENABLING = "FAILED_ENABLING"
+    FAILED_DISABLING = "FAILED_DISABLING"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabasePermissionLevel")
+class AutonomousDatabasePermissionLevel(_builtins.str, Enum):
+    """
+    The permission level of the Autonomous Database.
+    """
+    RESTRICTED = "RESTRICTED"
+    UNRESTRICTED = "UNRESTRICTED"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabasePointInTimeRestoreConfigurationCloneType")
+class AutonomousDatabasePointInTimeRestoreConfigurationCloneType(_builtins.str, Enum):
+    """
+    The type of clone to create.
+    """
+    FULL = "FULL"
+    METADATA = "METADATA"
+    PARTIAL = "PARTIAL"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseRefreshableMode")
+class AutonomousDatabaseRefreshableMode(_builtins.str, Enum):
+    """
+    The refresh mode of a refreshable clone, set through SourceConfiguration.CloneToRefreshable.
+    """
+    AUTOMATIC = "AUTOMATIC"
+    MANUAL = "MANUAL"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseRefreshableStatus")
+class AutonomousDatabaseRefreshableStatus(_builtins.str, Enum):
+    """
+    The refresh status of a refreshable clone.
+    """
+    REFRESHING = "REFRESHING"
+    NOT_REFRESHING = "NOT_REFRESHING"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseRestoreFromBackupConfigurationCloneType")
+class AutonomousDatabaseRestoreFromBackupConfigurationCloneType(_builtins.str, Enum):
+    """
+    The type of clone to create.
+    """
+    FULL = "FULL"
+    METADATA = "METADATA"
+    PARTIAL = "PARTIAL"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseRole")
+class AutonomousDatabaseRole(_builtins.str, Enum):
+    """
+    The Data Guard role of the Autonomous Database.
+    """
+    PRIMARY = "PRIMARY"
+    STANDBY = "STANDBY"
+    DISABLED_STANDBY = "DISABLED_STANDBY"
+    BACKUP_COPY = "BACKUP_COPY"
+    SNAPSHOT_STANDBY = "SNAPSHOT_STANDBY"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseScheduledOperationDetailsDayOfWeek")
+class AutonomousDatabaseScheduledOperationDetailsDayOfWeek(_builtins.str, Enum):
+    """
+    The day of the week for the scheduled operation.
+    """
+    MONDAY = "MONDAY"
+    TUESDAY = "TUESDAY"
+    WEDNESDAY = "WEDNESDAY"
+    THURSDAY = "THURSDAY"
+    FRIDAY = "FRIDAY"
+    SATURDAY = "SATURDAY"
+    SUNDAY = "SUNDAY"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseSource")
+class AutonomousDatabaseSource(_builtins.str, Enum):
+    """
+    The source from which to create the Autonomous Database. NONE creates an empty database.
+    """
+    NONE = "NONE"
+    DATABASE = "DATABASE"
+    BACKUP_FROM_ID = "BACKUP_FROM_ID"
+    BACKUP_FROM_TIMESTAMP = "BACKUP_FROM_TIMESTAMP"
+    CROSS_REGION_DATAGUARD = "CROSS_REGION_DATAGUARD"
+    CROSS_REGION_DISASTER_RECOVERY = "CROSS_REGION_DISASTER_RECOVERY"
+    CLONE_TO_REFRESHABLE = "CLONE_TO_REFRESHABLE"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseStandbyAllowlistedIpsSource")
+class AutonomousDatabaseStandbyAllowlistedIpsSource(_builtins.str, Enum):
+    """
+    The source of the standby access control list.
+    """
+    PRIMARY = "PRIMARY"
+    SEPARATE = "SEPARATE"
+    NOT_APPLICABLE = "NOT_APPLICABLE"
+
+
+@pulumi.type_token("aws-native:odb:AutonomousDatabaseStatus")
+class AutonomousDatabaseStatus(_builtins.str, Enum):
+    """
+    The current status of the Autonomous Database.
+    """
+    AVAILABLE = "AVAILABLE"
+    FAILED = "FAILED"
+    PROVISIONING = "PROVISIONING"
+    TERMINATED = "TERMINATED"
+    TERMINATING = "TERMINATING"
+    UPDATING = "UPDATING"
+    MAINTENANCE_IN_PROGRESS = "MAINTENANCE_IN_PROGRESS"
+    STOPPING = "STOPPING"
+    STOPPED = "STOPPED"
+    STARTING = "STARTING"
+    UNAVAILABLE = "UNAVAILABLE"
+    RESTORE_IN_PROGRESS = "RESTORE_IN_PROGRESS"
+    RESTORE_FAILED = "RESTORE_FAILED"
+    BACKUP_IN_PROGRESS = "BACKUP_IN_PROGRESS"
+    SCALE_IN_PROGRESS = "SCALE_IN_PROGRESS"
+    AVAILABLE_NEEDS_ATTENTION = "AVAILABLE_NEEDS_ATTENTION"
+    RESTARTING = "RESTARTING"
+    RECREATING = "RECREATING"
+    ROLE_CHANGE_IN_PROGRESS = "ROLE_CHANGE_IN_PROGRESS"
+    UPGRADING = "UPGRADING"
+    INACCESSIBLE = "INACCESSIBLE"
+    STANDBY = "STANDBY"
 
 
 @pulumi.type_token("aws-native:odb:CloudAutonomousVmClusterComputeModel")

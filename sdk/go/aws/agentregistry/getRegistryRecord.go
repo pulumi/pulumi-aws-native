@@ -29,6 +29,8 @@ type LookupRegistryRecordArgs struct {
 }
 
 type LookupRegistryRecordResult struct {
+	// The skill package that the registry stores for a skill record that synchronizes a skill package. The package's download URL isn't returned.
+	Artifact *RegistryRecordArtifact `pulumi:"artifact"`
 	// The timestamp when the registry record was created.
 	CreatedAt *string `pulumi:"createdAt"`
 	// The identifier of the AWS account that created the registry record.
@@ -44,6 +46,12 @@ type LookupRegistryRecordResult struct {
 	DisplayName *string `pulumi:"displayName"`
 	// The name of the registry record.
 	Name *string `pulumi:"name"`
+	// The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+	QuarantineStatus *RegistryRecordQuarantineStatus `pulumi:"quarantineStatus"`
+	// The timestamp when the workload was quarantined.
+	QuarantinedAt *string `pulumi:"quarantinedAt"`
+	// The AWS account ID that quarantined the workload.
+	QuarantinedBy *string `pulumi:"quarantinedBy"`
 	// The Amazon Resource Name (ARN) of the registry record.
 	RecordArn *string `pulumi:"recordArn"`
 	// The unique identifier of the registry record.
@@ -53,6 +61,8 @@ type LookupRegistryRecordResult struct {
 	// The Amazon Resource Name (ARN) of the registry containing the record.
 	RegistryArn *string               `pulumi:"registryArn"`
 	Status      *RegistryRecordStatus `pulumi:"status"`
+	// The source that the registry last synchronized the record's skill content from, and the version that it read. Absent until the first successful synchronization.
+	SynchronizedSource *RegistryRecordSynchronizedSource `pulumi:"synchronizedSource"`
 	// Tags to assign to the registry record.
 	Tags []aws.Tag `pulumi:"tags"`
 	// The timestamp when the registry record was last updated.
@@ -85,6 +95,11 @@ func (o LookupRegistryRecordResultOutput) ToLookupRegistryRecordResultOutput() L
 
 func (o LookupRegistryRecordResultOutput) ToLookupRegistryRecordResultOutputWithContext(ctx context.Context) LookupRegistryRecordResultOutput {
 	return o
+}
+
+// The skill package that the registry stores for a skill record that synchronizes a skill package. The package's download URL isn't returned.
+func (o LookupRegistryRecordResultOutput) Artifact() RegistryRecordArtifactPtrOutput {
+	return o.ApplyT(func(v LookupRegistryRecordResult) *RegistryRecordArtifact { return v.Artifact }).(RegistryRecordArtifactPtrOutput)
 }
 
 // The timestamp when the registry record was created.
@@ -123,6 +138,21 @@ func (o LookupRegistryRecordResultOutput) Name() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupRegistryRecordResult) *string { return v.Name }).(pulumi.StringPtrOutput)
 }
 
+// The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+func (o LookupRegistryRecordResultOutput) QuarantineStatus() RegistryRecordQuarantineStatusPtrOutput {
+	return o.ApplyT(func(v LookupRegistryRecordResult) *RegistryRecordQuarantineStatus { return v.QuarantineStatus }).(RegistryRecordQuarantineStatusPtrOutput)
+}
+
+// The timestamp when the workload was quarantined.
+func (o LookupRegistryRecordResultOutput) QuarantinedAt() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupRegistryRecordResult) *string { return v.QuarantinedAt }).(pulumi.StringPtrOutput)
+}
+
+// The AWS account ID that quarantined the workload.
+func (o LookupRegistryRecordResultOutput) QuarantinedBy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupRegistryRecordResult) *string { return v.QuarantinedBy }).(pulumi.StringPtrOutput)
+}
+
 // The Amazon Resource Name (ARN) of the registry record.
 func (o LookupRegistryRecordResultOutput) RecordArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupRegistryRecordResult) *string { return v.RecordArn }).(pulumi.StringPtrOutput)
@@ -145,6 +175,11 @@ func (o LookupRegistryRecordResultOutput) RegistryArn() pulumi.StringPtrOutput {
 
 func (o LookupRegistryRecordResultOutput) Status() RegistryRecordStatusPtrOutput {
 	return o.ApplyT(func(v LookupRegistryRecordResult) *RegistryRecordStatus { return v.Status }).(RegistryRecordStatusPtrOutput)
+}
+
+// The source that the registry last synchronized the record's skill content from, and the version that it read. Absent until the first successful synchronization.
+func (o LookupRegistryRecordResultOutput) SynchronizedSource() RegistryRecordSynchronizedSourcePtrOutput {
+	return o.ApplyT(func(v LookupRegistryRecordResult) *RegistryRecordSynchronizedSource { return v.SynchronizedSource }).(RegistryRecordSynchronizedSourcePtrOutput)
 }
 
 // Tags to assign to the registry record.

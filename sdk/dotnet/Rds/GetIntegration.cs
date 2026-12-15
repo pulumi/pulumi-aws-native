@@ -71,6 +71,7 @@ namespace Pulumi.AwsNative.Rds
         /// Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse.
         /// </summary>
         public readonly string? DataFilter;
+        public readonly string? DataRules;
         /// <summary>
         /// A description of the integration.
         /// </summary>
@@ -83,8 +84,9 @@ namespace Pulumi.AwsNative.Rds
         /// The name of the integration.
         /// </summary>
         public readonly string? IntegrationName;
+        public readonly Outputs.IntegrationStatistics? Statistics;
         /// <summary>
-        /// A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+        /// An optional array of key-value pairs to apply to this integration.
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
 
@@ -94,19 +96,25 @@ namespace Pulumi.AwsNative.Rds
 
             string? dataFilter,
 
+            string? dataRules,
+
             string? description,
 
             string? integrationArn,
 
             string? integrationName,
 
+            Outputs.IntegrationStatistics? statistics,
+
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags)
         {
             CreateTime = createTime;
             DataFilter = dataFilter;
+            DataRules = dataRules;
             Description = description;
             IntegrationArn = integrationArn;
             IntegrationName = integrationName;
+            Statistics = statistics;
             Tags = tags;
         }
     }

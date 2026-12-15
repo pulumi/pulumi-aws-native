@@ -72,6 +72,18 @@ namespace Pulumi.AwsNative.Iam
         /// </summary>
         public readonly Pulumi.AwsNative.Iam.SamlProviderAssertionEncryptionMode? AssertionEncryptionMode;
         /// <summary>
+        /// The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+        /// </summary>
+        public readonly Outputs.SamlProviderContextProvider? ContextProvider;
+        /// <summary>
+        /// The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+        /// </summary>
+        public readonly string? IdentityCenterInstanceArn;
+        /// <summary>
+        /// The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance. This is derived and read-only.
+        /// </summary>
+        public readonly string? IdentityStoreArn;
+        /// <summary>
         /// The private key metadata for the SAML provider.
         /// </summary>
         public readonly ImmutableArray<Outputs.SamlProviderSamlPrivateKey> PrivateKeyList;
@@ -98,6 +110,12 @@ namespace Pulumi.AwsNative.Iam
 
             Pulumi.AwsNative.Iam.SamlProviderAssertionEncryptionMode? assertionEncryptionMode,
 
+            Outputs.SamlProviderContextProvider? contextProvider,
+
+            string? identityCenterInstanceArn,
+
+            string? identityStoreArn,
+
             ImmutableArray<Outputs.SamlProviderSamlPrivateKey> privateKeyList,
 
             string? samlMetadataDocument,
@@ -108,6 +126,9 @@ namespace Pulumi.AwsNative.Iam
         {
             Arn = arn;
             AssertionEncryptionMode = assertionEncryptionMode;
+            ContextProvider = contextProvider;
+            IdentityCenterInstanceArn = identityCenterInstanceArn;
+            IdentityStoreArn = identityStoreArn;
             PrivateKeyList = privateKeyList;
             SamlMetadataDocument = samlMetadataDocument;
             SamlProviderUuid = samlProviderUuid;

@@ -13,11 +13,16 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from ._enums import *
 
 __all__ = [
     'GroupPolicy',
+    'OidcProviderContextProvider',
+    'OidcProviderContextProviderKeyDefinition',
     'RolePolicy',
+    'SamlProviderContextProvider',
+    'SamlProviderContextProviderKeyDefinition',
     'SamlProviderSamlPrivateKey',
     'UserLoginProfile',
     'UserPolicy',
@@ -81,6 +86,142 @@ class GroupPolicy(dict):
 
 
 @pulumi.output_type
+class OidcProviderContextProvider(dict):
+    """
+    Configuration that maps claims from an OIDC identity provider token into trusted context.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "subjectSourceKey":
+            suggest = "subject_source_key"
+        elif key == "keyDefinitionList":
+            suggest = "key_definition_list"
+        elif key == "subjectTypeSourceKey":
+            suggest = "subject_type_source_key"
+        elif key == "subjectTypeValue":
+            suggest = "subject_type_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OidcProviderContextProvider. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OidcProviderContextProvider.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OidcProviderContextProvider.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 subject_source_key: _builtins.str,
+                 key_definition_list: Optional[Sequence['outputs.OidcProviderContextProviderKeyDefinition']] = None,
+                 subject_type_source_key: Optional[_builtins.str] = None,
+                 subject_type_value: Optional[_builtins.str] = None):
+        """
+        Configuration that maps claims from an OIDC identity provider token into trusted context.
+
+        :param _builtins.str subject_source_key: The source key from the identity provider token used to derive the subject.
+        :param Sequence['OidcProviderContextProviderKeyDefinition'] key_definition_list: The list of key definitions that map source keys from the identity provider to target context keys.
+        :param _builtins.str subject_type_source_key: The source key from the identity provider token used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+        :param _builtins.str subject_type_value: The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+        """
+        pulumi.set(__self__, "subject_source_key", subject_source_key)
+        if key_definition_list is not None:
+            pulumi.set(__self__, "key_definition_list", key_definition_list)
+        if subject_type_source_key is not None:
+            pulumi.set(__self__, "subject_type_source_key", subject_type_source_key)
+        if subject_type_value is not None:
+            pulumi.set(__self__, "subject_type_value", subject_type_value)
+
+    @_builtins.property
+    @pulumi.getter(name="subjectSourceKey")
+    def subject_source_key(self) -> _builtins.str:
+        """
+        The source key from the identity provider token used to derive the subject.
+        """
+        return pulumi.get(self, "subject_source_key")
+
+    @_builtins.property
+    @pulumi.getter(name="keyDefinitionList")
+    def key_definition_list(self) -> Optional[Sequence['outputs.OidcProviderContextProviderKeyDefinition']]:
+        """
+        The list of key definitions that map source keys from the identity provider to target context keys.
+        """
+        return pulumi.get(self, "key_definition_list")
+
+    @_builtins.property
+    @pulumi.getter(name="subjectTypeSourceKey")
+    def subject_type_source_key(self) -> Optional[_builtins.str]:
+        """
+        The source key from the identity provider token used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+        """
+        return pulumi.get(self, "subject_type_source_key")
+
+    @_builtins.property
+    @pulumi.getter(name="subjectTypeValue")
+    def subject_type_value(self) -> Optional[_builtins.str]:
+        """
+        The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+        """
+        return pulumi.get(self, "subject_type_value")
+
+
+@pulumi.output_type
+class OidcProviderContextProviderKeyDefinition(dict):
+    """
+    A mapping from a source key in the identity provider token to a target context key.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sourceKey":
+            suggest = "source_key"
+        elif key == "targetKey":
+            suggest = "target_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OidcProviderContextProviderKeyDefinition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OidcProviderContextProviderKeyDefinition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OidcProviderContextProviderKeyDefinition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 source_key: _builtins.str,
+                 target_key: Optional[_builtins.str] = None):
+        """
+        A mapping from a source key in the identity provider token to a target context key.
+
+        :param _builtins.str source_key: The key in the identity provider token.
+        :param _builtins.str target_key: The target context key the source key maps to.
+        """
+        pulumi.set(__self__, "source_key", source_key)
+        if target_key is not None:
+            pulumi.set(__self__, "target_key", target_key)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceKey")
+    def source_key(self) -> _builtins.str:
+        """
+        The key in the identity provider token.
+        """
+        return pulumi.get(self, "source_key")
+
+    @_builtins.property
+    @pulumi.getter(name="targetKey")
+    def target_key(self) -> Optional[_builtins.str]:
+        """
+        The target context key the source key maps to.
+        """
+        return pulumi.get(self, "target_key")
+
+
+@pulumi.output_type
 class RolePolicy(dict):
     """
     Contains information about an attached policy.
@@ -135,6 +276,142 @@ class RolePolicy(dict):
         The friendly name (not ARN) identifying the policy.
         """
         return pulumi.get(self, "policy_name")
+
+
+@pulumi.output_type
+class SamlProviderContextProvider(dict):
+    """
+    The context provider configuration for the SAML provider (Trusted Context Injection).
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "subjectSourceKey":
+            suggest = "subject_source_key"
+        elif key == "keyDefinitionList":
+            suggest = "key_definition_list"
+        elif key == "subjectTypeSourceKey":
+            suggest = "subject_type_source_key"
+        elif key == "subjectTypeValue":
+            suggest = "subject_type_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SamlProviderContextProvider. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SamlProviderContextProvider.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SamlProviderContextProvider.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 subject_source_key: _builtins.str,
+                 key_definition_list: Optional[Sequence['outputs.SamlProviderContextProviderKeyDefinition']] = None,
+                 subject_type_source_key: Optional[_builtins.str] = None,
+                 subject_type_value: Optional[_builtins.str] = None):
+        """
+        The context provider configuration for the SAML provider (Trusted Context Injection).
+
+        :param _builtins.str subject_source_key: The source key from the identity provider assertion used to derive the subject.
+        :param Sequence['SamlProviderContextProviderKeyDefinition'] key_definition_list: A list of source-to-target key mappings, up to 10. Order is not significant.
+        :param _builtins.str subject_type_source_key: The source key from the identity provider assertion used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+        :param _builtins.str subject_type_value: The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+        """
+        pulumi.set(__self__, "subject_source_key", subject_source_key)
+        if key_definition_list is not None:
+            pulumi.set(__self__, "key_definition_list", key_definition_list)
+        if subject_type_source_key is not None:
+            pulumi.set(__self__, "subject_type_source_key", subject_type_source_key)
+        if subject_type_value is not None:
+            pulumi.set(__self__, "subject_type_value", subject_type_value)
+
+    @_builtins.property
+    @pulumi.getter(name="subjectSourceKey")
+    def subject_source_key(self) -> _builtins.str:
+        """
+        The source key from the identity provider assertion used to derive the subject.
+        """
+        return pulumi.get(self, "subject_source_key")
+
+    @_builtins.property
+    @pulumi.getter(name="keyDefinitionList")
+    def key_definition_list(self) -> Optional[Sequence['outputs.SamlProviderContextProviderKeyDefinition']]:
+        """
+        A list of source-to-target key mappings, up to 10. Order is not significant.
+        """
+        return pulumi.get(self, "key_definition_list")
+
+    @_builtins.property
+    @pulumi.getter(name="subjectTypeSourceKey")
+    def subject_type_source_key(self) -> Optional[_builtins.str]:
+        """
+        The source key from the identity provider assertion used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+        """
+        return pulumi.get(self, "subject_type_source_key")
+
+    @_builtins.property
+    @pulumi.getter(name="subjectTypeValue")
+    def subject_type_value(self) -> Optional[_builtins.str]:
+        """
+        The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+        """
+        return pulumi.get(self, "subject_type_value")
+
+
+@pulumi.output_type
+class SamlProviderContextProviderKeyDefinition(dict):
+    """
+    A source-to-target key mapping for the context provider.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "sourceKey":
+            suggest = "source_key"
+        elif key == "targetKey":
+            suggest = "target_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SamlProviderContextProviderKeyDefinition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SamlProviderContextProviderKeyDefinition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SamlProviderContextProviderKeyDefinition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 source_key: _builtins.str,
+                 target_key: Optional[_builtins.str] = None):
+        """
+        A source-to-target key mapping for the context provider.
+
+        :param _builtins.str source_key: The source key in the identity provider assertion.
+        :param _builtins.str target_key: The target key to map the source key to.
+        """
+        pulumi.set(__self__, "source_key", source_key)
+        if target_key is not None:
+            pulumi.set(__self__, "target_key", target_key)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceKey")
+    def source_key(self) -> _builtins.str:
+        """
+        The source key in the identity provider assertion.
+        """
+        return pulumi.get(self, "source_key")
+
+    @_builtins.property
+    @pulumi.getter(name="targetKey")
+    def target_key(self) -> Optional[_builtins.str]:
+        """
+        The target key to map the source key to.
+        """
+        return pulumi.get(self, "target_key")
 
 
 @pulumi.output_type

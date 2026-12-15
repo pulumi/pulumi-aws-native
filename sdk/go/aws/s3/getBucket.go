@@ -46,7 +46,8 @@ type LookupBucketResult struct {
 	// Specifies default encryption for a bucket using server-side encryption with Amazon S3-managed keys (SSE-S3), AWS KMS-managed keys (SSE-KMS), or dual-layer server-side encryption with KMS-managed keys (DSSE-KMS). For information about the Amazon S3 default encryption feature, see [Amazon S3 Default Encryption for S3 Buckets](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html) in the *Amazon S3 User Guide*.
 	BucketEncryption *BucketEncryption `pulumi:"bucketEncryption"`
 	// Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.
-	CorsConfiguration *BucketCorsConfiguration `pulumi:"corsConfiguration"`
+	CorsConfiguration   *BucketCorsConfiguration   `pulumi:"corsConfiguration"`
+	DefaultStorageClass *BucketDefaultStorageClass `pulumi:"defaultStorageClass"`
 	// Returns the IPv4 DNS name of the specified bucket.
 	//
 	// Example: `DOC-EXAMPLE-BUCKET.s3.amazonaws.com`
@@ -168,6 +169,10 @@ func (o LookupBucketResultOutput) BucketEncryption() BucketEncryptionPtrOutput {
 // Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.
 func (o LookupBucketResultOutput) CorsConfiguration() BucketCorsConfigurationPtrOutput {
 	return o.ApplyT(func(v LookupBucketResult) *BucketCorsConfiguration { return v.CorsConfiguration }).(BucketCorsConfigurationPtrOutput)
+}
+
+func (o LookupBucketResultOutput) DefaultStorageClass() BucketDefaultStorageClassPtrOutput {
+	return o.ApplyT(func(v LookupBucketResult) *BucketDefaultStorageClass { return v.DefaultStorageClass }).(BucketDefaultStorageClassPtrOutput)
 }
 
 // Returns the IPv4 DNS name of the specified bucket.

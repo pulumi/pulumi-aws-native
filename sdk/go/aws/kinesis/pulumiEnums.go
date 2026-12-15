@@ -1106,6 +1106,433 @@ func (o ChannelStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context
 	}).(pulumi.StringPtrOutput)
 }
 
+// The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+type QueueDeadLetterConfigurationTargetType string
+
+const (
+	QueueDeadLetterConfigurationTargetTypeBuiltIn = QueueDeadLetterConfigurationTargetType("BUILT_IN")
+	QueueDeadLetterConfigurationTargetTypeNone    = QueueDeadLetterConfigurationTargetType("NONE")
+)
+
+func (QueueDeadLetterConfigurationTargetType) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueDeadLetterConfigurationTargetType)(nil)).Elem()
+}
+
+func (e QueueDeadLetterConfigurationTargetType) ToQueueDeadLetterConfigurationTargetTypeOutput() QueueDeadLetterConfigurationTargetTypeOutput {
+	return pulumi.ToOutput(e).(QueueDeadLetterConfigurationTargetTypeOutput)
+}
+
+func (e QueueDeadLetterConfigurationTargetType) ToQueueDeadLetterConfigurationTargetTypeOutputWithContext(ctx context.Context) QueueDeadLetterConfigurationTargetTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(QueueDeadLetterConfigurationTargetTypeOutput)
+}
+
+func (e QueueDeadLetterConfigurationTargetType) ToQueueDeadLetterConfigurationTargetTypePtrOutput() QueueDeadLetterConfigurationTargetTypePtrOutput {
+	return e.ToQueueDeadLetterConfigurationTargetTypePtrOutputWithContext(context.Background())
+}
+
+func (e QueueDeadLetterConfigurationTargetType) ToQueueDeadLetterConfigurationTargetTypePtrOutputWithContext(ctx context.Context) QueueDeadLetterConfigurationTargetTypePtrOutput {
+	return QueueDeadLetterConfigurationTargetType(e).ToQueueDeadLetterConfigurationTargetTypeOutputWithContext(ctx).ToQueueDeadLetterConfigurationTargetTypePtrOutputWithContext(ctx)
+}
+
+func (e QueueDeadLetterConfigurationTargetType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e QueueDeadLetterConfigurationTargetType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e QueueDeadLetterConfigurationTargetType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e QueueDeadLetterConfigurationTargetType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type QueueDeadLetterConfigurationTargetTypeOutput struct{ *pulumi.OutputState }
+
+func (QueueDeadLetterConfigurationTargetTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueDeadLetterConfigurationTargetType)(nil)).Elem()
+}
+
+func (o QueueDeadLetterConfigurationTargetTypeOutput) ToQueueDeadLetterConfigurationTargetTypeOutput() QueueDeadLetterConfigurationTargetTypeOutput {
+	return o
+}
+
+func (o QueueDeadLetterConfigurationTargetTypeOutput) ToQueueDeadLetterConfigurationTargetTypeOutputWithContext(ctx context.Context) QueueDeadLetterConfigurationTargetTypeOutput {
+	return o
+}
+
+func (o QueueDeadLetterConfigurationTargetTypeOutput) ToQueueDeadLetterConfigurationTargetTypePtrOutput() QueueDeadLetterConfigurationTargetTypePtrOutput {
+	return o.ToQueueDeadLetterConfigurationTargetTypePtrOutputWithContext(context.Background())
+}
+
+func (o QueueDeadLetterConfigurationTargetTypeOutput) ToQueueDeadLetterConfigurationTargetTypePtrOutputWithContext(ctx context.Context) QueueDeadLetterConfigurationTargetTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v QueueDeadLetterConfigurationTargetType) *QueueDeadLetterConfigurationTargetType {
+		return &v
+	}).(QueueDeadLetterConfigurationTargetTypePtrOutput)
+}
+
+func (o QueueDeadLetterConfigurationTargetTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o QueueDeadLetterConfigurationTargetTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e QueueDeadLetterConfigurationTargetType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o QueueDeadLetterConfigurationTargetTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o QueueDeadLetterConfigurationTargetTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e QueueDeadLetterConfigurationTargetType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type QueueDeadLetterConfigurationTargetTypePtrOutput struct{ *pulumi.OutputState }
+
+func (QueueDeadLetterConfigurationTargetTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueDeadLetterConfigurationTargetType)(nil)).Elem()
+}
+
+func (o QueueDeadLetterConfigurationTargetTypePtrOutput) ToQueueDeadLetterConfigurationTargetTypePtrOutput() QueueDeadLetterConfigurationTargetTypePtrOutput {
+	return o
+}
+
+func (o QueueDeadLetterConfigurationTargetTypePtrOutput) ToQueueDeadLetterConfigurationTargetTypePtrOutputWithContext(ctx context.Context) QueueDeadLetterConfigurationTargetTypePtrOutput {
+	return o
+}
+
+func (o QueueDeadLetterConfigurationTargetTypePtrOutput) Elem() QueueDeadLetterConfigurationTargetTypeOutput {
+	return o.ApplyT(func(v *QueueDeadLetterConfigurationTargetType) QueueDeadLetterConfigurationTargetType {
+		if v != nil {
+			return *v
+		}
+		var ret QueueDeadLetterConfigurationTargetType
+		return ret
+	}).(QueueDeadLetterConfigurationTargetTypeOutput)
+}
+
+func (o QueueDeadLetterConfigurationTargetTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o QueueDeadLetterConfigurationTargetTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *QueueDeadLetterConfigurationTargetType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// QueueDeadLetterConfigurationTargetTypeInput is an input type that accepts values of the QueueDeadLetterConfigurationTargetType enum
+// A concrete instance of `QueueDeadLetterConfigurationTargetTypeInput` can be one of the following:
+//
+//	QueueDeadLetterConfigurationTargetTypeBuiltIn
+//	QueueDeadLetterConfigurationTargetTypeNone
+type QueueDeadLetterConfigurationTargetTypeInput interface {
+	pulumi.Input
+
+	ToQueueDeadLetterConfigurationTargetTypeOutput() QueueDeadLetterConfigurationTargetTypeOutput
+	ToQueueDeadLetterConfigurationTargetTypeOutputWithContext(context.Context) QueueDeadLetterConfigurationTargetTypeOutput
+}
+
+var queueDeadLetterConfigurationTargetTypePtrType = reflect.TypeOf((**QueueDeadLetterConfigurationTargetType)(nil)).Elem()
+
+type QueueDeadLetterConfigurationTargetTypePtrInput interface {
+	pulumi.Input
+
+	ToQueueDeadLetterConfigurationTargetTypePtrOutput() QueueDeadLetterConfigurationTargetTypePtrOutput
+	ToQueueDeadLetterConfigurationTargetTypePtrOutputWithContext(context.Context) QueueDeadLetterConfigurationTargetTypePtrOutput
+}
+
+type queueDeadLetterConfigurationTargetTypePtr string
+
+func QueueDeadLetterConfigurationTargetTypePtr(v string) QueueDeadLetterConfigurationTargetTypePtrInput {
+	return (*queueDeadLetterConfigurationTargetTypePtr)(&v)
+}
+
+func (*queueDeadLetterConfigurationTargetTypePtr) ElementType() reflect.Type {
+	return queueDeadLetterConfigurationTargetTypePtrType
+}
+
+func (in *queueDeadLetterConfigurationTargetTypePtr) ToQueueDeadLetterConfigurationTargetTypePtrOutput() QueueDeadLetterConfigurationTargetTypePtrOutput {
+	return pulumi.ToOutput(in).(QueueDeadLetterConfigurationTargetTypePtrOutput)
+}
+
+func (in *queueDeadLetterConfigurationTargetTypePtr) ToQueueDeadLetterConfigurationTargetTypePtrOutputWithContext(ctx context.Context) QueueDeadLetterConfigurationTargetTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(QueueDeadLetterConfigurationTargetTypePtrOutput)
+}
+
+// The starting position type.
+type QueueStartingPositionType string
+
+const (
+	QueueStartingPositionTypeTrimHorizon = QueueStartingPositionType("TRIM_HORIZON")
+	QueueStartingPositionTypeLatest      = QueueStartingPositionType("LATEST")
+	QueueStartingPositionTypeAtTimestamp = QueueStartingPositionType("AT_TIMESTAMP")
+)
+
+func (QueueStartingPositionType) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueStartingPositionType)(nil)).Elem()
+}
+
+func (e QueueStartingPositionType) ToQueueStartingPositionTypeOutput() QueueStartingPositionTypeOutput {
+	return pulumi.ToOutput(e).(QueueStartingPositionTypeOutput)
+}
+
+func (e QueueStartingPositionType) ToQueueStartingPositionTypeOutputWithContext(ctx context.Context) QueueStartingPositionTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(QueueStartingPositionTypeOutput)
+}
+
+func (e QueueStartingPositionType) ToQueueStartingPositionTypePtrOutput() QueueStartingPositionTypePtrOutput {
+	return e.ToQueueStartingPositionTypePtrOutputWithContext(context.Background())
+}
+
+func (e QueueStartingPositionType) ToQueueStartingPositionTypePtrOutputWithContext(ctx context.Context) QueueStartingPositionTypePtrOutput {
+	return QueueStartingPositionType(e).ToQueueStartingPositionTypeOutputWithContext(ctx).ToQueueStartingPositionTypePtrOutputWithContext(ctx)
+}
+
+func (e QueueStartingPositionType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e QueueStartingPositionType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e QueueStartingPositionType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e QueueStartingPositionType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type QueueStartingPositionTypeOutput struct{ *pulumi.OutputState }
+
+func (QueueStartingPositionTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueStartingPositionType)(nil)).Elem()
+}
+
+func (o QueueStartingPositionTypeOutput) ToQueueStartingPositionTypeOutput() QueueStartingPositionTypeOutput {
+	return o
+}
+
+func (o QueueStartingPositionTypeOutput) ToQueueStartingPositionTypeOutputWithContext(ctx context.Context) QueueStartingPositionTypeOutput {
+	return o
+}
+
+func (o QueueStartingPositionTypeOutput) ToQueueStartingPositionTypePtrOutput() QueueStartingPositionTypePtrOutput {
+	return o.ToQueueStartingPositionTypePtrOutputWithContext(context.Background())
+}
+
+func (o QueueStartingPositionTypeOutput) ToQueueStartingPositionTypePtrOutputWithContext(ctx context.Context) QueueStartingPositionTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v QueueStartingPositionType) *QueueStartingPositionType {
+		return &v
+	}).(QueueStartingPositionTypePtrOutput)
+}
+
+func (o QueueStartingPositionTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o QueueStartingPositionTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e QueueStartingPositionType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o QueueStartingPositionTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o QueueStartingPositionTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e QueueStartingPositionType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type QueueStartingPositionTypePtrOutput struct{ *pulumi.OutputState }
+
+func (QueueStartingPositionTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueStartingPositionType)(nil)).Elem()
+}
+
+func (o QueueStartingPositionTypePtrOutput) ToQueueStartingPositionTypePtrOutput() QueueStartingPositionTypePtrOutput {
+	return o
+}
+
+func (o QueueStartingPositionTypePtrOutput) ToQueueStartingPositionTypePtrOutputWithContext(ctx context.Context) QueueStartingPositionTypePtrOutput {
+	return o
+}
+
+func (o QueueStartingPositionTypePtrOutput) Elem() QueueStartingPositionTypeOutput {
+	return o.ApplyT(func(v *QueueStartingPositionType) QueueStartingPositionType {
+		if v != nil {
+			return *v
+		}
+		var ret QueueStartingPositionType
+		return ret
+	}).(QueueStartingPositionTypeOutput)
+}
+
+func (o QueueStartingPositionTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o QueueStartingPositionTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *QueueStartingPositionType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// QueueStartingPositionTypeInput is an input type that accepts values of the QueueStartingPositionType enum
+// A concrete instance of `QueueStartingPositionTypeInput` can be one of the following:
+//
+//	QueueStartingPositionTypeTrimHorizon
+//	QueueStartingPositionTypeLatest
+//	QueueStartingPositionTypeAtTimestamp
+type QueueStartingPositionTypeInput interface {
+	pulumi.Input
+
+	ToQueueStartingPositionTypeOutput() QueueStartingPositionTypeOutput
+	ToQueueStartingPositionTypeOutputWithContext(context.Context) QueueStartingPositionTypeOutput
+}
+
+var queueStartingPositionTypePtrType = reflect.TypeOf((**QueueStartingPositionType)(nil)).Elem()
+
+type QueueStartingPositionTypePtrInput interface {
+	pulumi.Input
+
+	ToQueueStartingPositionTypePtrOutput() QueueStartingPositionTypePtrOutput
+	ToQueueStartingPositionTypePtrOutputWithContext(context.Context) QueueStartingPositionTypePtrOutput
+}
+
+type queueStartingPositionTypePtr string
+
+func QueueStartingPositionTypePtr(v string) QueueStartingPositionTypePtrInput {
+	return (*queueStartingPositionTypePtr)(&v)
+}
+
+func (*queueStartingPositionTypePtr) ElementType() reflect.Type {
+	return queueStartingPositionTypePtrType
+}
+
+func (in *queueStartingPositionTypePtr) ToQueueStartingPositionTypePtrOutput() QueueStartingPositionTypePtrOutput {
+	return pulumi.ToOutput(in).(QueueStartingPositionTypePtrOutput)
+}
+
+func (in *queueStartingPositionTypePtr) ToQueueStartingPositionTypePtrOutputWithContext(ctx context.Context) QueueStartingPositionTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(QueueStartingPositionTypePtrOutput)
+}
+
+// The status of the queue.
+type QueueStatus string
+
+const (
+	QueueStatusCreating = QueueStatus("CREATING")
+	QueueStatusActive   = QueueStatus("ACTIVE")
+	QueueStatusUpdating = QueueStatus("UPDATING")
+	QueueStatusDeleting = QueueStatus("DELETING")
+)
+
+type QueueStatusOutput struct{ *pulumi.OutputState }
+
+func (QueueStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*QueueStatus)(nil)).Elem()
+}
+
+func (o QueueStatusOutput) ToQueueStatusOutput() QueueStatusOutput {
+	return o
+}
+
+func (o QueueStatusOutput) ToQueueStatusOutputWithContext(ctx context.Context) QueueStatusOutput {
+	return o
+}
+
+func (o QueueStatusOutput) ToQueueStatusPtrOutput() QueueStatusPtrOutput {
+	return o.ToQueueStatusPtrOutputWithContext(context.Background())
+}
+
+func (o QueueStatusOutput) ToQueueStatusPtrOutputWithContext(ctx context.Context) QueueStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v QueueStatus) *QueueStatus {
+		return &v
+	}).(QueueStatusPtrOutput)
+}
+
+func (o QueueStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o QueueStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e QueueStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o QueueStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o QueueStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e QueueStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type QueueStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (QueueStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**QueueStatus)(nil)).Elem()
+}
+
+func (o QueueStatusPtrOutput) ToQueueStatusPtrOutput() QueueStatusPtrOutput {
+	return o
+}
+
+func (o QueueStatusPtrOutput) ToQueueStatusPtrOutputWithContext(ctx context.Context) QueueStatusPtrOutput {
+	return o
+}
+
+func (o QueueStatusPtrOutput) Elem() QueueStatusOutput {
+	return o.ApplyT(func(v *QueueStatus) QueueStatus {
+		if v != nil {
+			return *v
+		}
+		var ret QueueStatus
+		return ret
+	}).(QueueStatusOutput)
+}
+
+func (o QueueStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o QueueStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *QueueStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
 // The encryption type to use. The only valid value is KMS.
 type StreamEncryptionEncryptionType string
 
@@ -1838,6 +2265,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelS3StorageConfigurationStorageClassPtrInput)(nil)).Elem(), ChannelS3StorageConfigurationStorageClass("STANDARD"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelS3TableConfigurationCompressionTypeInput)(nil)).Elem(), ChannelS3TableConfigurationCompressionType("NONE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ChannelS3TableConfigurationCompressionTypePtrInput)(nil)).Elem(), ChannelS3TableConfigurationCompressionType("NONE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueDeadLetterConfigurationTargetTypeInput)(nil)).Elem(), QueueDeadLetterConfigurationTargetType("BUILT_IN"))
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueDeadLetterConfigurationTargetTypePtrInput)(nil)).Elem(), QueueDeadLetterConfigurationTargetType("BUILT_IN"))
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueStartingPositionTypeInput)(nil)).Elem(), QueueStartingPositionType("TRIM_HORIZON"))
+	pulumi.RegisterInputType(reflect.TypeOf((*QueueStartingPositionTypePtrInput)(nil)).Elem(), QueueStartingPositionType("TRIM_HORIZON"))
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamEncryptionEncryptionTypeInput)(nil)).Elem(), StreamEncryptionEncryptionType("KMS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamEncryptionEncryptionTypePtrInput)(nil)).Elem(), StreamEncryptionEncryptionType("KMS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*StreamEnhancedMetricInput)(nil)).Elem(), StreamEnhancedMetric("IncomingBytes"))
@@ -1861,6 +2292,12 @@ func init() {
 	pulumi.RegisterOutputType(ChannelS3TableConfigurationCompressionTypePtrOutput{})
 	pulumi.RegisterOutputType(ChannelStatusOutput{})
 	pulumi.RegisterOutputType(ChannelStatusPtrOutput{})
+	pulumi.RegisterOutputType(QueueDeadLetterConfigurationTargetTypeOutput{})
+	pulumi.RegisterOutputType(QueueDeadLetterConfigurationTargetTypePtrOutput{})
+	pulumi.RegisterOutputType(QueueStartingPositionTypeOutput{})
+	pulumi.RegisterOutputType(QueueStartingPositionTypePtrOutput{})
+	pulumi.RegisterOutputType(QueueStatusOutput{})
+	pulumi.RegisterOutputType(QueueStatusPtrOutput{})
 	pulumi.RegisterOutputType(StreamEncryptionEncryptionTypeOutput{})
 	pulumi.RegisterOutputType(StreamEncryptionEncryptionTypePtrOutput{})
 	pulumi.RegisterOutputType(StreamEnhancedMetricOutput{})

@@ -24,7 +24,13 @@ __all__ = [
 
 @pulumi.output_type
 class GetCrlResult:
-    def __init__(__self__, crl_data=None, crl_id=None, enabled=None, name=None, tags=None, trust_anchor_arn=None):
+    def __init__(__self__, alias_arn=None, alias_name=None, crl_data=None, crl_id=None, enabled=None, name=None, tags=None, trust_anchor_arn=None):
+        if alias_arn and not isinstance(alias_arn, str):
+            raise TypeError("Expected argument 'alias_arn' to be a str")
+        pulumi.set(__self__, "alias_arn", alias_arn)
+        if alias_name and not isinstance(alias_name, str):
+            raise TypeError("Expected argument 'alias_name' to be a str")
+        pulumi.set(__self__, "alias_name", alias_name)
         if crl_data and not isinstance(crl_data, str):
             raise TypeError("Expected argument 'crl_data' to be a str")
         pulumi.set(__self__, "crl_data", crl_data)
@@ -43,6 +49,19 @@ class GetCrlResult:
         if trust_anchor_arn and not isinstance(trust_anchor_arn, str):
             raise TypeError("Expected argument 'trust_anchor_arn' to be a str")
         pulumi.set(__self__, "trust_anchor_arn", trust_anchor_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="aliasArn")
+    def alias_arn(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "alias_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="aliasName")
+    def alias_name(self) -> Optional[_builtins.str]:
+        """
+        The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        """
+        return pulumi.get(self, "alias_name")
 
     @_builtins.property
     @pulumi.getter(name="crlData")
@@ -99,6 +118,8 @@ class AwaitableGetCrlResult(GetCrlResult):
         if False:
             yield self
         return GetCrlResult(
+            alias_arn=self.alias_arn,
+            alias_name=self.alias_name,
             crl_data=self.crl_data,
             crl_id=self.crl_id,
             enabled=self.enabled,
@@ -120,6 +141,8 @@ def get_crl(crl_id: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('aws-native:rolesanywhere:getCrl', __args__, opts=opts, typ=GetCrlResult).value
 
     return AwaitableGetCrlResult(
+        alias_arn=pulumi.get(__ret__, 'alias_arn'),
+        alias_name=pulumi.get(__ret__, 'alias_name'),
         crl_data=pulumi.get(__ret__, 'crl_data'),
         crl_id=pulumi.get(__ret__, 'crl_id'),
         enabled=pulumi.get(__ret__, 'enabled'),
@@ -138,6 +161,8 @@ def get_crl_output(crl_id: pulumi.Input[Optional[_builtins.str]] = None,
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('aws-native:rolesanywhere:getCrl', __args__, opts=opts, typ=GetCrlResult)
     return __ret__.apply(lambda __response__: GetCrlResult(
+        alias_arn=pulumi.get(__response__, 'alias_arn'),
+        alias_name=pulumi.get(__response__, 'alias_name'),
         crl_data=pulumi.get(__response__, 'crl_data'),
         crl_id=pulumi.get(__response__, 'crl_id'),
         enabled=pulumi.get(__response__, 'enabled'),

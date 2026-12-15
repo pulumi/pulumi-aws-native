@@ -42,6 +42,10 @@ export interface GetPolicyEngineResult {
      */
     readonly policyEngineId?: string;
     /**
+     * The policy information provider configurations associated with the policy engine, keyed by provider template id.
+     */
+    readonly policyInformationProviderConfiguration?: {[key: string]: outputs.bedrockagentcore.PolicyEnginePolicyInformationProviderConfiguration};
+    /**
      * The current status of the policy engine
      */
     readonly status?: enums.bedrockagentcore.PolicyEngineStatus;

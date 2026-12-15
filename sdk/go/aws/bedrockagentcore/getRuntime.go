@@ -50,6 +50,8 @@ type LookupRuntimeResult struct {
 	FailureReason *string `pulumi:"failureReason"`
 	// Filesystem configurations for the agent runtime
 	FilesystemConfigurations []RuntimeFilesystemConfiguration `pulumi:"filesystemConfigurations"`
+	// Lifecycle hooks for the agent runtime
+	HooksConfiguration *RuntimeHooksConfiguration `pulumi:"hooksConfiguration"`
 	// When resource was last updated
 	LastUpdatedAt *string `pulumi:"lastUpdatedAt"`
 	// Lifecycle configuration for managing runtime sessions
@@ -62,6 +64,8 @@ type LookupRuntimeResult struct {
 	ProtocolConfiguration *RuntimeProtocolConfiguration `pulumi:"protocolConfiguration"`
 	// Configuration for HTTP request headers
 	RequestHeaderConfiguration *RuntimeRequestHeaderConfiguration `pulumi:"requestHeaderConfiguration"`
+	// Resource configurations for the agent runtime
+	ResourceConfigurations []RuntimeResourceConfiguration `pulumi:"resourceConfigurations"`
 	// Amazon Resource Name (ARN) of an IAM role
 	RoleArn *string `pulumi:"roleArn"`
 	// Current status of the agent
@@ -69,7 +73,8 @@ type LookupRuntimeResult struct {
 	// The tags for the agent.
 	Tags map[string]string `pulumi:"tags"`
 	// Workload identity details for the agent
-	WorkloadIdentityDetails *RuntimeWorkloadIdentityDetails `pulumi:"workloadIdentityDetails"`
+	WorkloadIdentityDetails     *RuntimeWorkloadIdentityDetails `pulumi:"workloadIdentityDetails"`
+	WorkloadIdentityTemplateArn *string                         `pulumi:"workloadIdentityTemplateArn"`
 }
 
 func LookupRuntimeOutput(ctx *pulumi.Context, args LookupRuntimeOutputArgs, opts ...pulumi.InvokeOption) LookupRuntimeResultOutput {
@@ -157,6 +162,11 @@ func (o LookupRuntimeResultOutput) FilesystemConfigurations() RuntimeFilesystemC
 	return o.ApplyT(func(v LookupRuntimeResult) []RuntimeFilesystemConfiguration { return v.FilesystemConfigurations }).(RuntimeFilesystemConfigurationArrayOutput)
 }
 
+// Lifecycle hooks for the agent runtime
+func (o LookupRuntimeResultOutput) HooksConfiguration() RuntimeHooksConfigurationPtrOutput {
+	return o.ApplyT(func(v LookupRuntimeResult) *RuntimeHooksConfiguration { return v.HooksConfiguration }).(RuntimeHooksConfigurationPtrOutput)
+}
+
 // When resource was last updated
 func (o LookupRuntimeResultOutput) LastUpdatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupRuntimeResult) *string { return v.LastUpdatedAt }).(pulumi.StringPtrOutput)
@@ -187,6 +197,11 @@ func (o LookupRuntimeResultOutput) RequestHeaderConfiguration() RuntimeRequestHe
 	return o.ApplyT(func(v LookupRuntimeResult) *RuntimeRequestHeaderConfiguration { return v.RequestHeaderConfiguration }).(RuntimeRequestHeaderConfigurationPtrOutput)
 }
 
+// Resource configurations for the agent runtime
+func (o LookupRuntimeResultOutput) ResourceConfigurations() RuntimeResourceConfigurationArrayOutput {
+	return o.ApplyT(func(v LookupRuntimeResult) []RuntimeResourceConfiguration { return v.ResourceConfigurations }).(RuntimeResourceConfigurationArrayOutput)
+}
+
 // Amazon Resource Name (ARN) of an IAM role
 func (o LookupRuntimeResultOutput) RoleArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupRuntimeResult) *string { return v.RoleArn }).(pulumi.StringPtrOutput)
@@ -205,6 +220,10 @@ func (o LookupRuntimeResultOutput) Tags() pulumi.StringMapOutput {
 // Workload identity details for the agent
 func (o LookupRuntimeResultOutput) WorkloadIdentityDetails() RuntimeWorkloadIdentityDetailsPtrOutput {
 	return o.ApplyT(func(v LookupRuntimeResult) *RuntimeWorkloadIdentityDetails { return v.WorkloadIdentityDetails }).(RuntimeWorkloadIdentityDetailsPtrOutput)
+}
+
+func (o LookupRuntimeResultOutput) WorkloadIdentityTemplateArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupRuntimeResult) *string { return v.WorkloadIdentityTemplateArn }).(pulumi.StringPtrOutput)
 }
 
 func init() {

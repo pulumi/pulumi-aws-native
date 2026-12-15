@@ -374,6 +374,146 @@ type ContactFlowTag struct {
 	Value string `pulumi:"value"`
 }
 
+// The contact hooks for the task template.
+type ContactHooksProperties struct {
+	// The identifier (arn) of the flow module that runs when an agent attempts to disconnect from a task created by referencing this template. If no agent ever connects to the task, the flow module runs when the task is terminated.
+	WrapUpFlowArn *string `pulumi:"wrapUpFlowArn"`
+}
+
+// ContactHooksPropertiesInput is an input type that accepts ContactHooksPropertiesArgs and ContactHooksPropertiesOutput values.
+// You can construct a concrete instance of `ContactHooksPropertiesInput` via:
+//
+//	ContactHooksPropertiesArgs{...}
+type ContactHooksPropertiesInput interface {
+	pulumi.Input
+
+	ToContactHooksPropertiesOutput() ContactHooksPropertiesOutput
+	ToContactHooksPropertiesOutputWithContext(context.Context) ContactHooksPropertiesOutput
+}
+
+// The contact hooks for the task template.
+type ContactHooksPropertiesArgs struct {
+	// The identifier (arn) of the flow module that runs when an agent attempts to disconnect from a task created by referencing this template. If no agent ever connects to the task, the flow module runs when the task is terminated.
+	WrapUpFlowArn pulumi.StringPtrInput `pulumi:"wrapUpFlowArn"`
+}
+
+func (ContactHooksPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ContactHooksProperties)(nil)).Elem()
+}
+
+func (i ContactHooksPropertiesArgs) ToContactHooksPropertiesOutput() ContactHooksPropertiesOutput {
+	return i.ToContactHooksPropertiesOutputWithContext(context.Background())
+}
+
+func (i ContactHooksPropertiesArgs) ToContactHooksPropertiesOutputWithContext(ctx context.Context) ContactHooksPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ContactHooksPropertiesOutput)
+}
+
+func (i ContactHooksPropertiesArgs) ToContactHooksPropertiesPtrOutput() ContactHooksPropertiesPtrOutput {
+	return i.ToContactHooksPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i ContactHooksPropertiesArgs) ToContactHooksPropertiesPtrOutputWithContext(ctx context.Context) ContactHooksPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ContactHooksPropertiesOutput).ToContactHooksPropertiesPtrOutputWithContext(ctx)
+}
+
+// ContactHooksPropertiesPtrInput is an input type that accepts ContactHooksPropertiesArgs, ContactHooksPropertiesPtr and ContactHooksPropertiesPtrOutput values.
+// You can construct a concrete instance of `ContactHooksPropertiesPtrInput` via:
+//
+//	        ContactHooksPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type ContactHooksPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToContactHooksPropertiesPtrOutput() ContactHooksPropertiesPtrOutput
+	ToContactHooksPropertiesPtrOutputWithContext(context.Context) ContactHooksPropertiesPtrOutput
+}
+
+type contactHooksPropertiesPtrType ContactHooksPropertiesArgs
+
+func ContactHooksPropertiesPtr(v *ContactHooksPropertiesArgs) ContactHooksPropertiesPtrInput {
+	return (*contactHooksPropertiesPtrType)(v)
+}
+
+func (*contactHooksPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ContactHooksProperties)(nil)).Elem()
+}
+
+func (i *contactHooksPropertiesPtrType) ToContactHooksPropertiesPtrOutput() ContactHooksPropertiesPtrOutput {
+	return i.ToContactHooksPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *contactHooksPropertiesPtrType) ToContactHooksPropertiesPtrOutputWithContext(ctx context.Context) ContactHooksPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ContactHooksPropertiesPtrOutput)
+}
+
+// The contact hooks for the task template.
+type ContactHooksPropertiesOutput struct{ *pulumi.OutputState }
+
+func (ContactHooksPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ContactHooksProperties)(nil)).Elem()
+}
+
+func (o ContactHooksPropertiesOutput) ToContactHooksPropertiesOutput() ContactHooksPropertiesOutput {
+	return o
+}
+
+func (o ContactHooksPropertiesOutput) ToContactHooksPropertiesOutputWithContext(ctx context.Context) ContactHooksPropertiesOutput {
+	return o
+}
+
+func (o ContactHooksPropertiesOutput) ToContactHooksPropertiesPtrOutput() ContactHooksPropertiesPtrOutput {
+	return o.ToContactHooksPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o ContactHooksPropertiesOutput) ToContactHooksPropertiesPtrOutputWithContext(ctx context.Context) ContactHooksPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ContactHooksProperties) *ContactHooksProperties {
+		return &v
+	}).(ContactHooksPropertiesPtrOutput)
+}
+
+// The identifier (arn) of the flow module that runs when an agent attempts to disconnect from a task created by referencing this template. If no agent ever connects to the task, the flow module runs when the task is terminated.
+func (o ContactHooksPropertiesOutput) WrapUpFlowArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ContactHooksProperties) *string { return v.WrapUpFlowArn }).(pulumi.StringPtrOutput)
+}
+
+type ContactHooksPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (ContactHooksPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ContactHooksProperties)(nil)).Elem()
+}
+
+func (o ContactHooksPropertiesPtrOutput) ToContactHooksPropertiesPtrOutput() ContactHooksPropertiesPtrOutput {
+	return o
+}
+
+func (o ContactHooksPropertiesPtrOutput) ToContactHooksPropertiesPtrOutputWithContext(ctx context.Context) ContactHooksPropertiesPtrOutput {
+	return o
+}
+
+func (o ContactHooksPropertiesPtrOutput) Elem() ContactHooksPropertiesOutput {
+	return o.ApplyT(func(v *ContactHooksProperties) ContactHooksProperties {
+		if v != nil {
+			return *v
+		}
+		var ret ContactHooksProperties
+		return ret
+	}).(ContactHooksPropertiesOutput)
+}
+
+// The identifier (arn) of the flow module that runs when an agent attempts to disconnect from a task created by referencing this template. If no agent ever connects to the task, the flow module runs when the task is terminated.
+func (o ContactHooksPropertiesPtrOutput) WrapUpFlowArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ContactHooksProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return v.WrapUpFlowArn
+	}).(pulumi.StringPtrOutput)
+}
+
 type DataTableRecordProperties struct {
 	PrimaryValues []DataTableRecordValue `pulumi:"primaryValues"`
 	Values        []DataTableRecordValue `pulumi:"values"`
@@ -1666,6 +1806,7 @@ func (o EvaluationFormItemEnablementConditionPtrOutput) Operator() EvaluationFor
 
 // An operand of the enablement condition.
 type EvaluationFormItemEnablementConditionOperand struct {
+	Condition *EvaluationFormItemEnablementCondition `pulumi:"condition"`
 	// An expression of the enablement condition.
 	Expression *EvaluationFormItemEnablementExpression `pulumi:"expression"`
 }
@@ -1683,6 +1824,7 @@ type EvaluationFormItemEnablementConditionOperandInput interface {
 
 // An operand of the enablement condition.
 type EvaluationFormItemEnablementConditionOperandArgs struct {
+	Condition EvaluationFormItemEnablementConditionPtrInput `pulumi:"condition"`
 	// An expression of the enablement condition.
 	Expression EvaluationFormItemEnablementExpressionPtrInput `pulumi:"expression"`
 }
@@ -1737,6 +1879,12 @@ func (o EvaluationFormItemEnablementConditionOperandOutput) ToEvaluationFormItem
 
 func (o EvaluationFormItemEnablementConditionOperandOutput) ToEvaluationFormItemEnablementConditionOperandOutputWithContext(ctx context.Context) EvaluationFormItemEnablementConditionOperandOutput {
 	return o
+}
+
+func (o EvaluationFormItemEnablementConditionOperandOutput) Condition() EvaluationFormItemEnablementConditionPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementConditionOperand) *EvaluationFormItemEnablementCondition {
+		return v.Condition
+	}).(EvaluationFormItemEnablementConditionPtrOutput)
 }
 
 // An expression of the enablement condition.
@@ -2134,8 +2282,13 @@ func (o EvaluationFormItemEnablementExpressionPtrOutput) Values() EvaluationForm
 
 // An enablement expression source item.
 type EvaluationFormItemEnablementSource struct {
+	AiMetricsField          *EvaluationFormAiMetricsField          `pulumi:"aiMetricsField"`
+	ContactAttributeKey     *string                                `pulumi:"contactAttributeKey"`
+	ContactField            *EvaluationFormContactField            `pulumi:"contactField"`
+	EvaluationMetadataField *EvaluationFormEvaluationMetadataField `pulumi:"evaluationMetadataField"`
 	// A referenceId of the source item.
-	RefId *string `pulumi:"refId"`
+	RefId               *string `pulumi:"refId"`
+	SegmentAttributeKey *string `pulumi:"segmentAttributeKey"`
 	// A type of source item.
 	Type EvaluationFormItemEnablementSourceType `pulumi:"type"`
 }
@@ -2153,8 +2306,13 @@ type EvaluationFormItemEnablementSourceInput interface {
 
 // An enablement expression source item.
 type EvaluationFormItemEnablementSourceArgs struct {
+	AiMetricsField          EvaluationFormAiMetricsFieldPtrInput          `pulumi:"aiMetricsField"`
+	ContactAttributeKey     pulumi.StringPtrInput                         `pulumi:"contactAttributeKey"`
+	ContactField            EvaluationFormContactFieldPtrInput            `pulumi:"contactField"`
+	EvaluationMetadataField EvaluationFormEvaluationMetadataFieldPtrInput `pulumi:"evaluationMetadataField"`
 	// A referenceId of the source item.
-	RefId pulumi.StringPtrInput `pulumi:"refId"`
+	RefId               pulumi.StringPtrInput `pulumi:"refId"`
+	SegmentAttributeKey pulumi.StringPtrInput `pulumi:"segmentAttributeKey"`
 	// A type of source item.
 	Type EvaluationFormItemEnablementSourceTypeInput `pulumi:"type"`
 }
@@ -2237,9 +2395,31 @@ func (o EvaluationFormItemEnablementSourceOutput) ToEvaluationFormItemEnablement
 	}).(EvaluationFormItemEnablementSourcePtrOutput)
 }
 
+func (o EvaluationFormItemEnablementSourceOutput) AiMetricsField() EvaluationFormAiMetricsFieldPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSource) *EvaluationFormAiMetricsField { return v.AiMetricsField }).(EvaluationFormAiMetricsFieldPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourceOutput) ContactAttributeKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSource) *string { return v.ContactAttributeKey }).(pulumi.StringPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourceOutput) ContactField() EvaluationFormContactFieldPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSource) *EvaluationFormContactField { return v.ContactField }).(EvaluationFormContactFieldPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourceOutput) EvaluationMetadataField() EvaluationFormEvaluationMetadataFieldPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSource) *EvaluationFormEvaluationMetadataField {
+		return v.EvaluationMetadataField
+	}).(EvaluationFormEvaluationMetadataFieldPtrOutput)
+}
+
 // A referenceId of the source item.
 func (o EvaluationFormItemEnablementSourceOutput) RefId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EvaluationFormItemEnablementSource) *string { return v.RefId }).(pulumi.StringPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourceOutput) SegmentAttributeKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSource) *string { return v.SegmentAttributeKey }).(pulumi.StringPtrOutput)
 }
 
 // A type of source item.
@@ -2271,6 +2451,42 @@ func (o EvaluationFormItemEnablementSourcePtrOutput) Elem() EvaluationFormItemEn
 	}).(EvaluationFormItemEnablementSourceOutput)
 }
 
+func (o EvaluationFormItemEnablementSourcePtrOutput) AiMetricsField() EvaluationFormAiMetricsFieldPtrOutput {
+	return o.ApplyT(func(v *EvaluationFormItemEnablementSource) *EvaluationFormAiMetricsField {
+		if v == nil {
+			return nil
+		}
+		return v.AiMetricsField
+	}).(EvaluationFormAiMetricsFieldPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourcePtrOutput) ContactAttributeKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EvaluationFormItemEnablementSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ContactAttributeKey
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourcePtrOutput) ContactField() EvaluationFormContactFieldPtrOutput {
+	return o.ApplyT(func(v *EvaluationFormItemEnablementSource) *EvaluationFormContactField {
+		if v == nil {
+			return nil
+		}
+		return v.ContactField
+	}).(EvaluationFormContactFieldPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourcePtrOutput) EvaluationMetadataField() EvaluationFormEvaluationMetadataFieldPtrOutput {
+	return o.ApplyT(func(v *EvaluationFormItemEnablementSource) *EvaluationFormEvaluationMetadataField {
+		if v == nil {
+			return nil
+		}
+		return v.EvaluationMetadataField
+	}).(EvaluationFormEvaluationMetadataFieldPtrOutput)
+}
+
 // A referenceId of the source item.
 func (o EvaluationFormItemEnablementSourcePtrOutput) RefId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EvaluationFormItemEnablementSource) *string {
@@ -2278,6 +2494,15 @@ func (o EvaluationFormItemEnablementSourcePtrOutput) RefId() pulumi.StringPtrOut
 			return nil
 		}
 		return v.RefId
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourcePtrOutput) SegmentAttributeKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EvaluationFormItemEnablementSource) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SegmentAttributeKey
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -2293,8 +2518,11 @@ func (o EvaluationFormItemEnablementSourcePtrOutput) Type() EvaluationFormItemEn
 
 // An enablement expression source value.
 type EvaluationFormItemEnablementSourceValue struct {
+	BooleanValue *bool    `pulumi:"booleanValue"`
+	NumericValue *float64 `pulumi:"numericValue"`
 	// A referenceId of the source value.
-	RefId *string `pulumi:"refId"`
+	RefId       *string `pulumi:"refId"`
+	StringValue *string `pulumi:"stringValue"`
 	// A type of source item value.
 	Type *EvaluationFormItemEnablementSourceValueType `pulumi:"type"`
 }
@@ -2312,8 +2540,11 @@ type EvaluationFormItemEnablementSourceValueInput interface {
 
 // An enablement expression source value.
 type EvaluationFormItemEnablementSourceValueArgs struct {
+	BooleanValue pulumi.BoolPtrInput    `pulumi:"booleanValue"`
+	NumericValue pulumi.Float64PtrInput `pulumi:"numericValue"`
 	// A referenceId of the source value.
-	RefId pulumi.StringPtrInput `pulumi:"refId"`
+	RefId       pulumi.StringPtrInput `pulumi:"refId"`
+	StringValue pulumi.StringPtrInput `pulumi:"stringValue"`
 	// A type of source item value.
 	Type EvaluationFormItemEnablementSourceValueTypePtrInput `pulumi:"type"`
 }
@@ -2370,9 +2601,21 @@ func (o EvaluationFormItemEnablementSourceValueOutput) ToEvaluationFormItemEnabl
 	return o
 }
 
+func (o EvaluationFormItemEnablementSourceValueOutput) BooleanValue() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSourceValue) *bool { return v.BooleanValue }).(pulumi.BoolPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourceValueOutput) NumericValue() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSourceValue) *float64 { return v.NumericValue }).(pulumi.Float64PtrOutput)
+}
+
 // A referenceId of the source value.
 func (o EvaluationFormItemEnablementSourceValueOutput) RefId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v EvaluationFormItemEnablementSourceValue) *string { return v.RefId }).(pulumi.StringPtrOutput)
+}
+
+func (o EvaluationFormItemEnablementSourceValueOutput) StringValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v EvaluationFormItemEnablementSourceValue) *string { return v.StringValue }).(pulumi.StringPtrOutput)
 }
 
 // A type of source item value.
@@ -13529,9 +13772,7 @@ func (o RuleFieldValueOutput) StringValue() pulumi.StringPtrOutput {
 }
 
 type RuleInAppNotificationRecipientType struct {
-	// The list of recipients by user arns.
-	UserArns []string `pulumi:"userArns"`
-	// The collection of recipients who are identified by user tags
+	UserArns []string          `pulumi:"userArns"`
 	UserTags map[string]string `pulumi:"userTags"`
 }
 
@@ -13547,10 +13788,8 @@ type RuleInAppNotificationRecipientTypeInput interface {
 }
 
 type RuleInAppNotificationRecipientTypeArgs struct {
-	// The list of recipients by user arns.
 	UserArns pulumi.StringArrayInput `pulumi:"userArns"`
-	// The collection of recipients who are identified by user tags
-	UserTags pulumi.StringMapInput `pulumi:"userTags"`
+	UserTags pulumi.StringMapInput   `pulumi:"userTags"`
 }
 
 func (RuleInAppNotificationRecipientTypeArgs) ElementType() reflect.Type {
@@ -13630,12 +13869,10 @@ func (o RuleInAppNotificationRecipientTypeOutput) ToRuleInAppNotificationRecipie
 	}).(RuleInAppNotificationRecipientTypePtrOutput)
 }
 
-// The list of recipients by user arns.
 func (o RuleInAppNotificationRecipientTypeOutput) UserArns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v RuleInAppNotificationRecipientType) []string { return v.UserArns }).(pulumi.StringArrayOutput)
 }
 
-// The collection of recipients who are identified by user tags
 func (o RuleInAppNotificationRecipientTypeOutput) UserTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v RuleInAppNotificationRecipientType) map[string]string { return v.UserTags }).(pulumi.StringMapOutput)
 }
@@ -13664,7 +13901,6 @@ func (o RuleInAppNotificationRecipientTypePtrOutput) Elem() RuleInAppNotificatio
 	}).(RuleInAppNotificationRecipientTypeOutput)
 }
 
-// The list of recipients by user arns.
 func (o RuleInAppNotificationRecipientTypePtrOutput) UserArns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *RuleInAppNotificationRecipientType) []string {
 		if v == nil {
@@ -13674,7 +13910,6 @@ func (o RuleInAppNotificationRecipientTypePtrOutput) UserArns() pulumi.StringArr
 	}).(pulumi.StringArrayOutput)
 }
 
-// The collection of recipients who are identified by user tags
 func (o RuleInAppNotificationRecipientTypePtrOutput) UserTags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *RuleInAppNotificationRecipientType) map[string]string {
 		if v == nil {
@@ -13684,6 +13919,7 @@ func (o RuleInAppNotificationRecipientTypePtrOutput) UserTags() pulumi.StringMap
 	}).(pulumi.StringMapOutput)
 }
 
+// A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
 type RuleNotificationContent struct {
 	DeDe *string `pulumi:"deDe"`
 	EnUs *string `pulumi:"enUs"`
@@ -13709,6 +13945,7 @@ type RuleNotificationContentInput interface {
 	ToRuleNotificationContentOutputWithContext(context.Context) RuleNotificationContentOutput
 }
 
+// A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
 type RuleNotificationContentArgs struct {
 	DeDe pulumi.StringPtrInput `pulumi:"deDe"`
 	EnUs pulumi.StringPtrInput `pulumi:"enUs"`
@@ -13735,6 +13972,7 @@ func (i RuleNotificationContentArgs) ToRuleNotificationContentOutputWithContext(
 	return pulumi.ToOutputWithContext(ctx, i).(RuleNotificationContentOutput)
 }
 
+// A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
 type RuleNotificationContentOutput struct{ *pulumi.OutputState }
 
 func (RuleNotificationContentOutput) ElementType() reflect.Type {
@@ -13952,6 +14190,288 @@ func (o RuleNotificationRecipientTypePtrOutput) UserTags() pulumi.StringMapOutpu
 	}).(pulumi.StringMapOutput)
 }
 
+// A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
+type RulePreEvaluationFilter struct {
+	// The key of the attribute to filter on. For tag filters, this is the tag key.
+	FilterKey string `pulumi:"filterKey"`
+	// The type of filter to apply. Valid values: ``TAG``.
+	FilterType RulePreEvaluationFilterFilterType `pulumi:"filterType"`
+	// The value to match against. For tag filters, this is the tag value.
+	FilterValue string `pulumi:"filterValue"`
+	// The comparison operator for the filter condition. Valid values: ``EQUALS``.
+	Operator RulePreEvaluationFilterOperator `pulumi:"operator"`
+	// The type of resource to filter on. Valid values:
+	//   +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+	//   +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
+	ResourceType RulePreEvaluationFilterResourceType `pulumi:"resourceType"`
+}
+
+// RulePreEvaluationFilterInput is an input type that accepts RulePreEvaluationFilterArgs and RulePreEvaluationFilterOutput values.
+// You can construct a concrete instance of `RulePreEvaluationFilterInput` via:
+//
+//	RulePreEvaluationFilterArgs{...}
+type RulePreEvaluationFilterInput interface {
+	pulumi.Input
+
+	ToRulePreEvaluationFilterOutput() RulePreEvaluationFilterOutput
+	ToRulePreEvaluationFilterOutputWithContext(context.Context) RulePreEvaluationFilterOutput
+}
+
+// A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
+type RulePreEvaluationFilterArgs struct {
+	// The key of the attribute to filter on. For tag filters, this is the tag key.
+	FilterKey pulumi.StringInput `pulumi:"filterKey"`
+	// The type of filter to apply. Valid values: ``TAG``.
+	FilterType RulePreEvaluationFilterFilterTypeInput `pulumi:"filterType"`
+	// The value to match against. For tag filters, this is the tag value.
+	FilterValue pulumi.StringInput `pulumi:"filterValue"`
+	// The comparison operator for the filter condition. Valid values: ``EQUALS``.
+	Operator RulePreEvaluationFilterOperatorInput `pulumi:"operator"`
+	// The type of resource to filter on. Valid values:
+	//   +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+	//   +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
+	ResourceType RulePreEvaluationFilterResourceTypeInput `pulumi:"resourceType"`
+}
+
+func (RulePreEvaluationFilterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RulePreEvaluationFilter)(nil)).Elem()
+}
+
+func (i RulePreEvaluationFilterArgs) ToRulePreEvaluationFilterOutput() RulePreEvaluationFilterOutput {
+	return i.ToRulePreEvaluationFilterOutputWithContext(context.Background())
+}
+
+func (i RulePreEvaluationFilterArgs) ToRulePreEvaluationFilterOutputWithContext(ctx context.Context) RulePreEvaluationFilterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RulePreEvaluationFilterOutput)
+}
+
+// RulePreEvaluationFilterArrayInput is an input type that accepts RulePreEvaluationFilterArray and RulePreEvaluationFilterArrayOutput values.
+// You can construct a concrete instance of `RulePreEvaluationFilterArrayInput` via:
+//
+//	RulePreEvaluationFilterArray{ RulePreEvaluationFilterArgs{...} }
+type RulePreEvaluationFilterArrayInput interface {
+	pulumi.Input
+
+	ToRulePreEvaluationFilterArrayOutput() RulePreEvaluationFilterArrayOutput
+	ToRulePreEvaluationFilterArrayOutputWithContext(context.Context) RulePreEvaluationFilterArrayOutput
+}
+
+type RulePreEvaluationFilterArray []RulePreEvaluationFilterInput
+
+func (RulePreEvaluationFilterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RulePreEvaluationFilter)(nil)).Elem()
+}
+
+func (i RulePreEvaluationFilterArray) ToRulePreEvaluationFilterArrayOutput() RulePreEvaluationFilterArrayOutput {
+	return i.ToRulePreEvaluationFilterArrayOutputWithContext(context.Background())
+}
+
+func (i RulePreEvaluationFilterArray) ToRulePreEvaluationFilterArrayOutputWithContext(ctx context.Context) RulePreEvaluationFilterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RulePreEvaluationFilterArrayOutput)
+}
+
+// A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
+type RulePreEvaluationFilterOutput struct{ *pulumi.OutputState }
+
+func (RulePreEvaluationFilterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RulePreEvaluationFilter)(nil)).Elem()
+}
+
+func (o RulePreEvaluationFilterOutput) ToRulePreEvaluationFilterOutput() RulePreEvaluationFilterOutput {
+	return o
+}
+
+func (o RulePreEvaluationFilterOutput) ToRulePreEvaluationFilterOutputWithContext(ctx context.Context) RulePreEvaluationFilterOutput {
+	return o
+}
+
+// The key of the attribute to filter on. For tag filters, this is the tag key.
+func (o RulePreEvaluationFilterOutput) FilterKey() pulumi.StringOutput {
+	return o.ApplyT(func(v RulePreEvaluationFilter) string { return v.FilterKey }).(pulumi.StringOutput)
+}
+
+// The type of filter to apply. Valid values: “TAG“.
+func (o RulePreEvaluationFilterOutput) FilterType() RulePreEvaluationFilterFilterTypeOutput {
+	return o.ApplyT(func(v RulePreEvaluationFilter) RulePreEvaluationFilterFilterType { return v.FilterType }).(RulePreEvaluationFilterFilterTypeOutput)
+}
+
+// The value to match against. For tag filters, this is the tag value.
+func (o RulePreEvaluationFilterOutput) FilterValue() pulumi.StringOutput {
+	return o.ApplyT(func(v RulePreEvaluationFilter) string { return v.FilterValue }).(pulumi.StringOutput)
+}
+
+// The comparison operator for the filter condition. Valid values: “EQUALS“.
+func (o RulePreEvaluationFilterOutput) Operator() RulePreEvaluationFilterOperatorOutput {
+	return o.ApplyT(func(v RulePreEvaluationFilter) RulePreEvaluationFilterOperator { return v.Operator }).(RulePreEvaluationFilterOperatorOutput)
+}
+
+// The type of resource to filter on. Valid values:
+//   - “CONTACT“ - Filter on attributes of the contact, such as tags assigned to the contact.
+//   - “CONTACT_EVALUATION“ - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the “OnContactEvaluationSubmit“ event source.
+func (o RulePreEvaluationFilterOutput) ResourceType() RulePreEvaluationFilterResourceTypeOutput {
+	return o.ApplyT(func(v RulePreEvaluationFilter) RulePreEvaluationFilterResourceType { return v.ResourceType }).(RulePreEvaluationFilterResourceTypeOutput)
+}
+
+type RulePreEvaluationFilterArrayOutput struct{ *pulumi.OutputState }
+
+func (RulePreEvaluationFilterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RulePreEvaluationFilter)(nil)).Elem()
+}
+
+func (o RulePreEvaluationFilterArrayOutput) ToRulePreEvaluationFilterArrayOutput() RulePreEvaluationFilterArrayOutput {
+	return o
+}
+
+func (o RulePreEvaluationFilterArrayOutput) ToRulePreEvaluationFilterArrayOutputWithContext(ctx context.Context) RulePreEvaluationFilterArrayOutput {
+	return o
+}
+
+func (o RulePreEvaluationFilterArrayOutput) Index(i pulumi.IntInput) RulePreEvaluationFilterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RulePreEvaluationFilter {
+		return vs[0].([]RulePreEvaluationFilter)[vs[1].(int)]
+	}).(RulePreEvaluationFilterOutput)
+}
+
+// The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+type RulePreEvaluationFilters struct {
+	// A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
+	AndConditions []RulePreEvaluationFilter `pulumi:"andConditions"`
+}
+
+// RulePreEvaluationFiltersInput is an input type that accepts RulePreEvaluationFiltersArgs and RulePreEvaluationFiltersOutput values.
+// You can construct a concrete instance of `RulePreEvaluationFiltersInput` via:
+//
+//	RulePreEvaluationFiltersArgs{...}
+type RulePreEvaluationFiltersInput interface {
+	pulumi.Input
+
+	ToRulePreEvaluationFiltersOutput() RulePreEvaluationFiltersOutput
+	ToRulePreEvaluationFiltersOutputWithContext(context.Context) RulePreEvaluationFiltersOutput
+}
+
+// The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+type RulePreEvaluationFiltersArgs struct {
+	// A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
+	AndConditions RulePreEvaluationFilterArrayInput `pulumi:"andConditions"`
+}
+
+func (RulePreEvaluationFiltersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RulePreEvaluationFilters)(nil)).Elem()
+}
+
+func (i RulePreEvaluationFiltersArgs) ToRulePreEvaluationFiltersOutput() RulePreEvaluationFiltersOutput {
+	return i.ToRulePreEvaluationFiltersOutputWithContext(context.Background())
+}
+
+func (i RulePreEvaluationFiltersArgs) ToRulePreEvaluationFiltersOutputWithContext(ctx context.Context) RulePreEvaluationFiltersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RulePreEvaluationFiltersOutput)
+}
+
+func (i RulePreEvaluationFiltersArgs) ToRulePreEvaluationFiltersPtrOutput() RulePreEvaluationFiltersPtrOutput {
+	return i.ToRulePreEvaluationFiltersPtrOutputWithContext(context.Background())
+}
+
+func (i RulePreEvaluationFiltersArgs) ToRulePreEvaluationFiltersPtrOutputWithContext(ctx context.Context) RulePreEvaluationFiltersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RulePreEvaluationFiltersOutput).ToRulePreEvaluationFiltersPtrOutputWithContext(ctx)
+}
+
+// RulePreEvaluationFiltersPtrInput is an input type that accepts RulePreEvaluationFiltersArgs, RulePreEvaluationFiltersPtr and RulePreEvaluationFiltersPtrOutput values.
+// You can construct a concrete instance of `RulePreEvaluationFiltersPtrInput` via:
+//
+//	        RulePreEvaluationFiltersArgs{...}
+//
+//	or:
+//
+//	        nil
+type RulePreEvaluationFiltersPtrInput interface {
+	pulumi.Input
+
+	ToRulePreEvaluationFiltersPtrOutput() RulePreEvaluationFiltersPtrOutput
+	ToRulePreEvaluationFiltersPtrOutputWithContext(context.Context) RulePreEvaluationFiltersPtrOutput
+}
+
+type rulePreEvaluationFiltersPtrType RulePreEvaluationFiltersArgs
+
+func RulePreEvaluationFiltersPtr(v *RulePreEvaluationFiltersArgs) RulePreEvaluationFiltersPtrInput {
+	return (*rulePreEvaluationFiltersPtrType)(v)
+}
+
+func (*rulePreEvaluationFiltersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RulePreEvaluationFilters)(nil)).Elem()
+}
+
+func (i *rulePreEvaluationFiltersPtrType) ToRulePreEvaluationFiltersPtrOutput() RulePreEvaluationFiltersPtrOutput {
+	return i.ToRulePreEvaluationFiltersPtrOutputWithContext(context.Background())
+}
+
+func (i *rulePreEvaluationFiltersPtrType) ToRulePreEvaluationFiltersPtrOutputWithContext(ctx context.Context) RulePreEvaluationFiltersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RulePreEvaluationFiltersPtrOutput)
+}
+
+// The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+type RulePreEvaluationFiltersOutput struct{ *pulumi.OutputState }
+
+func (RulePreEvaluationFiltersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RulePreEvaluationFilters)(nil)).Elem()
+}
+
+func (o RulePreEvaluationFiltersOutput) ToRulePreEvaluationFiltersOutput() RulePreEvaluationFiltersOutput {
+	return o
+}
+
+func (o RulePreEvaluationFiltersOutput) ToRulePreEvaluationFiltersOutputWithContext(ctx context.Context) RulePreEvaluationFiltersOutput {
+	return o
+}
+
+func (o RulePreEvaluationFiltersOutput) ToRulePreEvaluationFiltersPtrOutput() RulePreEvaluationFiltersPtrOutput {
+	return o.ToRulePreEvaluationFiltersPtrOutputWithContext(context.Background())
+}
+
+func (o RulePreEvaluationFiltersOutput) ToRulePreEvaluationFiltersPtrOutputWithContext(ctx context.Context) RulePreEvaluationFiltersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RulePreEvaluationFilters) *RulePreEvaluationFilters {
+		return &v
+	}).(RulePreEvaluationFiltersPtrOutput)
+}
+
+// A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
+func (o RulePreEvaluationFiltersOutput) AndConditions() RulePreEvaluationFilterArrayOutput {
+	return o.ApplyT(func(v RulePreEvaluationFilters) []RulePreEvaluationFilter { return v.AndConditions }).(RulePreEvaluationFilterArrayOutput)
+}
+
+type RulePreEvaluationFiltersPtrOutput struct{ *pulumi.OutputState }
+
+func (RulePreEvaluationFiltersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RulePreEvaluationFilters)(nil)).Elem()
+}
+
+func (o RulePreEvaluationFiltersPtrOutput) ToRulePreEvaluationFiltersPtrOutput() RulePreEvaluationFiltersPtrOutput {
+	return o
+}
+
+func (o RulePreEvaluationFiltersPtrOutput) ToRulePreEvaluationFiltersPtrOutputWithContext(ctx context.Context) RulePreEvaluationFiltersPtrOutput {
+	return o
+}
+
+func (o RulePreEvaluationFiltersPtrOutput) Elem() RulePreEvaluationFiltersOutput {
+	return o.ApplyT(func(v *RulePreEvaluationFilters) RulePreEvaluationFilters {
+		if v != nil {
+			return *v
+		}
+		var ret RulePreEvaluationFilters
+		return ret
+	}).(RulePreEvaluationFiltersOutput)
+}
+
+// A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
+func (o RulePreEvaluationFiltersPtrOutput) AndConditions() RulePreEvaluationFilterArrayOutput {
+	return o.ApplyT(func(v *RulePreEvaluationFilters) []RulePreEvaluationFilter {
+		if v == nil {
+			return nil
+		}
+		return v.AndConditions
+	}).(RulePreEvaluationFilterArrayOutput)
+}
+
 // Information about the reference when the “referenceType“ is “URL“. Otherwise, null. (Supports variable injection in the “Value“ field.)
 type RuleReference struct {
 	// The type of the reference. ``DATE`` must be of type Epoch timestamp.
@@ -14066,9 +14586,8 @@ func (o RuleReferenceMapOutput) MapIndex(k pulumi.StringInput) RuleReferenceOutp
 }
 
 type RuleSendInAppNotificationAction struct {
-	Content   RuleNotificationContent             `pulumi:"content"`
-	Exclusion *RuleInAppNotificationRecipientType `pulumi:"exclusion"`
-	// The priority of the notification.
+	Content   RuleNotificationContent                  `pulumi:"content"`
+	Exclusion *RuleInAppNotificationRecipientType      `pulumi:"exclusion"`
 	Priority  *RuleSendInAppNotificationActionPriority `pulumi:"priority"`
 	Recipient RuleInAppNotificationRecipientType       `pulumi:"recipient"`
 }
@@ -14085,9 +14604,8 @@ type RuleSendInAppNotificationActionInput interface {
 }
 
 type RuleSendInAppNotificationActionArgs struct {
-	Content   RuleNotificationContentInput               `pulumi:"content"`
-	Exclusion RuleInAppNotificationRecipientTypePtrInput `pulumi:"exclusion"`
-	// The priority of the notification.
+	Content   RuleNotificationContentInput                    `pulumi:"content"`
+	Exclusion RuleInAppNotificationRecipientTypePtrInput      `pulumi:"exclusion"`
 	Priority  RuleSendInAppNotificationActionPriorityPtrInput `pulumi:"priority"`
 	Recipient RuleInAppNotificationRecipientTypeInput         `pulumi:"recipient"`
 }
@@ -14151,7 +14669,6 @@ func (o RuleSendInAppNotificationActionOutput) Exclusion() RuleInAppNotification
 	return o.ApplyT(func(v RuleSendInAppNotificationAction) *RuleInAppNotificationRecipientType { return v.Exclusion }).(RuleInAppNotificationRecipientTypePtrOutput)
 }
 
-// The priority of the notification.
 func (o RuleSendInAppNotificationActionOutput) Priority() RuleSendInAppNotificationActionPriorityPtrOutput {
 	return o.ApplyT(func(v RuleSendInAppNotificationAction) *RuleSendInAppNotificationActionPriority { return v.Priority }).(RuleSendInAppNotificationActionPriorityPtrOutput)
 }
@@ -21335,6 +21852,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AttributeConfigurationPropertiesPtrInput)(nil)).Elem(), AttributeConfigurationPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConstraintsPropertiesInput)(nil)).Elem(), ConstraintsPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConstraintsPropertiesPtrInput)(nil)).Elem(), ConstraintsPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ContactHooksPropertiesInput)(nil)).Elem(), ContactHooksPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ContactHooksPropertiesPtrInput)(nil)).Elem(), ContactHooksPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DataTableRecordPropertiesInput)(nil)).Elem(), DataTableRecordPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DataTableRecordValueInput)(nil)).Elem(), DataTableRecordValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DataTableRecordValueArrayInput)(nil)).Elem(), DataTableRecordValueArray{})
@@ -21506,6 +22025,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleNotificationContentInput)(nil)).Elem(), RuleNotificationContentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleNotificationRecipientTypeInput)(nil)).Elem(), RuleNotificationRecipientTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleNotificationRecipientTypePtrInput)(nil)).Elem(), RuleNotificationRecipientTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RulePreEvaluationFilterInput)(nil)).Elem(), RulePreEvaluationFilterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RulePreEvaluationFilterArrayInput)(nil)).Elem(), RulePreEvaluationFilterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RulePreEvaluationFiltersInput)(nil)).Elem(), RulePreEvaluationFiltersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RulePreEvaluationFiltersPtrInput)(nil)).Elem(), RulePreEvaluationFiltersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleReferenceInput)(nil)).Elem(), RuleReferenceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleReferenceMapInput)(nil)).Elem(), RuleReferenceMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleSendInAppNotificationActionInput)(nil)).Elem(), RuleSendInAppNotificationActionArgs{})
@@ -21610,6 +22133,8 @@ func init() {
 	pulumi.RegisterOutputType(AttributeConfigurationPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(ConstraintsPropertiesOutput{})
 	pulumi.RegisterOutputType(ConstraintsPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(ContactHooksPropertiesOutput{})
+	pulumi.RegisterOutputType(ContactHooksPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(DataTableRecordPropertiesOutput{})
 	pulumi.RegisterOutputType(DataTableRecordPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(DataTableRecordValueOutput{})
@@ -21793,6 +22318,10 @@ func init() {
 	pulumi.RegisterOutputType(RuleNotificationContentOutput{})
 	pulumi.RegisterOutputType(RuleNotificationRecipientTypeOutput{})
 	pulumi.RegisterOutputType(RuleNotificationRecipientTypePtrOutput{})
+	pulumi.RegisterOutputType(RulePreEvaluationFilterOutput{})
+	pulumi.RegisterOutputType(RulePreEvaluationFilterArrayOutput{})
+	pulumi.RegisterOutputType(RulePreEvaluationFiltersOutput{})
+	pulumi.RegisterOutputType(RulePreEvaluationFiltersPtrOutput{})
 	pulumi.RegisterOutputType(RuleReferenceOutput{})
 	pulumi.RegisterOutputType(RuleReferenceMapOutput{})
 	pulumi.RegisterOutputType(RuleSendInAppNotificationActionOutput{})

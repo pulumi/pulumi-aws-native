@@ -67,6 +67,11 @@ namespace Pulumi.AwsNative.RolesAnywhere
         /// Used to determine if a custom role session name will be accepted in a temporary credential request.
         /// </summary>
         public readonly bool? AcceptRoleSessionName;
+        public readonly string? AliasArn;
+        /// <summary>
+        /// The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        /// </summary>
+        public readonly string? AliasName;
         /// <summary>
         /// A mapping applied to the authenticating end-entity certificate.
         /// </summary>
@@ -112,6 +117,10 @@ namespace Pulumi.AwsNative.RolesAnywhere
         private GetProfileResult(
             bool? acceptRoleSessionName,
 
+            string? aliasArn,
+
+            string? aliasName,
+
             ImmutableArray<Outputs.ProfileAttributeMapping> attributeMappings,
 
             double? durationSeconds,
@@ -133,6 +142,8 @@ namespace Pulumi.AwsNative.RolesAnywhere
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags)
         {
             AcceptRoleSessionName = acceptRoleSessionName;
+            AliasArn = aliasArn;
+            AliasName = aliasName;
             AttributeMappings = attributeMappings;
             DurationSeconds = durationSeconds;
             Enabled = enabled;

@@ -152,6 +152,9 @@
         },
         "PrivateEndpointOverrides" : {
           "$ref" : "#/definitions/PrivateEndpointOverridesList"
+        },
+        "CertificateConfigurations" : {
+          "$ref" : "#/definitions/CertificateConfigurationsList"
         }
       },
       "required" : [ "DiscoveryUrl" ],
@@ -212,8 +215,8 @@
     },
     "DiscoveryUrl" : {
       "type" : "string",
-      "pattern" : "^.+/\\.well-known/openid-configuration$",
-      "description" : "OpenID Connect discovery URL"
+      "pattern" : "^[^\\s?#]+/\\.well-known/(openid-configuration|oauth-authorization-server)(/[^\\s?#]+)?$",
+      "description" : "OpenID Connect discovery URL or OAuth 2.0 authorization server metadata URL"
     },
     "AllowedAudienceList" : {
       "type" : "array",
@@ -354,6 +357,13 @@
       "minLength" : 1,
       "maxLength" : 1024,
       "description" : "ARN of the workload identity"
+    },
+    "WorkloadIdentityTemplateArn" : {
+      "type" : "string",
+      "description" : "ARN of the IAM workload identity template that the runtime's workload identity is issued from",
+      "minLength" : 1,
+      "maxLength" : 1011,
+      "pattern" : "^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$"
     },
     "AgentRuntimeArtifact" : {
       "type" : "object",
@@ -612,6 +622,9 @@
       "properties" : {
         "CapacityProviderArn" : {
           "$ref" : "#/definitions/CapacityProviderArn"
+        },
+        "OperatingSystemConfiguration" : {
+          "$ref" : "#/definitions/OperatingSystemConfiguration"
         }
       },
       "required" : [ "CapacityProviderArn" ],
@@ -638,6 +651,42 @@
       "required" : [ "VolumeName", "MountPath" ],
       "additionalProperties" : false
     },
+    "S3BucketMountConfiguration" : {
+      "type" : "object",
+      "description" : "Configuration for mounting an S3 bucket into the session with Mountpoint for Amazon S3",
+      "properties" : {
+        "Bucket" : {
+          "type" : "string",
+          "description" : "Name of the S3 bucket to mount",
+          "minLength" : 3,
+          "maxLength" : 63
+        },
+        "MountPath" : {
+          "$ref" : "#/definitions/MountPath"
+        },
+        "Prefix" : {
+          "type" : "string",
+          "description" : "S3 key prefix to mount. A trailing / is added if missing. May contain the {runtimeSessionId} placeholder, which is replaced with the session ID; that session ID must be 33-256 letters, digits, - or _, starting with a letter or digit. If omitted, the whole bucket is mounted",
+          "minLength" : 1,
+          "maxLength" : 1024,
+          "pattern" : "^[a-zA-Z0-9{][a-zA-Z0-9!_.*'()/{}-]*$"
+        },
+        "S3BucketOwner" : {
+          "type" : "string",
+          "description" : "AWS account ID of the expected bucket owner. Defaults to the runtime's account",
+          "pattern" : "^[0-9]{12}$"
+        },
+        "S3BucketRegion" : {
+          "type" : "string",
+          "description" : "Region of the S3 bucket. Defaults to the runtime's region",
+          "minLength" : 1,
+          "maxLength" : 32,
+          "pattern" : "^([a-z]+-){2,3}\\d+$"
+        }
+      },
+      "required" : [ "Bucket", "MountPath" ],
+      "additionalProperties" : false
+    },
     "FilesystemConfiguration" : {
       "type" : "object",
       "description" : "Filesystem configuration for the runtime",
@@ -653,6 +702,9 @@
         },
         "CapacityProviderVolume" : {
           "$ref" : "#/definitions/CapacityProviderVolumeConfiguration"
+        },
+        "S3BucketMount" : {
+          "$ref" : "#/definitions/S3BucketMountConfiguration"
         }
       },
       "additionalProperties" : false
@@ -665,6 +717,120 @@
       },
       "minItems" : 0,
       "maxItems" : 5,
+      "insertionOrder" : false
+    },
+    "RuntimeHooksConfiguration" : {
+      "type" : "object",
+      "description" : "Lifecycle hooks that the platform runs at fixed points in the runtime's lifecycle",
+      "properties" : {
+        "Build" : {
+          "$ref" : "#/definitions/BuildLifecycleHooks"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "BuildLifecycleHooks" : {
+      "type" : "object",
+      "description" : "Hooks that run while the platform builds a runtime version, before any session exists",
+      "properties" : {
+        "Warmup" : {
+          "$ref" : "#/definitions/LifecycleHook"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "LifecycleHook" : {
+      "type" : "object",
+      "description" : "A lifecycle hook and the action it runs",
+      "properties" : {
+        "Action" : {
+          "$ref" : "#/definitions/LifecycleHookAction"
+        }
+      },
+      "required" : [ "Action" ],
+      "additionalProperties" : false
+    },
+    "LifecycleHookAction" : {
+      "type" : "object",
+      "description" : "The action a lifecycle hook runs. HttpPost is the only action.",
+      "properties" : {
+        "HttpPost" : {
+          "$ref" : "#/definitions/HttpPostLifecycleHookAction"
+        }
+      },
+      "required" : [ "HttpPost" ],
+      "additionalProperties" : false
+    },
+    "HttpPostLifecycleHookAction" : {
+      "type" : "object",
+      "description" : "Sends an HTTP POST to the agent's container. Any 2xx response ends the hook; anything else fails it. The path and port must not be a route the platform already calls on the container, such as the protocol's invocation path or the default health check.",
+      "properties" : {
+        "Path" : {
+          "$ref" : "#/definitions/LifecycleHookPath"
+        },
+        "Port" : {
+          "type" : "integer",
+          "minimum" : 8000,
+          "maximum" : 12000,
+          "description" : "Port in the agent's container the platform sends the POST to. Defaults to the runtime's server port."
+        }
+      },
+      "required" : [ "Path" ],
+      "additionalProperties" : false
+    },
+    "LifecycleHookPath" : {
+      "type" : "string",
+      "description" : "Path the platform sends the POST to. Must start with a slash.",
+      "minLength" : 1,
+      "maxLength" : 32,
+      "pattern" : "^/[A-Za-z0-9._~/-]*$"
+    },
+    "ResourceConfiguration" : {
+      "type" : "object",
+      "description" : "Resource configuration for an agent runtime",
+      "properties" : {
+        "MinimumMemoryInMiB" : {
+          "type" : "integer",
+          "description" : "The minimum amount of memory in MiB to allocate to the agent runtime"
+        }
+      },
+      "required" : [ "MinimumMemoryInMiB" ],
+      "additionalProperties" : false
+    },
+    "ResourceConfigurations" : {
+      "type" : "array",
+      "description" : "List of resource configurations for an agent runtime",
+      "items" : {
+        "$ref" : "#/definitions/ResourceConfiguration"
+      },
+      "minItems" : 0,
+      "maxItems" : 1,
+      "insertionOrder" : false
+    },
+    "CpuArchitecture" : {
+      "type" : "string",
+      "description" : "CPU architecture for the agent runtime",
+      "enum" : [ "ARM64", "X86_64" ]
+    },
+    "CpuConfiguration" : {
+      "type" : "object",
+      "description" : "CPU configuration for the agent runtime",
+      "properties" : {
+        "Architecture" : {
+          "$ref" : "#/definitions/CpuArchitecture"
+        }
+      },
+      "required" : [ "Architecture" ],
+      "additionalProperties" : false
+    },
+    "CpuConfigurations" : {
+      "type" : "array",
+      "description" : "List of CPU configurations for the agent runtime",
+      "items" : {
+        "$ref" : "#/definitions/CpuConfiguration"
+      },
+      "minItems" : 0,
+      "maxItems" : 1,
       "insertionOrder" : false
     },
     "PrivateEndpoint" : {
@@ -778,6 +944,90 @@
       "items" : {
         "$ref" : "#/definitions/PrivateEndpointOverride"
       }
+    },
+    "PrivilegeMode" : {
+      "type" : "string",
+      "description" : "The privilege mode for the operating system",
+      "enum" : [ "STANDARD", "PRIVILEGED" ]
+    },
+    "LinuxOperatingSystemConfiguration" : {
+      "type" : "object",
+      "description" : "Linux-specific operating system configuration",
+      "properties" : {
+        "PrivilegeMode" : {
+          "$ref" : "#/definitions/PrivilegeMode"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "OperatingSystemConfiguration" : {
+      "type" : "object",
+      "description" : "Operating system configuration for the agent runtime",
+      "properties" : {
+        "Linux" : {
+          "$ref" : "#/definitions/LinuxOperatingSystemConfiguration"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "CertificateConfigurationsList" : {
+      "type" : "array",
+      "description" : "Private certificate authority (CA) configurations for the identity provider, referenced by Amazon S3 object or AWS Secrets Manager secret",
+      "minItems" : 1,
+      "maxItems" : 1,
+      "insertionOrder" : false,
+      "items" : {
+        "$ref" : "#/definitions/CertificateConfiguration"
+      }
+    },
+    "CertificateConfiguration" : {
+      "type" : "object",
+      "description" : "A reference to a private CA certificate. Specify exactly one certificate source.",
+      "properties" : {
+        "S3" : {
+          "$ref" : "#/definitions/S3CertificateConfiguration"
+        },
+        "SecretsManager" : {
+          "$ref" : "#/definitions/SecretsManagerCertificateConfiguration"
+        }
+      },
+      "oneOf" : [ {
+        "required" : [ "S3" ]
+      }, {
+        "required" : [ "SecretsManager" ]
+      } ],
+      "additionalProperties" : false
+    },
+    "S3CertificateConfiguration" : {
+      "type" : "object",
+      "description" : "A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object",
+      "properties" : {
+        "Uri" : {
+          "type" : "string",
+          "description" : "The URI of the Amazon S3 object that contains the PEM-encoded certificate",
+          "pattern" : "^s3://.{1,2043}$"
+        },
+        "BucketOwnerAccountId" : {
+          "type" : "string",
+          "description" : "The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket",
+          "pattern" : "^[0-9]{12}$"
+        }
+      },
+      "required" : [ "Uri" ],
+      "additionalProperties" : false
+    },
+    "SecretsManagerCertificateConfiguration" : {
+      "type" : "object",
+      "description" : "A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret",
+      "properties" : {
+        "SecretArn" : {
+          "type" : "string",
+          "description" : "The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate",
+          "pattern" : "^arn:aws(-[^:]+)?:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:.+$"
+        }
+      },
+      "required" : [ "SecretArn" ],
+      "additionalProperties" : false
     }
   },
   "properties" : {
@@ -841,6 +1091,21 @@
       "$ref" : "#/definitions/CapacityProviderConfiguration",
       "description" : "Capacity provider configuration for the agent runtime"
     },
+    "HooksConfiguration" : {
+      "$ref" : "#/definitions/RuntimeHooksConfiguration",
+      "description" : "Lifecycle hooks for the agent runtime"
+    },
+    "ResourceConfigurations" : {
+      "$ref" : "#/definitions/ResourceConfigurations",
+      "description" : "Resource configurations for the agent runtime"
+    },
+    "WorkloadIdentityTemplateArn" : {
+      "$ref" : "#/definitions/WorkloadIdentityTemplateArn"
+    },
+    "CpuConfigurations" : {
+      "$ref" : "#/definitions/CpuConfigurations",
+      "description" : "CPU configurations for the agent runtime"
+    },
     "AgentRuntimeVersion" : {
       "$ref" : "#/definitions/AgentRuntimeVersion",
       "description" : "Version of the Agent"
@@ -871,22 +1136,24 @@
   },
   "primaryIdentifier" : [ "/properties/AgentRuntimeId" ],
   "required" : [ "AgentRuntimeName", "AgentRuntimeArtifact", "RoleArn" ],
-  "createOnlyProperties" : [ "/properties/AgentRuntimeName" ],
+  "createOnlyProperties" : [ "/properties/AgentRuntimeName", "/properties/CpuConfigurations" ],
   "readOnlyProperties" : [ "/properties/AgentRuntimeArn", "/properties/AgentRuntimeId", "/properties/AgentRuntimeVersion", "/properties/Status", "/properties/CreatedAt", "/properties/LastUpdatedAt", "/properties/WorkloadIdentityDetails", "/properties/FailureReason" ],
   "replacementStrategy" : "create_then_delete",
   "handlers" : {
     "create" : {
-      "permissions" : [ "bedrock-agentcore:CreateAgentRuntime", "bedrock-agentcore:CreateAgentRuntimeEndpoint", "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:CreateWorkloadIdentity", "bedrock-agentcore:TagResource", "bedrock-agentcore:ListTagsForResource", "bedrock-agentcore:PassCapacityProvider", "iam:CreateServiceLinkedRole", "iam:PassRole", "s3:GetObject", "s3:GetObjectVersion", "kms:Decrypt", "vpc-lattice:GetResourceConfiguration", "vpc-lattice:CreateServiceNetworkResourceAssociation", "vpc-lattice:GetServiceNetworkResourceAssociation", "vpc-lattice:ListServiceNetworkResourceAssociations", "vpc-lattice:AssociateViaAWSService", "ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:CreateNetworkInterface" ]
+      "timeoutInMinutes" : 35,
+      "permissions" : [ "bedrock-agentcore:CreateAgentRuntime", "bedrock-agentcore:CreateAgentRuntimeEndpoint", "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:CreateWorkloadIdentity", "bedrock-agentcore:TagResource", "bedrock-agentcore:ListTagsForResource", "bedrock-agentcore:PassCapacityProvider", "iam:CreateServiceLinkedRole", "iam:PassRole", "iam:PassWorkloadIdentityTemplate", "s3:GetObject", "s3:GetObjectVersion", "kms:Decrypt", "vpc-lattice:GetResourceConfiguration", "vpc-lattice:CreateServiceNetworkResourceAssociation", "vpc-lattice:GetServiceNetworkResourceAssociation", "vpc-lattice:ListServiceNetworkResourceAssociations", "vpc-lattice:AssociateViaAWSService", "vpc-lattice:DeleteServiceNetworkResourceAssociation", "ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:CreateNetworkInterface", "secretsmanager:GetSecretValue" ]
     },
     "read" : {
       "permissions" : [ "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:ListTagsForResource" ]
     },
     "update" : {
-      "permissions" : [ "bedrock-agentcore:UpdateAgentRuntime", "bedrock-agentcore:UpdateAgentRuntimeEndpoint", "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:TagResource", "bedrock-agentcore:UntagResource", "bedrock-agentcore:ListTagsForResource", "bedrock-agentcore:PassCapacityProvider", "iam:CreateServiceLinkedRole", "iam:PassRole", "s3:GetObject", "s3:GetObjectVersion", "kms:Decrypt", "vpc-lattice:GetResourceConfiguration", "vpc-lattice:CreateServiceNetworkResourceAssociation", "vpc-lattice:GetServiceNetworkResourceAssociation", "vpc-lattice:ListServiceNetworkResourceAssociations", "vpc-lattice:AssociateViaAWSService", "ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:CreateNetworkInterface" ]
+      "timeoutInMinutes" : 35,
+      "permissions" : [ "bedrock-agentcore:UpdateAgentRuntime", "bedrock-agentcore:UpdateAgentRuntimeEndpoint", "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "bedrock-agentcore:TagResource", "bedrock-agentcore:UntagResource", "bedrock-agentcore:ListTagsForResource", "bedrock-agentcore:PassCapacityProvider", "iam:CreateServiceLinkedRole", "iam:PassRole", "iam:PassWorkloadIdentityTemplate", "s3:GetObject", "s3:GetObjectVersion", "kms:Decrypt", "vpc-lattice:GetResourceConfiguration", "vpc-lattice:CreateServiceNetworkResourceAssociation", "vpc-lattice:GetServiceNetworkResourceAssociation", "vpc-lattice:ListServiceNetworkResourceAssociations", "vpc-lattice:AssociateViaAWSService", "vpc-lattice:DeleteServiceNetworkResourceAssociation", "ec2:DescribeVpcs", "ec2:DescribeSubnets", "ec2:DescribeSecurityGroups", "ec2:CreateNetworkInterface", "secretsmanager:GetSecretValue" ]
     },
     "delete" : {
-      "permissions" : [ "bedrock-agentcore:DeleteAgentRuntime", "bedrock-agentcore:DeleteAgentRuntimeEndpoint", "bedrock-agentcore:DeleteWorkloadIdentity", "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint" ],
-      "timeoutInMinutes" : 60
+      "timeoutInMinutes" : 130,
+      "permissions" : [ "bedrock-agentcore:DeleteAgentRuntime", "bedrock-agentcore:DeleteAgentRuntimeEndpoint", "bedrock-agentcore:DeleteWorkloadIdentity", "bedrock-agentcore:GetAgentRuntime", "bedrock-agentcore:GetAgentRuntimeEndpoint", "vpc-lattice:DeleteServiceNetworkResourceAssociation" ]
     },
     "list" : {
       "permissions" : [ "bedrock-agentcore:ListAgentRuntimes", "bedrock-agentcore:ListAgentRuntimeEndpoints" ]

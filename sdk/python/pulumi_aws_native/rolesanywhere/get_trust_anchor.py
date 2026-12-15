@@ -26,7 +26,16 @@ __all__ = [
 
 @pulumi.output_type
 class GetTrustAnchorResult:
-    def __init__(__self__, enabled=None, name=None, notification_settings=None, source=None, tags=None, trust_anchor_arn=None, trust_anchor_id=None):
+    def __init__(__self__, alias_arn=None, alias_name=None, crl_dp_revocation_enabled=None, enabled=None, name=None, notification_settings=None, source=None, tags=None, trust_anchor_arn=None, trust_anchor_id=None):
+        if alias_arn and not isinstance(alias_arn, str):
+            raise TypeError("Expected argument 'alias_arn' to be a str")
+        pulumi.set(__self__, "alias_arn", alias_arn)
+        if alias_name and not isinstance(alias_name, str):
+            raise TypeError("Expected argument 'alias_name' to be a str")
+        pulumi.set(__self__, "alias_name", alias_name)
+        if crl_dp_revocation_enabled and not isinstance(crl_dp_revocation_enabled, bool):
+            raise TypeError("Expected argument 'crl_dp_revocation_enabled' to be a bool")
+        pulumi.set(__self__, "crl_dp_revocation_enabled", crl_dp_revocation_enabled)
         if enabled and not isinstance(enabled, bool):
             raise TypeError("Expected argument 'enabled' to be a bool")
         pulumi.set(__self__, "enabled", enabled)
@@ -48,6 +57,24 @@ class GetTrustAnchorResult:
         if trust_anchor_id and not isinstance(trust_anchor_id, str):
             raise TypeError("Expected argument 'trust_anchor_id' to be a str")
         pulumi.set(__self__, "trust_anchor_id", trust_anchor_id)
+
+    @_builtins.property
+    @pulumi.getter(name="aliasArn")
+    def alias_arn(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "alias_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="aliasName")
+    def alias_name(self) -> Optional[_builtins.str]:
+        """
+        The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        """
+        return pulumi.get(self, "alias_name")
+
+    @_builtins.property
+    @pulumi.getter(name="crlDpRevocationEnabled")
+    def crl_dp_revocation_enabled(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "crl_dp_revocation_enabled")
 
     @_builtins.property
     @pulumi.getter
@@ -112,6 +139,9 @@ class AwaitableGetTrustAnchorResult(GetTrustAnchorResult):
         if False:
             yield self
         return GetTrustAnchorResult(
+            alias_arn=self.alias_arn,
+            alias_name=self.alias_name,
+            crl_dp_revocation_enabled=self.crl_dp_revocation_enabled,
             enabled=self.enabled,
             name=self.name,
             notification_settings=self.notification_settings,
@@ -134,6 +164,9 @@ def get_trust_anchor(trust_anchor_id: Optional[_builtins.str] = None,
     __ret__ = pulumi.runtime.invoke('aws-native:rolesanywhere:getTrustAnchor', __args__, opts=opts, typ=GetTrustAnchorResult).value
 
     return AwaitableGetTrustAnchorResult(
+        alias_arn=pulumi.get(__ret__, 'alias_arn'),
+        alias_name=pulumi.get(__ret__, 'alias_name'),
+        crl_dp_revocation_enabled=pulumi.get(__ret__, 'crl_dp_revocation_enabled'),
         enabled=pulumi.get(__ret__, 'enabled'),
         name=pulumi.get(__ret__, 'name'),
         notification_settings=pulumi.get(__ret__, 'notification_settings'),
@@ -153,6 +186,9 @@ def get_trust_anchor_output(trust_anchor_id: pulumi.Input[Optional[_builtins.str
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('aws-native:rolesanywhere:getTrustAnchor', __args__, opts=opts, typ=GetTrustAnchorResult)
     return __ret__.apply(lambda __response__: GetTrustAnchorResult(
+        alias_arn=pulumi.get(__response__, 'alias_arn'),
+        alias_name=pulumi.get(__response__, 'alias_name'),
+        crl_dp_revocation_enabled=pulumi.get(__response__, 'crl_dp_revocation_enabled'),
         enabled=pulumi.get(__response__, 'enabled'),
         name=pulumi.get(__response__, 'name'),
         notification_settings=pulumi.get(__response__, 'notification_settings'),

@@ -20,6 +20,7 @@ __all__ = [
     'RegistryScanningConfigurationRepositoryFilter',
     'RegistryScanningConfigurationScanningRule',
     'ReplicationConfiguration',
+    'ReplicationConfigurationDeleteReplication',
     'ReplicationConfigurationReplicationDestination',
     'ReplicationConfigurationReplicationRule',
     'ReplicationConfigurationRepositoryFilter',
@@ -162,6 +163,29 @@ class ReplicationConfiguration(dict):
 
 
 @pulumi.output_type
+class ReplicationConfigurationDeleteReplication(dict):
+    """
+    The delete replication configuration for a replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals in the source registry to the replication destinations.
+    """
+    def __init__(__self__, *,
+                 enabled: _builtins.bool):
+        """
+        The delete replication configuration for a replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals in the source registry to the replication destinations.
+
+        :param _builtins.bool enabled: Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals.
+        """
+        return pulumi.get(self, "enabled")
+
+
+@pulumi.output_type
 class ReplicationConfigurationReplicationDestination(dict):
     """
     An array of objects representing the destination for a replication rule.
@@ -220,7 +244,9 @@ class ReplicationConfigurationReplicationRule(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "repositoryFilters":
+        if key == "deleteReplication":
+            suggest = "delete_replication"
+        elif key == "repositoryFilters":
             suggest = "repository_filters"
 
         if suggest:
@@ -236,14 +262,18 @@ class ReplicationConfigurationReplicationRule(dict):
 
     def __init__(__self__, *,
                  destinations: Sequence['outputs.ReplicationConfigurationReplicationDestination'],
+                 delete_replication: Optional['outputs.ReplicationConfigurationDeleteReplication'] = None,
                  repository_filters: Optional[Sequence['outputs.ReplicationConfigurationRepositoryFilter']] = None):
         """
         An array of objects representing the replication destinations and repository filters for a replication configuration.
 
         :param Sequence['ReplicationConfigurationReplicationDestination'] destinations: An array of objects representing the destination for a replication rule.
+        :param 'ReplicationConfigurationDeleteReplication' delete_replication: The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
         :param Sequence['ReplicationConfigurationRepositoryFilter'] repository_filters: An array of objects representing the filters for a replication rule. Specifying a repository filter for a replication rule provides a method for controlling which repositories in a private registry are replicated.
         """
         pulumi.set(__self__, "destinations", destinations)
+        if delete_replication is not None:
+            pulumi.set(__self__, "delete_replication", delete_replication)
         if repository_filters is not None:
             pulumi.set(__self__, "repository_filters", repository_filters)
 
@@ -254,6 +284,14 @@ class ReplicationConfigurationReplicationRule(dict):
         An array of objects representing the destination for a replication rule.
         """
         return pulumi.get(self, "destinations")
+
+    @_builtins.property
+    @pulumi.getter(name="deleteReplication")
+    def delete_replication(self) -> Optional['outputs.ReplicationConfigurationDeleteReplication']:
+        """
+        The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
+        """
+        return pulumi.get(self, "delete_replication")
 
     @_builtins.property
     @pulumi.getter(name="repositoryFilters")

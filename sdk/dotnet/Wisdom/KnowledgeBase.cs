@@ -67,7 +67,7 @@ namespace Pulumi.AwsNative.Wisdom
         /// The tags used to organize, track, or control access for this resource.
         /// </summary>
         [Output("tags")]
-        public Output<ImmutableArray<Pulumi.AwsNative.Outputs.CreateOnlyTag>> Tags { get; private set; } = null!;
+        public Output<ImmutableArray<Pulumi.AwsNative.Outputs.Tag>> Tags { get; private set; } = null!;
 
         /// <summary>
         /// Contains details about how to ingest the documents in a data source.
@@ -105,7 +105,6 @@ namespace Pulumi.AwsNative.Wisdom
                     "name",
                     "serverSideEncryptionConfiguration",
                     "sourceConfiguration",
-                    "tags[*]",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -166,14 +165,14 @@ namespace Pulumi.AwsNative.Wisdom
         public InputUnion<Inputs.KnowledgeBaseSourceConfiguration0PropertiesArgs, Inputs.KnowledgeBaseSourceConfiguration1PropertiesArgs>? SourceConfiguration { get; set; }
 
         [Input("tags")]
-        private InputList<Pulumi.AwsNative.Inputs.CreateOnlyTagArgs>? _tags;
+        private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;
 
         /// <summary>
         /// The tags used to organize, track, or control access for this resource.
         /// </summary>
-        public InputList<Pulumi.AwsNative.Inputs.CreateOnlyTagArgs> Tags
+        public InputList<Pulumi.AwsNative.Inputs.TagArgs> Tags
         {
-            get => _tags ?? (_tags = new InputList<Pulumi.AwsNative.Inputs.CreateOnlyTagArgs>());
+            get => _tags ?? (_tags = new InputList<Pulumi.AwsNative.Inputs.TagArgs>());
             set => _tags = value;
         }
 

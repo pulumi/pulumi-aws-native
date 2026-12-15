@@ -131,6 +131,314 @@ func (o GroupPolicyTypeArrayOutput) Index(i pulumi.IntInput) GroupPolicyTypeOutp
 	}).(GroupPolicyTypeOutput)
 }
 
+// Configuration that maps claims from an OIDC identity provider token into trusted context.
+type OidcProviderContextProvider struct {
+	// The list of key definitions that map source keys from the identity provider to target context keys.
+	KeyDefinitionList []OidcProviderContextProviderKeyDefinition `pulumi:"keyDefinitionList"`
+	// The source key from the identity provider token used to derive the subject.
+	SubjectSourceKey string `pulumi:"subjectSourceKey"`
+	// The source key from the identity provider token used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+	SubjectTypeSourceKey *string `pulumi:"subjectTypeSourceKey"`
+	// The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+	SubjectTypeValue *string `pulumi:"subjectTypeValue"`
+}
+
+// OidcProviderContextProviderInput is an input type that accepts OidcProviderContextProviderArgs and OidcProviderContextProviderOutput values.
+// You can construct a concrete instance of `OidcProviderContextProviderInput` via:
+//
+//	OidcProviderContextProviderArgs{...}
+type OidcProviderContextProviderInput interface {
+	pulumi.Input
+
+	ToOidcProviderContextProviderOutput() OidcProviderContextProviderOutput
+	ToOidcProviderContextProviderOutputWithContext(context.Context) OidcProviderContextProviderOutput
+}
+
+// Configuration that maps claims from an OIDC identity provider token into trusted context.
+type OidcProviderContextProviderArgs struct {
+	// The list of key definitions that map source keys from the identity provider to target context keys.
+	KeyDefinitionList OidcProviderContextProviderKeyDefinitionArrayInput `pulumi:"keyDefinitionList"`
+	// The source key from the identity provider token used to derive the subject.
+	SubjectSourceKey pulumi.StringInput `pulumi:"subjectSourceKey"`
+	// The source key from the identity provider token used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+	SubjectTypeSourceKey pulumi.StringPtrInput `pulumi:"subjectTypeSourceKey"`
+	// The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+	SubjectTypeValue pulumi.StringPtrInput `pulumi:"subjectTypeValue"`
+}
+
+func (OidcProviderContextProviderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OidcProviderContextProvider)(nil)).Elem()
+}
+
+func (i OidcProviderContextProviderArgs) ToOidcProviderContextProviderOutput() OidcProviderContextProviderOutput {
+	return i.ToOidcProviderContextProviderOutputWithContext(context.Background())
+}
+
+func (i OidcProviderContextProviderArgs) ToOidcProviderContextProviderOutputWithContext(ctx context.Context) OidcProviderContextProviderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OidcProviderContextProviderOutput)
+}
+
+func (i OidcProviderContextProviderArgs) ToOidcProviderContextProviderPtrOutput() OidcProviderContextProviderPtrOutput {
+	return i.ToOidcProviderContextProviderPtrOutputWithContext(context.Background())
+}
+
+func (i OidcProviderContextProviderArgs) ToOidcProviderContextProviderPtrOutputWithContext(ctx context.Context) OidcProviderContextProviderPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OidcProviderContextProviderOutput).ToOidcProviderContextProviderPtrOutputWithContext(ctx)
+}
+
+// OidcProviderContextProviderPtrInput is an input type that accepts OidcProviderContextProviderArgs, OidcProviderContextProviderPtr and OidcProviderContextProviderPtrOutput values.
+// You can construct a concrete instance of `OidcProviderContextProviderPtrInput` via:
+//
+//	        OidcProviderContextProviderArgs{...}
+//
+//	or:
+//
+//	        nil
+type OidcProviderContextProviderPtrInput interface {
+	pulumi.Input
+
+	ToOidcProviderContextProviderPtrOutput() OidcProviderContextProviderPtrOutput
+	ToOidcProviderContextProviderPtrOutputWithContext(context.Context) OidcProviderContextProviderPtrOutput
+}
+
+type oidcProviderContextProviderPtrType OidcProviderContextProviderArgs
+
+func OidcProviderContextProviderPtr(v *OidcProviderContextProviderArgs) OidcProviderContextProviderPtrInput {
+	return (*oidcProviderContextProviderPtrType)(v)
+}
+
+func (*oidcProviderContextProviderPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OidcProviderContextProvider)(nil)).Elem()
+}
+
+func (i *oidcProviderContextProviderPtrType) ToOidcProviderContextProviderPtrOutput() OidcProviderContextProviderPtrOutput {
+	return i.ToOidcProviderContextProviderPtrOutputWithContext(context.Background())
+}
+
+func (i *oidcProviderContextProviderPtrType) ToOidcProviderContextProviderPtrOutputWithContext(ctx context.Context) OidcProviderContextProviderPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OidcProviderContextProviderPtrOutput)
+}
+
+// Configuration that maps claims from an OIDC identity provider token into trusted context.
+type OidcProviderContextProviderOutput struct{ *pulumi.OutputState }
+
+func (OidcProviderContextProviderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OidcProviderContextProvider)(nil)).Elem()
+}
+
+func (o OidcProviderContextProviderOutput) ToOidcProviderContextProviderOutput() OidcProviderContextProviderOutput {
+	return o
+}
+
+func (o OidcProviderContextProviderOutput) ToOidcProviderContextProviderOutputWithContext(ctx context.Context) OidcProviderContextProviderOutput {
+	return o
+}
+
+func (o OidcProviderContextProviderOutput) ToOidcProviderContextProviderPtrOutput() OidcProviderContextProviderPtrOutput {
+	return o.ToOidcProviderContextProviderPtrOutputWithContext(context.Background())
+}
+
+func (o OidcProviderContextProviderOutput) ToOidcProviderContextProviderPtrOutputWithContext(ctx context.Context) OidcProviderContextProviderPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OidcProviderContextProvider) *OidcProviderContextProvider {
+		return &v
+	}).(OidcProviderContextProviderPtrOutput)
+}
+
+// The list of key definitions that map source keys from the identity provider to target context keys.
+func (o OidcProviderContextProviderOutput) KeyDefinitionList() OidcProviderContextProviderKeyDefinitionArrayOutput {
+	return o.ApplyT(func(v OidcProviderContextProvider) []OidcProviderContextProviderKeyDefinition {
+		return v.KeyDefinitionList
+	}).(OidcProviderContextProviderKeyDefinitionArrayOutput)
+}
+
+// The source key from the identity provider token used to derive the subject.
+func (o OidcProviderContextProviderOutput) SubjectSourceKey() pulumi.StringOutput {
+	return o.ApplyT(func(v OidcProviderContextProvider) string { return v.SubjectSourceKey }).(pulumi.StringOutput)
+}
+
+// The source key from the identity provider token used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+func (o OidcProviderContextProviderOutput) SubjectTypeSourceKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OidcProviderContextProvider) *string { return v.SubjectTypeSourceKey }).(pulumi.StringPtrOutput)
+}
+
+// The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+func (o OidcProviderContextProviderOutput) SubjectTypeValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OidcProviderContextProvider) *string { return v.SubjectTypeValue }).(pulumi.StringPtrOutput)
+}
+
+type OidcProviderContextProviderPtrOutput struct{ *pulumi.OutputState }
+
+func (OidcProviderContextProviderPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OidcProviderContextProvider)(nil)).Elem()
+}
+
+func (o OidcProviderContextProviderPtrOutput) ToOidcProviderContextProviderPtrOutput() OidcProviderContextProviderPtrOutput {
+	return o
+}
+
+func (o OidcProviderContextProviderPtrOutput) ToOidcProviderContextProviderPtrOutputWithContext(ctx context.Context) OidcProviderContextProviderPtrOutput {
+	return o
+}
+
+func (o OidcProviderContextProviderPtrOutput) Elem() OidcProviderContextProviderOutput {
+	return o.ApplyT(func(v *OidcProviderContextProvider) OidcProviderContextProvider {
+		if v != nil {
+			return *v
+		}
+		var ret OidcProviderContextProvider
+		return ret
+	}).(OidcProviderContextProviderOutput)
+}
+
+// The list of key definitions that map source keys from the identity provider to target context keys.
+func (o OidcProviderContextProviderPtrOutput) KeyDefinitionList() OidcProviderContextProviderKeyDefinitionArrayOutput {
+	return o.ApplyT(func(v *OidcProviderContextProvider) []OidcProviderContextProviderKeyDefinition {
+		if v == nil {
+			return nil
+		}
+		return v.KeyDefinitionList
+	}).(OidcProviderContextProviderKeyDefinitionArrayOutput)
+}
+
+// The source key from the identity provider token used to derive the subject.
+func (o OidcProviderContextProviderPtrOutput) SubjectSourceKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OidcProviderContextProvider) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SubjectSourceKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// The source key from the identity provider token used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+func (o OidcProviderContextProviderPtrOutput) SubjectTypeSourceKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OidcProviderContextProvider) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubjectTypeSourceKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+func (o OidcProviderContextProviderPtrOutput) SubjectTypeValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OidcProviderContextProvider) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubjectTypeValue
+	}).(pulumi.StringPtrOutput)
+}
+
+// A mapping from a source key in the identity provider token to a target context key.
+type OidcProviderContextProviderKeyDefinition struct {
+	// The key in the identity provider token.
+	SourceKey string `pulumi:"sourceKey"`
+	// The target context key the source key maps to.
+	TargetKey *string `pulumi:"targetKey"`
+}
+
+// OidcProviderContextProviderKeyDefinitionInput is an input type that accepts OidcProviderContextProviderKeyDefinitionArgs and OidcProviderContextProviderKeyDefinitionOutput values.
+// You can construct a concrete instance of `OidcProviderContextProviderKeyDefinitionInput` via:
+//
+//	OidcProviderContextProviderKeyDefinitionArgs{...}
+type OidcProviderContextProviderKeyDefinitionInput interface {
+	pulumi.Input
+
+	ToOidcProviderContextProviderKeyDefinitionOutput() OidcProviderContextProviderKeyDefinitionOutput
+	ToOidcProviderContextProviderKeyDefinitionOutputWithContext(context.Context) OidcProviderContextProviderKeyDefinitionOutput
+}
+
+// A mapping from a source key in the identity provider token to a target context key.
+type OidcProviderContextProviderKeyDefinitionArgs struct {
+	// The key in the identity provider token.
+	SourceKey pulumi.StringInput `pulumi:"sourceKey"`
+	// The target context key the source key maps to.
+	TargetKey pulumi.StringPtrInput `pulumi:"targetKey"`
+}
+
+func (OidcProviderContextProviderKeyDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OidcProviderContextProviderKeyDefinition)(nil)).Elem()
+}
+
+func (i OidcProviderContextProviderKeyDefinitionArgs) ToOidcProviderContextProviderKeyDefinitionOutput() OidcProviderContextProviderKeyDefinitionOutput {
+	return i.ToOidcProviderContextProviderKeyDefinitionOutputWithContext(context.Background())
+}
+
+func (i OidcProviderContextProviderKeyDefinitionArgs) ToOidcProviderContextProviderKeyDefinitionOutputWithContext(ctx context.Context) OidcProviderContextProviderKeyDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OidcProviderContextProviderKeyDefinitionOutput)
+}
+
+// OidcProviderContextProviderKeyDefinitionArrayInput is an input type that accepts OidcProviderContextProviderKeyDefinitionArray and OidcProviderContextProviderKeyDefinitionArrayOutput values.
+// You can construct a concrete instance of `OidcProviderContextProviderKeyDefinitionArrayInput` via:
+//
+//	OidcProviderContextProviderKeyDefinitionArray{ OidcProviderContextProviderKeyDefinitionArgs{...} }
+type OidcProviderContextProviderKeyDefinitionArrayInput interface {
+	pulumi.Input
+
+	ToOidcProviderContextProviderKeyDefinitionArrayOutput() OidcProviderContextProviderKeyDefinitionArrayOutput
+	ToOidcProviderContextProviderKeyDefinitionArrayOutputWithContext(context.Context) OidcProviderContextProviderKeyDefinitionArrayOutput
+}
+
+type OidcProviderContextProviderKeyDefinitionArray []OidcProviderContextProviderKeyDefinitionInput
+
+func (OidcProviderContextProviderKeyDefinitionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OidcProviderContextProviderKeyDefinition)(nil)).Elem()
+}
+
+func (i OidcProviderContextProviderKeyDefinitionArray) ToOidcProviderContextProviderKeyDefinitionArrayOutput() OidcProviderContextProviderKeyDefinitionArrayOutput {
+	return i.ToOidcProviderContextProviderKeyDefinitionArrayOutputWithContext(context.Background())
+}
+
+func (i OidcProviderContextProviderKeyDefinitionArray) ToOidcProviderContextProviderKeyDefinitionArrayOutputWithContext(ctx context.Context) OidcProviderContextProviderKeyDefinitionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OidcProviderContextProviderKeyDefinitionArrayOutput)
+}
+
+// A mapping from a source key in the identity provider token to a target context key.
+type OidcProviderContextProviderKeyDefinitionOutput struct{ *pulumi.OutputState }
+
+func (OidcProviderContextProviderKeyDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OidcProviderContextProviderKeyDefinition)(nil)).Elem()
+}
+
+func (o OidcProviderContextProviderKeyDefinitionOutput) ToOidcProviderContextProviderKeyDefinitionOutput() OidcProviderContextProviderKeyDefinitionOutput {
+	return o
+}
+
+func (o OidcProviderContextProviderKeyDefinitionOutput) ToOidcProviderContextProviderKeyDefinitionOutputWithContext(ctx context.Context) OidcProviderContextProviderKeyDefinitionOutput {
+	return o
+}
+
+// The key in the identity provider token.
+func (o OidcProviderContextProviderKeyDefinitionOutput) SourceKey() pulumi.StringOutput {
+	return o.ApplyT(func(v OidcProviderContextProviderKeyDefinition) string { return v.SourceKey }).(pulumi.StringOutput)
+}
+
+// The target context key the source key maps to.
+func (o OidcProviderContextProviderKeyDefinitionOutput) TargetKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OidcProviderContextProviderKeyDefinition) *string { return v.TargetKey }).(pulumi.StringPtrOutput)
+}
+
+type OidcProviderContextProviderKeyDefinitionArrayOutput struct{ *pulumi.OutputState }
+
+func (OidcProviderContextProviderKeyDefinitionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]OidcProviderContextProviderKeyDefinition)(nil)).Elem()
+}
+
+func (o OidcProviderContextProviderKeyDefinitionArrayOutput) ToOidcProviderContextProviderKeyDefinitionArrayOutput() OidcProviderContextProviderKeyDefinitionArrayOutput {
+	return o
+}
+
+func (o OidcProviderContextProviderKeyDefinitionArrayOutput) ToOidcProviderContextProviderKeyDefinitionArrayOutputWithContext(ctx context.Context) OidcProviderContextProviderKeyDefinitionArrayOutput {
+	return o
+}
+
+func (o OidcProviderContextProviderKeyDefinitionArrayOutput) Index(i pulumi.IntInput) OidcProviderContextProviderKeyDefinitionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) OidcProviderContextProviderKeyDefinition {
+		return vs[0].([]OidcProviderContextProviderKeyDefinition)[vs[1].(int)]
+	}).(OidcProviderContextProviderKeyDefinitionOutput)
+}
+
 // A key-value pair to associate with a resource.
 type OidcProviderTag struct {
 	// The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
@@ -263,6 +571,314 @@ type RoleTag struct {
 	Key string `pulumi:"key"`
 	// The value associated with this tag. For example, tags with a key name of ``Department`` could have values such as ``Human Resources``, ``Accounting``, and ``Support``. Tags with a key name of ``Cost Center`` might have values that consist of the number associated with the different cost centers in your company. Typically, many resources have tags with the same key name but with different values.
 	Value string `pulumi:"value"`
+}
+
+// The context provider configuration for the SAML provider (Trusted Context Injection).
+type SamlProviderContextProvider struct {
+	// A list of source-to-target key mappings, up to 10. Order is not significant.
+	KeyDefinitionList []SamlProviderContextProviderKeyDefinition `pulumi:"keyDefinitionList"`
+	// The source key from the identity provider assertion used to derive the subject.
+	SubjectSourceKey string `pulumi:"subjectSourceKey"`
+	// The source key from the identity provider assertion used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+	SubjectTypeSourceKey *string `pulumi:"subjectTypeSourceKey"`
+	// The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+	SubjectTypeValue *string `pulumi:"subjectTypeValue"`
+}
+
+// SamlProviderContextProviderInput is an input type that accepts SamlProviderContextProviderArgs and SamlProviderContextProviderOutput values.
+// You can construct a concrete instance of `SamlProviderContextProviderInput` via:
+//
+//	SamlProviderContextProviderArgs{...}
+type SamlProviderContextProviderInput interface {
+	pulumi.Input
+
+	ToSamlProviderContextProviderOutput() SamlProviderContextProviderOutput
+	ToSamlProviderContextProviderOutputWithContext(context.Context) SamlProviderContextProviderOutput
+}
+
+// The context provider configuration for the SAML provider (Trusted Context Injection).
+type SamlProviderContextProviderArgs struct {
+	// A list of source-to-target key mappings, up to 10. Order is not significant.
+	KeyDefinitionList SamlProviderContextProviderKeyDefinitionArrayInput `pulumi:"keyDefinitionList"`
+	// The source key from the identity provider assertion used to derive the subject.
+	SubjectSourceKey pulumi.StringInput `pulumi:"subjectSourceKey"`
+	// The source key from the identity provider assertion used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+	SubjectTypeSourceKey pulumi.StringPtrInput `pulumi:"subjectTypeSourceKey"`
+	// The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+	SubjectTypeValue pulumi.StringPtrInput `pulumi:"subjectTypeValue"`
+}
+
+func (SamlProviderContextProviderArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SamlProviderContextProvider)(nil)).Elem()
+}
+
+func (i SamlProviderContextProviderArgs) ToSamlProviderContextProviderOutput() SamlProviderContextProviderOutput {
+	return i.ToSamlProviderContextProviderOutputWithContext(context.Background())
+}
+
+func (i SamlProviderContextProviderArgs) ToSamlProviderContextProviderOutputWithContext(ctx context.Context) SamlProviderContextProviderOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SamlProviderContextProviderOutput)
+}
+
+func (i SamlProviderContextProviderArgs) ToSamlProviderContextProviderPtrOutput() SamlProviderContextProviderPtrOutput {
+	return i.ToSamlProviderContextProviderPtrOutputWithContext(context.Background())
+}
+
+func (i SamlProviderContextProviderArgs) ToSamlProviderContextProviderPtrOutputWithContext(ctx context.Context) SamlProviderContextProviderPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SamlProviderContextProviderOutput).ToSamlProviderContextProviderPtrOutputWithContext(ctx)
+}
+
+// SamlProviderContextProviderPtrInput is an input type that accepts SamlProviderContextProviderArgs, SamlProviderContextProviderPtr and SamlProviderContextProviderPtrOutput values.
+// You can construct a concrete instance of `SamlProviderContextProviderPtrInput` via:
+//
+//	        SamlProviderContextProviderArgs{...}
+//
+//	or:
+//
+//	        nil
+type SamlProviderContextProviderPtrInput interface {
+	pulumi.Input
+
+	ToSamlProviderContextProviderPtrOutput() SamlProviderContextProviderPtrOutput
+	ToSamlProviderContextProviderPtrOutputWithContext(context.Context) SamlProviderContextProviderPtrOutput
+}
+
+type samlProviderContextProviderPtrType SamlProviderContextProviderArgs
+
+func SamlProviderContextProviderPtr(v *SamlProviderContextProviderArgs) SamlProviderContextProviderPtrInput {
+	return (*samlProviderContextProviderPtrType)(v)
+}
+
+func (*samlProviderContextProviderPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SamlProviderContextProvider)(nil)).Elem()
+}
+
+func (i *samlProviderContextProviderPtrType) ToSamlProviderContextProviderPtrOutput() SamlProviderContextProviderPtrOutput {
+	return i.ToSamlProviderContextProviderPtrOutputWithContext(context.Background())
+}
+
+func (i *samlProviderContextProviderPtrType) ToSamlProviderContextProviderPtrOutputWithContext(ctx context.Context) SamlProviderContextProviderPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SamlProviderContextProviderPtrOutput)
+}
+
+// The context provider configuration for the SAML provider (Trusted Context Injection).
+type SamlProviderContextProviderOutput struct{ *pulumi.OutputState }
+
+func (SamlProviderContextProviderOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SamlProviderContextProvider)(nil)).Elem()
+}
+
+func (o SamlProviderContextProviderOutput) ToSamlProviderContextProviderOutput() SamlProviderContextProviderOutput {
+	return o
+}
+
+func (o SamlProviderContextProviderOutput) ToSamlProviderContextProviderOutputWithContext(ctx context.Context) SamlProviderContextProviderOutput {
+	return o
+}
+
+func (o SamlProviderContextProviderOutput) ToSamlProviderContextProviderPtrOutput() SamlProviderContextProviderPtrOutput {
+	return o.ToSamlProviderContextProviderPtrOutputWithContext(context.Background())
+}
+
+func (o SamlProviderContextProviderOutput) ToSamlProviderContextProviderPtrOutputWithContext(ctx context.Context) SamlProviderContextProviderPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SamlProviderContextProvider) *SamlProviderContextProvider {
+		return &v
+	}).(SamlProviderContextProviderPtrOutput)
+}
+
+// A list of source-to-target key mappings, up to 10. Order is not significant.
+func (o SamlProviderContextProviderOutput) KeyDefinitionList() SamlProviderContextProviderKeyDefinitionArrayOutput {
+	return o.ApplyT(func(v SamlProviderContextProvider) []SamlProviderContextProviderKeyDefinition {
+		return v.KeyDefinitionList
+	}).(SamlProviderContextProviderKeyDefinitionArrayOutput)
+}
+
+// The source key from the identity provider assertion used to derive the subject.
+func (o SamlProviderContextProviderOutput) SubjectSourceKey() pulumi.StringOutput {
+	return o.ApplyT(func(v SamlProviderContextProvider) string { return v.SubjectSourceKey }).(pulumi.StringOutput)
+}
+
+// The source key from the identity provider assertion used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+func (o SamlProviderContextProviderOutput) SubjectTypeSourceKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SamlProviderContextProvider) *string { return v.SubjectTypeSourceKey }).(pulumi.StringPtrOutput)
+}
+
+// The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+func (o SamlProviderContextProviderOutput) SubjectTypeValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SamlProviderContextProvider) *string { return v.SubjectTypeValue }).(pulumi.StringPtrOutput)
+}
+
+type SamlProviderContextProviderPtrOutput struct{ *pulumi.OutputState }
+
+func (SamlProviderContextProviderPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SamlProviderContextProvider)(nil)).Elem()
+}
+
+func (o SamlProviderContextProviderPtrOutput) ToSamlProviderContextProviderPtrOutput() SamlProviderContextProviderPtrOutput {
+	return o
+}
+
+func (o SamlProviderContextProviderPtrOutput) ToSamlProviderContextProviderPtrOutputWithContext(ctx context.Context) SamlProviderContextProviderPtrOutput {
+	return o
+}
+
+func (o SamlProviderContextProviderPtrOutput) Elem() SamlProviderContextProviderOutput {
+	return o.ApplyT(func(v *SamlProviderContextProvider) SamlProviderContextProvider {
+		if v != nil {
+			return *v
+		}
+		var ret SamlProviderContextProvider
+		return ret
+	}).(SamlProviderContextProviderOutput)
+}
+
+// A list of source-to-target key mappings, up to 10. Order is not significant.
+func (o SamlProviderContextProviderPtrOutput) KeyDefinitionList() SamlProviderContextProviderKeyDefinitionArrayOutput {
+	return o.ApplyT(func(v *SamlProviderContextProvider) []SamlProviderContextProviderKeyDefinition {
+		if v == nil {
+			return nil
+		}
+		return v.KeyDefinitionList
+	}).(SamlProviderContextProviderKeyDefinitionArrayOutput)
+}
+
+// The source key from the identity provider assertion used to derive the subject.
+func (o SamlProviderContextProviderPtrOutput) SubjectSourceKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SamlProviderContextProvider) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SubjectSourceKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// The source key from the identity provider assertion used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+func (o SamlProviderContextProviderPtrOutput) SubjectTypeSourceKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SamlProviderContextProvider) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubjectTypeSourceKey
+	}).(pulumi.StringPtrOutput)
+}
+
+// The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+func (o SamlProviderContextProviderPtrOutput) SubjectTypeValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SamlProviderContextProvider) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SubjectTypeValue
+	}).(pulumi.StringPtrOutput)
+}
+
+// A source-to-target key mapping for the context provider.
+type SamlProviderContextProviderKeyDefinition struct {
+	// The source key in the identity provider assertion.
+	SourceKey string `pulumi:"sourceKey"`
+	// The target key to map the source key to.
+	TargetKey *string `pulumi:"targetKey"`
+}
+
+// SamlProviderContextProviderKeyDefinitionInput is an input type that accepts SamlProviderContextProviderKeyDefinitionArgs and SamlProviderContextProviderKeyDefinitionOutput values.
+// You can construct a concrete instance of `SamlProviderContextProviderKeyDefinitionInput` via:
+//
+//	SamlProviderContextProviderKeyDefinitionArgs{...}
+type SamlProviderContextProviderKeyDefinitionInput interface {
+	pulumi.Input
+
+	ToSamlProviderContextProviderKeyDefinitionOutput() SamlProviderContextProviderKeyDefinitionOutput
+	ToSamlProviderContextProviderKeyDefinitionOutputWithContext(context.Context) SamlProviderContextProviderKeyDefinitionOutput
+}
+
+// A source-to-target key mapping for the context provider.
+type SamlProviderContextProviderKeyDefinitionArgs struct {
+	// The source key in the identity provider assertion.
+	SourceKey pulumi.StringInput `pulumi:"sourceKey"`
+	// The target key to map the source key to.
+	TargetKey pulumi.StringPtrInput `pulumi:"targetKey"`
+}
+
+func (SamlProviderContextProviderKeyDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SamlProviderContextProviderKeyDefinition)(nil)).Elem()
+}
+
+func (i SamlProviderContextProviderKeyDefinitionArgs) ToSamlProviderContextProviderKeyDefinitionOutput() SamlProviderContextProviderKeyDefinitionOutput {
+	return i.ToSamlProviderContextProviderKeyDefinitionOutputWithContext(context.Background())
+}
+
+func (i SamlProviderContextProviderKeyDefinitionArgs) ToSamlProviderContextProviderKeyDefinitionOutputWithContext(ctx context.Context) SamlProviderContextProviderKeyDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SamlProviderContextProviderKeyDefinitionOutput)
+}
+
+// SamlProviderContextProviderKeyDefinitionArrayInput is an input type that accepts SamlProviderContextProviderKeyDefinitionArray and SamlProviderContextProviderKeyDefinitionArrayOutput values.
+// You can construct a concrete instance of `SamlProviderContextProviderKeyDefinitionArrayInput` via:
+//
+//	SamlProviderContextProviderKeyDefinitionArray{ SamlProviderContextProviderKeyDefinitionArgs{...} }
+type SamlProviderContextProviderKeyDefinitionArrayInput interface {
+	pulumi.Input
+
+	ToSamlProviderContextProviderKeyDefinitionArrayOutput() SamlProviderContextProviderKeyDefinitionArrayOutput
+	ToSamlProviderContextProviderKeyDefinitionArrayOutputWithContext(context.Context) SamlProviderContextProviderKeyDefinitionArrayOutput
+}
+
+type SamlProviderContextProviderKeyDefinitionArray []SamlProviderContextProviderKeyDefinitionInput
+
+func (SamlProviderContextProviderKeyDefinitionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SamlProviderContextProviderKeyDefinition)(nil)).Elem()
+}
+
+func (i SamlProviderContextProviderKeyDefinitionArray) ToSamlProviderContextProviderKeyDefinitionArrayOutput() SamlProviderContextProviderKeyDefinitionArrayOutput {
+	return i.ToSamlProviderContextProviderKeyDefinitionArrayOutputWithContext(context.Background())
+}
+
+func (i SamlProviderContextProviderKeyDefinitionArray) ToSamlProviderContextProviderKeyDefinitionArrayOutputWithContext(ctx context.Context) SamlProviderContextProviderKeyDefinitionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SamlProviderContextProviderKeyDefinitionArrayOutput)
+}
+
+// A source-to-target key mapping for the context provider.
+type SamlProviderContextProviderKeyDefinitionOutput struct{ *pulumi.OutputState }
+
+func (SamlProviderContextProviderKeyDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SamlProviderContextProviderKeyDefinition)(nil)).Elem()
+}
+
+func (o SamlProviderContextProviderKeyDefinitionOutput) ToSamlProviderContextProviderKeyDefinitionOutput() SamlProviderContextProviderKeyDefinitionOutput {
+	return o
+}
+
+func (o SamlProviderContextProviderKeyDefinitionOutput) ToSamlProviderContextProviderKeyDefinitionOutputWithContext(ctx context.Context) SamlProviderContextProviderKeyDefinitionOutput {
+	return o
+}
+
+// The source key in the identity provider assertion.
+func (o SamlProviderContextProviderKeyDefinitionOutput) SourceKey() pulumi.StringOutput {
+	return o.ApplyT(func(v SamlProviderContextProviderKeyDefinition) string { return v.SourceKey }).(pulumi.StringOutput)
+}
+
+// The target key to map the source key to.
+func (o SamlProviderContextProviderKeyDefinitionOutput) TargetKey() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SamlProviderContextProviderKeyDefinition) *string { return v.TargetKey }).(pulumi.StringPtrOutput)
+}
+
+type SamlProviderContextProviderKeyDefinitionArrayOutput struct{ *pulumi.OutputState }
+
+func (SamlProviderContextProviderKeyDefinitionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SamlProviderContextProviderKeyDefinition)(nil)).Elem()
+}
+
+func (o SamlProviderContextProviderKeyDefinitionArrayOutput) ToSamlProviderContextProviderKeyDefinitionArrayOutput() SamlProviderContextProviderKeyDefinitionArrayOutput {
+	return o
+}
+
+func (o SamlProviderContextProviderKeyDefinitionArrayOutput) ToSamlProviderContextProviderKeyDefinitionArrayOutputWithContext(ctx context.Context) SamlProviderContextProviderKeyDefinitionArrayOutput {
+	return o
+}
+
+func (o SamlProviderContextProviderKeyDefinitionArrayOutput) Index(i pulumi.IntInput) SamlProviderContextProviderKeyDefinitionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SamlProviderContextProviderKeyDefinition {
+		return vs[0].([]SamlProviderContextProviderKeyDefinition)[vs[1].(int)]
+	}).(SamlProviderContextProviderKeyDefinitionOutput)
 }
 
 // The private key metadata for the SAML provider
@@ -686,8 +1302,16 @@ type VirtualMfaDeviceTag struct {
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupPolicyTypeInput)(nil)).Elem(), GroupPolicyTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupPolicyTypeArrayInput)(nil)).Elem(), GroupPolicyTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OidcProviderContextProviderInput)(nil)).Elem(), OidcProviderContextProviderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OidcProviderContextProviderPtrInput)(nil)).Elem(), OidcProviderContextProviderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OidcProviderContextProviderKeyDefinitionInput)(nil)).Elem(), OidcProviderContextProviderKeyDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OidcProviderContextProviderKeyDefinitionArrayInput)(nil)).Elem(), OidcProviderContextProviderKeyDefinitionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RolePolicyTypeInput)(nil)).Elem(), RolePolicyTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RolePolicyTypeArrayInput)(nil)).Elem(), RolePolicyTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SamlProviderContextProviderInput)(nil)).Elem(), SamlProviderContextProviderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SamlProviderContextProviderPtrInput)(nil)).Elem(), SamlProviderContextProviderArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SamlProviderContextProviderKeyDefinitionInput)(nil)).Elem(), SamlProviderContextProviderKeyDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SamlProviderContextProviderKeyDefinitionArrayInput)(nil)).Elem(), SamlProviderContextProviderKeyDefinitionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SamlProviderSamlPrivateKeyInput)(nil)).Elem(), SamlProviderSamlPrivateKeyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SamlProviderSamlPrivateKeyArrayInput)(nil)).Elem(), SamlProviderSamlPrivateKeyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserLoginProfileInput)(nil)).Elem(), UserLoginProfileArgs{})
@@ -696,8 +1320,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPolicyTypeArrayInput)(nil)).Elem(), UserPolicyTypeArray{})
 	pulumi.RegisterOutputType(GroupPolicyTypeOutput{})
 	pulumi.RegisterOutputType(GroupPolicyTypeArrayOutput{})
+	pulumi.RegisterOutputType(OidcProviderContextProviderOutput{})
+	pulumi.RegisterOutputType(OidcProviderContextProviderPtrOutput{})
+	pulumi.RegisterOutputType(OidcProviderContextProviderKeyDefinitionOutput{})
+	pulumi.RegisterOutputType(OidcProviderContextProviderKeyDefinitionArrayOutput{})
 	pulumi.RegisterOutputType(RolePolicyTypeOutput{})
 	pulumi.RegisterOutputType(RolePolicyTypeArrayOutput{})
+	pulumi.RegisterOutputType(SamlProviderContextProviderOutput{})
+	pulumi.RegisterOutputType(SamlProviderContextProviderPtrOutput{})
+	pulumi.RegisterOutputType(SamlProviderContextProviderKeyDefinitionOutput{})
+	pulumi.RegisterOutputType(SamlProviderContextProviderKeyDefinitionArrayOutput{})
 	pulumi.RegisterOutputType(SamlProviderSamlPrivateKeyOutput{})
 	pulumi.RegisterOutputType(SamlProviderSamlPrivateKeyArrayOutput{})
 	pulumi.RegisterOutputType(UserLoginProfileOutput{})

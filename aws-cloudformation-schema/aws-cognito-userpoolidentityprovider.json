@@ -8,6 +8,39 @@
     "tagUpdatable" : false,
     "cloudFormationSystemTags" : false
   },
+  "definitions" : {
+    "AcrMapping" : {
+      "type" : "object",
+      "minProperties" : 1,
+      "properties" : {
+        "Level1" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 64,
+          "pattern" : "[\\x21\\x23-\\x5B\\x5D-\\x7E]+"
+        },
+        "Level2" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 64,
+          "pattern" : "[\\x21\\x23-\\x5B\\x5D-\\x7E]+"
+        },
+        "Level3" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 64,
+          "pattern" : "[\\x21\\x23-\\x5B\\x5D-\\x7E]+"
+        },
+        "Level4" : {
+          "type" : "string",
+          "minLength" : 1,
+          "maxLength" : 64,
+          "pattern" : "[\\x21\\x23-\\x5B\\x5D-\\x7E]+"
+        }
+      },
+      "additionalProperties" : false
+    }
+  },
   "properties" : {
     "UserPoolId" : {
       "type" : "string"
@@ -41,6 +74,9 @@
         }
       },
       "additionalProperties" : false
+    },
+    "AcrMapping" : {
+      "$ref" : "#/definitions/AcrMapping"
     }
   },
   "additionalProperties" : false,

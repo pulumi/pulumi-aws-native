@@ -16,6 +16,12 @@ from .. import _utilities
 from ._enums import *
 
 __all__ = [
+    'ExpressConfigurationConfigParameterArgs',
+    'ExpressConfigurationConfigParameterArgsDict',
+    'LoggingConfigurationPropertiesArgs',
+    'LoggingConfigurationPropertiesArgsDict',
+    'LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs',
+    'LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgsDict',
     'NamespaceSnapshotCopyConfigurationArgs',
     'NamespaceSnapshotCopyConfigurationArgsDict',
     'WorkgroupArgs',
@@ -31,6 +37,287 @@ __all__ = [
     'WorkgroupVpcEndpointArgs',
     'WorkgroupVpcEndpointArgsDict',
 ]
+
+class ExpressConfigurationConfigParameterArgsDict(TypedDict):
+    parameter_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    parameter_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class ExpressConfigurationConfigParameterArgs:
+    def __init__(__self__, *,
+                 parameter_key: pulumi.Input[Optional[_builtins.str]] = None,
+                 parameter_value: pulumi.Input[Optional[_builtins.str]] = None):
+        if parameter_key is not None:
+            pulumi.set(__self__, "parameter_key", parameter_key)
+        if parameter_value is not None:
+            pulumi.set(__self__, "parameter_value", parameter_value)
+
+    @_builtins.property
+    @pulumi.getter(name="parameterKey")
+    def parameter_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "parameter_key")
+
+    @parameter_key.setter
+    def parameter_key(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "parameter_key", value)
+
+    @_builtins.property
+    @pulumi.getter(name="parameterValue")
+    def parameter_value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "parameter_value")
+
+    @parameter_value.setter
+    def parameter_value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "parameter_value", value)
+
+
+class LoggingConfigurationPropertiesArgsDict(TypedDict):
+    """
+    The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
+    """
+    log_destination_type: NotRequired[pulumi.Input[Optional['ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType']]]
+    """
+    The destination type for log publishing.
+    """
+    log_exports: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem']]]]]
+    """
+    The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+    """
+    s3_table_action: NotRequired[pulumi.Input[Optional['ExpressConfigurationLoggingConfigurationPropertiesS3TableAction']]]
+    """
+    Whether to enable or disable S3 Tables log publishing.
+    """
+    s3_table_granularity: NotRequired[pulumi.Input[Optional['ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity']]]
+    """
+    The scope for S3 Tables publishing.
+    """
+    s3_table_kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The KMS key used to encrypt the published S3 Tables.
+    """
+    s3_table_names: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The system tables (or "all") to publish to S3 Tables.
+    """
+    s3_table_publish_status: NotRequired[pulumi.Input[Optional['LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgsDict']]]
+    """
+    The current state of S3 Tables log publishing.
+    """
+
+@pulumi.input_type
+class LoggingConfigurationPropertiesArgs:
+    def __init__(__self__, *,
+                 log_destination_type: pulumi.Input[Optional['ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType']] = None,
+                 log_exports: pulumi.Input[Optional[Sequence[pulumi.Input['ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem']]]] = None,
+                 s3_table_action: pulumi.Input[Optional['ExpressConfigurationLoggingConfigurationPropertiesS3TableAction']] = None,
+                 s3_table_granularity: pulumi.Input[Optional['ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity']] = None,
+                 s3_table_kms_key_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 s3_table_names: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 s3_table_publish_status: pulumi.Input[Optional['LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs']] = None):
+        """
+        The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
+
+        :param pulumi.Input['ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType'] log_destination_type: The destination type for log publishing.
+        :param pulumi.Input[Sequence[pulumi.Input['ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem']]] log_exports: The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+        :param pulumi.Input['ExpressConfigurationLoggingConfigurationPropertiesS3TableAction'] s3_table_action: Whether to enable or disable S3 Tables log publishing.
+        :param pulumi.Input['ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity'] s3_table_granularity: The scope for S3 Tables publishing.
+        :param pulumi.Input[_builtins.str] s3_table_kms_key_id: The KMS key used to encrypt the published S3 Tables.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] s3_table_names: The system tables (or "all") to publish to S3 Tables.
+        :param pulumi.Input['LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs'] s3_table_publish_status: The current state of S3 Tables log publishing.
+        """
+        if log_destination_type is not None:
+            pulumi.set(__self__, "log_destination_type", log_destination_type)
+        if log_exports is not None:
+            pulumi.set(__self__, "log_exports", log_exports)
+        if s3_table_action is not None:
+            pulumi.set(__self__, "s3_table_action", s3_table_action)
+        if s3_table_granularity is not None:
+            pulumi.set(__self__, "s3_table_granularity", s3_table_granularity)
+        if s3_table_kms_key_id is not None:
+            pulumi.set(__self__, "s3_table_kms_key_id", s3_table_kms_key_id)
+        if s3_table_names is not None:
+            pulumi.set(__self__, "s3_table_names", s3_table_names)
+        if s3_table_publish_status is not None:
+            pulumi.set(__self__, "s3_table_publish_status", s3_table_publish_status)
+
+    @_builtins.property
+    @pulumi.getter(name="logDestinationType")
+    def log_destination_type(self) -> pulumi.Input[Optional['ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType']]:
+        """
+        The destination type for log publishing.
+        """
+        return pulumi.get(self, "log_destination_type")
+
+    @log_destination_type.setter
+    def log_destination_type(self, value: pulumi.Input[Optional['ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType']]):
+        pulumi.set(self, "log_destination_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="logExports")
+    def log_exports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem']]]]:
+        """
+        The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+        """
+        return pulumi.get(self, "log_exports")
+
+    @log_exports.setter
+    def log_exports(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem']]]]):
+        pulumi.set(self, "log_exports", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3TableAction")
+    def s3_table_action(self) -> pulumi.Input[Optional['ExpressConfigurationLoggingConfigurationPropertiesS3TableAction']]:
+        """
+        Whether to enable or disable S3 Tables log publishing.
+        """
+        return pulumi.get(self, "s3_table_action")
+
+    @s3_table_action.setter
+    def s3_table_action(self, value: pulumi.Input[Optional['ExpressConfigurationLoggingConfigurationPropertiesS3TableAction']]):
+        pulumi.set(self, "s3_table_action", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3TableGranularity")
+    def s3_table_granularity(self) -> pulumi.Input[Optional['ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity']]:
+        """
+        The scope for S3 Tables publishing.
+        """
+        return pulumi.get(self, "s3_table_granularity")
+
+    @s3_table_granularity.setter
+    def s3_table_granularity(self, value: pulumi.Input[Optional['ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity']]):
+        pulumi.set(self, "s3_table_granularity", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3TableKmsKeyId")
+    def s3_table_kms_key_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The KMS key used to encrypt the published S3 Tables.
+        """
+        return pulumi.get(self, "s3_table_kms_key_id")
+
+    @s3_table_kms_key_id.setter
+    def s3_table_kms_key_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "s3_table_kms_key_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3TableNames")
+    def s3_table_names(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The system tables (or "all") to publish to S3 Tables.
+        """
+        return pulumi.get(self, "s3_table_names")
+
+    @s3_table_names.setter
+    def s3_table_names(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "s3_table_names", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3TablePublishStatus")
+    def s3_table_publish_status(self) -> pulumi.Input[Optional['LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs']]:
+        """
+        The current state of S3 Tables log publishing.
+        """
+        return pulumi.get(self, "s3_table_publish_status")
+
+    @s3_table_publish_status.setter
+    def s3_table_publish_status(self, value: pulumi.Input[Optional['LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs']]):
+        pulumi.set(self, "s3_table_publish_status", value)
+
+
+class LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgsDict(TypedDict):
+    """
+    The current state of S3 Tables log publishing.
+    """
+    enabled_all: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    True when enrolled in every current and future system table rather than an explicit list.
+    """
+    last_ingestion_times: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    Map of system table name to the last ingestion time (ISO-8601).
+    """
+    s3_table_namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The identifier of the namespace in the S3 table bucket that holds the published tables.
+    """
+    s3_tables: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The system tables currently being published.
+    """
+
+@pulumi.input_type
+class LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs:
+    def __init__(__self__, *,
+                 enabled_all: pulumi.Input[Optional[_builtins.bool]] = None,
+                 last_ingestion_times: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 s3_table_namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 s3_tables: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        The current state of S3 Tables log publishing.
+
+        :param pulumi.Input[_builtins.bool] enabled_all: True when enrolled in every current and future system table rather than an explicit list.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] last_ingestion_times: Map of system table name to the last ingestion time (ISO-8601).
+        :param pulumi.Input[_builtins.str] s3_table_namespace: The identifier of the namespace in the S3 table bucket that holds the published tables.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] s3_tables: The system tables currently being published.
+        """
+        if enabled_all is not None:
+            pulumi.set(__self__, "enabled_all", enabled_all)
+        if last_ingestion_times is not None:
+            pulumi.set(__self__, "last_ingestion_times", last_ingestion_times)
+        if s3_table_namespace is not None:
+            pulumi.set(__self__, "s3_table_namespace", s3_table_namespace)
+        if s3_tables is not None:
+            pulumi.set(__self__, "s3_tables", s3_tables)
+
+    @_builtins.property
+    @pulumi.getter(name="enabledAll")
+    def enabled_all(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        True when enrolled in every current and future system table rather than an explicit list.
+        """
+        return pulumi.get(self, "enabled_all")
+
+    @enabled_all.setter
+    def enabled_all(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled_all", value)
+
+    @_builtins.property
+    @pulumi.getter(name="lastIngestionTimes")
+    def last_ingestion_times(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        Map of system table name to the last ingestion time (ISO-8601).
+        """
+        return pulumi.get(self, "last_ingestion_times")
+
+    @last_ingestion_times.setter
+    def last_ingestion_times(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "last_ingestion_times", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3TableNamespace")
+    def s3_table_namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The identifier of the namespace in the S3 table bucket that holds the published tables.
+        """
+        return pulumi.get(self, "s3_table_namespace")
+
+    @s3_table_namespace.setter
+    def s3_table_namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "s3_table_namespace", value)
+
+    @_builtins.property
+    @pulumi.getter(name="s3Tables")
+    def s3_tables(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The system tables currently being published.
+        """
+        return pulumi.get(self, "s3_tables")
+
+    @s3_tables.setter
+    def s3_tables(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "s3_tables", value)
+
 
 class NamespaceSnapshotCopyConfigurationArgsDict(TypedDict):
     destination_region: pulumi.Input[_builtins.str]

@@ -7,6 +7,32 @@
       "type" : "string",
       "enum" : [ "ANTHROPIC_CLAUDE_MESSAGES", "ANTHROPIC_CLAUDE_TEXT_COMPLETIONS", "MESSAGES", "TEXT_COMPLETIONS" ]
     },
+    "AIPromptInferenceConfiguration" : {
+      "type" : "object",
+      "properties" : {
+        "Temperature" : {
+          "type" : "number",
+          "minimum" : 0,
+          "maximum" : 1
+        },
+        "TopP" : {
+          "type" : "number",
+          "minimum" : 0,
+          "maximum" : 1
+        },
+        "TopK" : {
+          "type" : "integer",
+          "minimum" : 0,
+          "maximum" : 200
+        },
+        "MaxTokensToSample" : {
+          "type" : "integer",
+          "minimum" : 1,
+          "maximum" : 4096
+        }
+      },
+      "additionalProperties" : false
+    },
     "AIPromptTemplateConfiguration" : {
       "type" : "object",
       "oneOf" : [ {
@@ -45,7 +71,7 @@
       "properties" : {
         "Text" : {
           "type" : "string",
-          "maxLength" : 200000,
+          "maxLength" : 1000000,
           "minLength" : 1
         }
       },
@@ -96,6 +122,9 @@
     "TemplateConfiguration" : {
       "$ref" : "#/definitions/AIPromptTemplateConfiguration"
     },
+    "InferenceConfiguration" : {
+      "$ref" : "#/definitions/AIPromptInferenceConfiguration"
+    },
     "TemplateType" : {
       "$ref" : "#/definitions/AIPromptTemplateType"
     },
@@ -108,16 +137,16 @@
   },
   "required" : [ "ApiFormat", "ModelId", "TemplateConfiguration", "TemplateType", "Type" ],
   "readOnlyProperties" : [ "/properties/AIPromptArn", "/properties/AIPromptId", "/properties/AssistantArn", "/properties/ModifiedTimeSeconds" ],
-  "createOnlyProperties" : [ "/properties/ApiFormat", "/properties/AssistantId", "/properties/Name", "/properties/Tags", "/properties/TemplateType", "/properties/Type" ],
+  "createOnlyProperties" : [ "/properties/ApiFormat", "/properties/AssistantId", "/properties/Name", "/properties/TemplateType", "/properties/Type" ],
   "primaryIdentifier" : [ "/properties/AIPromptId", "/properties/AssistantId" ],
   "additionalIdentifiers" : [ [ "/properties/AIPromptArn", "/properties/AssistantArn" ] ],
   "tagging" : {
     "taggable" : true,
     "tagOnCreate" : true,
-    "tagUpdatable" : false,
-    "cloudFormationSystemTags" : false,
+    "tagUpdatable" : true,
+    "cloudFormationSystemTags" : true,
     "tagProperty" : "/properties/Tags",
-    "permissions" : [ "wisdom:TagResource" ]
+    "permissions" : [ "wisdom:TagResource", "wisdom:UntagResource" ]
   },
   "handlers" : {
     "create" : {
@@ -127,7 +156,7 @@
       "permissions" : [ "wisdom:GetAIPrompt" ]
     },
     "update" : {
-      "permissions" : [ "wisdom:UpdateAIPrompt" ]
+      "permissions" : [ "wisdom:UpdateAIPrompt", "wisdom:GetAIPrompt", "wisdom:TagResource", "wisdom:UntagResource" ]
     },
     "delete" : {
       "permissions" : [ "wisdom:DeleteAIPrompt" ]

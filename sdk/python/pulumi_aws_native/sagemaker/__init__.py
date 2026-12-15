@@ -14,6 +14,7 @@ from .app import *
 from .app_image_config import *
 from .artifact import *
 from .cluster import *
+from .cluster_scheduler_config import *
 from .code_repository import *
 from .compute_quota import *
 from .context import *
@@ -23,8 +24,10 @@ from .device_fleet import *
 from .domain import *
 from .endpoint import *
 from .endpoint_config import *
+from .endpoint_policy import *
 from .experiment import *
 from .experiment_trial_component import *
+from .extension import *
 from .feature_group import *
 from .get_action import *
 from .get_ai_workload_config import *
@@ -33,6 +36,7 @@ from .get_app import *
 from .get_app_image_config import *
 from .get_artifact import *
 from .get_cluster import *
+from .get_cluster_scheduler_config import *
 from .get_code_repository import *
 from .get_compute_quota import *
 from .get_context import *
@@ -41,8 +45,10 @@ from .get_device_fleet import *
 from .get_domain import *
 from .get_endpoint import *
 from .get_endpoint_config import *
+from .get_endpoint_policy import *
 from .get_experiment import *
 from .get_experiment_trial_component import *
+from .get_extension import *
 from .get_feature_group import *
 from .get_hub import *
 from .get_human_task_ui import *
@@ -50,6 +56,7 @@ from .get_image import *
 from .get_image_version import *
 from .get_inference_component import *
 from .get_inference_experiment import *
+from .get_inference_router import *
 from .get_mlflow_app import *
 from .get_mlflow_tracking_server import *
 from .get_model import *
@@ -78,6 +85,7 @@ from .image import *
 from .image_version import *
 from .inference_component import *
 from .inference_experiment import *
+from .inference_router import *
 from .mlflow_app import *
 from .mlflow_tracking_server import *
 from .model import *

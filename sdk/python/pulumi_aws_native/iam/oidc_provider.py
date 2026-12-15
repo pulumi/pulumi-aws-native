@@ -13,8 +13,10 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from .. import _inputs as _root_inputs
 from .. import outputs as _root_outputs
+from ._inputs import *
 
 __all__ = ['OidcProviderArgs', 'OidcProvider']
 
@@ -22,6 +24,8 @@ __all__ = ['OidcProviderArgs', 'OidcProvider']
 class OidcProviderArgs:
     def __init__(__self__, *,
                  client_id_list: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 context_provider: pulumi.Input[Optional['OidcProviderContextProviderArgs']] = None,
+                 identity_center_instance_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
                  thumbprint_list: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None):
@@ -29,6 +33,8 @@ class OidcProviderArgs:
         The set of arguments for constructing a OidcProvider resource.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_id_list: A list of client IDs (also known as audiences) that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
+        :param pulumi.Input['OidcProviderContextProviderArgs'] context_provider: The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+        :param pulumi.Input[_builtins.str] identity_center_instance_arn: The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide* .
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] thumbprint_list: A list of certificate thumbprints that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
                
@@ -37,6 +43,10 @@ class OidcProviderArgs:
         """
         if client_id_list is not None:
             pulumi.set(__self__, "client_id_list", client_id_list)
+        if context_provider is not None:
+            pulumi.set(__self__, "context_provider", context_provider)
+        if identity_center_instance_arn is not None:
+            pulumi.set(__self__, "identity_center_instance_arn", identity_center_instance_arn)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if thumbprint_list is not None:
@@ -55,6 +65,30 @@ class OidcProviderArgs:
     @client_id_list.setter
     def client_id_list(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "client_id_list", value)
+
+    @_builtins.property
+    @pulumi.getter(name="contextProvider")
+    def context_provider(self) -> pulumi.Input[Optional['OidcProviderContextProviderArgs']]:
+        """
+        The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+        """
+        return pulumi.get(self, "context_provider")
+
+    @context_provider.setter
+    def context_provider(self, value: pulumi.Input[Optional['OidcProviderContextProviderArgs']]):
+        pulumi.set(self, "context_provider", value)
+
+    @_builtins.property
+    @pulumi.getter(name="identityCenterInstanceArn")
+    def identity_center_instance_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+        """
+        return pulumi.get(self, "identity_center_instance_arn")
+
+    @identity_center_instance_arn.setter
+    def identity_center_instance_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "identity_center_instance_arn", value)
 
     @_builtins.property
     @pulumi.getter
@@ -102,6 +136,8 @@ class OidcProvider(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  client_id_list: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 context_provider: pulumi.Input[Optional[Union['OidcProviderContextProviderArgs', 'OidcProviderContextProviderArgsDict', 'outputs.OidcProviderContextProvider']]] = None,
+                 identity_center_instance_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  thumbprint_list: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -112,6 +148,8 @@ class OidcProvider(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_id_list: A list of client IDs (also known as audiences) that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
+        :param pulumi.Input[Union['OidcProviderContextProviderArgs', 'OidcProviderContextProviderArgsDict', 'outputs.OidcProviderContextProvider']] context_provider: The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+        :param pulumi.Input[_builtins.str] identity_center_instance_arn: The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide* .
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] thumbprint_list: A list of certificate thumbprints that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
                
@@ -143,6 +181,8 @@ class OidcProvider(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  client_id_list: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 context_provider: pulumi.Input[Optional[Union['OidcProviderContextProviderArgs', 'OidcProviderContextProviderArgsDict', 'outputs.OidcProviderContextProvider']]] = None,
+                 identity_center_instance_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  thumbprint_list: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  url: pulumi.Input[Optional[_builtins.str]] = None,
@@ -156,10 +196,13 @@ class OidcProvider(pulumi.CustomResource):
             __props__ = OidcProviderArgs.__new__(OidcProviderArgs)
 
             __props__.__dict__["client_id_list"] = client_id_list
+            __props__.__dict__["context_provider"] = context_provider
+            __props__.__dict__["identity_center_instance_arn"] = identity_center_instance_arn
             __props__.__dict__["tags"] = tags
             __props__.__dict__["thumbprint_list"] = thumbprint_list
             __props__.__dict__["url"] = url
             __props__.__dict__["arn"] = None
+            __props__.__dict__["identity_store_arn"] = None
         replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["url"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(OidcProvider, __self__).__init__(
@@ -186,6 +229,9 @@ class OidcProvider(pulumi.CustomResource):
 
         __props__.__dict__["arn"] = None
         __props__.__dict__["client_id_list"] = None
+        __props__.__dict__["context_provider"] = None
+        __props__.__dict__["identity_center_instance_arn"] = None
+        __props__.__dict__["identity_store_arn"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["thumbprint_list"] = None
         __props__.__dict__["url"] = None
@@ -212,6 +258,30 @@ class OidcProvider(pulumi.CustomResource):
         A list of client IDs (also known as audiences) that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
         """
         return pulumi.get(self, "client_id_list")
+
+    @_builtins.property
+    @pulumi.getter(name="contextProvider")
+    def context_provider(self) -> pulumi.Output[Optional['outputs.OidcProviderContextProvider']]:
+        """
+        The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+        """
+        return pulumi.get(self, "context_provider")
+
+    @_builtins.property
+    @pulumi.getter(name="identityCenterInstanceArn")
+    def identity_center_instance_arn(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+        """
+        return pulumi.get(self, "identity_center_instance_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="identityStoreArn")
+    def identity_store_arn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance.
+        """
+        return pulumi.get(self, "identity_store_arn")
 
     @_builtins.property
     @pulumi.getter

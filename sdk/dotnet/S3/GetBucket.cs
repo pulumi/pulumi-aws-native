@@ -97,6 +97,7 @@ namespace Pulumi.AwsNative.S3
         /// Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.
         /// </summary>
         public readonly Outputs.BucketCorsConfiguration? CorsConfiguration;
+        public readonly Pulumi.AwsNative.S3.BucketDefaultStorageClass? DefaultStorageClass;
         /// <summary>
         /// Returns the IPv4 DNS name of the specified bucket.
         /// 
@@ -212,6 +213,8 @@ namespace Pulumi.AwsNative.S3
 
             Outputs.BucketCorsConfiguration? corsConfiguration,
 
+            Pulumi.AwsNative.S3.BucketDefaultStorageClass? defaultStorageClass,
+
             string? domainName,
 
             string? dualStackDomainName,
@@ -258,6 +261,7 @@ namespace Pulumi.AwsNative.S3
             Arn = arn;
             BucketEncryption = bucketEncryption;
             CorsConfiguration = corsConfiguration;
+            DefaultStorageClass = defaultStorageClass;
             DomainName = domainName;
             DualStackDomainName = dualStackDomainName;
             IntelligentTieringConfigurations = intelligentTieringConfigurations;

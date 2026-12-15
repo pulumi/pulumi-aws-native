@@ -27,6 +27,7 @@ class InstanceArgs:
                  additional_info: pulumi.Input[Optional[_builtins.str]] = None,
                  affinity: pulumi.Input[Optional['InstanceAffinity']] = None,
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                 availability_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  block_device_mappings: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceBlockDeviceMappingArgs']]]] = None,
                  cpu_options: pulumi.Input[Optional['CpuOptionsPropertiesArgs']] = None,
                  credit_specification: pulumi.Input[Optional['CreditSpecificationPropertiesArgs']] = None,
@@ -71,6 +72,11 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] additional_info: This property is reserved for internal use. If you use it, the stack fails with this error: Bad property set: [Testing this property] (Service: AmazonEC2; Status Code: 400; Error Code: InvalidParameterCombination; Request ID: 0XXXXXX-49c7-4b40-8bcc-76885dcXXXXX).
         :param pulumi.Input['InstanceAffinity'] affinity: Indicates whether the instance is associated with a dedicated host. If you want the instance to always restart on the same host on which it was launched, specify host. If you want the instance to restart on any available host, but try to launch onto the last host it ran on (on a best-effort basis), specify default.
         :param pulumi.Input[_builtins.str] availability_zone: The Availability Zone of the instance.
+               
+               On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+        :param pulumi.Input[_builtins.str] availability_zone_id: The ID of the Availability Zone of the instance.
+               
+               On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceBlockDeviceMappingArgs']]] block_device_mappings: The block device mapping entries that defines the block devices to attach to the instance at launch.
         :param pulumi.Input['CpuOptionsPropertiesArgs'] cpu_options: The CPU options for the instance.
         :param pulumi.Input['CreditSpecificationPropertiesArgs'] credit_specification: The credit option for CPU usage of the burstable performance instance. Valid values are standard and unlimited.
@@ -116,6 +122,8 @@ class InstanceArgs:
             pulumi.set(__self__, "affinity", affinity)
         if availability_zone is not None:
             pulumi.set(__self__, "availability_zone", availability_zone)
+        if availability_zone_id is not None:
+            pulumi.set(__self__, "availability_zone_id", availability_zone_id)
         if block_device_mappings is not None:
             pulumi.set(__self__, "block_device_mappings", block_device_mappings)
         if cpu_options is not None:
@@ -222,12 +230,28 @@ class InstanceArgs:
     def availability_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Availability Zone of the instance.
+
+        On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
         """
         return pulumi.get(self, "availability_zone")
 
     @availability_zone.setter
     def availability_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "availability_zone", value)
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityZoneId")
+    def availability_zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the Availability Zone of the instance.
+
+        On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+        """
+        return pulumi.get(self, "availability_zone_id")
+
+    @availability_zone_id.setter
+    def availability_zone_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "availability_zone_id", value)
 
     @_builtins.property
     @pulumi.getter(name="blockDeviceMappings")
@@ -695,6 +719,7 @@ class Instance(pulumi.CustomResource):
                  additional_info: pulumi.Input[Optional[_builtins.str]] = None,
                  affinity: pulumi.Input[Optional['InstanceAffinity']] = None,
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                 availability_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  block_device_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceBlockDeviceMappingArgs', 'InstanceBlockDeviceMappingArgsDict', 'outputs.InstanceBlockDeviceMapping']]]]] = None,
                  cpu_options: pulumi.Input[Optional[Union['CpuOptionsPropertiesArgs', 'CpuOptionsPropertiesArgsDict', 'outputs.CpuOptionsProperties']]] = None,
                  credit_specification: pulumi.Input[Optional[Union['CreditSpecificationPropertiesArgs', 'CreditSpecificationPropertiesArgsDict', 'outputs.CreditSpecificationProperties']]] = None,
@@ -742,6 +767,11 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] additional_info: This property is reserved for internal use. If you use it, the stack fails with this error: Bad property set: [Testing this property] (Service: AmazonEC2; Status Code: 400; Error Code: InvalidParameterCombination; Request ID: 0XXXXXX-49c7-4b40-8bcc-76885dcXXXXX).
         :param pulumi.Input['InstanceAffinity'] affinity: Indicates whether the instance is associated with a dedicated host. If you want the instance to always restart on the same host on which it was launched, specify host. If you want the instance to restart on any available host, but try to launch onto the last host it ran on (on a best-effort basis), specify default.
         :param pulumi.Input[_builtins.str] availability_zone: The Availability Zone of the instance.
+               
+               On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+        :param pulumi.Input[_builtins.str] availability_zone_id: The ID of the Availability Zone of the instance.
+               
+               On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceBlockDeviceMappingArgs', 'InstanceBlockDeviceMappingArgsDict', 'outputs.InstanceBlockDeviceMapping']]]] block_device_mappings: The block device mapping entries that defines the block devices to attach to the instance at launch.
         :param pulumi.Input[Union['CpuOptionsPropertiesArgs', 'CpuOptionsPropertiesArgsDict', 'outputs.CpuOptionsProperties']] cpu_options: The CPU options for the instance.
         :param pulumi.Input[Union['CreditSpecificationPropertiesArgs', 'CreditSpecificationPropertiesArgsDict', 'outputs.CreditSpecificationProperties']] credit_specification: The credit option for CPU usage of the burstable performance instance. Valid values are standard and unlimited.
@@ -808,6 +838,7 @@ class Instance(pulumi.CustomResource):
                  additional_info: pulumi.Input[Optional[_builtins.str]] = None,
                  affinity: pulumi.Input[Optional['InstanceAffinity']] = None,
                  availability_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                 availability_zone_id: pulumi.Input[Optional[_builtins.str]] = None,
                  block_device_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceBlockDeviceMappingArgs', 'InstanceBlockDeviceMappingArgsDict', 'outputs.InstanceBlockDeviceMapping']]]]] = None,
                  cpu_options: pulumi.Input[Optional[Union['CpuOptionsPropertiesArgs', 'CpuOptionsPropertiesArgsDict', 'outputs.CpuOptionsProperties']]] = None,
                  credit_specification: pulumi.Input[Optional[Union['CreditSpecificationPropertiesArgs', 'CreditSpecificationPropertiesArgsDict', 'outputs.CreditSpecificationProperties']]] = None,
@@ -858,6 +889,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["additional_info"] = additional_info
             __props__.__dict__["affinity"] = affinity
             __props__.__dict__["availability_zone"] = availability_zone
+            __props__.__dict__["availability_zone_id"] = availability_zone_id
             __props__.__dict__["block_device_mappings"] = block_device_mappings
             __props__.__dict__["cpu_options"] = cpu_options
             __props__.__dict__["credit_specification"] = credit_specification
@@ -903,7 +935,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["public_ip"] = None
             __props__.__dict__["state"] = None
             __props__.__dict__["vpc_id"] = None
-        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["availabilityZone", "cpuOptions", "elasticGpuSpecifications[*]", "elasticInferenceAccelerators[*]", "enclaveOptions", "hibernationOptions", "hostResourceGroupArn", "imageId", "ipv6AddressCount", "ipv6Addresses[*]", "keyName", "launchTemplate", "licenseSpecifications[*]", "networkInterfaces[*]", "placementGroupName", "privateIpAddress", "securityGroups[*]", "subnetId"])
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["availabilityZone", "availabilityZoneId", "cpuOptions", "elasticGpuSpecifications[*]", "elasticInferenceAccelerators[*]", "enclaveOptions", "hibernationOptions", "hostResourceGroupArn", "imageId", "ipv6AddressCount", "ipv6Addresses[*]", "keyName", "launchTemplate", "licenseSpecifications[*]", "networkInterfaces[*]", "placementGroupName", "privateIpAddress", "securityGroups[*]", "subnetId"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(Instance, __self__).__init__(
             'aws-native:ec2:Instance',
@@ -930,6 +962,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["additional_info"] = None
         __props__.__dict__["affinity"] = None
         __props__.__dict__["availability_zone"] = None
+        __props__.__dict__["availability_zone_id"] = None
         __props__.__dict__["block_device_mappings"] = None
         __props__.__dict__["cpu_options"] = None
         __props__.__dict__["credit_specification"] = None
@@ -1004,8 +1037,20 @@ class Instance(pulumi.CustomResource):
     def availability_zone(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The Availability Zone of the instance.
+
+        On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
         """
         return pulumi.get(self, "availability_zone")
+
+    @_builtins.property
+    @pulumi.getter(name="availabilityZoneId")
+    def availability_zone_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The ID of the Availability Zone of the instance.
+
+        On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+        """
+        return pulumi.get(self, "availability_zone_id")
 
     @_builtins.property
     @pulumi.getter(name="blockDeviceMappings")

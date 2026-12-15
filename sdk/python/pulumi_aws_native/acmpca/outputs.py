@@ -29,6 +29,7 @@ __all__ = [
     'CertificateAuthorityOcspConfiguration',
     'CertificateAuthorityOtherName',
     'CertificateAuthorityRevocationConfiguration',
+    'CertificateAuthorityServiceAffiliation',
     'CertificateAuthoritySubject',
     'CertificateCustomAttribute',
     'CertificateCustomExtension',
@@ -939,6 +940,46 @@ class CertificateAuthorityRevocationConfiguration(dict):
         Configuration of Online Certificate Status Protocol (OCSP) support, if any, maintained by your private CA.
         """
         return pulumi.get(self, "ocsp_configuration")
+
+
+@pulumi.output_type
+class CertificateAuthorityServiceAffiliation(dict):
+    """
+    The service affiliation of a service-affiliated certificate authority. A service-affiliated certificate authority issues certificates only for the single AWS service named by its affiliation, and requires UsageMode to be set to SERVICE_AFFILIATED at creation. A certificate authority whose affiliation requires multiple Regions (for example, IAM_WORKLOAD_IDENTITY) is created as a multi-Region primary; its Region replicas are created and managed outside CloudFormation, and while any replica exists the certificate authority cannot be deleted, so stack deletion fails until every replica is removed.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "serviceAffiliationCode":
+            suggest = "service_affiliation_code"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in CertificateAuthorityServiceAffiliation. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        CertificateAuthorityServiceAffiliation.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        CertificateAuthorityServiceAffiliation.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 service_affiliation_code: _builtins.str):
+        """
+        The service affiliation of a service-affiliated certificate authority. A service-affiliated certificate authority issues certificates only for the single AWS service named by its affiliation, and requires UsageMode to be set to SERVICE_AFFILIATED at creation. A certificate authority whose affiliation requires multiple Regions (for example, IAM_WORKLOAD_IDENTITY) is created as a multi-Region primary; its Region replicas are created and managed outside CloudFormation, and while any replica exists the certificate authority cannot be deleted, so stack deletion fails until every replica is removed.
+
+        :param _builtins.str service_affiliation_code: The token that names the single AWS service permitted to issue from the CA.
+        """
+        pulumi.set(__self__, "service_affiliation_code", service_affiliation_code)
+
+    @_builtins.property
+    @pulumi.getter(name="serviceAffiliationCode")
+    def service_affiliation_code(self) -> _builtins.str:
+        """
+        The token that names the single AWS service permitted to issue from the CA.
+        """
+        return pulumi.get(self, "service_affiliation_code")
 
 
 @pulumi.output_type

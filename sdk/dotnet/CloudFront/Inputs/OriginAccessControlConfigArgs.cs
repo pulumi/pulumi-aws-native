@@ -41,12 +41,13 @@ namespace Pulumi.AwsNative.CloudFront.Inputs
         ///   +  ``always`` – CloudFront signs all origin requests, overwriting the ``Authorization`` header from the viewer request if one exists.
         ///   +  ``never`` – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.
         ///   +  ``no-override`` – If the viewer request doesn't contain the ``Authorization`` header, then CloudFront signs the origin request. If the viewer request contains the ``Authorization`` header, then CloudFront doesn't sign the origin request and instead passes along the ``Authorization`` header from the viewer request. *WARNING: To pass along the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
+        ///   +  ``always-amz-auth`` – CloudFront signs all origin requests with Amazon authentication headers. If the viewer request contains the ``Authorization`` header, then CloudFront also forwards that header to the origin. This value is only valid with Lambda-Web origins. *WARNING: To forward the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
         /// </summary>
         [Input("signingBehavior", required: true)]
         public Input<string> SigningBehavior { get; set; } = null!;
 
         /// <summary>
-        /// The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid value is ``sigv4``.
+        /// The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid values are ``sigv4`` and ``sigv4a``.
         /// </summary>
         [Input("signingProtocol", required: true)]
         public Input<string> SigningProtocol { get; set; } = null!;

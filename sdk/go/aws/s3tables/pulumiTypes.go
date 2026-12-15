@@ -13,6 +13,1167 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// Specifies the AWS Organization for an organization-level Storage Lens configuration.
+type StorageLensAwsOrg struct {
+	// The ARN of the AWS Organization.
+	Arn string `pulumi:"arn"`
+}
+
+// StorageLensAwsOrgInput is an input type that accepts StorageLensAwsOrgArgs and StorageLensAwsOrgOutput values.
+// You can construct a concrete instance of `StorageLensAwsOrgInput` via:
+//
+//	StorageLensAwsOrgArgs{...}
+type StorageLensAwsOrgInput interface {
+	pulumi.Input
+
+	ToStorageLensAwsOrgOutput() StorageLensAwsOrgOutput
+	ToStorageLensAwsOrgOutputWithContext(context.Context) StorageLensAwsOrgOutput
+}
+
+// Specifies the AWS Organization for an organization-level Storage Lens configuration.
+type StorageLensAwsOrgArgs struct {
+	// The ARN of the AWS Organization.
+	Arn pulumi.StringInput `pulumi:"arn"`
+}
+
+func (StorageLensAwsOrgArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensAwsOrg)(nil)).Elem()
+}
+
+func (i StorageLensAwsOrgArgs) ToStorageLensAwsOrgOutput() StorageLensAwsOrgOutput {
+	return i.ToStorageLensAwsOrgOutputWithContext(context.Background())
+}
+
+func (i StorageLensAwsOrgArgs) ToStorageLensAwsOrgOutputWithContext(ctx context.Context) StorageLensAwsOrgOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensAwsOrgOutput)
+}
+
+func (i StorageLensAwsOrgArgs) ToStorageLensAwsOrgPtrOutput() StorageLensAwsOrgPtrOutput {
+	return i.ToStorageLensAwsOrgPtrOutputWithContext(context.Background())
+}
+
+func (i StorageLensAwsOrgArgs) ToStorageLensAwsOrgPtrOutputWithContext(ctx context.Context) StorageLensAwsOrgPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensAwsOrgOutput).ToStorageLensAwsOrgPtrOutputWithContext(ctx)
+}
+
+// StorageLensAwsOrgPtrInput is an input type that accepts StorageLensAwsOrgArgs, StorageLensAwsOrgPtr and StorageLensAwsOrgPtrOutput values.
+// You can construct a concrete instance of `StorageLensAwsOrgPtrInput` via:
+//
+//	        StorageLensAwsOrgArgs{...}
+//
+//	or:
+//
+//	        nil
+type StorageLensAwsOrgPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensAwsOrgPtrOutput() StorageLensAwsOrgPtrOutput
+	ToStorageLensAwsOrgPtrOutputWithContext(context.Context) StorageLensAwsOrgPtrOutput
+}
+
+type storageLensAwsOrgPtrType StorageLensAwsOrgArgs
+
+func StorageLensAwsOrgPtr(v *StorageLensAwsOrgArgs) StorageLensAwsOrgPtrInput {
+	return (*storageLensAwsOrgPtrType)(v)
+}
+
+func (*storageLensAwsOrgPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensAwsOrg)(nil)).Elem()
+}
+
+func (i *storageLensAwsOrgPtrType) ToStorageLensAwsOrgPtrOutput() StorageLensAwsOrgPtrOutput {
+	return i.ToStorageLensAwsOrgPtrOutputWithContext(context.Background())
+}
+
+func (i *storageLensAwsOrgPtrType) ToStorageLensAwsOrgPtrOutputWithContext(ctx context.Context) StorageLensAwsOrgPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensAwsOrgPtrOutput)
+}
+
+// Specifies the AWS Organization for an organization-level Storage Lens configuration.
+type StorageLensAwsOrgOutput struct{ *pulumi.OutputState }
+
+func (StorageLensAwsOrgOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensAwsOrg)(nil)).Elem()
+}
+
+func (o StorageLensAwsOrgOutput) ToStorageLensAwsOrgOutput() StorageLensAwsOrgOutput {
+	return o
+}
+
+func (o StorageLensAwsOrgOutput) ToStorageLensAwsOrgOutputWithContext(ctx context.Context) StorageLensAwsOrgOutput {
+	return o
+}
+
+func (o StorageLensAwsOrgOutput) ToStorageLensAwsOrgPtrOutput() StorageLensAwsOrgPtrOutput {
+	return o.ToStorageLensAwsOrgPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensAwsOrgOutput) ToStorageLensAwsOrgPtrOutputWithContext(ctx context.Context) StorageLensAwsOrgPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensAwsOrg) *StorageLensAwsOrg {
+		return &v
+	}).(StorageLensAwsOrgPtrOutput)
+}
+
+// The ARN of the AWS Organization.
+func (o StorageLensAwsOrgOutput) Arn() pulumi.StringOutput {
+	return o.ApplyT(func(v StorageLensAwsOrg) string { return v.Arn }).(pulumi.StringOutput)
+}
+
+type StorageLensAwsOrgPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensAwsOrgPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensAwsOrg)(nil)).Elem()
+}
+
+func (o StorageLensAwsOrgPtrOutput) ToStorageLensAwsOrgPtrOutput() StorageLensAwsOrgPtrOutput {
+	return o
+}
+
+func (o StorageLensAwsOrgPtrOutput) ToStorageLensAwsOrgPtrOutputWithContext(ctx context.Context) StorageLensAwsOrgPtrOutput {
+	return o
+}
+
+func (o StorageLensAwsOrgPtrOutput) Elem() StorageLensAwsOrgOutput {
+	return o.ApplyT(func(v *StorageLensAwsOrg) StorageLensAwsOrg {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensAwsOrg
+		return ret
+	}).(StorageLensAwsOrgOutput)
+}
+
+// The ARN of the AWS Organization.
+func (o StorageLensAwsOrgPtrOutput) Arn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StorageLensAwsOrg) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Arn
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether Storage Lens metrics are published to CloudWatch.
+type StorageLensCloudWatchMetrics struct {
+	// Indicates whether CloudWatch publishing is enabled.
+	IsEnabled bool `pulumi:"isEnabled"`
+}
+
+// StorageLensCloudWatchMetricsInput is an input type that accepts StorageLensCloudWatchMetricsArgs and StorageLensCloudWatchMetricsOutput values.
+// You can construct a concrete instance of `StorageLensCloudWatchMetricsInput` via:
+//
+//	StorageLensCloudWatchMetricsArgs{...}
+type StorageLensCloudWatchMetricsInput interface {
+	pulumi.Input
+
+	ToStorageLensCloudWatchMetricsOutput() StorageLensCloudWatchMetricsOutput
+	ToStorageLensCloudWatchMetricsOutputWithContext(context.Context) StorageLensCloudWatchMetricsOutput
+}
+
+// Specifies whether Storage Lens metrics are published to CloudWatch.
+type StorageLensCloudWatchMetricsArgs struct {
+	// Indicates whether CloudWatch publishing is enabled.
+	IsEnabled pulumi.BoolInput `pulumi:"isEnabled"`
+}
+
+func (StorageLensCloudWatchMetricsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensCloudWatchMetrics)(nil)).Elem()
+}
+
+func (i StorageLensCloudWatchMetricsArgs) ToStorageLensCloudWatchMetricsOutput() StorageLensCloudWatchMetricsOutput {
+	return i.ToStorageLensCloudWatchMetricsOutputWithContext(context.Background())
+}
+
+func (i StorageLensCloudWatchMetricsArgs) ToStorageLensCloudWatchMetricsOutputWithContext(ctx context.Context) StorageLensCloudWatchMetricsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensCloudWatchMetricsOutput)
+}
+
+func (i StorageLensCloudWatchMetricsArgs) ToStorageLensCloudWatchMetricsPtrOutput() StorageLensCloudWatchMetricsPtrOutput {
+	return i.ToStorageLensCloudWatchMetricsPtrOutputWithContext(context.Background())
+}
+
+func (i StorageLensCloudWatchMetricsArgs) ToStorageLensCloudWatchMetricsPtrOutputWithContext(ctx context.Context) StorageLensCloudWatchMetricsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensCloudWatchMetricsOutput).ToStorageLensCloudWatchMetricsPtrOutputWithContext(ctx)
+}
+
+// StorageLensCloudWatchMetricsPtrInput is an input type that accepts StorageLensCloudWatchMetricsArgs, StorageLensCloudWatchMetricsPtr and StorageLensCloudWatchMetricsPtrOutput values.
+// You can construct a concrete instance of `StorageLensCloudWatchMetricsPtrInput` via:
+//
+//	        StorageLensCloudWatchMetricsArgs{...}
+//
+//	or:
+//
+//	        nil
+type StorageLensCloudWatchMetricsPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensCloudWatchMetricsPtrOutput() StorageLensCloudWatchMetricsPtrOutput
+	ToStorageLensCloudWatchMetricsPtrOutputWithContext(context.Context) StorageLensCloudWatchMetricsPtrOutput
+}
+
+type storageLensCloudWatchMetricsPtrType StorageLensCloudWatchMetricsArgs
+
+func StorageLensCloudWatchMetricsPtr(v *StorageLensCloudWatchMetricsArgs) StorageLensCloudWatchMetricsPtrInput {
+	return (*storageLensCloudWatchMetricsPtrType)(v)
+}
+
+func (*storageLensCloudWatchMetricsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensCloudWatchMetrics)(nil)).Elem()
+}
+
+func (i *storageLensCloudWatchMetricsPtrType) ToStorageLensCloudWatchMetricsPtrOutput() StorageLensCloudWatchMetricsPtrOutput {
+	return i.ToStorageLensCloudWatchMetricsPtrOutputWithContext(context.Background())
+}
+
+func (i *storageLensCloudWatchMetricsPtrType) ToStorageLensCloudWatchMetricsPtrOutputWithContext(ctx context.Context) StorageLensCloudWatchMetricsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensCloudWatchMetricsPtrOutput)
+}
+
+// Specifies whether Storage Lens metrics are published to CloudWatch.
+type StorageLensCloudWatchMetricsOutput struct{ *pulumi.OutputState }
+
+func (StorageLensCloudWatchMetricsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensCloudWatchMetrics)(nil)).Elem()
+}
+
+func (o StorageLensCloudWatchMetricsOutput) ToStorageLensCloudWatchMetricsOutput() StorageLensCloudWatchMetricsOutput {
+	return o
+}
+
+func (o StorageLensCloudWatchMetricsOutput) ToStorageLensCloudWatchMetricsOutputWithContext(ctx context.Context) StorageLensCloudWatchMetricsOutput {
+	return o
+}
+
+func (o StorageLensCloudWatchMetricsOutput) ToStorageLensCloudWatchMetricsPtrOutput() StorageLensCloudWatchMetricsPtrOutput {
+	return o.ToStorageLensCloudWatchMetricsPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensCloudWatchMetricsOutput) ToStorageLensCloudWatchMetricsPtrOutputWithContext(ctx context.Context) StorageLensCloudWatchMetricsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensCloudWatchMetrics) *StorageLensCloudWatchMetrics {
+		return &v
+	}).(StorageLensCloudWatchMetricsPtrOutput)
+}
+
+// Indicates whether CloudWatch publishing is enabled.
+func (o StorageLensCloudWatchMetricsOutput) IsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v StorageLensCloudWatchMetrics) bool { return v.IsEnabled }).(pulumi.BoolOutput)
+}
+
+type StorageLensCloudWatchMetricsPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensCloudWatchMetricsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensCloudWatchMetrics)(nil)).Elem()
+}
+
+func (o StorageLensCloudWatchMetricsPtrOutput) ToStorageLensCloudWatchMetricsPtrOutput() StorageLensCloudWatchMetricsPtrOutput {
+	return o
+}
+
+func (o StorageLensCloudWatchMetricsPtrOutput) ToStorageLensCloudWatchMetricsPtrOutputWithContext(ctx context.Context) StorageLensCloudWatchMetricsPtrOutput {
+	return o
+}
+
+func (o StorageLensCloudWatchMetricsPtrOutput) Elem() StorageLensCloudWatchMetricsOutput {
+	return o.ApplyT(func(v *StorageLensCloudWatchMetrics) StorageLensCloudWatchMetrics {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensCloudWatchMetrics
+		return ret
+	}).(StorageLensCloudWatchMetricsOutput)
+}
+
+// Indicates whether CloudWatch publishing is enabled.
+func (o StorageLensCloudWatchMetricsPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *StorageLensCloudWatchMetrics) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// Specifies where Storage Lens metrics are exported.
+type StorageLensDataExport struct {
+	CloudWatchMetrics           *StorageLensCloudWatchMetrics   `pulumi:"cloudWatchMetrics"`
+	S3BucketDestination         *StorageLensS3BucketDestination `pulumi:"s3BucketDestination"`
+	StorageLensTableDestination *StorageLensTableDestination    `pulumi:"storageLensTableDestination"`
+}
+
+// StorageLensDataExportInput is an input type that accepts StorageLensDataExportArgs and StorageLensDataExportOutput values.
+// You can construct a concrete instance of `StorageLensDataExportInput` via:
+//
+//	StorageLensDataExportArgs{...}
+type StorageLensDataExportInput interface {
+	pulumi.Input
+
+	ToStorageLensDataExportOutput() StorageLensDataExportOutput
+	ToStorageLensDataExportOutputWithContext(context.Context) StorageLensDataExportOutput
+}
+
+// Specifies where Storage Lens metrics are exported.
+type StorageLensDataExportArgs struct {
+	CloudWatchMetrics           StorageLensCloudWatchMetricsPtrInput   `pulumi:"cloudWatchMetrics"`
+	S3BucketDestination         StorageLensS3BucketDestinationPtrInput `pulumi:"s3BucketDestination"`
+	StorageLensTableDestination StorageLensTableDestinationPtrInput    `pulumi:"storageLensTableDestination"`
+}
+
+func (StorageLensDataExportArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensDataExport)(nil)).Elem()
+}
+
+func (i StorageLensDataExportArgs) ToStorageLensDataExportOutput() StorageLensDataExportOutput {
+	return i.ToStorageLensDataExportOutputWithContext(context.Background())
+}
+
+func (i StorageLensDataExportArgs) ToStorageLensDataExportOutputWithContext(ctx context.Context) StorageLensDataExportOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensDataExportOutput)
+}
+
+func (i StorageLensDataExportArgs) ToStorageLensDataExportPtrOutput() StorageLensDataExportPtrOutput {
+	return i.ToStorageLensDataExportPtrOutputWithContext(context.Background())
+}
+
+func (i StorageLensDataExportArgs) ToStorageLensDataExportPtrOutputWithContext(ctx context.Context) StorageLensDataExportPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensDataExportOutput).ToStorageLensDataExportPtrOutputWithContext(ctx)
+}
+
+// StorageLensDataExportPtrInput is an input type that accepts StorageLensDataExportArgs, StorageLensDataExportPtr and StorageLensDataExportPtrOutput values.
+// You can construct a concrete instance of `StorageLensDataExportPtrInput` via:
+//
+//	        StorageLensDataExportArgs{...}
+//
+//	or:
+//
+//	        nil
+type StorageLensDataExportPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensDataExportPtrOutput() StorageLensDataExportPtrOutput
+	ToStorageLensDataExportPtrOutputWithContext(context.Context) StorageLensDataExportPtrOutput
+}
+
+type storageLensDataExportPtrType StorageLensDataExportArgs
+
+func StorageLensDataExportPtr(v *StorageLensDataExportArgs) StorageLensDataExportPtrInput {
+	return (*storageLensDataExportPtrType)(v)
+}
+
+func (*storageLensDataExportPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensDataExport)(nil)).Elem()
+}
+
+func (i *storageLensDataExportPtrType) ToStorageLensDataExportPtrOutput() StorageLensDataExportPtrOutput {
+	return i.ToStorageLensDataExportPtrOutputWithContext(context.Background())
+}
+
+func (i *storageLensDataExportPtrType) ToStorageLensDataExportPtrOutputWithContext(ctx context.Context) StorageLensDataExportPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensDataExportPtrOutput)
+}
+
+// Specifies where Storage Lens metrics are exported.
+type StorageLensDataExportOutput struct{ *pulumi.OutputState }
+
+func (StorageLensDataExportOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensDataExport)(nil)).Elem()
+}
+
+func (o StorageLensDataExportOutput) ToStorageLensDataExportOutput() StorageLensDataExportOutput {
+	return o
+}
+
+func (o StorageLensDataExportOutput) ToStorageLensDataExportOutputWithContext(ctx context.Context) StorageLensDataExportOutput {
+	return o
+}
+
+func (o StorageLensDataExportOutput) ToStorageLensDataExportPtrOutput() StorageLensDataExportPtrOutput {
+	return o.ToStorageLensDataExportPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensDataExportOutput) ToStorageLensDataExportPtrOutputWithContext(ctx context.Context) StorageLensDataExportPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensDataExport) *StorageLensDataExport {
+		return &v
+	}).(StorageLensDataExportPtrOutput)
+}
+
+func (o StorageLensDataExportOutput) CloudWatchMetrics() StorageLensCloudWatchMetricsPtrOutput {
+	return o.ApplyT(func(v StorageLensDataExport) *StorageLensCloudWatchMetrics { return v.CloudWatchMetrics }).(StorageLensCloudWatchMetricsPtrOutput)
+}
+
+func (o StorageLensDataExportOutput) S3BucketDestination() StorageLensS3BucketDestinationPtrOutput {
+	return o.ApplyT(func(v StorageLensDataExport) *StorageLensS3BucketDestination { return v.S3BucketDestination }).(StorageLensS3BucketDestinationPtrOutput)
+}
+
+func (o StorageLensDataExportOutput) StorageLensTableDestination() StorageLensTableDestinationPtrOutput {
+	return o.ApplyT(func(v StorageLensDataExport) *StorageLensTableDestination { return v.StorageLensTableDestination }).(StorageLensTableDestinationPtrOutput)
+}
+
+type StorageLensDataExportPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensDataExportPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensDataExport)(nil)).Elem()
+}
+
+func (o StorageLensDataExportPtrOutput) ToStorageLensDataExportPtrOutput() StorageLensDataExportPtrOutput {
+	return o
+}
+
+func (o StorageLensDataExportPtrOutput) ToStorageLensDataExportPtrOutputWithContext(ctx context.Context) StorageLensDataExportPtrOutput {
+	return o
+}
+
+func (o StorageLensDataExportPtrOutput) Elem() StorageLensDataExportOutput {
+	return o.ApplyT(func(v *StorageLensDataExport) StorageLensDataExport {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensDataExport
+		return ret
+	}).(StorageLensDataExportOutput)
+}
+
+func (o StorageLensDataExportPtrOutput) CloudWatchMetrics() StorageLensCloudWatchMetricsPtrOutput {
+	return o.ApplyT(func(v *StorageLensDataExport) *StorageLensCloudWatchMetrics {
+		if v == nil {
+			return nil
+		}
+		return v.CloudWatchMetrics
+	}).(StorageLensCloudWatchMetricsPtrOutput)
+}
+
+func (o StorageLensDataExportPtrOutput) S3BucketDestination() StorageLensS3BucketDestinationPtrOutput {
+	return o.ApplyT(func(v *StorageLensDataExport) *StorageLensS3BucketDestination {
+		if v == nil {
+			return nil
+		}
+		return v.S3BucketDestination
+	}).(StorageLensS3BucketDestinationPtrOutput)
+}
+
+func (o StorageLensDataExportPtrOutput) StorageLensTableDestination() StorageLensTableDestinationPtrOutput {
+	return o.ApplyT(func(v *StorageLensDataExport) *StorageLensTableDestination {
+		if v == nil {
+			return nil
+		}
+		return v.StorageLensTableDestination
+	}).(StorageLensTableDestinationPtrOutput)
+}
+
+// Specifies encryption settings for an export destination
+type StorageLensEncryptionConfiguration struct {
+	// ARN of the KMS key to use for encryption
+	KmsKeyArn *string `pulumi:"kmsKeyArn"`
+	// Server-side encryption algorithm
+	SseAlgorithm StorageLensEncryptionConfigurationSseAlgorithm `pulumi:"sseAlgorithm"`
+}
+
+// StorageLensEncryptionConfigurationInput is an input type that accepts StorageLensEncryptionConfigurationArgs and StorageLensEncryptionConfigurationOutput values.
+// You can construct a concrete instance of `StorageLensEncryptionConfigurationInput` via:
+//
+//	StorageLensEncryptionConfigurationArgs{...}
+type StorageLensEncryptionConfigurationInput interface {
+	pulumi.Input
+
+	ToStorageLensEncryptionConfigurationOutput() StorageLensEncryptionConfigurationOutput
+	ToStorageLensEncryptionConfigurationOutputWithContext(context.Context) StorageLensEncryptionConfigurationOutput
+}
+
+// Specifies encryption settings for an export destination
+type StorageLensEncryptionConfigurationArgs struct {
+	// ARN of the KMS key to use for encryption
+	KmsKeyArn pulumi.StringPtrInput `pulumi:"kmsKeyArn"`
+	// Server-side encryption algorithm
+	SseAlgorithm StorageLensEncryptionConfigurationSseAlgorithmInput `pulumi:"sseAlgorithm"`
+}
+
+func (StorageLensEncryptionConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensEncryptionConfiguration)(nil)).Elem()
+}
+
+func (i StorageLensEncryptionConfigurationArgs) ToStorageLensEncryptionConfigurationOutput() StorageLensEncryptionConfigurationOutput {
+	return i.ToStorageLensEncryptionConfigurationOutputWithContext(context.Background())
+}
+
+func (i StorageLensEncryptionConfigurationArgs) ToStorageLensEncryptionConfigurationOutputWithContext(ctx context.Context) StorageLensEncryptionConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensEncryptionConfigurationOutput)
+}
+
+func (i StorageLensEncryptionConfigurationArgs) ToStorageLensEncryptionConfigurationPtrOutput() StorageLensEncryptionConfigurationPtrOutput {
+	return i.ToStorageLensEncryptionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i StorageLensEncryptionConfigurationArgs) ToStorageLensEncryptionConfigurationPtrOutputWithContext(ctx context.Context) StorageLensEncryptionConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensEncryptionConfigurationOutput).ToStorageLensEncryptionConfigurationPtrOutputWithContext(ctx)
+}
+
+// StorageLensEncryptionConfigurationPtrInput is an input type that accepts StorageLensEncryptionConfigurationArgs, StorageLensEncryptionConfigurationPtr and StorageLensEncryptionConfigurationPtrOutput values.
+// You can construct a concrete instance of `StorageLensEncryptionConfigurationPtrInput` via:
+//
+//	        StorageLensEncryptionConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type StorageLensEncryptionConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensEncryptionConfigurationPtrOutput() StorageLensEncryptionConfigurationPtrOutput
+	ToStorageLensEncryptionConfigurationPtrOutputWithContext(context.Context) StorageLensEncryptionConfigurationPtrOutput
+}
+
+type storageLensEncryptionConfigurationPtrType StorageLensEncryptionConfigurationArgs
+
+func StorageLensEncryptionConfigurationPtr(v *StorageLensEncryptionConfigurationArgs) StorageLensEncryptionConfigurationPtrInput {
+	return (*storageLensEncryptionConfigurationPtrType)(v)
+}
+
+func (*storageLensEncryptionConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensEncryptionConfiguration)(nil)).Elem()
+}
+
+func (i *storageLensEncryptionConfigurationPtrType) ToStorageLensEncryptionConfigurationPtrOutput() StorageLensEncryptionConfigurationPtrOutput {
+	return i.ToStorageLensEncryptionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *storageLensEncryptionConfigurationPtrType) ToStorageLensEncryptionConfigurationPtrOutputWithContext(ctx context.Context) StorageLensEncryptionConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensEncryptionConfigurationPtrOutput)
+}
+
+// Specifies encryption settings for an export destination
+type StorageLensEncryptionConfigurationOutput struct{ *pulumi.OutputState }
+
+func (StorageLensEncryptionConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensEncryptionConfiguration)(nil)).Elem()
+}
+
+func (o StorageLensEncryptionConfigurationOutput) ToStorageLensEncryptionConfigurationOutput() StorageLensEncryptionConfigurationOutput {
+	return o
+}
+
+func (o StorageLensEncryptionConfigurationOutput) ToStorageLensEncryptionConfigurationOutputWithContext(ctx context.Context) StorageLensEncryptionConfigurationOutput {
+	return o
+}
+
+func (o StorageLensEncryptionConfigurationOutput) ToStorageLensEncryptionConfigurationPtrOutput() StorageLensEncryptionConfigurationPtrOutput {
+	return o.ToStorageLensEncryptionConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensEncryptionConfigurationOutput) ToStorageLensEncryptionConfigurationPtrOutputWithContext(ctx context.Context) StorageLensEncryptionConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensEncryptionConfiguration) *StorageLensEncryptionConfiguration {
+		return &v
+	}).(StorageLensEncryptionConfigurationPtrOutput)
+}
+
+// ARN of the KMS key to use for encryption
+func (o StorageLensEncryptionConfigurationOutput) KmsKeyArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StorageLensEncryptionConfiguration) *string { return v.KmsKeyArn }).(pulumi.StringPtrOutput)
+}
+
+// Server-side encryption algorithm
+func (o StorageLensEncryptionConfigurationOutput) SseAlgorithm() StorageLensEncryptionConfigurationSseAlgorithmOutput {
+	return o.ApplyT(func(v StorageLensEncryptionConfiguration) StorageLensEncryptionConfigurationSseAlgorithm {
+		return v.SseAlgorithm
+	}).(StorageLensEncryptionConfigurationSseAlgorithmOutput)
+}
+
+type StorageLensEncryptionConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensEncryptionConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensEncryptionConfiguration)(nil)).Elem()
+}
+
+func (o StorageLensEncryptionConfigurationPtrOutput) ToStorageLensEncryptionConfigurationPtrOutput() StorageLensEncryptionConfigurationPtrOutput {
+	return o
+}
+
+func (o StorageLensEncryptionConfigurationPtrOutput) ToStorageLensEncryptionConfigurationPtrOutputWithContext(ctx context.Context) StorageLensEncryptionConfigurationPtrOutput {
+	return o
+}
+
+func (o StorageLensEncryptionConfigurationPtrOutput) Elem() StorageLensEncryptionConfigurationOutput {
+	return o.ApplyT(func(v *StorageLensEncryptionConfiguration) StorageLensEncryptionConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensEncryptionConfiguration
+		return ret
+	}).(StorageLensEncryptionConfigurationOutput)
+}
+
+// ARN of the KMS key to use for encryption
+func (o StorageLensEncryptionConfigurationPtrOutput) KmsKeyArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StorageLensEncryptionConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.KmsKeyArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// Server-side encryption algorithm
+func (o StorageLensEncryptionConfigurationPtrOutput) SseAlgorithm() StorageLensEncryptionConfigurationSseAlgorithmPtrOutput {
+	return o.ApplyT(func(v *StorageLensEncryptionConfiguration) *StorageLensEncryptionConfigurationSseAlgorithm {
+		if v == nil {
+			return nil
+		}
+		return &v.SseAlgorithm
+	}).(StorageLensEncryptionConfigurationSseAlgorithmPtrOutput)
+}
+
+// Specifies the general purpose S3 bucket destination for the Storage Lens metrics export.
+type StorageLensS3BucketDestination struct {
+	// The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration.
+	AccountId string `pulumi:"accountId"`
+	// The ARN of the destination bucket.
+	Arn        string                              `pulumi:"arn"`
+	Encryption *StorageLensEncryptionConfiguration `pulumi:"encryption"`
+	// The export format.
+	Format StorageLensS3BucketDestinationFormat `pulumi:"format"`
+	// The schema version of the export file.
+	OutputSchemaVersion StorageLensS3BucketDestinationOutputSchemaVersion `pulumi:"outputSchemaVersion"`
+	// The prefix under which the export is written.
+	Prefix *string `pulumi:"prefix"`
+}
+
+// StorageLensS3BucketDestinationInput is an input type that accepts StorageLensS3BucketDestinationArgs and StorageLensS3BucketDestinationOutput values.
+// You can construct a concrete instance of `StorageLensS3BucketDestinationInput` via:
+//
+//	StorageLensS3BucketDestinationArgs{...}
+type StorageLensS3BucketDestinationInput interface {
+	pulumi.Input
+
+	ToStorageLensS3BucketDestinationOutput() StorageLensS3BucketDestinationOutput
+	ToStorageLensS3BucketDestinationOutputWithContext(context.Context) StorageLensS3BucketDestinationOutput
+}
+
+// Specifies the general purpose S3 bucket destination for the Storage Lens metrics export.
+type StorageLensS3BucketDestinationArgs struct {
+	// The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration.
+	AccountId pulumi.StringInput `pulumi:"accountId"`
+	// The ARN of the destination bucket.
+	Arn        pulumi.StringInput                         `pulumi:"arn"`
+	Encryption StorageLensEncryptionConfigurationPtrInput `pulumi:"encryption"`
+	// The export format.
+	Format StorageLensS3BucketDestinationFormatInput `pulumi:"format"`
+	// The schema version of the export file.
+	OutputSchemaVersion StorageLensS3BucketDestinationOutputSchemaVersionInput `pulumi:"outputSchemaVersion"`
+	// The prefix under which the export is written.
+	Prefix pulumi.StringPtrInput `pulumi:"prefix"`
+}
+
+func (StorageLensS3BucketDestinationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensS3BucketDestination)(nil)).Elem()
+}
+
+func (i StorageLensS3BucketDestinationArgs) ToStorageLensS3BucketDestinationOutput() StorageLensS3BucketDestinationOutput {
+	return i.ToStorageLensS3BucketDestinationOutputWithContext(context.Background())
+}
+
+func (i StorageLensS3BucketDestinationArgs) ToStorageLensS3BucketDestinationOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensS3BucketDestinationOutput)
+}
+
+func (i StorageLensS3BucketDestinationArgs) ToStorageLensS3BucketDestinationPtrOutput() StorageLensS3BucketDestinationPtrOutput {
+	return i.ToStorageLensS3BucketDestinationPtrOutputWithContext(context.Background())
+}
+
+func (i StorageLensS3BucketDestinationArgs) ToStorageLensS3BucketDestinationPtrOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensS3BucketDestinationOutput).ToStorageLensS3BucketDestinationPtrOutputWithContext(ctx)
+}
+
+// StorageLensS3BucketDestinationPtrInput is an input type that accepts StorageLensS3BucketDestinationArgs, StorageLensS3BucketDestinationPtr and StorageLensS3BucketDestinationPtrOutput values.
+// You can construct a concrete instance of `StorageLensS3BucketDestinationPtrInput` via:
+//
+//	        StorageLensS3BucketDestinationArgs{...}
+//
+//	or:
+//
+//	        nil
+type StorageLensS3BucketDestinationPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensS3BucketDestinationPtrOutput() StorageLensS3BucketDestinationPtrOutput
+	ToStorageLensS3BucketDestinationPtrOutputWithContext(context.Context) StorageLensS3BucketDestinationPtrOutput
+}
+
+type storageLensS3BucketDestinationPtrType StorageLensS3BucketDestinationArgs
+
+func StorageLensS3BucketDestinationPtr(v *StorageLensS3BucketDestinationArgs) StorageLensS3BucketDestinationPtrInput {
+	return (*storageLensS3BucketDestinationPtrType)(v)
+}
+
+func (*storageLensS3BucketDestinationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensS3BucketDestination)(nil)).Elem()
+}
+
+func (i *storageLensS3BucketDestinationPtrType) ToStorageLensS3BucketDestinationPtrOutput() StorageLensS3BucketDestinationPtrOutput {
+	return i.ToStorageLensS3BucketDestinationPtrOutputWithContext(context.Background())
+}
+
+func (i *storageLensS3BucketDestinationPtrType) ToStorageLensS3BucketDestinationPtrOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensS3BucketDestinationPtrOutput)
+}
+
+// Specifies the general purpose S3 bucket destination for the Storage Lens metrics export.
+type StorageLensS3BucketDestinationOutput struct{ *pulumi.OutputState }
+
+func (StorageLensS3BucketDestinationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensS3BucketDestination)(nil)).Elem()
+}
+
+func (o StorageLensS3BucketDestinationOutput) ToStorageLensS3BucketDestinationOutput() StorageLensS3BucketDestinationOutput {
+	return o
+}
+
+func (o StorageLensS3BucketDestinationOutput) ToStorageLensS3BucketDestinationOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationOutput {
+	return o
+}
+
+func (o StorageLensS3BucketDestinationOutput) ToStorageLensS3BucketDestinationPtrOutput() StorageLensS3BucketDestinationPtrOutput {
+	return o.ToStorageLensS3BucketDestinationPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensS3BucketDestinationOutput) ToStorageLensS3BucketDestinationPtrOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensS3BucketDestination) *StorageLensS3BucketDestination {
+		return &v
+	}).(StorageLensS3BucketDestinationPtrOutput)
+}
+
+// The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration.
+func (o StorageLensS3BucketDestinationOutput) AccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v StorageLensS3BucketDestination) string { return v.AccountId }).(pulumi.StringOutput)
+}
+
+// The ARN of the destination bucket.
+func (o StorageLensS3BucketDestinationOutput) Arn() pulumi.StringOutput {
+	return o.ApplyT(func(v StorageLensS3BucketDestination) string { return v.Arn }).(pulumi.StringOutput)
+}
+
+func (o StorageLensS3BucketDestinationOutput) Encryption() StorageLensEncryptionConfigurationPtrOutput {
+	return o.ApplyT(func(v StorageLensS3BucketDestination) *StorageLensEncryptionConfiguration { return v.Encryption }).(StorageLensEncryptionConfigurationPtrOutput)
+}
+
+// The export format.
+func (o StorageLensS3BucketDestinationOutput) Format() StorageLensS3BucketDestinationFormatOutput {
+	return o.ApplyT(func(v StorageLensS3BucketDestination) StorageLensS3BucketDestinationFormat { return v.Format }).(StorageLensS3BucketDestinationFormatOutput)
+}
+
+// The schema version of the export file.
+func (o StorageLensS3BucketDestinationOutput) OutputSchemaVersion() StorageLensS3BucketDestinationOutputSchemaVersionOutput {
+	return o.ApplyT(func(v StorageLensS3BucketDestination) StorageLensS3BucketDestinationOutputSchemaVersion {
+		return v.OutputSchemaVersion
+	}).(StorageLensS3BucketDestinationOutputSchemaVersionOutput)
+}
+
+// The prefix under which the export is written.
+func (o StorageLensS3BucketDestinationOutput) Prefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StorageLensS3BucketDestination) *string { return v.Prefix }).(pulumi.StringPtrOutput)
+}
+
+type StorageLensS3BucketDestinationPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensS3BucketDestinationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensS3BucketDestination)(nil)).Elem()
+}
+
+func (o StorageLensS3BucketDestinationPtrOutput) ToStorageLensS3BucketDestinationPtrOutput() StorageLensS3BucketDestinationPtrOutput {
+	return o
+}
+
+func (o StorageLensS3BucketDestinationPtrOutput) ToStorageLensS3BucketDestinationPtrOutputWithContext(ctx context.Context) StorageLensS3BucketDestinationPtrOutput {
+	return o
+}
+
+func (o StorageLensS3BucketDestinationPtrOutput) Elem() StorageLensS3BucketDestinationOutput {
+	return o.ApplyT(func(v *StorageLensS3BucketDestination) StorageLensS3BucketDestination {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensS3BucketDestination
+		return ret
+	}).(StorageLensS3BucketDestinationOutput)
+}
+
+// The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration.
+func (o StorageLensS3BucketDestinationPtrOutput) AccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StorageLensS3BucketDestination) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AccountId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The ARN of the destination bucket.
+func (o StorageLensS3BucketDestinationPtrOutput) Arn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StorageLensS3BucketDestination) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Arn
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o StorageLensS3BucketDestinationPtrOutput) Encryption() StorageLensEncryptionConfigurationPtrOutput {
+	return o.ApplyT(func(v *StorageLensS3BucketDestination) *StorageLensEncryptionConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.Encryption
+	}).(StorageLensEncryptionConfigurationPtrOutput)
+}
+
+// The export format.
+func (o StorageLensS3BucketDestinationPtrOutput) Format() StorageLensS3BucketDestinationFormatPtrOutput {
+	return o.ApplyT(func(v *StorageLensS3BucketDestination) *StorageLensS3BucketDestinationFormat {
+		if v == nil {
+			return nil
+		}
+		return &v.Format
+	}).(StorageLensS3BucketDestinationFormatPtrOutput)
+}
+
+// The schema version of the export file.
+func (o StorageLensS3BucketDestinationPtrOutput) OutputSchemaVersion() StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput {
+	return o.ApplyT(func(v *StorageLensS3BucketDestination) *StorageLensS3BucketDestinationOutputSchemaVersion {
+		if v == nil {
+			return nil
+		}
+		return &v.OutputSchemaVersion
+	}).(StorageLensS3BucketDestinationOutputSchemaVersionPtrOutput)
+}
+
+// The prefix under which the export is written.
+func (o StorageLensS3BucketDestinationPtrOutput) Prefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *StorageLensS3BucketDestination) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Prefix
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies a set of table buckets and regions that scope the Storage Lens configuration. Include and Exclude cannot both be set.
+type StorageLensScope struct {
+	// The list of AWS Regions.
+	Regions []string `pulumi:"regions"`
+	// The list of table bucket ARNs.
+	TableBuckets []string `pulumi:"tableBuckets"`
+}
+
+// StorageLensScopeInput is an input type that accepts StorageLensScopeArgs and StorageLensScopeOutput values.
+// You can construct a concrete instance of `StorageLensScopeInput` via:
+//
+//	StorageLensScopeArgs{...}
+type StorageLensScopeInput interface {
+	pulumi.Input
+
+	ToStorageLensScopeOutput() StorageLensScopeOutput
+	ToStorageLensScopeOutputWithContext(context.Context) StorageLensScopeOutput
+}
+
+// Specifies a set of table buckets and regions that scope the Storage Lens configuration. Include and Exclude cannot both be set.
+type StorageLensScopeArgs struct {
+	// The list of AWS Regions.
+	Regions pulumi.StringArrayInput `pulumi:"regions"`
+	// The list of table bucket ARNs.
+	TableBuckets pulumi.StringArrayInput `pulumi:"tableBuckets"`
+}
+
+func (StorageLensScopeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensScope)(nil)).Elem()
+}
+
+func (i StorageLensScopeArgs) ToStorageLensScopeOutput() StorageLensScopeOutput {
+	return i.ToStorageLensScopeOutputWithContext(context.Background())
+}
+
+func (i StorageLensScopeArgs) ToStorageLensScopeOutputWithContext(ctx context.Context) StorageLensScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensScopeOutput)
+}
+
+func (i StorageLensScopeArgs) ToStorageLensScopePtrOutput() StorageLensScopePtrOutput {
+	return i.ToStorageLensScopePtrOutputWithContext(context.Background())
+}
+
+func (i StorageLensScopeArgs) ToStorageLensScopePtrOutputWithContext(ctx context.Context) StorageLensScopePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensScopeOutput).ToStorageLensScopePtrOutputWithContext(ctx)
+}
+
+// StorageLensScopePtrInput is an input type that accepts StorageLensScopeArgs, StorageLensScopePtr and StorageLensScopePtrOutput values.
+// You can construct a concrete instance of `StorageLensScopePtrInput` via:
+//
+//	        StorageLensScopeArgs{...}
+//
+//	or:
+//
+//	        nil
+type StorageLensScopePtrInput interface {
+	pulumi.Input
+
+	ToStorageLensScopePtrOutput() StorageLensScopePtrOutput
+	ToStorageLensScopePtrOutputWithContext(context.Context) StorageLensScopePtrOutput
+}
+
+type storageLensScopePtrType StorageLensScopeArgs
+
+func StorageLensScopePtr(v *StorageLensScopeArgs) StorageLensScopePtrInput {
+	return (*storageLensScopePtrType)(v)
+}
+
+func (*storageLensScopePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensScope)(nil)).Elem()
+}
+
+func (i *storageLensScopePtrType) ToStorageLensScopePtrOutput() StorageLensScopePtrOutput {
+	return i.ToStorageLensScopePtrOutputWithContext(context.Background())
+}
+
+func (i *storageLensScopePtrType) ToStorageLensScopePtrOutputWithContext(ctx context.Context) StorageLensScopePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensScopePtrOutput)
+}
+
+// Specifies a set of table buckets and regions that scope the Storage Lens configuration. Include and Exclude cannot both be set.
+type StorageLensScopeOutput struct{ *pulumi.OutputState }
+
+func (StorageLensScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensScope)(nil)).Elem()
+}
+
+func (o StorageLensScopeOutput) ToStorageLensScopeOutput() StorageLensScopeOutput {
+	return o
+}
+
+func (o StorageLensScopeOutput) ToStorageLensScopeOutputWithContext(ctx context.Context) StorageLensScopeOutput {
+	return o
+}
+
+func (o StorageLensScopeOutput) ToStorageLensScopePtrOutput() StorageLensScopePtrOutput {
+	return o.ToStorageLensScopePtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensScopeOutput) ToStorageLensScopePtrOutputWithContext(ctx context.Context) StorageLensScopePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensScope) *StorageLensScope {
+		return &v
+	}).(StorageLensScopePtrOutput)
+}
+
+// The list of AWS Regions.
+func (o StorageLensScopeOutput) Regions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v StorageLensScope) []string { return v.Regions }).(pulumi.StringArrayOutput)
+}
+
+// The list of table bucket ARNs.
+func (o StorageLensScopeOutput) TableBuckets() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v StorageLensScope) []string { return v.TableBuckets }).(pulumi.StringArrayOutput)
+}
+
+type StorageLensScopePtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensScopePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensScope)(nil)).Elem()
+}
+
+func (o StorageLensScopePtrOutput) ToStorageLensScopePtrOutput() StorageLensScopePtrOutput {
+	return o
+}
+
+func (o StorageLensScopePtrOutput) ToStorageLensScopePtrOutputWithContext(ctx context.Context) StorageLensScopePtrOutput {
+	return o
+}
+
+func (o StorageLensScopePtrOutput) Elem() StorageLensScopeOutput {
+	return o.ApplyT(func(v *StorageLensScope) StorageLensScope {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensScope
+		return ret
+	}).(StorageLensScopeOutput)
+}
+
+// The list of AWS Regions.
+func (o StorageLensScopePtrOutput) Regions() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *StorageLensScope) []string {
+		if v == nil {
+			return nil
+		}
+		return v.Regions
+	}).(pulumi.StringArrayOutput)
+}
+
+// The list of table bucket ARNs.
+func (o StorageLensScopePtrOutput) TableBuckets() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *StorageLensScope) []string {
+		if v == nil {
+			return nil
+		}
+		return v.TableBuckets
+	}).(pulumi.StringArrayOutput)
+}
+
+// Specifies whether Storage Lens metrics are exported to S3 Tables in the account.
+type StorageLensTableDestination struct {
+	Encryption *StorageLensEncryptionConfiguration `pulumi:"encryption"`
+	// Indicates whether the S3 Tables export is enabled.
+	IsEnabled bool `pulumi:"isEnabled"`
+}
+
+// StorageLensTableDestinationInput is an input type that accepts StorageLensTableDestinationArgs and StorageLensTableDestinationOutput values.
+// You can construct a concrete instance of `StorageLensTableDestinationInput` via:
+//
+//	StorageLensTableDestinationArgs{...}
+type StorageLensTableDestinationInput interface {
+	pulumi.Input
+
+	ToStorageLensTableDestinationOutput() StorageLensTableDestinationOutput
+	ToStorageLensTableDestinationOutputWithContext(context.Context) StorageLensTableDestinationOutput
+}
+
+// Specifies whether Storage Lens metrics are exported to S3 Tables in the account.
+type StorageLensTableDestinationArgs struct {
+	Encryption StorageLensEncryptionConfigurationPtrInput `pulumi:"encryption"`
+	// Indicates whether the S3 Tables export is enabled.
+	IsEnabled pulumi.BoolInput `pulumi:"isEnabled"`
+}
+
+func (StorageLensTableDestinationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensTableDestination)(nil)).Elem()
+}
+
+func (i StorageLensTableDestinationArgs) ToStorageLensTableDestinationOutput() StorageLensTableDestinationOutput {
+	return i.ToStorageLensTableDestinationOutputWithContext(context.Background())
+}
+
+func (i StorageLensTableDestinationArgs) ToStorageLensTableDestinationOutputWithContext(ctx context.Context) StorageLensTableDestinationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensTableDestinationOutput)
+}
+
+func (i StorageLensTableDestinationArgs) ToStorageLensTableDestinationPtrOutput() StorageLensTableDestinationPtrOutput {
+	return i.ToStorageLensTableDestinationPtrOutputWithContext(context.Background())
+}
+
+func (i StorageLensTableDestinationArgs) ToStorageLensTableDestinationPtrOutputWithContext(ctx context.Context) StorageLensTableDestinationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensTableDestinationOutput).ToStorageLensTableDestinationPtrOutputWithContext(ctx)
+}
+
+// StorageLensTableDestinationPtrInput is an input type that accepts StorageLensTableDestinationArgs, StorageLensTableDestinationPtr and StorageLensTableDestinationPtrOutput values.
+// You can construct a concrete instance of `StorageLensTableDestinationPtrInput` via:
+//
+//	        StorageLensTableDestinationArgs{...}
+//
+//	or:
+//
+//	        nil
+type StorageLensTableDestinationPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensTableDestinationPtrOutput() StorageLensTableDestinationPtrOutput
+	ToStorageLensTableDestinationPtrOutputWithContext(context.Context) StorageLensTableDestinationPtrOutput
+}
+
+type storageLensTableDestinationPtrType StorageLensTableDestinationArgs
+
+func StorageLensTableDestinationPtr(v *StorageLensTableDestinationArgs) StorageLensTableDestinationPtrInput {
+	return (*storageLensTableDestinationPtrType)(v)
+}
+
+func (*storageLensTableDestinationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensTableDestination)(nil)).Elem()
+}
+
+func (i *storageLensTableDestinationPtrType) ToStorageLensTableDestinationPtrOutput() StorageLensTableDestinationPtrOutput {
+	return i.ToStorageLensTableDestinationPtrOutputWithContext(context.Background())
+}
+
+func (i *storageLensTableDestinationPtrType) ToStorageLensTableDestinationPtrOutputWithContext(ctx context.Context) StorageLensTableDestinationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensTableDestinationPtrOutput)
+}
+
+// Specifies whether Storage Lens metrics are exported to S3 Tables in the account.
+type StorageLensTableDestinationOutput struct{ *pulumi.OutputState }
+
+func (StorageLensTableDestinationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensTableDestination)(nil)).Elem()
+}
+
+func (o StorageLensTableDestinationOutput) ToStorageLensTableDestinationOutput() StorageLensTableDestinationOutput {
+	return o
+}
+
+func (o StorageLensTableDestinationOutput) ToStorageLensTableDestinationOutputWithContext(ctx context.Context) StorageLensTableDestinationOutput {
+	return o
+}
+
+func (o StorageLensTableDestinationOutput) ToStorageLensTableDestinationPtrOutput() StorageLensTableDestinationPtrOutput {
+	return o.ToStorageLensTableDestinationPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensTableDestinationOutput) ToStorageLensTableDestinationPtrOutputWithContext(ctx context.Context) StorageLensTableDestinationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensTableDestination) *StorageLensTableDestination {
+		return &v
+	}).(StorageLensTableDestinationPtrOutput)
+}
+
+func (o StorageLensTableDestinationOutput) Encryption() StorageLensEncryptionConfigurationPtrOutput {
+	return o.ApplyT(func(v StorageLensTableDestination) *StorageLensEncryptionConfiguration { return v.Encryption }).(StorageLensEncryptionConfigurationPtrOutput)
+}
+
+// Indicates whether the S3 Tables export is enabled.
+func (o StorageLensTableDestinationOutput) IsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v StorageLensTableDestination) bool { return v.IsEnabled }).(pulumi.BoolOutput)
+}
+
+type StorageLensTableDestinationPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensTableDestinationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensTableDestination)(nil)).Elem()
+}
+
+func (o StorageLensTableDestinationPtrOutput) ToStorageLensTableDestinationPtrOutput() StorageLensTableDestinationPtrOutput {
+	return o
+}
+
+func (o StorageLensTableDestinationPtrOutput) ToStorageLensTableDestinationPtrOutputWithContext(ctx context.Context) StorageLensTableDestinationPtrOutput {
+	return o
+}
+
+func (o StorageLensTableDestinationPtrOutput) Elem() StorageLensTableDestinationOutput {
+	return o.ApplyT(func(v *StorageLensTableDestination) StorageLensTableDestination {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensTableDestination
+		return ret
+	}).(StorageLensTableDestinationOutput)
+}
+
+func (o StorageLensTableDestinationPtrOutput) Encryption() StorageLensEncryptionConfigurationPtrOutput {
+	return o.ApplyT(func(v *StorageLensTableDestination) *StorageLensEncryptionConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.Encryption
+	}).(StorageLensEncryptionConfigurationPtrOutput)
+}
+
+// Indicates whether the S3 Tables export is enabled.
+func (o StorageLensTableDestinationPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *StorageLensTableDestination) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type StorageLensTag struct {
+	// Tag key must be between 1 to 128 characters in length. Tag key cannot start with 'aws:' and can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @.
+	Key string `pulumi:"key"`
+	// Tag value must be between 0 to 256 characters in length. Tag value can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @.
+	Value string `pulumi:"value"`
+}
+
 // Specifies encryption settings for the table bucket
 type TableBucketEncryptionConfiguration struct {
 	// ARN of the KMS key to use for encryption
@@ -174,6 +1335,182 @@ func (o TableBucketEncryptionConfigurationPtrOutput) SseAlgorithm() TableBucketE
 	}).(TableBucketEncryptionConfigurationSseAlgorithmPtrOutput)
 }
 
+// Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a table bucket.
+type TableBucketLoggingConfiguration struct {
+	// The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the table bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple table buckets to the same target bucket. In this case, choose a different TargetPrefix for each table bucket so that you can tell their log objects apart.
+	TargetBucket          string                           `pulumi:"targetBucket"`
+	TargetObjectKeyFormat TableBucketTargetObjectKeyFormat `pulumi:"targetObjectKeyFormat"`
+	// The prefix for the keys of the log objects that are delivered to the target bucket.
+	TargetPrefix string `pulumi:"targetPrefix"`
+}
+
+// TableBucketLoggingConfigurationInput is an input type that accepts TableBucketLoggingConfigurationArgs and TableBucketLoggingConfigurationOutput values.
+// You can construct a concrete instance of `TableBucketLoggingConfigurationInput` via:
+//
+//	TableBucketLoggingConfigurationArgs{...}
+type TableBucketLoggingConfigurationInput interface {
+	pulumi.Input
+
+	ToTableBucketLoggingConfigurationOutput() TableBucketLoggingConfigurationOutput
+	ToTableBucketLoggingConfigurationOutputWithContext(context.Context) TableBucketLoggingConfigurationOutput
+}
+
+// Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a table bucket.
+type TableBucketLoggingConfigurationArgs struct {
+	// The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the table bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple table buckets to the same target bucket. In this case, choose a different TargetPrefix for each table bucket so that you can tell their log objects apart.
+	TargetBucket          pulumi.StringInput                    `pulumi:"targetBucket"`
+	TargetObjectKeyFormat TableBucketTargetObjectKeyFormatInput `pulumi:"targetObjectKeyFormat"`
+	// The prefix for the keys of the log objects that are delivered to the target bucket.
+	TargetPrefix pulumi.StringInput `pulumi:"targetPrefix"`
+}
+
+func (TableBucketLoggingConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TableBucketLoggingConfiguration)(nil)).Elem()
+}
+
+func (i TableBucketLoggingConfigurationArgs) ToTableBucketLoggingConfigurationOutput() TableBucketLoggingConfigurationOutput {
+	return i.ToTableBucketLoggingConfigurationOutputWithContext(context.Background())
+}
+
+func (i TableBucketLoggingConfigurationArgs) ToTableBucketLoggingConfigurationOutputWithContext(ctx context.Context) TableBucketLoggingConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableBucketLoggingConfigurationOutput)
+}
+
+func (i TableBucketLoggingConfigurationArgs) ToTableBucketLoggingConfigurationPtrOutput() TableBucketLoggingConfigurationPtrOutput {
+	return i.ToTableBucketLoggingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i TableBucketLoggingConfigurationArgs) ToTableBucketLoggingConfigurationPtrOutputWithContext(ctx context.Context) TableBucketLoggingConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableBucketLoggingConfigurationOutput).ToTableBucketLoggingConfigurationPtrOutputWithContext(ctx)
+}
+
+// TableBucketLoggingConfigurationPtrInput is an input type that accepts TableBucketLoggingConfigurationArgs, TableBucketLoggingConfigurationPtr and TableBucketLoggingConfigurationPtrOutput values.
+// You can construct a concrete instance of `TableBucketLoggingConfigurationPtrInput` via:
+//
+//	        TableBucketLoggingConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type TableBucketLoggingConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToTableBucketLoggingConfigurationPtrOutput() TableBucketLoggingConfigurationPtrOutput
+	ToTableBucketLoggingConfigurationPtrOutputWithContext(context.Context) TableBucketLoggingConfigurationPtrOutput
+}
+
+type tableBucketLoggingConfigurationPtrType TableBucketLoggingConfigurationArgs
+
+func TableBucketLoggingConfigurationPtr(v *TableBucketLoggingConfigurationArgs) TableBucketLoggingConfigurationPtrInput {
+	return (*tableBucketLoggingConfigurationPtrType)(v)
+}
+
+func (*tableBucketLoggingConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TableBucketLoggingConfiguration)(nil)).Elem()
+}
+
+func (i *tableBucketLoggingConfigurationPtrType) ToTableBucketLoggingConfigurationPtrOutput() TableBucketLoggingConfigurationPtrOutput {
+	return i.ToTableBucketLoggingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *tableBucketLoggingConfigurationPtrType) ToTableBucketLoggingConfigurationPtrOutputWithContext(ctx context.Context) TableBucketLoggingConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableBucketLoggingConfigurationPtrOutput)
+}
+
+// Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a table bucket.
+type TableBucketLoggingConfigurationOutput struct{ *pulumi.OutputState }
+
+func (TableBucketLoggingConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TableBucketLoggingConfiguration)(nil)).Elem()
+}
+
+func (o TableBucketLoggingConfigurationOutput) ToTableBucketLoggingConfigurationOutput() TableBucketLoggingConfigurationOutput {
+	return o
+}
+
+func (o TableBucketLoggingConfigurationOutput) ToTableBucketLoggingConfigurationOutputWithContext(ctx context.Context) TableBucketLoggingConfigurationOutput {
+	return o
+}
+
+func (o TableBucketLoggingConfigurationOutput) ToTableBucketLoggingConfigurationPtrOutput() TableBucketLoggingConfigurationPtrOutput {
+	return o.ToTableBucketLoggingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o TableBucketLoggingConfigurationOutput) ToTableBucketLoggingConfigurationPtrOutputWithContext(ctx context.Context) TableBucketLoggingConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TableBucketLoggingConfiguration) *TableBucketLoggingConfiguration {
+		return &v
+	}).(TableBucketLoggingConfigurationPtrOutput)
+}
+
+// The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the table bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple table buckets to the same target bucket. In this case, choose a different TargetPrefix for each table bucket so that you can tell their log objects apart.
+func (o TableBucketLoggingConfigurationOutput) TargetBucket() pulumi.StringOutput {
+	return o.ApplyT(func(v TableBucketLoggingConfiguration) string { return v.TargetBucket }).(pulumi.StringOutput)
+}
+
+func (o TableBucketLoggingConfigurationOutput) TargetObjectKeyFormat() TableBucketTargetObjectKeyFormatOutput {
+	return o.ApplyT(func(v TableBucketLoggingConfiguration) TableBucketTargetObjectKeyFormat {
+		return v.TargetObjectKeyFormat
+	}).(TableBucketTargetObjectKeyFormatOutput)
+}
+
+// The prefix for the keys of the log objects that are delivered to the target bucket.
+func (o TableBucketLoggingConfigurationOutput) TargetPrefix() pulumi.StringOutput {
+	return o.ApplyT(func(v TableBucketLoggingConfiguration) string { return v.TargetPrefix }).(pulumi.StringOutput)
+}
+
+type TableBucketLoggingConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (TableBucketLoggingConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TableBucketLoggingConfiguration)(nil)).Elem()
+}
+
+func (o TableBucketLoggingConfigurationPtrOutput) ToTableBucketLoggingConfigurationPtrOutput() TableBucketLoggingConfigurationPtrOutput {
+	return o
+}
+
+func (o TableBucketLoggingConfigurationPtrOutput) ToTableBucketLoggingConfigurationPtrOutputWithContext(ctx context.Context) TableBucketLoggingConfigurationPtrOutput {
+	return o
+}
+
+func (o TableBucketLoggingConfigurationPtrOutput) Elem() TableBucketLoggingConfigurationOutput {
+	return o.ApplyT(func(v *TableBucketLoggingConfiguration) TableBucketLoggingConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret TableBucketLoggingConfiguration
+		return ret
+	}).(TableBucketLoggingConfigurationOutput)
+}
+
+// The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the table bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple table buckets to the same target bucket. In this case, choose a different TargetPrefix for each table bucket so that you can tell their log objects apart.
+func (o TableBucketLoggingConfigurationPtrOutput) TargetBucket() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TableBucketLoggingConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.TargetBucket
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o TableBucketLoggingConfigurationPtrOutput) TargetObjectKeyFormat() TableBucketTargetObjectKeyFormatPtrOutput {
+	return o.ApplyT(func(v *TableBucketLoggingConfiguration) *TableBucketTargetObjectKeyFormat {
+		if v == nil {
+			return nil
+		}
+		return &v.TargetObjectKeyFormat
+	}).(TableBucketTargetObjectKeyFormatPtrOutput)
+}
+
+// The prefix for the keys of the log objects that are delivered to the target bucket.
+func (o TableBucketLoggingConfigurationPtrOutput) TargetPrefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TableBucketLoggingConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.TargetPrefix
+	}).(pulumi.StringPtrOutput)
+}
+
 // Settings governing the Metric configuration for the table bucket.
 type TableBucketMetricsConfiguration struct {
 	// Indicates whether Metrics are enabled.
@@ -312,6 +1649,148 @@ func (o TableBucketMetricsConfigurationPtrOutput) Status() TableBucketMetricsCon
 		}
 		return v.Status
 	}).(TableBucketMetricsConfigurationStatusPtrOutput)
+}
+
+// Amazon S3 keys for log objects are partitioned in the following format: [TargetPrefix][SourceAccountId]/[SourceRegion]/[SourceTableBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+type TableBucketPartitionedPrefix struct {
+	// The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+	PartitionDateSource TableBucketPartitionedPrefixPartitionDateSource `pulumi:"partitionDateSource"`
+}
+
+// TableBucketPartitionedPrefixInput is an input type that accepts TableBucketPartitionedPrefixArgs and TableBucketPartitionedPrefixOutput values.
+// You can construct a concrete instance of `TableBucketPartitionedPrefixInput` via:
+//
+//	TableBucketPartitionedPrefixArgs{...}
+type TableBucketPartitionedPrefixInput interface {
+	pulumi.Input
+
+	ToTableBucketPartitionedPrefixOutput() TableBucketPartitionedPrefixOutput
+	ToTableBucketPartitionedPrefixOutputWithContext(context.Context) TableBucketPartitionedPrefixOutput
+}
+
+// Amazon S3 keys for log objects are partitioned in the following format: [TargetPrefix][SourceAccountId]/[SourceRegion]/[SourceTableBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+type TableBucketPartitionedPrefixArgs struct {
+	// The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+	PartitionDateSource TableBucketPartitionedPrefixPartitionDateSourceInput `pulumi:"partitionDateSource"`
+}
+
+func (TableBucketPartitionedPrefixArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TableBucketPartitionedPrefix)(nil)).Elem()
+}
+
+func (i TableBucketPartitionedPrefixArgs) ToTableBucketPartitionedPrefixOutput() TableBucketPartitionedPrefixOutput {
+	return i.ToTableBucketPartitionedPrefixOutputWithContext(context.Background())
+}
+
+func (i TableBucketPartitionedPrefixArgs) ToTableBucketPartitionedPrefixOutputWithContext(ctx context.Context) TableBucketPartitionedPrefixOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableBucketPartitionedPrefixOutput)
+}
+
+func (i TableBucketPartitionedPrefixArgs) ToTableBucketPartitionedPrefixPtrOutput() TableBucketPartitionedPrefixPtrOutput {
+	return i.ToTableBucketPartitionedPrefixPtrOutputWithContext(context.Background())
+}
+
+func (i TableBucketPartitionedPrefixArgs) ToTableBucketPartitionedPrefixPtrOutputWithContext(ctx context.Context) TableBucketPartitionedPrefixPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableBucketPartitionedPrefixOutput).ToTableBucketPartitionedPrefixPtrOutputWithContext(ctx)
+}
+
+// TableBucketPartitionedPrefixPtrInput is an input type that accepts TableBucketPartitionedPrefixArgs, TableBucketPartitionedPrefixPtr and TableBucketPartitionedPrefixPtrOutput values.
+// You can construct a concrete instance of `TableBucketPartitionedPrefixPtrInput` via:
+//
+//	        TableBucketPartitionedPrefixArgs{...}
+//
+//	or:
+//
+//	        nil
+type TableBucketPartitionedPrefixPtrInput interface {
+	pulumi.Input
+
+	ToTableBucketPartitionedPrefixPtrOutput() TableBucketPartitionedPrefixPtrOutput
+	ToTableBucketPartitionedPrefixPtrOutputWithContext(context.Context) TableBucketPartitionedPrefixPtrOutput
+}
+
+type tableBucketPartitionedPrefixPtrType TableBucketPartitionedPrefixArgs
+
+func TableBucketPartitionedPrefixPtr(v *TableBucketPartitionedPrefixArgs) TableBucketPartitionedPrefixPtrInput {
+	return (*tableBucketPartitionedPrefixPtrType)(v)
+}
+
+func (*tableBucketPartitionedPrefixPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TableBucketPartitionedPrefix)(nil)).Elem()
+}
+
+func (i *tableBucketPartitionedPrefixPtrType) ToTableBucketPartitionedPrefixPtrOutput() TableBucketPartitionedPrefixPtrOutput {
+	return i.ToTableBucketPartitionedPrefixPtrOutputWithContext(context.Background())
+}
+
+func (i *tableBucketPartitionedPrefixPtrType) ToTableBucketPartitionedPrefixPtrOutputWithContext(ctx context.Context) TableBucketPartitionedPrefixPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableBucketPartitionedPrefixPtrOutput)
+}
+
+// Amazon S3 keys for log objects are partitioned in the following format: [TargetPrefix][SourceAccountId]/[SourceRegion]/[SourceTableBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+type TableBucketPartitionedPrefixOutput struct{ *pulumi.OutputState }
+
+func (TableBucketPartitionedPrefixOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TableBucketPartitionedPrefix)(nil)).Elem()
+}
+
+func (o TableBucketPartitionedPrefixOutput) ToTableBucketPartitionedPrefixOutput() TableBucketPartitionedPrefixOutput {
+	return o
+}
+
+func (o TableBucketPartitionedPrefixOutput) ToTableBucketPartitionedPrefixOutputWithContext(ctx context.Context) TableBucketPartitionedPrefixOutput {
+	return o
+}
+
+func (o TableBucketPartitionedPrefixOutput) ToTableBucketPartitionedPrefixPtrOutput() TableBucketPartitionedPrefixPtrOutput {
+	return o.ToTableBucketPartitionedPrefixPtrOutputWithContext(context.Background())
+}
+
+func (o TableBucketPartitionedPrefixOutput) ToTableBucketPartitionedPrefixPtrOutputWithContext(ctx context.Context) TableBucketPartitionedPrefixPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TableBucketPartitionedPrefix) *TableBucketPartitionedPrefix {
+		return &v
+	}).(TableBucketPartitionedPrefixPtrOutput)
+}
+
+// The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+func (o TableBucketPartitionedPrefixOutput) PartitionDateSource() TableBucketPartitionedPrefixPartitionDateSourceOutput {
+	return o.ApplyT(func(v TableBucketPartitionedPrefix) TableBucketPartitionedPrefixPartitionDateSource {
+		return v.PartitionDateSource
+	}).(TableBucketPartitionedPrefixPartitionDateSourceOutput)
+}
+
+type TableBucketPartitionedPrefixPtrOutput struct{ *pulumi.OutputState }
+
+func (TableBucketPartitionedPrefixPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TableBucketPartitionedPrefix)(nil)).Elem()
+}
+
+func (o TableBucketPartitionedPrefixPtrOutput) ToTableBucketPartitionedPrefixPtrOutput() TableBucketPartitionedPrefixPtrOutput {
+	return o
+}
+
+func (o TableBucketPartitionedPrefixPtrOutput) ToTableBucketPartitionedPrefixPtrOutputWithContext(ctx context.Context) TableBucketPartitionedPrefixPtrOutput {
+	return o
+}
+
+func (o TableBucketPartitionedPrefixPtrOutput) Elem() TableBucketPartitionedPrefixOutput {
+	return o.ApplyT(func(v *TableBucketPartitionedPrefix) TableBucketPartitionedPrefix {
+		if v != nil {
+			return *v
+		}
+		var ret TableBucketPartitionedPrefix
+		return ret
+	}).(TableBucketPartitionedPrefixOutput)
+}
+
+// The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+func (o TableBucketPartitionedPrefixPtrOutput) PartitionDateSource() TableBucketPartitionedPrefixPartitionDateSourcePtrOutput {
+	return o.ApplyT(func(v *TableBucketPartitionedPrefix) *TableBucketPartitionedPrefixPartitionDateSource {
+		if v == nil {
+			return nil
+		}
+		return &v.PartitionDateSource
+	}).(TableBucketPartitionedPrefixPartitionDateSourcePtrOutput)
 }
 
 // A policy document containing permissions to add to the specified table bucket. In IAM, you must provide policy documents in JSON format. However, in CloudFormation you can provide the policy in JSON or YAML format because CloudFormation converts YAML to JSON before submitting it to IAM.
@@ -890,6 +2369,142 @@ type TableBucketTag struct {
 	Key string `pulumi:"key"`
 	// Tag value must be between 0 to 256 characters in length. Tag value can only contain alphanumeric characters, spaces, _, ., /, =, +, -, and @.
 	Value string `pulumi:"value"`
+}
+
+// The key format of the log objects. Only PartitionedPrefix is supported.
+type TableBucketTargetObjectKeyFormat struct {
+	PartitionedPrefix TableBucketPartitionedPrefix `pulumi:"partitionedPrefix"`
+}
+
+// TableBucketTargetObjectKeyFormatInput is an input type that accepts TableBucketTargetObjectKeyFormatArgs and TableBucketTargetObjectKeyFormatOutput values.
+// You can construct a concrete instance of `TableBucketTargetObjectKeyFormatInput` via:
+//
+//	TableBucketTargetObjectKeyFormatArgs{...}
+type TableBucketTargetObjectKeyFormatInput interface {
+	pulumi.Input
+
+	ToTableBucketTargetObjectKeyFormatOutput() TableBucketTargetObjectKeyFormatOutput
+	ToTableBucketTargetObjectKeyFormatOutputWithContext(context.Context) TableBucketTargetObjectKeyFormatOutput
+}
+
+// The key format of the log objects. Only PartitionedPrefix is supported.
+type TableBucketTargetObjectKeyFormatArgs struct {
+	PartitionedPrefix TableBucketPartitionedPrefixInput `pulumi:"partitionedPrefix"`
+}
+
+func (TableBucketTargetObjectKeyFormatArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TableBucketTargetObjectKeyFormat)(nil)).Elem()
+}
+
+func (i TableBucketTargetObjectKeyFormatArgs) ToTableBucketTargetObjectKeyFormatOutput() TableBucketTargetObjectKeyFormatOutput {
+	return i.ToTableBucketTargetObjectKeyFormatOutputWithContext(context.Background())
+}
+
+func (i TableBucketTargetObjectKeyFormatArgs) ToTableBucketTargetObjectKeyFormatOutputWithContext(ctx context.Context) TableBucketTargetObjectKeyFormatOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableBucketTargetObjectKeyFormatOutput)
+}
+
+func (i TableBucketTargetObjectKeyFormatArgs) ToTableBucketTargetObjectKeyFormatPtrOutput() TableBucketTargetObjectKeyFormatPtrOutput {
+	return i.ToTableBucketTargetObjectKeyFormatPtrOutputWithContext(context.Background())
+}
+
+func (i TableBucketTargetObjectKeyFormatArgs) ToTableBucketTargetObjectKeyFormatPtrOutputWithContext(ctx context.Context) TableBucketTargetObjectKeyFormatPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableBucketTargetObjectKeyFormatOutput).ToTableBucketTargetObjectKeyFormatPtrOutputWithContext(ctx)
+}
+
+// TableBucketTargetObjectKeyFormatPtrInput is an input type that accepts TableBucketTargetObjectKeyFormatArgs, TableBucketTargetObjectKeyFormatPtr and TableBucketTargetObjectKeyFormatPtrOutput values.
+// You can construct a concrete instance of `TableBucketTargetObjectKeyFormatPtrInput` via:
+//
+//	        TableBucketTargetObjectKeyFormatArgs{...}
+//
+//	or:
+//
+//	        nil
+type TableBucketTargetObjectKeyFormatPtrInput interface {
+	pulumi.Input
+
+	ToTableBucketTargetObjectKeyFormatPtrOutput() TableBucketTargetObjectKeyFormatPtrOutput
+	ToTableBucketTargetObjectKeyFormatPtrOutputWithContext(context.Context) TableBucketTargetObjectKeyFormatPtrOutput
+}
+
+type tableBucketTargetObjectKeyFormatPtrType TableBucketTargetObjectKeyFormatArgs
+
+func TableBucketTargetObjectKeyFormatPtr(v *TableBucketTargetObjectKeyFormatArgs) TableBucketTargetObjectKeyFormatPtrInput {
+	return (*tableBucketTargetObjectKeyFormatPtrType)(v)
+}
+
+func (*tableBucketTargetObjectKeyFormatPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TableBucketTargetObjectKeyFormat)(nil)).Elem()
+}
+
+func (i *tableBucketTargetObjectKeyFormatPtrType) ToTableBucketTargetObjectKeyFormatPtrOutput() TableBucketTargetObjectKeyFormatPtrOutput {
+	return i.ToTableBucketTargetObjectKeyFormatPtrOutputWithContext(context.Background())
+}
+
+func (i *tableBucketTargetObjectKeyFormatPtrType) ToTableBucketTargetObjectKeyFormatPtrOutputWithContext(ctx context.Context) TableBucketTargetObjectKeyFormatPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableBucketTargetObjectKeyFormatPtrOutput)
+}
+
+// The key format of the log objects. Only PartitionedPrefix is supported.
+type TableBucketTargetObjectKeyFormatOutput struct{ *pulumi.OutputState }
+
+func (TableBucketTargetObjectKeyFormatOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TableBucketTargetObjectKeyFormat)(nil)).Elem()
+}
+
+func (o TableBucketTargetObjectKeyFormatOutput) ToTableBucketTargetObjectKeyFormatOutput() TableBucketTargetObjectKeyFormatOutput {
+	return o
+}
+
+func (o TableBucketTargetObjectKeyFormatOutput) ToTableBucketTargetObjectKeyFormatOutputWithContext(ctx context.Context) TableBucketTargetObjectKeyFormatOutput {
+	return o
+}
+
+func (o TableBucketTargetObjectKeyFormatOutput) ToTableBucketTargetObjectKeyFormatPtrOutput() TableBucketTargetObjectKeyFormatPtrOutput {
+	return o.ToTableBucketTargetObjectKeyFormatPtrOutputWithContext(context.Background())
+}
+
+func (o TableBucketTargetObjectKeyFormatOutput) ToTableBucketTargetObjectKeyFormatPtrOutputWithContext(ctx context.Context) TableBucketTargetObjectKeyFormatPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TableBucketTargetObjectKeyFormat) *TableBucketTargetObjectKeyFormat {
+		return &v
+	}).(TableBucketTargetObjectKeyFormatPtrOutput)
+}
+
+func (o TableBucketTargetObjectKeyFormatOutput) PartitionedPrefix() TableBucketPartitionedPrefixOutput {
+	return o.ApplyT(func(v TableBucketTargetObjectKeyFormat) TableBucketPartitionedPrefix { return v.PartitionedPrefix }).(TableBucketPartitionedPrefixOutput)
+}
+
+type TableBucketTargetObjectKeyFormatPtrOutput struct{ *pulumi.OutputState }
+
+func (TableBucketTargetObjectKeyFormatPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TableBucketTargetObjectKeyFormat)(nil)).Elem()
+}
+
+func (o TableBucketTargetObjectKeyFormatPtrOutput) ToTableBucketTargetObjectKeyFormatPtrOutput() TableBucketTargetObjectKeyFormatPtrOutput {
+	return o
+}
+
+func (o TableBucketTargetObjectKeyFormatPtrOutput) ToTableBucketTargetObjectKeyFormatPtrOutputWithContext(ctx context.Context) TableBucketTargetObjectKeyFormatPtrOutput {
+	return o
+}
+
+func (o TableBucketTargetObjectKeyFormatPtrOutput) Elem() TableBucketTargetObjectKeyFormatOutput {
+	return o.ApplyT(func(v *TableBucketTargetObjectKeyFormat) TableBucketTargetObjectKeyFormat {
+		if v != nil {
+			return *v
+		}
+		var ret TableBucketTargetObjectKeyFormat
+		return ret
+	}).(TableBucketTargetObjectKeyFormatOutput)
+}
+
+func (o TableBucketTargetObjectKeyFormatPtrOutput) PartitionedPrefix() TableBucketPartitionedPrefixPtrOutput {
+	return o.ApplyT(func(v *TableBucketTargetObjectKeyFormat) *TableBucketPartitionedPrefix {
+		if v == nil {
+			return nil
+		}
+		return &v.PartitionedPrefix
+	}).(TableBucketPartitionedPrefixPtrOutput)
 }
 
 // Settings governing the Unreferenced File Removal maintenance action. Unreferenced file removal identifies and deletes all objects that are not referenced by any table snapshots.
@@ -3003,10 +4618,28 @@ type TableTag struct {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensAwsOrgInput)(nil)).Elem(), StorageLensAwsOrgArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensAwsOrgPtrInput)(nil)).Elem(), StorageLensAwsOrgArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensCloudWatchMetricsInput)(nil)).Elem(), StorageLensCloudWatchMetricsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensCloudWatchMetricsPtrInput)(nil)).Elem(), StorageLensCloudWatchMetricsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensDataExportInput)(nil)).Elem(), StorageLensDataExportArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensDataExportPtrInput)(nil)).Elem(), StorageLensDataExportArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensEncryptionConfigurationInput)(nil)).Elem(), StorageLensEncryptionConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensEncryptionConfigurationPtrInput)(nil)).Elem(), StorageLensEncryptionConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensS3BucketDestinationInput)(nil)).Elem(), StorageLensS3BucketDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensS3BucketDestinationPtrInput)(nil)).Elem(), StorageLensS3BucketDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensScopeInput)(nil)).Elem(), StorageLensScopeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensScopePtrInput)(nil)).Elem(), StorageLensScopeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensTableDestinationInput)(nil)).Elem(), StorageLensTableDestinationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensTableDestinationPtrInput)(nil)).Elem(), StorageLensTableDestinationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketEncryptionConfigurationInput)(nil)).Elem(), TableBucketEncryptionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketEncryptionConfigurationPtrInput)(nil)).Elem(), TableBucketEncryptionConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketLoggingConfigurationInput)(nil)).Elem(), TableBucketLoggingConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketLoggingConfigurationPtrInput)(nil)).Elem(), TableBucketLoggingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketMetricsConfigurationInput)(nil)).Elem(), TableBucketMetricsConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketMetricsConfigurationPtrInput)(nil)).Elem(), TableBucketMetricsConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketPartitionedPrefixInput)(nil)).Elem(), TableBucketPartitionedPrefixArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketPartitionedPrefixPtrInput)(nil)).Elem(), TableBucketPartitionedPrefixArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketPolicyResourcePolicyInput)(nil)).Elem(), TableBucketPolicyResourcePolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketReplicationConfigurationInput)(nil)).Elem(), TableBucketReplicationConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketReplicationConfigurationPtrInput)(nil)).Elem(), TableBucketReplicationConfigurationArgs{})
@@ -3016,6 +4649,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketReplicationRuleArrayInput)(nil)).Elem(), TableBucketReplicationRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketStorageClassConfigurationInput)(nil)).Elem(), TableBucketStorageClassConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketStorageClassConfigurationPtrInput)(nil)).Elem(), TableBucketStorageClassConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketTargetObjectKeyFormatInput)(nil)).Elem(), TableBucketTargetObjectKeyFormatArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketTargetObjectKeyFormatPtrInput)(nil)).Elem(), TableBucketTargetObjectKeyFormatArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketUnreferencedFileRemovalInput)(nil)).Elem(), TableBucketUnreferencedFileRemovalArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketUnreferencedFileRemovalPtrInput)(nil)).Elem(), TableBucketUnreferencedFileRemovalArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableCompactionInput)(nil)).Elem(), TableCompactionArgs{})
@@ -3043,10 +4678,28 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TableSnapshotManagementPtrInput)(nil)).Elem(), TableSnapshotManagementArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableStorageClassConfigurationInput)(nil)).Elem(), TableStorageClassConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableStorageClassConfigurationPtrInput)(nil)).Elem(), TableStorageClassConfigurationArgs{})
+	pulumi.RegisterOutputType(StorageLensAwsOrgOutput{})
+	pulumi.RegisterOutputType(StorageLensAwsOrgPtrOutput{})
+	pulumi.RegisterOutputType(StorageLensCloudWatchMetricsOutput{})
+	pulumi.RegisterOutputType(StorageLensCloudWatchMetricsPtrOutput{})
+	pulumi.RegisterOutputType(StorageLensDataExportOutput{})
+	pulumi.RegisterOutputType(StorageLensDataExportPtrOutput{})
+	pulumi.RegisterOutputType(StorageLensEncryptionConfigurationOutput{})
+	pulumi.RegisterOutputType(StorageLensEncryptionConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(StorageLensS3BucketDestinationOutput{})
+	pulumi.RegisterOutputType(StorageLensS3BucketDestinationPtrOutput{})
+	pulumi.RegisterOutputType(StorageLensScopeOutput{})
+	pulumi.RegisterOutputType(StorageLensScopePtrOutput{})
+	pulumi.RegisterOutputType(StorageLensTableDestinationOutput{})
+	pulumi.RegisterOutputType(StorageLensTableDestinationPtrOutput{})
 	pulumi.RegisterOutputType(TableBucketEncryptionConfigurationOutput{})
 	pulumi.RegisterOutputType(TableBucketEncryptionConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(TableBucketLoggingConfigurationOutput{})
+	pulumi.RegisterOutputType(TableBucketLoggingConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(TableBucketMetricsConfigurationOutput{})
 	pulumi.RegisterOutputType(TableBucketMetricsConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(TableBucketPartitionedPrefixOutput{})
+	pulumi.RegisterOutputType(TableBucketPartitionedPrefixPtrOutput{})
 	pulumi.RegisterOutputType(TableBucketPolicyResourcePolicyOutput{})
 	pulumi.RegisterOutputType(TableBucketPolicyResourcePolicyPtrOutput{})
 	pulumi.RegisterOutputType(TableBucketReplicationConfigurationOutput{})
@@ -3057,6 +4710,8 @@ func init() {
 	pulumi.RegisterOutputType(TableBucketReplicationRuleArrayOutput{})
 	pulumi.RegisterOutputType(TableBucketStorageClassConfigurationOutput{})
 	pulumi.RegisterOutputType(TableBucketStorageClassConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(TableBucketTargetObjectKeyFormatOutput{})
+	pulumi.RegisterOutputType(TableBucketTargetObjectKeyFormatPtrOutput{})
 	pulumi.RegisterOutputType(TableBucketUnreferencedFileRemovalOutput{})
 	pulumi.RegisterOutputType(TableBucketUnreferencedFileRemovalPtrOutput{})
 	pulumi.RegisterOutputType(TableCompactionOutput{})

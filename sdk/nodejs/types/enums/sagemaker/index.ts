@@ -275,6 +275,7 @@ export type ClusterAutoScalingConfigMode = (typeof ClusterAutoScalingConfigMode)
 export const ClusterDeepHealthCheckType = {
     InstanceStress: "InstanceStress",
     InstanceConnectivity: "InstanceConnectivity",
+    MultiNodeTrainingValidation: "MultiNodeTrainingValidation",
 } as const;
 
 /**
@@ -332,6 +333,46 @@ export const ClusterOrchestratorSlurmConfigSlurmConfigStrategy = {
  * The strategy for managing Slurm configuration on the cluster.
  */
 export type ClusterOrchestratorSlurmConfigSlurmConfigStrategy = (typeof ClusterOrchestratorSlurmConfigSlurmConfigStrategy)[keyof typeof ClusterOrchestratorSlurmConfigSlurmConfigStrategy];
+
+export const ClusterSchedulerConfigSchedulerConfigFairShare = {
+    Enabled: "Enabled",
+    Disabled: "Disabled",
+} as const;
+
+/**
+ * When enabled, entities borrow idle compute based on assigned FairShareWeight.
+ */
+export type ClusterSchedulerConfigSchedulerConfigFairShare = (typeof ClusterSchedulerConfigSchedulerConfigFairShare)[keyof typeof ClusterSchedulerConfigSchedulerConfigFairShare];
+
+export const ClusterSchedulerConfigSchedulerConfigIdleResourceSharing = {
+    Enabled: "Enabled",
+    Disabled: "Disabled",
+} as const;
+
+/**
+ * Configuration for sharing idle compute resources across entities.
+ */
+export type ClusterSchedulerConfigSchedulerConfigIdleResourceSharing = (typeof ClusterSchedulerConfigSchedulerConfigIdleResourceSharing)[keyof typeof ClusterSchedulerConfigSchedulerConfigIdleResourceSharing];
+
+export const ClusterSchedulerConfigStatus = {
+    Creating: "Creating",
+    CreateFailed: "CreateFailed",
+    CreateRollbackFailed: "CreateRollbackFailed",
+    Created: "Created",
+    Updating: "Updating",
+    UpdateFailed: "UpdateFailed",
+    UpdateRollbackFailed: "UpdateRollbackFailed",
+    Updated: "Updated",
+    Deleting: "Deleting",
+    DeleteFailed: "DeleteFailed",
+    DeleteRollbackFailed: "DeleteRollbackFailed",
+    Deleted: "Deleted",
+} as const;
+
+/**
+ * Status of the cluster policy.
+ */
+export type ClusterSchedulerConfigStatus = (typeof ClusterSchedulerConfigStatus)[keyof typeof ClusterSchedulerConfigStatus];
 
 export const ClusterSharedEnvironmentConfigFSxLustreDeletionPolicy = {
     Keep: "Keep",
@@ -897,6 +938,22 @@ export const DomainUserSettingsStudioWebPortal = {
  */
 export type DomainUserSettingsStudioWebPortal = (typeof DomainUserSettingsStudioWebPortal)[keyof typeof DomainUserSettingsStudioWebPortal];
 
+export const ExtensionStatus = {
+    Creating: "Creating",
+    Active: "Active",
+    CreateFailed: "CreateFailed",
+    Updating: "Updating",
+    Deleting: "Deleting",
+    DeleteFailed: "DeleteFailed",
+    Degraded: "Degraded",
+    UpdateFailed: "UpdateFailed",
+} as const;
+
+/**
+ * The current status of the extension. CloudFormation doesn't wait for the extension to finish installing or updating on the cluster nodes. To check progress, use Status and NodeSummary.
+ */
+export type ExtensionStatus = (typeof ExtensionStatus)[keyof typeof ExtensionStatus];
+
 export const FeatureGroupFeatureDefinitionFeatureType = {
     Integral: "Integral",
     Fractional: "Fractional",
@@ -1086,6 +1143,29 @@ export const InferenceExperimentType = {
  * The type of the inference experiment that you want to run.
  */
 export type InferenceExperimentType = (typeof InferenceExperimentType)[keyof typeof InferenceExperimentType];
+
+export const InferenceRouterRoutingTargetRoutingPreference = {
+    LocalRegionFirst: "LocalRegionFirst",
+    InstancePoolOrder: "InstancePoolOrder",
+} as const;
+
+/**
+ * How the router prefers this routing target's destinations. LocalRegionFirst (the default) uses destinations in the router's Region first, then the others, each group in the order listed. InstancePoolOrder, for asynchronous routing targets only, tries destinations in order of the best instance pool they can serve from now. In both, degraded destinations are used after the others. If omitted, LocalRegionFirst is used and returned.
+ */
+export type InferenceRouterRoutingTargetRoutingPreference = (typeof InferenceRouterRoutingTargetRoutingPreference)[keyof typeof InferenceRouterRoutingTargetRoutingPreference];
+
+export const InferenceRouterStatus = {
+    InService: "InService",
+    Creating: "Creating",
+    Updating: "Updating",
+    Failed: "Failed",
+    Deleting: "Deleting",
+} as const;
+
+/**
+ * Where the Inference Router's most recent configuration write has got to. Writes commit synchronously; propagation to the data plane is asynchronous.
+ */
+export type InferenceRouterStatus = (typeof InferenceRouterStatus)[keyof typeof InferenceRouterStatus];
 
 export const MlflowAppModelRegistrationMode = {
     AutoModelRegistrationEnabled: "AutoModelRegistrationEnabled",

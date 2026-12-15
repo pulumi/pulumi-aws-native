@@ -201,6 +201,37 @@ namespace Pulumi.AwsNative.BedrockAgentCore
     }
 
     /// <summary>
+    /// Indicates whether nested virtualization is enabled on the instances, which exposes hardware virtualization (KVM) to agents. Default: DISABLED.
+    /// </summary>
+    [EnumType]
+    public readonly struct CapacityProviderCpuOptionsNestedVirtualization : IEquatable<CapacityProviderCpuOptionsNestedVirtualization>
+    {
+        private readonly string _value;
+
+        private CapacityProviderCpuOptionsNestedVirtualization(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static CapacityProviderCpuOptionsNestedVirtualization Enabled { get; } = new CapacityProviderCpuOptionsNestedVirtualization("ENABLED");
+        public static CapacityProviderCpuOptionsNestedVirtualization Disabled { get; } = new CapacityProviderCpuOptionsNestedVirtualization("DISABLED");
+
+        public static bool operator ==(CapacityProviderCpuOptionsNestedVirtualization left, CapacityProviderCpuOptionsNestedVirtualization right) => left.Equals(right);
+        public static bool operator !=(CapacityProviderCpuOptionsNestedVirtualization left, CapacityProviderCpuOptionsNestedVirtualization right) => !left.Equals(right);
+
+        public static explicit operator string(CapacityProviderCpuOptionsNestedVirtualization value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is CapacityProviderCpuOptionsNestedVirtualization other && Equals(other);
+        public bool Equals(CapacityProviderCpuOptionsNestedVirtualization other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The EBS volume type. Defaults to gp3 if not specified.
     /// </summary>
     [EnumType]
@@ -532,7 +563,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
     }
 
     /// <summary>
-    /// Versioned schema type governing the structure of examples. Immutable after creation.
+    /// Deprecated. This property is ignored by the service; whether an example is predefined or simulated is inferred from its fields. Versioned schema type governing the structure of examples.
     /// </summary>
     [EnumType]
     public readonly struct DatasetSchemaType : IEquatable<DatasetSchemaType>
@@ -1018,6 +1049,34 @@ namespace Pulumi.AwsNative.BedrockAgentCore
     }
 
     [EnumType]
+    public readonly struct GatewayResponseInterceptionMode : IEquatable<GatewayResponseInterceptionMode>
+    {
+        private readonly string _value;
+
+        private GatewayResponseInterceptionMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GatewayResponseInterceptionMode Buffered { get; } = new GatewayResponseInterceptionMode("BUFFERED");
+        public static GatewayResponseInterceptionMode Stream { get; } = new GatewayResponseInterceptionMode("STREAM");
+
+        public static bool operator ==(GatewayResponseInterceptionMode left, GatewayResponseInterceptionMode right) => left.Equals(right);
+        public static bool operator !=(GatewayResponseInterceptionMode left, GatewayResponseInterceptionMode right) => !left.Equals(right);
+
+        public static explicit operator string(GatewayResponseInterceptionMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GatewayResponseInterceptionMode other && Equals(other);
+        public bool Equals(GatewayResponseInterceptionMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
     public readonly struct GatewayRuleFallbackError : IEquatable<GatewayRuleFallbackError>
     {
         private readonly string _value;
@@ -1206,6 +1265,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         public static GatewayTargetCredentialProviderType ApiKey { get; } = new GatewayTargetCredentialProviderType("API_KEY");
         public static GatewayTargetCredentialProviderType CallerIamCredentials { get; } = new GatewayTargetCredentialProviderType("CALLER_IAM_CREDENTIALS");
         public static GatewayTargetCredentialProviderType JwtPassthrough { get; } = new GatewayTargetCredentialProviderType("JWT_PASSTHROUGH");
+        public static GatewayTargetCredentialProviderType JwtSvid { get; } = new GatewayTargetCredentialProviderType("JWT_SVID");
 
         public static bool operator ==(GatewayTargetCredentialProviderType left, GatewayTargetCredentialProviderType right) => left.Equals(right);
         public static bool operator !=(GatewayTargetCredentialProviderType left, GatewayTargetCredentialProviderType right) => !left.Equals(right);
@@ -1366,6 +1426,34 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is GatewayTargetSchemaType other && Equals(other);
         public bool Equals(GatewayTargetSchemaType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct GatewayTargetSvidSigningAlgorithm : IEquatable<GatewayTargetSvidSigningAlgorithm>
+    {
+        private readonly string _value;
+
+        private GatewayTargetSvidSigningAlgorithm(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static GatewayTargetSvidSigningAlgorithm Rs256 { get; } = new GatewayTargetSvidSigningAlgorithm("RS256");
+        public static GatewayTargetSvidSigningAlgorithm Es384 { get; } = new GatewayTargetSvidSigningAlgorithm("ES384");
+
+        public static bool operator ==(GatewayTargetSvidSigningAlgorithm left, GatewayTargetSvidSigningAlgorithm right) => left.Equals(right);
+        public static bool operator !=(GatewayTargetSvidSigningAlgorithm left, GatewayTargetSvidSigningAlgorithm right) => !left.Equals(right);
+
+        public static explicit operator string(GatewayTargetSvidSigningAlgorithm value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is GatewayTargetSvidSigningAlgorithm other && Equals(other);
+        public bool Equals(GatewayTargetSvidSigningAlgorithm other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -1714,6 +1802,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
         public static HarnessOAuthCredentialProviderGrantType ClientCredentials { get; } = new HarnessOAuthCredentialProviderGrantType("CLIENT_CREDENTIALS");
         public static HarnessOAuthCredentialProviderGrantType AuthorizationCode { get; } = new HarnessOAuthCredentialProviderGrantType("AUTHORIZATION_CODE");
+        public static HarnessOAuthCredentialProviderGrantType TokenExchange { get; } = new HarnessOAuthCredentialProviderGrantType("TOKEN_EXCHANGE");
 
         public static bool operator ==(HarnessOAuthCredentialProviderGrantType left, HarnessOAuthCredentialProviderGrantType right) => left.Equals(right);
         public static bool operator !=(HarnessOAuthCredentialProviderGrantType left, HarnessOAuthCredentialProviderGrantType right) => !left.Equals(right);
@@ -3150,6 +3239,10 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
         public static PaymentConnectorType CoinbaseCdp { get; } = new PaymentConnectorType("CoinbaseCDP");
         public static PaymentConnectorType StripePrivy { get; } = new PaymentConnectorType("StripePrivy");
+        public static PaymentConnectorType Stripe { get; } = new PaymentConnectorType("Stripe");
+        public static PaymentConnectorType PayPal { get; } = new PaymentConnectorType("PayPal");
+        public static PaymentConnectorType AmazonPay { get; } = new PaymentConnectorType("AmazonPay");
+        public static PaymentConnectorType AwsBilling { get; } = new PaymentConnectorType("AwsBilling");
 
         public static bool operator ==(PaymentConnectorType left, PaymentConnectorType right) => left.Equals(right);
         public static bool operator !=(PaymentConnectorType left, PaymentConnectorType right) => !left.Equals(right);
@@ -3159,6 +3252,100 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is PaymentConnectorType other && Equals(other);
         public bool Equals(PaymentConnectorType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The Amazon Pay API environment
+    /// </summary>
+    [EnumType]
+    public readonly struct PaymentCredentialProviderAmazonPayEnvironmentType : IEquatable<PaymentCredentialProviderAmazonPayEnvironmentType>
+    {
+        private readonly string _value;
+
+        private PaymentCredentialProviderAmazonPayEnvironmentType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static PaymentCredentialProviderAmazonPayEnvironmentType Live { get; } = new PaymentCredentialProviderAmazonPayEnvironmentType("LIVE");
+        public static PaymentCredentialProviderAmazonPayEnvironmentType Sandbox { get; } = new PaymentCredentialProviderAmazonPayEnvironmentType("SANDBOX");
+
+        public static bool operator ==(PaymentCredentialProviderAmazonPayEnvironmentType left, PaymentCredentialProviderAmazonPayEnvironmentType right) => left.Equals(right);
+        public static bool operator !=(PaymentCredentialProviderAmazonPayEnvironmentType left, PaymentCredentialProviderAmazonPayEnvironmentType right) => !left.Equals(right);
+
+        public static explicit operator string(PaymentCredentialProviderAmazonPayEnvironmentType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is PaymentCredentialProviderAmazonPayEnvironmentType other && Equals(other);
+        public bool Equals(PaymentCredentialProviderAmazonPayEnvironmentType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The Amazon Pay region the merchant's authorization token belongs to. AgentCore uses it to pick the Amazon Pay API host.
+    /// </summary>
+    [EnumType]
+    public readonly struct PaymentCredentialProviderAmazonPayRegionType : IEquatable<PaymentCredentialProviderAmazonPayRegionType>
+    {
+        private readonly string _value;
+
+        private PaymentCredentialProviderAmazonPayRegionType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static PaymentCredentialProviderAmazonPayRegionType Na { get; } = new PaymentCredentialProviderAmazonPayRegionType("NA");
+        public static PaymentCredentialProviderAmazonPayRegionType Eu { get; } = new PaymentCredentialProviderAmazonPayRegionType("EU");
+        public static PaymentCredentialProviderAmazonPayRegionType Jp { get; } = new PaymentCredentialProviderAmazonPayRegionType("JP");
+
+        public static bool operator ==(PaymentCredentialProviderAmazonPayRegionType left, PaymentCredentialProviderAmazonPayRegionType right) => left.Equals(right);
+        public static bool operator !=(PaymentCredentialProviderAmazonPayRegionType left, PaymentCredentialProviderAmazonPayRegionType right) => !left.Equals(right);
+
+        public static explicit operator string(PaymentCredentialProviderAmazonPayRegionType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is PaymentCredentialProviderAmazonPayRegionType other && Equals(other);
+        public bool Equals(PaymentCredentialProviderAmazonPayRegionType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The PayPal API environment
+    /// </summary>
+    [EnumType]
+    public readonly struct PaymentCredentialProviderPayPalEnvironmentType : IEquatable<PaymentCredentialProviderPayPalEnvironmentType>
+    {
+        private readonly string _value;
+
+        private PaymentCredentialProviderPayPalEnvironmentType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static PaymentCredentialProviderPayPalEnvironmentType Live { get; } = new PaymentCredentialProviderPayPalEnvironmentType("LIVE");
+        public static PaymentCredentialProviderPayPalEnvironmentType Sandbox { get; } = new PaymentCredentialProviderPayPalEnvironmentType("SANDBOX");
+
+        public static bool operator ==(PaymentCredentialProviderPayPalEnvironmentType left, PaymentCredentialProviderPayPalEnvironmentType right) => left.Equals(right);
+        public static bool operator !=(PaymentCredentialProviderPayPalEnvironmentType left, PaymentCredentialProviderPayPalEnvironmentType right) => !left.Equals(right);
+
+        public static explicit operator string(PaymentCredentialProviderPayPalEnvironmentType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is PaymentCredentialProviderPayPalEnvironmentType other && Equals(other);
+        public bool Equals(PaymentCredentialProviderPayPalEnvironmentType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -3212,6 +3399,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
         public static PaymentCredentialProviderVendorType CoinbaseCdp { get; } = new PaymentCredentialProviderVendorType("CoinbaseCDP");
         public static PaymentCredentialProviderVendorType StripePrivy { get; } = new PaymentCredentialProviderVendorType("StripePrivy");
+        public static PaymentCredentialProviderVendorType Stripe { get; } = new PaymentCredentialProviderVendorType("Stripe");
+        public static PaymentCredentialProviderVendorType PayPal { get; } = new PaymentCredentialProviderVendorType("PayPal");
+        public static PaymentCredentialProviderVendorType AmazonPay { get; } = new PaymentCredentialProviderVendorType("AmazonPay");
 
         public static bool operator ==(PaymentCredentialProviderVendorType left, PaymentCredentialProviderVendorType right) => left.Equals(right);
         public static bool operator !=(PaymentCredentialProviderVendorType left, PaymentCredentialProviderVendorType right) => !left.Equals(right);
@@ -3260,27 +3450,27 @@ namespace Pulumi.AwsNative.BedrockAgentCore
     }
 
     [EnumType]
-    public readonly struct PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator : IEquatable<PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator>
+    public readonly struct PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator : IEquatable<PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator>
     {
         private readonly string _value;
 
-        private PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator(string value)
+        private PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator(string value)
         {
             _value = value ?? throw new ArgumentNullException(nameof(value));
         }
 
-        public static PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator EqualsValue { get; } = new PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator("EQUALS");
-        public static PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator Contains { get; } = new PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator("CONTAINS");
-        public static PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator ContainsAny { get; } = new PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator("CONTAINS_ANY");
+        public static PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator EqualsValue { get; } = new PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator("EQUALS");
+        public static PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator Contains { get; } = new PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator("CONTAINS");
+        public static PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator ContainsAny { get; } = new PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator("CONTAINS_ANY");
 
-        public static bool operator ==(PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator left, PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator right) => left.Equals(right);
-        public static bool operator !=(PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator left, PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator right) => !left.Equals(right);
+        public static bool operator ==(PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator left, PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator right) => left.Equals(right);
+        public static bool operator !=(PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator left, PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator right) => !left.Equals(right);
 
-        public static explicit operator string(PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator value) => value._value;
+        public static explicit operator string(PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator value) => value._value;
 
         [EditorBrowsable(EditorBrowsableState.Never)]
-        public override bool Equals(object? obj) => obj is PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator other && Equals(other);
-        public bool Equals(PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+        public override bool Equals(object? obj) => obj is PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator other && Equals(other);
+        public bool Equals(PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -3580,6 +3770,37 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// CPU architecture for the agent runtime
+    /// </summary>
+    [EnumType]
+    public readonly struct RuntimeCpuArchitecture : IEquatable<RuntimeCpuArchitecture>
+    {
+        private readonly string _value;
+
+        private RuntimeCpuArchitecture(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static RuntimeCpuArchitecture Arm64 { get; } = new RuntimeCpuArchitecture("ARM64");
+        public static RuntimeCpuArchitecture X8664 { get; } = new RuntimeCpuArchitecture("X86_64");
+
+        public static bool operator ==(RuntimeCpuArchitecture left, RuntimeCpuArchitecture right) => left.Equals(right);
+        public static bool operator !=(RuntimeCpuArchitecture left, RuntimeCpuArchitecture right) => !left.Equals(right);
+
+        public static explicit operator string(RuntimeCpuArchitecture value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is RuntimeCpuArchitecture other && Equals(other);
+        public bool Equals(RuntimeCpuArchitecture other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     [EnumType]
     public readonly struct RuntimeEndpointAgentRuntimeEndpointStatus : IEquatable<RuntimeEndpointAgentRuntimeEndpointStatus>
     {
@@ -3699,6 +3920,37 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is RuntimeNetworkMode other && Equals(other);
         public bool Equals(RuntimeNetworkMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The privilege mode for the operating system
+    /// </summary>
+    [EnumType]
+    public readonly struct RuntimePrivilegeMode : IEquatable<RuntimePrivilegeMode>
+    {
+        private readonly string _value;
+
+        private RuntimePrivilegeMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static RuntimePrivilegeMode Standard { get; } = new RuntimePrivilegeMode("STANDARD");
+        public static RuntimePrivilegeMode Privileged { get; } = new RuntimePrivilegeMode("PRIVILEGED");
+
+        public static bool operator ==(RuntimePrivilegeMode left, RuntimePrivilegeMode right) => left.Equals(right);
+        public static bool operator !=(RuntimePrivilegeMode left, RuntimePrivilegeMode right) => !left.Equals(right);
+
+        public static explicit operator string(RuntimePrivilegeMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is RuntimePrivilegeMode other && Equals(other);
+        public bool Equals(RuntimePrivilegeMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

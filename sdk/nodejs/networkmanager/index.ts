@@ -20,6 +20,16 @@ export type Connection = import("./connection").Connection;
 export const Connection: typeof import("./connection").Connection = null as any;
 utilities.lazyLoad(exports, ["Connection"], () => require("./connection"));
 
+export { ContextStoreArgs } from "./contextStore";
+export type ContextStore = import("./contextStore").ContextStore;
+export const ContextStore: typeof import("./contextStore").ContextStore = null as any;
+utilities.lazyLoad(exports, ["ContextStore"], () => require("./contextStore"));
+
+export { ContextStoreAssociationArgs } from "./contextStoreAssociation";
+export type ContextStoreAssociation = import("./contextStoreAssociation").ContextStoreAssociation;
+export const ContextStoreAssociation: typeof import("./contextStoreAssociation").ContextStoreAssociation = null as any;
+utilities.lazyLoad(exports, ["ContextStoreAssociation"], () => require("./contextStoreAssociation"));
+
 export { CoreNetworkArgs } from "./coreNetwork";
 export type CoreNetwork = import("./coreNetwork").CoreNetwork;
 export const CoreNetwork: typeof import("./coreNetwork").CoreNetwork = null as any;
@@ -60,6 +70,16 @@ export const getConnection: typeof import("./getConnection").getConnection = nul
 export const getConnectionOutput: typeof import("./getConnection").getConnectionOutput = null as any;
 utilities.lazyLoad(exports, ["getConnection","getConnectionOutput"], () => require("./getConnection"));
 
+export { GetContextStoreArgs, GetContextStoreResult, GetContextStoreOutputArgs } from "./getContextStore";
+export const getContextStore: typeof import("./getContextStore").getContextStore = null as any;
+export const getContextStoreOutput: typeof import("./getContextStore").getContextStoreOutput = null as any;
+utilities.lazyLoad(exports, ["getContextStore","getContextStoreOutput"], () => require("./getContextStore"));
+
+export { GetContextStoreAssociationArgs, GetContextStoreAssociationResult, GetContextStoreAssociationOutputArgs } from "./getContextStoreAssociation";
+export const getContextStoreAssociation: typeof import("./getContextStoreAssociation").getContextStoreAssociation = null as any;
+export const getContextStoreAssociationOutput: typeof import("./getContextStoreAssociation").getContextStoreAssociationOutput = null as any;
+utilities.lazyLoad(exports, ["getContextStoreAssociation","getContextStoreAssociationOutput"], () => require("./getContextStoreAssociation"));
+
 export { GetCoreNetworkArgs, GetCoreNetworkResult, GetCoreNetworkOutputArgs } from "./getCoreNetwork";
 export const getCoreNetwork: typeof import("./getCoreNetwork").getCoreNetwork = null as any;
 export const getCoreNetworkOutput: typeof import("./getCoreNetwork").getCoreNetworkOutput = null as any;
@@ -94,6 +114,16 @@ export { GetSiteToSiteVpnAttachmentArgs, GetSiteToSiteVpnAttachmentResult, GetSi
 export const getSiteToSiteVpnAttachment: typeof import("./getSiteToSiteVpnAttachment").getSiteToSiteVpnAttachment = null as any;
 export const getSiteToSiteVpnAttachmentOutput: typeof import("./getSiteToSiteVpnAttachment").getSiteToSiteVpnAttachmentOutput = null as any;
 utilities.lazyLoad(exports, ["getSiteToSiteVpnAttachment","getSiteToSiteVpnAttachmentOutput"], () => require("./getSiteToSiteVpnAttachment"));
+
+export { GetSseConnectArgs, GetSseConnectResult, GetSseConnectOutputArgs } from "./getSseConnect";
+export const getSseConnect: typeof import("./getSseConnect").getSseConnect = null as any;
+export const getSseConnectOutput: typeof import("./getSseConnect").getSseConnectOutput = null as any;
+utilities.lazyLoad(exports, ["getSseConnect","getSseConnectOutput"], () => require("./getSseConnect"));
+
+export { GetSseConnectTransitGatewayAttachmentArgs, GetSseConnectTransitGatewayAttachmentResult, GetSseConnectTransitGatewayAttachmentOutputArgs } from "./getSseConnectTransitGatewayAttachment";
+export const getSseConnectTransitGatewayAttachment: typeof import("./getSseConnectTransitGatewayAttachment").getSseConnectTransitGatewayAttachment = null as any;
+export const getSseConnectTransitGatewayAttachmentOutput: typeof import("./getSseConnectTransitGatewayAttachment").getSseConnectTransitGatewayAttachmentOutput = null as any;
+utilities.lazyLoad(exports, ["getSseConnectTransitGatewayAttachment","getSseConnectTransitGatewayAttachmentOutput"], () => require("./getSseConnectTransitGatewayAttachment"));
 
 export { GetTransitGatewayPeeringArgs, GetTransitGatewayPeeringResult, GetTransitGatewayPeeringOutputArgs } from "./getTransitGatewayPeering";
 export const getTransitGatewayPeering: typeof import("./getTransitGatewayPeering").getTransitGatewayPeering = null as any;
@@ -135,6 +165,16 @@ export type SiteToSiteVpnAttachment = import("./siteToSiteVpnAttachment").SiteTo
 export const SiteToSiteVpnAttachment: typeof import("./siteToSiteVpnAttachment").SiteToSiteVpnAttachment = null as any;
 utilities.lazyLoad(exports, ["SiteToSiteVpnAttachment"], () => require("./siteToSiteVpnAttachment"));
 
+export { SseConnectArgs } from "./sseConnect";
+export type SseConnect = import("./sseConnect").SseConnect;
+export const SseConnect: typeof import("./sseConnect").SseConnect = null as any;
+utilities.lazyLoad(exports, ["SseConnect"], () => require("./sseConnect"));
+
+export { SseConnectTransitGatewayAttachmentArgs } from "./sseConnectTransitGatewayAttachment";
+export type SseConnectTransitGatewayAttachment = import("./sseConnectTransitGatewayAttachment").SseConnectTransitGatewayAttachment;
+export const SseConnectTransitGatewayAttachment: typeof import("./sseConnectTransitGatewayAttachment").SseConnectTransitGatewayAttachment = null as any;
+utilities.lazyLoad(exports, ["SseConnectTransitGatewayAttachment"], () => require("./sseConnectTransitGatewayAttachment"));
+
 export { TransitGatewayPeeringArgs } from "./transitGatewayPeering";
 export type TransitGatewayPeering = import("./transitGatewayPeering").TransitGatewayPeering;
 export const TransitGatewayPeering: typeof import("./transitGatewayPeering").TransitGatewayPeering = null as any;
@@ -169,6 +209,10 @@ const _module = {
                 return new ConnectPeer(name, <any>undefined, { urn })
             case "aws-native:networkmanager:Connection":
                 return new Connection(name, <any>undefined, { urn })
+            case "aws-native:networkmanager:ContextStore":
+                return new ContextStore(name, <any>undefined, { urn })
+            case "aws-native:networkmanager:ContextStoreAssociation":
+                return new ContextStoreAssociation(name, <any>undefined, { urn })
             case "aws-native:networkmanager:CoreNetwork":
                 return new CoreNetwork(name, <any>undefined, { urn })
             case "aws-native:networkmanager:CoreNetworkPrefixListAssociation":
@@ -189,6 +233,10 @@ const _module = {
                 return new Site(name, <any>undefined, { urn })
             case "aws-native:networkmanager:SiteToSiteVpnAttachment":
                 return new SiteToSiteVpnAttachment(name, <any>undefined, { urn })
+            case "aws-native:networkmanager:SseConnect":
+                return new SseConnect(name, <any>undefined, { urn })
+            case "aws-native:networkmanager:SseConnectTransitGatewayAttachment":
+                return new SseConnectTransitGatewayAttachment(name, <any>undefined, { urn })
             case "aws-native:networkmanager:TransitGatewayPeering":
                 return new TransitGatewayPeering(name, <any>undefined, { urn })
             case "aws-native:networkmanager:TransitGatewayRegistration":

@@ -62,7 +62,7 @@ namespace Pulumi.AwsNative.Acmpca
     ///         Validity = new AwsNative.Acmpca.Inputs.CertificateValidityArgs
     ///         {
     ///             Type = "DAYS",
-    ///             Value = 100,
+    ///             Value = 100.0,
     ///         },
     ///     });
     /// 
@@ -107,8 +107,8 @@ namespace Pulumi.AwsNative.Acmpca
     ///             Pseudonym = "string",
     ///             GenerationQualifier = "DBG",
     ///         },
-    ///         RevocationConfiguration = null,
-    ///         Tags = new[] {},
+    ///         RevocationConfiguration = new() { },
+    ///         Tags = new() {},
     ///     });
     /// 
     ///     var subordinateCAOneCACertificate = new AwsNative.Acmpca.Certificate("subordinateCAOneCACertificate", new()
@@ -120,7 +120,7 @@ namespace Pulumi.AwsNative.Acmpca
     ///         Validity = new AwsNative.Acmpca.Inputs.CertificateValidityArgs
     ///         {
     ///             Type = "DAYS",
-    ///             Value = 90,
+    ///             Value = 90.0,
     ///         },
     ///     }, new CustomResourceOptions
     ///     {
@@ -195,7 +195,7 @@ namespace Pulumi.AwsNative.Acmpca
     ///         Validity = new AwsNative.Acmpca.Inputs.CertificateValidityArgs
     ///         {
     ///             Type = "DAYS",
-    ///             Value = 80,
+    ///             Value = 80.0,
     ///         },
     ///     }, new CustomResourceOptions
     ///     {
@@ -248,7 +248,7 @@ namespace Pulumi.AwsNative.Acmpca
     ///         Validity = new AwsNative.Acmpca.Inputs.CertificateValidityArgs
     ///         {
     ///             Type = "DAYS",
-    ///             Value = 70,
+    ///             Value = 70.0,
     ///         },
     ///     }, new CustomResourceOptions
     ///     {
@@ -308,6 +308,12 @@ namespace Pulumi.AwsNative.Acmpca
         public Output<Outputs.CertificateAuthorityRevocationConfiguration?> RevocationConfiguration { get; private set; } = null!;
 
         /// <summary>
+        /// The service affiliation of a service-affiliated certificate authority (SACA).
+        /// </summary>
+        [Output("serviceAffiliation")]
+        public Output<Outputs.CertificateAuthorityServiceAffiliation?> ServiceAffiliation { get; private set; } = null!;
+
+        /// <summary>
         /// Algorithm your CA uses to sign certificate requests.
         /// </summary>
         [Output("signingAlgorithm")]
@@ -332,7 +338,7 @@ namespace Pulumi.AwsNative.Acmpca
         public Output<string> Type { get; private set; } = null!;
 
         /// <summary>
-        /// Usage mode of the ceritificate authority.
+        /// Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
         /// </summary>
         [Output("usageMode")]
         public Output<string?> UsageMode { get; private set; } = null!;
@@ -365,6 +371,7 @@ namespace Pulumi.AwsNative.Acmpca
                     "csrExtensions",
                     "keyAlgorithm",
                     "keyStorageSecurityStandard",
+                    "serviceAffiliation",
                     "signingAlgorithm",
                     "subject",
                     "type",
@@ -417,6 +424,12 @@ namespace Pulumi.AwsNative.Acmpca
         public Input<Inputs.CertificateAuthorityRevocationConfigurationArgs>? RevocationConfiguration { get; set; }
 
         /// <summary>
+        /// The service affiliation of a service-affiliated certificate authority (SACA).
+        /// </summary>
+        [Input("serviceAffiliation")]
+        public Input<Inputs.CertificateAuthorityServiceAffiliationArgs>? ServiceAffiliation { get; set; }
+
+        /// <summary>
         /// Algorithm your CA uses to sign certificate requests.
         /// </summary>
         [Input("signingAlgorithm", required: true)]
@@ -447,7 +460,7 @@ namespace Pulumi.AwsNative.Acmpca
         public Input<string> Type { get; set; } = null!;
 
         /// <summary>
-        /// Usage mode of the ceritificate authority.
+        /// Usage mode of the certificate authority. Specify SERVICE_AFFILIATED to create a service-affiliated certificate authority; this value is required when you provide ServiceAffiliation.
         /// </summary>
         [Input("usageMode")]
         public Input<string>? UsageMode { get; set; }

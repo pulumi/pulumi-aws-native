@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from .. import outputs as _root_outputs
 
 __all__ = [
@@ -24,13 +25,22 @@ __all__ = [
 
 @pulumi.output_type
 class GetOidcProviderResult:
-    def __init__(__self__, arn=None, client_id_list=None, tags=None, thumbprint_list=None):
+    def __init__(__self__, arn=None, client_id_list=None, context_provider=None, identity_center_instance_arn=None, identity_store_arn=None, tags=None, thumbprint_list=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
         if client_id_list and not isinstance(client_id_list, list):
             raise TypeError("Expected argument 'client_id_list' to be a list")
         pulumi.set(__self__, "client_id_list", client_id_list)
+        if context_provider and not isinstance(context_provider, dict):
+            raise TypeError("Expected argument 'context_provider' to be a dict")
+        pulumi.set(__self__, "context_provider", context_provider)
+        if identity_center_instance_arn and not isinstance(identity_center_instance_arn, str):
+            raise TypeError("Expected argument 'identity_center_instance_arn' to be a str")
+        pulumi.set(__self__, "identity_center_instance_arn", identity_center_instance_arn)
+        if identity_store_arn and not isinstance(identity_store_arn, str):
+            raise TypeError("Expected argument 'identity_store_arn' to be a str")
+        pulumi.set(__self__, "identity_store_arn", identity_store_arn)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -53,6 +63,30 @@ class GetOidcProviderResult:
         A list of client IDs (also known as audiences) that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
         """
         return pulumi.get(self, "client_id_list")
+
+    @_builtins.property
+    @pulumi.getter(name="contextProvider")
+    def context_provider(self) -> Optional['outputs.OidcProviderContextProvider']:
+        """
+        The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+        """
+        return pulumi.get(self, "context_provider")
+
+    @_builtins.property
+    @pulumi.getter(name="identityCenterInstanceArn")
+    def identity_center_instance_arn(self) -> Optional[_builtins.str]:
+        """
+        The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+        """
+        return pulumi.get(self, "identity_center_instance_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="identityStoreArn")
+    def identity_store_arn(self) -> Optional[_builtins.str]:
+        """
+        The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance.
+        """
+        return pulumi.get(self, "identity_store_arn")
 
     @_builtins.property
     @pulumi.getter
@@ -81,6 +115,9 @@ class AwaitableGetOidcProviderResult(GetOidcProviderResult):
         return GetOidcProviderResult(
             arn=self.arn,
             client_id_list=self.client_id_list,
+            context_provider=self.context_provider,
+            identity_center_instance_arn=self.identity_center_instance_arn,
+            identity_store_arn=self.identity_store_arn,
             tags=self.tags,
             thumbprint_list=self.thumbprint_list)
 
@@ -100,6 +137,9 @@ def get_oidc_provider(arn: Optional[_builtins.str] = None,
     return AwaitableGetOidcProviderResult(
         arn=pulumi.get(__ret__, 'arn'),
         client_id_list=pulumi.get(__ret__, 'client_id_list'),
+        context_provider=pulumi.get(__ret__, 'context_provider'),
+        identity_center_instance_arn=pulumi.get(__ret__, 'identity_center_instance_arn'),
+        identity_store_arn=pulumi.get(__ret__, 'identity_store_arn'),
         tags=pulumi.get(__ret__, 'tags'),
         thumbprint_list=pulumi.get(__ret__, 'thumbprint_list'))
 def get_oidc_provider_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -116,5 +156,8 @@ def get_oidc_provider_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
     return __ret__.apply(lambda __response__: GetOidcProviderResult(
         arn=pulumi.get(__response__, 'arn'),
         client_id_list=pulumi.get(__response__, 'client_id_list'),
+        context_provider=pulumi.get(__response__, 'context_provider'),
+        identity_center_instance_arn=pulumi.get(__response__, 'identity_center_instance_arn'),
+        identity_store_arn=pulumi.get(__response__, 'identity_store_arn'),
         tags=pulumi.get(__response__, 'tags'),
         thumbprint_list=pulumi.get(__response__, 'thumbprint_list')))

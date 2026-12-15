@@ -28,6 +28,7 @@ class ApplicationArgs:
                  namespace: pulumi.Input[_builtins.str],
                  application_config: pulumi.Input[Optional['ApplicationConfigArgs']] = None,
                  application_type: pulumi.Input[Optional['ApplicationType']] = None,
+                 auth_config: pulumi.Input[Optional['ApplicationAuthConfigArgs']] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  iframe_config: pulumi.Input[Optional['ApplicationIframeConfigArgs']] = None,
                  initialization_timeout: pulumi.Input[Optional[_builtins.int]] = None,
@@ -38,17 +39,18 @@ class ApplicationArgs:
         """
         The set of arguments for constructing a Application resource.
 
-        :param pulumi.Input['ApplicationSourceConfigPropertiesArgs'] application_source_config: Application source config
+        :param pulumi.Input['ApplicationSourceConfigPropertiesArgs'] application_source_config: The configuration for where the application should be loaded from.
         :param pulumi.Input[_builtins.str] namespace: The namespace of the application.
-        :param pulumi.Input['ApplicationConfigArgs'] application_config: The application configuration. Cannot be used when IsService is true.
-        :param pulumi.Input['ApplicationType'] application_type: The type of application
-        :param pulumi.Input[_builtins.str] description: The application description.
-        :param pulumi.Input['ApplicationIframeConfigArgs'] iframe_config: The iframe configuration
-        :param pulumi.Input[_builtins.int] initialization_timeout: The initialization timeout in milliseconds. Required when IsService is true.
-        :param pulumi.Input[_builtins.bool] is_service: Indicates if the application is a service
+        :param pulumi.Input['ApplicationConfigArgs'] application_config: The configuration settings for the application. Can't be used when IsService is true.
+        :param pulumi.Input['ApplicationType'] application_type: The type of application.
+        :param pulumi.Input['ApplicationAuthConfigArgs'] auth_config: The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
+        :param pulumi.Input[_builtins.str] description: The description of the application.
+        :param pulumi.Input['ApplicationIframeConfigArgs'] iframe_config: The iframe configuration for the application.
+        :param pulumi.Input[_builtins.int] initialization_timeout: The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
+        :param pulumi.Input[_builtins.bool] is_service: Indicates whether the application is a service.
         :param pulumi.Input[_builtins.str] name: The name of the application.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] permissions: The configuration of events or requests that the application has access to.
-        :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags (keys and values) associated with the application.
+        :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags used to organize, track, or control access for this resource.
         """
         pulumi.set(__self__, "application_source_config", application_source_config)
         pulumi.set(__self__, "namespace", namespace)
@@ -56,6 +58,8 @@ class ApplicationArgs:
             pulumi.set(__self__, "application_config", application_config)
         if application_type is not None:
             pulumi.set(__self__, "application_type", application_type)
+        if auth_config is not None:
+            pulumi.set(__self__, "auth_config", auth_config)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if iframe_config is not None:
@@ -75,7 +79,7 @@ class ApplicationArgs:
     @pulumi.getter(name="applicationSourceConfig")
     def application_source_config(self) -> pulumi.Input['ApplicationSourceConfigPropertiesArgs']:
         """
-        Application source config
+        The configuration for where the application should be loaded from.
         """
         return pulumi.get(self, "application_source_config")
 
@@ -99,7 +103,7 @@ class ApplicationArgs:
     @pulumi.getter(name="applicationConfig")
     def application_config(self) -> pulumi.Input[Optional['ApplicationConfigArgs']]:
         """
-        The application configuration. Cannot be used when IsService is true.
+        The configuration settings for the application. Can't be used when IsService is true.
         """
         return pulumi.get(self, "application_config")
 
@@ -111,7 +115,7 @@ class ApplicationArgs:
     @pulumi.getter(name="applicationType")
     def application_type(self) -> pulumi.Input[Optional['ApplicationType']]:
         """
-        The type of application
+        The type of application.
         """
         return pulumi.get(self, "application_type")
 
@@ -120,10 +124,22 @@ class ApplicationArgs:
         pulumi.set(self, "application_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="authConfig")
+    def auth_config(self) -> pulumi.Input[Optional['ApplicationAuthConfigArgs']]:
+        """
+        The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
+        """
+        return pulumi.get(self, "auth_config")
+
+    @auth_config.setter
+    def auth_config(self, value: pulumi.Input[Optional['ApplicationAuthConfigArgs']]):
+        pulumi.set(self, "auth_config", value)
+
+    @_builtins.property
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The application description.
+        The description of the application.
         """
         return pulumi.get(self, "description")
 
@@ -135,7 +151,7 @@ class ApplicationArgs:
     @pulumi.getter(name="iframeConfig")
     def iframe_config(self) -> pulumi.Input[Optional['ApplicationIframeConfigArgs']]:
         """
-        The iframe configuration
+        The iframe configuration for the application.
         """
         return pulumi.get(self, "iframe_config")
 
@@ -147,7 +163,7 @@ class ApplicationArgs:
     @pulumi.getter(name="initializationTimeout")
     def initialization_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The initialization timeout in milliseconds. Required when IsService is true.
+        The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
         """
         return pulumi.get(self, "initialization_timeout")
 
@@ -159,7 +175,7 @@ class ApplicationArgs:
     @pulumi.getter(name="isService")
     def is_service(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates if the application is a service
+        Indicates whether the application is a service.
         """
         return pulumi.get(self, "is_service")
 
@@ -195,7 +211,7 @@ class ApplicationArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]:
         """
-        The tags (keys and values) associated with the application.
+        The tags used to organize, track, or control access for this resource.
         """
         return pulumi.get(self, "tags")
 
@@ -213,6 +229,7 @@ class Application(pulumi.CustomResource):
                  application_config: pulumi.Input[Optional[Union['ApplicationConfigArgs', 'ApplicationConfigArgsDict', 'outputs.ApplicationConfig']]] = None,
                  application_source_config: pulumi.Input[Optional[Union['ApplicationSourceConfigPropertiesArgs', 'ApplicationSourceConfigPropertiesArgsDict', 'outputs.ApplicationSourceConfigProperties']]] = None,
                  application_type: pulumi.Input[Optional['ApplicationType']] = None,
+                 auth_config: pulumi.Input[Optional[Union['ApplicationAuthConfigArgs', 'ApplicationAuthConfigArgsDict', 'outputs.ApplicationAuthConfig']]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  iframe_config: pulumi.Input[Optional[Union['ApplicationIframeConfigArgs', 'ApplicationIframeConfigArgsDict', 'outputs.ApplicationIframeConfig']]] = None,
                  initialization_timeout: pulumi.Input[Optional[_builtins.int]] = None,
@@ -223,21 +240,22 @@ class Application(pulumi.CustomResource):
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         """
-        Resource Type definition for AWS:AppIntegrations::Application
+        Resource Type definition for AWS::AppIntegrations::Application
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['ApplicationConfigArgs', 'ApplicationConfigArgsDict', 'outputs.ApplicationConfig']] application_config: The application configuration. Cannot be used when IsService is true.
-        :param pulumi.Input[Union['ApplicationSourceConfigPropertiesArgs', 'ApplicationSourceConfigPropertiesArgsDict', 'outputs.ApplicationSourceConfigProperties']] application_source_config: Application source config
-        :param pulumi.Input['ApplicationType'] application_type: The type of application
-        :param pulumi.Input[_builtins.str] description: The application description.
-        :param pulumi.Input[Union['ApplicationIframeConfigArgs', 'ApplicationIframeConfigArgsDict', 'outputs.ApplicationIframeConfig']] iframe_config: The iframe configuration
-        :param pulumi.Input[_builtins.int] initialization_timeout: The initialization timeout in milliseconds. Required when IsService is true.
-        :param pulumi.Input[_builtins.bool] is_service: Indicates if the application is a service
+        :param pulumi.Input[Union['ApplicationConfigArgs', 'ApplicationConfigArgsDict', 'outputs.ApplicationConfig']] application_config: The configuration settings for the application. Can't be used when IsService is true.
+        :param pulumi.Input[Union['ApplicationSourceConfigPropertiesArgs', 'ApplicationSourceConfigPropertiesArgsDict', 'outputs.ApplicationSourceConfigProperties']] application_source_config: The configuration for where the application should be loaded from.
+        :param pulumi.Input['ApplicationType'] application_type: The type of application.
+        :param pulumi.Input[Union['ApplicationAuthConfigArgs', 'ApplicationAuthConfigArgsDict', 'outputs.ApplicationAuthConfig']] auth_config: The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
+        :param pulumi.Input[_builtins.str] description: The description of the application.
+        :param pulumi.Input[Union['ApplicationIframeConfigArgs', 'ApplicationIframeConfigArgsDict', 'outputs.ApplicationIframeConfig']] iframe_config: The iframe configuration for the application.
+        :param pulumi.Input[_builtins.int] initialization_timeout: The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
+        :param pulumi.Input[_builtins.bool] is_service: Indicates whether the application is a service.
         :param pulumi.Input[_builtins.str] name: The name of the application.
         :param pulumi.Input[_builtins.str] namespace: The namespace of the application.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] permissions: The configuration of events or requests that the application has access to.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags (keys and values) associated with the application.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags used to organize, track, or control access for this resource.
         """
         ...
     @overload
@@ -246,7 +264,7 @@ class Application(pulumi.CustomResource):
                  args: ApplicationArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Resource Type definition for AWS:AppIntegrations::Application
+        Resource Type definition for AWS::AppIntegrations::Application
 
         :param str resource_name: The name of the resource.
         :param ApplicationArgs args: The arguments to use to populate this resource's properties.
@@ -266,6 +284,7 @@ class Application(pulumi.CustomResource):
                  application_config: pulumi.Input[Optional[Union['ApplicationConfigArgs', 'ApplicationConfigArgsDict', 'outputs.ApplicationConfig']]] = None,
                  application_source_config: pulumi.Input[Optional[Union['ApplicationSourceConfigPropertiesArgs', 'ApplicationSourceConfigPropertiesArgsDict', 'outputs.ApplicationSourceConfigProperties']]] = None,
                  application_type: pulumi.Input[Optional['ApplicationType']] = None,
+                 auth_config: pulumi.Input[Optional[Union['ApplicationAuthConfigArgs', 'ApplicationAuthConfigArgsDict', 'outputs.ApplicationAuthConfig']]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  iframe_config: pulumi.Input[Optional[Union['ApplicationIframeConfigArgs', 'ApplicationIframeConfigArgsDict', 'outputs.ApplicationIframeConfig']]] = None,
                  initialization_timeout: pulumi.Input[Optional[_builtins.int]] = None,
@@ -288,6 +307,7 @@ class Application(pulumi.CustomResource):
                 raise TypeError("Missing required property 'application_source_config'")
             __props__.__dict__["application_source_config"] = application_source_config
             __props__.__dict__["application_type"] = application_type
+            __props__.__dict__["auth_config"] = auth_config
             __props__.__dict__["description"] = description
             __props__.__dict__["iframe_config"] = iframe_config
             __props__.__dict__["initialization_timeout"] = initialization_timeout
@@ -300,6 +320,8 @@ class Application(pulumi.CustomResource):
             __props__.__dict__["tags"] = tags
             __props__.__dict__["application_arn"] = None
             __props__.__dict__["aws_id"] = None
+            __props__.__dict__["last_modified_region"] = None
+            __props__.__dict__["last_modified_time"] = None
         super(Application, __self__).__init__(
             'aws-native:appintegrations:Application',
             resource_name,
@@ -326,11 +348,14 @@ class Application(pulumi.CustomResource):
         __props__.__dict__["application_config"] = None
         __props__.__dict__["application_source_config"] = None
         __props__.__dict__["application_type"] = None
+        __props__.__dict__["auth_config"] = None
         __props__.__dict__["aws_id"] = None
         __props__.__dict__["description"] = None
         __props__.__dict__["iframe_config"] = None
         __props__.__dict__["initialization_timeout"] = None
         __props__.__dict__["is_service"] = None
+        __props__.__dict__["last_modified_region"] = None
+        __props__.__dict__["last_modified_time"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["namespace"] = None
         __props__.__dict__["permissions"] = None
@@ -355,7 +380,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="applicationConfig")
     def application_config(self) -> pulumi.Output[Optional['outputs.ApplicationConfig']]:
         """
-        The application configuration. Cannot be used when IsService is true.
+        The configuration settings for the application. Can't be used when IsService is true.
         """
         return pulumi.get(self, "application_config")
 
@@ -363,7 +388,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="applicationSourceConfig")
     def application_source_config(self) -> pulumi.Output['outputs.ApplicationSourceConfigProperties']:
         """
-        Application source config
+        The configuration for where the application should be loaded from.
         """
         return pulumi.get(self, "application_source_config")
 
@@ -371,15 +396,23 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="applicationType")
     def application_type(self) -> pulumi.Output[Optional['ApplicationType']]:
         """
-        The type of application
+        The type of application.
         """
         return pulumi.get(self, "application_type")
+
+    @_builtins.property
+    @pulumi.getter(name="authConfig")
+    def auth_config(self) -> pulumi.Output[Optional['outputs.ApplicationAuthConfig']]:
+        """
+        The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
+        """
+        return pulumi.get(self, "auth_config")
 
     @_builtins.property
     @pulumi.getter(name="awsId")
     def aws_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of the application.
+        A unique identifier for the application.
         """
         return pulumi.get(self, "aws_id")
 
@@ -387,7 +420,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The application description.
+        The description of the application.
         """
         return pulumi.get(self, "description")
 
@@ -395,7 +428,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="iframeConfig")
     def iframe_config(self) -> pulumi.Output[Optional['outputs.ApplicationIframeConfig']]:
         """
-        The iframe configuration
+        The iframe configuration for the application.
         """
         return pulumi.get(self, "iframe_config")
 
@@ -403,7 +436,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="initializationTimeout")
     def initialization_timeout(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The initialization timeout in milliseconds. Required when IsService is true.
+        The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
         """
         return pulumi.get(self, "initialization_timeout")
 
@@ -411,9 +444,25 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="isService")
     def is_service(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Indicates if the application is a service
+        Indicates whether the application is a service.
         """
         return pulumi.get(self, "is_service")
+
+    @_builtins.property
+    @pulumi.getter(name="lastModifiedRegion")
+    def last_modified_region(self) -> pulumi.Output[_builtins.str]:
+        """
+        The region in which the application was last modified.
+        """
+        return pulumi.get(self, "last_modified_region")
+
+    @_builtins.property
+    @pulumi.getter(name="lastModifiedTime")
+    def last_modified_time(self) -> pulumi.Output[_builtins.str]:
+        """
+        The last modified time of the application.
+        """
+        return pulumi.get(self, "last_modified_time")
 
     @_builtins.property
     @pulumi.getter
@@ -443,7 +492,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Sequence['_root_outputs.Tag']]]:
         """
-        The tags (keys and values) associated with the application.
+        The tags used to organize, track, or control access for this resource.
         """
         return pulumi.get(self, "tags")
 

@@ -13,9 +13,11 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from .. import _inputs as _root_inputs
 from .. import outputs as _root_outputs
 from ._enums import *
+from ._inputs import *
 
 __all__ = ['PolicyEngineArgs', 'PolicyEngine']
 
@@ -25,6 +27,7 @@ class PolicyEngineArgs:
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  encryption_key_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 policy_information_provider_configuration: pulumi.Input[Optional[Mapping[str, pulumi.Input['PolicyEnginePolicyInformationProviderConfigurationArgs']]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None):
         """
         The set of arguments for constructing a PolicyEngine resource.
@@ -32,6 +35,7 @@ class PolicyEngineArgs:
         :param pulumi.Input[_builtins.str] description: A human-readable description of the policy engine's purpose and scope
         :param pulumi.Input[_builtins.str] encryption_key_arn: The ARN of the KMS key used to encrypt the policy engine data
         :param pulumi.Input[_builtins.str] name: The customer-assigned immutable name for the policy engine
+        :param pulumi.Input[Mapping[str, pulumi.Input['PolicyEnginePolicyInformationProviderConfigurationArgs']]] policy_information_provider_configuration: The policy information provider configurations associated with the policy engine, keyed by provider template id.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: A list of tags to assign to the policy engine.
         """
         if description is not None:
@@ -40,6 +44,8 @@ class PolicyEngineArgs:
             pulumi.set(__self__, "encryption_key_arn", encryption_key_arn)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if policy_information_provider_configuration is not None:
+            pulumi.set(__self__, "policy_information_provider_configuration", policy_information_provider_configuration)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
 
@@ -80,6 +86,18 @@ class PolicyEngineArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="policyInformationProviderConfiguration")
+    def policy_information_provider_configuration(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input['PolicyEnginePolicyInformationProviderConfigurationArgs']]]]:
+        """
+        The policy information provider configurations associated with the policy engine, keyed by provider template id.
+        """
+        return pulumi.get(self, "policy_information_provider_configuration")
+
+    @policy_information_provider_configuration.setter
+    def policy_information_provider_configuration(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input['PolicyEnginePolicyInformationProviderConfigurationArgs']]]]):
+        pulumi.set(self, "policy_information_provider_configuration", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]:
         """
@@ -101,6 +119,7 @@ class PolicyEngine(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  encryption_key_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 policy_information_provider_configuration: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['PolicyEnginePolicyInformationProviderConfigurationArgs', 'PolicyEnginePolicyInformationProviderConfigurationArgsDict', 'outputs.PolicyEnginePolicyInformationProviderConfiguration']]]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         """
@@ -111,6 +130,7 @@ class PolicyEngine(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: A human-readable description of the policy engine's purpose and scope
         :param pulumi.Input[_builtins.str] encryption_key_arn: The ARN of the KMS key used to encrypt the policy engine data
         :param pulumi.Input[_builtins.str] name: The customer-assigned immutable name for the policy engine
+        :param pulumi.Input[Mapping[str, pulumi.Input[Union['PolicyEnginePolicyInformationProviderConfigurationArgs', 'PolicyEnginePolicyInformationProviderConfigurationArgsDict', 'outputs.PolicyEnginePolicyInformationProviderConfiguration']]]] policy_information_provider_configuration: The policy information provider configurations associated with the policy engine, keyed by provider template id.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: A list of tags to assign to the policy engine.
         """
         ...
@@ -140,6 +160,7 @@ class PolicyEngine(pulumi.CustomResource):
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  encryption_key_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
+                 policy_information_provider_configuration: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['PolicyEnginePolicyInformationProviderConfigurationArgs', 'PolicyEnginePolicyInformationProviderConfigurationArgsDict', 'outputs.PolicyEnginePolicyInformationProviderConfiguration']]]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -153,6 +174,7 @@ class PolicyEngine(pulumi.CustomResource):
             __props__.__dict__["description"] = description
             __props__.__dict__["encryption_key_arn"] = encryption_key_arn
             __props__.__dict__["name"] = name
+            __props__.__dict__["policy_information_provider_configuration"] = policy_information_provider_configuration
             __props__.__dict__["tags"] = tags
             __props__.__dict__["created_at"] = None
             __props__.__dict__["policy_engine_arn"] = None
@@ -190,6 +212,7 @@ class PolicyEngine(pulumi.CustomResource):
         __props__.__dict__["name"] = None
         __props__.__dict__["policy_engine_arn"] = None
         __props__.__dict__["policy_engine_id"] = None
+        __props__.__dict__["policy_information_provider_configuration"] = None
         __props__.__dict__["status"] = None
         __props__.__dict__["status_reasons"] = None
         __props__.__dict__["tags"] = None
@@ -249,6 +272,14 @@ class PolicyEngine(pulumi.CustomResource):
         The unique identifier for the policy engine
         """
         return pulumi.get(self, "policy_engine_id")
+
+    @_builtins.property
+    @pulumi.getter(name="policyInformationProviderConfiguration")
+    def policy_information_provider_configuration(self) -> pulumi.Output[Optional[Mapping[str, 'outputs.PolicyEnginePolicyInformationProviderConfiguration']]]:
+        """
+        The policy information provider configurations associated with the policy engine, keyed by provider template id.
+        """
+        return pulumi.get(self, "policy_information_provider_configuration")
 
     @_builtins.property
     @pulumi.getter

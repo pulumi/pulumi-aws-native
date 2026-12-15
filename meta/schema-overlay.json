@@ -1,0 +1,95 @@
+{
+  "resources": {
+    "AWS::IAM::Role": {
+      "/properties/RoleName": {
+        "fields": {
+          "minLength": 1,
+          "maxLength": 64
+        }
+      }
+    },
+    "AWS::Lambda::Function": {
+      "/properties/FunctionName": {
+        "fields": {
+          "maxLength": 64
+        }
+      }
+    },
+    "AWS::Lambda::Alias": {
+      "/properties/Name": {
+        "fields": {
+          "minLength": 1,
+          "maxLength": 128
+        }
+      }
+    },
+    "AWS::ElasticLoadBalancingV2::TargetGroup": {
+      "/properties/Name": {
+        "fields": {
+          "minLength": 1,
+          "maxLength": 32
+        }
+      }
+    },
+    "AWS::ElasticLoadBalancingV2::LoadBalancer": {
+      "/properties/Name": {
+        "fields": {
+          "minLength": 1,
+          "maxLength": 32
+        }
+      }
+    },
+    "AWS::CloudFront::OriginRequestPolicy": {
+      "/definitions/CookiesConfig/properties/Cookies": {
+        "fields": {
+          "insertionOrder": false
+        },
+        "upstreamIssue": "https://github.com/aws-cloudformation/cloudformation-coverage-roadmap/issues/2599"
+      },
+      "/definitions/HeadersConfig/properties/Headers": {
+        "fields": {
+          "insertionOrder": false
+        },
+        "upstreamIssue": "https://github.com/aws-cloudformation/cloudformation-coverage-roadmap/issues/2599"
+      },
+      "/definitions/QueryStringsConfig/properties/QueryStrings": {
+        "fields": {
+          "insertionOrder": false
+        },
+        "upstreamIssue": "https://github.com/aws-cloudformation/cloudformation-coverage-roadmap/issues/2599"
+      }
+    },
+    "AWS::CloudFront::Distribution": {
+      "/definitions/CacheBehavior/properties/AllowedMethods": {
+        "fields": {
+          "insertionOrder": false
+        },
+        "upstreamIssue": "https://github.com/aws-cloudformation/cloudformation-coverage-roadmap/issues/2599"
+      },
+      "/definitions/CacheBehavior/properties/CachedMethods": {
+        "fields": {
+          "insertionOrder": false
+        },
+        "upstreamIssue": "https://github.com/aws-cloudformation/cloudformation-coverage-roadmap/issues/2599"
+      },
+      "/definitions/DefaultCacheBehavior/properties/AllowedMethods": {
+        "fields": {
+          "insertionOrder": false
+        },
+        "upstreamIssue": "https://github.com/aws-cloudformation/cloudformation-coverage-roadmap/issues/2599"
+      },
+      "/definitions/DefaultCacheBehavior/properties/CachedMethods": {
+        "fields": {
+          "insertionOrder": false
+        },
+        "upstreamIssue": "https://github.com/aws-cloudformation/cloudformation-coverage-roadmap/issues/2599"
+      },
+      "/definitions/DistributionConfig/properties/Aliases": {
+        "fields": {
+          "insertionOrder": false
+        },
+        "upstreamIssue": "https://github.com/aws-cloudformation/cloudformation-coverage-roadmap/issues/2599"
+      }
+    }
+  }
+}

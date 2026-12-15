@@ -14,6 +14,9 @@ __all__ = [
     'ChannelS3StorageConfigurationStorageClass',
     'ChannelS3TableConfigurationCompressionType',
     'ChannelStatus',
+    'QueueDeadLetterConfigurationTargetType',
+    'QueueStartingPositionType',
+    'QueueStatus',
     'StreamEncryptionEncryptionType',
     'StreamEnhancedMetric',
     'StreamModeDetailsStreamMode',
@@ -88,6 +91,36 @@ class ChannelStatus(_builtins.str, Enum):
     UPDATING = "UPDATING"
     DELETING = "DELETING"
     FAILED = "FAILED"
+
+
+@pulumi.type_token("aws-native:kinesis:QueueDeadLetterConfigurationTargetType")
+class QueueDeadLetterConfigurationTargetType(_builtins.str, Enum):
+    """
+    The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+    """
+    BUILT_IN = "BUILT_IN"
+    NONE = "NONE"
+
+
+@pulumi.type_token("aws-native:kinesis:QueueStartingPositionType")
+class QueueStartingPositionType(_builtins.str, Enum):
+    """
+    The starting position type.
+    """
+    TRIM_HORIZON = "TRIM_HORIZON"
+    LATEST = "LATEST"
+    AT_TIMESTAMP = "AT_TIMESTAMP"
+
+
+@pulumi.type_token("aws-native:kinesis:QueueStatus")
+class QueueStatus(_builtins.str, Enum):
+    """
+    The status of the queue.
+    """
+    CREATING = "CREATING"
+    ACTIVE = "ACTIVE"
+    UPDATING = "UPDATING"
+    DELETING = "DELETING"
 
 
 @pulumi.type_token("aws-native:kinesis:StreamEncryptionEncryptionType")

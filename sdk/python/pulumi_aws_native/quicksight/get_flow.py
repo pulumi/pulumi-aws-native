@@ -14,6 +14,7 @@ else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
 from . import outputs
+from .. import outputs as _root_outputs
 from ._enums import *
 
 __all__ = [
@@ -25,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetFlowResult:
-    def __init__(__self__, arn=None, created_time=None, description=None, flow_definition=None, flow_id=None, last_updated_time=None, name=None, publish_state=None, step_aliases=None):
+    def __init__(__self__, arn=None, created_time=None, description=None, flow_definition=None, flow_id=None, last_updated_time=None, name=None, publish_state=None, step_aliases=None, tags=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -53,6 +54,9 @@ class GetFlowResult:
         if step_aliases and not isinstance(step_aliases, list):
             raise TypeError("Expected argument 'step_aliases' to be a list")
         pulumi.set(__self__, "step_aliases", step_aliases)
+        if tags and not isinstance(tags, list):
+            raise TypeError("Expected argument 'tags' to be a list")
+        pulumi.set(__self__, "tags", tags)
 
     @_builtins.property
     @pulumi.getter
@@ -102,6 +106,14 @@ class GetFlowResult:
     def step_aliases(self) -> Optional[Sequence['outputs.FlowStepAliasMapping']]:
         return pulumi.get(self, "step_aliases")
 
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Optional[Sequence['_root_outputs.Tag']]:
+        """
+        A list of key-value pairs to associate with the flow resource.
+        """
+        return pulumi.get(self, "tags")
+
 
 class AwaitableGetFlowResult(GetFlowResult):
     # pylint: disable=using-constant-test
@@ -117,7 +129,8 @@ class AwaitableGetFlowResult(GetFlowResult):
             last_updated_time=self.last_updated_time,
             name=self.name,
             publish_state=self.publish_state,
-            step_aliases=self.step_aliases)
+            step_aliases=self.step_aliases,
+            tags=self.tags)
 
 
 def get_flow(arn: Optional[_builtins.str] = None,
@@ -139,7 +152,8 @@ def get_flow(arn: Optional[_builtins.str] = None,
         last_updated_time=pulumi.get(__ret__, 'last_updated_time'),
         name=pulumi.get(__ret__, 'name'),
         publish_state=pulumi.get(__ret__, 'publish_state'),
-        step_aliases=pulumi.get(__ret__, 'step_aliases'))
+        step_aliases=pulumi.get(__ret__, 'step_aliases'),
+        tags=pulumi.get(__ret__, 'tags'))
 def get_flow_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFlowResult]:
     """
@@ -158,4 +172,5 @@ def get_flow_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
         last_updated_time=pulumi.get(__response__, 'last_updated_time'),
         name=pulumi.get(__response__, 'name'),
         publish_state=pulumi.get(__response__, 'publish_state'),
-        step_aliases=pulumi.get(__response__, 'step_aliases')))
+        step_aliases=pulumi.get(__response__, 'step_aliases'),
+        tags=pulumi.get(__response__, 'tags')))

@@ -62,6 +62,7 @@ class VpcEndpointArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: The IDs of the subnets in which to create endpoint network interfaces. You must specify this property for an interface endpoint or a Gateway Load Balancer endpoint. You can't specify this property for a gateway endpoint. For a Gateway Load Balancer endpoint, you can specify only one subnet.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags to associate with the endpoint.
         :param pulumi.Input['VpcEndpointType'] vpc_endpoint_type: The type of endpoint.
+                For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
                 Default: Gateway
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -260,6 +261,7 @@ class VpcEndpointArgs:
     def vpc_endpoint_type(self) -> pulumi.Input[Optional['VpcEndpointType']]:
         """
         The type of endpoint.
+         For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
          Default: Gateway
         """
         return pulumi.get(self, "vpc_endpoint_type")
@@ -321,6 +323,7 @@ class VpcEndpoint(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] subnet_ids: The IDs of the subnets in which to create endpoint network interfaces. You must specify this property for an interface endpoint or a Gateway Load Balancer endpoint. You can't specify this property for a gateway endpoint. For a Gateway Load Balancer endpoint, you can specify only one subnet.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags to associate with the endpoint.
         :param pulumi.Input['VpcEndpointType'] vpc_endpoint_type: The type of endpoint.
+                For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
                 Default: Gateway
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         """
@@ -593,6 +596,7 @@ class VpcEndpoint(pulumi.CustomResource):
     def vpc_endpoint_type(self) -> pulumi.Output[Optional['VpcEndpointType']]:
         """
         The type of endpoint.
+         For more information about the types of VPC endpoints, see [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html#concepts-vpc-endpoints) in the *User Guide*.
          Default: Gateway
         """
         return pulumi.get(self, "vpc_endpoint_type")

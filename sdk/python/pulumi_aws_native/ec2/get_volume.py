@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from .. import outputs as _root_outputs
 
 __all__ = [
@@ -24,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetVolumeResult:
-    def __init__(__self__, auto_enable_io=None, availability_zone=None, availability_zone_id=None, encrypted=None, iops=None, kms_key_id=None, multi_attach_enabled=None, size=None, snapshot_id=None, source_volume_id=None, tags=None, throughput=None, volume_id=None, volume_initialization_rate=None, volume_type=None):
+    def __init__(__self__, auto_enable_io=None, availability_zone=None, availability_zone_id=None, encrypted=None, iops=None, kms_key_id=None, multi_attach_enabled=None, multi_availability_zone_configuration=None, size=None, snapshot_id=None, source_volume_id=None, tags=None, throughput=None, trim_on_attach=None, volume_id=None, volume_initialization_rate=None, volume_type=None):
         if auto_enable_io and not isinstance(auto_enable_io, bool):
             raise TypeError("Expected argument 'auto_enable_io' to be a bool")
         pulumi.set(__self__, "auto_enable_io", auto_enable_io)
@@ -46,6 +47,9 @@ class GetVolumeResult:
         if multi_attach_enabled and not isinstance(multi_attach_enabled, bool):
             raise TypeError("Expected argument 'multi_attach_enabled' to be a bool")
         pulumi.set(__self__, "multi_attach_enabled", multi_attach_enabled)
+        if multi_availability_zone_configuration and not isinstance(multi_availability_zone_configuration, dict):
+            raise TypeError("Expected argument 'multi_availability_zone_configuration' to be a dict")
+        pulumi.set(__self__, "multi_availability_zone_configuration", multi_availability_zone_configuration)
         if size and not isinstance(size, int):
             raise TypeError("Expected argument 'size' to be a int")
         pulumi.set(__self__, "size", size)
@@ -61,6 +65,9 @@ class GetVolumeResult:
         if throughput and not isinstance(throughput, int):
             raise TypeError("Expected argument 'throughput' to be a int")
         pulumi.set(__self__, "throughput", throughput)
+        if trim_on_attach and not isinstance(trim_on_attach, str):
+            raise TypeError("Expected argument 'trim_on_attach' to be a str")
+        pulumi.set(__self__, "trim_on_attach", trim_on_attach)
         if volume_id and not isinstance(volume_id, str):
             raise TypeError("Expected argument 'volume_id' to be a str")
         pulumi.set(__self__, "volume_id", volume_id)
@@ -148,6 +155,11 @@ class GetVolumeResult:
         return pulumi.get(self, "multi_attach_enabled")
 
     @_builtins.property
+    @pulumi.getter(name="multiAvailabilityZoneConfiguration")
+    def multi_availability_zone_configuration(self) -> Optional['outputs.VolumeMultiAvailabilityZoneConfiguration']:
+        return pulumi.get(self, "multi_availability_zone_configuration")
+
+    @_builtins.property
     @pulumi.getter
     def size(self) -> Optional[_builtins.int]:
         """
@@ -199,6 +211,11 @@ class GetVolumeResult:
          The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a volume with 3,000 IOPS can have a maximum throughput of 750 MiB/s (3,000 x 0.25).
         """
         return pulumi.get(self, "throughput")
+
+    @_builtins.property
+    @pulumi.getter(name="trimOnAttach")
+    def trim_on_attach(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "trim_on_attach")
 
     @_builtins.property
     @pulumi.getter(name="volumeId")
@@ -254,11 +271,13 @@ class AwaitableGetVolumeResult(GetVolumeResult):
             iops=self.iops,
             kms_key_id=self.kms_key_id,
             multi_attach_enabled=self.multi_attach_enabled,
+            multi_availability_zone_configuration=self.multi_availability_zone_configuration,
             size=self.size,
             snapshot_id=self.snapshot_id,
             source_volume_id=self.source_volume_id,
             tags=self.tags,
             throughput=self.throughput,
+            trim_on_attach=self.trim_on_attach,
             volume_id=self.volume_id,
             volume_initialization_rate=self.volume_initialization_rate,
             volume_type=self.volume_type)
@@ -298,11 +317,13 @@ def get_volume(volume_id: Optional[_builtins.str] = None,
         iops=pulumi.get(__ret__, 'iops'),
         kms_key_id=pulumi.get(__ret__, 'kms_key_id'),
         multi_attach_enabled=pulumi.get(__ret__, 'multi_attach_enabled'),
+        multi_availability_zone_configuration=pulumi.get(__ret__, 'multi_availability_zone_configuration'),
         size=pulumi.get(__ret__, 'size'),
         snapshot_id=pulumi.get(__ret__, 'snapshot_id'),
         source_volume_id=pulumi.get(__ret__, 'source_volume_id'),
         tags=pulumi.get(__ret__, 'tags'),
         throughput=pulumi.get(__ret__, 'throughput'),
+        trim_on_attach=pulumi.get(__ret__, 'trim_on_attach'),
         volume_id=pulumi.get(__ret__, 'volume_id'),
         volume_initialization_rate=pulumi.get(__ret__, 'volume_initialization_rate'),
         volume_type=pulumi.get(__ret__, 'volume_type'))
@@ -339,11 +360,13 @@ def get_volume_output(volume_id: pulumi.Input[Optional[_builtins.str]] = None,
         iops=pulumi.get(__response__, 'iops'),
         kms_key_id=pulumi.get(__response__, 'kms_key_id'),
         multi_attach_enabled=pulumi.get(__response__, 'multi_attach_enabled'),
+        multi_availability_zone_configuration=pulumi.get(__response__, 'multi_availability_zone_configuration'),
         size=pulumi.get(__response__, 'size'),
         snapshot_id=pulumi.get(__response__, 'snapshot_id'),
         source_volume_id=pulumi.get(__response__, 'source_volume_id'),
         tags=pulumi.get(__response__, 'tags'),
         throughput=pulumi.get(__response__, 'throughput'),
+        trim_on_attach=pulumi.get(__response__, 'trim_on_attach'),
         volume_id=pulumi.get(__response__, 'volume_id'),
         volume_initialization_rate=pulumi.get(__response__, 'volume_initialization_rate'),
         volume_type=pulumi.get(__response__, 'volume_type')))

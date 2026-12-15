@@ -70,6 +70,10 @@ export interface GetWorkloadResult {
      */
     readonly notes?: string;
     /**
+     * The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+     */
+    readonly pillarPriorities?: string[];
+    /**
      * The review owner of the workload.
      */
     readonly reviewOwner?: string;

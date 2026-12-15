@@ -72,17 +72,79 @@
       "required" : [ "AWSConfigConnectorArn", "ScopeConfiguration", "AzureRegions" ],
       "additionalProperties" : false
     },
-    "Provider" : {
+    "GcpScopeConfiguration" : {
       "type" : "object",
       "description" : "",
       "properties" : {
-        "Azure" : {
-          "$ref" : "#/definitions/AzureProviderConfiguration",
-          "description" : ""
+        "ScopeType" : {
+          "description" : "",
+          "type" : "string",
+          "enum" : [ "PROJECT", "ORGANIZATION" ]
+        },
+        "ScopeValues" : {
+          "description" : "",
+          "insertionOrder" : false,
+          "uniqueItems" : true,
+          "type" : "array",
+          "items" : {
+            "type" : "string"
+          },
+          "minItems" : 0,
+          "maxItems" : 100
         }
       },
-      "required" : [ "Azure" ],
+      "required" : [ "ScopeType" ],
       "additionalProperties" : false
+    },
+    "GcpProviderConfiguration" : {
+      "type" : "object",
+      "description" : "",
+      "properties" : {
+        "AWSConfigConnectorArn" : {
+          "description" : "",
+          "type" : "string"
+        },
+        "ScopeConfiguration" : {
+          "$ref" : "#/definitions/GcpScopeConfiguration",
+          "description" : ""
+        },
+        "GCPRegions" : {
+          "description" : "",
+          "type" : "array",
+          "insertionOrder" : false,
+          "uniqueItems" : true,
+          "items" : {
+            "type" : "string"
+          },
+          "minItems" : 1,
+          "maxItems" : 256
+        }
+      },
+      "required" : [ "AWSConfigConnectorArn", "ScopeConfiguration", "GCPRegions" ],
+      "additionalProperties" : false
+    },
+    "Provider" : {
+      "type" : "object",
+      "description" : "The CSPM provider configuration for the connector",
+      "oneOf" : [ {
+        "type" : "object",
+        "properties" : {
+          "Azure" : {
+            "$ref" : "#/definitions/AzureProviderConfiguration"
+          }
+        },
+        "required" : [ "Azure" ],
+        "additionalProperties" : false
+      }, {
+        "type" : "object",
+        "properties" : {
+          "GCP" : {
+            "$ref" : "#/definitions/GcpProviderConfiguration"
+          }
+        },
+        "required" : [ "GCP" ],
+        "additionalProperties" : false
+      } ]
     },
     "ConnectorStatus" : {
       "description" : "The status of the connector",
@@ -133,7 +195,7 @@
     "ConnectorArn" : {
       "description" : "",
       "type" : "string",
-      "pattern" : "^arn:aws\\S*:securityhub:[a-z0-9-]+:[0-9]{12}:connector/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      "pattern" : "^arn:aws\\S*:securityhub:[a-z0-9-]+:[0-9]{12}:connector/(aws-service-connector/[^/\\s]+/)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
     },
     "ConnectorId" : {
       "description" : "",
@@ -178,7 +240,7 @@
     }
   },
   "required" : [ "Name", "Provider" ],
-  "createOnlyProperties" : [ "/properties/Name", "/properties/Provider/Azure/AWSConfigConnectorArn" ],
+  "createOnlyProperties" : [ "/properties/Name", "/properties/Provider/Azure/AWSConfigConnectorArn", "/properties/Provider/GCP/AWSConfigConnectorArn" ],
   "readOnlyProperties" : [ "/properties/ConnectorArn", "/properties/ConnectorId", "/properties/ConnectorStatus", "/properties/Message", "/properties/LastCheckedAt", "/properties/CreatedAt", "/properties/LastUpdatedAt", "/properties/CreatedBy", "/properties/EnablementStatus", "/properties/Issues" ],
   "primaryIdentifier" : [ "/properties/ConnectorArn" ],
   "tagging" : {

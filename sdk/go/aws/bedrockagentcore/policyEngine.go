@@ -28,6 +28,8 @@ type PolicyEngine struct {
 	PolicyEngineArn pulumi.StringOutput `pulumi:"policyEngineArn"`
 	// The unique identifier for the policy engine
 	PolicyEngineId pulumi.StringOutput `pulumi:"policyEngineId"`
+	// The policy information provider configurations associated with the policy engine, keyed by provider template id.
+	PolicyInformationProviderConfiguration PolicyEnginePolicyInformationProviderConfigurationMapOutput `pulumi:"policyInformationProviderConfiguration"`
 	// The current status of the policy engine
 	Status PolicyEngineStatusOutput `pulumi:"status"`
 	// Additional information about the policy engine status
@@ -95,6 +97,8 @@ type policyEngineArgs struct {
 	EncryptionKeyArn *string `pulumi:"encryptionKeyArn"`
 	// The customer-assigned immutable name for the policy engine
 	Name *string `pulumi:"name"`
+	// The policy information provider configurations associated with the policy engine, keyed by provider template id.
+	PolicyInformationProviderConfiguration map[string]PolicyEnginePolicyInformationProviderConfiguration `pulumi:"policyInformationProviderConfiguration"`
 	// A list of tags to assign to the policy engine.
 	Tags []aws.Tag `pulumi:"tags"`
 }
@@ -107,6 +111,8 @@ type PolicyEngineArgs struct {
 	EncryptionKeyArn pulumi.StringPtrInput
 	// The customer-assigned immutable name for the policy engine
 	Name pulumi.StringPtrInput
+	// The policy information provider configurations associated with the policy engine, keyed by provider template id.
+	PolicyInformationProviderConfiguration PolicyEnginePolicyInformationProviderConfigurationMapInput
 	// A list of tags to assign to the policy engine.
 	Tags aws.TagArrayInput
 }
@@ -176,6 +182,13 @@ func (o PolicyEngineOutput) PolicyEngineArn() pulumi.StringOutput {
 // The unique identifier for the policy engine
 func (o PolicyEngineOutput) PolicyEngineId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PolicyEngine) pulumi.StringOutput { return v.PolicyEngineId }).(pulumi.StringOutput)
+}
+
+// The policy information provider configurations associated with the policy engine, keyed by provider template id.
+func (o PolicyEngineOutput) PolicyInformationProviderConfiguration() PolicyEnginePolicyInformationProviderConfigurationMapOutput {
+	return o.ApplyT(func(v *PolicyEngine) PolicyEnginePolicyInformationProviderConfigurationMapOutput {
+		return v.PolicyInformationProviderConfiguration
+	}).(PolicyEnginePolicyInformationProviderConfigurationMapOutput)
 }
 
 // The current status of the policy engine

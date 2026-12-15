@@ -84,6 +84,10 @@ namespace Pulumi.AwsNative.Dsql
         /// </summary>
         public readonly string? Identifier;
         /// <summary>
+        /// The Advanced monitoring metric groups to enable on the cluster. Omit to enable none.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.ClusterMetricGroup> MetricGroups;
+        /// <summary>
         /// The Multi-region properties associated to this cluster.
         /// </summary>
         public readonly Outputs.MultiRegionPropertiesProperties? MultiRegionProperties;
@@ -95,6 +99,10 @@ namespace Pulumi.AwsNative.Dsql
         /// The version number of the cluster's resource based policy
         /// </summary>
         public readonly string? PolicyVersion;
+        /// <summary>
+        /// The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+        /// </summary>
+        public readonly int? RecoveryPeriodInDays;
         /// <summary>
         /// The Amazon Resource Name (ARN) for the cluster.
         /// </summary>
@@ -128,11 +136,15 @@ namespace Pulumi.AwsNative.Dsql
 
             string? identifier,
 
+            ImmutableArray<Outputs.ClusterMetricGroup> metricGroups,
+
             Outputs.MultiRegionPropertiesProperties? multiRegionProperties,
 
             string? policyDocument,
 
             string? policyVersion,
+
+            int? recoveryPeriodInDays,
 
             string? resourceArn,
 
@@ -149,9 +161,11 @@ namespace Pulumi.AwsNative.Dsql
             EncryptionDetails = encryptionDetails;
             Endpoint = endpoint;
             Identifier = identifier;
+            MetricGroups = metricGroups;
             MultiRegionProperties = multiRegionProperties;
             PolicyDocument = policyDocument;
             PolicyVersion = policyVersion;
+            RecoveryPeriodInDays = recoveryPeriodInDays;
             ResourceArn = resourceArn;
             Status = status;
             Tags = tags;

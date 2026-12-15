@@ -21,6 +21,10 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "aws-native:odb:AutonomousDatabase":
+		r = &AutonomousDatabase{}
+	case "aws-native:odb:AutonomousDatabaseBackup":
+		r = &AutonomousDatabaseBackup{}
 	case "aws-native:odb:CloudAutonomousVmCluster":
 		r = &CloudAutonomousVmCluster{}
 	case "aws-native:odb:CloudExadataInfrastructure":

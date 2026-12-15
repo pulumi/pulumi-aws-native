@@ -23,6 +23,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 	switch typ {
 	case "aws-native:connectcampaignsv2:Campaign":
 		r = &Campaign{}
+	case "aws-native:connectcampaignsv2:InstanceIntegration":
+		r = &InstanceIntegration{}
+	case "aws-native:connectcampaignsv2:InstanceOnboarding":
+		r = &InstanceOnboarding{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

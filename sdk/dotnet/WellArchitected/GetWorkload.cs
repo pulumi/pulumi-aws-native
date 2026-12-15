@@ -108,6 +108,10 @@ namespace Pulumi.AwsNative.WellArchitected
         /// </summary>
         public readonly string? Notes;
         /// <summary>
+        /// The priorities of the pillars, which are used to order items in the improvement plan. Each pillar is represented by its pillar ID.
+        /// </summary>
+        public readonly ImmutableArray<string> PillarPriorities;
+        /// <summary>
         /// The review owner of the workload.
         /// </summary>
         public readonly string? ReviewOwner;
@@ -152,6 +156,8 @@ namespace Pulumi.AwsNative.WellArchitected
 
             string? notes,
 
+            ImmutableArray<string> pillarPriorities,
+
             string? reviewOwner,
 
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags,
@@ -173,6 +179,7 @@ namespace Pulumi.AwsNative.WellArchitected
             IndustryType = industryType;
             NonAwsRegions = nonAwsRegions;
             Notes = notes;
+            PillarPriorities = pillarPriorities;
             ReviewOwner = reviewOwner;
             Tags = tags;
             WorkloadArn = workloadArn;

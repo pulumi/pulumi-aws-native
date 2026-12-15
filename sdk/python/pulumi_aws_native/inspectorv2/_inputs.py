@@ -32,14 +32,24 @@ __all__ = [
     'CisScanConfigurationWeeklyScheduleArgsDict',
     'CodeSecurityIntegrationCreateDetailsArgs',
     'CodeSecurityIntegrationCreateDetailsArgsDict',
+    'CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs',
+    'CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgsDict',
     'CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs',
     'CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgsDict',
+    'CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs',
+    'CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgsDict',
     'CodeSecurityIntegrationUpdateDetailsArgs',
     'CodeSecurityIntegrationUpdateDetailsArgsDict',
+    'CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs',
+    'CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgsDict',
+    'CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs',
+    'CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgsDict',
     'CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs',
     'CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgsDict',
     'CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs',
     'CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgsDict',
+    'CodeSecurityIntegrationVpcConfigurationArgs',
+    'CodeSecurityIntegrationVpcConfigurationArgsDict',
     'CodeSecurityScanConfigurationArgs',
     'CodeSecurityScanConfigurationArgsDict',
     'CodeSecurityScanConfigurationContinuousIntegrationScanConfigurationArgs',
@@ -52,6 +62,10 @@ __all__ = [
     'ConnectorAzureProviderConfigurationArgsDict',
     'ConnectorAzureScopeConfigurationMapArgs',
     'ConnectorAzureScopeConfigurationMapArgsDict',
+    'ConnectorGcpProviderConfigurationArgs',
+    'ConnectorGcpProviderConfigurationArgsDict',
+    'ConnectorGcpScopeConfigurationMapArgs',
+    'ConnectorGcpScopeConfigurationMapArgsDict',
     'ConnectorProviderConfigurationArgs',
     'ConnectorProviderConfigurationArgsDict',
     'ConnectorScopeConfigurationArgs',
@@ -68,6 +82,12 @@ __all__ = [
     'FilterPackageFilterArgsDict',
     'FilterPortRangeFilterArgs',
     'FilterPortRangeFilterArgsDict',
+    'FilterPurlQualifierFilterArgs',
+    'FilterPurlQualifierFilterArgsDict',
+    'FilterRuntimeReachabilityFilterArgs',
+    'FilterRuntimeReachabilityFilterArgsDict',
+    'FilterRuntimeReachabilityReasonFilterArgs',
+    'FilterRuntimeReachabilityReasonFilterArgsDict',
     'FilterStringFilterArgs',
     'FilterStringFilterArgsDict',
 ]
@@ -290,7 +310,8 @@ class CisScanConfigurationWeeklyScheduleArgs:
 
 
 class CodeSecurityIntegrationCreateDetailsArgsDict(TypedDict):
-    gitlab_self_managed: pulumi.Input['CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgsDict']
+    github_enterprise: NotRequired[pulumi.Input[Optional['CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgsDict']]]
+    gitlab_self_managed: NotRequired[pulumi.Input[Optional['CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgsDict']]]
     """
     Details specific to creating an integration with a self-managed GitLab instance.
     """
@@ -298,23 +319,68 @@ class CodeSecurityIntegrationCreateDetailsArgsDict(TypedDict):
 @pulumi.input_type
 class CodeSecurityIntegrationCreateDetailsArgs:
     def __init__(__self__, *,
-                 gitlab_self_managed: pulumi.Input['CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs']):
+                 github_enterprise: pulumi.Input[Optional['CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs']] = None,
+                 gitlab_self_managed: pulumi.Input[Optional['CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs']] = None):
         """
         :param pulumi.Input['CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs'] gitlab_self_managed: Details specific to creating an integration with a self-managed GitLab instance.
         """
-        pulumi.set(__self__, "gitlab_self_managed", gitlab_self_managed)
+        if github_enterprise is not None:
+            pulumi.set(__self__, "github_enterprise", github_enterprise)
+        if gitlab_self_managed is not None:
+            pulumi.set(__self__, "gitlab_self_managed", gitlab_self_managed)
+
+    @_builtins.property
+    @pulumi.getter(name="githubEnterprise")
+    def github_enterprise(self) -> pulumi.Input[Optional['CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs']]:
+        return pulumi.get(self, "github_enterprise")
+
+    @github_enterprise.setter
+    def github_enterprise(self, value: pulumi.Input[Optional['CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs']]):
+        pulumi.set(self, "github_enterprise", value)
 
     @_builtins.property
     @pulumi.getter(name="gitlabSelfManaged")
-    def gitlab_self_managed(self) -> pulumi.Input['CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs']:
+    def gitlab_self_managed(self) -> pulumi.Input[Optional['CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs']]:
         """
         Details specific to creating an integration with a self-managed GitLab instance.
         """
         return pulumi.get(self, "gitlab_self_managed")
 
     @gitlab_self_managed.setter
-    def gitlab_self_managed(self, value: pulumi.Input['CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs']):
+    def gitlab_self_managed(self, value: pulumi.Input[Optional['CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs']]):
         pulumi.set(self, "gitlab_self_managed", value)
+
+
+class CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgsDict(TypedDict):
+    instance_url: pulumi.Input[_builtins.str]
+    vpc_configuration: NotRequired[pulumi.Input[Optional['CodeSecurityIntegrationVpcConfigurationArgsDict']]]
+
+@pulumi.input_type
+class CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs:
+    def __init__(__self__, *,
+                 instance_url: pulumi.Input[_builtins.str],
+                 vpc_configuration: pulumi.Input[Optional['CodeSecurityIntegrationVpcConfigurationArgs']] = None):
+        pulumi.set(__self__, "instance_url", instance_url)
+        if vpc_configuration is not None:
+            pulumi.set(__self__, "vpc_configuration", vpc_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="instanceUrl")
+    def instance_url(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "instance_url")
+
+    @instance_url.setter
+    def instance_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "instance_url", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcConfiguration")
+    def vpc_configuration(self) -> pulumi.Input[Optional['CodeSecurityIntegrationVpcConfigurationArgs']]:
+        return pulumi.get(self, "vpc_configuration")
+
+    @vpc_configuration.setter
+    def vpc_configuration(self, value: pulumi.Input[Optional['CodeSecurityIntegrationVpcConfigurationArgs']]):
+        pulumi.set(self, "vpc_configuration", value)
 
 
 class CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgsDict(TypedDict):
@@ -326,18 +392,22 @@ class CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgsDict(Ty
     """
     The URL of the self-managed GitLab instance.
     """
+    vpc_configuration: NotRequired[pulumi.Input[Optional['CodeSecurityIntegrationVpcConfigurationArgsDict']]]
 
 @pulumi.input_type
 class CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs:
     def __init__(__self__, *,
                  access_token: pulumi.Input[_builtins.str],
-                 instance_url: pulumi.Input[_builtins.str]):
+                 instance_url: pulumi.Input[_builtins.str],
+                 vpc_configuration: pulumi.Input[Optional['CodeSecurityIntegrationVpcConfigurationArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] access_token: The personal access token used to authenticate with the self-managed GitLab instance.
         :param pulumi.Input[_builtins.str] instance_url: The URL of the self-managed GitLab instance.
         """
         pulumi.set(__self__, "access_token", access_token)
         pulumi.set(__self__, "instance_url", instance_url)
+        if vpc_configuration is not None:
+            pulumi.set(__self__, "vpc_configuration", vpc_configuration)
 
     @_builtins.property
     @pulumi.getter(name="accessToken")
@@ -363,12 +433,41 @@ class CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs:
     def instance_url(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "instance_url", value)
 
+    @_builtins.property
+    @pulumi.getter(name="vpcConfiguration")
+    def vpc_configuration(self) -> pulumi.Input[Optional['CodeSecurityIntegrationVpcConfigurationArgs']]:
+        return pulumi.get(self, "vpc_configuration")
+
+    @vpc_configuration.setter
+    def vpc_configuration(self, value: pulumi.Input[Optional['CodeSecurityIntegrationVpcConfigurationArgs']]):
+        pulumi.set(self, "vpc_configuration", value)
+
+
+class CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgsDict(TypedDict):
+    manifest_code: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs:
+    def __init__(__self__, *,
+                 manifest_code: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "manifest_code", manifest_code)
+
+    @_builtins.property
+    @pulumi.getter(name="manifestCode")
+    def manifest_code(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "manifest_code")
+
+    @manifest_code.setter
+    def manifest_code(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "manifest_code", value)
+
 
 class CodeSecurityIntegrationUpdateDetailsArgsDict(TypedDict):
     github: NotRequired[pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgsDict']]]
     """
     Details specific to updating an integration with GitHub.
     """
+    github_enterprise_server: NotRequired[pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgsDict']]]
     gitlab_self_managed: NotRequired[pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgsDict']]]
     """
     Details specific to updating an integration with a self-managed GitLab instance.
@@ -378,6 +477,7 @@ class CodeSecurityIntegrationUpdateDetailsArgsDict(TypedDict):
 class CodeSecurityIntegrationUpdateDetailsArgs:
     def __init__(__self__, *,
                  github: pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs']] = None,
+                 github_enterprise_server: pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs']] = None,
                  gitlab_self_managed: pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs']] = None):
         """
         :param pulumi.Input['CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs'] github: Details specific to updating an integration with GitHub.
@@ -385,6 +485,8 @@ class CodeSecurityIntegrationUpdateDetailsArgs:
         """
         if github is not None:
             pulumi.set(__self__, "github", github)
+        if github_enterprise_server is not None:
+            pulumi.set(__self__, "github_enterprise_server", github_enterprise_server)
         if gitlab_self_managed is not None:
             pulumi.set(__self__, "gitlab_self_managed", gitlab_self_managed)
 
@@ -401,6 +503,15 @@ class CodeSecurityIntegrationUpdateDetailsArgs:
         pulumi.set(self, "github", value)
 
     @_builtins.property
+    @pulumi.getter(name="githubEnterpriseServer")
+    def github_enterprise_server(self) -> pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs']]:
+        return pulumi.get(self, "github_enterprise_server")
+
+    @github_enterprise_server.setter
+    def github_enterprise_server(self, value: pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs']]):
+        pulumi.set(self, "github_enterprise_server", value)
+
+    @_builtins.property
     @pulumi.getter(name="gitlabSelfManaged")
     def gitlab_self_managed(self) -> pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs']]:
         """
@@ -413,6 +524,83 @@ class CodeSecurityIntegrationUpdateDetailsArgs:
         pulumi.set(self, "gitlab_self_managed", value)
 
 
+class CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgsDict(TypedDict):
+    code: pulumi.Input[_builtins.str]
+    installation_id: pulumi.Input[_builtins.str]
+    state_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs:
+    def __init__(__self__, *,
+                 code: pulumi.Input[_builtins.str],
+                 installation_id: pulumi.Input[_builtins.str],
+                 state_token: pulumi.Input[Optional[_builtins.str]] = None):
+        pulumi.set(__self__, "code", code)
+        pulumi.set(__self__, "installation_id", installation_id)
+        if state_token is not None:
+            pulumi.set(__self__, "state_token", state_token)
+
+    @_builtins.property
+    @pulumi.getter
+    def code(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "code")
+
+    @code.setter
+    def code(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="installationId")
+    def installation_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "installation_id")
+
+    @installation_id.setter
+    def installation_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "installation_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="stateToken")
+    def state_token(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "state_token")
+
+    @state_token.setter
+    def state_token(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "state_token", value)
+
+
+class CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgsDict(TypedDict):
+    app_installation: NotRequired[pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgsDict']]]
+    app_registration: NotRequired[pulumi.Input[Optional['CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgsDict']]]
+
+@pulumi.input_type
+class CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs:
+    def __init__(__self__, *,
+                 app_installation: pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs']] = None,
+                 app_registration: pulumi.Input[Optional['CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs']] = None):
+        if app_installation is not None:
+            pulumi.set(__self__, "app_installation", app_installation)
+        if app_registration is not None:
+            pulumi.set(__self__, "app_registration", app_registration)
+
+    @_builtins.property
+    @pulumi.getter(name="appInstallation")
+    def app_installation(self) -> pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs']]:
+        return pulumi.get(self, "app_installation")
+
+    @app_installation.setter
+    def app_installation(self, value: pulumi.Input[Optional['CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs']]):
+        pulumi.set(self, "app_installation", value)
+
+    @_builtins.property
+    @pulumi.getter(name="appRegistration")
+    def app_registration(self) -> pulumi.Input[Optional['CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs']]:
+        return pulumi.get(self, "app_registration")
+
+    @app_registration.setter
+    def app_registration(self, value: pulumi.Input[Optional['CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs']]):
+        pulumi.set(self, "app_registration", value)
+
+
 class CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgsDict(TypedDict):
     code: pulumi.Input[_builtins.str]
     """
@@ -422,18 +610,22 @@ class CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgsDict(TypedDict):
     """
     The installation ID of the GitHub App associated with the integration.
     """
+    state_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs:
     def __init__(__self__, *,
                  code: pulumi.Input[_builtins.str],
-                 installation_id: pulumi.Input[_builtins.str]):
+                 installation_id: pulumi.Input[_builtins.str],
+                 state_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] code: The authorization code received from GitHub to update the integration.
         :param pulumi.Input[_builtins.str] installation_id: The installation ID of the GitHub App associated with the integration.
         """
         pulumi.set(__self__, "code", code)
         pulumi.set(__self__, "installation_id", installation_id)
+        if state_token is not None:
+            pulumi.set(__self__, "state_token", state_token)
 
     @_builtins.property
     @pulumi.getter
@@ -459,21 +651,34 @@ class CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs:
     def installation_id(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "installation_id", value)
 
+    @_builtins.property
+    @pulumi.getter(name="stateToken")
+    def state_token(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "state_token")
+
+    @state_token.setter
+    def state_token(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "state_token", value)
+
 
 class CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgsDict(TypedDict):
     auth_code: pulumi.Input[_builtins.str]
     """
     The authorization code received from the self-managed GitLab instance to update the integration.
     """
+    state_token: NotRequired[pulumi.Input[Optional[_builtins.str]]]
 
 @pulumi.input_type
 class CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs:
     def __init__(__self__, *,
-                 auth_code: pulumi.Input[_builtins.str]):
+                 auth_code: pulumi.Input[_builtins.str],
+                 state_token: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] auth_code: The authorization code received from the self-managed GitLab instance to update the integration.
         """
         pulumi.set(__self__, "auth_code", auth_code)
+        if state_token is not None:
+            pulumi.set(__self__, "state_token", state_token)
 
     @_builtins.property
     @pulumi.getter(name="authCode")
@@ -486,6 +691,98 @@ class CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs:
     @auth_code.setter
     def auth_code(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "auth_code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="stateToken")
+    def state_token(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "state_token")
+
+    @state_token.setter
+    def state_token(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "state_token", value)
+
+
+class CodeSecurityIntegrationVpcConfigurationArgsDict(TypedDict):
+    vpc_endpoint_id: pulumi.Input[_builtins.str]
+    vpc_id: pulumi.Input[_builtins.str]
+    code_connections_host_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    security_groups: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    subnet_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    tls_certificate: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class CodeSecurityIntegrationVpcConfigurationArgs:
+    def __init__(__self__, *,
+                 vpc_endpoint_id: pulumi.Input[_builtins.str],
+                 vpc_id: pulumi.Input[_builtins.str],
+                 code_connections_host_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 security_groups: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 subnet_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 tls_certificate: pulumi.Input[Optional[_builtins.str]] = None):
+        pulumi.set(__self__, "vpc_endpoint_id", vpc_endpoint_id)
+        pulumi.set(__self__, "vpc_id", vpc_id)
+        if code_connections_host_arn is not None:
+            pulumi.set(__self__, "code_connections_host_arn", code_connections_host_arn)
+        if security_groups is not None:
+            pulumi.set(__self__, "security_groups", security_groups)
+        if subnet_ids is not None:
+            pulumi.set(__self__, "subnet_ids", subnet_ids)
+        if tls_certificate is not None:
+            pulumi.set(__self__, "tls_certificate", tls_certificate)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcEndpointId")
+    def vpc_endpoint_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "vpc_endpoint_id")
+
+    @vpc_endpoint_id.setter
+    def vpc_endpoint_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "vpc_endpoint_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "vpc_id")
+
+    @vpc_id.setter
+    def vpc_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "vpc_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="codeConnectionsHostArn")
+    def code_connections_host_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "code_connections_host_arn")
+
+    @code_connections_host_arn.setter
+    def code_connections_host_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "code_connections_host_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroups")
+    def security_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "security_groups")
+
+    @security_groups.setter
+    def security_groups(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "security_groups", value)
+
+    @_builtins.property
+    @pulumi.getter(name="subnetIds")
+    def subnet_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        return pulumi.get(self, "subnet_ids")
+
+    @subnet_ids.setter
+    def subnet_ids(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "subnet_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="tlsCertificate")
+    def tls_certificate(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "tls_certificate")
+
+    @tls_certificate.setter
+    def tls_certificate(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "tls_certificate", value)
 
 
 class CodeSecurityScanConfigurationArgsDict(TypedDict):
@@ -799,33 +1096,184 @@ class ConnectorAzureScopeConfigurationMapArgs:
         pulumi.set(self, "vm_scanning", value)
 
 
+class ConnectorGcpProviderConfigurationArgsDict(TypedDict):
+    aws_config_connector_arn: pulumi.Input[_builtins.str]
+    """
+    The ARN of the AWS Config connector used for GCP resource discovery.
+    """
+    gcp_regions: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    List of GCP regions to scan (e.g. us-central1).
+    """
+    scope_configuration: pulumi.Input['ConnectorGcpScopeConfigurationMapArgsDict']
+    auto_install_vm_scanner: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether to automatically install the VM scanner. Defaults to true.
+    """
+
+@pulumi.input_type
+class ConnectorGcpProviderConfigurationArgs:
+    def __init__(__self__, *,
+                 aws_config_connector_arn: pulumi.Input[_builtins.str],
+                 gcp_regions: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 scope_configuration: pulumi.Input['ConnectorGcpScopeConfigurationMapArgs'],
+                 auto_install_vm_scanner: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] aws_config_connector_arn: The ARN of the AWS Config connector used for GCP resource discovery.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] gcp_regions: List of GCP regions to scan (e.g. us-central1).
+        :param pulumi.Input[_builtins.bool] auto_install_vm_scanner: Whether to automatically install the VM scanner. Defaults to true.
+        """
+        pulumi.set(__self__, "aws_config_connector_arn", aws_config_connector_arn)
+        pulumi.set(__self__, "gcp_regions", gcp_regions)
+        pulumi.set(__self__, "scope_configuration", scope_configuration)
+        if auto_install_vm_scanner is not None:
+            pulumi.set(__self__, "auto_install_vm_scanner", auto_install_vm_scanner)
+
+    @_builtins.property
+    @pulumi.getter(name="awsConfigConnectorArn")
+    def aws_config_connector_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The ARN of the AWS Config connector used for GCP resource discovery.
+        """
+        return pulumi.get(self, "aws_config_connector_arn")
+
+    @aws_config_connector_arn.setter
+    def aws_config_connector_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "aws_config_connector_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="gcpRegions")
+    def gcp_regions(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        List of GCP regions to scan (e.g. us-central1).
+        """
+        return pulumi.get(self, "gcp_regions")
+
+    @gcp_regions.setter
+    def gcp_regions(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "gcp_regions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="scopeConfiguration")
+    def scope_configuration(self) -> pulumi.Input['ConnectorGcpScopeConfigurationMapArgs']:
+        return pulumi.get(self, "scope_configuration")
+
+    @scope_configuration.setter
+    def scope_configuration(self, value: pulumi.Input['ConnectorGcpScopeConfigurationMapArgs']):
+        pulumi.set(self, "scope_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="autoInstallVmScanner")
+    def auto_install_vm_scanner(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to automatically install the VM scanner. Defaults to true.
+        """
+        return pulumi.get(self, "auto_install_vm_scanner")
+
+    @auto_install_vm_scanner.setter
+    def auto_install_vm_scanner(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "auto_install_vm_scanner", value)
+
+
+class ConnectorGcpScopeConfigurationMapArgsDict(TypedDict):
+    """
+    Defines which GCP resource types to scan and at what scope level. GCP supports multiple capabilities per connector.
+    """
+    container_image_scanning: NotRequired[pulumi.Input[Optional['ConnectorScopeConfigurationArgsDict']]]
+    serverless_scanning: NotRequired[pulumi.Input[Optional['ConnectorScopeConfigurationArgsDict']]]
+    vm_scanning: NotRequired[pulumi.Input[Optional['ConnectorScopeConfigurationArgsDict']]]
+
+@pulumi.input_type
+class ConnectorGcpScopeConfigurationMapArgs:
+    def __init__(__self__, *,
+                 container_image_scanning: pulumi.Input[Optional['ConnectorScopeConfigurationArgs']] = None,
+                 serverless_scanning: pulumi.Input[Optional['ConnectorScopeConfigurationArgs']] = None,
+                 vm_scanning: pulumi.Input[Optional['ConnectorScopeConfigurationArgs']] = None):
+        """
+        Defines which GCP resource types to scan and at what scope level. GCP supports multiple capabilities per connector.
+        """
+        if container_image_scanning is not None:
+            pulumi.set(__self__, "container_image_scanning", container_image_scanning)
+        if serverless_scanning is not None:
+            pulumi.set(__self__, "serverless_scanning", serverless_scanning)
+        if vm_scanning is not None:
+            pulumi.set(__self__, "vm_scanning", vm_scanning)
+
+    @_builtins.property
+    @pulumi.getter(name="containerImageScanning")
+    def container_image_scanning(self) -> pulumi.Input[Optional['ConnectorScopeConfigurationArgs']]:
+        return pulumi.get(self, "container_image_scanning")
+
+    @container_image_scanning.setter
+    def container_image_scanning(self, value: pulumi.Input[Optional['ConnectorScopeConfigurationArgs']]):
+        pulumi.set(self, "container_image_scanning", value)
+
+    @_builtins.property
+    @pulumi.getter(name="serverlessScanning")
+    def serverless_scanning(self) -> pulumi.Input[Optional['ConnectorScopeConfigurationArgs']]:
+        return pulumi.get(self, "serverless_scanning")
+
+    @serverless_scanning.setter
+    def serverless_scanning(self, value: pulumi.Input[Optional['ConnectorScopeConfigurationArgs']]):
+        pulumi.set(self, "serverless_scanning", value)
+
+    @_builtins.property
+    @pulumi.getter(name="vmScanning")
+    def vm_scanning(self) -> pulumi.Input[Optional['ConnectorScopeConfigurationArgs']]:
+        return pulumi.get(self, "vm_scanning")
+
+    @vm_scanning.setter
+    def vm_scanning(self, value: pulumi.Input[Optional['ConnectorScopeConfigurationArgs']]):
+        pulumi.set(self, "vm_scanning", value)
+
+
 class ConnectorProviderConfigurationArgsDict(TypedDict):
-    azure: pulumi.Input['ConnectorAzureProviderConfigurationArgsDict']
+    """
+    Provider-specific configuration. Exactly one of Azure or Gcp must be set, matching the top-level Provider field.
+    """
+    azure: NotRequired[pulumi.Input[Optional['ConnectorAzureProviderConfigurationArgsDict']]]
+    gcp: NotRequired[pulumi.Input[Optional['ConnectorGcpProviderConfigurationArgsDict']]]
 
 @pulumi.input_type
 class ConnectorProviderConfigurationArgs:
     def __init__(__self__, *,
-                 azure: pulumi.Input['ConnectorAzureProviderConfigurationArgs']):
-        pulumi.set(__self__, "azure", azure)
+                 azure: pulumi.Input[Optional['ConnectorAzureProviderConfigurationArgs']] = None,
+                 gcp: pulumi.Input[Optional['ConnectorGcpProviderConfigurationArgs']] = None):
+        """
+        Provider-specific configuration. Exactly one of Azure or Gcp must be set, matching the top-level Provider field.
+        """
+        if azure is not None:
+            pulumi.set(__self__, "azure", azure)
+        if gcp is not None:
+            pulumi.set(__self__, "gcp", gcp)
 
     @_builtins.property
     @pulumi.getter
-    def azure(self) -> pulumi.Input['ConnectorAzureProviderConfigurationArgs']:
+    def azure(self) -> pulumi.Input[Optional['ConnectorAzureProviderConfigurationArgs']]:
         return pulumi.get(self, "azure")
 
     @azure.setter
-    def azure(self, value: pulumi.Input['ConnectorAzureProviderConfigurationArgs']):
+    def azure(self, value: pulumi.Input[Optional['ConnectorAzureProviderConfigurationArgs']]):
         pulumi.set(self, "azure", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def gcp(self) -> pulumi.Input[Optional['ConnectorGcpProviderConfigurationArgs']]:
+        return pulumi.get(self, "gcp")
+
+    @gcp.setter
+    def gcp(self, value: pulumi.Input[Optional['ConnectorGcpProviderConfigurationArgs']]):
+        pulumi.set(self, "gcp", value)
 
 
 class ConnectorScopeConfigurationArgsDict(TypedDict):
     """
-    Defines the scope of Azure resources to monitor for a specific resource type.
+    Defines the scope of cloud resources to monitor for a specific resource type.
     """
     scope_type: pulumi.Input['ConnectorScopeType']
     scope_values: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    List of subscription IDs. Empty for TENANT scope.
+    List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
     """
     state: NotRequired[pulumi.Input[Optional['ConnectorScopeState']]]
     state_reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -841,9 +1289,9 @@ class ConnectorScopeConfigurationArgs:
                  state: pulumi.Input[Optional['ConnectorScopeState']] = None,
                  state_reason: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        Defines the scope of Azure resources to monitor for a specific resource type.
+        Defines the scope of cloud resources to monitor for a specific resource type.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_values: List of subscription IDs. Empty for TENANT scope.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] scope_values: List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
         :param pulumi.Input[_builtins.str] state_reason: Reason for the current scope state.
         """
         pulumi.set(__self__, "scope_type", scope_type)
@@ -867,7 +1315,7 @@ class ConnectorScopeConfigurationArgs:
     @pulumi.getter(name="scopeValues")
     def scope_values(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        List of subscription IDs. Empty for TENANT scope.
+        List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
         """
         return pulumi.get(self, "scope_values")
 
@@ -1798,7 +2246,10 @@ class FilterPackageFilterArgsDict(TypedDict):
     epoch: NotRequired[pulumi.Input[Optional['FilterNumberFilterArgsDict']]]
     file_path: NotRequired[pulumi.Input[Optional['FilterStringFilterArgsDict']]]
     name: NotRequired[pulumi.Input[Optional['FilterStringFilterArgsDict']]]
+    purl_qualifier: NotRequired[pulumi.Input[Optional['FilterPurlQualifierFilterArgsDict']]]
     release: NotRequired[pulumi.Input[Optional['FilterStringFilterArgsDict']]]
+    runtime_reachability: NotRequired[pulumi.Input[Optional['FilterRuntimeReachabilityFilterArgsDict']]]
+    runtime_reachability_reason: NotRequired[pulumi.Input[Optional['FilterRuntimeReachabilityReasonFilterArgsDict']]]
     source_lambda_layer_arn: NotRequired[pulumi.Input[Optional['FilterStringFilterArgsDict']]]
     source_layer_hash: NotRequired[pulumi.Input[Optional['FilterStringFilterArgsDict']]]
     version: NotRequired[pulumi.Input[Optional['FilterStringFilterArgsDict']]]
@@ -1810,7 +2261,10 @@ class FilterPackageFilterArgs:
                  epoch: pulumi.Input[Optional['FilterNumberFilterArgs']] = None,
                  file_path: pulumi.Input[Optional['FilterStringFilterArgs']] = None,
                  name: pulumi.Input[Optional['FilterStringFilterArgs']] = None,
+                 purl_qualifier: pulumi.Input[Optional['FilterPurlQualifierFilterArgs']] = None,
                  release: pulumi.Input[Optional['FilterStringFilterArgs']] = None,
+                 runtime_reachability: pulumi.Input[Optional['FilterRuntimeReachabilityFilterArgs']] = None,
+                 runtime_reachability_reason: pulumi.Input[Optional['FilterRuntimeReachabilityReasonFilterArgs']] = None,
                  source_lambda_layer_arn: pulumi.Input[Optional['FilterStringFilterArgs']] = None,
                  source_layer_hash: pulumi.Input[Optional['FilterStringFilterArgs']] = None,
                  version: pulumi.Input[Optional['FilterStringFilterArgs']] = None):
@@ -1822,8 +2276,14 @@ class FilterPackageFilterArgs:
             pulumi.set(__self__, "file_path", file_path)
         if name is not None:
             pulumi.set(__self__, "name", name)
+        if purl_qualifier is not None:
+            pulumi.set(__self__, "purl_qualifier", purl_qualifier)
         if release is not None:
             pulumi.set(__self__, "release", release)
+        if runtime_reachability is not None:
+            pulumi.set(__self__, "runtime_reachability", runtime_reachability)
+        if runtime_reachability_reason is not None:
+            pulumi.set(__self__, "runtime_reachability_reason", runtime_reachability_reason)
         if source_lambda_layer_arn is not None:
             pulumi.set(__self__, "source_lambda_layer_arn", source_lambda_layer_arn)
         if source_layer_hash is not None:
@@ -1868,6 +2328,15 @@ class FilterPackageFilterArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
+    @pulumi.getter(name="purlQualifier")
+    def purl_qualifier(self) -> pulumi.Input[Optional['FilterPurlQualifierFilterArgs']]:
+        return pulumi.get(self, "purl_qualifier")
+
+    @purl_qualifier.setter
+    def purl_qualifier(self, value: pulumi.Input[Optional['FilterPurlQualifierFilterArgs']]):
+        pulumi.set(self, "purl_qualifier", value)
+
+    @_builtins.property
     @pulumi.getter
     def release(self) -> pulumi.Input[Optional['FilterStringFilterArgs']]:
         return pulumi.get(self, "release")
@@ -1875,6 +2344,24 @@ class FilterPackageFilterArgs:
     @release.setter
     def release(self, value: pulumi.Input[Optional['FilterStringFilterArgs']]):
         pulumi.set(self, "release", value)
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeReachability")
+    def runtime_reachability(self) -> pulumi.Input[Optional['FilterRuntimeReachabilityFilterArgs']]:
+        return pulumi.get(self, "runtime_reachability")
+
+    @runtime_reachability.setter
+    def runtime_reachability(self, value: pulumi.Input[Optional['FilterRuntimeReachabilityFilterArgs']]):
+        pulumi.set(self, "runtime_reachability", value)
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeReachabilityReason")
+    def runtime_reachability_reason(self) -> pulumi.Input[Optional['FilterRuntimeReachabilityReasonFilterArgs']]:
+        return pulumi.get(self, "runtime_reachability_reason")
+
+    @runtime_reachability_reason.setter
+    def runtime_reachability_reason(self, value: pulumi.Input[Optional['FilterRuntimeReachabilityReasonFilterArgs']]):
+        pulumi.set(self, "runtime_reachability_reason", value)
 
     @_builtins.property
     @pulumi.getter(name="sourceLambdaLayerArn")
@@ -1935,6 +2422,112 @@ class FilterPortRangeFilterArgs:
     @end_inclusive.setter
     def end_inclusive(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "end_inclusive", value)
+
+
+class FilterPurlQualifierFilterArgsDict(TypedDict):
+    comparison: pulumi.Input['FilterMapComparison']
+    key: pulumi.Input['FilterPurlQualifierKey']
+    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class FilterPurlQualifierFilterArgs:
+    def __init__(__self__, *,
+                 comparison: pulumi.Input['FilterMapComparison'],
+                 key: pulumi.Input['FilterPurlQualifierKey'],
+                 value: pulumi.Input[Optional[_builtins.str]] = None):
+        pulumi.set(__self__, "comparison", comparison)
+        pulumi.set(__self__, "key", key)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comparison(self) -> pulumi.Input['FilterMapComparison']:
+        return pulumi.get(self, "comparison")
+
+    @comparison.setter
+    def comparison(self, value: pulumi.Input['FilterMapComparison']):
+        pulumi.set(self, "comparison", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input['FilterPurlQualifierKey']:
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input['FilterPurlQualifierKey']):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "value", value)
+
+
+class FilterRuntimeReachabilityFilterArgsDict(TypedDict):
+    comparison: pulumi.Input['FilterRuntimeReachabilityComparison']
+    value: pulumi.Input['FilterRuntimeReachability']
+
+@pulumi.input_type
+class FilterRuntimeReachabilityFilterArgs:
+    def __init__(__self__, *,
+                 comparison: pulumi.Input['FilterRuntimeReachabilityComparison'],
+                 value: pulumi.Input['FilterRuntimeReachability']):
+        pulumi.set(__self__, "comparison", comparison)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comparison(self) -> pulumi.Input['FilterRuntimeReachabilityComparison']:
+        return pulumi.get(self, "comparison")
+
+    @comparison.setter
+    def comparison(self, value: pulumi.Input['FilterRuntimeReachabilityComparison']):
+        pulumi.set(self, "comparison", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input['FilterRuntimeReachability']:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input['FilterRuntimeReachability']):
+        pulumi.set(self, "value", value)
+
+
+class FilterRuntimeReachabilityReasonFilterArgsDict(TypedDict):
+    comparison: pulumi.Input['FilterRuntimeReachabilityComparison']
+    value: pulumi.Input['FilterRuntimeReachabilityReason']
+
+@pulumi.input_type
+class FilterRuntimeReachabilityReasonFilterArgs:
+    def __init__(__self__, *,
+                 comparison: pulumi.Input['FilterRuntimeReachabilityComparison'],
+                 value: pulumi.Input['FilterRuntimeReachabilityReason']):
+        pulumi.set(__self__, "comparison", comparison)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comparison(self) -> pulumi.Input['FilterRuntimeReachabilityComparison']:
+        return pulumi.get(self, "comparison")
+
+    @comparison.setter
+    def comparison(self, value: pulumi.Input['FilterRuntimeReachabilityComparison']):
+        pulumi.set(self, "comparison", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input['FilterRuntimeReachabilityReason']:
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input['FilterRuntimeReachabilityReason']):
+        pulumi.set(self, "value", value)
 
 
 class FilterStringFilterArgsDict(TypedDict):

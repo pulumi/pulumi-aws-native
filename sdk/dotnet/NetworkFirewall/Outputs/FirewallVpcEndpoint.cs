@@ -11,7 +11,7 @@ namespace Pulumi.AwsNative.NetworkFirewall.Outputs
 {
 
     /// <summary>
-    /// The VPC and subnets for a proxy-mode firewall's endpoint. Provide this instead of the top-level VpcId and SubnetMappings when NoSourcePreservation is true.
+    /// The VPC and endpoint subnets for a proxy-mode firewall. To create a proxy-mode firewall, provide this and NatGatewayCreateMappings instead of the top-level VpcId and SubnetMappings. VpcId can't be changed after creation. To add an Availability Zone, add an endpoint subnet in that zone here together with a matching NatGatewayCreateMappings entry; to remove an Availability Zone, remove its endpoint subnet.
     /// </summary>
     [OutputType]
     public sealed class FirewallVpcEndpoint

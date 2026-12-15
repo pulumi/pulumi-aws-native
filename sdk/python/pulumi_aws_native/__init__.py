@@ -37,12 +37,16 @@ if typing.TYPE_CHECKING:
     amazonmq = __amazonmq
     import pulumi_aws_native.amplify as __amplify
     amplify = __amplify
+    import pulumi_aws_native.amplifygen3 as __amplifygen3
+    amplifygen3 = __amplifygen3
     import pulumi_aws_native.amplifyuibuilder as __amplifyuibuilder
     amplifyuibuilder = __amplifyuibuilder
     import pulumi_aws_native.apigateway as __apigateway
     apigateway = __apigateway
     import pulumi_aws_native.apigatewayv2 as __apigatewayv2
     apigatewayv2 = __apigatewayv2
+    import pulumi_aws_native.apiportal as __apiportal
+    apiportal = __apiportal
     import pulumi_aws_native.appconfig as __appconfig
     appconfig = __appconfig
     import pulumi_aws_native.appflow as __appflow
@@ -67,6 +71,8 @@ if typing.TYPE_CHECKING:
     arcregionswitch = __arcregionswitch
     import pulumi_aws_native.arczonalshift as __arczonalshift
     arczonalshift = __arczonalshift
+    import pulumi_aws_native.assurance as __assurance
+    assurance = __assurance
     import pulumi_aws_native.athena as __athena
     athena = __athena
     import pulumi_aws_native.auditmanager as __auditmanager
@@ -81,6 +87,8 @@ if typing.TYPE_CHECKING:
     b2bi = __b2bi
     import pulumi_aws_native.backup as __backup
     backup = __backup
+    import pulumi_aws_native.backupexternal as __backupexternal
+    backupexternal = __backupexternal
     import pulumi_aws_native.backupgateway as __backupgateway
     backupgateway = __backupgateway
     import pulumi_aws_native.batch as __batch
@@ -121,6 +129,8 @@ if typing.TYPE_CHECKING:
     cleanroomsml = __cleanroomsml
     import pulumi_aws_native.cloud9 as __cloud9
     cloud9 = __cloud9
+    import pulumi_aws_native.cloudextensions as __cloudextensions
+    cloudextensions = __cloudextensions
     import pulumi_aws_native.cloudformation as __cloudformation
     cloudformation = __cloudformation
     import pulumi_aws_native.cloudfront as __cloudfront
@@ -169,6 +179,8 @@ if typing.TYPE_CHECKING:
     connectcampaignsv2 = __connectcampaignsv2
     import pulumi_aws_native.controltower as __controltower
     controltower = __controltower
+    import pulumi_aws_native.credentialbroker as __credentialbroker
+    credentialbroker = __credentialbroker
     import pulumi_aws_native.customerprofiles as __customerprofiles
     customerprofiles = __customerprofiles
     import pulumi_aws_native.databrew as __databrew
@@ -227,8 +239,12 @@ if typing.TYPE_CHECKING:
     elasticbeanstalk = __elasticbeanstalk
     import pulumi_aws_native.elasticloadbalancing as __elasticloadbalancing
     elasticloadbalancing = __elasticloadbalancing
+    import pulumi_aws_native.elasticloadbalancingproxy as __elasticloadbalancingproxy
+    elasticloadbalancingproxy = __elasticloadbalancingproxy
     import pulumi_aws_native.elasticloadbalancingv2 as __elasticloadbalancingv2
     elasticloadbalancingv2 = __elasticloadbalancingv2
+    import pulumi_aws_native.elasticsearch as __elasticsearch
+    elasticsearch = __elasticsearch
     import pulumi_aws_native.elementalinference as __elementalinference
     elementalinference = __elementalinference
     import pulumi_aws_native.emr as __emr
@@ -411,6 +427,8 @@ if typing.TYPE_CHECKING:
     omics = __omics
     import pulumi_aws_native.opensearch as __opensearch
     opensearch = __opensearch
+    import pulumi_aws_native.opensearchmemory as __opensearchmemory
+    opensearchmemory = __opensearchmemory
     import pulumi_aws_native.opensearchserverless as __opensearchserverless
     opensearchserverless = __opensearchserverless
     import pulumi_aws_native.opensearchservice as __opensearchservice
@@ -611,9 +629,11 @@ else:
     aiops = _utilities.lazy_import('pulumi_aws_native.aiops')
     amazonmq = _utilities.lazy_import('pulumi_aws_native.amazonmq')
     amplify = _utilities.lazy_import('pulumi_aws_native.amplify')
+    amplifygen3 = _utilities.lazy_import('pulumi_aws_native.amplifygen3')
     amplifyuibuilder = _utilities.lazy_import('pulumi_aws_native.amplifyuibuilder')
     apigateway = _utilities.lazy_import('pulumi_aws_native.apigateway')
     apigatewayv2 = _utilities.lazy_import('pulumi_aws_native.apigatewayv2')
+    apiportal = _utilities.lazy_import('pulumi_aws_native.apiportal')
     appconfig = _utilities.lazy_import('pulumi_aws_native.appconfig')
     appflow = _utilities.lazy_import('pulumi_aws_native.appflow')
     appintegrations = _utilities.lazy_import('pulumi_aws_native.appintegrations')
@@ -626,6 +646,7 @@ else:
     aps = _utilities.lazy_import('pulumi_aws_native.aps')
     arcregionswitch = _utilities.lazy_import('pulumi_aws_native.arcregionswitch')
     arczonalshift = _utilities.lazy_import('pulumi_aws_native.arczonalshift')
+    assurance = _utilities.lazy_import('pulumi_aws_native.assurance')
     athena = _utilities.lazy_import('pulumi_aws_native.athena')
     auditmanager = _utilities.lazy_import('pulumi_aws_native.auditmanager')
     autoscaling = _utilities.lazy_import('pulumi_aws_native.autoscaling')
@@ -633,6 +654,7 @@ else:
     awsexternalanthropic = _utilities.lazy_import('pulumi_aws_native.awsexternalanthropic')
     b2bi = _utilities.lazy_import('pulumi_aws_native.b2bi')
     backup = _utilities.lazy_import('pulumi_aws_native.backup')
+    backupexternal = _utilities.lazy_import('pulumi_aws_native.backupexternal')
     backupgateway = _utilities.lazy_import('pulumi_aws_native.backupgateway')
     batch = _utilities.lazy_import('pulumi_aws_native.batch')
     bcm = _utilities.lazy_import('pulumi_aws_native.bcm')
@@ -653,6 +675,7 @@ else:
     cleanrooms = _utilities.lazy_import('pulumi_aws_native.cleanrooms')
     cleanroomsml = _utilities.lazy_import('pulumi_aws_native.cleanroomsml')
     cloud9 = _utilities.lazy_import('pulumi_aws_native.cloud9')
+    cloudextensions = _utilities.lazy_import('pulumi_aws_native.cloudextensions')
     cloudformation = _utilities.lazy_import('pulumi_aws_native.cloudformation')
     cloudfront = _utilities.lazy_import('pulumi_aws_native.cloudfront')
     cloudhsm = _utilities.lazy_import('pulumi_aws_native.cloudhsm')
@@ -677,6 +700,7 @@ else:
     connectcampaigns = _utilities.lazy_import('pulumi_aws_native.connectcampaigns')
     connectcampaignsv2 = _utilities.lazy_import('pulumi_aws_native.connectcampaignsv2')
     controltower = _utilities.lazy_import('pulumi_aws_native.controltower')
+    credentialbroker = _utilities.lazy_import('pulumi_aws_native.credentialbroker')
     customerprofiles = _utilities.lazy_import('pulumi_aws_native.customerprofiles')
     databrew = _utilities.lazy_import('pulumi_aws_native.databrew')
     dataexchange = _utilities.lazy_import('pulumi_aws_native.dataexchange')
@@ -706,7 +730,9 @@ else:
     elasticache = _utilities.lazy_import('pulumi_aws_native.elasticache')
     elasticbeanstalk = _utilities.lazy_import('pulumi_aws_native.elasticbeanstalk')
     elasticloadbalancing = _utilities.lazy_import('pulumi_aws_native.elasticloadbalancing')
+    elasticloadbalancingproxy = _utilities.lazy_import('pulumi_aws_native.elasticloadbalancingproxy')
     elasticloadbalancingv2 = _utilities.lazy_import('pulumi_aws_native.elasticloadbalancingv2')
+    elasticsearch = _utilities.lazy_import('pulumi_aws_native.elasticsearch')
     elementalinference = _utilities.lazy_import('pulumi_aws_native.elementalinference')
     emr = _utilities.lazy_import('pulumi_aws_native.emr')
     emrcontainers = _utilities.lazy_import('pulumi_aws_native.emrcontainers')
@@ -798,6 +824,7 @@ else:
     odb = _utilities.lazy_import('pulumi_aws_native.odb')
     omics = _utilities.lazy_import('pulumi_aws_native.omics')
     opensearch = _utilities.lazy_import('pulumi_aws_native.opensearch')
+    opensearchmemory = _utilities.lazy_import('pulumi_aws_native.opensearchmemory')
     opensearchserverless = _utilities.lazy_import('pulumi_aws_native.opensearchserverless')
     opensearchservice = _utilities.lazy_import('pulumi_aws_native.opensearchservice')
     opsworkscm = _utilities.lazy_import('pulumi_aws_native.opsworkscm')
@@ -932,6 +959,7 @@ _utilities.register(
   "mod": "agentregistry",
   "fqn": "pulumi_aws_native.agentregistry",
   "classes": {
+   "aws-native:agentregistry:Publisher": "Publisher",
    "aws-native:agentregistry:Registry": "Registry",
    "aws-native:agentregistry:RegistryRecord": "RegistryRecord"
   }
@@ -962,6 +990,19 @@ _utilities.register(
    "aws-native:amplify:Branch": "Branch",
    "aws-native:amplify:Domain": "Domain",
    "aws-native:amplify:Webhook": "Webhook"
+  }
+ },
+ {
+  "pkg": "aws-native",
+  "mod": "amplifygen3",
+  "fqn": "pulumi_aws_native.amplifygen3",
+  "classes": {
+   "aws-native:amplifygen3:App": "App",
+   "aws-native:amplifygen3:DomainAssociation": "DomainAssociation",
+   "aws-native:amplifygen3:Environment": "Environment",
+   "aws-native:amplifygen3:IntegrationConfiguration": "IntegrationConfiguration",
+   "aws-native:amplifygen3:IntegrationConnection": "IntegrationConnection",
+   "aws-native:amplifygen3:NetworkConnector": "NetworkConnector"
   }
  },
  {
@@ -1023,6 +1064,25 @@ _utilities.register(
    "aws-native:apigatewayv2:RoutingRule": "RoutingRule",
    "aws-native:apigatewayv2:Stage": "Stage",
    "aws-native:apigatewayv2:VpcLink": "VpcLink"
+  }
+ },
+ {
+  "pkg": "aws-native",
+  "mod": "apiportal",
+  "fqn": "pulumi_aws_native.apiportal",
+  "classes": {
+   "aws-native:apiportal:DiscoveryConfiguration": "DiscoveryConfiguration",
+   "aws-native:apiportal:DiscoveryEnablement": "DiscoveryEnablement",
+   "aws-native:apiportal:ManagedApi": "ManagedApi",
+   "aws-native:apiportal:OrganizationDiscoveryConfiguration": "OrganizationDiscoveryConfiguration",
+   "aws-native:apiportal:Portal": "Portal",
+   "aws-native:apiportal:PortalPublication": "PortalPublication",
+   "aws-native:apiportal:Product": "Product",
+   "aws-native:apiportal:ProductApiPage": "ProductApiPage",
+   "aws-native:apiportal:ProductDisplayOrder": "ProductDisplayOrder",
+   "aws-native:apiportal:ProductManagedApiAssociation": "ProductManagedApiAssociation",
+   "aws-native:apiportal:ProductPage": "ProductPage",
+   "aws-native:apiportal:ProductSharingPolicy": "ProductSharingPolicy"
   }
  },
  {
@@ -1172,6 +1232,14 @@ _utilities.register(
  },
  {
   "pkg": "aws-native",
+  "mod": "assurance",
+  "fqn": "pulumi_aws_native.assurance",
+  "classes": {
+   "aws-native:assurance:Environment": "Environment"
+  }
+ },
+ {
+  "pkg": "aws-native",
   "mod": "athena",
   "fqn": "pulumi_aws_native.athena",
   "classes": {
@@ -1179,6 +1247,7 @@ _utilities.register(
    "aws-native:athena:DataCatalog": "DataCatalog",
    "aws-native:athena:NamedQuery": "NamedQuery",
    "aws-native:athena:PreparedStatement": "PreparedStatement",
+   "aws-native:athena:SystemTables": "SystemTables",
    "aws-native:athena:WorkGroup": "WorkGroup"
   }
  },
@@ -1250,6 +1319,17 @@ _utilities.register(
  },
  {
   "pkg": "aws-native",
+  "mod": "backupexternal",
+  "fqn": "pulumi_aws_native.backupexternal",
+  "classes": {
+   "aws-native:backupexternal:Appliance": "Appliance",
+   "aws-native:backupexternal:ApplianceNode": "ApplianceNode",
+   "aws-native:backupexternal:ResourceProvider": "ResourceProvider",
+   "aws-native:backupexternal:ResourceTarget": "ResourceTarget"
+  }
+ },
+ {
+  "pkg": "aws-native",
   "mod": "backupgateway",
   "fqn": "pulumi_aws_native.backupgateway",
   "classes": {
@@ -1292,7 +1372,9 @@ _utilities.register(
   "mod": "bcmpricingcalculator",
   "fqn": "pulumi_aws_native.bcmpricingcalculator",
   "classes": {
-   "aws-native:bcmpricingcalculator:BillScenario": "BillScenario"
+   "aws-native:bcmpricingcalculator:BillEstimate": "BillEstimate",
+   "aws-native:bcmpricingcalculator:BillScenario": "BillScenario",
+   "aws-native:bcmpricingcalculator:WorkloadEstimate": "WorkloadEstimate"
   }
  },
  {
@@ -1454,7 +1536,8 @@ _utilities.register(
   "fqn": "pulumi_aws_native.chime",
   "classes": {
    "aws-native:chime:MediaInsightsPipelineConfiguration": "MediaInsightsPipelineConfiguration",
-   "aws-native:chime:MediaPipelineKinesisVideoStreamPool": "MediaPipelineKinesisVideoStreamPool"
+   "aws-native:chime:MediaPipelineKinesisVideoStreamPool": "MediaPipelineKinesisVideoStreamPool",
+   "aws-native:chime:SipMediaApplication": "SipMediaApplication"
   }
  },
  {
@@ -1493,6 +1576,15 @@ _utilities.register(
  },
  {
   "pkg": "aws-native",
+  "mod": "cloudextensions",
+  "fqn": "pulumi_aws_native.cloudextensions",
+  "classes": {
+   "aws-native:cloudextensions:Profile": "Profile",
+   "aws-native:cloudextensions:ProfileEntry": "ProfileEntry"
+  }
+ },
+ {
+  "pkg": "aws-native",
   "mod": "cloudformation",
   "fqn": "pulumi_aws_native.cloudformation",
   "classes": {
@@ -1512,7 +1604,8 @@ _utilities.register(
    "aws-native:cloudformation:ResourceVersion": "ResourceVersion",
    "aws-native:cloudformation:Stack": "Stack",
    "aws-native:cloudformation:StackSet": "StackSet",
-   "aws-native:cloudformation:TypeActivation": "TypeActivation"
+   "aws-native:cloudformation:TypeActivation": "TypeActivation",
+   "aws-native:cloudformation:TypePolicy": "TypePolicy"
   }
  },
  {
@@ -1527,6 +1620,8 @@ _utilities.register(
    "aws-native:cloudfront:ContinuousDeploymentPolicy": "ContinuousDeploymentPolicy",
    "aws-native:cloudfront:Distribution": "Distribution",
    "aws-native:cloudfront:DistributionTenant": "DistributionTenant",
+   "aws-native:cloudfront:FieldLevelEncryptionConfig": "FieldLevelEncryptionConfig",
+   "aws-native:cloudfront:FieldLevelEncryptionProfile": "FieldLevelEncryptionProfile",
    "aws-native:cloudfront:Function": "Function",
    "aws-native:cloudfront:KeyGroup": "KeyGroup",
    "aws-native:cloudfront:KeyValueStore": "KeyValueStore",
@@ -1569,14 +1664,17 @@ _utilities.register(
    "aws-native:cloudwatch:AccessProfile": "AccessProfile",
    "aws-native:cloudwatch:Alarm": "Alarm",
    "aws-native:cloudwatch:AlarmMuteRule": "AlarmMuteRule",
+   "aws-native:cloudwatch:Alert": "Alert",
    "aws-native:cloudwatch:CompositeAlarm": "CompositeAlarm",
    "aws-native:cloudwatch:Dashboard": "Dashboard",
    "aws-native:cloudwatch:Domain": "Domain",
    "aws-native:cloudwatch:DomainAccessGrantForOrganization": "DomainAccessGrantForOrganization",
    "aws-native:cloudwatch:DomainForOrganization": "DomainForOrganization",
+   "aws-native:cloudwatch:Experiment": "Experiment",
    "aws-native:cloudwatch:InsightRule": "InsightRule",
    "aws-native:cloudwatch:Integration": "Integration",
    "aws-native:cloudwatch:LogAlarm": "LogAlarm",
+   "aws-native:cloudwatch:MetricDataQueryDefinition": "MetricDataQueryDefinition",
    "aws-native:cloudwatch:MetricStream": "MetricStream",
    "aws-native:cloudwatch:OTelEnrichment": "OTelEnrichment",
    "aws-native:cloudwatch:OmniDashboard": "OmniDashboard",
@@ -1682,6 +1780,7 @@ _utilities.register(
   "mod": "cognito",
   "fqn": "pulumi_aws_native.cognito",
   "classes": {
+   "aws-native:cognito:CimdPolicy": "CimdPolicy",
    "aws-native:cognito:IdentityPool": "IdentityPool",
    "aws-native:cognito:IdentityPoolPrincipalTag": "IdentityPoolPrincipalTag",
    "aws-native:cognito:IdentityPoolRoleAttachment": "IdentityPoolRoleAttachment",
@@ -1690,6 +1789,7 @@ _utilities.register(
    "aws-native:cognito:Terms": "Terms",
    "aws-native:cognito:UserPool": "UserPool",
    "aws-native:cognito:UserPoolClient": "UserPoolClient",
+   "aws-native:cognito:UserPoolClientSessionConfigurationAttachment": "UserPoolClientSessionConfigurationAttachment",
    "aws-native:cognito:UserPoolDomain": "UserPoolDomain",
    "aws-native:cognito:UserPoolGroup": "UserPoolGroup",
    "aws-native:cognito:UserPoolIdentityProvider": "UserPoolIdentityProvider",
@@ -1697,6 +1797,7 @@ _utilities.register(
    "aws-native:cognito:UserPoolReplica": "UserPoolReplica",
    "aws-native:cognito:UserPoolResourceServer": "UserPoolResourceServer",
    "aws-native:cognito:UserPoolRiskConfigurationAttachment": "UserPoolRiskConfigurationAttachment",
+   "aws-native:cognito:UserPoolSessionConfigurationAttachment": "UserPoolSessionConfigurationAttachment",
    "aws-native:cognito:UserPoolUiCustomizationAttachment": "UserPoolUiCustomizationAttachment",
    "aws-native:cognito:UserPoolUser": "UserPoolUser",
    "aws-native:cognito:UserPoolUserToGroupAttachment": "UserPoolUserToGroupAttachment"
@@ -1799,7 +1900,9 @@ _utilities.register(
   "mod": "connectcampaignsv2",
   "fqn": "pulumi_aws_native.connectcampaignsv2",
   "classes": {
-   "aws-native:connectcampaignsv2:Campaign": "Campaign"
+   "aws-native:connectcampaignsv2:Campaign": "Campaign",
+   "aws-native:connectcampaignsv2:InstanceIntegration": "InstanceIntegration",
+   "aws-native:connectcampaignsv2:InstanceOnboarding": "InstanceOnboarding"
   }
  },
  {
@@ -1810,6 +1913,15 @@ _utilities.register(
    "aws-native:controltower:EnabledBaseline": "EnabledBaseline",
    "aws-native:controltower:EnabledControl": "EnabledControl",
    "aws-native:controltower:LandingZone": "LandingZone"
+  }
+ },
+ {
+  "pkg": "aws-native",
+  "mod": "credentialbroker",
+  "fqn": "pulumi_aws_native.credentialbroker",
+  "classes": {
+   "aws-native:credentialbroker:CredentialProvider": "CredentialProvider",
+   "aws-native:credentialbroker:CredentialProviderPool": "CredentialProviderPool"
   }
  },
  {
@@ -1825,6 +1937,7 @@ _utilities.register(
    "aws-native:customerprofiles:Integration": "Integration",
    "aws-native:customerprofiles:ObjectType": "ObjectType",
    "aws-native:customerprofiles:Recommender": "Recommender",
+   "aws-native:customerprofiles:RecommenderFilter": "RecommenderFilter",
    "aws-native:customerprofiles:RecommenderSchema": "RecommenderSchema",
    "aws-native:customerprofiles:SegmentDefinition": "SegmentDefinition"
   }
@@ -1909,6 +2022,7 @@ _utilities.register(
   "mod": "dax",
   "fqn": "pulumi_aws_native.dax",
   "classes": {
+   "aws-native:dax:Cluster": "Cluster",
    "aws-native:dax:ParameterGroup": "ParameterGroup",
    "aws-native:dax:SubnetGroup": "SubnetGroup"
   }
@@ -1991,6 +2105,7 @@ _utilities.register(
    "aws-native:directconnect:Lag": "Lag",
    "aws-native:directconnect:PrivateVirtualInterface": "PrivateVirtualInterface",
    "aws-native:directconnect:PublicVirtualInterface": "PublicVirtualInterface",
+   "aws-native:directconnect:ResiliencyGroup": "ResiliencyGroup",
    "aws-native:directconnect:TransitVirtualInterface": "TransitVirtualInterface"
   }
  },
@@ -2024,6 +2139,7 @@ _utilities.register(
    "aws-native:dms:InstanceProfile": "InstanceProfile",
    "aws-native:dms:MigrationProject": "MigrationProject",
    "aws-native:dms:ReplicationConfig": "ReplicationConfig",
+   "aws-native:dms:ReplicationInstance": "ReplicationInstance",
    "aws-native:dms:ReplicationSubnetGroup": "ReplicationSubnetGroup",
    "aws-native:dms:ReplicationTask": "ReplicationTask"
   }
@@ -2034,6 +2150,7 @@ _utilities.register(
   "fqn": "pulumi_aws_native.docdb",
   "classes": {
    "aws-native:docdb:DbClusterParameterGroup": "DbClusterParameterGroup",
+   "aws-native:docdb:DbInstance": "DbInstance",
    "aws-native:docdb:DbSubnetGroup": "DbSubnetGroup",
    "aws-native:docdb:EventSubscription": "EventSubscription",
    "aws-native:docdb:GlobalCluster": "GlobalCluster"
@@ -2064,7 +2181,8 @@ _utilities.register(
   "mod": "dsql",
   "fqn": "pulumi_aws_native.dsql",
   "classes": {
-   "aws-native:dsql:Cluster": "Cluster"
+   "aws-native:dsql:Cluster": "Cluster",
+   "aws-native:dsql:Stream": "Stream"
   }
  },
  {
@@ -2088,7 +2206,9 @@ _utilities.register(
    "aws-native:ec2:CapacityReservationFleet": "CapacityReservationFleet",
    "aws-native:ec2:CarrierGateway": "CarrierGateway",
    "aws-native:ec2:ClientVpnAuthorizationRule": "ClientVpnAuthorizationRule",
+   "aws-native:ec2:ClientVpnEndpoint": "ClientVpnEndpoint",
    "aws-native:ec2:ClientVpnRoute": "ClientVpnRoute",
+   "aws-native:ec2:ClientVpnTargetNetworkAssociation": "ClientVpnTargetNetworkAssociation",
    "aws-native:ec2:CustomerGateway": "CustomerGateway",
    "aws-native:ec2:DhcpOptions": "DhcpOptions",
    "aws-native:ec2:Ec2Fleet": "Ec2Fleet",
@@ -2096,6 +2216,8 @@ _utilities.register(
    "aws-native:ec2:Eip": "Eip",
    "aws-native:ec2:EipAssociation": "EipAssociation",
    "aws-native:ec2:EnclaveCertificateIamRoleAssociation": "EnclaveCertificateIamRoleAssociation",
+   "aws-native:ec2:FcaPolicy": "FcaPolicy",
+   "aws-native:ec2:FcaPolicyAssociation": "FcaPolicyAssociation",
    "aws-native:ec2:FlowLog": "FlowLog",
    "aws-native:ec2:FpgaImage": "FpgaImage",
    "aws-native:ec2:GatewayRouteTableAssociation": "GatewayRouteTableAssociation",
@@ -2172,6 +2294,7 @@ _utilities.register(
    "aws-native:ec2:TransitGatewayMulticastDomainAssociation": "TransitGatewayMulticastDomainAssociation",
    "aws-native:ec2:TransitGatewayMulticastGroupMember": "TransitGatewayMulticastGroupMember",
    "aws-native:ec2:TransitGatewayMulticastGroupSource": "TransitGatewayMulticastGroupSource",
+   "aws-native:ec2:TransitGatewayNetworkFunctionAttachment": "TransitGatewayNetworkFunctionAttachment",
    "aws-native:ec2:TransitGatewayPeeringAttachment": "TransitGatewayPeeringAttachment",
    "aws-native:ec2:TransitGatewayPolicyTable": "TransitGatewayPolicyTable",
    "aws-native:ec2:TransitGatewayPolicyTableAssociation": "TransitGatewayPolicyTableAssociation",
@@ -2303,6 +2426,15 @@ _utilities.register(
  },
  {
   "pkg": "aws-native",
+  "mod": "elasticloadbalancingproxy",
+  "fqn": "pulumi_aws_native.elasticloadbalancingproxy",
+  "classes": {
+   "aws-native:elasticloadbalancingproxy:CertificateAssociation": "CertificateAssociation",
+   "aws-native:elasticloadbalancingproxy:Proxy": "Proxy"
+  }
+ },
+ {
+  "pkg": "aws-native",
   "mod": "elasticloadbalancingv2",
   "fqn": "pulumi_aws_native.elasticloadbalancingv2",
   "classes": {
@@ -2312,6 +2444,14 @@ _utilities.register(
    "aws-native:elasticloadbalancingv2:TargetGroup": "TargetGroup",
    "aws-native:elasticloadbalancingv2:TrustStore": "TrustStore",
    "aws-native:elasticloadbalancingv2:TrustStoreRevocation": "TrustStoreRevocation"
+  }
+ },
+ {
+  "pkg": "aws-native",
+  "mod": "elasticsearch",
+  "fqn": "pulumi_aws_native.elasticsearch",
+  "classes": {
+   "aws-native:elasticsearch:Domain": "Domain"
   }
  },
  {
@@ -2328,6 +2468,7 @@ _utilities.register(
   "mod": "emr",
   "fqn": "pulumi_aws_native.emr",
   "classes": {
+   "aws-native:emr:Cluster": "Cluster",
    "aws-native:emr:InstanceFleetConfig": "InstanceFleetConfig",
    "aws-native:emr:InstanceGroupConfig": "InstanceGroupConfig",
    "aws-native:emr:SecurityConfiguration": "SecurityConfiguration",
@@ -2482,11 +2623,16 @@ _utilities.register(
   "fqn": "pulumi_aws_native.fsx",
   "classes": {
    "aws-native:fsx:Backup": "Backup",
+   "aws-native:fsx:ClusterPeer": "ClusterPeer",
    "aws-native:fsx:DataRepositoryAssociation": "DataRepositoryAssociation",
    "aws-native:fsx:FileCache": "FileCache",
    "aws-native:fsx:S3AccessPointAttachment": "S3AccessPointAttachment",
+   "aws-native:fsx:SnapmirrorPolicy": "SnapmirrorPolicy",
+   "aws-native:fsx:SnapmirrorRelationship": "SnapmirrorRelationship",
    "aws-native:fsx:Snapshot": "Snapshot",
+   "aws-native:fsx:SnapshotPolicy": "SnapshotPolicy",
    "aws-native:fsx:StorageVirtualMachine": "StorageVirtualMachine",
+   "aws-native:fsx:StorageVirtualMachinePeer": "StorageVirtualMachinePeer",
    "aws-native:fsx:Volume": "Volume"
   }
  },
@@ -2926,6 +3072,7 @@ _utilities.register(
   "fqn": "pulumi_aws_native.kinesis",
   "classes": {
    "aws-native:kinesis:Channel": "Channel",
+   "aws-native:kinesis:Queue": "Queue",
    "aws-native:kinesis:ResourcePolicy": "ResourcePolicy",
    "aws-native:kinesis:Stream": "Stream",
    "aws-native:kinesis:StreamConsumer": "StreamConsumer"
@@ -2936,7 +3083,8 @@ _utilities.register(
   "mod": "kinesisanalyticsv2",
   "fqn": "pulumi_aws_native.kinesisanalyticsv2",
   "classes": {
-   "aws-native:kinesisanalyticsv2:Application": "Application"
+   "aws-native:kinesisanalyticsv2:Application": "Application",
+   "aws-native:kinesisanalyticsv2:Snapshot": "Snapshot"
   }
  },
  {
@@ -2972,7 +3120,9 @@ _utilities.register(
   "fqn": "pulumi_aws_native.lakeformation",
   "classes": {
    "aws-native:lakeformation:DataCellsFilter": "DataCellsFilter",
+   "aws-native:lakeformation:DataLakeSettings": "DataLakeSettings",
    "aws-native:lakeformation:PrincipalPermissions": "PrincipalPermissions",
+   "aws-native:lakeformation:Resource": "Resource",
    "aws-native:lakeformation:Tag": "Tag",
    "aws-native:lakeformation:TagAssociation": "TagAssociation"
   }
@@ -2988,12 +3138,16 @@ _utilities.register(
    "aws-native:lambda:EventInvokeConfig": "EventInvokeConfig",
    "aws-native:lambda:EventSourceMapping": "EventSourceMapping",
    "aws-native:lambda:Function": "Function",
+   "aws-native:lambda:Layer": "Layer",
    "aws-native:lambda:LayerVersion": "LayerVersion",
    "aws-native:lambda:LayerVersionPermission": "LayerVersionPermission",
    "aws-native:lambda:MicrovmImage": "MicrovmImage",
    "aws-native:lambda:NetworkConnector": "NetworkConnector",
    "aws-native:lambda:Permission": "Permission",
    "aws-native:lambda:ResourcePolicy": "ResourcePolicy",
+   "aws-native:lambda:Runtime": "Runtime",
+   "aws-native:lambda:RuntimeAlias": "RuntimeAlias",
+   "aws-native:lambda:RuntimeVersion": "RuntimeVersion",
    "aws-native:lambda:Url": "Url",
    "aws-native:lambda:Version": "Version",
    "aws-native:lambda:WebFunction": "WebFunction",
@@ -3029,7 +3183,8 @@ _utilities.register(
    "aws-native:licensemanager:License": "License",
    "aws-native:licensemanager:LicenseAssetGroup": "LicenseAssetGroup",
    "aws-native:licensemanager:LicenseAssetRuleSet": "LicenseAssetRuleSet",
-   "aws-native:licensemanager:LicenseConfiguration": "LicenseConfiguration"
+   "aws-native:licensemanager:LicenseConfiguration": "LicenseConfiguration",
+   "aws-native:licensemanager:ReportGenerator": "ReportGenerator"
   }
  },
  {
@@ -3334,6 +3489,7 @@ _utilities.register(
   "fqn": "pulumi_aws_native.networkflowmonitor",
   "classes": {
    "aws-native:networkflowmonitor:Monitor": "Monitor",
+   "aws-native:networkflowmonitor:PerformanceMonitor": "PerformanceMonitor",
    "aws-native:networkflowmonitor:Scope": "Scope"
   }
  },
@@ -3345,6 +3501,8 @@ _utilities.register(
    "aws-native:networkmanager:ConnectAttachment": "ConnectAttachment",
    "aws-native:networkmanager:ConnectPeer": "ConnectPeer",
    "aws-native:networkmanager:Connection": "Connection",
+   "aws-native:networkmanager:ContextStore": "ContextStore",
+   "aws-native:networkmanager:ContextStoreAssociation": "ContextStoreAssociation",
    "aws-native:networkmanager:CoreNetwork": "CoreNetwork",
    "aws-native:networkmanager:CoreNetworkPrefixListAssociation": "CoreNetworkPrefixListAssociation",
    "aws-native:networkmanager:CustomerGatewayAssociation": "CustomerGatewayAssociation",
@@ -3355,6 +3513,8 @@ _utilities.register(
    "aws-native:networkmanager:LinkAssociation": "LinkAssociation",
    "aws-native:networkmanager:Site": "Site",
    "aws-native:networkmanager:SiteToSiteVpnAttachment": "SiteToSiteVpnAttachment",
+   "aws-native:networkmanager:SseConnect": "SseConnect",
+   "aws-native:networkmanager:SseConnectTransitGatewayAttachment": "SseConnectTransitGatewayAttachment",
    "aws-native:networkmanager:TransitGatewayPeering": "TransitGatewayPeering",
    "aws-native:networkmanager:TransitGatewayRegistration": "TransitGatewayRegistration",
    "aws-native:networkmanager:TransitGatewayRouteTableAttachment": "TransitGatewayRouteTableAttachment",
@@ -3375,6 +3535,7 @@ _utilities.register(
   "mod": "networksecuritymanager",
   "fqn": "pulumi_aws_native.networksecuritymanager",
   "classes": {
+   "aws-native:networksecuritymanager:Deployment": "Deployment",
    "aws-native:networksecuritymanager:Policy": "Policy",
    "aws-native:networksecuritymanager:Rule": "Rule",
    "aws-native:networksecuritymanager:Scope": "Scope",
@@ -3406,6 +3567,7 @@ _utilities.register(
   "mod": "observabilityadmin",
   "fqn": "pulumi_aws_native.observabilityadmin",
   "classes": {
+   "aws-native:observabilityadmin:Connector": "Connector",
    "aws-native:observabilityadmin:DatasetIntegration": "DatasetIntegration",
    "aws-native:observabilityadmin:OrganizationCentralizationRule": "OrganizationCentralizationRule",
    "aws-native:observabilityadmin:OrganizationTelemetryRule": "OrganizationTelemetryRule",
@@ -3420,6 +3582,8 @@ _utilities.register(
   "mod": "odb",
   "fqn": "pulumi_aws_native.odb",
   "classes": {
+   "aws-native:odb:AutonomousDatabase": "AutonomousDatabase",
+   "aws-native:odb:AutonomousDatabaseBackup": "AutonomousDatabaseBackup",
    "aws-native:odb:CloudAutonomousVmCluster": "CloudAutonomousVmCluster",
    "aws-native:odb:CloudExadataInfrastructure": "CloudExadataInfrastructure",
    "aws-native:odb:CloudVmCluster": "CloudVmCluster",
@@ -3453,6 +3617,14 @@ _utilities.register(
  },
  {
   "pkg": "aws-native",
+  "mod": "opensearchmemory",
+  "fqn": "pulumi_aws_native.opensearchmemory",
+  "classes": {
+   "aws-native:opensearchmemory:Space": "Space"
+  }
+ },
+ {
+  "pkg": "aws-native",
   "mod": "opensearchserverless",
   "fqn": "pulumi_aws_native.opensearchserverless",
   "classes": {
@@ -3473,7 +3645,8 @@ _utilities.register(
   "fqn": "pulumi_aws_native.opensearchservice",
   "classes": {
    "aws-native:opensearchservice:Application": "Application",
-   "aws-native:opensearchservice:Domain": "Domain"
+   "aws-native:opensearchservice:Domain": "Domain",
+   "aws-native:opensearchservice:ReplicationPeer": "ReplicationPeer"
   }
  },
  {
@@ -3501,7 +3674,8 @@ _utilities.register(
   "mod": "osis",
   "fqn": "pulumi_aws_native.osis",
   "classes": {
-   "aws-native:osis:Pipeline": "Pipeline"
+   "aws-native:osis:Pipeline": "Pipeline",
+   "aws-native:osis:PipelineEndpoint": "PipelineEndpoint"
   }
  },
  {
@@ -3750,6 +3924,7 @@ _utilities.register(
   "mod": "redshiftserverless",
   "fqn": "pulumi_aws_native.redshiftserverless",
   "classes": {
+   "aws-native:redshiftserverless:ExpressConfiguration": "ExpressConfiguration",
    "aws-native:redshiftserverless:Namespace": "Namespace",
    "aws-native:redshiftserverless:Snapshot": "Snapshot",
    "aws-native:redshiftserverless:Workgroup": "Workgroup"
@@ -3849,10 +4024,14 @@ _utilities.register(
    "aws-native:route53:DelegationSet": "DelegationSet",
    "aws-native:route53:Dnssec": "Dnssec",
    "aws-native:route53:HealthCheck": "HealthCheck",
+   "aws-native:route53:HealthCheckSource": "HealthCheckSource",
    "aws-native:route53:HostedZone": "HostedZone",
    "aws-native:route53:KeySigningKey": "KeySigningKey",
+   "aws-native:route53:QueryLoggingConfig": "QueryLoggingConfig",
    "aws-native:route53:RecordSet": "RecordSet",
-   "aws-native:route53:TrafficPolicy": "TrafficPolicy"
+   "aws-native:route53:RecordSetProtection": "RecordSetProtection",
+   "aws-native:route53:TrafficPolicy": "TrafficPolicy",
+   "aws-native:route53:TrafficPolicyInstance": "TrafficPolicyInstance"
   }
  },
  {
@@ -3862,6 +4041,7 @@ _utilities.register(
   "classes": {
    "aws-native:route53globalresolver:AccessSource": "AccessSource",
    "aws-native:route53globalresolver:AccessToken": "AccessToken",
+   "aws-native:route53globalresolver:CoreNetworkEndpoint": "CoreNetworkEndpoint",
    "aws-native:route53globalresolver:DnsView": "DnsView",
    "aws-native:route53globalresolver:FirewallDomainList": "FirewallDomainList",
    "aws-native:route53globalresolver:FirewallRule": "FirewallRule",
@@ -4005,6 +4185,7 @@ _utilities.register(
   "fqn": "pulumi_aws_native.s3tables",
   "classes": {
    "aws-native:s3tables:Namespace": "Namespace",
+   "aws-native:s3tables:StorageLens": "StorageLens",
    "aws-native:s3tables:Table": "Table",
    "aws-native:s3tables:TableBucket": "TableBucket",
    "aws-native:s3tables:TableBucketPolicy": "TableBucketPolicy",
@@ -4033,6 +4214,7 @@ _utilities.register(
    "aws-native:sagemaker:AppImageConfig": "AppImageConfig",
    "aws-native:sagemaker:Artifact": "Artifact",
    "aws-native:sagemaker:Cluster": "Cluster",
+   "aws-native:sagemaker:ClusterSchedulerConfig": "ClusterSchedulerConfig",
    "aws-native:sagemaker:CodeRepository": "CodeRepository",
    "aws-native:sagemaker:ComputeQuota": "ComputeQuota",
    "aws-native:sagemaker:Context": "Context",
@@ -4042,8 +4224,10 @@ _utilities.register(
    "aws-native:sagemaker:Domain": "Domain",
    "aws-native:sagemaker:Endpoint": "Endpoint",
    "aws-native:sagemaker:EndpointConfig": "EndpointConfig",
+   "aws-native:sagemaker:EndpointPolicy": "EndpointPolicy",
    "aws-native:sagemaker:Experiment": "Experiment",
    "aws-native:sagemaker:ExperimentTrialComponent": "ExperimentTrialComponent",
+   "aws-native:sagemaker:Extension": "Extension",
    "aws-native:sagemaker:FeatureGroup": "FeatureGroup",
    "aws-native:sagemaker:Hub": "Hub",
    "aws-native:sagemaker:HumanTaskUi": "HumanTaskUi",
@@ -4051,6 +4235,7 @@ _utilities.register(
    "aws-native:sagemaker:ImageVersion": "ImageVersion",
    "aws-native:sagemaker:InferenceComponent": "InferenceComponent",
    "aws-native:sagemaker:InferenceExperiment": "InferenceExperiment",
+   "aws-native:sagemaker:InferenceRouter": "InferenceRouter",
    "aws-native:sagemaker:MlflowApp": "MlflowApp",
    "aws-native:sagemaker:MlflowTrackingServer": "MlflowTrackingServer",
    "aws-native:sagemaker:Model": "Model",
@@ -4166,6 +4351,7 @@ _utilities.register(
   "mod": "servicecatalog",
   "fqn": "pulumi_aws_native.servicecatalog",
   "classes": {
+   "aws-native:servicecatalog:AcceptedPortfolioShare": "AcceptedPortfolioShare",
    "aws-native:servicecatalog:CloudFormationProduct": "CloudFormationProduct",
    "aws-native:servicecatalog:CloudFormationProvisionedProduct": "CloudFormationProvisionedProduct",
    "aws-native:servicecatalog:LaunchNotificationConstraint": "LaunchNotificationConstraint",
@@ -4309,6 +4495,7 @@ _utilities.register(
   "classes": {
    "aws-native:ssm:Association": "Association",
    "aws-native:ssm:CloudConnector": "CloudConnector",
+   "aws-native:ssm:DefaultHostManagementConfiguration": "DefaultHostManagementConfiguration",
    "aws-native:ssm:Document": "Document",
    "aws-native:ssm:MaintenanceWindow": "MaintenanceWindow",
    "aws-native:ssm:MaintenanceWindowTarget": "MaintenanceWindowTarget",
@@ -4443,6 +4630,7 @@ _utilities.register(
   "fqn": "pulumi_aws_native.timestream",
   "classes": {
    "aws-native:timestream:Database": "Database",
+   "aws-native:timestream:InfluxDbBackup": "InfluxDbBackup",
    "aws-native:timestream:InfluxDbCluster": "InfluxDbCluster",
    "aws-native:timestream:InfluxDbInstance": "InfluxDbInstance",
    "aws-native:timestream:ScheduledQuery": "ScheduledQuery",
@@ -4554,7 +4742,9 @@ _utilities.register(
   "classes": {
    "aws-native:wellarchitected:AgentContext": "AgentContext",
    "aws-native:wellarchitected:AgentGoal": "AgentGoal",
+   "aws-native:wellarchitected:AgentOrganizationalProfile": "AgentOrganizationalProfile",
    "aws-native:wellarchitected:AgentProfile": "AgentProfile",
+   "aws-native:wellarchitected:AgentProfilePolicy": "AgentProfilePolicy",
    "aws-native:wellarchitected:Lens": "Lens",
    "aws-native:wellarchitected:Profile": "Profile",
    "aws-native:wellarchitected:ReviewTemplate": "ReviewTemplate",

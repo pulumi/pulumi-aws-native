@@ -26,13 +26,22 @@ __all__ = [
 
 @pulumi.output_type
 class GetSamlProviderResult:
-    def __init__(__self__, arn=None, assertion_encryption_mode=None, private_key_list=None, saml_metadata_document=None, saml_provider_uuid=None, tags=None):
+    def __init__(__self__, arn=None, assertion_encryption_mode=None, context_provider=None, identity_center_instance_arn=None, identity_store_arn=None, private_key_list=None, saml_metadata_document=None, saml_provider_uuid=None, tags=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
         if assertion_encryption_mode and not isinstance(assertion_encryption_mode, str):
             raise TypeError("Expected argument 'assertion_encryption_mode' to be a str")
         pulumi.set(__self__, "assertion_encryption_mode", assertion_encryption_mode)
+        if context_provider and not isinstance(context_provider, dict):
+            raise TypeError("Expected argument 'context_provider' to be a dict")
+        pulumi.set(__self__, "context_provider", context_provider)
+        if identity_center_instance_arn and not isinstance(identity_center_instance_arn, str):
+            raise TypeError("Expected argument 'identity_center_instance_arn' to be a str")
+        pulumi.set(__self__, "identity_center_instance_arn", identity_center_instance_arn)
+        if identity_store_arn and not isinstance(identity_store_arn, str):
+            raise TypeError("Expected argument 'identity_store_arn' to be a str")
+        pulumi.set(__self__, "identity_store_arn", identity_store_arn)
         if private_key_list and not isinstance(private_key_list, list):
             raise TypeError("Expected argument 'private_key_list' to be a list")
         pulumi.set(__self__, "private_key_list", private_key_list)
@@ -61,6 +70,30 @@ class GetSamlProviderResult:
         The encryption setting for the SAML provider
         """
         return pulumi.get(self, "assertion_encryption_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="contextProvider")
+    def context_provider(self) -> Optional['outputs.SamlProviderContextProvider']:
+        """
+        The context provider configuration for the SAML provider, used to map claims from the identity provider assertion into trusted context.
+        """
+        return pulumi.get(self, "context_provider")
+
+    @_builtins.property
+    @pulumi.getter(name="identityCenterInstanceArn")
+    def identity_center_instance_arn(self) -> Optional[_builtins.str]:
+        """
+        The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider.
+        """
+        return pulumi.get(self, "identity_center_instance_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="identityStoreArn")
+    def identity_store_arn(self) -> Optional[_builtins.str]:
+        """
+        The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance. This is derived and read-only.
+        """
+        return pulumi.get(self, "identity_store_arn")
 
     @_builtins.property
     @pulumi.getter(name="privateKeyList")
@@ -107,6 +140,9 @@ class AwaitableGetSamlProviderResult(GetSamlProviderResult):
         return GetSamlProviderResult(
             arn=self.arn,
             assertion_encryption_mode=self.assertion_encryption_mode,
+            context_provider=self.context_provider,
+            identity_center_instance_arn=self.identity_center_instance_arn,
+            identity_store_arn=self.identity_store_arn,
             private_key_list=self.private_key_list,
             saml_metadata_document=self.saml_metadata_document,
             saml_provider_uuid=self.saml_provider_uuid,
@@ -128,6 +164,9 @@ def get_saml_provider(arn: Optional[_builtins.str] = None,
     return AwaitableGetSamlProviderResult(
         arn=pulumi.get(__ret__, 'arn'),
         assertion_encryption_mode=pulumi.get(__ret__, 'assertion_encryption_mode'),
+        context_provider=pulumi.get(__ret__, 'context_provider'),
+        identity_center_instance_arn=pulumi.get(__ret__, 'identity_center_instance_arn'),
+        identity_store_arn=pulumi.get(__ret__, 'identity_store_arn'),
         private_key_list=pulumi.get(__ret__, 'private_key_list'),
         saml_metadata_document=pulumi.get(__ret__, 'saml_metadata_document'),
         saml_provider_uuid=pulumi.get(__ret__, 'saml_provider_uuid'),
@@ -146,6 +185,9 @@ def get_saml_provider_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
     return __ret__.apply(lambda __response__: GetSamlProviderResult(
         arn=pulumi.get(__response__, 'arn'),
         assertion_encryption_mode=pulumi.get(__response__, 'assertion_encryption_mode'),
+        context_provider=pulumi.get(__response__, 'context_provider'),
+        identity_center_instance_arn=pulumi.get(__response__, 'identity_center_instance_arn'),
+        identity_store_arn=pulumi.get(__response__, 'identity_store_arn'),
         private_key_list=pulumi.get(__response__, 'private_key_list'),
         saml_metadata_document=pulumi.get(__response__, 'saml_metadata_document'),
         saml_provider_uuid=pulumi.get(__response__, 'saml_provider_uuid'),

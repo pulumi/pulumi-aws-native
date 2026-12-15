@@ -9,6 +9,7 @@ from enum import Enum
 __all__ = [
     'AssociationComplianceSeverity',
     'AssociationSyncCompliance',
+    'DefaultHostManagementConfigurationDhmcPermissionModel',
     'DocumentAttachmentsSourceKey',
     'DocumentFormat',
     'DocumentType',
@@ -48,6 +49,15 @@ class AssociationSyncCompliance(_builtins.str, Enum):
     """
     AUTO = "AUTO"
     MANUAL = "MANUAL"
+
+
+@pulumi.type_token("aws-native:ssm:DefaultHostManagementConfigurationDhmcPermissionModel")
+class DefaultHostManagementConfigurationDhmcPermissionModel(_builtins.str, Enum):
+    """
+    The permission model used to enable DHMC. SERVICE_MANAGED lets SSM create and manage the DHMC IAM role on your behalf. SELF_MANAGED registers an IAM role that you provide.
+    """
+    SERVICE_MANAGED = "SERVICE_MANAGED"
+    SELF_MANAGED = "SELF_MANAGED"
 
 
 @pulumi.type_token("aws-native:ssm:DocumentAttachmentsSourceKey")
@@ -104,10 +114,23 @@ class DocumentUpdateMethod(_builtins.str, Enum):
 @pulumi.type_token("aws-native:ssm:ParameterDataType")
 class ParameterDataType(_builtins.str, Enum):
     """
-    The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+    The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
     """
     TEXT = "text"
     AWSEC2IMAGE = "aws:ec2:image"
+    AWSREGION = "aws:region"
+    AWSACCOUNTID = "aws:account:id"
+    BOOLEAN = "boolean"
+    INTEGER = "integer"
+    FLOAT = "float"
+    BINARY = "binary"
+    HOSTNAME = "hostname"
+    EMAIL = "email"
+    IPV4_ADDRESS = "ipv4-address"
+    IPV6_ADDRESS = "ipv6-address"
+    URL = "url"
+    JSON = "json"
+    JSONC = "jsonc"
 
 
 @pulumi.type_token("aws-native:ssm:ParameterTier")

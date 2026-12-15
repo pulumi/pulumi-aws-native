@@ -22,7 +22,8 @@ type Gateway struct {
 	// The date and time at which the gateway was created.
 	CreatedAt pulumi.StringOutput `pulumi:"createdAt"`
 	// The description for the gateway.
-	Description pulumi.StringPtrOutput `pulumi:"description"`
+	Description    pulumi.StringPtrOutput         `pulumi:"description"`
+	DomainOverride GatewayDomainOverridePtrOutput `pulumi:"domainOverride"`
 	// The exception level for the gateway.
 	ExceptionLevel GatewayExceptionLevelPtrOutput `pulumi:"exceptionLevel"`
 	// The ARN for the gateway.
@@ -48,11 +49,12 @@ type Gateway struct {
 	// The status reasons for the gateway.
 	StatusReasons pulumi.StringArrayOutput `pulumi:"statusReasons"`
 	// The tags for the gateway.
-	Tags                    pulumi.StringMapOutput               `pulumi:"tags"`
-	UpdatedAt               pulumi.StringOutput                  `pulumi:"updatedAt"`
-	WafConfiguration        GatewayWafConfigurationPtrOutput     `pulumi:"wafConfiguration"`
-	WebAclArn               pulumi.StringOutput                  `pulumi:"webAclArn"`
-	WorkloadIdentityDetails GatewayWorkloadIdentityDetailsOutput `pulumi:"workloadIdentityDetails"`
+	Tags                        pulumi.StringMapOutput               `pulumi:"tags"`
+	UpdatedAt                   pulumi.StringOutput                  `pulumi:"updatedAt"`
+	WafConfiguration            GatewayWafConfigurationPtrOutput     `pulumi:"wafConfiguration"`
+	WebAclArn                   pulumi.StringOutput                  `pulumi:"webAclArn"`
+	WorkloadIdentityDetails     GatewayWorkloadIdentityDetailsOutput `pulumi:"workloadIdentityDetails"`
+	WorkloadIdentityTemplateArn pulumi.StringPtrOutput               `pulumi:"workloadIdentityTemplateArn"`
 }
 
 // NewGateway registers a new resource with the given unique name, arguments, and options.
@@ -111,7 +113,8 @@ type gatewayArgs struct {
 	// The authorizer type for the gateway.
 	AuthorizerType GatewayAuthorizerType `pulumi:"authorizerType"`
 	// The description for the gateway.
-	Description *string `pulumi:"description"`
+	Description    *string                `pulumi:"description"`
+	DomainOverride *GatewayDomainOverride `pulumi:"domainOverride"`
 	// The exception level for the gateway.
 	ExceptionLevel            *GatewayExceptionLevel            `pulumi:"exceptionLevel"`
 	InterceptorConfigurations []GatewayInterceptorConfiguration `pulumi:"interceptorConfigurations"`
@@ -128,8 +131,9 @@ type gatewayArgs struct {
 	ProtocolType interface{} `pulumi:"protocolType"`
 	RoleArn      string      `pulumi:"roleArn"`
 	// The tags for the gateway.
-	Tags             map[string]string        `pulumi:"tags"`
-	WafConfiguration *GatewayWafConfiguration `pulumi:"wafConfiguration"`
+	Tags                        map[string]string        `pulumi:"tags"`
+	WafConfiguration            *GatewayWafConfiguration `pulumi:"wafConfiguration"`
+	WorkloadIdentityTemplateArn *string                  `pulumi:"workloadIdentityTemplateArn"`
 }
 
 // The set of arguments for constructing a Gateway resource.
@@ -138,7 +142,8 @@ type GatewayArgs struct {
 	// The authorizer type for the gateway.
 	AuthorizerType GatewayAuthorizerTypeInput
 	// The description for the gateway.
-	Description pulumi.StringPtrInput
+	Description    pulumi.StringPtrInput
+	DomainOverride GatewayDomainOverridePtrInput
 	// The exception level for the gateway.
 	ExceptionLevel            GatewayExceptionLevelPtrInput
 	InterceptorConfigurations GatewayInterceptorConfigurationArrayInput
@@ -155,8 +160,9 @@ type GatewayArgs struct {
 	ProtocolType pulumi.Input
 	RoleArn      pulumi.StringInput
 	// The tags for the gateway.
-	Tags             pulumi.StringMapInput
-	WafConfiguration GatewayWafConfigurationPtrInput
+	Tags                        pulumi.StringMapInput
+	WafConfiguration            GatewayWafConfigurationPtrInput
+	WorkloadIdentityTemplateArn pulumi.StringPtrInput
 }
 
 func (GatewayArgs) ElementType() reflect.Type {
@@ -213,6 +219,10 @@ func (o GatewayOutput) CreatedAt() pulumi.StringOutput {
 // The description for the gateway.
 func (o GatewayOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
+}
+
+func (o GatewayOutput) DomainOverride() GatewayDomainOverridePtrOutput {
+	return o.ApplyT(func(v *Gateway) GatewayDomainOverridePtrOutput { return v.DomainOverride }).(GatewayDomainOverridePtrOutput)
 }
 
 // The exception level for the gateway.
@@ -297,6 +307,10 @@ func (o GatewayOutput) WebAclArn() pulumi.StringOutput {
 
 func (o GatewayOutput) WorkloadIdentityDetails() GatewayWorkloadIdentityDetailsOutput {
 	return o.ApplyT(func(v *Gateway) GatewayWorkloadIdentityDetailsOutput { return v.WorkloadIdentityDetails }).(GatewayWorkloadIdentityDetailsOutput)
+}
+
+func (o GatewayOutput) WorkloadIdentityTemplateArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.WorkloadIdentityTemplateArn }).(pulumi.StringPtrOutput)
 }
 
 func init() {

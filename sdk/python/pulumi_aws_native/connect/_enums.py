@@ -14,6 +14,9 @@ __all__ = [
     'DataTableAttributeValueType',
     'DataTableStatus',
     'DataTableValueLockLevel',
+    'EvaluationFormAiMetricsField',
+    'EvaluationFormContactField',
+    'EvaluationFormEvaluationMetadataField',
     'EvaluationFormEvaluationReviewNotificationRecipientType',
     'EvaluationFormItemEnablementConditionOperator',
     'EvaluationFormItemEnablementConfigurationAction',
@@ -64,6 +67,10 @@ __all__ = [
     'RoutingProfileChannel',
     'RuleAssignSlaActionCaseSlaConfigurationPropertiesType',
     'RuleAssignSlaActionSlaAssignmentType',
+    'RuleCapabilityTiersItem',
+    'RulePreEvaluationFilterFilterType',
+    'RulePreEvaluationFilterOperator',
+    'RulePreEvaluationFilterResourceType',
     'RulePublishStatus',
     'RuleReferenceType',
     'RuleSendInAppNotificationActionPriority',
@@ -167,6 +174,59 @@ class DataTableValueLockLevel(_builtins.str, Enum):
     VALUE = "VALUE"
 
 
+@pulumi.type_token("aws-native:connect:EvaluationFormAiMetricsField")
+class EvaluationFormAiMetricsField(_builtins.str, Enum):
+    """
+    The AI metrics field used by an AI_METRICS enablement source.
+    """
+    AI_SESSION_IS_HANDED_OFF = "AI_SESSION_IS_HANDED_OFF"
+    AI_SESSION_SELF_SERVICE_DURATION = "AI_SESSION_SELF_SERVICE_DURATION"
+    AI_SESSION_GOAL_SUCCESS_RATE = "AI_SESSION_GOAL_SUCCESS_RATE"
+    AI_SESSION_COMPLETENESS_SCORE = "AI_SESSION_COMPLETENESS_SCORE"
+    AI_SESSION_FAITHFULNESS_SCORE = "AI_SESSION_FAITHFULNESS_SCORE"
+    AI_AGENT_MAX_PROMPT_LATENCY = "AI_AGENT_MAX_PROMPT_LATENCY"
+    AI_TOOL_MAX_LATENCY = "AI_TOOL_MAX_LATENCY"
+    AI_TOOL_SELECTION_ACCURACY = "AI_TOOL_SELECTION_ACCURACY"
+    AI_TOOL_PARAMETER_ACCURACY = "AI_TOOL_PARAMETER_ACCURACY"
+    AI_TOOL_UTILIZATION_ACCURACY = "AI_TOOL_UTILIZATION_ACCURACY"
+
+
+@pulumi.type_token("aws-native:connect:EvaluationFormContactField")
+class EvaluationFormContactField(_builtins.str, Enum):
+    """
+    The contact field used by a CONTACT enablement source.
+    """
+    CATEGORIES = "CATEGORIES"
+    AGENT_ARN = "AGENT_ARN"
+    QUEUE_ARN = "QUEUE_ARN"
+    ROUTING_PROFILE_ARN = "ROUTING_PROFILE_ARN"
+    CHANNEL = "CHANNEL"
+    INITIATION_METHOD = "INITIATION_METHOD"
+    IS_QUEUED = "IS_QUEUED"
+    OVERALL_CUSTOMER_SENTIMENT_SCORE = "OVERALL_CUSTOMER_SENTIMENT_SCORE"
+    OVERALL_AGENT_SENTIMENT_SCORE = "OVERALL_AGENT_SENTIMENT_SCORE"
+    CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT = "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT"
+    CUSTOMER_SENTIMENT_SCORE_WITH_AGENT = "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT"
+    NON_TALK_TIME = "NON_TALK_TIME"
+    NON_TALK_TIME_PERCENTAGE = "NON_TALK_TIME_PERCENTAGE"
+    NUMBER_OF_INTERRUPTIONS = "NUMBER_OF_INTERRUPTIONS"
+    CONTACT_DURATION = "CONTACT_DURATION"
+    AGENT_INTERACTION_DURATION = "AGENT_INTERACTION_DURATION"
+    CUSTOMER_HOLD_TIME = "CUSTOMER_HOLD_TIME"
+    LONGEST_HOLD_DURATION = "LONGEST_HOLD_DURATION"
+    NUMBER_OF_HOLDS = "NUMBER_OF_HOLDS"
+    AGENT_INTERACTION_AND_HOLD_DURATION = "AGENT_INTERACTION_AND_HOLD_DURATION"
+    RECORDING_MEDIA_STREAM_TYPES = "RECORDING_MEDIA_STREAM_TYPES"
+
+
+@pulumi.type_token("aws-native:connect:EvaluationFormEvaluationMetadataField")
+class EvaluationFormEvaluationMetadataField(_builtins.str, Enum):
+    """
+    The evaluation metadata field used by an EVALUATION_METADATA enablement source.
+    """
+    EVALUATION_TYPE = "EVALUATION_TYPE"
+
+
 @pulumi.type_token("aws-native:connect:EvaluationFormEvaluationReviewNotificationRecipientType")
 class EvaluationFormEvaluationReviewNotificationRecipientType(_builtins.str, Enum):
     """
@@ -211,6 +271,12 @@ class EvaluationFormItemEnablementExpressionComparator(_builtins.str, Enum):
     NOT_IN = "NOT_IN"
     ALL_IN = "ALL_IN"
     EXACT = "EXACT"
+    GREATER_THAN = "GREATER_THAN"
+    LESS_THAN = "LESS_THAN"
+    GREATER_THAN_OR_EQUAL_TO = "GREATER_THAN_OR_EQUAL_TO"
+    LESS_THAN_OR_EQUAL_TO = "LESS_THAN_OR_EQUAL_TO"
+    EQUAL_TO = "EQUAL_TO"
+    NOT_EQUAL_TO = "NOT_EQUAL_TO"
 
 
 @pulumi.type_token("aws-native:connect:EvaluationFormItemEnablementSourceType")
@@ -219,6 +285,9 @@ class EvaluationFormItemEnablementSourceType(_builtins.str, Enum):
     A type of source item.
     """
     QUESTION_REF_ID = "QUESTION_REF_ID"
+    CONTACT = "CONTACT"
+    EVALUATION_METADATA = "EVALUATION_METADATA"
+    AI_METRICS = "AI_METRICS"
 
 
 @pulumi.type_token("aws-native:connect:EvaluationFormItemEnablementSourceValueType")
@@ -227,6 +296,9 @@ class EvaluationFormItemEnablementSourceValueType(_builtins.str, Enum):
     A type of source item value.
     """
     OPTION_REF_ID = "OPTION_REF_ID"
+    STRING_VALUE = "STRING_VALUE"
+    NUMERIC_VALUE = "NUMERIC_VALUE"
+    BOOLEAN_VALUE = "BOOLEAN_VALUE"
 
 
 @pulumi.type_token("aws-native:connect:EvaluationFormLanguageConfigurationFormLanguage")
@@ -244,6 +316,102 @@ class EvaluationFormLanguageConfigurationFormLanguage(_builtins.str, Enum):
     KO_KR = "ko-KR"
     ZH_CN = "zh-CN"
     MS_MY = "ms-MY"
+    AF_ZA = "af-ZA"
+    SQ_AL = "sq-AL"
+    AM_ET = "am-ET"
+    AR_AE = "ar-AE"
+    AR_SA = "ar-SA"
+    HY_AM = "hy-AM"
+    EU_ES = "eu-ES"
+    BE_BY = "be-BY"
+    BS_BA = "bs-BA"
+    BG_BG = "bg-BG"
+    CA_ES = "ca-ES"
+    CKB_IR = "ckb-IR"
+    CKB_IQ = "ckb-IQ"
+    ZH_TW = "zh-TW"
+    HR_HR = "hr-HR"
+    CS_CZ = "cs-CZ"
+    DA_DK = "da-DK"
+    NL_BE = "nl-BE"
+    NL_NL = "nl-NL"
+    EN_AU = "en-AU"
+    EN_IN = "en-IN"
+    EN_IE = "en-IE"
+    EN_NZ = "en-NZ"
+    EN_AB = "en-AB"
+    EN_SG = "en-SG"
+    EN_ZA = "en-ZA"
+    EN_GB = "en-GB"
+    EN_WL = "en-WL"
+    FA_IR = "fa-IR"
+    FA_AF = "fa-AF"
+    FI_FI = "fi-FI"
+    FR_BE = "fr-BE"
+    FR_CA = "fr-CA"
+    GA_IE = "ga-IE"
+    GL_ES = "gl-ES"
+    KA_GE = "ka-GE"
+    DE_AT = "de-AT"
+    DE_CH = "de-CH"
+    EL_GR = "el-GR"
+    GU_IN = "gu-IN"
+    HT_HT = "ht-HT"
+    HE_IL = "he-IL"
+    HI_IN = "hi-IN"
+    HU_HU = "hu-HU"
+    IS_IS = "is-IS"
+    ID_ID = "id-ID"
+    JV_ID = "jv-ID"
+    KM_KH = "km-KH"
+    KN_IN = "kn-IN"
+    KK_KZ = "kk-KZ"
+    LO_LA = "lo-LA"
+    LV_LV = "lv-LV"
+    LT_LT = "lt-LT"
+    MK_MK = "mk-MK"
+    ML_IN = "ml-IN"
+    MR_IN = "mr-IN"
+    NE_NP = "ne-NP"
+    NO_NO = "no-NO"
+    OR_IN = "or-IN"
+    PS_AF = "ps-AF"
+    PL_PL = "pl-PL"
+    PT_PT = "pt-PT"
+    PA_IN = "pa-IN"
+    RO_RO = "ro-RO"
+    RU_RU = "ru-RU"
+    SR_RS = "sr-RS"
+    SI_LK = "si-LK"
+    SK_SK = "sk-SK"
+    SL_SI = "sl-SI"
+    ES_MX = "es-MX"
+    ES_US = "es-US"
+    SU_ID = "su-ID"
+    SW_BI = "sw-BI"
+    SW_KE = "sw-KE"
+    SW_RW = "sw-RW"
+    SW_TZ = "sw-TZ"
+    SW_UG = "sw-UG"
+    SV_SE = "sv-SE"
+    TL_PH = "tl-PH"
+    TA_IN = "ta-IN"
+    TE_IN = "te-IN"
+    TH_TH = "th-TH"
+    TR_TR = "tr-TR"
+    UK_UA = "uk-UA"
+    UZ_UZ = "uz-UZ"
+    VI_VN = "vi-VN"
+    ZU_ZA = "zu-ZA"
+    MY_MM = "my-MM"
+    SO_SO = "so-SO"
+    YUE_HK = "yue-HK"
+    ET_EE = "et-EE"
+    HMN = "hmn"
+    LG_UG = "lg-UG"
+    CY_GB = "cy-GB"
+    XH_ZA = "xh-ZA"
+    BN_BD = "bn-BD"
 
 
 @pulumi.type_token("aws-native:connect:EvaluationFormMetricConfigurationMetricType")
@@ -290,6 +458,15 @@ class EvaluationFormNumericQuestionPropertyValueAutomationLabel(_builtins.str, E
     AGENT_INTERACTION_AND_HOLD_DURATION = "AGENT_INTERACTION_AND_HOLD_DURATION"
     CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT = "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT"
     CUSTOMER_SENTIMENT_SCORE_WITH_AGENT = "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT"
+    AI_SESSION_SELF_SERVICE_DURATION = "AI_SESSION_SELF_SERVICE_DURATION"
+    AI_SESSION_GOAL_SUCCESS_RATE = "AI_SESSION_GOAL_SUCCESS_RATE"
+    AI_SESSION_COMPLETENESS_SCORE = "AI_SESSION_COMPLETENESS_SCORE"
+    AI_SESSION_FAITHFULNESS_SCORE = "AI_SESSION_FAITHFULNESS_SCORE"
+    AI_AGENT_MAX_PROMPT_LATENCY = "AI_AGENT_MAX_PROMPT_LATENCY"
+    AI_TOOL_MAX_LATENCY = "AI_TOOL_MAX_LATENCY"
+    AI_TOOL_SELECTION_ACCURACY = "AI_TOOL_SELECTION_ACCURACY"
+    AI_TOOL_PARAMETER_ACCURACY = "AI_TOOL_PARAMETER_ACCURACY"
+    AI_TOOL_UTILIZATION_ACCURACY = "AI_TOOL_UTILIZATION_ACCURACY"
 
 
 @pulumi.type_token("aws-native:connect:EvaluationFormQuestionAutomationAnswerSourceSourceType")
@@ -675,6 +852,38 @@ class RuleAssignSlaActionSlaAssignmentType(_builtins.str, Enum):
     CASES = "CASES"
 
 
+@pulumi.type_token("aws-native:connect:RuleCapabilityTiersItem")
+class RuleCapabilityTiersItem(_builtins.str, Enum):
+    GENERATIVE_AI = "GenerativeAI"
+
+
+@pulumi.type_token("aws-native:connect:RulePreEvaluationFilterFilterType")
+class RulePreEvaluationFilterFilterType(_builtins.str, Enum):
+    """
+    The type of filter to apply. Valid values: ``TAG``.
+    """
+    TAG = "TAG"
+
+
+@pulumi.type_token("aws-native:connect:RulePreEvaluationFilterOperator")
+class RulePreEvaluationFilterOperator(_builtins.str, Enum):
+    """
+    The comparison operator for the filter condition. Valid values: ``EQUALS``.
+    """
+    EQUALS = "EQUALS"
+
+
+@pulumi.type_token("aws-native:connect:RulePreEvaluationFilterResourceType")
+class RulePreEvaluationFilterResourceType(_builtins.str, Enum):
+    """
+    The type of resource to filter on. Valid values:
+      +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+      +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
+    """
+    CONTACT = "CONTACT"
+    CONTACT_EVALUATION = "CONTACT_EVALUATION"
+
+
 @pulumi.type_token("aws-native:connect:RulePublishStatus")
 class RulePublishStatus(_builtins.str, Enum):
     """
@@ -701,9 +910,6 @@ class RuleReferenceType(_builtins.str, Enum):
 
 @pulumi.type_token("aws-native:connect:RuleSendInAppNotificationActionPriority")
 class RuleSendInAppNotificationActionPriority(_builtins.str, Enum):
-    """
-    The priority of the notification.
-    """
     HIGH = "HIGH"
     LOW = "LOW"
 
@@ -955,4 +1161,5 @@ class WorkspaceVisibility(_builtins.str, Enum):
     """
     ALL = "ALL"
     ASSIGNED = "ASSIGNED"
+    PUBLIC = "PUBLIC"
     NONE = "NONE"

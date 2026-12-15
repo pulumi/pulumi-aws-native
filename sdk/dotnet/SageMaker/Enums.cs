@@ -523,6 +523,7 @@ namespace Pulumi.AwsNative.SageMaker
 
         public static ClusterDeepHealthCheckType InstanceStress { get; } = new ClusterDeepHealthCheckType("InstanceStress");
         public static ClusterDeepHealthCheckType InstanceConnectivity { get; } = new ClusterDeepHealthCheckType("InstanceConnectivity");
+        public static ClusterDeepHealthCheckType MultiNodeTrainingValidation { get; } = new ClusterDeepHealthCheckType("MultiNodeTrainingValidation");
 
         public static bool operator ==(ClusterDeepHealthCheckType left, ClusterDeepHealthCheckType right) => left.Equals(right);
         public static bool operator !=(ClusterDeepHealthCheckType left, ClusterDeepHealthCheckType right) => !left.Equals(right);
@@ -688,6 +689,109 @@ namespace Pulumi.AwsNative.SageMaker
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is ClusterOrchestratorSlurmConfigSlurmConfigStrategy other && Equals(other);
         public bool Equals(ClusterOrchestratorSlurmConfigSlurmConfigStrategy other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// When enabled, entities borrow idle compute based on assigned FairShareWeight.
+    /// </summary>
+    [EnumType]
+    public readonly struct ClusterSchedulerConfigSchedulerConfigFairShare : IEquatable<ClusterSchedulerConfigSchedulerConfigFairShare>
+    {
+        private readonly string _value;
+
+        private ClusterSchedulerConfigSchedulerConfigFairShare(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ClusterSchedulerConfigSchedulerConfigFairShare Enabled { get; } = new ClusterSchedulerConfigSchedulerConfigFairShare("Enabled");
+        public static ClusterSchedulerConfigSchedulerConfigFairShare Disabled { get; } = new ClusterSchedulerConfigSchedulerConfigFairShare("Disabled");
+
+        public static bool operator ==(ClusterSchedulerConfigSchedulerConfigFairShare left, ClusterSchedulerConfigSchedulerConfigFairShare right) => left.Equals(right);
+        public static bool operator !=(ClusterSchedulerConfigSchedulerConfigFairShare left, ClusterSchedulerConfigSchedulerConfigFairShare right) => !left.Equals(right);
+
+        public static explicit operator string(ClusterSchedulerConfigSchedulerConfigFairShare value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ClusterSchedulerConfigSchedulerConfigFairShare other && Equals(other);
+        public bool Equals(ClusterSchedulerConfigSchedulerConfigFairShare other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Configuration for sharing idle compute resources across entities.
+    /// </summary>
+    [EnumType]
+    public readonly struct ClusterSchedulerConfigSchedulerConfigIdleResourceSharing : IEquatable<ClusterSchedulerConfigSchedulerConfigIdleResourceSharing>
+    {
+        private readonly string _value;
+
+        private ClusterSchedulerConfigSchedulerConfigIdleResourceSharing(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ClusterSchedulerConfigSchedulerConfigIdleResourceSharing Enabled { get; } = new ClusterSchedulerConfigSchedulerConfigIdleResourceSharing("Enabled");
+        public static ClusterSchedulerConfigSchedulerConfigIdleResourceSharing Disabled { get; } = new ClusterSchedulerConfigSchedulerConfigIdleResourceSharing("Disabled");
+
+        public static bool operator ==(ClusterSchedulerConfigSchedulerConfigIdleResourceSharing left, ClusterSchedulerConfigSchedulerConfigIdleResourceSharing right) => left.Equals(right);
+        public static bool operator !=(ClusterSchedulerConfigSchedulerConfigIdleResourceSharing left, ClusterSchedulerConfigSchedulerConfigIdleResourceSharing right) => !left.Equals(right);
+
+        public static explicit operator string(ClusterSchedulerConfigSchedulerConfigIdleResourceSharing value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ClusterSchedulerConfigSchedulerConfigIdleResourceSharing other && Equals(other);
+        public bool Equals(ClusterSchedulerConfigSchedulerConfigIdleResourceSharing other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Status of the cluster policy.
+    /// </summary>
+    [EnumType]
+    public readonly struct ClusterSchedulerConfigStatus : IEquatable<ClusterSchedulerConfigStatus>
+    {
+        private readonly string _value;
+
+        private ClusterSchedulerConfigStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ClusterSchedulerConfigStatus Creating { get; } = new ClusterSchedulerConfigStatus("Creating");
+        public static ClusterSchedulerConfigStatus CreateFailed { get; } = new ClusterSchedulerConfigStatus("CreateFailed");
+        public static ClusterSchedulerConfigStatus CreateRollbackFailed { get; } = new ClusterSchedulerConfigStatus("CreateRollbackFailed");
+        public static ClusterSchedulerConfigStatus Created { get; } = new ClusterSchedulerConfigStatus("Created");
+        public static ClusterSchedulerConfigStatus Updating { get; } = new ClusterSchedulerConfigStatus("Updating");
+        public static ClusterSchedulerConfigStatus UpdateFailed { get; } = new ClusterSchedulerConfigStatus("UpdateFailed");
+        public static ClusterSchedulerConfigStatus UpdateRollbackFailed { get; } = new ClusterSchedulerConfigStatus("UpdateRollbackFailed");
+        public static ClusterSchedulerConfigStatus Updated { get; } = new ClusterSchedulerConfigStatus("Updated");
+        public static ClusterSchedulerConfigStatus Deleting { get; } = new ClusterSchedulerConfigStatus("Deleting");
+        public static ClusterSchedulerConfigStatus DeleteFailed { get; } = new ClusterSchedulerConfigStatus("DeleteFailed");
+        public static ClusterSchedulerConfigStatus DeleteRollbackFailed { get; } = new ClusterSchedulerConfigStatus("DeleteRollbackFailed");
+        public static ClusterSchedulerConfigStatus Deleted { get; } = new ClusterSchedulerConfigStatus("Deleted");
+
+        public static bool operator ==(ClusterSchedulerConfigStatus left, ClusterSchedulerConfigStatus right) => left.Equals(right);
+        public static bool operator !=(ClusterSchedulerConfigStatus left, ClusterSchedulerConfigStatus right) => !left.Equals(right);
+
+        public static explicit operator string(ClusterSchedulerConfigStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ClusterSchedulerConfigStatus other && Equals(other);
+        public bool Equals(ClusterSchedulerConfigStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -1953,6 +2057,43 @@ namespace Pulumi.AwsNative.SageMaker
     }
 
     /// <summary>
+    /// The current status of the extension. CloudFormation doesn't wait for the extension to finish installing or updating on the cluster nodes. To check progress, use Status and NodeSummary.
+    /// </summary>
+    [EnumType]
+    public readonly struct ExtensionStatus : IEquatable<ExtensionStatus>
+    {
+        private readonly string _value;
+
+        private ExtensionStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ExtensionStatus Creating { get; } = new ExtensionStatus("Creating");
+        public static ExtensionStatus Active { get; } = new ExtensionStatus("Active");
+        public static ExtensionStatus CreateFailed { get; } = new ExtensionStatus("CreateFailed");
+        public static ExtensionStatus Updating { get; } = new ExtensionStatus("Updating");
+        public static ExtensionStatus Deleting { get; } = new ExtensionStatus("Deleting");
+        public static ExtensionStatus DeleteFailed { get; } = new ExtensionStatus("DeleteFailed");
+        public static ExtensionStatus Degraded { get; } = new ExtensionStatus("Degraded");
+        public static ExtensionStatus UpdateFailed { get; } = new ExtensionStatus("UpdateFailed");
+
+        public static bool operator ==(ExtensionStatus left, ExtensionStatus right) => left.Equals(right);
+        public static bool operator !=(ExtensionStatus left, ExtensionStatus right) => !left.Equals(right);
+
+        public static explicit operator string(ExtensionStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ExtensionStatus other && Equals(other);
+        public bool Equals(ExtensionStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The value type of a feature. Valid values are Integral, Fractional, or String.
     /// </summary>
     [EnumType]
@@ -2513,6 +2654,71 @@ namespace Pulumi.AwsNative.SageMaker
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is InferenceExperimentType other && Equals(other);
         public bool Equals(InferenceExperimentType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// How the router prefers this routing target's destinations. LocalRegionFirst (the default) uses destinations in the router's Region first, then the others, each group in the order listed. InstancePoolOrder, for asynchronous routing targets only, tries destinations in order of the best instance pool they can serve from now. In both, degraded destinations are used after the others. If omitted, LocalRegionFirst is used and returned.
+    /// </summary>
+    [EnumType]
+    public readonly struct InferenceRouterRoutingTargetRoutingPreference : IEquatable<InferenceRouterRoutingTargetRoutingPreference>
+    {
+        private readonly string _value;
+
+        private InferenceRouterRoutingTargetRoutingPreference(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static InferenceRouterRoutingTargetRoutingPreference LocalRegionFirst { get; } = new InferenceRouterRoutingTargetRoutingPreference("LocalRegionFirst");
+        public static InferenceRouterRoutingTargetRoutingPreference InstancePoolOrder { get; } = new InferenceRouterRoutingTargetRoutingPreference("InstancePoolOrder");
+
+        public static bool operator ==(InferenceRouterRoutingTargetRoutingPreference left, InferenceRouterRoutingTargetRoutingPreference right) => left.Equals(right);
+        public static bool operator !=(InferenceRouterRoutingTargetRoutingPreference left, InferenceRouterRoutingTargetRoutingPreference right) => !left.Equals(right);
+
+        public static explicit operator string(InferenceRouterRoutingTargetRoutingPreference value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is InferenceRouterRoutingTargetRoutingPreference other && Equals(other);
+        public bool Equals(InferenceRouterRoutingTargetRoutingPreference other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Where the Inference Router's most recent configuration write has got to. Writes commit synchronously; propagation to the data plane is asynchronous.
+    /// </summary>
+    [EnumType]
+    public readonly struct InferenceRouterStatus : IEquatable<InferenceRouterStatus>
+    {
+        private readonly string _value;
+
+        private InferenceRouterStatus(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static InferenceRouterStatus InService { get; } = new InferenceRouterStatus("InService");
+        public static InferenceRouterStatus Creating { get; } = new InferenceRouterStatus("Creating");
+        public static InferenceRouterStatus Updating { get; } = new InferenceRouterStatus("Updating");
+        public static InferenceRouterStatus Failed { get; } = new InferenceRouterStatus("Failed");
+        public static InferenceRouterStatus Deleting { get; } = new InferenceRouterStatus("Deleting");
+
+        public static bool operator ==(InferenceRouterStatus left, InferenceRouterStatus right) => left.Equals(right);
+        public static bool operator !=(InferenceRouterStatus left, InferenceRouterStatus right) => !left.Equals(right);
+
+        public static explicit operator string(InferenceRouterStatus value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is InferenceRouterStatus other && Equals(other);
+        public bool Equals(InferenceRouterStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

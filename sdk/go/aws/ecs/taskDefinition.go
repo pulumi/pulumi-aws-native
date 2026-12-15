@@ -366,6 +366,9 @@ type TaskDefinition struct {
 	//  IAM roles for tasks on Windows require that the ``-EnableTaskIAMRole`` option is set when you launch the Amazon ECS-optimized Windows AMI. Your containers must also run some configuration code to use the feature. For more information, see [Windows IAM roles for tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/windows_task_IAM_roles.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//   String validation is done on the ECS side. If an invalid string value is given for ``TaskRoleArn``, it may cause the Cloudformation job to hang.
 	TaskRoleArn pulumi.StringPtrOutput `pulumi:"taskRoleArn"`
+	// The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+	//   Trusted execution is supported only for Amazon ECS Managed Instances.
+	TrustedExecutionConfiguration TaskDefinitionTrustedExecutionConfigurationPtrOutput `pulumi:"trustedExecutionConfiguration"`
 	// The list of data volume definitions for the task. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//   The ``host`` and ``sourcePath`` parameters aren't supported for tasks run on FARGATElong.
 	Volumes TaskDefinitionVolumeArrayOutput `pulumi:"volumes"`
@@ -514,6 +517,9 @@ type taskDefinitionArgs struct {
 	//  IAM roles for tasks on Windows require that the ``-EnableTaskIAMRole`` option is set when you launch the Amazon ECS-optimized Windows AMI. Your containers must also run some configuration code to use the feature. For more information, see [Windows IAM roles for tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/windows_task_IAM_roles.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//   String validation is done on the ECS side. If an invalid string value is given for ``TaskRoleArn``, it may cause the Cloudformation job to hang.
 	TaskRoleArn *string `pulumi:"taskRoleArn"`
+	// The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+	//   Trusted execution is supported only for Amazon ECS Managed Instances.
+	TrustedExecutionConfiguration *TaskDefinitionTrustedExecutionConfiguration `pulumi:"trustedExecutionConfiguration"`
 	// The list of data volume definitions for the task. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//   The ``host`` and ``sourcePath`` parameters aren't supported for tasks run on FARGATElong.
 	Volumes []TaskDefinitionVolume `pulumi:"volumes"`
@@ -598,6 +604,9 @@ type TaskDefinitionArgs struct {
 	//  IAM roles for tasks on Windows require that the ``-EnableTaskIAMRole`` option is set when you launch the Amazon ECS-optimized Windows AMI. Your containers must also run some configuration code to use the feature. For more information, see [Windows IAM roles for tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/windows_task_IAM_roles.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//   String validation is done on the ECS side. If an invalid string value is given for ``TaskRoleArn``, it may cause the Cloudformation job to hang.
 	TaskRoleArn pulumi.StringPtrInput
+	// The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+	//   Trusted execution is supported only for Amazon ECS Managed Instances.
+	TrustedExecutionConfiguration TaskDefinitionTrustedExecutionConfigurationPtrInput
 	// The list of data volume definitions for the task. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon Elastic Container Service Developer Guide*.
 	//   The ``host`` and ``sourcePath`` parameters aren't supported for tasks run on FARGATElong.
 	Volumes TaskDefinitionVolumeArrayInput
@@ -781,6 +790,15 @@ func (o TaskDefinitionOutput) TaskDefinitionArn() pulumi.StringOutput {
 //	 String validation is done on the ECS side. If an invalid string value is given for ``TaskRoleArn``, it may cause the Cloudformation job to hang.
 func (o TaskDefinitionOutput) TaskRoleArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TaskDefinition) pulumi.StringPtrOutput { return v.TaskRoleArn }).(pulumi.StringPtrOutput)
+}
+
+// The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+//
+//	Trusted execution is supported only for Amazon ECS Managed Instances.
+func (o TaskDefinitionOutput) TrustedExecutionConfiguration() TaskDefinitionTrustedExecutionConfigurationPtrOutput {
+	return o.ApplyT(func(v *TaskDefinition) TaskDefinitionTrustedExecutionConfigurationPtrOutput {
+		return v.TrustedExecutionConfiguration
+	}).(TaskDefinitionTrustedExecutionConfigurationPtrOutput)
 }
 
 // The list of data volume definitions for the task. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon Elastic Container Service Developer Guide*.

@@ -70,6 +70,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         /// The description for the gateway.
         /// </summary>
         public readonly string? Description;
+        public readonly Outputs.GatewayDomainOverride? DomainOverride;
         /// <summary>
         /// The exception level for the gateway.
         /// </summary>
@@ -120,6 +121,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         public readonly Outputs.GatewayWafConfiguration? WafConfiguration;
         public readonly string? WebAclArn;
         public readonly Outputs.GatewayWorkloadIdentityDetails? WorkloadIdentityDetails;
+        public readonly string? WorkloadIdentityTemplateArn;
 
         [OutputConstructor]
         private GetGatewayResult(
@@ -130,6 +132,8 @@ namespace Pulumi.AwsNative.BedrockAgentCore
             string? createdAt,
 
             string? description,
+
+            Outputs.GatewayDomainOverride? domainOverride,
 
             Pulumi.AwsNative.BedrockAgentCore.GatewayExceptionLevel? exceptionLevel,
 
@@ -165,12 +169,15 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
             string? webAclArn,
 
-            Outputs.GatewayWorkloadIdentityDetails? workloadIdentityDetails)
+            Outputs.GatewayWorkloadIdentityDetails? workloadIdentityDetails,
+
+            string? workloadIdentityTemplateArn)
         {
             AuthorizerConfiguration = authorizerConfiguration;
             AuthorizerType = authorizerType;
             CreatedAt = createdAt;
             Description = description;
+            DomainOverride = domainOverride;
             ExceptionLevel = exceptionLevel;
             GatewayArn = gatewayArn;
             GatewayIdentifier = gatewayIdentifier;
@@ -189,6 +196,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore
             WafConfiguration = wafConfiguration;
             WebAclArn = webAclArn;
             WorkloadIdentityDetails = workloadIdentityDetails;
+            WorkloadIdentityTemplateArn = workloadIdentityTemplateArn;
         }
     }
 }

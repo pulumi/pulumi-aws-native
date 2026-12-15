@@ -46,6 +46,7 @@ export interface GetAiPromptResult {
      * The description of the AI Prompt.
      */
     readonly description?: string;
+    readonly inferenceConfiguration?: outputs.wisdom.AiPromptAiPromptInferenceConfiguration;
     /**
      * The identifier of the model used for this AI Prompt. The following model Ids are supported:
      *
@@ -69,6 +70,10 @@ export interface GetAiPromptResult {
      */
     readonly modelId?: string;
     readonly modifiedTimeSeconds?: number;
+    /**
+     * The tags used to organize, track, or control access for this resource.
+     */
+    readonly tags?: {[key: string]: string};
     /**
      * The configuration of the prompt template for this AI Prompt.
      */

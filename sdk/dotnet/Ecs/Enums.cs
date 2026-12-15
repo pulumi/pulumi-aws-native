@@ -1141,6 +1141,9 @@ namespace Pulumi.AwsNative.Ecs
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// The log level of the Service Connect proxy container. Set the log level to ``debug`` to collect more detailed proxy logs when you troubleshoot connectivity issues between services, and set it back to ``info`` when you finish. Debug logging increases the volume of logs that the proxy container writes. If you don't specify a log level, the default is ``info``.
+    /// </summary>
     [EnumType]
     public readonly struct ServiceConnectContainerConfigurationLogLevel : IEquatable<ServiceConnectContainerConfigurationLogLevel>
     {
@@ -1431,6 +1434,12 @@ namespace Pulumi.AwsNative.Ecs
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// The protocol that the gateway uses to perform health checks.
+    ///  Valid values:
+    ///   +  ``HTTP`` - Health checks are performed over HTTP.
+    ///   +  ``HTTPS`` - Health checks are performed over HTTPS.
+    /// </summary>
     [EnumType]
     public readonly struct ServiceGatewayConnectorHealthCheckHealthCheckProtocol : IEquatable<ServiceGatewayConnectorHealthCheckHealthCheckProtocol>
     {
@@ -1832,6 +1841,41 @@ namespace Pulumi.AwsNative.Ecs
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is TaskDefinitionPortMappingAppProtocol other && Equals(other);
         public bool Equals(TaskDefinitionPortMappingAppProtocol other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The isolation mode for tasks that use this task definition. The isolation mode determines how a task is isolated from other tasks on the same Amazon EC2 instance.
+    ///   +  ``SHARED``: The task shares the underlying Amazon EC2 instance with other tasks. This is the default isolation mode.
+    ///   +  ``ISOLATED_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System. Each task's sandbox is isolated from every other task's sandbox on the same Amazon EC2 instance, so one task can't access another task's memory or storage. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+    ///   +  ``CONFIDENTIAL_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System, with cryptographic attestation. The host can't access the sandbox's memory or storage, and only the approved workload can decrypt data that you encrypt with your KMSlong key. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+    /// </summary>
+    [EnumType]
+    public readonly struct TaskDefinitionTrustedExecutionConfigurationIsolationMode : IEquatable<TaskDefinitionTrustedExecutionConfigurationIsolationMode>
+    {
+        private readonly string _value;
+
+        private TaskDefinitionTrustedExecutionConfigurationIsolationMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static TaskDefinitionTrustedExecutionConfigurationIsolationMode Shared { get; } = new TaskDefinitionTrustedExecutionConfigurationIsolationMode("SHARED");
+        public static TaskDefinitionTrustedExecutionConfigurationIsolationMode IsolatedSandbox { get; } = new TaskDefinitionTrustedExecutionConfigurationIsolationMode("ISOLATED_SANDBOX");
+        public static TaskDefinitionTrustedExecutionConfigurationIsolationMode ConfidentialSandbox { get; } = new TaskDefinitionTrustedExecutionConfigurationIsolationMode("CONFIDENTIAL_SANDBOX");
+
+        public static bool operator ==(TaskDefinitionTrustedExecutionConfigurationIsolationMode left, TaskDefinitionTrustedExecutionConfigurationIsolationMode right) => left.Equals(right);
+        public static bool operator !=(TaskDefinitionTrustedExecutionConfigurationIsolationMode left, TaskDefinitionTrustedExecutionConfigurationIsolationMode right) => !left.Equals(right);
+
+        public static explicit operator string(TaskDefinitionTrustedExecutionConfigurationIsolationMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is TaskDefinitionTrustedExecutionConfigurationIsolationMode other && Equals(other);
+        public bool Equals(TaskDefinitionTrustedExecutionConfigurationIsolationMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

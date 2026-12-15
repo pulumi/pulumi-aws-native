@@ -35,6 +35,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Artifact{}
 	case "aws-native:sagemaker:Cluster":
 		r = &Cluster{}
+	case "aws-native:sagemaker:ClusterSchedulerConfig":
+		r = &ClusterSchedulerConfig{}
 	case "aws-native:sagemaker:CodeRepository":
 		r = &CodeRepository{}
 	case "aws-native:sagemaker:ComputeQuota":
@@ -53,10 +55,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Endpoint{}
 	case "aws-native:sagemaker:EndpointConfig":
 		r = &EndpointConfig{}
+	case "aws-native:sagemaker:EndpointPolicy":
+		r = &EndpointPolicy{}
 	case "aws-native:sagemaker:Experiment":
 		r = &Experiment{}
 	case "aws-native:sagemaker:ExperimentTrialComponent":
 		r = &ExperimentTrialComponent{}
+	case "aws-native:sagemaker:Extension":
+		r = &Extension{}
 	case "aws-native:sagemaker:FeatureGroup":
 		r = &FeatureGroup{}
 	case "aws-native:sagemaker:Hub":
@@ -71,6 +77,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &InferenceComponent{}
 	case "aws-native:sagemaker:InferenceExperiment":
 		r = &InferenceExperiment{}
+	case "aws-native:sagemaker:InferenceRouter":
+		r = &InferenceRouter{}
 	case "aws-native:sagemaker:MlflowApp":
 		r = &MlflowApp{}
 	case "aws-native:sagemaker:MlflowTrackingServer":

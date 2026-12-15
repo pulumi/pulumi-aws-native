@@ -37,6 +37,8 @@ type LookupPolicyEngineResult struct {
 	PolicyEngineArn *string `pulumi:"policyEngineArn"`
 	// The unique identifier for the policy engine
 	PolicyEngineId *string `pulumi:"policyEngineId"`
+	// The policy information provider configurations associated with the policy engine, keyed by provider template id.
+	PolicyInformationProviderConfiguration map[string]PolicyEnginePolicyInformationProviderConfiguration `pulumi:"policyInformationProviderConfiguration"`
 	// The current status of the policy engine
 	Status *PolicyEngineStatus `pulumi:"status"`
 	// Additional information about the policy engine status
@@ -93,6 +95,13 @@ func (o LookupPolicyEngineResultOutput) PolicyEngineArn() pulumi.StringPtrOutput
 // The unique identifier for the policy engine
 func (o LookupPolicyEngineResultOutput) PolicyEngineId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupPolicyEngineResult) *string { return v.PolicyEngineId }).(pulumi.StringPtrOutput)
+}
+
+// The policy information provider configurations associated with the policy engine, keyed by provider template id.
+func (o LookupPolicyEngineResultOutput) PolicyInformationProviderConfiguration() PolicyEnginePolicyInformationProviderConfigurationMapOutput {
+	return o.ApplyT(func(v LookupPolicyEngineResult) map[string]PolicyEnginePolicyInformationProviderConfiguration {
+		return v.PolicyInformationProviderConfiguration
+	}).(PolicyEnginePolicyInformationProviderConfigurationMapOutput)
 }
 
 // The current status of the policy engine

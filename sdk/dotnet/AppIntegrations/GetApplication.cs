@@ -12,19 +12,19 @@ namespace Pulumi.AwsNative.AppIntegrations
     public static class GetApplication
     {
         /// <summary>
-        /// Resource Type definition for AWS:AppIntegrations::Application
+        /// Resource Type definition for AWS::AppIntegrations::Application
         /// </summary>
         public static Task<GetApplicationResult> InvokeAsync(GetApplicationArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetApplicationResult>("aws-native:appintegrations:getApplication", args ?? new GetApplicationArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Resource Type definition for AWS:AppIntegrations::Application
+        /// Resource Type definition for AWS::AppIntegrations::Application
         /// </summary>
         public static Output<GetApplicationResult> Invoke(GetApplicationInvokeArgs args, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetApplicationResult>("aws-native:appintegrations:getApplication", args ?? new GetApplicationInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Resource Type definition for AWS:AppIntegrations::Application
+        /// Resource Type definition for AWS::AppIntegrations::Application
         /// </summary>
         public static Output<GetApplicationResult> Invoke(GetApplicationInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetApplicationResult>("aws-native:appintegrations:getApplication", args ?? new GetApplicationInvokeArgs(), options.WithDefaults());
@@ -68,37 +68,49 @@ namespace Pulumi.AwsNative.AppIntegrations
         /// </summary>
         public readonly string? ApplicationArn;
         /// <summary>
-        /// The application configuration. Cannot be used when IsService is true.
+        /// The configuration settings for the application. Can't be used when IsService is true.
         /// </summary>
         public readonly Outputs.ApplicationConfig? ApplicationConfig;
         /// <summary>
-        /// Application source config
+        /// The configuration for where the application should be loaded from.
         /// </summary>
         public readonly Outputs.ApplicationSourceConfigProperties? ApplicationSourceConfig;
         /// <summary>
-        /// The type of application
+        /// The type of application.
         /// </summary>
         public readonly Pulumi.AwsNative.AppIntegrations.ApplicationType? ApplicationType;
         /// <summary>
-        /// The application description.
+        /// The authentication settings that Connect Customer uses to call the external application endpoint. Required when ApplicationType is A2A_SERVER.
+        /// </summary>
+        public readonly Outputs.ApplicationAuthConfig? AuthConfig;
+        /// <summary>
+        /// The description of the application.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// The id of the application.
+        /// A unique identifier for the application.
         /// </summary>
         public readonly string? Id;
         /// <summary>
-        /// The iframe configuration
+        /// The iframe configuration for the application.
         /// </summary>
         public readonly Outputs.ApplicationIframeConfig? IframeConfig;
         /// <summary>
-        /// The initialization timeout in milliseconds. Required when IsService is true.
+        /// The maximum time in milliseconds allowed to establish a connection with the workspace. Required when IsService is true.
         /// </summary>
         public readonly int? InitializationTimeout;
         /// <summary>
-        /// Indicates if the application is a service
+        /// Indicates whether the application is a service.
         /// </summary>
         public readonly bool? IsService;
+        /// <summary>
+        /// The region in which the application was last modified.
+        /// </summary>
+        public readonly string? LastModifiedRegion;
+        /// <summary>
+        /// The last modified time of the application.
+        /// </summary>
+        public readonly string? LastModifiedTime;
         /// <summary>
         /// The name of the application.
         /// </summary>
@@ -112,7 +124,7 @@ namespace Pulumi.AwsNative.AppIntegrations
         /// </summary>
         public readonly ImmutableArray<string> Permissions;
         /// <summary>
-        /// The tags (keys and values) associated with the application.
+        /// The tags used to organize, track, or control access for this resource.
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
 
@@ -126,6 +138,8 @@ namespace Pulumi.AwsNative.AppIntegrations
 
             Pulumi.AwsNative.AppIntegrations.ApplicationType? applicationType,
 
+            Outputs.ApplicationAuthConfig? authConfig,
+
             string? description,
 
             string? id,
@@ -135,6 +149,10 @@ namespace Pulumi.AwsNative.AppIntegrations
             int? initializationTimeout,
 
             bool? isService,
+
+            string? lastModifiedRegion,
+
+            string? lastModifiedTime,
 
             string? name,
 
@@ -148,11 +166,14 @@ namespace Pulumi.AwsNative.AppIntegrations
             ApplicationConfig = applicationConfig;
             ApplicationSourceConfig = applicationSourceConfig;
             ApplicationType = applicationType;
+            AuthConfig = authConfig;
             Description = description;
             Id = id;
             IframeConfig = iframeConfig;
             InitializationTimeout = initializationTimeout;
             IsService = isService;
+            LastModifiedRegion = lastModifiedRegion;
+            LastModifiedTime = lastModifiedTime;
             Name = name;
             Namespace = @namespace;
             Permissions = permissions;

@@ -78,11 +78,24 @@ type AccountPolicy struct {
 	AccountId pulumi.StringOutput `pulumi:"accountId"`
 	// The body of the policy document you want to use for this topic.
 	//
-	// You can only add one policy per PolicyType.
+	// Each account can have one data protection policy and one subscription filter policy in each Region. Field index, transformer, metric extraction and retention policy types allow more than one policy, up to the limit for that type in the PutAccountPolicy API reference.
 	//
 	// The policy must be in JSON string format.
 	//
 	// Length Constraints: Maximum length of 30720
+	//
+	// **Retention policy**
+	//
+	// A retention policy must include the following attributes in a JSON block:
+	//
+	// * retentionInDays The number of days to retain log events. Valid values are 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, and 3653. To retain log events indefinitely, specify the string NEVER_EXPIRE.
+	// * enforcementMode Specifies which log groups the policy applies to. Valid values are NEW_ONLY and RETROACTIVE. RETROACTIVE applies the policy to every log group that matches the selection criteria, including log groups that existed before you created the policy. NEW_ONLY applies the policy only to log groups that are created after you create the policy. Log groups that already existed when you created the policy keep their own retention period.
+	//
+	// The following is an example of a retention policy document: {"retentionInDays": 90, "enforcementMode": "RETROACTIVE"}
+	//
+	// Each account can have up to 20 account-level retention policies in each Region. Account-level retention policies require a minimum retention period of 30 days. A retention policy takes effect 24 hours after you create it. If you update a policy, the new retention period takes effect 24 hours after the update, and the previous retention period stays in effect until then.
+	//
+	// An account-level retention policy replaces the retention period set on a log group, including when the log group's own retention period is longer. For example, if a log group is set to retain log events for 10 years and you create a retention policy that sets a 90-day retention period for that log group, CloudWatch Logs deletes the log events in that log group that are older than 90 days.
 	PolicyDocument pulumi.StringOutput `pulumi:"policyDocument"`
 	// The name of the account policy
 	PolicyName pulumi.StringOutput `pulumi:"policyName"`
@@ -90,7 +103,7 @@ type AccountPolicy struct {
 	PolicyType AccountPolicyPolicyTypeOutput `pulumi:"policyType"`
 	// Scope for policy application
 	Scope AccountPolicyScopePtrOutput `pulumi:"scope"`
-	// Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes
+	// Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes. If PolicyType is RETENTION_POLICY, the only supported SelectionCriteria filter is LogGroupNamePrefix, for example LogGroupNamePrefix = "/aws/lambda". If you omit SelectionCriteria, the retention policy applies to all log groups in the account.
 	SelectionCriteria pulumi.StringPtrOutput `pulumi:"selectionCriteria"`
 }
 
@@ -153,11 +166,24 @@ func AccountPolicyExists(ctx *pulumi.Context,
 type accountPolicyArgs struct {
 	// The body of the policy document you want to use for this topic.
 	//
-	// You can only add one policy per PolicyType.
+	// Each account can have one data protection policy and one subscription filter policy in each Region. Field index, transformer, metric extraction and retention policy types allow more than one policy, up to the limit for that type in the PutAccountPolicy API reference.
 	//
 	// The policy must be in JSON string format.
 	//
 	// Length Constraints: Maximum length of 30720
+	//
+	// **Retention policy**
+	//
+	// A retention policy must include the following attributes in a JSON block:
+	//
+	// * retentionInDays The number of days to retain log events. Valid values are 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, and 3653. To retain log events indefinitely, specify the string NEVER_EXPIRE.
+	// * enforcementMode Specifies which log groups the policy applies to. Valid values are NEW_ONLY and RETROACTIVE. RETROACTIVE applies the policy to every log group that matches the selection criteria, including log groups that existed before you created the policy. NEW_ONLY applies the policy only to log groups that are created after you create the policy. Log groups that already existed when you created the policy keep their own retention period.
+	//
+	// The following is an example of a retention policy document: {"retentionInDays": 90, "enforcementMode": "RETROACTIVE"}
+	//
+	// Each account can have up to 20 account-level retention policies in each Region. Account-level retention policies require a minimum retention period of 30 days. A retention policy takes effect 24 hours after you create it. If you update a policy, the new retention period takes effect 24 hours after the update, and the previous retention period stays in effect until then.
+	//
+	// An account-level retention policy replaces the retention period set on a log group, including when the log group's own retention period is longer. For example, if a log group is set to retain log events for 10 years and you create a retention policy that sets a 90-day retention period for that log group, CloudWatch Logs deletes the log events in that log group that are older than 90 days.
 	PolicyDocument string `pulumi:"policyDocument"`
 	// The name of the account policy
 	PolicyName *string `pulumi:"policyName"`
@@ -165,7 +191,7 @@ type accountPolicyArgs struct {
 	PolicyType AccountPolicyPolicyType `pulumi:"policyType"`
 	// Scope for policy application
 	Scope *AccountPolicyScope `pulumi:"scope"`
-	// Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes
+	// Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes. If PolicyType is RETENTION_POLICY, the only supported SelectionCriteria filter is LogGroupNamePrefix, for example LogGroupNamePrefix = "/aws/lambda". If you omit SelectionCriteria, the retention policy applies to all log groups in the account.
 	SelectionCriteria *string `pulumi:"selectionCriteria"`
 }
 
@@ -173,11 +199,24 @@ type accountPolicyArgs struct {
 type AccountPolicyArgs struct {
 	// The body of the policy document you want to use for this topic.
 	//
-	// You can only add one policy per PolicyType.
+	// Each account can have one data protection policy and one subscription filter policy in each Region. Field index, transformer, metric extraction and retention policy types allow more than one policy, up to the limit for that type in the PutAccountPolicy API reference.
 	//
 	// The policy must be in JSON string format.
 	//
 	// Length Constraints: Maximum length of 30720
+	//
+	// **Retention policy**
+	//
+	// A retention policy must include the following attributes in a JSON block:
+	//
+	// * retentionInDays The number of days to retain log events. Valid values are 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, and 3653. To retain log events indefinitely, specify the string NEVER_EXPIRE.
+	// * enforcementMode Specifies which log groups the policy applies to. Valid values are NEW_ONLY and RETROACTIVE. RETROACTIVE applies the policy to every log group that matches the selection criteria, including log groups that existed before you created the policy. NEW_ONLY applies the policy only to log groups that are created after you create the policy. Log groups that already existed when you created the policy keep their own retention period.
+	//
+	// The following is an example of a retention policy document: {"retentionInDays": 90, "enforcementMode": "RETROACTIVE"}
+	//
+	// Each account can have up to 20 account-level retention policies in each Region. Account-level retention policies require a minimum retention period of 30 days. A retention policy takes effect 24 hours after you create it. If you update a policy, the new retention period takes effect 24 hours after the update, and the previous retention period stays in effect until then.
+	//
+	// An account-level retention policy replaces the retention period set on a log group, including when the log group's own retention period is longer. For example, if a log group is set to retain log events for 10 years and you create a retention policy that sets a 90-day retention period for that log group, CloudWatch Logs deletes the log events in that log group that are older than 90 days.
 	PolicyDocument pulumi.StringInput
 	// The name of the account policy
 	PolicyName pulumi.StringPtrInput
@@ -185,7 +224,7 @@ type AccountPolicyArgs struct {
 	PolicyType AccountPolicyPolicyTypeInput
 	// Scope for policy application
 	Scope AccountPolicyScopePtrInput
-	// Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes
+	// Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes. If PolicyType is RETENTION_POLICY, the only supported SelectionCriteria filter is LogGroupNamePrefix, for example LogGroupNamePrefix = "/aws/lambda". If you omit SelectionCriteria, the retention policy applies to all log groups in the account.
 	SelectionCriteria pulumi.StringPtrInput
 }
 
@@ -233,11 +272,24 @@ func (o AccountPolicyOutput) AccountId() pulumi.StringOutput {
 
 // The body of the policy document you want to use for this topic.
 //
-// You can only add one policy per PolicyType.
+// Each account can have one data protection policy and one subscription filter policy in each Region. Field index, transformer, metric extraction and retention policy types allow more than one policy, up to the limit for that type in the PutAccountPolicy API reference.
 //
 // The policy must be in JSON string format.
 //
 // Length Constraints: Maximum length of 30720
+//
+// **Retention policy**
+//
+// A retention policy must include the following attributes in a JSON block:
+//
+// * retentionInDays The number of days to retain log events. Valid values are 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, and 3653. To retain log events indefinitely, specify the string NEVER_EXPIRE.
+// * enforcementMode Specifies which log groups the policy applies to. Valid values are NEW_ONLY and RETROACTIVE. RETROACTIVE applies the policy to every log group that matches the selection criteria, including log groups that existed before you created the policy. NEW_ONLY applies the policy only to log groups that are created after you create the policy. Log groups that already existed when you created the policy keep their own retention period.
+//
+// The following is an example of a retention policy document: {"retentionInDays": 90, "enforcementMode": "RETROACTIVE"}
+//
+// Each account can have up to 20 account-level retention policies in each Region. Account-level retention policies require a minimum retention period of 30 days. A retention policy takes effect 24 hours after you create it. If you update a policy, the new retention period takes effect 24 hours after the update, and the previous retention period stays in effect until then.
+//
+// An account-level retention policy replaces the retention period set on a log group, including when the log group's own retention period is longer. For example, if a log group is set to retain log events for 10 years and you create a retention policy that sets a 90-day retention period for that log group, CloudWatch Logs deletes the log events in that log group that are older than 90 days.
 func (o AccountPolicyOutput) PolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccountPolicy) pulumi.StringOutput { return v.PolicyDocument }).(pulumi.StringOutput)
 }
@@ -257,7 +309,7 @@ func (o AccountPolicyOutput) Scope() AccountPolicyScopePtrOutput {
 	return o.ApplyT(func(v *AccountPolicy) AccountPolicyScopePtrOutput { return v.Scope }).(AccountPolicyScopePtrOutput)
 }
 
-// Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes
+// Log group  selection criteria to apply policy only to a subset of log groups. SelectionCriteria string can be up to 25KB and cloudwatchlogs determines the length of selectionCriteria by using its UTF-8 bytes. If PolicyType is RETENTION_POLICY, the only supported SelectionCriteria filter is LogGroupNamePrefix, for example LogGroupNamePrefix = "/aws/lambda". If you omit SelectionCriteria, the retention policy applies to all log groups in the account.
 func (o AccountPolicyOutput) SelectionCriteria() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccountPolicy) pulumi.StringPtrOutput { return v.SelectionCriteria }).(pulumi.StringPtrOutput)
 }

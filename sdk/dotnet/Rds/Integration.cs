@@ -34,6 +34,9 @@ namespace Pulumi.AwsNative.Rds
         [Output("dataFilter")]
         public Output<string?> DataFilter { get; private set; } = null!;
 
+        [Output("dataRules")]
+        public Output<string?> DataRules { get; private set; } = null!;
+
         /// <summary>
         /// A description of the integration.
         /// </summary>
@@ -64,8 +67,11 @@ namespace Pulumi.AwsNative.Rds
         [Output("sourceArn")]
         public Output<string> SourceArn { get; private set; } = null!;
 
+        [Output("statistics")]
+        public Output<Outputs.IntegrationStatistics> Statistics { get; private set; } = null!;
+
         /// <summary>
-        /// A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+        /// An optional array of key-value pairs to apply to this integration.
         /// </summary>
         [Output("tags")]
         public Output<ImmutableArray<Pulumi.AwsNative.Outputs.Tag>> Tags { get; private set; } = null!;
@@ -147,6 +153,9 @@ namespace Pulumi.AwsNative.Rds
         [Input("dataFilter")]
         public Input<string>? DataFilter { get; set; }
 
+        [Input("dataRules")]
+        public Input<string>? DataRules { get; set; }
+
         /// <summary>
         /// A description of the integration.
         /// </summary>
@@ -175,7 +184,7 @@ namespace Pulumi.AwsNative.Rds
         private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;
 
         /// <summary>
-        /// A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+        /// An optional array of key-value pairs to apply to this integration.
         /// </summary>
         public InputList<Pulumi.AwsNative.Inputs.TagArgs> Tags
         {

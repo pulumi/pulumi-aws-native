@@ -70,6 +70,10 @@ export interface GetRuntimeResult {
      */
     readonly filesystemConfigurations?: outputs.bedrockagentcore.RuntimeFilesystemConfiguration[];
     /**
+     * Lifecycle hooks for the agent runtime
+     */
+    readonly hooksConfiguration?: outputs.bedrockagentcore.RuntimeHooksConfiguration;
+    /**
      * When resource was last updated
      */
     readonly lastUpdatedAt?: string;
@@ -94,6 +98,10 @@ export interface GetRuntimeResult {
      */
     readonly requestHeaderConfiguration?: outputs.bedrockagentcore.RuntimeRequestHeaderConfiguration;
     /**
+     * Resource configurations for the agent runtime
+     */
+    readonly resourceConfigurations?: outputs.bedrockagentcore.RuntimeResourceConfiguration[];
+    /**
      * Amazon Resource Name (ARN) of an IAM role
      */
     readonly roleArn?: string;
@@ -109,6 +117,7 @@ export interface GetRuntimeResult {
      * Workload identity details for the agent
      */
     readonly workloadIdentityDetails?: outputs.bedrockagentcore.RuntimeWorkloadIdentityDetails;
+    readonly workloadIdentityTemplateArn?: string;
 }
 /**
  * Resource Type definition for AWS::BedrockAgentCore::Runtime

@@ -5,6 +5,16 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { CimdPolicyArgs } from "./cimdPolicy";
+export type CimdPolicy = import("./cimdPolicy").CimdPolicy;
+export const CimdPolicy: typeof import("./cimdPolicy").CimdPolicy = null as any;
+utilities.lazyLoad(exports, ["CimdPolicy"], () => require("./cimdPolicy"));
+
+export { GetCimdPolicyArgs, GetCimdPolicyResult, GetCimdPolicyOutputArgs } from "./getCimdPolicy";
+export const getCimdPolicy: typeof import("./getCimdPolicy").getCimdPolicy = null as any;
+export const getCimdPolicyOutput: typeof import("./getCimdPolicy").getCimdPolicyOutput = null as any;
+utilities.lazyLoad(exports, ["getCimdPolicy","getCimdPolicyOutput"], () => require("./getCimdPolicy"));
+
 export { GetIdentityPoolArgs, GetIdentityPoolResult, GetIdentityPoolOutputArgs } from "./getIdentityPool";
 export const getIdentityPool: typeof import("./getIdentityPool").getIdentityPool = null as any;
 export const getIdentityPoolOutput: typeof import("./getIdentityPool").getIdentityPoolOutput = null as any;
@@ -45,6 +55,11 @@ export const getUserPoolClient: typeof import("./getUserPoolClient").getUserPool
 export const getUserPoolClientOutput: typeof import("./getUserPoolClient").getUserPoolClientOutput = null as any;
 utilities.lazyLoad(exports, ["getUserPoolClient","getUserPoolClientOutput"], () => require("./getUserPoolClient"));
 
+export { GetUserPoolClientSessionConfigurationAttachmentArgs, GetUserPoolClientSessionConfigurationAttachmentResult, GetUserPoolClientSessionConfigurationAttachmentOutputArgs } from "./getUserPoolClientSessionConfigurationAttachment";
+export const getUserPoolClientSessionConfigurationAttachment: typeof import("./getUserPoolClientSessionConfigurationAttachment").getUserPoolClientSessionConfigurationAttachment = null as any;
+export const getUserPoolClientSessionConfigurationAttachmentOutput: typeof import("./getUserPoolClientSessionConfigurationAttachment").getUserPoolClientSessionConfigurationAttachmentOutput = null as any;
+utilities.lazyLoad(exports, ["getUserPoolClientSessionConfigurationAttachment","getUserPoolClientSessionConfigurationAttachmentOutput"], () => require("./getUserPoolClientSessionConfigurationAttachment"));
+
 export { GetUserPoolDomainArgs, GetUserPoolDomainResult, GetUserPoolDomainOutputArgs } from "./getUserPoolDomain";
 export const getUserPoolDomain: typeof import("./getUserPoolDomain").getUserPoolDomain = null as any;
 export const getUserPoolDomainOutput: typeof import("./getUserPoolDomain").getUserPoolDomainOutput = null as any;
@@ -74,6 +89,11 @@ export { GetUserPoolRiskConfigurationAttachmentArgs, GetUserPoolRiskConfiguratio
 export const getUserPoolRiskConfigurationAttachment: typeof import("./getUserPoolRiskConfigurationAttachment").getUserPoolRiskConfigurationAttachment = null as any;
 export const getUserPoolRiskConfigurationAttachmentOutput: typeof import("./getUserPoolRiskConfigurationAttachment").getUserPoolRiskConfigurationAttachmentOutput = null as any;
 utilities.lazyLoad(exports, ["getUserPoolRiskConfigurationAttachment","getUserPoolRiskConfigurationAttachmentOutput"], () => require("./getUserPoolRiskConfigurationAttachment"));
+
+export { GetUserPoolSessionConfigurationAttachmentArgs, GetUserPoolSessionConfigurationAttachmentResult, GetUserPoolSessionConfigurationAttachmentOutputArgs } from "./getUserPoolSessionConfigurationAttachment";
+export const getUserPoolSessionConfigurationAttachment: typeof import("./getUserPoolSessionConfigurationAttachment").getUserPoolSessionConfigurationAttachment = null as any;
+export const getUserPoolSessionConfigurationAttachmentOutput: typeof import("./getUserPoolSessionConfigurationAttachment").getUserPoolSessionConfigurationAttachmentOutput = null as any;
+utilities.lazyLoad(exports, ["getUserPoolSessionConfigurationAttachment","getUserPoolSessionConfigurationAttachmentOutput"], () => require("./getUserPoolSessionConfigurationAttachment"));
 
 export { GetUserPoolUiCustomizationAttachmentArgs, GetUserPoolUiCustomizationAttachmentResult, GetUserPoolUiCustomizationAttachmentOutputArgs } from "./getUserPoolUiCustomizationAttachment";
 export const getUserPoolUiCustomizationAttachment: typeof import("./getUserPoolUiCustomizationAttachment").getUserPoolUiCustomizationAttachment = null as any;
@@ -120,6 +140,11 @@ export type UserPoolClient = import("./userPoolClient").UserPoolClient;
 export const UserPoolClient: typeof import("./userPoolClient").UserPoolClient = null as any;
 utilities.lazyLoad(exports, ["UserPoolClient"], () => require("./userPoolClient"));
 
+export { UserPoolClientSessionConfigurationAttachmentArgs } from "./userPoolClientSessionConfigurationAttachment";
+export type UserPoolClientSessionConfigurationAttachment = import("./userPoolClientSessionConfigurationAttachment").UserPoolClientSessionConfigurationAttachment;
+export const UserPoolClientSessionConfigurationAttachment: typeof import("./userPoolClientSessionConfigurationAttachment").UserPoolClientSessionConfigurationAttachment = null as any;
+utilities.lazyLoad(exports, ["UserPoolClientSessionConfigurationAttachment"], () => require("./userPoolClientSessionConfigurationAttachment"));
+
 export { UserPoolDomainArgs } from "./userPoolDomain";
 export type UserPoolDomain = import("./userPoolDomain").UserPoolDomain;
 export const UserPoolDomain: typeof import("./userPoolDomain").UserPoolDomain = null as any;
@@ -155,6 +180,11 @@ export type UserPoolRiskConfigurationAttachment = import("./userPoolRiskConfigur
 export const UserPoolRiskConfigurationAttachment: typeof import("./userPoolRiskConfigurationAttachment").UserPoolRiskConfigurationAttachment = null as any;
 utilities.lazyLoad(exports, ["UserPoolRiskConfigurationAttachment"], () => require("./userPoolRiskConfigurationAttachment"));
 
+export { UserPoolSessionConfigurationAttachmentArgs } from "./userPoolSessionConfigurationAttachment";
+export type UserPoolSessionConfigurationAttachment = import("./userPoolSessionConfigurationAttachment").UserPoolSessionConfigurationAttachment;
+export const UserPoolSessionConfigurationAttachment: typeof import("./userPoolSessionConfigurationAttachment").UserPoolSessionConfigurationAttachment = null as any;
+utilities.lazyLoad(exports, ["UserPoolSessionConfigurationAttachment"], () => require("./userPoolSessionConfigurationAttachment"));
+
 export { UserPoolUiCustomizationAttachmentArgs } from "./userPoolUiCustomizationAttachment";
 export type UserPoolUiCustomizationAttachment = import("./userPoolUiCustomizationAttachment").UserPoolUiCustomizationAttachment;
 export const UserPoolUiCustomizationAttachment: typeof import("./userPoolUiCustomizationAttachment").UserPoolUiCustomizationAttachment = null as any;
@@ -178,6 +208,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "aws-native:cognito:CimdPolicy":
+                return new CimdPolicy(name, <any>undefined, { urn })
             case "aws-native:cognito:IdentityPool":
                 return new IdentityPool(name, <any>undefined, { urn })
             case "aws-native:cognito:IdentityPoolPrincipalTag":
@@ -194,6 +226,8 @@ const _module = {
                 return new UserPool(name, <any>undefined, { urn })
             case "aws-native:cognito:UserPoolClient":
                 return new UserPoolClient(name, <any>undefined, { urn })
+            case "aws-native:cognito:UserPoolClientSessionConfigurationAttachment":
+                return new UserPoolClientSessionConfigurationAttachment(name, <any>undefined, { urn })
             case "aws-native:cognito:UserPoolDomain":
                 return new UserPoolDomain(name, <any>undefined, { urn })
             case "aws-native:cognito:UserPoolGroup":
@@ -208,6 +242,8 @@ const _module = {
                 return new UserPoolResourceServer(name, <any>undefined, { urn })
             case "aws-native:cognito:UserPoolRiskConfigurationAttachment":
                 return new UserPoolRiskConfigurationAttachment(name, <any>undefined, { urn })
+            case "aws-native:cognito:UserPoolSessionConfigurationAttachment":
+                return new UserPoolSessionConfigurationAttachment(name, <any>undefined, { urn })
             case "aws-native:cognito:UserPoolUiCustomizationAttachment":
                 return new UserPoolUiCustomizationAttachment(name, <any>undefined, { urn })
             case "aws-native:cognito:UserPoolUser":

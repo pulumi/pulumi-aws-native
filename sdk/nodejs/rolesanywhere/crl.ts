@@ -47,6 +47,11 @@ export class Crl extends pulumi.CustomResource {
         return obj['__pulumiType'] === Crl.__pulumiType;
     }
 
+    declare public /*out*/ readonly aliasArn: pulumi.Output<string>;
+    /**
+     * The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+     */
+    declare public readonly aliasName: pulumi.Output<string | undefined>;
     /**
      * The x509 v3 specified certificate revocation list (CRL).
      */
@@ -86,13 +91,17 @@ export class Crl extends pulumi.CustomResource {
             if (args?.crlData === undefined && !opts.urn) {
                 throw new Error("Missing required property 'crlData'");
             }
+            resourceInputs["aliasName"] = args?.aliasName;
             resourceInputs["crlData"] = args?.crlData;
             resourceInputs["enabled"] = args?.enabled;
             resourceInputs["name"] = args?.name;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["trustAnchorArn"] = args?.trustAnchorArn;
+            resourceInputs["aliasArn"] = undefined /*out*/;
             resourceInputs["crlId"] = undefined /*out*/;
         } else {
+            resourceInputs["aliasArn"] = undefined /*out*/;
+            resourceInputs["aliasName"] = undefined /*out*/;
             resourceInputs["crlData"] = undefined /*out*/;
             resourceInputs["crlId"] = undefined /*out*/;
             resourceInputs["enabled"] = undefined /*out*/;
@@ -109,6 +118,10 @@ export class Crl extends pulumi.CustomResource {
  * The set of arguments for constructing a Crl resource.
  */
 export interface CrlArgs {
+    /**
+     * The alias name of the CRL. It must be unique among the CRLs in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+     */
+    aliasName?: pulumi.Input<string | undefined>;
     /**
      * The x509 v3 specified certificate revocation list (CRL).
      */

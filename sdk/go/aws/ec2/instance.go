@@ -21,7 +21,13 @@ type Instance struct {
 	// Indicates whether the instance is associated with a dedicated host. If you want the instance to always restart on the same host on which it was launched, specify host. If you want the instance to restart on any available host, but try to launch onto the last host it ran on (on a best-effort basis), specify default.
 	Affinity InstanceAffinityPtrOutput `pulumi:"affinity"`
 	// The Availability Zone of the instance.
+	//
+	// On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
 	AvailabilityZone pulumi.StringPtrOutput `pulumi:"availabilityZone"`
+	// The ID of the Availability Zone of the instance.
+	//
+	// On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+	AvailabilityZoneId pulumi.StringPtrOutput `pulumi:"availabilityZoneId"`
 	// The block device mapping entries that defines the block devices to attach to the instance at launch.
 	BlockDeviceMappings InstanceBlockDeviceMappingArrayOutput `pulumi:"blockDeviceMappings"`
 	// The CPU options for the instance.
@@ -123,6 +129,7 @@ func NewInstance(ctx *pulumi.Context,
 
 	replaceOnChanges := pulumi.ReplaceOnChanges([]string{
 		"availabilityZone",
+		"availabilityZoneId",
 		"cpuOptions",
 		"elasticGpuSpecifications[*]",
 		"elasticInferenceAccelerators[*]",
@@ -186,7 +193,13 @@ type instanceArgs struct {
 	// Indicates whether the instance is associated with a dedicated host. If you want the instance to always restart on the same host on which it was launched, specify host. If you want the instance to restart on any available host, but try to launch onto the last host it ran on (on a best-effort basis), specify default.
 	Affinity *InstanceAffinity `pulumi:"affinity"`
 	// The Availability Zone of the instance.
+	//
+	// On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
 	AvailabilityZone *string `pulumi:"availabilityZone"`
+	// The ID of the Availability Zone of the instance.
+	//
+	// On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+	AvailabilityZoneId *string `pulumi:"availabilityZoneId"`
 	// The block device mapping entries that defines the block devices to attach to the instance at launch.
 	BlockDeviceMappings []InstanceBlockDeviceMapping `pulumi:"blockDeviceMappings"`
 	// The CPU options for the instance.
@@ -272,7 +285,13 @@ type InstanceArgs struct {
 	// Indicates whether the instance is associated with a dedicated host. If you want the instance to always restart on the same host on which it was launched, specify host. If you want the instance to restart on any available host, but try to launch onto the last host it ran on (on a best-effort basis), specify default.
 	Affinity InstanceAffinityPtrInput
 	// The Availability Zone of the instance.
+	//
+	// On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
 	AvailabilityZone pulumi.StringPtrInput
+	// The ID of the Availability Zone of the instance.
+	//
+	// On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+	AvailabilityZoneId pulumi.StringPtrInput
 	// The block device mapping entries that defines the block devices to attach to the instance at launch.
 	BlockDeviceMappings InstanceBlockDeviceMappingArrayInput
 	// The CPU options for the instance.
@@ -399,8 +418,17 @@ func (o InstanceOutput) Affinity() InstanceAffinityPtrOutput {
 }
 
 // The Availability Zone of the instance.
+//
+// On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
 func (o InstanceOutput) AvailabilityZone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.AvailabilityZone }).(pulumi.StringPtrOutput)
+}
+
+// The ID of the Availability Zone of the instance.
+//
+// On input, you can specify AvailabilityZone or AvailabilityZoneId, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
+func (o InstanceOutput) AvailabilityZoneId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.AvailabilityZoneId }).(pulumi.StringPtrOutput)
 }
 
 // The block device mapping entries that defines the block devices to attach to the instance at launch.

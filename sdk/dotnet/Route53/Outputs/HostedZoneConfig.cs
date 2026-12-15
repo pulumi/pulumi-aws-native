@@ -11,7 +11,7 @@ namespace Pulumi.AwsNative.Route53.Outputs
 {
 
     /// <summary>
-    /// A complex type that contains an optional comment about your hosted zone. If you don't want to specify a comment, omit both the ``HostedZoneConfig`` and ``Comment`` elements.
+    /// A complex type that contains an optional comment about your hosted zone and the hosted zone's service tier. If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
     /// </summary>
     [OutputType]
     public sealed class HostedZoneConfig
@@ -20,11 +20,19 @@ namespace Pulumi.AwsNative.Route53.Outputs
         /// Any comments that you want to include about the hosted zone.
         /// </summary>
         public readonly string? Comment;
+        /// <summary>
+        /// The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.
+        /// </summary>
+        public readonly Pulumi.AwsNative.Route53.HostedZoneConfigHostedZoneTier? HostedZoneTier;
 
         [OutputConstructor]
-        private HostedZoneConfig(string? comment)
+        private HostedZoneConfig(
+            string? comment,
+
+            Pulumi.AwsNative.Route53.HostedZoneConfigHostedZoneTier? hostedZoneTier)
         {
             Comment = comment;
+            HostedZoneTier = hostedZoneTier;
         }
     }
 }

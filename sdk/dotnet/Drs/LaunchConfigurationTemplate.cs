@@ -67,6 +67,12 @@ namespace Pulumi.AwsNative.Drs
         public Output<bool?> PostLaunchEnabled { get; private set; } = null!;
 
         /// <summary>
+        /// Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+        /// </summary>
+        [Output("recoveryMode")]
+        public Output<Pulumi.AwsNative.Drs.LaunchConfigurationTemplateRecoveryMode?> RecoveryMode { get; private set; } = null!;
+
+        /// <summary>
         /// A set of tags associated with the Launch Configuration Template.
         /// </summary>
         [Output("tags")]
@@ -165,6 +171,12 @@ namespace Pulumi.AwsNative.Drs
         /// </summary>
         [Input("postLaunchEnabled")]
         public Input<bool>? PostLaunchEnabled { get; set; }
+
+        /// <summary>
+        /// Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+        /// </summary>
+        [Input("recoveryMode")]
+        public Input<Pulumi.AwsNative.Drs.LaunchConfigurationTemplateRecoveryMode>? RecoveryMode { get; set; }
 
         [Input("tags")]
         private InputList<Pulumi.AwsNative.Inputs.CreateOnlyTagArgs>? _tags;

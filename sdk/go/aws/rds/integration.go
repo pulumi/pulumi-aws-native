@@ -24,6 +24,7 @@ type Integration struct {
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse.
 	DataFilter pulumi.StringPtrOutput `pulumi:"dataFilter"`
+	DataRules  pulumi.StringPtrOutput `pulumi:"dataRules"`
 	// A description of the integration.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The ARN of the integration.
@@ -33,8 +34,9 @@ type Integration struct {
 	// The AWS Key Management System (AWS KMS) key identifier for the key to use to encrypt the integration. If you don't specify an encryption key, RDS uses a default AWS owned key.
 	KmsKeyId pulumi.StringPtrOutput `pulumi:"kmsKeyId"`
 	// The Amazon Resource Name (ARN) of the database to use as the source for replication.
-	SourceArn pulumi.StringOutput `pulumi:"sourceArn"`
-	// A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+	SourceArn  pulumi.StringOutput         `pulumi:"sourceArn"`
+	Statistics IntegrationStatisticsOutput `pulumi:"statistics"`
+	// An optional array of key-value pairs to apply to this integration.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
 	// The ARN of the Redshift data warehouse to use as the target for replication.
 	TargetArn pulumi.StringOutput `pulumi:"targetArn"`
@@ -104,6 +106,7 @@ type integrationArgs struct {
 	AdditionalEncryptionContext map[string]string `pulumi:"additionalEncryptionContext"`
 	// Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse.
 	DataFilter *string `pulumi:"dataFilter"`
+	DataRules  *string `pulumi:"dataRules"`
 	// A description of the integration.
 	Description *string `pulumi:"description"`
 	// The name of the integration.
@@ -112,7 +115,7 @@ type integrationArgs struct {
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// The Amazon Resource Name (ARN) of the database to use as the source for replication.
 	SourceArn string `pulumi:"sourceArn"`
-	// A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+	// An optional array of key-value pairs to apply to this integration.
 	Tags []aws.Tag `pulumi:"tags"`
 	// The ARN of the Redshift data warehouse to use as the target for replication.
 	TargetArn string `pulumi:"targetArn"`
@@ -125,6 +128,7 @@ type IntegrationArgs struct {
 	AdditionalEncryptionContext pulumi.StringMapInput
 	// Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse.
 	DataFilter pulumi.StringPtrInput
+	DataRules  pulumi.StringPtrInput
 	// A description of the integration.
 	Description pulumi.StringPtrInput
 	// The name of the integration.
@@ -133,7 +137,7 @@ type IntegrationArgs struct {
 	KmsKeyId pulumi.StringPtrInput
 	// The Amazon Resource Name (ARN) of the database to use as the source for replication.
 	SourceArn pulumi.StringInput
-	// A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+	// An optional array of key-value pairs to apply to this integration.
 	Tags aws.TagArrayInput
 	// The ARN of the Redshift data warehouse to use as the target for replication.
 	TargetArn pulumi.StringInput
@@ -193,6 +197,10 @@ func (o IntegrationOutput) DataFilter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Integration) pulumi.StringPtrOutput { return v.DataFilter }).(pulumi.StringPtrOutput)
 }
 
+func (o IntegrationOutput) DataRules() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Integration) pulumi.StringPtrOutput { return v.DataRules }).(pulumi.StringPtrOutput)
+}
+
 // A description of the integration.
 func (o IntegrationOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Integration) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
@@ -218,7 +226,11 @@ func (o IntegrationOutput) SourceArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Integration) pulumi.StringOutput { return v.SourceArn }).(pulumi.StringOutput)
 }
 
-// A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+func (o IntegrationOutput) Statistics() IntegrationStatisticsOutput {
+	return o.ApplyT(func(v *Integration) IntegrationStatisticsOutput { return v.Statistics }).(IntegrationStatisticsOutput)
+}
+
+// An optional array of key-value pairs to apply to this integration.
 func (o IntegrationOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v *Integration) aws.TagArrayOutput { return v.Tags }).(aws.TagArrayOutput)
 }

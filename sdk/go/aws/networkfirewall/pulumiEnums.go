@@ -1475,6 +1475,172 @@ func (in *firewallPolicyStreamExceptionPolicyPtr) ToFirewallPolicyStreamExceptio
 	return pulumi.ToOutputWithContext(ctx, in).(FirewallPolicyStreamExceptionPolicyPtrOutput)
 }
 
+// For a proxy-mode firewall, how Network Firewall handles traffic that isn't sent to the proxy (transparent traffic) after inspecting it. NAT_ALL sends it out through the firewall's NAT gateway, translating its source address. NAT_NONE returns it to the network without translation. If you don't specify it for a proxy-mode firewall, Network Firewall uses NAT_ALL. You can't change this setting after you create the firewall.
+type FirewallTransparentFilteringNatScope string
+
+const (
+	FirewallTransparentFilteringNatScopeNatAll  = FirewallTransparentFilteringNatScope("NAT_ALL")
+	FirewallTransparentFilteringNatScopeNatNone = FirewallTransparentFilteringNatScope("NAT_NONE")
+)
+
+func (FirewallTransparentFilteringNatScope) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallTransparentFilteringNatScope)(nil)).Elem()
+}
+
+func (e FirewallTransparentFilteringNatScope) ToFirewallTransparentFilteringNatScopeOutput() FirewallTransparentFilteringNatScopeOutput {
+	return pulumi.ToOutput(e).(FirewallTransparentFilteringNatScopeOutput)
+}
+
+func (e FirewallTransparentFilteringNatScope) ToFirewallTransparentFilteringNatScopeOutputWithContext(ctx context.Context) FirewallTransparentFilteringNatScopeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(FirewallTransparentFilteringNatScopeOutput)
+}
+
+func (e FirewallTransparentFilteringNatScope) ToFirewallTransparentFilteringNatScopePtrOutput() FirewallTransparentFilteringNatScopePtrOutput {
+	return e.ToFirewallTransparentFilteringNatScopePtrOutputWithContext(context.Background())
+}
+
+func (e FirewallTransparentFilteringNatScope) ToFirewallTransparentFilteringNatScopePtrOutputWithContext(ctx context.Context) FirewallTransparentFilteringNatScopePtrOutput {
+	return FirewallTransparentFilteringNatScope(e).ToFirewallTransparentFilteringNatScopeOutputWithContext(ctx).ToFirewallTransparentFilteringNatScopePtrOutputWithContext(ctx)
+}
+
+func (e FirewallTransparentFilteringNatScope) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FirewallTransparentFilteringNatScope) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FirewallTransparentFilteringNatScope) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e FirewallTransparentFilteringNatScope) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type FirewallTransparentFilteringNatScopeOutput struct{ *pulumi.OutputState }
+
+func (FirewallTransparentFilteringNatScopeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FirewallTransparentFilteringNatScope)(nil)).Elem()
+}
+
+func (o FirewallTransparentFilteringNatScopeOutput) ToFirewallTransparentFilteringNatScopeOutput() FirewallTransparentFilteringNatScopeOutput {
+	return o
+}
+
+func (o FirewallTransparentFilteringNatScopeOutput) ToFirewallTransparentFilteringNatScopeOutputWithContext(ctx context.Context) FirewallTransparentFilteringNatScopeOutput {
+	return o
+}
+
+func (o FirewallTransparentFilteringNatScopeOutput) ToFirewallTransparentFilteringNatScopePtrOutput() FirewallTransparentFilteringNatScopePtrOutput {
+	return o.ToFirewallTransparentFilteringNatScopePtrOutputWithContext(context.Background())
+}
+
+func (o FirewallTransparentFilteringNatScopeOutput) ToFirewallTransparentFilteringNatScopePtrOutputWithContext(ctx context.Context) FirewallTransparentFilteringNatScopePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FirewallTransparentFilteringNatScope) *FirewallTransparentFilteringNatScope {
+		return &v
+	}).(FirewallTransparentFilteringNatScopePtrOutput)
+}
+
+func (o FirewallTransparentFilteringNatScopeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o FirewallTransparentFilteringNatScopeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FirewallTransparentFilteringNatScope) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o FirewallTransparentFilteringNatScopeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallTransparentFilteringNatScopeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FirewallTransparentFilteringNatScope) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type FirewallTransparentFilteringNatScopePtrOutput struct{ *pulumi.OutputState }
+
+func (FirewallTransparentFilteringNatScopePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FirewallTransparentFilteringNatScope)(nil)).Elem()
+}
+
+func (o FirewallTransparentFilteringNatScopePtrOutput) ToFirewallTransparentFilteringNatScopePtrOutput() FirewallTransparentFilteringNatScopePtrOutput {
+	return o
+}
+
+func (o FirewallTransparentFilteringNatScopePtrOutput) ToFirewallTransparentFilteringNatScopePtrOutputWithContext(ctx context.Context) FirewallTransparentFilteringNatScopePtrOutput {
+	return o
+}
+
+func (o FirewallTransparentFilteringNatScopePtrOutput) Elem() FirewallTransparentFilteringNatScopeOutput {
+	return o.ApplyT(func(v *FirewallTransparentFilteringNatScope) FirewallTransparentFilteringNatScope {
+		if v != nil {
+			return *v
+		}
+		var ret FirewallTransparentFilteringNatScope
+		return ret
+	}).(FirewallTransparentFilteringNatScopeOutput)
+}
+
+func (o FirewallTransparentFilteringNatScopePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FirewallTransparentFilteringNatScopePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *FirewallTransparentFilteringNatScope) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// FirewallTransparentFilteringNatScopeInput is an input type that accepts values of the FirewallTransparentFilteringNatScope enum
+// A concrete instance of `FirewallTransparentFilteringNatScopeInput` can be one of the following:
+//
+//	FirewallTransparentFilteringNatScopeNatAll
+//	FirewallTransparentFilteringNatScopeNatNone
+type FirewallTransparentFilteringNatScopeInput interface {
+	pulumi.Input
+
+	ToFirewallTransparentFilteringNatScopeOutput() FirewallTransparentFilteringNatScopeOutput
+	ToFirewallTransparentFilteringNatScopeOutputWithContext(context.Context) FirewallTransparentFilteringNatScopeOutput
+}
+
+var firewallTransparentFilteringNatScopePtrType = reflect.TypeOf((**FirewallTransparentFilteringNatScope)(nil)).Elem()
+
+type FirewallTransparentFilteringNatScopePtrInput interface {
+	pulumi.Input
+
+	ToFirewallTransparentFilteringNatScopePtrOutput() FirewallTransparentFilteringNatScopePtrOutput
+	ToFirewallTransparentFilteringNatScopePtrOutputWithContext(context.Context) FirewallTransparentFilteringNatScopePtrOutput
+}
+
+type firewallTransparentFilteringNatScopePtr string
+
+func FirewallTransparentFilteringNatScopePtr(v string) FirewallTransparentFilteringNatScopePtrInput {
+	return (*firewallTransparentFilteringNatScopePtr)(&v)
+}
+
+func (*firewallTransparentFilteringNatScopePtr) ElementType() reflect.Type {
+	return firewallTransparentFilteringNatScopePtrType
+}
+
+func (in *firewallTransparentFilteringNatScopePtr) ToFirewallTransparentFilteringNatScopePtrOutput() FirewallTransparentFilteringNatScopePtrOutput {
+	return pulumi.ToOutput(in).(FirewallTransparentFilteringNatScopePtrOutput)
+}
+
+func (in *firewallTransparentFilteringNatScopePtr) ToFirewallTransparentFilteringNatScopePtrOutputWithContext(ctx context.Context) FirewallTransparentFilteringNatScopePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(FirewallTransparentFilteringNatScopePtrOutput)
+}
+
 // The type of storage destination to send these logs to. You can send logs to an Amazon S3 bucket, a CloudWatch log group, or a Firehose delivery stream.
 type LoggingConfigurationLogDestinationConfigLogDestinationType string
 
@@ -3677,6 +3843,174 @@ func (in *tlsInspectionConfigurationRevokedStatusActionPtr) ToTlsInspectionConfi
 	return pulumi.ToOutputWithContext(ctx, in).(TlsInspectionConfigurationRevokedStatusActionPtrOutput)
 }
 
+// Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+type TlsInspectionConfigurationServerCertificateScopeDeploymentMode string
+
+const (
+	TlsInspectionConfigurationServerCertificateScopeDeploymentModeTransparentFirewallOnly = TlsInspectionConfigurationServerCertificateScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY")
+	TlsInspectionConfigurationServerCertificateScopeDeploymentModeExplicitProxyOnly       = TlsInspectionConfigurationServerCertificateScopeDeploymentMode("EXPLICIT_PROXY_ONLY")
+	TlsInspectionConfigurationServerCertificateScopeDeploymentModeAll                     = TlsInspectionConfigurationServerCertificateScopeDeploymentMode("ALL")
+)
+
+func (TlsInspectionConfigurationServerCertificateScopeDeploymentMode) ElementType() reflect.Type {
+	return reflect.TypeOf((*TlsInspectionConfigurationServerCertificateScopeDeploymentMode)(nil)).Elem()
+}
+
+func (e TlsInspectionConfigurationServerCertificateScopeDeploymentMode) ToTlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput() TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput {
+	return pulumi.ToOutput(e).(TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput)
+}
+
+func (e TlsInspectionConfigurationServerCertificateScopeDeploymentMode) ToTlsInspectionConfigurationServerCertificateScopeDeploymentModeOutputWithContext(ctx context.Context) TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput)
+}
+
+func (e TlsInspectionConfigurationServerCertificateScopeDeploymentMode) ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput() TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput {
+	return e.ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutputWithContext(context.Background())
+}
+
+func (e TlsInspectionConfigurationServerCertificateScopeDeploymentMode) ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutputWithContext(ctx context.Context) TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput {
+	return TlsInspectionConfigurationServerCertificateScopeDeploymentMode(e).ToTlsInspectionConfigurationServerCertificateScopeDeploymentModeOutputWithContext(ctx).ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutputWithContext(ctx)
+}
+
+func (e TlsInspectionConfigurationServerCertificateScopeDeploymentMode) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e TlsInspectionConfigurationServerCertificateScopeDeploymentMode) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e TlsInspectionConfigurationServerCertificateScopeDeploymentMode) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e TlsInspectionConfigurationServerCertificateScopeDeploymentMode) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput struct{ *pulumi.OutputState }
+
+func (TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TlsInspectionConfigurationServerCertificateScopeDeploymentMode)(nil)).Elem()
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput) ToTlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput() TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput {
+	return o
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput) ToTlsInspectionConfigurationServerCertificateScopeDeploymentModeOutputWithContext(ctx context.Context) TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput {
+	return o
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput) ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput() TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput {
+	return o.ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutputWithContext(context.Background())
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput) ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutputWithContext(ctx context.Context) TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TlsInspectionConfigurationServerCertificateScopeDeploymentMode) *TlsInspectionConfigurationServerCertificateScopeDeploymentMode {
+		return &v
+	}).(TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput)
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e TlsInspectionConfigurationServerCertificateScopeDeploymentMode) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e TlsInspectionConfigurationServerCertificateScopeDeploymentMode) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput struct{ *pulumi.OutputState }
+
+func (TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TlsInspectionConfigurationServerCertificateScopeDeploymentMode)(nil)).Elem()
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput) ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput() TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput {
+	return o
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput) ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutputWithContext(ctx context.Context) TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput {
+	return o
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput) Elem() TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput {
+	return o.ApplyT(func(v *TlsInspectionConfigurationServerCertificateScopeDeploymentMode) TlsInspectionConfigurationServerCertificateScopeDeploymentMode {
+		if v != nil {
+			return *v
+		}
+		var ret TlsInspectionConfigurationServerCertificateScopeDeploymentMode
+		return ret
+	}).(TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput)
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *TlsInspectionConfigurationServerCertificateScopeDeploymentMode) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// TlsInspectionConfigurationServerCertificateScopeDeploymentModeInput is an input type that accepts values of the TlsInspectionConfigurationServerCertificateScopeDeploymentMode enum
+// A concrete instance of `TlsInspectionConfigurationServerCertificateScopeDeploymentModeInput` can be one of the following:
+//
+//	TlsInspectionConfigurationServerCertificateScopeDeploymentModeTransparentFirewallOnly
+//	TlsInspectionConfigurationServerCertificateScopeDeploymentModeExplicitProxyOnly
+//	TlsInspectionConfigurationServerCertificateScopeDeploymentModeAll
+type TlsInspectionConfigurationServerCertificateScopeDeploymentModeInput interface {
+	pulumi.Input
+
+	ToTlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput() TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput
+	ToTlsInspectionConfigurationServerCertificateScopeDeploymentModeOutputWithContext(context.Context) TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput
+}
+
+var tlsInspectionConfigurationServerCertificateScopeDeploymentModePtrType = reflect.TypeOf((**TlsInspectionConfigurationServerCertificateScopeDeploymentMode)(nil)).Elem()
+
+type TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrInput interface {
+	pulumi.Input
+
+	ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput() TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput
+	ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutputWithContext(context.Context) TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput
+}
+
+type tlsInspectionConfigurationServerCertificateScopeDeploymentModePtr string
+
+func TlsInspectionConfigurationServerCertificateScopeDeploymentModePtr(v string) TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrInput {
+	return (*tlsInspectionConfigurationServerCertificateScopeDeploymentModePtr)(&v)
+}
+
+func (*tlsInspectionConfigurationServerCertificateScopeDeploymentModePtr) ElementType() reflect.Type {
+	return tlsInspectionConfigurationServerCertificateScopeDeploymentModePtrType
+}
+
+func (in *tlsInspectionConfigurationServerCertificateScopeDeploymentModePtr) ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput() TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput {
+	return pulumi.ToOutput(in).(TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput)
+}
+
+func (in *tlsInspectionConfigurationServerCertificateScopeDeploymentModePtr) ToTlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutputWithContext(ctx context.Context) TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput)
+}
+
 type TlsInspectionConfigurationUnknownStatusAction string
 
 const (
@@ -3862,6 +4196,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallPolicyRuleOrderPtrInput)(nil)).Elem(), FirewallPolicyRuleOrder("DEFAULT_ACTION_ORDER"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallPolicyStreamExceptionPolicyInput)(nil)).Elem(), FirewallPolicyStreamExceptionPolicy("DROP"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FirewallPolicyStreamExceptionPolicyPtrInput)(nil)).Elem(), FirewallPolicyStreamExceptionPolicy("DROP"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallTransparentFilteringNatScopeInput)(nil)).Elem(), FirewallTransparentFilteringNatScope("NAT_ALL"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FirewallTransparentFilteringNatScopePtrInput)(nil)).Elem(), FirewallTransparentFilteringNatScope("NAT_ALL"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LoggingConfigurationLogDestinationConfigLogDestinationTypeInput)(nil)).Elem(), LoggingConfigurationLogDestinationConfigLogDestinationType("S3"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LoggingConfigurationLogDestinationConfigLogDestinationTypePtrInput)(nil)).Elem(), LoggingConfigurationLogDestinationConfigLogDestinationType("S3"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LoggingConfigurationLogDestinationConfigLogTypeInput)(nil)).Elem(), LoggingConfigurationLogDestinationConfigLogType("ALERT"))
@@ -3889,6 +4225,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleGroupTypeEnumPtrInput)(nil)).Elem(), RuleGroupTypeEnum("STATELESS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TlsInspectionConfigurationRevokedStatusActionInput)(nil)).Elem(), TlsInspectionConfigurationRevokedStatusAction("PASS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TlsInspectionConfigurationRevokedStatusActionPtrInput)(nil)).Elem(), TlsInspectionConfigurationRevokedStatusAction("PASS"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TlsInspectionConfigurationServerCertificateScopeDeploymentModeInput)(nil)).Elem(), TlsInspectionConfigurationServerCertificateScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrInput)(nil)).Elem(), TlsInspectionConfigurationServerCertificateScopeDeploymentMode("TRANSPARENT_FIREWALL_ONLY"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TlsInspectionConfigurationUnknownStatusActionInput)(nil)).Elem(), TlsInspectionConfigurationUnknownStatusAction("PASS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TlsInspectionConfigurationUnknownStatusActionPtrInput)(nil)).Elem(), TlsInspectionConfigurationUnknownStatusAction("PASS"))
 	pulumi.RegisterOutputType(ContainerAssociationStatusOutput{})
@@ -3910,6 +4248,8 @@ func init() {
 	pulumi.RegisterOutputType(FirewallPolicyRuleOrderPtrOutput{})
 	pulumi.RegisterOutputType(FirewallPolicyStreamExceptionPolicyOutput{})
 	pulumi.RegisterOutputType(FirewallPolicyStreamExceptionPolicyPtrOutput{})
+	pulumi.RegisterOutputType(FirewallTransparentFilteringNatScopeOutput{})
+	pulumi.RegisterOutputType(FirewallTransparentFilteringNatScopePtrOutput{})
 	pulumi.RegisterOutputType(LoggingConfigurationLogDestinationConfigLogDestinationTypeOutput{})
 	pulumi.RegisterOutputType(LoggingConfigurationLogDestinationConfigLogDestinationTypePtrOutput{})
 	pulumi.RegisterOutputType(LoggingConfigurationLogDestinationConfigLogTypeOutput{})
@@ -3937,6 +4277,8 @@ func init() {
 	pulumi.RegisterOutputType(RuleGroupTypeEnumPtrOutput{})
 	pulumi.RegisterOutputType(TlsInspectionConfigurationRevokedStatusActionOutput{})
 	pulumi.RegisterOutputType(TlsInspectionConfigurationRevokedStatusActionPtrOutput{})
+	pulumi.RegisterOutputType(TlsInspectionConfigurationServerCertificateScopeDeploymentModeOutput{})
+	pulumi.RegisterOutputType(TlsInspectionConfigurationServerCertificateScopeDeploymentModePtrOutput{})
 	pulumi.RegisterOutputType(TlsInspectionConfigurationUnknownStatusActionOutput{})
 	pulumi.RegisterOutputType(TlsInspectionConfigurationUnknownStatusActionPtrOutput{})
 }

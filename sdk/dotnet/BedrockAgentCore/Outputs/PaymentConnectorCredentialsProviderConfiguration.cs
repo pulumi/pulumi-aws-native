@@ -13,16 +13,28 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Outputs
     [OutputType]
     public sealed class PaymentConnectorCredentialsProviderConfiguration
     {
+        public readonly Outputs.PaymentConnectorPaymentCredentialProviderConfiguration? AmazonPay;
         public readonly Outputs.PaymentConnectorPaymentCredentialProviderConfiguration? CoinbaseCdp;
+        public readonly Outputs.PaymentConnectorPaymentCredentialProviderConfiguration? PayPal;
+        public readonly Outputs.PaymentConnectorPaymentCredentialProviderConfiguration? Stripe;
         public readonly Outputs.PaymentConnectorPaymentCredentialProviderConfiguration? StripePrivy;
 
         [OutputConstructor]
         private PaymentConnectorCredentialsProviderConfiguration(
+            Outputs.PaymentConnectorPaymentCredentialProviderConfiguration? amazonPay,
+
             Outputs.PaymentConnectorPaymentCredentialProviderConfiguration? coinbaseCdp,
+
+            Outputs.PaymentConnectorPaymentCredentialProviderConfiguration? payPal,
+
+            Outputs.PaymentConnectorPaymentCredentialProviderConfiguration? stripe,
 
             Outputs.PaymentConnectorPaymentCredentialProviderConfiguration? stripePrivy)
         {
+            AmazonPay = amazonPay;
             CoinbaseCdp = coinbaseCdp;
+            PayPal = payPal;
+            Stripe = stripe;
             StripePrivy = stripePrivy;
         }
     }

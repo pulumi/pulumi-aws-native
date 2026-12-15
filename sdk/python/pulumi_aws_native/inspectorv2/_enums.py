@@ -23,6 +23,10 @@ __all__ = [
     'ConnectorState',
     'FilterAction',
     'FilterMapComparison',
+    'FilterPurlQualifierKey',
+    'FilterRuntimeReachability',
+    'FilterRuntimeReachabilityComparison',
+    'FilterRuntimeReachabilityReason',
     'FilterStringComparison',
 ]
 
@@ -51,12 +55,19 @@ class CodeSecurityIntegrationIntegrationStatus(_builtins.str, Enum):
     ACTIVE = "ACTIVE"
     INACTIVE = "INACTIVE"
     DISABLING = "DISABLING"
+    DELETE_IN_PROGRESS = "DELETE_IN_PROGRESS"
+    ESTABLISHING_CONNECTION_IN_PROGRESS = "ESTABLISHING_CONNECTION_IN_PROGRESS"
+    ESTABLISHING_CONNECTION_COMPLETED = "ESTABLISHING_CONNECTION_COMPLETED"
+    ESTABLISHING_CONNECTION_FAILED = "ESTABLISHING_CONNECTION_FAILED"
+    PENDING_MANIFEST_CODE = "PENDING_MANIFEST_CODE"
+    DELETE_FAILED = "DELETE_FAILED"
 
 
 @pulumi.type_token("aws-native:inspectorv2:CodeSecurityIntegrationIntegrationType")
 class CodeSecurityIntegrationIntegrationType(_builtins.str, Enum):
     GITLAB_SELF_MANAGED = "GITLAB_SELF_MANAGED"
     GITHUB = "GITHUB"
+    GITHUB_ENTERPRISE_SERVER = "GITHUB_ENTERPRISE_SERVER"
 
 
 @pulumi.type_token("aws-native:inspectorv2:CodeSecurityScanConfigurationConfigurationLevel")
@@ -93,6 +104,7 @@ class CodeSecurityScanConfigurationRuleSetCategory(_builtins.str, Enum):
 @pulumi.type_token("aws-native:inspectorv2:ConnectorCloudProvider")
 class ConnectorCloudProvider(_builtins.str, Enum):
     AZURE = "AZURE"
+    GCP = "GCP"
 
 
 @pulumi.type_token("aws-native:inspectorv2:ConnectorHealthStatus")
@@ -117,6 +129,8 @@ class ConnectorScopeState(_builtins.str, Enum):
 class ConnectorScopeType(_builtins.str, Enum):
     TENANT = "TENANT"
     SUBSCRIPTION = "SUBSCRIPTION"
+    ORGANIZATION = "ORGANIZATION"
+    PROJECT = "PROJECT"
 
 
 @pulumi.type_token("aws-native:inspectorv2:ConnectorState")
@@ -140,6 +154,47 @@ class FilterAction(_builtins.str, Enum):
 @pulumi.type_token("aws-native:inspectorv2:FilterMapComparison")
 class FilterMapComparison(_builtins.str, Enum):
     EQUALS = "EQUALS"
+
+
+@pulumi.type_token("aws-native:inspectorv2:FilterPurlQualifierKey")
+class FilterPurlQualifierKey(_builtins.str, Enum):
+    ARCH = "arch"
+    COLLECTOR = "collector"
+    DEV_DEPENDENCY = "dev_dependency"
+    DISTRO = "distro"
+    EPOCH = "epoch"
+    GO_TOOLCHAIN = "go_toolchain"
+    HARDENED = "hardened"
+    PRIVATE = "private"
+    RUST_TOOLCHAIN = "rust_toolchain"
+    SCOPE = "scope"
+    SKIP_CHROMIUM_DOWNLOAD = "skip_chromium_download"
+    SOURCE = "source"
+    STREAM = "stream"
+    TRANSITIVE_DEPENDENCY = "transitive_dependency"
+    UNRESOLVED = "unresolved"
+    VENDOR = "vendor"
+
+
+@pulumi.type_token("aws-native:inspectorv2:FilterRuntimeReachability")
+class FilterRuntimeReachability(_builtins.str, Enum):
+    REACHABLE = "REACHABLE"
+    NOT_REACHABLE = "NOT_REACHABLE"
+    UNKNOWN = "UNKNOWN"
+
+
+@pulumi.type_token("aws-native:inspectorv2:FilterRuntimeReachabilityComparison")
+class FilterRuntimeReachabilityComparison(_builtins.str, Enum):
+    EQUALS = "EQUALS"
+    NOT_EQUALS = "NOT_EQUALS"
+
+
+@pulumi.type_token("aws-native:inspectorv2:FilterRuntimeReachabilityReason")
+class FilterRuntimeReachabilityReason(_builtins.str, Enum):
+    PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH = "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"
+    PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH = "PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH"
+    PROCESS_OBSERVED_IN_EC2_RUNTIME = "PROCESS_OBSERVED_IN_EC2_RUNTIME"
+    PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME = "PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME"
 
 
 @pulumi.type_token("aws-native:inspectorv2:FilterStringComparison")

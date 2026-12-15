@@ -129,6 +129,10 @@ export const EventSourceMappingSchemaRegistryAccessConfigType = {
 
 /**
  * The type of authentication Lambda uses to access your schema registry.
+ *   +  ``BASIC_AUTH`` – The Secrets Manager ARN of your secret key used for basic authentication with your Confluent schema registry.
+ *   +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication with your Confluent schema registry.
+ *   +  ``SERVER_ROOT_CA_CERTIFICATE`` – The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption with your Confluent schema registry.
+ *   +  ``OAUTHBEARER_AUTH`` – The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses to acquire an access token for your Confluent schema registry. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
  */
 export type EventSourceMappingSchemaRegistryAccessConfigType = (typeof EventSourceMappingSchemaRegistryAccessConfigType)[keyof typeof EventSourceMappingSchemaRegistryAccessConfigType];
 
@@ -183,6 +187,13 @@ export const EventSourceMappingSourceAccessConfigurationType = {
  *   +  ``VIRTUAL_HOST`` –- (RabbitMQ) The name of the virtual host in your RabbitMQ broker. Lambda uses this RabbitMQ host as the event source. This property cannot be specified in an UpdateEventSourceMapping API call.
  *   +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – (Amazon MSK, self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication of your MSK/Apache Kafka brokers.
  *   +  ``SERVER_ROOT_CA_CERTIFICATE`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption of your Apache Kafka brokers.
+ *   +  ``OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses for SASL/OAUTHBEARER authentication with your Apache Kafka brokers. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
+ *   +  ``OAUTHBEARER_SCOPE`` – (Self-managed Apache Kafka) The OAuth 2.0 scope that Lambda requests when it acquires an access token. The ``URI`` field holds the scope value, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+ *   +  ``OAUTHBEARER_AUDIENCE`` – (Self-managed Apache Kafka) The OAuth 2.0 audience that Lambda requests when it acquires an access token. The ``URI`` field holds the audience value, not a secret ARN. This type requires either ``OAUTHBEARER_AUTH`` or ``IAM_OAUTHBEARER_AUTH``.
+ *   +  ``OAUTHBEARER_LOGICAL_CLUSTER`` – (Self-managed Apache Kafka) The logical cluster identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+ *   +  ``OAUTHBEARER_IDENTITY_POOL`` – (Self-managed Apache Kafka) The identity pool identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+ *   +  ``IAM_AUTH`` – (Self-managed Apache Kafka) Authenticate with IAMlong (IAM). Your function's execution role signs each connection, so there is no secret to provide. Omit the ``URI`` field for this type.
+ *   +  ``IAM_OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) Authenticate with an AWS web identity token over SASL/OAUTHBEARER. Lambda requests the token for your function's execution role, so there is no secret to provide. Omit the ``URI`` field for this type. This type requires ``OAUTHBEARER_AUDIENCE`` and does not support the other ``OAUTHBEARER`` types.
  */
 export type EventSourceMappingSourceAccessConfigurationType = (typeof EventSourceMappingSourceAccessConfigurationType)[keyof typeof EventSourceMappingSourceAccessConfigurationType];
 
@@ -357,6 +368,7 @@ export type MicrovmImageAdditionalOsCapabilitiesItem = (typeof MicrovmImageAddit
 
 export const MicrovmImageCpuConfigurationArchitecture = {
     Arm64: "ARM_64",
+    X8664: "X86_64",
 } as const;
 
 export type MicrovmImageCpuConfigurationArchitecture = (typeof MicrovmImageCpuConfigurationArchitecture)[keyof typeof MicrovmImageCpuConfigurationArchitecture];
@@ -381,6 +393,16 @@ export const MicrovmImageState = {
 } as const;
 
 export type MicrovmImageState = (typeof MicrovmImageState)[keyof typeof MicrovmImageState];
+
+export const NetworkConnectorElasticIpConfigurationType = {
+    None: "None",
+    ServiceManaged: "ServiceManaged",
+} as const;
+
+/**
+ * The Elastic IP address type for the connector's ENIs. With None, Lambda doesn't assign an Elastic IP address. With ServiceManaged, Lambda allocates a service-managed Elastic IP address in your account for each ENI, associates it with that ENI, and releases it when it deletes the ENI. The connector's operator role must allow the ec2:AllocateAddress and ec2:AssociateAddress actions on Elastic IP addresses and on the connector's ENIs.
+ */
+export type NetworkConnectorElasticIpConfigurationType = (typeof NetworkConnectorElasticIpConfigurationType)[keyof typeof NetworkConnectorElasticIpConfigurationType];
 
 export const NetworkConnectorState = {
     Pending: "PENDING",
@@ -422,6 +444,109 @@ export const PermissionFunctionUrlAuthType = {
  * The type of authentication that your function URL uses. Set to ``AWS_IAM`` if you want to restrict access to authenticated users only. Set to ``NONE`` if you want to bypass IAM authentication to create a public endpoint. For more information, see [Control access to Lambda function URLs](https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html).
  */
 export type PermissionFunctionUrlAuthType = (typeof PermissionFunctionUrlAuthType)[keyof typeof PermissionFunctionUrlAuthType];
+
+export const RuntimeAliasCompatibilityArchitecturesItem = {
+    X8664: "x86_64",
+    Arm64: "arm64",
+} as const;
+
+export type RuntimeAliasCompatibilityArchitecturesItem = (typeof RuntimeAliasCompatibilityArchitecturesItem)[keyof typeof RuntimeAliasCompatibilityArchitecturesItem];
+
+export const RuntimeAliasCompatibilityIntegrationModelsItem = {
+    RuntimeApi: "RuntimeAPI",
+} as const;
+
+export type RuntimeAliasCompatibilityIntegrationModelsItem = (typeof RuntimeAliasCompatibilityIntegrationModelsItem)[keyof typeof RuntimeAliasCompatibilityIntegrationModelsItem];
+
+export const RuntimeAliasCompatibilityManagedInstances = {
+    Supported: "Supported",
+    NotSupported: "NotSupported",
+} as const;
+
+export type RuntimeAliasCompatibilityManagedInstances = (typeof RuntimeAliasCompatibilityManagedInstances)[keyof typeof RuntimeAliasCompatibilityManagedInstances];
+
+export const RuntimeAliasReleaseLifecycleReleaseState = {
+    Preview: "PREVIEW",
+    Ga: "GA",
+    Deprecated: "DEPRECATED",
+} as const;
+
+/**
+ * The release state of the alias. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+ */
+export type RuntimeAliasReleaseLifecycleReleaseState = (typeof RuntimeAliasReleaseLifecycleReleaseState)[keyof typeof RuntimeAliasReleaseLifecycleReleaseState];
+
+export const RuntimeAliasState = {
+    Creating: "CREATING",
+    Active: "ACTIVE",
+    Updating: "UPDATING",
+    Deleting: "DELETING",
+    PendingDeletion: "PENDING_DELETION",
+} as const;
+
+/**
+ * The lifecycle state of the runtime alias.
+ */
+export type RuntimeAliasState = (typeof RuntimeAliasState)[keyof typeof RuntimeAliasState];
+
+export const RuntimeReleaseLifecycleReleaseState = {
+    Preview: "PREVIEW",
+    Ga: "GA",
+    Deprecated: "DEPRECATED",
+} as const;
+
+/**
+ * The release state of the runtime. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+ */
+export type RuntimeReleaseLifecycleReleaseState = (typeof RuntimeReleaseLifecycleReleaseState)[keyof typeof RuntimeReleaseLifecycleReleaseState];
+
+export const RuntimeState = {
+    Active: "ACTIVE",
+    PendingDeletion: "PENDING_DELETION",
+    Deleting: "DELETING",
+    Failed: "FAILED",
+} as const;
+
+/**
+ * The lifecycle state of the runtime.
+ */
+export type RuntimeState = (typeof RuntimeState)[keyof typeof RuntimeState];
+
+export const RuntimeVersionCompatibilityArchitecturesItem = {
+    X8664: "x86_64",
+    Arm64: "arm64",
+} as const;
+
+export type RuntimeVersionCompatibilityArchitecturesItem = (typeof RuntimeVersionCompatibilityArchitecturesItem)[keyof typeof RuntimeVersionCompatibilityArchitecturesItem];
+
+export const RuntimeVersionCompatibilityIntegrationModelsItem = {
+    RuntimeApi: "RuntimeAPI",
+} as const;
+
+export type RuntimeVersionCompatibilityIntegrationModelsItem = (typeof RuntimeVersionCompatibilityIntegrationModelsItem)[keyof typeof RuntimeVersionCompatibilityIntegrationModelsItem];
+
+export const RuntimeVersionCompatibilityManagedInstances = {
+    Supported: "Supported",
+    NotSupported: "NotSupported",
+} as const;
+
+/**
+ * Whether the runtime version supports managed instances.
+ */
+export type RuntimeVersionCompatibilityManagedInstances = (typeof RuntimeVersionCompatibilityManagedInstances)[keyof typeof RuntimeVersionCompatibilityManagedInstances];
+
+export const RuntimeVersionState = {
+    Creating: "CREATING",
+    Active: "ACTIVE",
+    Failed: "FAILED",
+    Deleting: "DELETING",
+    PendingDeletion: "PENDING_DELETION",
+} as const;
+
+/**
+ * The lifecycle state of the runtime version.
+ */
+export type RuntimeVersionState = (typeof RuntimeVersionState)[keyof typeof RuntimeVersionState];
 
 export const UrlAllowMethodsItem = {
     Get: "GET",

@@ -25,6 +25,8 @@ __all__ = ['TrustAnchorArgs', 'TrustAnchor']
 class TrustAnchorArgs:
     def __init__(__self__, *,
                  source: pulumi.Input['TrustAnchorSourceArgs'],
+                 alias_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 crl_dp_revocation_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_settings: pulumi.Input[Optional[Sequence[pulumi.Input['TrustAnchorNotificationSettingArgs']]]] = None,
@@ -33,12 +35,17 @@ class TrustAnchorArgs:
         The set of arguments for constructing a TrustAnchor resource.
 
         :param pulumi.Input['TrustAnchorSourceArgs'] source: The trust anchor type and its related certificate data.
+        :param pulumi.Input[_builtins.str] alias_name: The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
         :param pulumi.Input[_builtins.bool] enabled: Indicates whether the trust anchor is enabled.
         :param pulumi.Input[_builtins.str] name: The name of the trust anchor.
         :param pulumi.Input[Sequence[pulumi.Input['TrustAnchorNotificationSettingArgs']]] notification_settings: A list of notification settings to be associated to the trust anchor.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags to attach to the trust anchor.
         """
         pulumi.set(__self__, "source", source)
+        if alias_name is not None:
+            pulumi.set(__self__, "alias_name", alias_name)
+        if crl_dp_revocation_enabled is not None:
+            pulumi.set(__self__, "crl_dp_revocation_enabled", crl_dp_revocation_enabled)
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
         if name is not None:
@@ -59,6 +66,27 @@ class TrustAnchorArgs:
     @source.setter
     def source(self, value: pulumi.Input['TrustAnchorSourceArgs']):
         pulumi.set(self, "source", value)
+
+    @_builtins.property
+    @pulumi.getter(name="aliasName")
+    def alias_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        """
+        return pulumi.get(self, "alias_name")
+
+    @alias_name.setter
+    def alias_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "alias_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="crlDpRevocationEnabled")
+    def crl_dp_revocation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        return pulumi.get(self, "crl_dp_revocation_enabled")
+
+    @crl_dp_revocation_enabled.setter
+    def crl_dp_revocation_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "crl_dp_revocation_enabled", value)
 
     @_builtins.property
     @pulumi.getter
@@ -115,6 +143,8 @@ class TrustAnchor(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 alias_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 crl_dp_revocation_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_settings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TrustAnchorNotificationSettingArgs', 'TrustAnchorNotificationSettingArgsDict', 'outputs.TrustAnchorNotificationSetting']]]]] = None,
@@ -126,6 +156,7 @@ class TrustAnchor(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] alias_name: The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
         :param pulumi.Input[_builtins.bool] enabled: Indicates whether the trust anchor is enabled.
         :param pulumi.Input[_builtins.str] name: The name of the trust anchor.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TrustAnchorNotificationSettingArgs', 'TrustAnchorNotificationSettingArgsDict', 'outputs.TrustAnchorNotificationSetting']]]] notification_settings: A list of notification settings to be associated to the trust anchor.
@@ -156,6 +187,8 @@ class TrustAnchor(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 alias_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 crl_dp_revocation_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  notification_settings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TrustAnchorNotificationSettingArgs', 'TrustAnchorNotificationSettingArgsDict', 'outputs.TrustAnchorNotificationSetting']]]]] = None,
@@ -170,6 +203,8 @@ class TrustAnchor(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = TrustAnchorArgs.__new__(TrustAnchorArgs)
 
+            __props__.__dict__["alias_name"] = alias_name
+            __props__.__dict__["crl_dp_revocation_enabled"] = crl_dp_revocation_enabled
             __props__.__dict__["enabled"] = enabled
             __props__.__dict__["name"] = name
             __props__.__dict__["notification_settings"] = notification_settings
@@ -177,6 +212,7 @@ class TrustAnchor(pulumi.CustomResource):
                 raise TypeError("Missing required property 'source'")
             __props__.__dict__["source"] = source
             __props__.__dict__["tags"] = tags
+            __props__.__dict__["alias_arn"] = None
             __props__.__dict__["trust_anchor_arn"] = None
             __props__.__dict__["trust_anchor_id"] = None
         super(TrustAnchor, __self__).__init__(
@@ -201,6 +237,9 @@ class TrustAnchor(pulumi.CustomResource):
 
         __props__ = TrustAnchorArgs.__new__(TrustAnchorArgs)
 
+        __props__.__dict__["alias_arn"] = None
+        __props__.__dict__["alias_name"] = None
+        __props__.__dict__["crl_dp_revocation_enabled"] = None
         __props__.__dict__["enabled"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["notification_settings"] = None
@@ -215,6 +254,24 @@ class TrustAnchor(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         return pulumi.runtime.exists_resource(None, 'aws-native:rolesanywhere:TrustAnchor', id, __props__, opts or pulumi.ResourceOptions())
+
+    @_builtins.property
+    @pulumi.getter(name="aliasArn")
+    def alias_arn(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "alias_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="aliasName")
+    def alias_name(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The alias name of the trust anchor. It must be unique among the trust anchors in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        """
+        return pulumi.get(self, "alias_name")
+
+    @_builtins.property
+    @pulumi.getter(name="crlDpRevocationEnabled")
+    def crl_dp_revocation_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        return pulumi.get(self, "crl_dp_revocation_enabled")
 
     @_builtins.property
     @pulumi.getter

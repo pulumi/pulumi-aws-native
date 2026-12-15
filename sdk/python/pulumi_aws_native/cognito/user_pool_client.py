@@ -39,6 +39,7 @@ class UserPoolClientArgs:
                  id_token_validity: pulumi.Input[Optional[_builtins.int]] = None,
                  logout_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  prevent_user_existence_errors: pulumi.Input[Optional[_builtins.str]] = None,
+                 publish_secrets_in_aws_secrets_manager: pulumi.Input[Optional[_builtins.bool]] = None,
                  read_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  refresh_token_rotation: pulumi.Input[Optional['UserPoolClientRefreshTokenRotationArgs']] = None,
                  refresh_token_validity: pulumi.Input[Optional[_builtins.int]] = None,
@@ -132,6 +133,7 @@ class UserPoolClientArgs:
                - `LEGACY` - This represents the early behavior of Amazon Cognito where user existence related errors aren't prevented.
                
                Defaults to `LEGACY` when you don't provide a value.
+        :param pulumi.Input[_builtins.bool] publish_secrets_in_aws_secrets_manager: When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] read_attributes: The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. An example of this kind of activity is when your user selects a link to view their profile information.
                
                When you don't specify the `ReadAttributes` for your app client, your app can read the values of `email_verified` , `phone_number_verified` , and the Standard attributes of your user pool. When your user pool app client has read access to these default attributes, `ReadAttributes` doesn't return any information. Amazon Cognito only populates `ReadAttributes` in the API response if you have specified your own custom set of read attributes.
@@ -188,6 +190,8 @@ class UserPoolClientArgs:
             pulumi.set(__self__, "logout_urls", logout_urls)
         if prevent_user_existence_errors is not None:
             pulumi.set(__self__, "prevent_user_existence_errors", prevent_user_existence_errors)
+        if publish_secrets_in_aws_secrets_manager is not None:
+            pulumi.set(__self__, "publish_secrets_in_aws_secrets_manager", publish_secrets_in_aws_secrets_manager)
         if read_attributes is not None:
             pulumi.set(__self__, "read_attributes", read_attributes)
         if refresh_token_rotation is not None:
@@ -473,6 +477,18 @@ class UserPoolClientArgs:
         pulumi.set(self, "prevent_user_existence_errors", value)
 
     @_builtins.property
+    @pulumi.getter(name="publishSecretsInAwsSecretsManager")
+    def publish_secrets_in_aws_secrets_manager(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+        """
+        return pulumi.get(self, "publish_secrets_in_aws_secrets_manager")
+
+    @publish_secrets_in_aws_secrets_manager.setter
+    def publish_secrets_in_aws_secrets_manager(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "publish_secrets_in_aws_secrets_manager", value)
+
+    @_builtins.property
     @pulumi.getter(name="readAttributes")
     def read_attributes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
@@ -583,6 +599,7 @@ class UserPoolClient(pulumi.CustomResource):
                  id_token_validity: pulumi.Input[Optional[_builtins.int]] = None,
                  logout_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  prevent_user_existence_errors: pulumi.Input[Optional[_builtins.str]] = None,
+                 publish_secrets_in_aws_secrets_manager: pulumi.Input[Optional[_builtins.bool]] = None,
                  read_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  refresh_token_rotation: pulumi.Input[Optional[Union['UserPoolClientRefreshTokenRotationArgs', 'UserPoolClientRefreshTokenRotationArgsDict', 'outputs.UserPoolClientRefreshTokenRotation']]] = None,
                  refresh_token_validity: pulumi.Input[Optional[_builtins.int]] = None,
@@ -679,6 +696,7 @@ class UserPoolClient(pulumi.CustomResource):
                - `LEGACY` - This represents the early behavior of Amazon Cognito where user existence related errors aren't prevented.
                
                Defaults to `LEGACY` when you don't provide a value.
+        :param pulumi.Input[_builtins.bool] publish_secrets_in_aws_secrets_manager: When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] read_attributes: The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. An example of this kind of activity is when your user selects a link to view their profile information.
                
                When you don't specify the `ReadAttributes` for your app client, your app can read the values of `email_verified` , `phone_number_verified` , and the Standard attributes of your user pool. When your user pool app client has read access to these default attributes, `ReadAttributes` doesn't return any information. Amazon Cognito only populates `ReadAttributes` in the API response if you have specified your own custom set of read attributes.
@@ -743,6 +761,7 @@ class UserPoolClient(pulumi.CustomResource):
                  id_token_validity: pulumi.Input[Optional[_builtins.int]] = None,
                  logout_urls: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  prevent_user_existence_errors: pulumi.Input[Optional[_builtins.str]] = None,
+                 publish_secrets_in_aws_secrets_manager: pulumi.Input[Optional[_builtins.bool]] = None,
                  read_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  refresh_token_rotation: pulumi.Input[Optional[Union['UserPoolClientRefreshTokenRotationArgs', 'UserPoolClientRefreshTokenRotationArgsDict', 'outputs.UserPoolClientRefreshTokenRotation']]] = None,
                  refresh_token_validity: pulumi.Input[Optional[_builtins.int]] = None,
@@ -775,6 +794,7 @@ class UserPoolClient(pulumi.CustomResource):
             __props__.__dict__["id_token_validity"] = id_token_validity
             __props__.__dict__["logout_urls"] = logout_urls
             __props__.__dict__["prevent_user_existence_errors"] = prevent_user_existence_errors
+            __props__.__dict__["publish_secrets_in_aws_secrets_manager"] = publish_secrets_in_aws_secrets_manager
             __props__.__dict__["read_attributes"] = read_attributes
             __props__.__dict__["refresh_token_rotation"] = refresh_token_rotation
             __props__.__dict__["refresh_token_validity"] = refresh_token_validity
@@ -786,6 +806,7 @@ class UserPoolClient(pulumi.CustomResource):
             __props__.__dict__["write_attributes"] = write_attributes
             __props__.__dict__["client_id"] = None
             __props__.__dict__["client_secret"] = None
+            __props__.__dict__["client_secret_arn"] = None
             __props__.__dict__["name"] = None
         replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["generateSecret", "userPoolId"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
@@ -821,6 +842,7 @@ class UserPoolClient(pulumi.CustomResource):
         __props__.__dict__["client_id"] = None
         __props__.__dict__["client_name"] = None
         __props__.__dict__["client_secret"] = None
+        __props__.__dict__["client_secret_arn"] = None
         __props__.__dict__["default_redirect_uri"] = None
         __props__.__dict__["enable_propagate_additional_user_context_data"] = None
         __props__.__dict__["enable_token_revocation"] = None
@@ -830,6 +852,7 @@ class UserPoolClient(pulumi.CustomResource):
         __props__.__dict__["logout_urls"] = None
         __props__.__dict__["name"] = None
         __props__.__dict__["prevent_user_existence_errors"] = None
+        __props__.__dict__["publish_secrets_in_aws_secrets_manager"] = None
         __props__.__dict__["read_attributes"] = None
         __props__.__dict__["refresh_token_rotation"] = None
         __props__.__dict__["refresh_token_validity"] = None
@@ -955,7 +978,18 @@ class UserPoolClient(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="clientSecret")
     def client_secret(self) -> pulumi.Output[_builtins.str]:
+        """
+        The app client secret. Not returned when Amazon Cognito manages the app client's secret in AWS Secrets Manager. Use ClientSecretArn instead.
+        """
         return pulumi.get(self, "client_secret")
+
+    @_builtins.property
+    @pulumi.getter(name="clientSecretArn")
+    def client_secret_arn(self) -> pulumi.Output[_builtins.str]:
+        """
+        The ARN of the AWS Secrets Manager secret that holds the app client's secret. Present only when Amazon Cognito manages the app client's secret in AWS Secrets Manager.
+        """
+        return pulumi.get(self, "client_secret_arn")
 
     @_builtins.property
     @pulumi.getter(name="defaultRedirectUri")
@@ -1057,6 +1091,14 @@ class UserPoolClient(pulumi.CustomResource):
         Defaults to `LEGACY` when you don't provide a value.
         """
         return pulumi.get(self, "prevent_user_existence_errors")
+
+    @_builtins.property
+    @pulumi.getter(name="publishSecretsInAwsSecretsManager")
+    def publish_secrets_in_aws_secrets_manager(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+        """
+        return pulumi.get(self, "publish_secrets_in_aws_secrets_manager")
 
     @_builtins.property
     @pulumi.getter(name="readAttributes")

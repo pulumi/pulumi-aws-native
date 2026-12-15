@@ -19,6 +19,8 @@ import (
 type Alarm struct {
 	pulumi.CustomResourceState
 
+	// Settings that change the content of the notifications and events that the alarm sends when its state changes.
+	//  These settings apply to the alarm's actions, whichever state triggers them.
 	ActionConfiguration AlarmActionConfigurationPtrOutput `pulumi:"actionConfiguration"`
 	// Indicates whether actions should be executed during any changes to the alarm state. The default is TRUE.
 	ActionsEnabled pulumi.BoolPtrOutput `pulumi:"actionsEnabled"`
@@ -141,6 +143,8 @@ func AlarmExists(ctx *pulumi.Context,
 }
 
 type alarmArgs struct {
+	// Settings that change the content of the notifications and events that the alarm sends when its state changes.
+	//  These settings apply to the alarm's actions, whichever state triggers them.
 	ActionConfiguration *AlarmActionConfiguration `pulumi:"actionConfiguration"`
 	// Indicates whether actions should be executed during any changes to the alarm state. The default is TRUE.
 	ActionsEnabled *bool `pulumi:"actionsEnabled"`
@@ -213,6 +217,8 @@ type alarmArgs struct {
 
 // The set of arguments for constructing a Alarm resource.
 type AlarmArgs struct {
+	// Settings that change the content of the notifications and events that the alarm sends when its state changes.
+	//  These settings apply to the alarm's actions, whichever state triggers them.
 	ActionConfiguration AlarmActionConfigurationPtrInput
 	// Indicates whether actions should be executed during any changes to the alarm state. The default is TRUE.
 	ActionsEnabled pulumi.BoolPtrInput
@@ -320,6 +326,9 @@ func (o AlarmOutput) ToAlarmOutputWithContext(ctx context.Context) AlarmOutput {
 	return o
 }
 
+// Settings that change the content of the notifications and events that the alarm sends when its state changes.
+//
+//	These settings apply to the alarm's actions, whichever state triggers them.
 func (o AlarmOutput) ActionConfiguration() AlarmActionConfigurationPtrOutput {
 	return o.ApplyT(func(v *Alarm) AlarmActionConfigurationPtrOutput { return v.ActionConfiguration }).(AlarmActionConfigurationPtrOutput)
 }

@@ -101,7 +101,14 @@ export interface GetUserPoolClientResult {
      * A friendly name for the app client that you want to create.
      */
     readonly clientName?: string;
+    /**
+     * The app client secret. Not returned when Amazon Cognito manages the app client's secret in AWS Secrets Manager. Use ClientSecretArn instead.
+     */
     readonly clientSecret?: string;
+    /**
+     * The ARN of the AWS Secrets Manager secret that holds the app client's secret. Present only when Amazon Cognito manages the app client's secret in AWS Secrets Manager.
+     */
+    readonly clientSecretArn?: string;
     /**
      * The default redirect URI. In app clients with one assigned IdP, replaces `redirect_uri` in authentication requests. Must be in the `CallbackURLs` list.
      */
@@ -163,6 +170,10 @@ export interface GetUserPoolClientResult {
      * Defaults to `LEGACY` when you don't provide a value.
      */
     readonly preventUserExistenceErrors?: string;
+    /**
+     * When true, Amazon Cognito also stores the app client's secret in an AWS Secrets Manager secret, rotates it, and returns ClientSecretArn instead of ClientSecret. Requires a client secret (GenerateSecret). Setting it to false, or removing it from a template where it was true, deletes the Secrets Manager secret immediately, with no recovery window.
+     */
+    readonly publishSecretsInAwsSecretsManager?: boolean;
     /**
      * The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. An example of this kind of activity is when your user selects a link to view their profile information.
      *

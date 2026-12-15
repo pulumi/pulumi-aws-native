@@ -21,6 +21,15 @@ namespace Pulumi.AwsNative.Lambda.Inputs
         [Input("consumerGroupId")]
         public Input<string>? ConsumerGroupId { get; set; }
 
+        /// <summary>
+        /// The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+        ///   +  ``Stream`` (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+        ///   +  ``Queue`` – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+        /// 
+        ///  If you omit this parameter, Lambda uses ``Stream``.
+        ///  You cannot change ``ConsumptionMode`` after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+        ///  When ``ConsumptionMode`` is ``Queue``, the ``StartingPosition``, ``StartingPositionTimestamp``, and ``MaximumBatchingWindowInSeconds`` parameters are not supported.
+        /// </summary>
         [Input("consumptionMode")]
         public Input<Pulumi.AwsNative.Lambda.EventSourceMappingConsumptionMode>? ConsumptionMode { get; set; }
 

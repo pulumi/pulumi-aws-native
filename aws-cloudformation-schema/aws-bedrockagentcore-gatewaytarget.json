@@ -265,6 +265,16 @@
         },
         "required" : [ "IamCredentialProvider" ],
         "additionalProperties" : false
+      }, {
+        "type" : "object",
+        "title" : "SvidCredentialProvider",
+        "properties" : {
+          "SvidCredentialProvider" : {
+            "$ref" : "#/definitions/SvidCredentialProvider"
+          }
+        },
+        "required" : [ "SvidCredentialProvider" ],
+        "additionalProperties" : false
       } ]
     },
     "CredentialProviderConfiguration" : {
@@ -282,7 +292,7 @@
     },
     "CredentialProviderType" : {
       "type" : "string",
-      "enum" : [ "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH" ]
+      "enum" : [ "GATEWAY_IAM_ROLE", "OAUTH", "API_KEY", "CALLER_IAM_CREDENTIALS", "JWT_PASSTHROUGH", "JWT_SVID" ]
     },
     "EndpointIpAddressType" : {
       "type" : "string",
@@ -995,6 +1005,29 @@
       "required" : [ "Identifier" ],
       "additionalProperties" : false
     },
+    "SvidCredentialProvider" : {
+      "type" : "object",
+      "properties" : {
+        "Audiences" : {
+          "type" : "array",
+          "items" : {
+            "type" : "string",
+            "maxLength" : 1000,
+            "minLength" : 1
+          },
+          "maxItems" : 1,
+          "minItems" : 1
+        },
+        "SigningAlgorithm" : {
+          "$ref" : "#/definitions/SvidSigningAlgorithm"
+        }
+      },
+      "additionalProperties" : false
+    },
+    "SvidSigningAlgorithm" : {
+      "type" : "string",
+      "enum" : [ "RS256", "ES384" ]
+    },
     "TargetConfiguration" : {
       "oneOf" : [ {
         "type" : "object",
@@ -1127,11 +1160,11 @@
     },
     "GatewayArn" : {
       "type" : "string",
-      "pattern" : "^arn:(aws(-[a-z]+)*):bedrock-agentcore:[a-z0-9-]{1,20}:[0-9]{12}:gateway/([0-9a-z][-]?){1,48}-[a-z0-9]{10}$"
+      "pattern" : "^arn:(aws(-[a-z]+)*):bedrock-agentcore:[a-z0-9-]{1,20}:[0-9]{12}:gateway/(([0-9a-z][-]?){1,48}-[a-z0-9]{10}|[0-9]{12}-default-v1)$"
     },
     "GatewayIdentifier" : {
       "type" : "string",
-      "pattern" : "^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$"
+      "pattern" : "^(([0-9a-z][-]?){1,100}-[0-9a-z]{10}|[0-9]{12}-default-v1)$"
     },
     "LastSynchronizedAt" : {
       "type" : "string",

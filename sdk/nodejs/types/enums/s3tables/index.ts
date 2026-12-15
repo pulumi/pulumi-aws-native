@@ -2,6 +2,43 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const StorageLensAdvancedMetricsCategoriesItem = {
+    ActivityMetrics: "ActivityMetrics",
+    MaintenanceMetrics: "MaintenanceMetrics",
+    StorageMetrics: "StorageMetrics",
+} as const;
+
+export type StorageLensAdvancedMetricsCategoriesItem = (typeof StorageLensAdvancedMetricsCategoriesItem)[keyof typeof StorageLensAdvancedMetricsCategoriesItem];
+
+export const StorageLensEncryptionConfigurationSseAlgorithm = {
+    Aes256: "AES256",
+    Awskms: "aws:kms",
+} as const;
+
+/**
+ * Server-side encryption algorithm
+ */
+export type StorageLensEncryptionConfigurationSseAlgorithm = (typeof StorageLensEncryptionConfigurationSseAlgorithm)[keyof typeof StorageLensEncryptionConfigurationSseAlgorithm];
+
+export const StorageLensS3BucketDestinationFormat = {
+    Csv: "CSV",
+    Parquet: "Parquet",
+} as const;
+
+/**
+ * The export format.
+ */
+export type StorageLensS3BucketDestinationFormat = (typeof StorageLensS3BucketDestinationFormat)[keyof typeof StorageLensS3BucketDestinationFormat];
+
+export const StorageLensS3BucketDestinationOutputSchemaVersion = {
+    V1: "V_1",
+} as const;
+
+/**
+ * The schema version of the export file.
+ */
+export type StorageLensS3BucketDestinationOutputSchemaVersion = (typeof StorageLensS3BucketDestinationOutputSchemaVersion)[keyof typeof StorageLensS3BucketDestinationOutputSchemaVersion];
+
 export const TableBucketEncryptionConfigurationSseAlgorithm = {
     Aes256: "AES256",
     Awskms: "aws:kms",
@@ -21,6 +58,16 @@ export const TableBucketMetricsConfigurationStatus = {
  * Indicates whether Metrics are enabled.
  */
 export type TableBucketMetricsConfigurationStatus = (typeof TableBucketMetricsConfigurationStatus)[keyof typeof TableBucketMetricsConfigurationStatus];
+
+export const TableBucketPartitionedPrefixPartitionDateSource = {
+    EventTime: "EventTime",
+    DeliveryTime: "DeliveryTime",
+} as const;
+
+/**
+ * The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+ */
+export type TableBucketPartitionedPrefixPartitionDateSource = (typeof TableBucketPartitionedPrefixPartitionDateSource)[keyof typeof TableBucketPartitionedPrefixPartitionDateSource];
 
 export const TableBucketStorageClassConfigurationStorageClass = {
     Standard: "STANDARD",

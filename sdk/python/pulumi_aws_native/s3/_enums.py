@@ -18,6 +18,7 @@ __all__ = [
     'BucketBlockedEncryptionTypeListItem',
     'BucketCorsRuleAllowedMethodsItem',
     'BucketDefaultRetentionMode',
+    'BucketDefaultStorageClass',
     'BucketDeleteMarkerReplicationStatus',
     'BucketDestinationFormat',
     'BucketIntelligentTieringConfigurationStatus',
@@ -55,11 +56,12 @@ __all__ = [
 @pulumi.type_token("aws-native:s3:AccessGrantGranteeGranteeType")
 class AccessGrantGranteeGranteeType(_builtins.str, Enum):
     """
-    Configures the transfer acceleration state for an Amazon S3 bucket.
+    The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
     """
     IAM = "IAM"
     DIRECTORY_USER = "DIRECTORY_USER"
     DIRECTORY_GROUP = "DIRECTORY_GROUP"
+    ATTRIBUTE = "ATTRIBUTE"
 
 
 @pulumi.type_token("aws-native:s3:AccessGrantPermission")
@@ -156,6 +158,12 @@ class BucketDefaultRetentionMode(_builtins.str, Enum):
     """
     COMPLIANCE = "COMPLIANCE"
     GOVERNANCE = "GOVERNANCE"
+
+
+@pulumi.type_token("aws-native:s3:BucketDefaultStorageClass")
+class BucketDefaultStorageClass(_builtins.str, Enum):
+    STANDARD = "STANDARD"
+    INTELLIGENT_TIERING = "INTELLIGENT_TIERING"
 
 
 @pulumi.type_token("aws-native:s3:BucketDeleteMarkerReplicationStatus")

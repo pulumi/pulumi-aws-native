@@ -18,6 +18,12 @@ namespace Pulumi.AwsNative.MediaConnect.Inputs
         [Input("recoveryLatencyMode", required: true)]
         public Input<Pulumi.AwsNative.MediaConnect.RouterOutputResourceFabricLatencyMode> RecoveryLatencyMode { get; set; } = null!;
 
+        [Input("switchingConfiguration")]
+        public InputUnion<Inputs.RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs, Inputs.RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs>? SwitchingConfiguration { get; set; }
+
+        [Input("switchingMode")]
+        public Input<Pulumi.AwsNative.MediaConnect.RouterOutputResourceFabricSwitchingMode>? SwitchingMode { get; set; }
+
         public RouterOutputResourceFabricConfigurationArgs()
         {
         }

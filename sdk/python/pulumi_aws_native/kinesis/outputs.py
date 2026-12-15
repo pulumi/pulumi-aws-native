@@ -29,6 +29,10 @@ __all__ = [
     'ChannelS3TableConfiguration',
     'ChannelS3TablesDestinationConfiguration',
     'ChannelStreamConfiguration',
+    'QueueAttributes',
+    'QueueDeadLetterConfiguration',
+    'QueueStartingPosition',
+    'QueueStreamConfiguration',
     'StreamEncryption',
     'StreamModeDetails',
     'StreamWarmThroughputObject',
@@ -776,6 +780,204 @@ class ChannelStreamConfiguration(dict):
         The Amazon resource name (ARN) of the Kinesis data stream that the channel reads from.
         """
         return pulumi.get(self, "stream_arn")
+
+
+@pulumi.output_type
+class QueueAttributes(dict):
+    """
+    Mutable attributes that control queue consumption behavior.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "deadLetterConfiguration":
+            suggest = "dead_letter_configuration"
+        elif key == "visibilityTimeoutSeconds":
+            suggest = "visibility_timeout_seconds"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in QueueAttributes. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        QueueAttributes.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        QueueAttributes.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dead_letter_configuration: Optional['outputs.QueueDeadLetterConfiguration'] = None,
+                 visibility_timeout_seconds: Optional[_builtins.int] = None):
+        """
+        Mutable attributes that control queue consumption behavior.
+
+        :param 'QueueDeadLetterConfiguration' dead_letter_configuration: The dead-letter configuration applied to records that exceed the maximum receive count.
+        :param _builtins.int visibility_timeout_seconds: The duration, in seconds, that a received record is hidden from subsequent receive calls after being handed out to a consumer. Defaults to 30 seconds.
+        """
+        if dead_letter_configuration is not None:
+            pulumi.set(__self__, "dead_letter_configuration", dead_letter_configuration)
+        if visibility_timeout_seconds is not None:
+            pulumi.set(__self__, "visibility_timeout_seconds", visibility_timeout_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="deadLetterConfiguration")
+    def dead_letter_configuration(self) -> Optional['outputs.QueueDeadLetterConfiguration']:
+        """
+        The dead-letter configuration applied to records that exceed the maximum receive count.
+        """
+        return pulumi.get(self, "dead_letter_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="visibilityTimeoutSeconds")
+    def visibility_timeout_seconds(self) -> Optional[_builtins.int]:
+        """
+        The duration, in seconds, that a received record is hidden from subsequent receive calls after being handed out to a consumer. Defaults to 30 seconds.
+        """
+        return pulumi.get(self, "visibility_timeout_seconds")
+
+
+@pulumi.output_type
+class QueueDeadLetterConfiguration(dict):
+    """
+    Configuration controlling where records are sent after exceeding the maximum receive count.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "targetType":
+            suggest = "target_type"
+        elif key == "maxReceiveCount":
+            suggest = "max_receive_count"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in QueueDeadLetterConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        QueueDeadLetterConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        QueueDeadLetterConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 target_type: 'QueueDeadLetterConfigurationTargetType',
+                 max_receive_count: Optional[_builtins.int] = None):
+        """
+        Configuration controlling where records are sent after exceeding the maximum receive count.
+
+        :param 'QueueDeadLetterConfigurationTargetType' target_type: The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+        :param _builtins.int max_receive_count: The maximum number of times a record can be received before it is moved to the dead-letter target. Required when TargetType is BUILT_IN.
+        """
+        pulumi.set(__self__, "target_type", target_type)
+        if max_receive_count is not None:
+            pulumi.set(__self__, "max_receive_count", max_receive_count)
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> 'QueueDeadLetterConfigurationTargetType':
+        """
+        The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+        """
+        return pulumi.get(self, "target_type")
+
+    @_builtins.property
+    @pulumi.getter(name="maxReceiveCount")
+    def max_receive_count(self) -> Optional[_builtins.int]:
+        """
+        The maximum number of times a record can be received before it is moved to the dead-letter target. Required when TargetType is BUILT_IN.
+        """
+        return pulumi.get(self, "max_receive_count")
+
+
+@pulumi.output_type
+class QueueStartingPosition(dict):
+    """
+    The starting position in the source stream from which the queue reads records.
+    """
+    def __init__(__self__, *,
+                 type: 'QueueStartingPositionType',
+                 timestamp: Optional[_builtins.str] = None):
+        """
+        The starting position in the source stream from which the queue reads records.
+
+        :param 'QueueStartingPositionType' type: The starting position type.
+        :param _builtins.str timestamp: The timestamp to start reading from. Required when Type is AT_TIMESTAMP; the timestamp must not be in the future.
+        """
+        pulumi.set(__self__, "type", type)
+        if timestamp is not None:
+            pulumi.set(__self__, "timestamp", timestamp)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> 'QueueStartingPositionType':
+        """
+        The starting position type.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def timestamp(self) -> Optional[_builtins.str]:
+        """
+        The timestamp to start reading from. Required when Type is AT_TIMESTAMP; the timestamp must not be in the future.
+        """
+        return pulumi.get(self, "timestamp")
+
+
+@pulumi.output_type
+class QueueStreamConfiguration(dict):
+    """
+    The configuration of the Kinesis stream that the queue reads from.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "streamArn":
+            suggest = "stream_arn"
+        elif key == "startingPosition":
+            suggest = "starting_position"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in QueueStreamConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        QueueStreamConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        QueueStreamConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 stream_arn: _builtins.str,
+                 starting_position: Optional['outputs.QueueStartingPosition'] = None):
+        """
+        The configuration of the Kinesis stream that the queue reads from.
+
+        :param _builtins.str stream_arn: The Amazon resource name (ARN) of the Kinesis data stream that the queue reads from.
+        :param 'QueueStartingPosition' starting_position: The position in the stream from which the queue starts reading records.
+        """
+        pulumi.set(__self__, "stream_arn", stream_arn)
+        if starting_position is not None:
+            pulumi.set(__self__, "starting_position", starting_position)
+
+    @_builtins.property
+    @pulumi.getter(name="streamArn")
+    def stream_arn(self) -> _builtins.str:
+        """
+        The Amazon resource name (ARN) of the Kinesis data stream that the queue reads from.
+        """
+        return pulumi.get(self, "stream_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="startingPosition")
+    def starting_position(self) -> Optional['outputs.QueueStartingPosition']:
+        """
+        The position in the stream from which the queue starts reading records.
+        """
+        return pulumi.get(self, "starting_position")
 
 
 @pulumi.output_type

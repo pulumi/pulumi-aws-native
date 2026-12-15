@@ -398,11 +398,17 @@ func (o CisScanConfigurationDayArrayOutput) Index(i pulumi.IntInput) CisScanConf
 type CodeSecurityIntegrationIntegrationStatus string
 
 const (
-	CodeSecurityIntegrationIntegrationStatusPending    = CodeSecurityIntegrationIntegrationStatus("PENDING")
-	CodeSecurityIntegrationIntegrationStatusInProgress = CodeSecurityIntegrationIntegrationStatus("IN_PROGRESS")
-	CodeSecurityIntegrationIntegrationStatusActive     = CodeSecurityIntegrationIntegrationStatus("ACTIVE")
-	CodeSecurityIntegrationIntegrationStatusInactive   = CodeSecurityIntegrationIntegrationStatus("INACTIVE")
-	CodeSecurityIntegrationIntegrationStatusDisabling  = CodeSecurityIntegrationIntegrationStatus("DISABLING")
+	CodeSecurityIntegrationIntegrationStatusPending                          = CodeSecurityIntegrationIntegrationStatus("PENDING")
+	CodeSecurityIntegrationIntegrationStatusInProgress                       = CodeSecurityIntegrationIntegrationStatus("IN_PROGRESS")
+	CodeSecurityIntegrationIntegrationStatusActive                           = CodeSecurityIntegrationIntegrationStatus("ACTIVE")
+	CodeSecurityIntegrationIntegrationStatusInactive                         = CodeSecurityIntegrationIntegrationStatus("INACTIVE")
+	CodeSecurityIntegrationIntegrationStatusDisabling                        = CodeSecurityIntegrationIntegrationStatus("DISABLING")
+	CodeSecurityIntegrationIntegrationStatusDeleteInProgress                 = CodeSecurityIntegrationIntegrationStatus("DELETE_IN_PROGRESS")
+	CodeSecurityIntegrationIntegrationStatusEstablishingConnectionInProgress = CodeSecurityIntegrationIntegrationStatus("ESTABLISHING_CONNECTION_IN_PROGRESS")
+	CodeSecurityIntegrationIntegrationStatusEstablishingConnectionCompleted  = CodeSecurityIntegrationIntegrationStatus("ESTABLISHING_CONNECTION_COMPLETED")
+	CodeSecurityIntegrationIntegrationStatusEstablishingConnectionFailed     = CodeSecurityIntegrationIntegrationStatus("ESTABLISHING_CONNECTION_FAILED")
+	CodeSecurityIntegrationIntegrationStatusPendingManifestCode              = CodeSecurityIntegrationIntegrationStatus("PENDING_MANIFEST_CODE")
+	CodeSecurityIntegrationIntegrationStatusDeleteFailed                     = CodeSecurityIntegrationIntegrationStatus("DELETE_FAILED")
 )
 
 type CodeSecurityIntegrationIntegrationStatusOutput struct{ *pulumi.OutputState }
@@ -491,8 +497,9 @@ func (o CodeSecurityIntegrationIntegrationStatusPtrOutput) ToStringPtrOutputWith
 type CodeSecurityIntegrationIntegrationType string
 
 const (
-	CodeSecurityIntegrationIntegrationTypeGitlabSelfManaged = CodeSecurityIntegrationIntegrationType("GITLAB_SELF_MANAGED")
-	CodeSecurityIntegrationIntegrationTypeGithub            = CodeSecurityIntegrationIntegrationType("GITHUB")
+	CodeSecurityIntegrationIntegrationTypeGitlabSelfManaged      = CodeSecurityIntegrationIntegrationType("GITLAB_SELF_MANAGED")
+	CodeSecurityIntegrationIntegrationTypeGithub                 = CodeSecurityIntegrationIntegrationType("GITHUB")
+	CodeSecurityIntegrationIntegrationTypeGithubEnterpriseServer = CodeSecurityIntegrationIntegrationType("GITHUB_ENTERPRISE_SERVER")
 )
 
 func (CodeSecurityIntegrationIntegrationType) ElementType() reflect.Type {
@@ -619,6 +626,7 @@ func (o CodeSecurityIntegrationIntegrationTypePtrOutput) ToStringPtrOutputWithCo
 //
 //	CodeSecurityIntegrationIntegrationTypeGitlabSelfManaged
 //	CodeSecurityIntegrationIntegrationTypeGithub
+//	CodeSecurityIntegrationIntegrationTypeGithubEnterpriseServer
 type CodeSecurityIntegrationIntegrationTypeInput interface {
 	pulumi.Input
 
@@ -1574,6 +1582,7 @@ type ConnectorCloudProvider string
 
 const (
 	ConnectorCloudProviderAzure = ConnectorCloudProvider("AZURE")
+	ConnectorCloudProviderGcp   = ConnectorCloudProvider("GCP")
 )
 
 func (ConnectorCloudProvider) ElementType() reflect.Type {
@@ -1699,6 +1708,7 @@ func (o ConnectorCloudProviderPtrOutput) ToStringPtrOutputWithContext(ctx contex
 // A concrete instance of `ConnectorCloudProviderInput` can be one of the following:
 //
 //	ConnectorCloudProviderAzure
+//	ConnectorCloudProviderGcp
 type ConnectorCloudProviderInput interface {
 	pulumi.Input
 
@@ -2001,6 +2011,8 @@ type ConnectorScopeType string
 const (
 	ConnectorScopeTypeTenant       = ConnectorScopeType("TENANT")
 	ConnectorScopeTypeSubscription = ConnectorScopeType("SUBSCRIPTION")
+	ConnectorScopeTypeOrganization = ConnectorScopeType("ORGANIZATION")
+	ConnectorScopeTypeProject      = ConnectorScopeType("PROJECT")
 )
 
 func (ConnectorScopeType) ElementType() reflect.Type {
@@ -2127,6 +2139,8 @@ func (o ConnectorScopeTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Co
 //
 //	ConnectorScopeTypeTenant
 //	ConnectorScopeTypeSubscription
+//	ConnectorScopeTypeOrganization
+//	ConnectorScopeTypeProject
 type ConnectorScopeTypeInput interface {
 	pulumi.Input
 
@@ -2585,6 +2599,700 @@ func (in *filterMapComparisonPtr) ToFilterMapComparisonPtrOutputWithContext(ctx 
 	return pulumi.ToOutputWithContext(ctx, in).(FilterMapComparisonPtrOutput)
 }
 
+type FilterPurlQualifierKey string
+
+const (
+	FilterPurlQualifierKeyArch                 = FilterPurlQualifierKey("arch")
+	FilterPurlQualifierKeyCollector            = FilterPurlQualifierKey("collector")
+	FilterPurlQualifierKeyDevDependency        = FilterPurlQualifierKey("dev_dependency")
+	FilterPurlQualifierKeyDistro               = FilterPurlQualifierKey("distro")
+	FilterPurlQualifierKeyEpoch                = FilterPurlQualifierKey("epoch")
+	FilterPurlQualifierKeyGoToolchain          = FilterPurlQualifierKey("go_toolchain")
+	FilterPurlQualifierKeyHardened             = FilterPurlQualifierKey("hardened")
+	FilterPurlQualifierKeyPrivate              = FilterPurlQualifierKey("private")
+	FilterPurlQualifierKeyRustToolchain        = FilterPurlQualifierKey("rust_toolchain")
+	FilterPurlQualifierKeyScope                = FilterPurlQualifierKey("scope")
+	FilterPurlQualifierKeySkipChromiumDownload = FilterPurlQualifierKey("skip_chromium_download")
+	FilterPurlQualifierKeySource               = FilterPurlQualifierKey("source")
+	FilterPurlQualifierKeyStream               = FilterPurlQualifierKey("stream")
+	FilterPurlQualifierKeyTransitiveDependency = FilterPurlQualifierKey("transitive_dependency")
+	FilterPurlQualifierKeyUnresolved           = FilterPurlQualifierKey("unresolved")
+	FilterPurlQualifierKeyVendor               = FilterPurlQualifierKey("vendor")
+)
+
+func (FilterPurlQualifierKey) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterPurlQualifierKey)(nil)).Elem()
+}
+
+func (e FilterPurlQualifierKey) ToFilterPurlQualifierKeyOutput() FilterPurlQualifierKeyOutput {
+	return pulumi.ToOutput(e).(FilterPurlQualifierKeyOutput)
+}
+
+func (e FilterPurlQualifierKey) ToFilterPurlQualifierKeyOutputWithContext(ctx context.Context) FilterPurlQualifierKeyOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(FilterPurlQualifierKeyOutput)
+}
+
+func (e FilterPurlQualifierKey) ToFilterPurlQualifierKeyPtrOutput() FilterPurlQualifierKeyPtrOutput {
+	return e.ToFilterPurlQualifierKeyPtrOutputWithContext(context.Background())
+}
+
+func (e FilterPurlQualifierKey) ToFilterPurlQualifierKeyPtrOutputWithContext(ctx context.Context) FilterPurlQualifierKeyPtrOutput {
+	return FilterPurlQualifierKey(e).ToFilterPurlQualifierKeyOutputWithContext(ctx).ToFilterPurlQualifierKeyPtrOutputWithContext(ctx)
+}
+
+func (e FilterPurlQualifierKey) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FilterPurlQualifierKey) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FilterPurlQualifierKey) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e FilterPurlQualifierKey) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type FilterPurlQualifierKeyOutput struct{ *pulumi.OutputState }
+
+func (FilterPurlQualifierKeyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterPurlQualifierKey)(nil)).Elem()
+}
+
+func (o FilterPurlQualifierKeyOutput) ToFilterPurlQualifierKeyOutput() FilterPurlQualifierKeyOutput {
+	return o
+}
+
+func (o FilterPurlQualifierKeyOutput) ToFilterPurlQualifierKeyOutputWithContext(ctx context.Context) FilterPurlQualifierKeyOutput {
+	return o
+}
+
+func (o FilterPurlQualifierKeyOutput) ToFilterPurlQualifierKeyPtrOutput() FilterPurlQualifierKeyPtrOutput {
+	return o.ToFilterPurlQualifierKeyPtrOutputWithContext(context.Background())
+}
+
+func (o FilterPurlQualifierKeyOutput) ToFilterPurlQualifierKeyPtrOutputWithContext(ctx context.Context) FilterPurlQualifierKeyPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FilterPurlQualifierKey) *FilterPurlQualifierKey {
+		return &v
+	}).(FilterPurlQualifierKeyPtrOutput)
+}
+
+func (o FilterPurlQualifierKeyOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o FilterPurlQualifierKeyOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FilterPurlQualifierKey) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o FilterPurlQualifierKeyOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FilterPurlQualifierKeyOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FilterPurlQualifierKey) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type FilterPurlQualifierKeyPtrOutput struct{ *pulumi.OutputState }
+
+func (FilterPurlQualifierKeyPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FilterPurlQualifierKey)(nil)).Elem()
+}
+
+func (o FilterPurlQualifierKeyPtrOutput) ToFilterPurlQualifierKeyPtrOutput() FilterPurlQualifierKeyPtrOutput {
+	return o
+}
+
+func (o FilterPurlQualifierKeyPtrOutput) ToFilterPurlQualifierKeyPtrOutputWithContext(ctx context.Context) FilterPurlQualifierKeyPtrOutput {
+	return o
+}
+
+func (o FilterPurlQualifierKeyPtrOutput) Elem() FilterPurlQualifierKeyOutput {
+	return o.ApplyT(func(v *FilterPurlQualifierKey) FilterPurlQualifierKey {
+		if v != nil {
+			return *v
+		}
+		var ret FilterPurlQualifierKey
+		return ret
+	}).(FilterPurlQualifierKeyOutput)
+}
+
+func (o FilterPurlQualifierKeyPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FilterPurlQualifierKeyPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *FilterPurlQualifierKey) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// FilterPurlQualifierKeyInput is an input type that accepts values of the FilterPurlQualifierKey enum
+// A concrete instance of `FilterPurlQualifierKeyInput` can be one of the following:
+//
+//	FilterPurlQualifierKeyArch
+//	FilterPurlQualifierKeyCollector
+//	FilterPurlQualifierKeyDevDependency
+//	FilterPurlQualifierKeyDistro
+//	FilterPurlQualifierKeyEpoch
+//	FilterPurlQualifierKeyGoToolchain
+//	FilterPurlQualifierKeyHardened
+//	FilterPurlQualifierKeyPrivate
+//	FilterPurlQualifierKeyRustToolchain
+//	FilterPurlQualifierKeyScope
+//	FilterPurlQualifierKeySkipChromiumDownload
+//	FilterPurlQualifierKeySource
+//	FilterPurlQualifierKeyStream
+//	FilterPurlQualifierKeyTransitiveDependency
+//	FilterPurlQualifierKeyUnresolved
+//	FilterPurlQualifierKeyVendor
+type FilterPurlQualifierKeyInput interface {
+	pulumi.Input
+
+	ToFilterPurlQualifierKeyOutput() FilterPurlQualifierKeyOutput
+	ToFilterPurlQualifierKeyOutputWithContext(context.Context) FilterPurlQualifierKeyOutput
+}
+
+var filterPurlQualifierKeyPtrType = reflect.TypeOf((**FilterPurlQualifierKey)(nil)).Elem()
+
+type FilterPurlQualifierKeyPtrInput interface {
+	pulumi.Input
+
+	ToFilterPurlQualifierKeyPtrOutput() FilterPurlQualifierKeyPtrOutput
+	ToFilterPurlQualifierKeyPtrOutputWithContext(context.Context) FilterPurlQualifierKeyPtrOutput
+}
+
+type filterPurlQualifierKeyPtr string
+
+func FilterPurlQualifierKeyPtr(v string) FilterPurlQualifierKeyPtrInput {
+	return (*filterPurlQualifierKeyPtr)(&v)
+}
+
+func (*filterPurlQualifierKeyPtr) ElementType() reflect.Type {
+	return filterPurlQualifierKeyPtrType
+}
+
+func (in *filterPurlQualifierKeyPtr) ToFilterPurlQualifierKeyPtrOutput() FilterPurlQualifierKeyPtrOutput {
+	return pulumi.ToOutput(in).(FilterPurlQualifierKeyPtrOutput)
+}
+
+func (in *filterPurlQualifierKeyPtr) ToFilterPurlQualifierKeyPtrOutputWithContext(ctx context.Context) FilterPurlQualifierKeyPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(FilterPurlQualifierKeyPtrOutput)
+}
+
+type FilterRuntimeReachability string
+
+const (
+	FilterRuntimeReachabilityReachable    = FilterRuntimeReachability("REACHABLE")
+	FilterRuntimeReachabilityNotReachable = FilterRuntimeReachability("NOT_REACHABLE")
+	FilterRuntimeReachabilityUnknown      = FilterRuntimeReachability("UNKNOWN")
+)
+
+func (FilterRuntimeReachability) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterRuntimeReachability)(nil)).Elem()
+}
+
+func (e FilterRuntimeReachability) ToFilterRuntimeReachabilityOutput() FilterRuntimeReachabilityOutput {
+	return pulumi.ToOutput(e).(FilterRuntimeReachabilityOutput)
+}
+
+func (e FilterRuntimeReachability) ToFilterRuntimeReachabilityOutputWithContext(ctx context.Context) FilterRuntimeReachabilityOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(FilterRuntimeReachabilityOutput)
+}
+
+func (e FilterRuntimeReachability) ToFilterRuntimeReachabilityPtrOutput() FilterRuntimeReachabilityPtrOutput {
+	return e.ToFilterRuntimeReachabilityPtrOutputWithContext(context.Background())
+}
+
+func (e FilterRuntimeReachability) ToFilterRuntimeReachabilityPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityPtrOutput {
+	return FilterRuntimeReachability(e).ToFilterRuntimeReachabilityOutputWithContext(ctx).ToFilterRuntimeReachabilityPtrOutputWithContext(ctx)
+}
+
+func (e FilterRuntimeReachability) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FilterRuntimeReachability) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FilterRuntimeReachability) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e FilterRuntimeReachability) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type FilterRuntimeReachabilityOutput struct{ *pulumi.OutputState }
+
+func (FilterRuntimeReachabilityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterRuntimeReachability)(nil)).Elem()
+}
+
+func (o FilterRuntimeReachabilityOutput) ToFilterRuntimeReachabilityOutput() FilterRuntimeReachabilityOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityOutput) ToFilterRuntimeReachabilityOutputWithContext(ctx context.Context) FilterRuntimeReachabilityOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityOutput) ToFilterRuntimeReachabilityPtrOutput() FilterRuntimeReachabilityPtrOutput {
+	return o.ToFilterRuntimeReachabilityPtrOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityOutput) ToFilterRuntimeReachabilityPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FilterRuntimeReachability) *FilterRuntimeReachability {
+		return &v
+	}).(FilterRuntimeReachabilityPtrOutput)
+}
+
+func (o FilterRuntimeReachabilityOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FilterRuntimeReachability) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o FilterRuntimeReachabilityOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FilterRuntimeReachability) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type FilterRuntimeReachabilityPtrOutput struct{ *pulumi.OutputState }
+
+func (FilterRuntimeReachabilityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FilterRuntimeReachability)(nil)).Elem()
+}
+
+func (o FilterRuntimeReachabilityPtrOutput) ToFilterRuntimeReachabilityPtrOutput() FilterRuntimeReachabilityPtrOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityPtrOutput) ToFilterRuntimeReachabilityPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityPtrOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityPtrOutput) Elem() FilterRuntimeReachabilityOutput {
+	return o.ApplyT(func(v *FilterRuntimeReachability) FilterRuntimeReachability {
+		if v != nil {
+			return *v
+		}
+		var ret FilterRuntimeReachability
+		return ret
+	}).(FilterRuntimeReachabilityOutput)
+}
+
+func (o FilterRuntimeReachabilityPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *FilterRuntimeReachability) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// FilterRuntimeReachabilityInput is an input type that accepts values of the FilterRuntimeReachability enum
+// A concrete instance of `FilterRuntimeReachabilityInput` can be one of the following:
+//
+//	FilterRuntimeReachabilityReachable
+//	FilterRuntimeReachabilityNotReachable
+//	FilterRuntimeReachabilityUnknown
+type FilterRuntimeReachabilityInput interface {
+	pulumi.Input
+
+	ToFilterRuntimeReachabilityOutput() FilterRuntimeReachabilityOutput
+	ToFilterRuntimeReachabilityOutputWithContext(context.Context) FilterRuntimeReachabilityOutput
+}
+
+var filterRuntimeReachabilityPtrType = reflect.TypeOf((**FilterRuntimeReachability)(nil)).Elem()
+
+type FilterRuntimeReachabilityPtrInput interface {
+	pulumi.Input
+
+	ToFilterRuntimeReachabilityPtrOutput() FilterRuntimeReachabilityPtrOutput
+	ToFilterRuntimeReachabilityPtrOutputWithContext(context.Context) FilterRuntimeReachabilityPtrOutput
+}
+
+type filterRuntimeReachabilityPtr string
+
+func FilterRuntimeReachabilityPtr(v string) FilterRuntimeReachabilityPtrInput {
+	return (*filterRuntimeReachabilityPtr)(&v)
+}
+
+func (*filterRuntimeReachabilityPtr) ElementType() reflect.Type {
+	return filterRuntimeReachabilityPtrType
+}
+
+func (in *filterRuntimeReachabilityPtr) ToFilterRuntimeReachabilityPtrOutput() FilterRuntimeReachabilityPtrOutput {
+	return pulumi.ToOutput(in).(FilterRuntimeReachabilityPtrOutput)
+}
+
+func (in *filterRuntimeReachabilityPtr) ToFilterRuntimeReachabilityPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(FilterRuntimeReachabilityPtrOutput)
+}
+
+type FilterRuntimeReachabilityComparison string
+
+const (
+	FilterRuntimeReachabilityComparisonEquals    = FilterRuntimeReachabilityComparison("EQUALS")
+	FilterRuntimeReachabilityComparisonNotEquals = FilterRuntimeReachabilityComparison("NOT_EQUALS")
+)
+
+func (FilterRuntimeReachabilityComparison) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterRuntimeReachabilityComparison)(nil)).Elem()
+}
+
+func (e FilterRuntimeReachabilityComparison) ToFilterRuntimeReachabilityComparisonOutput() FilterRuntimeReachabilityComparisonOutput {
+	return pulumi.ToOutput(e).(FilterRuntimeReachabilityComparisonOutput)
+}
+
+func (e FilterRuntimeReachabilityComparison) ToFilterRuntimeReachabilityComparisonOutputWithContext(ctx context.Context) FilterRuntimeReachabilityComparisonOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(FilterRuntimeReachabilityComparisonOutput)
+}
+
+func (e FilterRuntimeReachabilityComparison) ToFilterRuntimeReachabilityComparisonPtrOutput() FilterRuntimeReachabilityComparisonPtrOutput {
+	return e.ToFilterRuntimeReachabilityComparisonPtrOutputWithContext(context.Background())
+}
+
+func (e FilterRuntimeReachabilityComparison) ToFilterRuntimeReachabilityComparisonPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityComparisonPtrOutput {
+	return FilterRuntimeReachabilityComparison(e).ToFilterRuntimeReachabilityComparisonOutputWithContext(ctx).ToFilterRuntimeReachabilityComparisonPtrOutputWithContext(ctx)
+}
+
+func (e FilterRuntimeReachabilityComparison) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FilterRuntimeReachabilityComparison) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FilterRuntimeReachabilityComparison) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e FilterRuntimeReachabilityComparison) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type FilterRuntimeReachabilityComparisonOutput struct{ *pulumi.OutputState }
+
+func (FilterRuntimeReachabilityComparisonOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterRuntimeReachabilityComparison)(nil)).Elem()
+}
+
+func (o FilterRuntimeReachabilityComparisonOutput) ToFilterRuntimeReachabilityComparisonOutput() FilterRuntimeReachabilityComparisonOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityComparisonOutput) ToFilterRuntimeReachabilityComparisonOutputWithContext(ctx context.Context) FilterRuntimeReachabilityComparisonOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityComparisonOutput) ToFilterRuntimeReachabilityComparisonPtrOutput() FilterRuntimeReachabilityComparisonPtrOutput {
+	return o.ToFilterRuntimeReachabilityComparisonPtrOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityComparisonOutput) ToFilterRuntimeReachabilityComparisonPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityComparisonPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FilterRuntimeReachabilityComparison) *FilterRuntimeReachabilityComparison {
+		return &v
+	}).(FilterRuntimeReachabilityComparisonPtrOutput)
+}
+
+func (o FilterRuntimeReachabilityComparisonOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityComparisonOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FilterRuntimeReachabilityComparison) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o FilterRuntimeReachabilityComparisonOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityComparisonOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FilterRuntimeReachabilityComparison) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type FilterRuntimeReachabilityComparisonPtrOutput struct{ *pulumi.OutputState }
+
+func (FilterRuntimeReachabilityComparisonPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FilterRuntimeReachabilityComparison)(nil)).Elem()
+}
+
+func (o FilterRuntimeReachabilityComparisonPtrOutput) ToFilterRuntimeReachabilityComparisonPtrOutput() FilterRuntimeReachabilityComparisonPtrOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityComparisonPtrOutput) ToFilterRuntimeReachabilityComparisonPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityComparisonPtrOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityComparisonPtrOutput) Elem() FilterRuntimeReachabilityComparisonOutput {
+	return o.ApplyT(func(v *FilterRuntimeReachabilityComparison) FilterRuntimeReachabilityComparison {
+		if v != nil {
+			return *v
+		}
+		var ret FilterRuntimeReachabilityComparison
+		return ret
+	}).(FilterRuntimeReachabilityComparisonOutput)
+}
+
+func (o FilterRuntimeReachabilityComparisonPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityComparisonPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *FilterRuntimeReachabilityComparison) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// FilterRuntimeReachabilityComparisonInput is an input type that accepts values of the FilterRuntimeReachabilityComparison enum
+// A concrete instance of `FilterRuntimeReachabilityComparisonInput` can be one of the following:
+//
+//	FilterRuntimeReachabilityComparisonEquals
+//	FilterRuntimeReachabilityComparisonNotEquals
+type FilterRuntimeReachabilityComparisonInput interface {
+	pulumi.Input
+
+	ToFilterRuntimeReachabilityComparisonOutput() FilterRuntimeReachabilityComparisonOutput
+	ToFilterRuntimeReachabilityComparisonOutputWithContext(context.Context) FilterRuntimeReachabilityComparisonOutput
+}
+
+var filterRuntimeReachabilityComparisonPtrType = reflect.TypeOf((**FilterRuntimeReachabilityComparison)(nil)).Elem()
+
+type FilterRuntimeReachabilityComparisonPtrInput interface {
+	pulumi.Input
+
+	ToFilterRuntimeReachabilityComparisonPtrOutput() FilterRuntimeReachabilityComparisonPtrOutput
+	ToFilterRuntimeReachabilityComparisonPtrOutputWithContext(context.Context) FilterRuntimeReachabilityComparisonPtrOutput
+}
+
+type filterRuntimeReachabilityComparisonPtr string
+
+func FilterRuntimeReachabilityComparisonPtr(v string) FilterRuntimeReachabilityComparisonPtrInput {
+	return (*filterRuntimeReachabilityComparisonPtr)(&v)
+}
+
+func (*filterRuntimeReachabilityComparisonPtr) ElementType() reflect.Type {
+	return filterRuntimeReachabilityComparisonPtrType
+}
+
+func (in *filterRuntimeReachabilityComparisonPtr) ToFilterRuntimeReachabilityComparisonPtrOutput() FilterRuntimeReachabilityComparisonPtrOutput {
+	return pulumi.ToOutput(in).(FilterRuntimeReachabilityComparisonPtrOutput)
+}
+
+func (in *filterRuntimeReachabilityComparisonPtr) ToFilterRuntimeReachabilityComparisonPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityComparisonPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(FilterRuntimeReachabilityComparisonPtrOutput)
+}
+
+type FilterRuntimeReachabilityReason string
+
+const (
+	FilterRuntimeReachabilityReasonPackageInDockerfileWorkloadPath    = FilterRuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH")
+	FilterRuntimeReachabilityReasonPackageNotInDockerfileWorkloadPath = FilterRuntimeReachabilityReason("PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH")
+	FilterRuntimeReachabilityReasonProcessObservedInEc2Runtime        = FilterRuntimeReachabilityReason("PROCESS_OBSERVED_IN_EC2_RUNTIME")
+	FilterRuntimeReachabilityReasonProcessNotObservedInEc2Runtime     = FilterRuntimeReachabilityReason("PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME")
+)
+
+func (FilterRuntimeReachabilityReason) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterRuntimeReachabilityReason)(nil)).Elem()
+}
+
+func (e FilterRuntimeReachabilityReason) ToFilterRuntimeReachabilityReasonOutput() FilterRuntimeReachabilityReasonOutput {
+	return pulumi.ToOutput(e).(FilterRuntimeReachabilityReasonOutput)
+}
+
+func (e FilterRuntimeReachabilityReason) ToFilterRuntimeReachabilityReasonOutputWithContext(ctx context.Context) FilterRuntimeReachabilityReasonOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(FilterRuntimeReachabilityReasonOutput)
+}
+
+func (e FilterRuntimeReachabilityReason) ToFilterRuntimeReachabilityReasonPtrOutput() FilterRuntimeReachabilityReasonPtrOutput {
+	return e.ToFilterRuntimeReachabilityReasonPtrOutputWithContext(context.Background())
+}
+
+func (e FilterRuntimeReachabilityReason) ToFilterRuntimeReachabilityReasonPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityReasonPtrOutput {
+	return FilterRuntimeReachabilityReason(e).ToFilterRuntimeReachabilityReasonOutputWithContext(ctx).ToFilterRuntimeReachabilityReasonPtrOutputWithContext(ctx)
+}
+
+func (e FilterRuntimeReachabilityReason) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FilterRuntimeReachabilityReason) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e FilterRuntimeReachabilityReason) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e FilterRuntimeReachabilityReason) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type FilterRuntimeReachabilityReasonOutput struct{ *pulumi.OutputState }
+
+func (FilterRuntimeReachabilityReasonOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*FilterRuntimeReachabilityReason)(nil)).Elem()
+}
+
+func (o FilterRuntimeReachabilityReasonOutput) ToFilterRuntimeReachabilityReasonOutput() FilterRuntimeReachabilityReasonOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityReasonOutput) ToFilterRuntimeReachabilityReasonOutputWithContext(ctx context.Context) FilterRuntimeReachabilityReasonOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityReasonOutput) ToFilterRuntimeReachabilityReasonPtrOutput() FilterRuntimeReachabilityReasonPtrOutput {
+	return o.ToFilterRuntimeReachabilityReasonPtrOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityReasonOutput) ToFilterRuntimeReachabilityReasonPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityReasonPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v FilterRuntimeReachabilityReason) *FilterRuntimeReachabilityReason {
+		return &v
+	}).(FilterRuntimeReachabilityReasonPtrOutput)
+}
+
+func (o FilterRuntimeReachabilityReasonOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityReasonOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FilterRuntimeReachabilityReason) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o FilterRuntimeReachabilityReasonOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityReasonOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e FilterRuntimeReachabilityReason) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type FilterRuntimeReachabilityReasonPtrOutput struct{ *pulumi.OutputState }
+
+func (FilterRuntimeReachabilityReasonPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**FilterRuntimeReachabilityReason)(nil)).Elem()
+}
+
+func (o FilterRuntimeReachabilityReasonPtrOutput) ToFilterRuntimeReachabilityReasonPtrOutput() FilterRuntimeReachabilityReasonPtrOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityReasonPtrOutput) ToFilterRuntimeReachabilityReasonPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityReasonPtrOutput {
+	return o
+}
+
+func (o FilterRuntimeReachabilityReasonPtrOutput) Elem() FilterRuntimeReachabilityReasonOutput {
+	return o.ApplyT(func(v *FilterRuntimeReachabilityReason) FilterRuntimeReachabilityReason {
+		if v != nil {
+			return *v
+		}
+		var ret FilterRuntimeReachabilityReason
+		return ret
+	}).(FilterRuntimeReachabilityReasonOutput)
+}
+
+func (o FilterRuntimeReachabilityReasonPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o FilterRuntimeReachabilityReasonPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *FilterRuntimeReachabilityReason) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// FilterRuntimeReachabilityReasonInput is an input type that accepts values of the FilterRuntimeReachabilityReason enum
+// A concrete instance of `FilterRuntimeReachabilityReasonInput` can be one of the following:
+//
+//	FilterRuntimeReachabilityReasonPackageInDockerfileWorkloadPath
+//	FilterRuntimeReachabilityReasonPackageNotInDockerfileWorkloadPath
+//	FilterRuntimeReachabilityReasonProcessObservedInEc2Runtime
+//	FilterRuntimeReachabilityReasonProcessNotObservedInEc2Runtime
+type FilterRuntimeReachabilityReasonInput interface {
+	pulumi.Input
+
+	ToFilterRuntimeReachabilityReasonOutput() FilterRuntimeReachabilityReasonOutput
+	ToFilterRuntimeReachabilityReasonOutputWithContext(context.Context) FilterRuntimeReachabilityReasonOutput
+}
+
+var filterRuntimeReachabilityReasonPtrType = reflect.TypeOf((**FilterRuntimeReachabilityReason)(nil)).Elem()
+
+type FilterRuntimeReachabilityReasonPtrInput interface {
+	pulumi.Input
+
+	ToFilterRuntimeReachabilityReasonPtrOutput() FilterRuntimeReachabilityReasonPtrOutput
+	ToFilterRuntimeReachabilityReasonPtrOutputWithContext(context.Context) FilterRuntimeReachabilityReasonPtrOutput
+}
+
+type filterRuntimeReachabilityReasonPtr string
+
+func FilterRuntimeReachabilityReasonPtr(v string) FilterRuntimeReachabilityReasonPtrInput {
+	return (*filterRuntimeReachabilityReasonPtr)(&v)
+}
+
+func (*filterRuntimeReachabilityReasonPtr) ElementType() reflect.Type {
+	return filterRuntimeReachabilityReasonPtrType
+}
+
+func (in *filterRuntimeReachabilityReasonPtr) ToFilterRuntimeReachabilityReasonPtrOutput() FilterRuntimeReachabilityReasonPtrOutput {
+	return pulumi.ToOutput(in).(FilterRuntimeReachabilityReasonPtrOutput)
+}
+
+func (in *filterRuntimeReachabilityReasonPtr) ToFilterRuntimeReachabilityReasonPtrOutputWithContext(ctx context.Context) FilterRuntimeReachabilityReasonPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(FilterRuntimeReachabilityReasonPtrOutput)
+}
+
 type FilterStringComparison string
 
 const (
@@ -2782,6 +3490,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*FilterActionPtrInput)(nil)).Elem(), FilterAction("NONE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FilterMapComparisonInput)(nil)).Elem(), FilterMapComparison("EQUALS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FilterMapComparisonPtrInput)(nil)).Elem(), FilterMapComparison("EQUALS"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterPurlQualifierKeyInput)(nil)).Elem(), FilterPurlQualifierKey("arch"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterPurlQualifierKeyPtrInput)(nil)).Elem(), FilterPurlQualifierKey("arch"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterRuntimeReachabilityInput)(nil)).Elem(), FilterRuntimeReachability("REACHABLE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterRuntimeReachabilityPtrInput)(nil)).Elem(), FilterRuntimeReachability("REACHABLE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterRuntimeReachabilityComparisonInput)(nil)).Elem(), FilterRuntimeReachabilityComparison("EQUALS"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterRuntimeReachabilityComparisonPtrInput)(nil)).Elem(), FilterRuntimeReachabilityComparison("EQUALS"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterRuntimeReachabilityReasonInput)(nil)).Elem(), FilterRuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"))
+	pulumi.RegisterInputType(reflect.TypeOf((*FilterRuntimeReachabilityReasonPtrInput)(nil)).Elem(), FilterRuntimeReachabilityReason("PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FilterStringComparisonInput)(nil)).Elem(), FilterStringComparison("EQUALS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*FilterStringComparisonPtrInput)(nil)).Elem(), FilterStringComparison("EQUALS"))
 	pulumi.RegisterOutputType(CisScanConfigurationCisSecurityLevelOutput{})
@@ -2819,6 +3535,14 @@ func init() {
 	pulumi.RegisterOutputType(FilterActionPtrOutput{})
 	pulumi.RegisterOutputType(FilterMapComparisonOutput{})
 	pulumi.RegisterOutputType(FilterMapComparisonPtrOutput{})
+	pulumi.RegisterOutputType(FilterPurlQualifierKeyOutput{})
+	pulumi.RegisterOutputType(FilterPurlQualifierKeyPtrOutput{})
+	pulumi.RegisterOutputType(FilterRuntimeReachabilityOutput{})
+	pulumi.RegisterOutputType(FilterRuntimeReachabilityPtrOutput{})
+	pulumi.RegisterOutputType(FilterRuntimeReachabilityComparisonOutput{})
+	pulumi.RegisterOutputType(FilterRuntimeReachabilityComparisonPtrOutput{})
+	pulumi.RegisterOutputType(FilterRuntimeReachabilityReasonOutput{})
+	pulumi.RegisterOutputType(FilterRuntimeReachabilityReasonPtrOutput{})
 	pulumi.RegisterOutputType(FilterStringComparisonOutput{})
 	pulumi.RegisterOutputType(FilterStringComparisonPtrOutput{})
 }

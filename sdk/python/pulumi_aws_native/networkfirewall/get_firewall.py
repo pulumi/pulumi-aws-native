@@ -26,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetFirewallResult:
-    def __init__(__self__, availability_zone_change_protection=None, availability_zone_mappings=None, delete_protection=None, description=None, enabled_analysis_types=None, endpoint_ids=None, firewall_arn=None, firewall_id=None, firewall_policy_arn=None, firewall_policy_change_protection=None, number_of_associations=None, proxy_settings=None, subnet_change_protection=None, subnet_mappings=None, tags=None, transit_gateway_attachment_id=None, transit_gateway_id=None):
+    def __init__(__self__, availability_zone_change_protection=None, availability_zone_mappings=None, delete_protection=None, description=None, enabled_analysis_types=None, endpoint_ids=None, firewall_arn=None, firewall_id=None, firewall_policy_arn=None, firewall_policy_change_protection=None, nat_gateway_mappings=None, number_of_associations=None, proxy_settings=None, subnet_change_protection=None, subnet_mappings=None, tags=None, transit_gateway_attachment_id=None, transit_gateway_id=None, vpc_endpoint=None):
         if availability_zone_change_protection and not isinstance(availability_zone_change_protection, bool):
             raise TypeError("Expected argument 'availability_zone_change_protection' to be a bool")
         pulumi.set(__self__, "availability_zone_change_protection", availability_zone_change_protection)
@@ -57,6 +57,9 @@ class GetFirewallResult:
         if firewall_policy_change_protection and not isinstance(firewall_policy_change_protection, bool):
             raise TypeError("Expected argument 'firewall_policy_change_protection' to be a bool")
         pulumi.set(__self__, "firewall_policy_change_protection", firewall_policy_change_protection)
+        if nat_gateway_mappings and not isinstance(nat_gateway_mappings, list):
+            raise TypeError("Expected argument 'nat_gateway_mappings' to be a list")
+        pulumi.set(__self__, "nat_gateway_mappings", nat_gateway_mappings)
         if number_of_associations and not isinstance(number_of_associations, int):
             raise TypeError("Expected argument 'number_of_associations' to be a int")
         pulumi.set(__self__, "number_of_associations", number_of_associations)
@@ -78,6 +81,9 @@ class GetFirewallResult:
         if transit_gateway_id and not isinstance(transit_gateway_id, str):
             raise TypeError("Expected argument 'transit_gateway_id' to be a str")
         pulumi.set(__self__, "transit_gateway_id", transit_gateway_id)
+        if vpc_endpoint and not isinstance(vpc_endpoint, dict):
+            raise TypeError("Expected argument 'vpc_endpoint' to be a dict")
+        pulumi.set(__self__, "vpc_endpoint", vpc_endpoint)
 
     @_builtins.property
     @pulumi.getter(name="availabilityZoneChangeProtection")
@@ -162,6 +168,14 @@ class GetFirewallResult:
         return pulumi.get(self, "firewall_policy_change_protection")
 
     @_builtins.property
+    @pulumi.getter(name="natGatewayMappings")
+    def nat_gateway_mappings(self) -> Optional[Sequence['outputs.FirewallNatGatewayMapping']]:
+        """
+        Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
+        """
+        return pulumi.get(self, "nat_gateway_mappings")
+
+    @_builtins.property
     @pulumi.getter(name="numberOfAssociations")
     def number_of_associations(self) -> Optional[_builtins.int]:
         """
@@ -220,6 +234,11 @@ class GetFirewallResult:
         """
         return pulumi.get(self, "transit_gateway_id")
 
+    @_builtins.property
+    @pulumi.getter(name="vpcEndpoint")
+    def vpc_endpoint(self) -> Optional['outputs.FirewallVpcEndpoint']:
+        return pulumi.get(self, "vpc_endpoint")
+
 
 class AwaitableGetFirewallResult(GetFirewallResult):
     # pylint: disable=using-constant-test
@@ -237,13 +256,15 @@ class AwaitableGetFirewallResult(GetFirewallResult):
             firewall_id=self.firewall_id,
             firewall_policy_arn=self.firewall_policy_arn,
             firewall_policy_change_protection=self.firewall_policy_change_protection,
+            nat_gateway_mappings=self.nat_gateway_mappings,
             number_of_associations=self.number_of_associations,
             proxy_settings=self.proxy_settings,
             subnet_change_protection=self.subnet_change_protection,
             subnet_mappings=self.subnet_mappings,
             tags=self.tags,
             transit_gateway_attachment_id=self.transit_gateway_attachment_id,
-            transit_gateway_id=self.transit_gateway_id)
+            transit_gateway_id=self.transit_gateway_id,
+            vpc_endpoint=self.vpc_endpoint)
 
 
 def get_firewall(firewall_arn: Optional[_builtins.str] = None,
@@ -269,13 +290,15 @@ def get_firewall(firewall_arn: Optional[_builtins.str] = None,
         firewall_id=pulumi.get(__ret__, 'firewall_id'),
         firewall_policy_arn=pulumi.get(__ret__, 'firewall_policy_arn'),
         firewall_policy_change_protection=pulumi.get(__ret__, 'firewall_policy_change_protection'),
+        nat_gateway_mappings=pulumi.get(__ret__, 'nat_gateway_mappings'),
         number_of_associations=pulumi.get(__ret__, 'number_of_associations'),
         proxy_settings=pulumi.get(__ret__, 'proxy_settings'),
         subnet_change_protection=pulumi.get(__ret__, 'subnet_change_protection'),
         subnet_mappings=pulumi.get(__ret__, 'subnet_mappings'),
         tags=pulumi.get(__ret__, 'tags'),
         transit_gateway_attachment_id=pulumi.get(__ret__, 'transit_gateway_attachment_id'),
-        transit_gateway_id=pulumi.get(__ret__, 'transit_gateway_id'))
+        transit_gateway_id=pulumi.get(__ret__, 'transit_gateway_id'),
+        vpc_endpoint=pulumi.get(__ret__, 'vpc_endpoint'))
 def get_firewall_output(firewall_arn: pulumi.Input[Optional[_builtins.str]] = None,
                         opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFirewallResult]:
     """
@@ -298,10 +321,12 @@ def get_firewall_output(firewall_arn: pulumi.Input[Optional[_builtins.str]] = No
         firewall_id=pulumi.get(__response__, 'firewall_id'),
         firewall_policy_arn=pulumi.get(__response__, 'firewall_policy_arn'),
         firewall_policy_change_protection=pulumi.get(__response__, 'firewall_policy_change_protection'),
+        nat_gateway_mappings=pulumi.get(__response__, 'nat_gateway_mappings'),
         number_of_associations=pulumi.get(__response__, 'number_of_associations'),
         proxy_settings=pulumi.get(__response__, 'proxy_settings'),
         subnet_change_protection=pulumi.get(__response__, 'subnet_change_protection'),
         subnet_mappings=pulumi.get(__response__, 'subnet_mappings'),
         tags=pulumi.get(__response__, 'tags'),
         transit_gateway_attachment_id=pulumi.get(__response__, 'transit_gateway_attachment_id'),
-        transit_gateway_id=pulumi.get(__response__, 'transit_gateway_id')))
+        transit_gateway_id=pulumi.get(__response__, 'transit_gateway_id'),
+        vpc_endpoint=pulumi.get(__response__, 'vpc_endpoint')))

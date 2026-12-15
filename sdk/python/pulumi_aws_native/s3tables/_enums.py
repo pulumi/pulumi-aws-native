@@ -7,8 +7,13 @@ import pulumi
 from enum import Enum
 
 __all__ = [
+    'StorageLensAdvancedMetricsCategoriesItem',
+    'StorageLensEncryptionConfigurationSseAlgorithm',
+    'StorageLensS3BucketDestinationFormat',
+    'StorageLensS3BucketDestinationOutputSchemaVersion',
     'TableBucketEncryptionConfigurationSseAlgorithm',
     'TableBucketMetricsConfigurationStatus',
+    'TableBucketPartitionedPrefixPartitionDateSource',
     'TableBucketStorageClassConfigurationStorageClass',
     'TableBucketUnreferencedFileRemovalStatus',
     'TableCompactionStatus',
@@ -20,6 +25,39 @@ __all__ = [
     'TableStorageClassConfigurationStorageClass',
     'TableWithoutMetadata',
 ]
+
+
+@pulumi.type_token("aws-native:s3tables:StorageLensAdvancedMetricsCategoriesItem")
+class StorageLensAdvancedMetricsCategoriesItem(_builtins.str, Enum):
+    ACTIVITY_METRICS = "ActivityMetrics"
+    MAINTENANCE_METRICS = "MaintenanceMetrics"
+    STORAGE_METRICS = "StorageMetrics"
+
+
+@pulumi.type_token("aws-native:s3tables:StorageLensEncryptionConfigurationSseAlgorithm")
+class StorageLensEncryptionConfigurationSseAlgorithm(_builtins.str, Enum):
+    """
+    Server-side encryption algorithm
+    """
+    AES256 = "AES256"
+    AWSKMS = "aws:kms"
+
+
+@pulumi.type_token("aws-native:s3tables:StorageLensS3BucketDestinationFormat")
+class StorageLensS3BucketDestinationFormat(_builtins.str, Enum):
+    """
+    The export format.
+    """
+    CSV = "CSV"
+    PARQUET = "Parquet"
+
+
+@pulumi.type_token("aws-native:s3tables:StorageLensS3BucketDestinationOutputSchemaVersion")
+class StorageLensS3BucketDestinationOutputSchemaVersion(_builtins.str, Enum):
+    """
+    The schema version of the export file.
+    """
+    V1 = "V_1"
 
 
 @pulumi.type_token("aws-native:s3tables:TableBucketEncryptionConfigurationSseAlgorithm")
@@ -38,6 +76,15 @@ class TableBucketMetricsConfigurationStatus(_builtins.str, Enum):
     """
     ENABLED = "Enabled"
     DISABLED = "Disabled"
+
+
+@pulumi.type_token("aws-native:s3tables:TableBucketPartitionedPrefixPartitionDateSource")
+class TableBucketPartitionedPrefixPartitionDateSource(_builtins.str, Enum):
+    """
+    The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+    """
+    EVENT_TIME = "EventTime"
+    DELIVERY_TIME = "DeliveryTime"
 
 
 @pulumi.type_token("aws-native:s3tables:TableBucketStorageClassConfigurationStorageClass")

@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetGatewayResult:
-    def __init__(__self__, authorizer_configuration=None, authorizer_type=None, created_at=None, description=None, exception_level=None, gateway_arn=None, gateway_identifier=None, gateway_url=None, interceptor_configurations=None, kms_key_arn=None, name=None, policy_engine_configuration=None, protocol_configuration=None, protocol_type=None, role_arn=None, status=None, status_reasons=None, tags=None, updated_at=None, waf_configuration=None, web_acl_arn=None, workload_identity_details=None):
+    def __init__(__self__, authorizer_configuration=None, authorizer_type=None, created_at=None, description=None, domain_override=None, exception_level=None, gateway_arn=None, gateway_identifier=None, gateway_url=None, interceptor_configurations=None, kms_key_arn=None, name=None, policy_engine_configuration=None, protocol_configuration=None, protocol_type=None, role_arn=None, status=None, status_reasons=None, tags=None, updated_at=None, waf_configuration=None, web_acl_arn=None, workload_identity_details=None, workload_identity_template_arn=None):
         if authorizer_configuration and not isinstance(authorizer_configuration, dict):
             raise TypeError("Expected argument 'authorizer_configuration' to be a dict")
         pulumi.set(__self__, "authorizer_configuration", authorizer_configuration)
@@ -38,6 +38,9 @@ class GetGatewayResult:
         if description and not isinstance(description, str):
             raise TypeError("Expected argument 'description' to be a str")
         pulumi.set(__self__, "description", description)
+        if domain_override and not isinstance(domain_override, dict):
+            raise TypeError("Expected argument 'domain_override' to be a dict")
+        pulumi.set(__self__, "domain_override", domain_override)
         if exception_level and not isinstance(exception_level, str):
             raise TypeError("Expected argument 'exception_level' to be a str")
         pulumi.set(__self__, "exception_level", exception_level)
@@ -92,6 +95,9 @@ class GetGatewayResult:
         if workload_identity_details and not isinstance(workload_identity_details, dict):
             raise TypeError("Expected argument 'workload_identity_details' to be a dict")
         pulumi.set(__self__, "workload_identity_details", workload_identity_details)
+        if workload_identity_template_arn and not isinstance(workload_identity_template_arn, str):
+            raise TypeError("Expected argument 'workload_identity_template_arn' to be a str")
+        pulumi.set(__self__, "workload_identity_template_arn", workload_identity_template_arn)
 
     @_builtins.property
     @pulumi.getter(name="authorizerConfiguration")
@@ -121,6 +127,11 @@ class GetGatewayResult:
         The description for the gateway.
         """
         return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="domainOverride")
+    def domain_override(self) -> Optional['outputs.GatewayDomainOverride']:
+        return pulumi.get(self, "domain_override")
 
     @_builtins.property
     @pulumi.getter(name="exceptionLevel")
@@ -244,6 +255,11 @@ class GetGatewayResult:
     def workload_identity_details(self) -> Optional['outputs.GatewayWorkloadIdentityDetails']:
         return pulumi.get(self, "workload_identity_details")
 
+    @_builtins.property
+    @pulumi.getter(name="workloadIdentityTemplateArn")
+    def workload_identity_template_arn(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "workload_identity_template_arn")
+
 
 class AwaitableGetGatewayResult(GetGatewayResult):
     # pylint: disable=using-constant-test
@@ -255,6 +271,7 @@ class AwaitableGetGatewayResult(GetGatewayResult):
             authorizer_type=self.authorizer_type,
             created_at=self.created_at,
             description=self.description,
+            domain_override=self.domain_override,
             exception_level=self.exception_level,
             gateway_arn=self.gateway_arn,
             gateway_identifier=self.gateway_identifier,
@@ -272,7 +289,8 @@ class AwaitableGetGatewayResult(GetGatewayResult):
             updated_at=self.updated_at,
             waf_configuration=self.waf_configuration,
             web_acl_arn=self.web_acl_arn,
-            workload_identity_details=self.workload_identity_details)
+            workload_identity_details=self.workload_identity_details,
+            workload_identity_template_arn=self.workload_identity_template_arn)
 
 
 def get_gateway(gateway_identifier: Optional[_builtins.str] = None,
@@ -290,6 +308,7 @@ def get_gateway(gateway_identifier: Optional[_builtins.str] = None,
         authorizer_type=pulumi.get(__ret__, 'authorizer_type'),
         created_at=pulumi.get(__ret__, 'created_at'),
         description=pulumi.get(__ret__, 'description'),
+        domain_override=pulumi.get(__ret__, 'domain_override'),
         exception_level=pulumi.get(__ret__, 'exception_level'),
         gateway_arn=pulumi.get(__ret__, 'gateway_arn'),
         gateway_identifier=pulumi.get(__ret__, 'gateway_identifier'),
@@ -307,7 +326,8 @@ def get_gateway(gateway_identifier: Optional[_builtins.str] = None,
         updated_at=pulumi.get(__ret__, 'updated_at'),
         waf_configuration=pulumi.get(__ret__, 'waf_configuration'),
         web_acl_arn=pulumi.get(__ret__, 'web_acl_arn'),
-        workload_identity_details=pulumi.get(__ret__, 'workload_identity_details'))
+        workload_identity_details=pulumi.get(__ret__, 'workload_identity_details'),
+        workload_identity_template_arn=pulumi.get(__ret__, 'workload_identity_template_arn'))
 def get_gateway_output(gateway_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                        opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGatewayResult]:
     """
@@ -322,6 +342,7 @@ def get_gateway_output(gateway_identifier: pulumi.Input[Optional[_builtins.str]]
         authorizer_type=pulumi.get(__response__, 'authorizer_type'),
         created_at=pulumi.get(__response__, 'created_at'),
         description=pulumi.get(__response__, 'description'),
+        domain_override=pulumi.get(__response__, 'domain_override'),
         exception_level=pulumi.get(__response__, 'exception_level'),
         gateway_arn=pulumi.get(__response__, 'gateway_arn'),
         gateway_identifier=pulumi.get(__response__, 'gateway_identifier'),
@@ -339,4 +360,5 @@ def get_gateway_output(gateway_identifier: pulumi.Input[Optional[_builtins.str]]
         updated_at=pulumi.get(__response__, 'updated_at'),
         waf_configuration=pulumi.get(__response__, 'waf_configuration'),
         web_acl_arn=pulumi.get(__response__, 'web_acl_arn'),
-        workload_identity_details=pulumi.get(__response__, 'workload_identity_details')))
+        workload_identity_details=pulumi.get(__response__, 'workload_identity_details'),
+        workload_identity_template_arn=pulumi.get(__response__, 'workload_identity_template_arn')))

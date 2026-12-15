@@ -12,6 +12,16 @@ export const LaunchConfigurationTemplateLaunchDisposition = {
  */
 export type LaunchConfigurationTemplateLaunchDisposition = (typeof LaunchConfigurationTemplateLaunchDisposition)[keyof typeof LaunchConfigurationTemplateLaunchDisposition];
 
+export const LaunchConfigurationTemplateRecoveryMode = {
+    Fast: "FAST",
+    Optimal: "OPTIMAL",
+} as const;
+
+/**
+ * Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+ */
+export type LaunchConfigurationTemplateRecoveryMode = (typeof LaunchConfigurationTemplateRecoveryMode)[keyof typeof LaunchConfigurationTemplateRecoveryMode];
+
 export const LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethod = {
     None: "NONE",
     Basic: "BASIC",

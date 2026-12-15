@@ -27,26 +27,32 @@ class NetworkMigrationDefinitionArgs:
                  source_configurations: pulumi.Input[Sequence[pulumi.Input['NetworkMigrationDefinitionSourceConfigurationArgs']]],
                  target_network: pulumi.Input['NetworkMigrationDefinitionTargetNetworkArgs'],
                  target_s3_configuration: pulumi.Input['NetworkMigrationDefinitionTargetS3ConfigurationArgs'],
+                 cidr_mappings: pulumi.Input[Optional[Sequence[pulumi.Input['NetworkMigrationDefinitionCidrMappingArgs']]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  scope_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
-                 target_deployment: pulumi.Input[Optional['NetworkMigrationDefinitionTargetDeployment']] = None):
+                 target_deployment: pulumi.Input[Optional['NetworkMigrationDefinitionTargetDeployment']] = None,
+                 vpc_provisioning_strategy: pulumi.Input[Optional['NetworkMigrationDefinitionVpcProvisioningStrategy']] = None):
         """
         The set of arguments for constructing a NetworkMigrationDefinition resource.
 
         :param pulumi.Input[Sequence[pulumi.Input['NetworkMigrationDefinitionSourceConfigurationArgs']]] source_configurations: A list of source configurations for the network migration.
         :param pulumi.Input['NetworkMigrationDefinitionTargetNetworkArgs'] target_network: The target network configuration including topology and CIDR ranges.
         :param pulumi.Input['NetworkMigrationDefinitionTargetS3ConfigurationArgs'] target_s3_configuration: The S3 configuration for storing the target network artifacts.
+        :param pulumi.Input[Sequence[pulumi.Input['NetworkMigrationDefinitionCidrMappingArgs']]] cidr_mappings: A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
         :param pulumi.Input[_builtins.str] description: A description of the network migration definition.
         :param pulumi.Input[_builtins.str] name: The name of the network migration definition.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] scope_tags: Scope tags for the network migration definition.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: Tags to assign to the network migration definition.
         :param pulumi.Input['NetworkMigrationDefinitionTargetDeployment'] target_deployment: The target deployment configuration for the migrated network.
+        :param pulumi.Input['NetworkMigrationDefinitionVpcProvisioningStrategy'] vpc_provisioning_strategy: Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
         """
         pulumi.set(__self__, "source_configurations", source_configurations)
         pulumi.set(__self__, "target_network", target_network)
         pulumi.set(__self__, "target_s3_configuration", target_s3_configuration)
+        if cidr_mappings is not None:
+            pulumi.set(__self__, "cidr_mappings", cidr_mappings)
         if description is not None:
             pulumi.set(__self__, "description", description)
         if name is not None:
@@ -57,6 +63,8 @@ class NetworkMigrationDefinitionArgs:
             pulumi.set(__self__, "tags", tags)
         if target_deployment is not None:
             pulumi.set(__self__, "target_deployment", target_deployment)
+        if vpc_provisioning_strategy is not None:
+            pulumi.set(__self__, "vpc_provisioning_strategy", vpc_provisioning_strategy)
 
     @_builtins.property
     @pulumi.getter(name="sourceConfigurations")
@@ -93,6 +101,18 @@ class NetworkMigrationDefinitionArgs:
     @target_s3_configuration.setter
     def target_s3_configuration(self, value: pulumi.Input['NetworkMigrationDefinitionTargetS3ConfigurationArgs']):
         pulumi.set(self, "target_s3_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="cidrMappings")
+    def cidr_mappings(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['NetworkMigrationDefinitionCidrMappingArgs']]]]:
+        """
+        A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
+        """
+        return pulumi.get(self, "cidr_mappings")
+
+    @cidr_mappings.setter
+    def cidr_mappings(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['NetworkMigrationDefinitionCidrMappingArgs']]]]):
+        pulumi.set(self, "cidr_mappings", value)
 
     @_builtins.property
     @pulumi.getter
@@ -154,6 +174,18 @@ class NetworkMigrationDefinitionArgs:
     def target_deployment(self, value: pulumi.Input[Optional['NetworkMigrationDefinitionTargetDeployment']]):
         pulumi.set(self, "target_deployment", value)
 
+    @_builtins.property
+    @pulumi.getter(name="vpcProvisioningStrategy")
+    def vpc_provisioning_strategy(self) -> pulumi.Input[Optional['NetworkMigrationDefinitionVpcProvisioningStrategy']]:
+        """
+        Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+        """
+        return pulumi.get(self, "vpc_provisioning_strategy")
+
+    @vpc_provisioning_strategy.setter
+    def vpc_provisioning_strategy(self, value: pulumi.Input[Optional['NetworkMigrationDefinitionVpcProvisioningStrategy']]):
+        pulumi.set(self, "vpc_provisioning_strategy", value)
+
 
 @pulumi.type_token("aws-native:mgn:NetworkMigrationDefinition")
 class NetworkMigrationDefinition(pulumi.CustomResource):
@@ -161,6 +193,7 @@ class NetworkMigrationDefinition(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 cidr_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NetworkMigrationDefinitionCidrMappingArgs', 'NetworkMigrationDefinitionCidrMappingArgsDict', 'outputs.NetworkMigrationDefinitionCidrMapping']]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  scope_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -169,12 +202,14 @@ class NetworkMigrationDefinition(pulumi.CustomResource):
                  target_deployment: pulumi.Input[Optional['NetworkMigrationDefinitionTargetDeployment']] = None,
                  target_network: pulumi.Input[Optional[Union['NetworkMigrationDefinitionTargetNetworkArgs', 'NetworkMigrationDefinitionTargetNetworkArgsDict', 'outputs.NetworkMigrationDefinitionTargetNetwork']]] = None,
                  target_s3_configuration: pulumi.Input[Optional[Union['NetworkMigrationDefinitionTargetS3ConfigurationArgs', 'NetworkMigrationDefinitionTargetS3ConfigurationArgsDict', 'outputs.NetworkMigrationDefinitionTargetS3Configuration']]] = None,
+                 vpc_provisioning_strategy: pulumi.Input[Optional['NetworkMigrationDefinitionVpcProvisioningStrategy']] = None,
                  __props__=None):
         """
         Resource schema for AWS::MGN::NetworkMigrationDefinition
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['NetworkMigrationDefinitionCidrMappingArgs', 'NetworkMigrationDefinitionCidrMappingArgsDict', 'outputs.NetworkMigrationDefinitionCidrMapping']]]] cidr_mappings: A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
         :param pulumi.Input[_builtins.str] description: A description of the network migration definition.
         :param pulumi.Input[_builtins.str] name: The name of the network migration definition.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] scope_tags: Scope tags for the network migration definition.
@@ -183,6 +218,7 @@ class NetworkMigrationDefinition(pulumi.CustomResource):
         :param pulumi.Input['NetworkMigrationDefinitionTargetDeployment'] target_deployment: The target deployment configuration for the migrated network.
         :param pulumi.Input[Union['NetworkMigrationDefinitionTargetNetworkArgs', 'NetworkMigrationDefinitionTargetNetworkArgsDict', 'outputs.NetworkMigrationDefinitionTargetNetwork']] target_network: The target network configuration including topology and CIDR ranges.
         :param pulumi.Input[Union['NetworkMigrationDefinitionTargetS3ConfigurationArgs', 'NetworkMigrationDefinitionTargetS3ConfigurationArgsDict', 'outputs.NetworkMigrationDefinitionTargetS3Configuration']] target_s3_configuration: The S3 configuration for storing the target network artifacts.
+        :param pulumi.Input['NetworkMigrationDefinitionVpcProvisioningStrategy'] vpc_provisioning_strategy: Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
         """
         ...
     @overload
@@ -208,6 +244,7 @@ class NetworkMigrationDefinition(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 cidr_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['NetworkMigrationDefinitionCidrMappingArgs', 'NetworkMigrationDefinitionCidrMappingArgsDict', 'outputs.NetworkMigrationDefinitionCidrMapping']]]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  scope_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -216,6 +253,7 @@ class NetworkMigrationDefinition(pulumi.CustomResource):
                  target_deployment: pulumi.Input[Optional['NetworkMigrationDefinitionTargetDeployment']] = None,
                  target_network: pulumi.Input[Optional[Union['NetworkMigrationDefinitionTargetNetworkArgs', 'NetworkMigrationDefinitionTargetNetworkArgsDict', 'outputs.NetworkMigrationDefinitionTargetNetwork']]] = None,
                  target_s3_configuration: pulumi.Input[Optional[Union['NetworkMigrationDefinitionTargetS3ConfigurationArgs', 'NetworkMigrationDefinitionTargetS3ConfigurationArgsDict', 'outputs.NetworkMigrationDefinitionTargetS3Configuration']]] = None,
+                 vpc_provisioning_strategy: pulumi.Input[Optional['NetworkMigrationDefinitionVpcProvisioningStrategy']] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -225,6 +263,7 @@ class NetworkMigrationDefinition(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = NetworkMigrationDefinitionArgs.__new__(NetworkMigrationDefinitionArgs)
 
+            __props__.__dict__["cidr_mappings"] = cidr_mappings
             __props__.__dict__["description"] = description
             __props__.__dict__["name"] = name
             __props__.__dict__["scope_tags"] = scope_tags
@@ -239,6 +278,7 @@ class NetworkMigrationDefinition(pulumi.CustomResource):
             if target_s3_configuration is None and not opts.urn:
                 raise TypeError("Missing required property 'target_s3_configuration'")
             __props__.__dict__["target_s3_configuration"] = target_s3_configuration
+            __props__.__dict__["vpc_provisioning_strategy"] = vpc_provisioning_strategy
             __props__.__dict__["arn"] = None
             __props__.__dict__["created_at"] = None
             __props__.__dict__["network_migration_definition_id"] = None
@@ -266,6 +306,7 @@ class NetworkMigrationDefinition(pulumi.CustomResource):
         __props__ = NetworkMigrationDefinitionArgs.__new__(NetworkMigrationDefinitionArgs)
 
         __props__.__dict__["arn"] = None
+        __props__.__dict__["cidr_mappings"] = None
         __props__.__dict__["created_at"] = None
         __props__.__dict__["description"] = None
         __props__.__dict__["name"] = None
@@ -277,6 +318,7 @@ class NetworkMigrationDefinition(pulumi.CustomResource):
         __props__.__dict__["target_network"] = None
         __props__.__dict__["target_s3_configuration"] = None
         __props__.__dict__["updated_at"] = None
+        __props__.__dict__["vpc_provisioning_strategy"] = None
         return NetworkMigrationDefinition(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -292,6 +334,14 @@ class NetworkMigrationDefinition(pulumi.CustomResource):
         The Amazon Resource Name (ARN) of the network migration definition.
         """
         return pulumi.get(self, "arn")
+
+    @_builtins.property
+    @pulumi.getter(name="cidrMappings")
+    def cidr_mappings(self) -> pulumi.Output[Optional[Sequence['outputs.NetworkMigrationDefinitionCidrMapping']]]:
+        """
+        A list of CIDR mappings that map original source CIDR ranges to updated target CIDR ranges. CIDR mappings can be provided only when VpcProvisioningStrategy is USE_EXISTING.
+        """
+        return pulumi.get(self, "cidr_mappings")
 
     @_builtins.property
     @pulumi.getter(name="createdAt")
@@ -380,4 +430,12 @@ class NetworkMigrationDefinition(pulumi.CustomResource):
         The timestamp when the network migration definition was last updated.
         """
         return pulumi.get(self, "updated_at")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcProvisioningStrategy")
+    def vpc_provisioning_strategy(self) -> pulumi.Output[Optional['NetworkMigrationDefinitionVpcProvisioningStrategy']]:
+        """
+        Specifies whether to create new target VPCs or use existing ones. CREATE_NEW provisions new target VPCs as part of the migration; USE_EXISTING migrates into existing VPCs in the target account.
+        """
+        return pulumi.get(self, "vpc_provisioning_strategy")
 

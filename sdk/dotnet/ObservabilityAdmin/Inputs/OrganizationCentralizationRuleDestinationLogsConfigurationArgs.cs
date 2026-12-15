@@ -18,6 +18,12 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Inputs
         [Input("backupConfiguration")]
         public Input<Inputs.OrganizationCentralizationRuleLogsBackupConfigurationArgs>? BackupConfiguration { get; set; }
 
+        /// <summary>
+        /// Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+        /// </summary>
+        [Input("logGroupDeletionProtection")]
+        public Input<Pulumi.AwsNative.ObservabilityAdmin.OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection>? LogGroupDeletionProtection { get; set; }
+
         [Input("logGroupNameConfiguration")]
         public Input<Inputs.OrganizationCentralizationRuleLogGroupNameConfigurationArgs>? LogGroupNameConfiguration { get; set; }
 

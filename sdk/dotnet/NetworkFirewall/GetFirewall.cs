@@ -106,6 +106,10 @@ namespace Pulumi.AwsNative.NetworkFirewall
         /// </summary>
         public readonly bool? FirewallPolicyChangeProtection;
         /// <summary>
+        /// Deprecated. Attaching an existing NAT gateway to a proxy-mode firewall is no longer supported; use NatGatewayCreateMappings so that Network Firewall creates the NAT gateway. A template that sets this property fails.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.FirewallNatGatewayMapping> NatGatewayMappings;
+        /// <summary>
         /// The number of VPC endpoint associations attached to the firewall.
         /// </summary>
         public readonly int? NumberOfAssociations;
@@ -136,6 +140,7 @@ namespace Pulumi.AwsNative.NetworkFirewall
         /// The unique identifier of the transit gateway associated with this firewall. This field is only present for transit gateway-attached firewalls.
         /// </summary>
         public readonly string? TransitGatewayId;
+        public readonly Outputs.FirewallVpcEndpoint? VpcEndpoint;
 
         [OutputConstructor]
         private GetFirewallResult(
@@ -159,6 +164,8 @@ namespace Pulumi.AwsNative.NetworkFirewall
 
             bool? firewallPolicyChangeProtection,
 
+            ImmutableArray<Outputs.FirewallNatGatewayMapping> natGatewayMappings,
+
             int? numberOfAssociations,
 
             Outputs.FirewallProxySettings? proxySettings,
@@ -171,7 +178,9 @@ namespace Pulumi.AwsNative.NetworkFirewall
 
             string? transitGatewayAttachmentId,
 
-            string? transitGatewayId)
+            string? transitGatewayId,
+
+            Outputs.FirewallVpcEndpoint? vpcEndpoint)
         {
             AvailabilityZoneChangeProtection = availabilityZoneChangeProtection;
             AvailabilityZoneMappings = availabilityZoneMappings;
@@ -183,6 +192,7 @@ namespace Pulumi.AwsNative.NetworkFirewall
             FirewallId = firewallId;
             FirewallPolicyArn = firewallPolicyArn;
             FirewallPolicyChangeProtection = firewallPolicyChangeProtection;
+            NatGatewayMappings = natGatewayMappings;
             NumberOfAssociations = numberOfAssociations;
             ProxySettings = proxySettings;
             SubnetChangeProtection = subnetChangeProtection;
@@ -190,6 +200,7 @@ namespace Pulumi.AwsNative.NetworkFirewall
             Tags = tags;
             TransitGatewayAttachmentId = transitGatewayAttachmentId;
             TransitGatewayId = transitGatewayId;
+            VpcEndpoint = vpcEndpoint;
         }
     }
 }

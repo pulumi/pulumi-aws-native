@@ -16,6 +16,7 @@ from .. import _utilities
 from . import outputs
 from .. import _inputs as _root_inputs
 from .. import outputs as _root_outputs
+from ._enums import *
 from ._inputs import *
 
 __all__ = ['HostedZoneArgs', 'HostedZone']
@@ -33,8 +34,10 @@ class HostedZoneArgs:
         """
         The set of arguments for constructing a HostedZone resource.
 
-        :param pulumi.Input['HostedZoneConfigArgs'] hosted_zone_config: A complex type that contains an optional comment.
-                If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.
+        :param pulumi.Input[_builtins.str] delegation_set_id: If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
+                If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a ``ConflictingDomainsExist`` error.
+        :param pulumi.Input['HostedZoneConfigArgs'] hosted_zone_config: A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.
+                If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
         :param pulumi.Input['HostedZoneFeaturesArgs'] hosted_zone_features: The features configuration for the hosted zone, including accelerated recovery settings and status information.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] hosted_zone_tags: Adds, edits, or deletes tags for a health check or a hosted zone.
                 For information about using tags for cost allocation, see [Using Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) in the *User Guide*.
@@ -69,6 +72,10 @@ class HostedZoneArgs:
     @_builtins.property
     @pulumi.getter(name="delegationSetId")
     def delegation_set_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
+         If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a ``ConflictingDomainsExist`` error.
+        """
         return pulumi.get(self, "delegation_set_id")
 
     @delegation_set_id.setter
@@ -79,8 +86,8 @@ class HostedZoneArgs:
     @pulumi.getter(name="hostedZoneConfig")
     def hosted_zone_config(self) -> pulumi.Input[Optional['HostedZoneConfigArgs']]:
         """
-        A complex type that contains an optional comment.
-         If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.
+        A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.
+         If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
         """
         return pulumi.get(self, "hosted_zone_config")
 
@@ -193,8 +200,10 @@ class HostedZone(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Union['HostedZoneConfigArgs', 'HostedZoneConfigArgsDict', 'outputs.HostedZoneConfig']] hosted_zone_config: A complex type that contains an optional comment.
-                If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.
+        :param pulumi.Input[_builtins.str] delegation_set_id: If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
+                If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a ``ConflictingDomainsExist`` error.
+        :param pulumi.Input[Union['HostedZoneConfigArgs', 'HostedZoneConfigArgsDict', 'outputs.HostedZoneConfig']] hosted_zone_config: A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.
+                If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
         :param pulumi.Input[Union['HostedZoneFeaturesArgs', 'HostedZoneFeaturesArgsDict', 'outputs.HostedZoneFeatures']] hosted_zone_features: The features configuration for the hosted zone, including accelerated recovery settings and status information.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] hosted_zone_tags: Adds, edits, or deletes tags for a health check or a hosted zone.
                 For information about using tags for cost allocation, see [Using Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) in the *User Guide*.
@@ -327,14 +336,18 @@ class HostedZone(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="delegationSetId")
     def delegation_set_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        If you want to associate a reusable delegation set with this hosted zone, the ID that Amazon Route 53 assigned to the reusable delegation set when you created it. For more information about reusable delegation sets, see [CreateReusableDelegationSet](https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateReusableDelegationSet.html).
+         If you are using a reusable delegation set to create a public hosted zone for a subdomain, make sure that the parent hosted zone doesn't use one or more of the same name servers. If you have overlapping nameservers, the operation will cause a ``ConflictingDomainsExist`` error.
+        """
         return pulumi.get(self, "delegation_set_id")
 
     @_builtins.property
     @pulumi.getter(name="hostedZoneConfig")
     def hosted_zone_config(self) -> pulumi.Output[Optional['outputs.HostedZoneConfig']]:
         """
-        A complex type that contains an optional comment.
-         If you don't want to specify a comment, omit the ``HostedZoneConfig`` and ``Comment`` elements.
+        A complex type that contains an optional comment about the hosted zone and the hosted zone's service tier.
+         If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
         """
         return pulumi.get(self, "hosted_zone_config")
 

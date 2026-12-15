@@ -36,6 +36,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
+        [Output("domainOverride")]
+        public Output<Outputs.GatewayDomainOverride?> DomainOverride { get; private set; } = null!;
+
         /// <summary>
         /// The exception level for the gateway.
         /// </summary>
@@ -122,6 +125,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         [Output("workloadIdentityDetails")]
         public Output<Outputs.GatewayWorkloadIdentityDetails> WorkloadIdentityDetails { get; private set; } = null!;
 
+        [Output("workloadIdentityTemplateArn")]
+        public Output<string?> WorkloadIdentityTemplateArn { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a Gateway resource with the given unique name, arguments, and options.
@@ -181,6 +187,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
+
+        [Input("domainOverride")]
+        public Input<Inputs.GatewayDomainOverrideArgs>? DomainOverride { get; set; }
 
         /// <summary>
         /// The exception level for the gateway.
@@ -242,6 +251,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore
 
         [Input("wafConfiguration")]
         public Input<Inputs.GatewayWafConfigurationArgs>? WafConfiguration { get; set; }
+
+        [Input("workloadIdentityTemplateArn")]
+        public Input<string>? WorkloadIdentityTemplateArn { get; set; }
 
         public GatewayArgs()
         {

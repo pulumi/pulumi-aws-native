@@ -82,6 +82,7 @@ export class LogGroup extends pulumi.CustomResource {
      *  Log group data is always encrypted in CWL. If you omit this key, the encryption does not use KMS. For more information, see [Encrypt log data in using](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/encrypt-log-data-kms.html)
      */
     declare public readonly kmsKeyId: pulumi.Output<string | undefined>;
+    declare public /*out*/ readonly logGroupArn: pulumi.Output<string>;
     /**
      * Specifies the log group class for this log group. There are two classes:
      *   +  The ``Standard`` log class supports all CWL features.
@@ -133,6 +134,7 @@ export class LogGroup extends pulumi.CustomResource {
             resourceInputs["retentionInDays"] = args?.retentionInDays;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["arn"] = undefined /*out*/;
+            resourceInputs["logGroupArn"] = undefined /*out*/;
         } else {
             resourceInputs["arn"] = undefined /*out*/;
             resourceInputs["bearerTokenAuthenticationEnabled"] = undefined /*out*/;
@@ -140,6 +142,7 @@ export class LogGroup extends pulumi.CustomResource {
             resourceInputs["deletionProtectionEnabled"] = undefined /*out*/;
             resourceInputs["fieldIndexPolicies"] = undefined /*out*/;
             resourceInputs["kmsKeyId"] = undefined /*out*/;
+            resourceInputs["logGroupArn"] = undefined /*out*/;
             resourceInputs["logGroupClass"] = undefined /*out*/;
             resourceInputs["logGroupName"] = undefined /*out*/;
             resourceInputs["resourcePolicyDocument"] = undefined /*out*/;

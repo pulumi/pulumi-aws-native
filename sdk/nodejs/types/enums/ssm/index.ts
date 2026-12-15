@@ -29,6 +29,16 @@ export const AssociationSyncCompliance = {
  */
 export type AssociationSyncCompliance = (typeof AssociationSyncCompliance)[keyof typeof AssociationSyncCompliance];
 
+export const DefaultHostManagementConfigurationDhmcPermissionModel = {
+    ServiceManaged: "SERVICE_MANAGED",
+    SelfManaged: "SELF_MANAGED",
+} as const;
+
+/**
+ * The permission model used to enable DHMC. SERVICE_MANAGED lets SSM create and manage the DHMC IAM role on your behalf. SELF_MANAGED registers an IAM role that you provide.
+ */
+export type DefaultHostManagementConfigurationDhmcPermissionModel = (typeof DefaultHostManagementConfigurationDhmcPermissionModel)[keyof typeof DefaultHostManagementConfigurationDhmcPermissionModel];
+
 export const DocumentAttachmentsSourceKey = {
     SourceUrl: "SourceUrl",
     S3FileUrl: "S3FileUrl",
@@ -87,10 +97,23 @@ export type DocumentUpdateMethod = (typeof DocumentUpdateMethod)[keyof typeof Do
 export const ParameterDataType = {
     Text: "text",
     Awsec2image: "aws:ec2:image",
+    Awsregion: "aws:region",
+    Awsaccountid: "aws:account:id",
+    Boolean: "boolean",
+    Integer: "integer",
+    Float: "float",
+    Binary: "binary",
+    Hostname: "hostname",
+    Email: "email",
+    Ipv4Address: "ipv4-address",
+    Ipv6Address: "ipv6-address",
+    Url: "url",
+    Json: "json",
+    Jsonc: "jsonc",
 } as const;
 
 /**
- * The data type of the parameter, such as ``text`` or ``aws:ec2:image``. The default is ``text``.
+ * The data type of the parameter, such as ``text``, ``aws:ec2:image``, or ``json``. The default is ``text``. For the list of data types, see the ``DataType`` parameter of ``PutParameter``.
  */
 export type ParameterDataType = (typeof ParameterDataType)[keyof typeof ParameterDataType];
 

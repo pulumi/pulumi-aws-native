@@ -10,6 +10,9 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.AppIntegrations.Outputs
 {
 
+    /// <summary>
+    /// The configuration settings for the application.
+    /// </summary>
     [OutputType]
     public sealed class ApplicationConfig
     {

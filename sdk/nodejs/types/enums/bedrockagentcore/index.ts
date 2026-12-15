@@ -69,6 +69,16 @@ export const CapacityProviderCapacityReservationSpecificationCapacityReservation
  */
 export type CapacityProviderCapacityReservationSpecificationCapacityReservationPreference = (typeof CapacityProviderCapacityReservationSpecificationCapacityReservationPreference)[keyof typeof CapacityProviderCapacityReservationSpecificationCapacityReservationPreference];
 
+export const CapacityProviderCpuOptionsNestedVirtualization = {
+    Enabled: "ENABLED",
+    Disabled: "DISABLED",
+} as const;
+
+/**
+ * Indicates whether nested virtualization is enabled on the instances, which exposes hardware virtualization (KVM) to agents. Default: DISABLED.
+ */
+export type CapacityProviderCpuOptionsNestedVirtualization = (typeof CapacityProviderCpuOptionsNestedVirtualization)[keyof typeof CapacityProviderCpuOptionsNestedVirtualization];
+
 export const CapacityProviderEbsVolumeConfigurationVolumeType = {
     Standard: "standard",
     Io1: "io1",
@@ -198,7 +208,7 @@ export const DatasetSchemaType = {
 } as const;
 
 /**
- * Versioned schema type governing the structure of examples. Immutable after creation.
+ * Deprecated. This property is ignored by the service; whether an example is predefined or simulated is inferred from its fields. Versioned schema type governing the structure of examples.
  */
 export type DatasetSchemaType = (typeof DatasetSchemaType)[keyof typeof DatasetSchemaType];
 
@@ -340,6 +350,13 @@ export const GatewayRateLimitStatus = {
  */
 export type GatewayRateLimitStatus = (typeof GatewayRateLimitStatus)[keyof typeof GatewayRateLimitStatus];
 
+export const GatewayResponseInterceptionMode = {
+    Buffered: "BUFFERED",
+    Stream: "STREAM",
+} as const;
+
+export type GatewayResponseInterceptionMode = (typeof GatewayResponseInterceptionMode)[keyof typeof GatewayResponseInterceptionMode];
+
 export const GatewayRuleFallbackError = {
     ConnectionError: "CONNECTION_ERROR",
     FirstByteTimeout: "FIRST_BYTE_TIMEOUT",
@@ -394,6 +411,7 @@ export const GatewayTargetCredentialProviderType = {
     ApiKey: "API_KEY",
     CallerIamCredentials: "CALLER_IAM_CREDENTIALS",
     JwtPassthrough: "JWT_PASSTHROUGH",
+    JwtSvid: "JWT_SVID",
 } as const;
 
 export type GatewayTargetCredentialProviderType = (typeof GatewayTargetCredentialProviderType)[keyof typeof GatewayTargetCredentialProviderType];
@@ -443,6 +461,13 @@ export const GatewayTargetSchemaType = {
 } as const;
 
 export type GatewayTargetSchemaType = (typeof GatewayTargetSchemaType)[keyof typeof GatewayTargetSchemaType];
+
+export const GatewayTargetSvidSigningAlgorithm = {
+    Rs256: "RS256",
+    Es384: "ES384",
+} as const;
+
+export type GatewayTargetSvidSigningAlgorithm = (typeof GatewayTargetSvidSigningAlgorithm)[keyof typeof GatewayTargetSvidSigningAlgorithm];
 
 export const GatewayTargetTargetProtocolType = {
     Mcp: "MCP",
@@ -545,6 +570,7 @@ export type HarnessNetworkConfigurationNetworkMode = (typeof HarnessNetworkConfi
 export const HarnessOAuthCredentialProviderGrantType = {
     ClientCredentials: "CLIENT_CREDENTIALS",
     AuthorizationCode: "AUTHORIZATION_CODE",
+    TokenExchange: "TOKEN_EXCHANGE",
 } as const;
 
 export type HarnessOAuthCredentialProviderGrantType = (typeof HarnessOAuthCredentialProviderGrantType)[keyof typeof HarnessOAuthCredentialProviderGrantType];
@@ -1036,9 +1062,44 @@ export type PaymentConnectorStatus = (typeof PaymentConnectorStatus)[keyof typeo
 export const PaymentConnectorType = {
     CoinbaseCdp: "CoinbaseCDP",
     StripePrivy: "StripePrivy",
+    Stripe: "Stripe",
+    PayPal: "PayPal",
+    AmazonPay: "AmazonPay",
+    AwsBilling: "AwsBilling",
 } as const;
 
 export type PaymentConnectorType = (typeof PaymentConnectorType)[keyof typeof PaymentConnectorType];
+
+export const PaymentCredentialProviderAmazonPayEnvironmentType = {
+    Live: "LIVE",
+    Sandbox: "SANDBOX",
+} as const;
+
+/**
+ * The Amazon Pay API environment
+ */
+export type PaymentCredentialProviderAmazonPayEnvironmentType = (typeof PaymentCredentialProviderAmazonPayEnvironmentType)[keyof typeof PaymentCredentialProviderAmazonPayEnvironmentType];
+
+export const PaymentCredentialProviderAmazonPayRegionType = {
+    Na: "NA",
+    Eu: "EU",
+    Jp: "JP",
+} as const;
+
+/**
+ * The Amazon Pay region the merchant's authorization token belongs to. AgentCore uses it to pick the Amazon Pay API host.
+ */
+export type PaymentCredentialProviderAmazonPayRegionType = (typeof PaymentCredentialProviderAmazonPayRegionType)[keyof typeof PaymentCredentialProviderAmazonPayRegionType];
+
+export const PaymentCredentialProviderPayPalEnvironmentType = {
+    Live: "LIVE",
+    Sandbox: "SANDBOX",
+} as const;
+
+/**
+ * The PayPal API environment
+ */
+export type PaymentCredentialProviderPayPalEnvironmentType = (typeof PaymentCredentialProviderPayPalEnvironmentType)[keyof typeof PaymentCredentialProviderPayPalEnvironmentType];
 
 export const PaymentCredentialProviderSecretSourceType = {
     Managed: "MANAGED",
@@ -1053,6 +1114,9 @@ export type PaymentCredentialProviderSecretSourceType = (typeof PaymentCredentia
 export const PaymentCredentialProviderVendorType = {
     CoinbaseCdp: "CoinbaseCDP",
     StripePrivy: "StripePrivy",
+    Stripe: "Stripe",
+    PayPal: "PayPal",
+    AmazonPay: "AmazonPay",
 } as const;
 
 /**
@@ -1070,13 +1134,13 @@ export const PaymentManagerAuthorizerType = {
  */
 export type PaymentManagerAuthorizerType = (typeof PaymentManagerAuthorizerType)[keyof typeof PaymentManagerAuthorizerType];
 
-export const PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator = {
+export const PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator = {
     Equals: "EQUALS",
     Contains: "CONTAINS",
     ContainsAny: "CONTAINS_ANY",
 } as const;
 
-export type PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator = (typeof PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator)[keyof typeof PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator];
+export type PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator = (typeof PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator)[keyof typeof PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator];
 
 export const PaymentManagerCustomClaimValidationTypeInboundTokenClaimValueType = {
     String: "STRING",
@@ -1181,6 +1245,16 @@ export const RuntimeClaimMatchOperator = {
  */
 export type RuntimeClaimMatchOperator = (typeof RuntimeClaimMatchOperator)[keyof typeof RuntimeClaimMatchOperator];
 
+export const RuntimeCpuArchitecture = {
+    Arm64: "ARM64",
+    X8664: "X86_64",
+} as const;
+
+/**
+ * CPU architecture for the agent runtime
+ */
+export type RuntimeCpuArchitecture = (typeof RuntimeCpuArchitecture)[keyof typeof RuntimeCpuArchitecture];
+
 export const RuntimeEndpointAgentRuntimeEndpointStatus = {
     Creating: "CREATING",
     CreateFailed: "CREATE_FAILED",
@@ -1222,6 +1296,16 @@ export const RuntimeNetworkMode = {
  * Network mode configuration type
  */
 export type RuntimeNetworkMode = (typeof RuntimeNetworkMode)[keyof typeof RuntimeNetworkMode];
+
+export const RuntimePrivilegeMode = {
+    Standard: "STANDARD",
+    Privileged: "PRIVILEGED",
+} as const;
+
+/**
+ * The privilege mode for the operating system
+ */
+export type RuntimePrivilegeMode = (typeof RuntimePrivilegeMode)[keyof typeof RuntimePrivilegeMode];
 
 export const RuntimeProtocolConfiguration = {
     Mcp: "MCP",

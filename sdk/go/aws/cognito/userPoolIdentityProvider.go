@@ -16,6 +16,7 @@ import (
 type UserPoolIdentityProvider struct {
 	pulumi.CustomResourceState
 
+	AcrMapping UserPoolIdentityProviderAcrMappingPtrOutput `pulumi:"acrMapping"`
 	// A mapping of IdP attributes to standard and custom user pool attributes. Specify a user pool attribute as the key of the key-value pair, and the IdP attribute claim name as the value.
 	AttributeMapping pulumi.StringMapOutput `pulumi:"attributeMapping"`
 	// An array of IdP identifiers, for example `"IdPIdentifiers": [ "MyIdP", "MyIdP2" ]` . Identifiers are friendly names that you can pass in the `idp_identifier` query parameter of requests to the [Authorize endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) to silently redirect to sign-in with the associated IdP. Identifiers in a domain format also enable the use of [email-address matching with SAML providers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managing-saml-idp-naming.html) .
@@ -119,6 +120,7 @@ func UserPoolIdentityProviderExists(ctx *pulumi.Context,
 }
 
 type userPoolIdentityProviderArgs struct {
+	AcrMapping *UserPoolIdentityProviderAcrMapping `pulumi:"acrMapping"`
 	// A mapping of IdP attributes to standard and custom user pool attributes. Specify a user pool attribute as the key of the key-value pair, and the IdP attribute claim name as the value.
 	AttributeMapping map[string]string `pulumi:"attributeMapping"`
 	// An array of IdP identifiers, for example `"IdPIdentifiers": [ "MyIdP", "MyIdP2" ]` . Identifiers are friendly names that you can pass in the `idp_identifier` query parameter of requests to the [Authorize endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) to silently redirect to sign-in with the associated IdP. Identifiers in a domain format also enable the use of [email-address matching with SAML providers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managing-saml-idp-naming.html) .
@@ -163,6 +165,7 @@ type userPoolIdentityProviderArgs struct {
 
 // The set of arguments for constructing a UserPoolIdentityProvider resource.
 type UserPoolIdentityProviderArgs struct {
+	AcrMapping UserPoolIdentityProviderAcrMappingPtrInput
 	// A mapping of IdP attributes to standard and custom user pool attributes. Specify a user pool attribute as the key of the key-value pair, and the IdP attribute claim name as the value.
 	AttributeMapping pulumi.StringMapInput
 	// An array of IdP identifiers, for example `"IdPIdentifiers": [ "MyIdP", "MyIdP2" ]` . Identifiers are friendly names that you can pass in the `idp_identifier` query parameter of requests to the [Authorize endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) to silently redirect to sign-in with the associated IdP. Identifiers in a domain format also enable the use of [email-address matching with SAML providers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managing-saml-idp-naming.html) .
@@ -240,6 +243,10 @@ func (o UserPoolIdentityProviderOutput) ToUserPoolIdentityProviderOutput() UserP
 
 func (o UserPoolIdentityProviderOutput) ToUserPoolIdentityProviderOutputWithContext(ctx context.Context) UserPoolIdentityProviderOutput {
 	return o
+}
+
+func (o UserPoolIdentityProviderOutput) AcrMapping() UserPoolIdentityProviderAcrMappingPtrOutput {
+	return o.ApplyT(func(v *UserPoolIdentityProvider) UserPoolIdentityProviderAcrMappingPtrOutput { return v.AcrMapping }).(UserPoolIdentityProviderAcrMappingPtrOutput)
 }
 
 // A mapping of IdP attributes to standard and custom user pool attributes. Specify a user pool attribute as the key of the key-value pair, and the IdP attribute claim name as the value.

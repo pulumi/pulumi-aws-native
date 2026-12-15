@@ -30,6 +30,14 @@ namespace Pulumi.AwsNative.SecretsManager.Outputs
         /// </summary>
         public readonly string? MasterSecretKmsKeyArn;
         /// <summary>
+        /// The ARN of an IAM managed policy to use as the permissions boundary for the execution role that CloudFormation creates for the Lambda rotation function.
+        /// </summary>
+        public readonly string? PermissionsBoundaryArn;
+        /// <summary>
+        /// The ARN of an IAM role to use as this function's execution role. If a role isn't specified, one is created for you automatically. This parameter cannot be used together with PermissionsBoundaryArn.
+        /// </summary>
+        public readonly string? RoleArn;
+        /// <summary>
         /// The name of the Lambda rotation function.
         /// </summary>
         public readonly string? RotationLambdaName;
@@ -68,6 +76,10 @@ namespace Pulumi.AwsNative.SecretsManager.Outputs
 
             string? masterSecretKmsKeyArn,
 
+            string? permissionsBoundaryArn,
+
+            string? roleArn,
+
             string? rotationLambdaName,
 
             string rotationType,
@@ -86,6 +98,8 @@ namespace Pulumi.AwsNative.SecretsManager.Outputs
             KmsKeyArn = kmsKeyArn;
             MasterSecretArn = masterSecretArn;
             MasterSecretKmsKeyArn = masterSecretKmsKeyArn;
+            PermissionsBoundaryArn = permissionsBoundaryArn;
+            RoleArn = roleArn;
             RotationLambdaName = rotationLambdaName;
             RotationType = rotationType;
             Runtime = runtime;

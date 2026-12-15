@@ -29,20 +29,25 @@ __all__ = [
     'LogDeliveryConfigurationS3Configuration',
     'ManagedLoginBrandingAssetType',
     'UserPoolAccountRecoverySetting',
+    'UserPoolAcrConfiguration',
+    'UserPoolAcrLevelConfig',
     'UserPoolAddOns',
     'UserPoolAdminCreateUserConfig',
     'UserPoolAdvancedSecurityAdditionalFlows',
     'UserPoolClientAnalyticsConfiguration',
     'UserPoolClientRefreshTokenRotation',
+    'UserPoolClientSessionConfigurationAttachmentSsoSession',
     'UserPoolClientTokenValidityUnits',
     'UserPoolCustomEmailSender',
     'UserPoolCustomSmsSender',
+    'UserPoolDcrConfiguration',
     'UserPoolDeviceConfiguration',
     'UserPoolDomainCustomDomainConfigType',
     'UserPoolDomainFailoverType',
     'UserPoolDomainRoutingType',
     'UserPoolEmailConfiguration',
     'UserPoolEumsSmsConfiguration',
+    'UserPoolIdentityProviderAcrMapping',
     'UserPoolInboundFederation',
     'UserPoolInviteMessageTemplate',
     'UserPoolIssuerConfiguration',
@@ -71,6 +76,7 @@ __all__ = [
     'UserPoolRiskConfigurationAttachmentNotifyEmailType',
     'UserPoolRiskConfigurationAttachmentRiskExceptionConfigurationType',
     'UserPoolSchemaAttribute',
+    'UserPoolSessionConfigurationAttachmentTokenSession',
     'UserPoolSignInPolicy',
     'UserPoolSmsConfiguration',
     'UserPoolStringAttributeConstraints',
@@ -643,6 +649,72 @@ class UserPoolAccountRecoverySetting(dict):
 
 
 @pulumi.output_type
+class UserPoolAcrConfiguration(dict):
+    def __init__(__self__, *,
+                 level1: Optional['outputs.UserPoolAcrLevelConfig'] = None,
+                 level2: Optional['outputs.UserPoolAcrLevelConfig'] = None,
+                 level3: Optional['outputs.UserPoolAcrLevelConfig'] = None,
+                 level4: Optional['outputs.UserPoolAcrLevelConfig'] = None):
+        if level1 is not None:
+            pulumi.set(__self__, "level1", level1)
+        if level2 is not None:
+            pulumi.set(__self__, "level2", level2)
+        if level3 is not None:
+            pulumi.set(__self__, "level3", level3)
+        if level4 is not None:
+            pulumi.set(__self__, "level4", level4)
+
+    @_builtins.property
+    @pulumi.getter
+    def level1(self) -> Optional['outputs.UserPoolAcrLevelConfig']:
+        return pulumi.get(self, "level1")
+
+    @_builtins.property
+    @pulumi.getter
+    def level2(self) -> Optional['outputs.UserPoolAcrLevelConfig']:
+        return pulumi.get(self, "level2")
+
+    @_builtins.property
+    @pulumi.getter
+    def level3(self) -> Optional['outputs.UserPoolAcrLevelConfig']:
+        return pulumi.get(self, "level3")
+
+    @_builtins.property
+    @pulumi.getter
+    def level4(self) -> Optional['outputs.UserPoolAcrLevelConfig']:
+        return pulumi.get(self, "level4")
+
+
+@pulumi.output_type
+class UserPoolAcrLevelConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "acrValue":
+            suggest = "acr_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in UserPoolAcrLevelConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        UserPoolAcrLevelConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        UserPoolAcrLevelConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 acr_value: _builtins.str):
+        pulumi.set(__self__, "acr_value", acr_value)
+
+    @_builtins.property
+    @pulumi.getter(name="acrValue")
+    def acr_value(self) -> _builtins.str:
+        return pulumi.get(self, "acr_value")
+
+
+@pulumi.output_type
 class UserPoolAddOns(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -945,6 +1017,46 @@ class UserPoolClientRefreshTokenRotation(dict):
 
 
 @pulumi.output_type
+class UserPoolClientSessionConfigurationAttachmentSsoSession(dict):
+    """
+    Managed login single sign-on session settings for the app client.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maxValidityMinutes":
+            suggest = "max_validity_minutes"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in UserPoolClientSessionConfigurationAttachmentSsoSession. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        UserPoolClientSessionConfigurationAttachmentSsoSession.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        UserPoolClientSessionConfigurationAttachmentSsoSession.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 max_validity_minutes: _builtins.int):
+        """
+        Managed login single sign-on session settings for the app client.
+
+        :param _builtins.int max_validity_minutes: The maximum time in minutes since the last authentication during which this app client can reuse an existing managed login SSO session without asking the user to sign in again. 0 means the app client always asks the user to sign in.
+        """
+        pulumi.set(__self__, "max_validity_minutes", max_validity_minutes)
+
+    @_builtins.property
+    @pulumi.getter(name="maxValidityMinutes")
+    def max_validity_minutes(self) -> _builtins.int:
+        """
+        The maximum time in minutes since the last authentication during which this app client can reuse an existing managed login SSO session without asking the user to sign in again. 0 means the app client always asks the user to sign in.
+        """
+        return pulumi.get(self, "max_validity_minutes")
+
+
+@pulumi.output_type
 class UserPoolClientTokenValidityUnits(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -1114,6 +1226,76 @@ class UserPoolCustomSmsSender(dict):
         You must use a `LambdaVersion` of `V1_0` with a custom sender function.
         """
         return pulumi.get(self, "lambda_version")
+
+
+@pulumi.output_type
+class UserPoolDcrConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "allowedScopes":
+            suggest = "allowed_scopes"
+        elif key == "authenticatedGrantTypes":
+            suggest = "authenticated_grant_types"
+        elif key == "enableStatus":
+            suggest = "enable_status"
+        elif key == "openDcrEnabled":
+            suggest = "open_dcr_enabled"
+        elif key == "openDcrGrantTypes":
+            suggest = "open_dcr_grant_types"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in UserPoolDcrConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        UserPoolDcrConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        UserPoolDcrConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 allowed_scopes: Optional[Sequence[_builtins.str]] = None,
+                 authenticated_grant_types: Optional[Sequence[_builtins.str]] = None,
+                 enable_status: Optional['UserPoolDcrConfigurationEnableStatus'] = None,
+                 open_dcr_enabled: Optional[_builtins.bool] = None,
+                 open_dcr_grant_types: Optional[Sequence[_builtins.str]] = None):
+        if allowed_scopes is not None:
+            pulumi.set(__self__, "allowed_scopes", allowed_scopes)
+        if authenticated_grant_types is not None:
+            pulumi.set(__self__, "authenticated_grant_types", authenticated_grant_types)
+        if enable_status is not None:
+            pulumi.set(__self__, "enable_status", enable_status)
+        if open_dcr_enabled is not None:
+            pulumi.set(__self__, "open_dcr_enabled", open_dcr_enabled)
+        if open_dcr_grant_types is not None:
+            pulumi.set(__self__, "open_dcr_grant_types", open_dcr_grant_types)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedScopes")
+    def allowed_scopes(self) -> Optional[Sequence[_builtins.str]]:
+        return pulumi.get(self, "allowed_scopes")
+
+    @_builtins.property
+    @pulumi.getter(name="authenticatedGrantTypes")
+    def authenticated_grant_types(self) -> Optional[Sequence[_builtins.str]]:
+        return pulumi.get(self, "authenticated_grant_types")
+
+    @_builtins.property
+    @pulumi.getter(name="enableStatus")
+    def enable_status(self) -> Optional['UserPoolDcrConfigurationEnableStatus']:
+        return pulumi.get(self, "enable_status")
+
+    @_builtins.property
+    @pulumi.getter(name="openDcrEnabled")
+    def open_dcr_enabled(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "open_dcr_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="openDcrGrantTypes")
+    def open_dcr_grant_types(self) -> Optional[Sequence[_builtins.str]]:
+        return pulumi.get(self, "open_dcr_grant_types")
 
 
 @pulumi.output_type
@@ -1486,6 +1668,43 @@ class UserPoolEumsSmsConfiguration(dict):
     @pulumi.getter
     def region(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "region")
+
+
+@pulumi.output_type
+class UserPoolIdentityProviderAcrMapping(dict):
+    def __init__(__self__, *,
+                 level1: Optional[_builtins.str] = None,
+                 level2: Optional[_builtins.str] = None,
+                 level3: Optional[_builtins.str] = None,
+                 level4: Optional[_builtins.str] = None):
+        if level1 is not None:
+            pulumi.set(__self__, "level1", level1)
+        if level2 is not None:
+            pulumi.set(__self__, "level2", level2)
+        if level3 is not None:
+            pulumi.set(__self__, "level3", level3)
+        if level4 is not None:
+            pulumi.set(__self__, "level4", level4)
+
+    @_builtins.property
+    @pulumi.getter
+    def level1(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "level1")
+
+    @_builtins.property
+    @pulumi.getter
+    def level2(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "level2")
+
+    @_builtins.property
+    @pulumi.getter
+    def level3(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "level3")
+
+    @_builtins.property
+    @pulumi.getter
+    def level4(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "level4")
 
 
 @pulumi.output_type
@@ -3366,6 +3585,46 @@ class UserPoolSchemaAttribute(dict):
         Specifies the constraints for an attribute of the string type.
         """
         return pulumi.get(self, "string_attribute_constraints")
+
+
+@pulumi.output_type
+class UserPoolSessionConfigurationAttachmentTokenSession(dict):
+    """
+    Token session settings that apply to every app client in the user pool.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "maxPerUser":
+            suggest = "max_per_user"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in UserPoolSessionConfigurationAttachmentTokenSession. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        UserPoolSessionConfigurationAttachmentTokenSession.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        UserPoolSessionConfigurationAttachmentTokenSession.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 max_per_user: _builtins.int):
+        """
+        Token session settings that apply to every app client in the user pool.
+
+        :param _builtins.int max_per_user: The maximum number of concurrent token sessions per user across all app clients. When a new session would exceed this number, the least recently used session ends.
+        """
+        pulumi.set(__self__, "max_per_user", max_per_user)
+
+    @_builtins.property
+    @pulumi.getter(name="maxPerUser")
+    def max_per_user(self) -> _builtins.int:
+        """
+        The maximum number of concurrent token sessions per user across all app clients. When a new session would exceed this number, the least recently used session ends.
+        """
+        return pulumi.get(self, "max_per_user")
 
 
 @pulumi.output_type

@@ -81,6 +81,7 @@ type PullThroughCacheRule struct {
 	UpstreamRegistryUrl pulumi.StringPtrOutput `pulumi:"upstreamRegistryUrl"`
 	// The upstream repository prefix associated with the pull through cache rule.
 	UpstreamRepositoryPrefix pulumi.StringPtrOutput `pulumi:"upstreamRepositoryPrefix"`
+	UpstreamRoleArn          pulumi.StringPtrOutput `pulumi:"upstreamRoleArn"`
 }
 
 // NewPullThroughCacheRule registers a new resource with the given unique name, arguments, and options.
@@ -97,6 +98,7 @@ func NewPullThroughCacheRule(ctx *pulumi.Context,
 		"upstreamRegistry",
 		"upstreamRegistryUrl",
 		"upstreamRepositoryPrefix",
+		"upstreamRoleArn",
 	})
 	opts = append(opts, replaceOnChanges)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -150,6 +152,7 @@ type pullThroughCacheRuleArgs struct {
 	UpstreamRegistryUrl *string `pulumi:"upstreamRegistryUrl"`
 	// The upstream repository prefix associated with the pull through cache rule.
 	UpstreamRepositoryPrefix *string `pulumi:"upstreamRepositoryPrefix"`
+	UpstreamRoleArn          *string `pulumi:"upstreamRoleArn"`
 }
 
 // The set of arguments for constructing a PullThroughCacheRule resource.
@@ -166,6 +169,7 @@ type PullThroughCacheRuleArgs struct {
 	UpstreamRegistryUrl pulumi.StringPtrInput
 	// The upstream repository prefix associated with the pull through cache rule.
 	UpstreamRepositoryPrefix pulumi.StringPtrInput
+	UpstreamRoleArn          pulumi.StringPtrInput
 }
 
 func (PullThroughCacheRuleArgs) ElementType() reflect.Type {
@@ -233,6 +237,10 @@ func (o PullThroughCacheRuleOutput) UpstreamRegistryUrl() pulumi.StringPtrOutput
 // The upstream repository prefix associated with the pull through cache rule.
 func (o PullThroughCacheRuleOutput) UpstreamRepositoryPrefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PullThroughCacheRule) pulumi.StringPtrOutput { return v.UpstreamRepositoryPrefix }).(pulumi.StringPtrOutput)
+}
+
+func (o PullThroughCacheRuleOutput) UpstreamRoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PullThroughCacheRule) pulumi.StringPtrOutput { return v.UpstreamRoleArn }).(pulumi.StringPtrOutput)
 }
 
 func init() {

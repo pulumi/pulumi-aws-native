@@ -40,6 +40,12 @@ namespace Pulumi.AwsNative.Connect
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+        /// </summary>
+        [Output("preEvaluationFilters")]
+        public Output<Outputs.RulePreEvaluationFilters?> PreEvaluationFilters { get; private set; } = null!;
+
+        /// <summary>
         /// The publish status of the rule.
         ///  *Allowed values*: ``DRAFT`` | ``PUBLISHED``
         /// </summary>
@@ -51,6 +57,9 @@ namespace Pulumi.AwsNative.Connect
         /// </summary>
         [Output("ruleArn")]
         public Output<string> RuleArn { get; private set; } = null!;
+
+        [Output("ruleCapabilityTiers")]
+        public Output<ImmutableArray<Pulumi.AwsNative.Connect.RuleCapabilityTiersItem>> RuleCapabilityTiers { get; private set; } = null!;
 
         /// <summary>
         /// The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.
@@ -137,6 +146,12 @@ namespace Pulumi.AwsNative.Connect
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
+
+        /// <summary>
+        /// The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+        /// </summary>
+        [Input("preEvaluationFilters")]
+        public Input<Inputs.RulePreEvaluationFiltersArgs>? PreEvaluationFilters { get; set; }
 
         /// <summary>
         /// The publish status of the rule.

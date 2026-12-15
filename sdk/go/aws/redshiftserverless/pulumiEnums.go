@@ -10,6 +10,716 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// The destination type for log publishing.
+type ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType string
+
+const (
+	ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeS3table    = ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType("s3table")
+	ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeCloudwatch = ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType("cloudwatch")
+)
+
+func (ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType)(nil)).Elem()
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput() ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput {
+	return pulumi.ToOutput(e).(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput() ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput {
+	return e.ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutputWithContext(context.Background())
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput {
+	return ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType(e).ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutputWithContext(ctx).ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutputWithContext(ctx)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput struct{ *pulumi.OutputState }
+
+func (ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType)(nil)).Elem()
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput() ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput() ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput {
+	return o.ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) *ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType {
+		return &v
+	}).(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput)
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput struct{ *pulumi.OutputState }
+
+func (ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType)(nil)).Elem()
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput() ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput) Elem() ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput {
+	return o.ApplyT(func(v *ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType {
+		if v != nil {
+			return *v
+		}
+		var ret ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType
+		return ret
+	}).(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput)
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeInput is an input type that accepts values of the ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType enum
+// A concrete instance of `ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeInput` can be one of the following:
+//
+//	ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeS3table
+//	ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeCloudwatch
+type ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeInput interface {
+	pulumi.Input
+
+	ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput() ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput
+	ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutputWithContext(context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput
+}
+
+var expressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrType = reflect.TypeOf((**ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType)(nil)).Elem()
+
+type ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrInput interface {
+	pulumi.Input
+
+	ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput() ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput
+	ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutputWithContext(context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput
+}
+
+type expressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtr string
+
+func ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtr(v string) ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrInput {
+	return (*expressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtr)(&v)
+}
+
+func (*expressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtr) ElementType() reflect.Type {
+	return expressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrType
+}
+
+func (in *expressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtr) ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput() ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput {
+	return pulumi.ToOutput(in).(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput)
+}
+
+func (in *expressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtr) ToExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput)
+}
+
+type ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem string
+
+const (
+	ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemUseractivitylog = ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem("useractivitylog")
+	ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemUserlog         = ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem("userlog")
+	ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemConnectionlog   = ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem("connectionlog")
+)
+
+func (ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem)(nil)).Elem()
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput {
+	return pulumi.ToOutput(e).(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput {
+	return e.ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutputWithContext(context.Background())
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput {
+	return ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem(e).ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutputWithContext(ctx).ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutputWithContext(ctx)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput struct{ *pulumi.OutputState }
+
+func (ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem)(nil)).Elem()
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput {
+	return o.ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) *ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem {
+		return &v
+	}).(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput)
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput struct{ *pulumi.OutputState }
+
+func (ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem)(nil)).Elem()
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput) Elem() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput {
+	return o.ApplyT(func(v *ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem {
+		if v != nil {
+			return *v
+		}
+		var ret ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem
+		return ret
+	}).(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput)
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemInput is an input type that accepts values of the ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem enum
+// A concrete instance of `ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemInput` can be one of the following:
+//
+//	ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemUseractivitylog
+//	ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemUserlog
+//	ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemConnectionlog
+type ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemInput interface {
+	pulumi.Input
+
+	ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput
+	ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutputWithContext(context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput
+}
+
+var expressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrType = reflect.TypeOf((**ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem)(nil)).Elem()
+
+type ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrInput interface {
+	pulumi.Input
+
+	ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput
+	ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutputWithContext(context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput
+}
+
+type expressConfigurationLoggingConfigurationPropertiesLogExportsItemPtr string
+
+func ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtr(v string) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrInput {
+	return (*expressConfigurationLoggingConfigurationPropertiesLogExportsItemPtr)(&v)
+}
+
+func (*expressConfigurationLoggingConfigurationPropertiesLogExportsItemPtr) ElementType() reflect.Type {
+	return expressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrType
+}
+
+func (in *expressConfigurationLoggingConfigurationPropertiesLogExportsItemPtr) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput {
+	return pulumi.ToOutput(in).(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput)
+}
+
+func (in *expressConfigurationLoggingConfigurationPropertiesLogExportsItemPtr) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput)
+}
+
+// ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayInput is an input type that accepts ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArray and ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput values.
+// You can construct a concrete instance of `ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayInput` via:
+//
+//	ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArray{ ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArgs{...} }
+type ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayInput interface {
+	pulumi.Input
+
+	ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput
+	ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutputWithContext(context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput
+}
+
+type ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArray []ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem
+
+func (ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem)(nil)).Elem()
+}
+
+func (i ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArray) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput {
+	return i.ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutputWithContext(context.Background())
+}
+
+func (i ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArray) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput)
+}
+
+type ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput struct{ *pulumi.OutputState }
+
+func (ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem)(nil)).Elem()
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput() ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput) ToExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput) Index(i pulumi.IntInput) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem {
+		return vs[0].([]ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem)[vs[1].(int)]
+	}).(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput)
+}
+
+// Whether to enable or disable S3 Tables log publishing.
+type ExpressConfigurationLoggingConfigurationPropertiesS3TableAction string
+
+const (
+	ExpressConfigurationLoggingConfigurationPropertiesS3TableActionEnable  = ExpressConfigurationLoggingConfigurationPropertiesS3TableAction("Enable")
+	ExpressConfigurationLoggingConfigurationPropertiesS3TableActionDisable = ExpressConfigurationLoggingConfigurationPropertiesS3TableAction("Disable")
+)
+
+func (ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesS3TableAction)(nil)).Elem()
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput {
+	return pulumi.ToOutput(e).(ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput {
+	return e.ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutputWithContext(context.Background())
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput {
+	return ExpressConfigurationLoggingConfigurationPropertiesS3TableAction(e).ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutputWithContext(ctx).ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutputWithContext(ctx)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput struct{ *pulumi.OutputState }
+
+func (ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesS3TableAction)(nil)).Elem()
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput) ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput) ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput) ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput {
+	return o.ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput) ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) *ExpressConfigurationLoggingConfigurationPropertiesS3TableAction {
+		return &v
+	}).(ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput)
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput struct{ *pulumi.OutputState }
+
+func (ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExpressConfigurationLoggingConfigurationPropertiesS3TableAction)(nil)).Elem()
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput) ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput) ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput) Elem() ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput {
+	return o.ApplyT(func(v *ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) ExpressConfigurationLoggingConfigurationPropertiesS3TableAction {
+		if v != nil {
+			return *v
+		}
+		var ret ExpressConfigurationLoggingConfigurationPropertiesS3TableAction
+		return ret
+	}).(ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput)
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ExpressConfigurationLoggingConfigurationPropertiesS3TableAction) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ExpressConfigurationLoggingConfigurationPropertiesS3TableActionInput is an input type that accepts values of the ExpressConfigurationLoggingConfigurationPropertiesS3TableAction enum
+// A concrete instance of `ExpressConfigurationLoggingConfigurationPropertiesS3TableActionInput` can be one of the following:
+//
+//	ExpressConfigurationLoggingConfigurationPropertiesS3TableActionEnable
+//	ExpressConfigurationLoggingConfigurationPropertiesS3TableActionDisable
+type ExpressConfigurationLoggingConfigurationPropertiesS3TableActionInput interface {
+	pulumi.Input
+
+	ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput
+	ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutputWithContext(context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput
+}
+
+var expressConfigurationLoggingConfigurationPropertiesS3TableActionPtrType = reflect.TypeOf((**ExpressConfigurationLoggingConfigurationPropertiesS3TableAction)(nil)).Elem()
+
+type ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrInput interface {
+	pulumi.Input
+
+	ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput
+	ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutputWithContext(context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput
+}
+
+type expressConfigurationLoggingConfigurationPropertiesS3TableActionPtr string
+
+func ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtr(v string) ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrInput {
+	return (*expressConfigurationLoggingConfigurationPropertiesS3TableActionPtr)(&v)
+}
+
+func (*expressConfigurationLoggingConfigurationPropertiesS3TableActionPtr) ElementType() reflect.Type {
+	return expressConfigurationLoggingConfigurationPropertiesS3TableActionPtrType
+}
+
+func (in *expressConfigurationLoggingConfigurationPropertiesS3TableActionPtr) ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput {
+	return pulumi.ToOutput(in).(ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput)
+}
+
+func (in *expressConfigurationLoggingConfigurationPropertiesS3TableActionPtr) ToExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput)
+}
+
+// The scope for S3 Tables publishing.
+type ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity string
+
+const (
+	ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityWorkgroup = ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity("workgroup")
+	ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityAccount   = ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity("account")
+)
+
+func (ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity)(nil)).Elem()
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput {
+	return pulumi.ToOutput(e).(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput {
+	return e.ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutputWithContext(context.Background())
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput {
+	return ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity(e).ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutputWithContext(ctx).ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutputWithContext(ctx)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput struct{ *pulumi.OutputState }
+
+func (ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity)(nil)).Elem()
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput) ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput) ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput) ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput {
+	return o.ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput) ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) *ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity {
+		return &v
+	}).(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput)
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput struct{ *pulumi.OutputState }
+
+func (ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity)(nil)).Elem()
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput) ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput) ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput {
+	return o
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput) Elem() ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput {
+	return o.ApplyT(func(v *ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity {
+		if v != nil {
+			return *v
+		}
+		var ret ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity
+		return ret
+	}).(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput)
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityInput is an input type that accepts values of the ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity enum
+// A concrete instance of `ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityInput` can be one of the following:
+//
+//	ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityWorkgroup
+//	ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityAccount
+type ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityInput interface {
+	pulumi.Input
+
+	ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput
+	ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutputWithContext(context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput
+}
+
+var expressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrType = reflect.TypeOf((**ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity)(nil)).Elem()
+
+type ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrInput interface {
+	pulumi.Input
+
+	ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput
+	ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutputWithContext(context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput
+}
+
+type expressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtr string
+
+func ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtr(v string) ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrInput {
+	return (*expressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtr)(&v)
+}
+
+func (*expressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtr) ElementType() reflect.Type {
+	return expressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrType
+}
+
+func (in *expressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtr) ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput() ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput {
+	return pulumi.ToOutput(in).(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput)
+}
+
+func (in *expressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtr) ToExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutputWithContext(ctx context.Context) ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput)
+}
+
 type NamespaceLogExport string
 
 const (
@@ -742,6 +1452,15 @@ func (in *workgroupStatusPtr) ToWorkgroupStatusPtrOutputWithContext(ctx context.
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeInput)(nil)).Elem(), ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType("s3table"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrInput)(nil)).Elem(), ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType("s3table"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemInput)(nil)).Elem(), ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem("useractivitylog"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrInput)(nil)).Elem(), ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem("useractivitylog"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayInput)(nil)).Elem(), ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesS3TableActionInput)(nil)).Elem(), ExpressConfigurationLoggingConfigurationPropertiesS3TableAction("Enable"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrInput)(nil)).Elem(), ExpressConfigurationLoggingConfigurationPropertiesS3TableAction("Enable"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityInput)(nil)).Elem(), ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity("workgroup"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrInput)(nil)).Elem(), ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity("workgroup"))
 	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceLogExportInput)(nil)).Elem(), NamespaceLogExport("useractivitylog"))
 	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceLogExportPtrInput)(nil)).Elem(), NamespaceLogExport("useractivitylog"))
 	pulumi.RegisterInputType(reflect.TypeOf((*NamespaceLogExportArrayInput)(nil)).Elem(), NamespaceLogExportArray{})
@@ -749,6 +1468,15 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupPerformanceTargetStatusPtrInput)(nil)).Elem(), WorkgroupPerformanceTargetStatus("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupStatusInput)(nil)).Elem(), WorkgroupStatus("CREATING"))
 	pulumi.RegisterInputType(reflect.TypeOf((*WorkgroupStatusPtrInput)(nil)).Elem(), WorkgroupStatus("CREATING"))
+	pulumi.RegisterOutputType(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypeOutput{})
+	pulumi.RegisterOutputType(ExpressConfigurationLoggingConfigurationPropertiesLogDestinationTypePtrOutput{})
+	pulumi.RegisterOutputType(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemOutput{})
+	pulumi.RegisterOutputType(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemPtrOutput{})
+	pulumi.RegisterOutputType(ExpressConfigurationLoggingConfigurationPropertiesLogExportsItemArrayOutput{})
+	pulumi.RegisterOutputType(ExpressConfigurationLoggingConfigurationPropertiesS3TableActionOutput{})
+	pulumi.RegisterOutputType(ExpressConfigurationLoggingConfigurationPropertiesS3TableActionPtrOutput{})
+	pulumi.RegisterOutputType(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityOutput{})
+	pulumi.RegisterOutputType(ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularityPtrOutput{})
 	pulumi.RegisterOutputType(NamespaceLogExportOutput{})
 	pulumi.RegisterOutputType(NamespaceLogExportPtrOutput{})
 	pulumi.RegisterOutputType(NamespaceLogExportArrayOutput{})

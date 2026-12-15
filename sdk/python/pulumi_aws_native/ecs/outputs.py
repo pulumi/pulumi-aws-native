@@ -58,6 +58,7 @@ __all__ = [
     'DaemonTaskDefinitionKeyValuePair',
     'DaemonTaskDefinitionLinuxParameters',
     'DaemonTaskDefinitionLogConfiguration',
+    'DaemonTaskDefinitionLogDriverVolumeConfiguration',
     'DaemonTaskDefinitionMountPoint',
     'DaemonTaskDefinitionRepositoryCredentials',
     'DaemonTaskDefinitionRestartPolicy',
@@ -110,6 +111,7 @@ __all__ = [
     'ServiceEbsTagSpecification',
     'ServiceForceNewDeployment',
     'ServiceGatewayConnector',
+    'ServiceGatewayConnectorDeregistrationDelay',
     'ServiceGatewayConnectorFilters',
     'ServiceGatewayConnectorHealthCheck',
     'ServiceGatewayConnectorHealthCheckMatcher',
@@ -164,6 +166,7 @@ __all__ = [
     'TaskDefinitionSharingStrategy',
     'TaskDefinitionSystemControl',
     'TaskDefinitionTmpfs',
+    'TaskDefinitionTrustedExecutionConfiguration',
     'TaskDefinitionUlimit',
     'TaskDefinitionVolume',
     'TaskDefinitionVolumeFrom',
@@ -448,6 +451,8 @@ class CapacityProviderInstanceLaunchTemplate(dict):
             suggest = "instance_requirements"
         elif key == "localStorageConfiguration":
             suggest = "local_storage_configuration"
+        elif key == "nitroEnclavesEnabled":
+            suggest = "nitro_enclaves_enabled"
         elif key == "storageConfiguration":
             suggest = "storage_configuration"
 
@@ -472,6 +477,7 @@ class CapacityProviderInstanceLaunchTemplate(dict):
                  instance_requirements: Optional['outputs.CapacityProviderInstanceRequirementsRequest'] = None,
                  local_storage_configuration: Optional['outputs.CapacityProviderManagedInstancesLocalStorageConfiguration'] = None,
                  monitoring: Optional['CapacityProviderManagedInstancesMonitoringOptions'] = None,
+                 nitro_enclaves_enabled: Optional[_builtins.bool] = None,
                  storage_configuration: Optional['outputs.CapacityProviderManagedInstancesStorageConfiguration'] = None):
         """
         :param _builtins.str ec2_instance_profile_arn: The Amazon Resource Name (ARN) of the instance profile that Amazon ECS applies to Amazon ECS Managed Instances. This instance profile must include the necessary permissions for your tasks to access AWS services and resources.
@@ -513,6 +519,8 @@ class CapacityProviderInstanceLaunchTemplate(dict):
             pulumi.set(__self__, "local_storage_configuration", local_storage_configuration)
         if monitoring is not None:
             pulumi.set(__self__, "monitoring", monitoring)
+        if nitro_enclaves_enabled is not None:
+            pulumi.set(__self__, "nitro_enclaves_enabled", nitro_enclaves_enabled)
         if storage_configuration is not None:
             pulumi.set(__self__, "storage_configuration", storage_configuration)
 
@@ -591,6 +599,11 @@ class CapacityProviderInstanceLaunchTemplate(dict):
         CloudWatch provides two categories of monitoring: basic monitoring and detailed monitoring. By default, your managed instance is configured for basic monitoring. You can optionally enable detailed monitoring to help you more quickly identify and act on operational issues. You can enable or turn off detailed monitoring at launch or when the managed instance is running or stopped. For more information, see [Detailed monitoring for Amazon ECS Managed Instances](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/detailed-monitoring-managed-instances.html) in the Amazon ECS Developer Guide.
         """
         return pulumi.get(self, "monitoring")
+
+    @_builtins.property
+    @pulumi.getter(name="nitroEnclavesEnabled")
+    def nitro_enclaves_enabled(self) -> Optional[_builtins.bool]:
+        return pulumi.get(self, "nitro_enclaves_enabled")
 
     @_builtins.property
     @pulumi.getter(name="storageConfiguration")
@@ -2683,7 +2696,6 @@ class DaemonTaskDefinitionEnvironmentFile(dict):
      Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
      You must use the following platforms for the Fargate launch type:
       +  Linux platform version ``1.4.0`` or later.
-      +  Windows platform version ``1.0.0`` or later.
 
      Consider the following when using the Fargate launch type:
       +  The file is handled like a native Docker env-file.
@@ -2699,7 +2711,6 @@ class DaemonTaskDefinitionEnvironmentFile(dict):
          Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
          You must use the following platforms for the Fargate launch type:
           +  Linux platform version ``1.4.0`` or later.
-          +  Windows platform version ``1.0.0`` or later.
 
          Consider the following when using the Fargate launch type:
           +  The file is handled like a native Docker env-file.
@@ -3195,6 +3206,7 @@ class DaemonTaskDefinitionLogConfiguration(dict):
       +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
           For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
           For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+          For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
       +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
       +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
       +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -3229,6 +3241,7 @@ class DaemonTaskDefinitionLogConfiguration(dict):
           +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
               For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
               For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+              For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
           +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
           +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
           +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -3236,6 +3249,7 @@ class DaemonTaskDefinitionLogConfiguration(dict):
         :param _builtins.str log_driver: The log driver to use for the container.
                 For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
                 For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+                For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
                 For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
                 For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
                  If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -3266,6 +3280,7 @@ class DaemonTaskDefinitionLogConfiguration(dict):
         The log driver to use for the container.
          For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
          For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+         For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
          For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
          For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
           If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -3298,6 +3313,31 @@ class DaemonTaskDefinitionLogConfiguration(dict):
         The secrets to pass to the log configuration. For more information, see [Specifying sensitive data](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html) in the *Amazon Elastic Container Service Developer Guide*.
         """
         return pulumi.get(self, "secret_options")
+
+
+@pulumi.output_type
+class DaemonTaskDefinitionLogDriverVolumeConfiguration(dict):
+    """
+    The configuration for a log driver volume in a daemon task definition. The volume contains the log files for each container on the container instance that uses the specified log driver in its ``logConfiguration``. Containers that use a different log driver don't write log files to the volume.
+     For the ``json-file`` log driver, the volume has one directory for each container, named with the container ID. Each directory contains the container's log file, ``<container-id>-json.log``, and any rotated log files. After a container stops and Amazon ECS removes it, Amazon ECS deletes the container's directory. Read the log files before the container is removed.
+    """
+    def __init__(__self__, *,
+                 driver: _builtins.str):
+        """
+        The configuration for a log driver volume in a daemon task definition. The volume contains the log files for each container on the container instance that uses the specified log driver in its ``logConfiguration``. Containers that use a different log driver don't write log files to the volume.
+         For the ``json-file`` log driver, the volume has one directory for each container, named with the container ID. Each directory contains the container's log file, ``<container-id>-json.log``, and any rotated log files. After a container stops and Amazon ECS removes it, Amazon ECS deletes the container's directory. Read the log files before the container is removed.
+
+        :param _builtins.str driver: The log driver whose log files the volume contains. The only supported value is ``json-file``.
+        """
+        pulumi.set(__self__, "driver", driver)
+
+    @_builtins.property
+    @pulumi.getter
+    def driver(self) -> _builtins.str:
+        """
+        The log driver whose log files the volume contains. The only supported value is ``json-file``.
+        """
+        return pulumi.get(self, "driver")
 
 
 @pulumi.output_type
@@ -3726,8 +3766,26 @@ class DaemonTaskDefinitionVolume(dict):
     """
     The data volume configuration for tasks launched using this task definition. Specifying a volume configuration in a task definition is optional. The volume configuration may contain multiple volumes but only one volume configured at launch is supported. Each volume defined in the volume configuration may only specify a ``name`` and one of either ``configuredAtLaunch``, ``dockerVolumeConfiguration``, ``efsVolumeConfiguration``, ``s3filesVolumeConfiguration``, ``fsxWindowsFileServerVolumeConfiguration``, or ``host``. If an empty volume configuration is specified, by default Amazon ECS uses a host volume. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html).
     """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "logDriverVolumeConfiguration":
+            suggest = "log_driver_volume_configuration"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in DaemonTaskDefinitionVolume. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        DaemonTaskDefinitionVolume.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        DaemonTaskDefinitionVolume.__key_warning(key)
+        return super().get(key, default)
+
     def __init__(__self__, *,
                  host: Optional['outputs.DaemonTaskDefinitionHostVolumeProperties'] = None,
+                 log_driver_volume_configuration: Optional['outputs.DaemonTaskDefinitionLogDriverVolumeConfiguration'] = None,
                  name: Optional[_builtins.str] = None):
         """
         The data volume configuration for tasks launched using this task definition. Specifying a volume configuration in a task definition is optional. The volume configuration may contain multiple volumes but only one volume configured at launch is supported. Each volume defined in the volume configuration may only specify a ``name`` and one of either ``configuredAtLaunch``, ``dockerVolumeConfiguration``, ``efsVolumeConfiguration``, ``s3filesVolumeConfiguration``, ``fsxWindowsFileServerVolumeConfiguration``, or ``host``. If an empty volume configuration is specified, by default Amazon ECS uses a host volume. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html).
@@ -3742,6 +3800,8 @@ class DaemonTaskDefinitionVolume(dict):
         """
         if host is not None:
             pulumi.set(__self__, "host", host)
+        if log_driver_volume_configuration is not None:
+            pulumi.set(__self__, "log_driver_volume_configuration", log_driver_volume_configuration)
         if name is not None:
             pulumi.set(__self__, "name", name)
 
@@ -3753,6 +3813,11 @@ class DaemonTaskDefinitionVolume(dict):
          Windows containers can mount whole directories on the same drive as ``$env:ProgramData``. Windows containers can't mount directories on a different drive, and mount point can't be across drives. For example, you can mount ``C:\\my\\path:C:\\my\\path`` and ``D:\\:D:\\``, but not ``D:\\my\\path:C:\\my\\path`` or ``D:\\:C:\\my\\path``.
         """
         return pulumi.get(self, "host")
+
+    @_builtins.property
+    @pulumi.getter(name="logDriverVolumeConfiguration")
+    def log_driver_volume_configuration(self) -> Optional['outputs.DaemonTaskDefinitionLogDriverVolumeConfiguration']:
+        return pulumi.get(self, "log_driver_volume_configuration")
 
     @_builtins.property
     @pulumi.getter
@@ -5495,12 +5560,15 @@ class ServiceConnectConfiguration(dict):
         :param _builtins.bool enabled: Specifies whether to use Service Connect with this service.
         :param 'ServiceConnectAccessLogConfiguration' access_log_configuration: The configuration for Service Connect access logging. Access logs capture detailed information about requests made to your service, including request patterns, response codes, and timing data. They can be useful for debugging connectivity issues, monitoring service performance, and auditing service-to-service communication for security and compliance purposes.
                  To enable access logs, you must also specify a ``logConfiguration`` in the ``serviceConnectConfiguration``.
+        :param Sequence['ServiceConnectContainerConfiguration'] container_configurations: The settings for the Service Connect proxy container that Amazon ECS adds to each task in this service. Each object in the list sets exactly one setting, and each setting can appear only once in the list.
+                Your changes to these settings apply only to tasks that Amazon ECS launches after you update the service. Your running tasks keep their existing settings until Amazon ECS replaces them. If you update the ``serviceConnectConfiguration`` of your service and don't include ``containerConfigurations``, the proxy container settings return to their defaults.
         :param 'ServiceLogConfiguration' log_configuration: The log configuration for the container. This parameter maps to ``LogConfig`` in the docker container create command and the ``--log-driver`` option to docker run.
                 By default, containers use the same logging driver that the Docker daemon uses. However, the container might use a different logging driver than the Docker daemon by specifying a log driver configuration in the container definition.
                 Understand the following when specifying a log configuration for your containers.
                  +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
                      For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
                      For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+                     For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
                  +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
                  +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
                  +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -5541,6 +5609,10 @@ class ServiceConnectConfiguration(dict):
     @_builtins.property
     @pulumi.getter(name="containerConfigurations")
     def container_configurations(self) -> Optional[Sequence['outputs.ServiceConnectContainerConfiguration']]:
+        """
+        The settings for the Service Connect proxy container that Amazon ECS adds to each task in this service. Each object in the list sets exactly one setting, and each setting can appear only once in the list.
+         Your changes to these settings apply only to tasks that Amazon ECS launches after you update the service. Your running tasks keep their existing settings until Amazon ECS replaces them. If you update the ``serviceConnectConfiguration`` of your service and don't include ``containerConfigurations``, the proxy container settings return to their defaults.
+        """
         return pulumi.get(self, "container_configurations")
 
     @_builtins.property
@@ -5553,6 +5625,7 @@ class ServiceConnectConfiguration(dict):
           +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
               For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
               For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+              For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
           +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
           +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
           +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -5580,6 +5653,9 @@ class ServiceConnectConfiguration(dict):
 
 @pulumi.output_type
 class ServiceConnectContainerConfiguration(dict):
+    """
+    Contains a configuration setting for the Service Connect proxy container, such as the log level. Specify exactly one member in each object.
+    """
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -5599,12 +5675,20 @@ class ServiceConnectContainerConfiguration(dict):
 
     def __init__(__self__, *,
                  log_level: Optional['ServiceConnectContainerConfigurationLogLevel'] = None):
+        """
+        Contains a configuration setting for the Service Connect proxy container, such as the log level. Specify exactly one member in each object.
+
+        :param 'ServiceConnectContainerConfigurationLogLevel' log_level: The log level of the Service Connect proxy container. Set the log level to ``debug`` to collect more detailed proxy logs when you troubleshoot connectivity issues between services, and set it back to ``info`` when you finish. Debug logging increases the volume of logs that the proxy container writes. If you don't specify a log level, the default is ``info``.
+        """
         if log_level is not None:
             pulumi.set(__self__, "log_level", log_level)
 
     @_builtins.property
     @pulumi.getter(name="logLevel")
     def log_level(self) -> Optional['ServiceConnectContainerConfigurationLogLevel']:
+        """
+        The log level of the Service Connect proxy container. Set the log level to ``debug`` to collect more detailed proxy logs when you troubleshoot connectivity issues between services, and set it back to ``info`` when you finish. Debug logging increases the volume of logs that the proxy container writes. If you don't specify a log level, the default is ``info``.
+        """
         return pulumi.get(self, "log_level")
 
 
@@ -6731,11 +6815,16 @@ class ServiceForceNewDeployment(dict):
 
 @pulumi.output_type
 class ServiceGatewayConnector(dict):
+    """
+    A gateway connector that attaches an Amazon ECS service to a gateway ingress path. The connector specifies the service port that receives gateway-managed ingress traffic, along with the health check and traffic filters that the gateway applies. A service can have at most one gateway connector.
+    """
     @staticmethod
     def __key_warning(key: str):
         suggest = None
         if key == "portName":
             suggest = "port_name"
+        elif key == "deregistrationDelay":
+            suggest = "deregistration_delay"
         elif key == "healthCheck":
             suggest = "health_check"
 
@@ -6752,9 +6841,20 @@ class ServiceGatewayConnector(dict):
 
     def __init__(__self__, *,
                  port_name: _builtins.str,
+                 deregistration_delay: Optional['outputs.ServiceGatewayConnectorDeregistrationDelay'] = None,
                  filters: Optional['outputs.ServiceGatewayConnectorFilters'] = None,
                  health_check: Optional['outputs.ServiceGatewayConnectorHealthCheck'] = None):
+        """
+        A gateway connector that attaches an Amazon ECS service to a gateway ingress path. The connector specifies the service port that receives gateway-managed ingress traffic, along with the health check and traffic filters that the gateway applies. A service can have at most one gateway connector.
+
+        :param _builtins.str port_name: The name of the service port that the gateway routes ingress traffic to.
+        :param 'ServiceGatewayConnectorDeregistrationDelay' deregistration_delay: The deregistration delay settings for the targets of this connector.
+        :param 'ServiceGatewayConnectorFilters' filters: The filters that control which gateway ingress paths the connector applies to.
+        :param 'ServiceGatewayConnectorHealthCheck' health_check: The health check that the gateway uses to determine whether the targets for this connector are healthy.
+        """
         pulumi.set(__self__, "port_name", port_name)
+        if deregistration_delay is not None:
+            pulumi.set(__self__, "deregistration_delay", deregistration_delay)
         if filters is not None:
             pulumi.set(__self__, "filters", filters)
         if health_check is not None:
@@ -6763,21 +6863,82 @@ class ServiceGatewayConnector(dict):
     @_builtins.property
     @pulumi.getter(name="portName")
     def port_name(self) -> _builtins.str:
+        """
+        The name of the service port that the gateway routes ingress traffic to.
+        """
         return pulumi.get(self, "port_name")
+
+    @_builtins.property
+    @pulumi.getter(name="deregistrationDelay")
+    def deregistration_delay(self) -> Optional['outputs.ServiceGatewayConnectorDeregistrationDelay']:
+        """
+        The deregistration delay settings for the targets of this connector.
+        """
+        return pulumi.get(self, "deregistration_delay")
 
     @_builtins.property
     @pulumi.getter
     def filters(self) -> Optional['outputs.ServiceGatewayConnectorFilters']:
+        """
+        The filters that control which gateway ingress paths the connector applies to.
+        """
         return pulumi.get(self, "filters")
 
     @_builtins.property
     @pulumi.getter(name="healthCheck")
     def health_check(self) -> Optional['outputs.ServiceGatewayConnectorHealthCheck']:
+        """
+        The health check that the gateway uses to determine whether the targets for this connector are healthy.
+        """
         return pulumi.get(self, "health_check")
 
 
 @pulumi.output_type
+class ServiceGatewayConnectorDeregistrationDelay(dict):
+    """
+    The amount of time to allow in-flight requests to complete before a deregistering target is removed.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "timeoutSeconds":
+            suggest = "timeout_seconds"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ServiceGatewayConnectorDeregistrationDelay. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ServiceGatewayConnectorDeregistrationDelay.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ServiceGatewayConnectorDeregistrationDelay.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 timeout_seconds: Optional[_builtins.int] = None):
+        """
+        The amount of time to allow in-flight requests to complete before a deregistering target is removed.
+
+        :param _builtins.int timeout_seconds: The amount of time, in seconds, to wait before a deregistering target is removed. A value of ``0`` removes the target immediately. The valid range is 0-3600 seconds. The default value is 300 seconds.
+        """
+        if timeout_seconds is not None:
+            pulumi.set(__self__, "timeout_seconds", timeout_seconds)
+
+    @_builtins.property
+    @pulumi.getter(name="timeoutSeconds")
+    def timeout_seconds(self) -> Optional[_builtins.int]:
+        """
+        The amount of time, in seconds, to wait before a deregistering target is removed. A value of ``0`` removes the target immediately. The valid range is 0-3600 seconds. The default value is 300 seconds.
+        """
+        return pulumi.get(self, "timeout_seconds")
+
+
+@pulumi.output_type
 class ServiceGatewayConnectorFilters(dict):
+    """
+    The filters that determine which gateway ingress paths a connector applies to.
+    """
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -6797,17 +6958,34 @@ class ServiceGatewayConnectorFilters(dict):
 
     def __init__(__self__, *,
                  access_types: Optional[Sequence['ServiceGatewayConnectorFiltersAccessTypesItem']] = None):
+        """
+        The filters that determine which gateway ingress paths a connector applies to.
+
+        :param Sequence['ServiceGatewayConnectorFiltersAccessTypesItem'] access_types: The access types of the gateway ingress paths that the connector applies to.
+                The access type can be one of the following values:
+                 +  ``PUBLIC`` - The ingress path is publicly accessible.
+                 +  ``PRIVATE`` - The ingress path is only accessible privately.
+        """
         if access_types is not None:
             pulumi.set(__self__, "access_types", access_types)
 
     @_builtins.property
     @pulumi.getter(name="accessTypes")
     def access_types(self) -> Optional[Sequence['ServiceGatewayConnectorFiltersAccessTypesItem']]:
+        """
+        The access types of the gateway ingress paths that the connector applies to.
+         The access type can be one of the following values:
+          +  ``PUBLIC`` - The ingress path is publicly accessible.
+          +  ``PRIVATE`` - The ingress path is only accessible privately.
+        """
         return pulumi.get(self, "access_types")
 
 
 @pulumi.output_type
 class ServiceGatewayConnectorHealthCheck(dict):
+    """
+    The health check configuration that a gateway uses to evaluate the targets associated with a gateway connector.
+    """
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -6846,6 +7024,21 @@ class ServiceGatewayConnectorHealthCheck(dict):
                  healthy_threshold_count: Optional[_builtins.int] = None,
                  matcher: Optional['outputs.ServiceGatewayConnectorHealthCheckMatcher'] = None,
                  unhealthy_threshold_count: Optional[_builtins.int] = None):
+        """
+        The health check configuration that a gateway uses to evaluate the targets associated with a gateway connector.
+
+        :param _builtins.int health_check_interval_seconds: The approximate amount of time, in seconds, between health checks of an individual target.
+        :param _builtins.str health_check_path: The destination path for health check requests.
+        :param _builtins.int health_check_port: The port that the gateway uses to perform health checks on the targets.
+        :param 'ServiceGatewayConnectorHealthCheckHealthCheckProtocol' health_check_protocol: The protocol that the gateway uses to perform health checks.
+                Valid values:
+                 +  ``HTTP`` - Health checks are performed over HTTP.
+                 +  ``HTTPS`` - Health checks are performed over HTTPS.
+        :param _builtins.int health_check_timeout_seconds: The amount of time, in seconds, during which no response from a target means a failed health check.
+        :param _builtins.int healthy_threshold_count: The number of consecutive successful health checks that a target must pass before the gateway considers it healthy.
+        :param 'ServiceGatewayConnectorHealthCheckMatcher' matcher: The HTTP or gRPC codes that indicate a successful health check response from a target.
+        :param _builtins.int unhealthy_threshold_count: The number of consecutive failed health checks that a target must fail before the gateway considers it unhealthy.
+        """
         if health_check_interval_seconds is not None:
             pulumi.set(__self__, "health_check_interval_seconds", health_check_interval_seconds)
         if health_check_path is not None:
@@ -6866,46 +7059,76 @@ class ServiceGatewayConnectorHealthCheck(dict):
     @_builtins.property
     @pulumi.getter(name="healthCheckIntervalSeconds")
     def health_check_interval_seconds(self) -> Optional[_builtins.int]:
+        """
+        The approximate amount of time, in seconds, between health checks of an individual target.
+        """
         return pulumi.get(self, "health_check_interval_seconds")
 
     @_builtins.property
     @pulumi.getter(name="healthCheckPath")
     def health_check_path(self) -> Optional[_builtins.str]:
+        """
+        The destination path for health check requests.
+        """
         return pulumi.get(self, "health_check_path")
 
     @_builtins.property
     @pulumi.getter(name="healthCheckPort")
     def health_check_port(self) -> Optional[_builtins.int]:
+        """
+        The port that the gateway uses to perform health checks on the targets.
+        """
         return pulumi.get(self, "health_check_port")
 
     @_builtins.property
     @pulumi.getter(name="healthCheckProtocol")
     def health_check_protocol(self) -> Optional['ServiceGatewayConnectorHealthCheckHealthCheckProtocol']:
+        """
+        The protocol that the gateway uses to perform health checks.
+         Valid values:
+          +  ``HTTP`` - Health checks are performed over HTTP.
+          +  ``HTTPS`` - Health checks are performed over HTTPS.
+        """
         return pulumi.get(self, "health_check_protocol")
 
     @_builtins.property
     @pulumi.getter(name="healthCheckTimeoutSeconds")
     def health_check_timeout_seconds(self) -> Optional[_builtins.int]:
+        """
+        The amount of time, in seconds, during which no response from a target means a failed health check.
+        """
         return pulumi.get(self, "health_check_timeout_seconds")
 
     @_builtins.property
     @pulumi.getter(name="healthyThresholdCount")
     def healthy_threshold_count(self) -> Optional[_builtins.int]:
+        """
+        The number of consecutive successful health checks that a target must pass before the gateway considers it healthy.
+        """
         return pulumi.get(self, "healthy_threshold_count")
 
     @_builtins.property
     @pulumi.getter
     def matcher(self) -> Optional['outputs.ServiceGatewayConnectorHealthCheckMatcher']:
+        """
+        The HTTP or gRPC codes that indicate a successful health check response from a target.
+        """
         return pulumi.get(self, "matcher")
 
     @_builtins.property
     @pulumi.getter(name="unhealthyThresholdCount")
     def unhealthy_threshold_count(self) -> Optional[_builtins.int]:
+        """
+        The number of consecutive failed health checks that a target must fail before the gateway considers it unhealthy.
+        """
         return pulumi.get(self, "unhealthy_threshold_count")
 
 
 @pulumi.output_type
 class ServiceGatewayConnectorHealthCheckMatcher(dict):
+    """
+    The codes that indicate a successful health check response from a target.
+    """
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -6928,6 +7151,12 @@ class ServiceGatewayConnectorHealthCheckMatcher(dict):
     def __init__(__self__, *,
                  grpc_code: Optional[_builtins.str] = None,
                  http_code: Optional[_builtins.str] = None):
+        """
+        The codes that indicate a successful health check response from a target.
+
+        :param _builtins.str grpc_code: The gRPC codes that indicate a successful response from a target.
+        :param _builtins.str http_code: The HTTP codes that indicate a successful response from a target.
+        """
         if grpc_code is not None:
             pulumi.set(__self__, "grpc_code", grpc_code)
         if http_code is not None:
@@ -6936,11 +7165,17 @@ class ServiceGatewayConnectorHealthCheckMatcher(dict):
     @_builtins.property
     @pulumi.getter(name="grpcCode")
     def grpc_code(self) -> Optional[_builtins.str]:
+        """
+        The gRPC codes that indicate a successful response from a target.
+        """
         return pulumi.get(self, "grpc_code")
 
     @_builtins.property
     @pulumi.getter(name="httpCode")
     def http_code(self) -> Optional[_builtins.str]:
+        """
+        The HTTP codes that indicate a successful response from a target.
+        """
         return pulumi.get(self, "http_code")
 
 
@@ -7175,6 +7410,7 @@ class ServiceLogConfiguration(dict):
       +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
           For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
           For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+          For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
       +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
       +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
       +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -7209,6 +7445,7 @@ class ServiceLogConfiguration(dict):
           +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
               For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
               For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+              For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
           +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
           +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
           +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -7216,6 +7453,7 @@ class ServiceLogConfiguration(dict):
         :param _builtins.str log_driver: The log driver to use for the container.
                 For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
                 For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+                For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
                 For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
                 For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
                  If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -7247,6 +7485,7 @@ class ServiceLogConfiguration(dict):
         The log driver to use for the container.
          For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
          For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+         For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
          For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
          For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
           If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -9360,7 +9599,6 @@ class TaskDefinitionEnvironmentFile(dict):
      Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
      You must use the following platforms for the Fargate launch type:
       +  Linux platform version ``1.4.0`` or later.
-      +  Windows platform version ``1.0.0`` or later.
 
      Consider the following when using the Fargate launch type:
       +  The file is handled like a native Docker env-file.
@@ -9376,7 +9614,6 @@ class TaskDefinitionEnvironmentFile(dict):
          Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
          You must use the following platforms for the Fargate launch type:
           +  Linux platform version ``1.4.0`` or later.
-          +  Windows platform version ``1.0.0`` or later.
 
          Consider the following when using the Fargate launch type:
           +  The file is handled like a native Docker env-file.
@@ -9414,7 +9651,6 @@ class TaskDefinitionEphemeralStorage(dict):
     The amount of ephemeral storage to allocate for the task. This parameter is used to expand the total amount of ephemeral storage available, beyond the default amount, for tasks hosted on FARGATElong. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon ECS Developer Guide;*.
       For tasks using the Fargate launch type, the task requires the following platforms:
       +  Linux platform version ``1.4.0`` or later.
-      +  Windows platform version ``1.0.0`` or later.
     """
     @staticmethod
     def __key_warning(key: str):
@@ -9439,7 +9675,6 @@ class TaskDefinitionEphemeralStorage(dict):
         The amount of ephemeral storage to allocate for the task. This parameter is used to expand the total amount of ephemeral storage available, beyond the default amount, for tasks hosted on FARGATElong. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon ECS Developer Guide;*.
           For tasks using the Fargate launch type, the task requires the following platforms:
           +  Linux platform version ``1.4.0`` or later.
-          +  Windows platform version ``1.0.0`` or later.
 
         :param _builtins.int size_in_gi_b: The total amount, in GiB, of ephemeral storage to set for the task. The minimum supported value is ``21`` GiB and the maximum supported value is ``200`` GiB.
         """
@@ -10127,6 +10362,7 @@ class TaskDefinitionLogConfiguration(dict):
         :param _builtins.str log_driver: The log driver to use for the container.
                 For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
                 For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+                For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
                 For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
                 For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
                  If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -10157,6 +10393,7 @@ class TaskDefinitionLogConfiguration(dict):
         The log driver to use for the container.
          For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
          For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+         For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
          For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
          For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
           If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -10262,6 +10499,9 @@ class TaskDefinitionMountPoint(dict):
 
 @pulumi.output_type
 class TaskDefinitionNvidiaMpsAllocation(dict):
+    """
+    The GPU memory and compute limits for a container that shares a GPU by using NVIDIA Multi-Process Service (MPS). Amazon ECS assigns the container a single GPU that has enough memory available. Other containers that use MPS can share the same GPU.
+    """
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -10283,8 +10523,11 @@ class TaskDefinitionNvidiaMpsAllocation(dict):
                  memory: _builtins.int,
                  max_compute_percent: Optional[_builtins.int] = None):
         """
-        :param _builtins.int memory: The amount of GPU memory, in MiB, allocated to the container.
-        :param _builtins.int max_compute_percent: The maximum percentage of the GPU's compute capacity that the container can use.
+        The GPU memory and compute limits for a container that shares a GPU by using NVIDIA Multi-Process Service (MPS). Amazon ECS assigns the container a single GPU that has enough memory available. Other containers that use MPS can share the same GPU.
+
+        :param _builtins.int memory: The amount of GPU memory, in MiB, to allocate to the container. Amazon ECS assigns the container a GPU that has at least the specified amount of memory available, and sets the ``CUDA_MPS_PINNED_DEVICE_MEM_LIMIT`` environment variable in the container to limit its memory to this amount. The memory must be available on a single GPU. If more than one container in a task uses ``nvidiaMps``, Amazon ECS assigns them the same GPU, which must have enough memory available for all of them.
+        :param _builtins.int max_compute_percent: The maximum percentage of the GPU's compute capacity that the container can use. Amazon ECS sets the ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE`` environment variable in the container to this value. This value is a limit, not a reservation.
+                If you don't specify this parameter, Amazon ECS doesn't set ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE``, and the active thread percentage of the MPS server on the container instance applies. By default, this is 100 percent.
         """
         pulumi.set(__self__, "memory", memory)
         if max_compute_percent is not None:
@@ -10294,7 +10537,7 @@ class TaskDefinitionNvidiaMpsAllocation(dict):
     @pulumi.getter
     def memory(self) -> _builtins.int:
         """
-        The amount of GPU memory, in MiB, allocated to the container.
+        The amount of GPU memory, in MiB, to allocate to the container. Amazon ECS assigns the container a GPU that has at least the specified amount of memory available, and sets the ``CUDA_MPS_PINNED_DEVICE_MEM_LIMIT`` environment variable in the container to limit its memory to this amount. The memory must be available on a single GPU. If more than one container in a task uses ``nvidiaMps``, Amazon ECS assigns them the same GPU, which must have enough memory available for all of them.
         """
         return pulumi.get(self, "memory")
 
@@ -10302,7 +10545,8 @@ class TaskDefinitionNvidiaMpsAllocation(dict):
     @pulumi.getter(name="maxComputePercent")
     def max_compute_percent(self) -> Optional[_builtins.int]:
         """
-        The maximum percentage of the GPU's compute capacity that the container can use.
+        The maximum percentage of the GPU's compute capacity that the container can use. Amazon ECS sets the ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE`` environment variable in the container to this value. This value is a limit, not a reservation.
+         If you don't specify this parameter, Amazon ECS doesn't set ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE``, and the active thread percentage of the MPS server on the container instance applies. By default, this is 100 percent.
         """
         return pulumi.get(self, "max_compute_percent")
 
@@ -10674,7 +10918,10 @@ class TaskDefinitionResourceRequirement(dict):
         The type and amount of a resource to assign to a container. The supported resource types are GPUs, Neuron devices, and Elastic Inference accelerators. For more information, see [Working with GPUs on Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-gpu.html) or [Working with Amazon Elastic Inference on Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-inference.html) in the *Amazon Elastic Container Service Developer Guide*
 
         :param _builtins.str type: The type of resource to assign to a container.
+        :param 'TaskDefinitionSharingStrategy' sharing_strategy: The strategy that the container uses to share a GPU with other containers. Specify a sharing strategy only when the type is ``GPU``. For a GPU resource requirement, specify either ``value`` or ``sharingStrategy``, but not both. If you don't specify a sharing strategy, the container has exclusive use of each GPU that Amazon ECS assigns to it. The containers in a task that request GPUs must all use the same option.
+                You can use GPU sharing with tasks that run on Amazon EC2 instances or Amazon ECS Managed Instances. Task definitions that require ``EXTERNAL`` compatibility don't support GPU sharing.
         :param _builtins.str value: The value for the specified resource type.
+                You must specify this parameter unless the type is ``GPU`` and you specify ``sharingStrategy``.
                 When the type is ``GPU``, the value is the number of physical ``GPUs`` the Amazon ECS container agent reserves for the container. The number of GPUs that's reserved for all containers in a task can't exceed the number of available GPUs on the container instance that the task is launched on. You can also specify ``ALL`` to allocate all available GPUs on the instance to the container.
                 When the type is ``NeuronDevice``, the value must be ``ALL``. This allocates all available Neuron devices on the instance to the container. Only one container in a task can specify ``NeuronDevice`` resources. This resource type is only supported on Managed Instances.
                 When the type is ``InferenceAccelerator``, the ``value`` matches the ``deviceName`` for an [InferenceAccelerator](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_InferenceAccelerator.html) specified in a task definition.
@@ -10696,6 +10943,10 @@ class TaskDefinitionResourceRequirement(dict):
     @_builtins.property
     @pulumi.getter(name="sharingStrategy")
     def sharing_strategy(self) -> Optional['outputs.TaskDefinitionSharingStrategy']:
+        """
+        The strategy that the container uses to share a GPU with other containers. Specify a sharing strategy only when the type is ``GPU``. For a GPU resource requirement, specify either ``value`` or ``sharingStrategy``, but not both. If you don't specify a sharing strategy, the container has exclusive use of each GPU that Amazon ECS assigns to it. The containers in a task that request GPUs must all use the same option.
+         You can use GPU sharing with tasks that run on Amazon EC2 instances or Amazon ECS Managed Instances. Task definitions that require ``EXTERNAL`` compatibility don't support GPU sharing.
+        """
         return pulumi.get(self, "sharing_strategy")
 
     @_builtins.property
@@ -10703,6 +10954,7 @@ class TaskDefinitionResourceRequirement(dict):
     def value(self) -> Optional[_builtins.str]:
         """
         The value for the specified resource type.
+         You must specify this parameter unless the type is ``GPU`` and you specify ``sharingStrategy``.
          When the type is ``GPU``, the value is the number of physical ``GPUs`` the Amazon ECS container agent reserves for the container. The number of GPUs that's reserved for all containers in a task can't exceed the number of available GPUs on the container instance that the task is launched on. You can also specify ``ALL`` to allocate all available GPUs on the instance to the container.
          When the type is ``NeuronDevice``, the value must be ``ALL``. This allocates all available Neuron devices on the instance to the container. Only one container in a task can specify ``NeuronDevice`` resources. This resource type is only supported on Managed Instances.
          When the type is ``InferenceAccelerator``, the ``value`` matches the ``deviceName`` for an [InferenceAccelerator](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_InferenceAccelerator.html) specified in a task definition.
@@ -10987,6 +11239,9 @@ class TaskDefinitionSecret(dict):
 
 @pulumi.output_type
 class TaskDefinitionSharingStrategy(dict):
+    """
+    The strategy that a container uses to share a GPU with other containers. Specify exactly one member.
+    """
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -11006,11 +11261,19 @@ class TaskDefinitionSharingStrategy(dict):
 
     def __init__(__self__, *,
                  nvidia_mps: 'outputs.TaskDefinitionNvidiaMpsAllocation'):
+        """
+        The strategy that a container uses to share a GPU with other containers. Specify exactly one member.
+
+        :param 'TaskDefinitionNvidiaMpsAllocation' nvidia_mps: Shares a GPU between containers by using NVIDIA Multi-Process Service (MPS). You specify the GPU memory to allocate to the container and, optionally, the maximum percentage of the GPU's compute capacity that the container can use.
+        """
         pulumi.set(__self__, "nvidia_mps", nvidia_mps)
 
     @_builtins.property
     @pulumi.getter(name="nvidiaMps")
     def nvidia_mps(self) -> 'outputs.TaskDefinitionNvidiaMpsAllocation':
+        """
+        Shares a GPU between containers by using NVIDIA Multi-Process Service (MPS). You specify the GPU memory to allocate to the container and, optionally, the maximum percentage of the GPU's compute capacity that the container can use.
+        """
         return pulumi.get(self, "nvidia_mps")
 
 
@@ -11142,6 +11405,68 @@ class TaskDefinitionTmpfs(dict):
          Valid values: ``"defaults" | "ro" | "rw" | "suid" | "nosuid" | "dev" | "nodev" | "exec" | "noexec" | "sync" | "async" | "dirsync" | "remount" | "mand" | "nomand" | "atime" | "noatime" | "diratime" | "nodiratime" | "bind" | "rbind" | "unbindable" | "runbindable" | "private" | "rprivate" | "shared" | "rshared" | "slave" | "rslave" | "relatime" | "norelatime" | "strictatime" | "nostrictatime" | "mode" | "uid" | "gid" | "nr_inodes" | "nr_blocks" | "mpol"``
         """
         return pulumi.get(self, "mount_options")
+
+
+@pulumi.output_type
+class TaskDefinitionTrustedExecutionConfiguration(dict):
+    """
+    The trusted execution configuration for a task. This configuration controls the isolation mode and attestation policy. You set this configuration when you register a task definition.
+      Trusted execution is supported only for Amazon ECS Managed Instances.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "isolationMode":
+            suggest = "isolation_mode"
+        elif key == "attestationPolicy":
+            suggest = "attestation_policy"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TaskDefinitionTrustedExecutionConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TaskDefinitionTrustedExecutionConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TaskDefinitionTrustedExecutionConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 isolation_mode: 'TaskDefinitionTrustedExecutionConfigurationIsolationMode',
+                 attestation_policy: Optional[_builtins.str] = None):
+        """
+        The trusted execution configuration for a task. This configuration controls the isolation mode and attestation policy. You set this configuration when you register a task definition.
+          Trusted execution is supported only for Amazon ECS Managed Instances.
+
+        :param 'TaskDefinitionTrustedExecutionConfigurationIsolationMode' isolation_mode: The isolation mode for tasks that use this task definition. The isolation mode determines how a task is isolated from other tasks on the same Amazon EC2 instance.
+                 +  ``SHARED``: The task shares the underlying Amazon EC2 instance with other tasks. This is the default isolation mode.
+                 +  ``ISOLATED_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System. Each task's sandbox is isolated from every other task's sandbox on the same Amazon EC2 instance, so one task can't access another task's memory or storage. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+                 +  ``CONFIDENTIAL_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System, with cryptographic attestation. The host can't access the sandbox's memory or storage, and only the approved workload can decrypt data that you encrypt with your KMSlong key. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+        :param _builtins.str attestation_policy: The base64-encoded attestation policy envelope for the task. The policy specifies which containers are allowed to run and the runtime configuration that is cryptographically attested. This parameter is required when ``isolationMode`` is ``CONFIDENTIAL_SANDBOX``.
+        """
+        pulumi.set(__self__, "isolation_mode", isolation_mode)
+        if attestation_policy is not None:
+            pulumi.set(__self__, "attestation_policy", attestation_policy)
+
+    @_builtins.property
+    @pulumi.getter(name="isolationMode")
+    def isolation_mode(self) -> 'TaskDefinitionTrustedExecutionConfigurationIsolationMode':
+        """
+        The isolation mode for tasks that use this task definition. The isolation mode determines how a task is isolated from other tasks on the same Amazon EC2 instance.
+          +  ``SHARED``: The task shares the underlying Amazon EC2 instance with other tasks. This is the default isolation mode.
+          +  ``ISOLATED_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System. Each task's sandbox is isolated from every other task's sandbox on the same Amazon EC2 instance, so one task can't access another task's memory or storage. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+          +  ``CONFIDENTIAL_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System, with cryptographic attestation. The host can't access the sandbox's memory or storage, and only the approved workload can decrypt data that you encrypt with your KMSlong key. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+        """
+        return pulumi.get(self, "isolation_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="attestationPolicy")
+    def attestation_policy(self) -> Optional[_builtins.str]:
+        """
+        The base64-encoded attestation policy envelope for the task. The policy specifies which containers are allowed to run and the runtime configuration that is cryptographically attested. This parameter is required when ``isolationMode`` is ``CONFIDENTIAL_SANDBOX``.
+        """
+        return pulumi.get(self, "attestation_policy")
 
 
 @pulumi.output_type

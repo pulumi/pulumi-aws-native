@@ -17,7 +17,7 @@ namespace Pulumi.AwsNative.Lambda.Outputs
     public sealed class CapacityProviderTargetTrackingScalingPolicy
     {
         /// <summary>
-        /// The predefined metric type to track for scaling decisions.
+        /// The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances.
         /// </summary>
         public readonly Pulumi.AwsNative.Lambda.CapacityProviderPredefinedMetricType PredefinedMetricType;
         /// <summary>

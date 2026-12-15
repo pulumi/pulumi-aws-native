@@ -13,6 +13,7 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 
 __all__ = [
     'GetUserPoolIdentityProviderResult',
@@ -23,7 +24,10 @@ __all__ = [
 
 @pulumi.output_type
 class GetUserPoolIdentityProviderResult:
-    def __init__(__self__, attribute_mapping=None, idp_identifiers=None, provider_details=None):
+    def __init__(__self__, acr_mapping=None, attribute_mapping=None, idp_identifiers=None, provider_details=None):
+        if acr_mapping and not isinstance(acr_mapping, dict):
+            raise TypeError("Expected argument 'acr_mapping' to be a dict")
+        pulumi.set(__self__, "acr_mapping", acr_mapping)
         if attribute_mapping and not isinstance(attribute_mapping, dict):
             raise TypeError("Expected argument 'attribute_mapping' to be a dict")
         pulumi.set(__self__, "attribute_mapping", attribute_mapping)
@@ -33,6 +37,11 @@ class GetUserPoolIdentityProviderResult:
         if provider_details and not isinstance(provider_details, dict):
             raise TypeError("Expected argument 'provider_details' to be a dict")
         pulumi.set(__self__, "provider_details", provider_details)
+
+    @_builtins.property
+    @pulumi.getter(name="acrMapping")
+    def acr_mapping(self) -> Optional['outputs.UserPoolIdentityProviderAcrMapping']:
+        return pulumi.get(self, "acr_mapping")
 
     @_builtins.property
     @pulumi.getter(name="attributeMapping")
@@ -93,6 +102,7 @@ class AwaitableGetUserPoolIdentityProviderResult(GetUserPoolIdentityProviderResu
         if False:
             yield self
         return GetUserPoolIdentityProviderResult(
+            acr_mapping=self.acr_mapping,
             attribute_mapping=self.attribute_mapping,
             idp_identifiers=self.idp_identifiers,
             provider_details=self.provider_details)
@@ -114,6 +124,7 @@ def get_user_pool_identity_provider(provider_name: Optional[_builtins.str] = Non
     __ret__ = pulumi.runtime.invoke('aws-native:cognito:getUserPoolIdentityProvider', __args__, opts=opts, typ=GetUserPoolIdentityProviderResult).value
 
     return AwaitableGetUserPoolIdentityProviderResult(
+        acr_mapping=pulumi.get(__ret__, 'acr_mapping'),
         attribute_mapping=pulumi.get(__ret__, 'attribute_mapping'),
         idp_identifiers=pulumi.get(__ret__, 'idp_identifiers'),
         provider_details=pulumi.get(__ret__, 'provider_details'))
@@ -132,6 +143,7 @@ def get_user_pool_identity_provider_output(provider_name: pulumi.Input[Optional[
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('aws-native:cognito:getUserPoolIdentityProvider', __args__, opts=opts, typ=GetUserPoolIdentityProviderResult)
     return __ret__.apply(lambda __response__: GetUserPoolIdentityProviderResult(
+        acr_mapping=pulumi.get(__response__, 'acr_mapping'),
         attribute_mapping=pulumi.get(__response__, 'attribute_mapping'),
         idp_identifiers=pulumi.get(__response__, 'idp_identifiers'),
         provider_details=pulumi.get(__response__, 'provider_details')))

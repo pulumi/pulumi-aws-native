@@ -14,9 +14,9 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type AccessGrantGrantee struct {
-	// The unique identifier of the Grantee
+	// The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
 	GranteeIdentifier string `pulumi:"granteeIdentifier"`
-	// Configures the transfer acceleration state for an Amazon S3 bucket.
+	// The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
 	GranteeType AccessGrantGranteeGranteeType `pulumi:"granteeType"`
 }
 
@@ -32,9 +32,9 @@ type AccessGrantGranteeInput interface {
 }
 
 type AccessGrantGranteeArgs struct {
-	// The unique identifier of the Grantee
+	// The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
 	GranteeIdentifier pulumi.StringInput `pulumi:"granteeIdentifier"`
-	// Configures the transfer acceleration state for an Amazon S3 bucket.
+	// The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
 	GranteeType AccessGrantGranteeGranteeTypeInput `pulumi:"granteeType"`
 }
 
@@ -64,12 +64,12 @@ func (o AccessGrantGranteeOutput) ToAccessGrantGranteeOutputWithContext(ctx cont
 	return o
 }
 
-// The unique identifier of the Grantee
+// The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
 func (o AccessGrantGranteeOutput) GranteeIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v AccessGrantGrantee) string { return v.GranteeIdentifier }).(pulumi.StringOutput)
 }
 
-// Configures the transfer acceleration state for an Amazon S3 bucket.
+// The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
 func (o AccessGrantGranteeOutput) GranteeType() AccessGrantGranteeGranteeTypeOutput {
 	return o.ApplyT(func(v AccessGrantGrantee) AccessGrantGranteeGranteeType { return v.GranteeType }).(AccessGrantGranteeGranteeTypeOutput)
 }
@@ -98,7 +98,7 @@ func (o AccessGrantGranteePtrOutput) Elem() AccessGrantGranteeOutput {
 	}).(AccessGrantGranteeOutput)
 }
 
-// The unique identifier of the Grantee
+// The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
 func (o AccessGrantGranteePtrOutput) GranteeIdentifier() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccessGrantGrantee) *string {
 		if v == nil {
@@ -108,7 +108,7 @@ func (o AccessGrantGranteePtrOutput) GranteeIdentifier() pulumi.StringPtrOutput 
 	}).(pulumi.StringPtrOutput)
 }
 
-// Configures the transfer acceleration state for an Amazon S3 bucket.
+// The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
 func (o AccessGrantGranteePtrOutput) GranteeType() AccessGrantGranteeGranteeTypePtrOutput {
 	return o.ApplyT(func(v *AccessGrantGrantee) *AccessGrantGranteeGranteeType {
 		if v == nil {
@@ -13381,7 +13381,8 @@ type StorageLensConfiguration struct {
 	// This property contains the details of the account-level metrics for Amazon S3 Storage Lens configuration.
 	AccountLevel StorageLensAccountLevel `pulumi:"accountLevel"`
 	// This property contains the details of the AWS Organization for the S3 Storage Lens configuration.
-	AwsOrg *StorageLensAwsOrg `pulumi:"awsOrg"`
+	AwsOrg                     *StorageLensAwsOrg                     `pulumi:"awsOrg"`
+	CostAndUsageReportsPublish *StorageLensCostAndUsageReportsPublish `pulumi:"costAndUsageReportsPublish"`
 	// This property contains the details of this S3 Storage Lens configuration's metrics export.
 	DataExport *StorageLensDataExport `pulumi:"dataExport"`
 	// This property contains the details of the bucket and or Regions excluded for Amazon S3 Storage Lens configuration.
@@ -13391,7 +13392,8 @@ type StorageLensConfiguration struct {
 	// This property contains the details of the ID of the S3 Storage Lens configuration.
 	Id string `pulumi:"id"`
 	// This property contains the details of the bucket and or Regions included for Amazon S3 Storage Lens configuration.
-	Include *StorageLensBucketsAndRegions `pulumi:"include"`
+	Include        *StorageLensBucketsAndRegions `pulumi:"include"`
+	IntAccessTiers *StorageLensIntAccessTiers    `pulumi:"intAccessTiers"`
 	// Specifies whether the Amazon S3 Storage Lens configuration is enabled or disabled.
 	IsEnabled bool `pulumi:"isEnabled"`
 	// The delimiter to divide S3 key into hierarchy of prefixes.
@@ -13416,7 +13418,8 @@ type StorageLensConfigurationArgs struct {
 	// This property contains the details of the account-level metrics for Amazon S3 Storage Lens configuration.
 	AccountLevel StorageLensAccountLevelInput `pulumi:"accountLevel"`
 	// This property contains the details of the AWS Organization for the S3 Storage Lens configuration.
-	AwsOrg StorageLensAwsOrgPtrInput `pulumi:"awsOrg"`
+	AwsOrg                     StorageLensAwsOrgPtrInput                     `pulumi:"awsOrg"`
+	CostAndUsageReportsPublish StorageLensCostAndUsageReportsPublishPtrInput `pulumi:"costAndUsageReportsPublish"`
 	// This property contains the details of this S3 Storage Lens configuration's metrics export.
 	DataExport StorageLensDataExportPtrInput `pulumi:"dataExport"`
 	// This property contains the details of the bucket and or Regions excluded for Amazon S3 Storage Lens configuration.
@@ -13426,7 +13429,8 @@ type StorageLensConfigurationArgs struct {
 	// This property contains the details of the ID of the S3 Storage Lens configuration.
 	Id pulumi.StringInput `pulumi:"id"`
 	// This property contains the details of the bucket and or Regions included for Amazon S3 Storage Lens configuration.
-	Include StorageLensBucketsAndRegionsPtrInput `pulumi:"include"`
+	Include        StorageLensBucketsAndRegionsPtrInput `pulumi:"include"`
+	IntAccessTiers StorageLensIntAccessTiersPtrInput    `pulumi:"intAccessTiers"`
 	// Specifies whether the Amazon S3 Storage Lens configuration is enabled or disabled.
 	IsEnabled pulumi.BoolInput `pulumi:"isEnabled"`
 	// The delimiter to divide S3 key into hierarchy of prefixes.
@@ -13472,6 +13476,12 @@ func (o StorageLensConfigurationOutput) AwsOrg() StorageLensAwsOrgPtrOutput {
 	return o.ApplyT(func(v StorageLensConfiguration) *StorageLensAwsOrg { return v.AwsOrg }).(StorageLensAwsOrgPtrOutput)
 }
 
+func (o StorageLensConfigurationOutput) CostAndUsageReportsPublish() StorageLensCostAndUsageReportsPublishPtrOutput {
+	return o.ApplyT(func(v StorageLensConfiguration) *StorageLensCostAndUsageReportsPublish {
+		return v.CostAndUsageReportsPublish
+	}).(StorageLensCostAndUsageReportsPublishPtrOutput)
+}
+
 // This property contains the details of this S3 Storage Lens configuration's metrics export.
 func (o StorageLensConfigurationOutput) DataExport() StorageLensDataExportPtrOutput {
 	return o.ApplyT(func(v StorageLensConfiguration) *StorageLensDataExport { return v.DataExport }).(StorageLensDataExportPtrOutput)
@@ -13499,6 +13509,10 @@ func (o StorageLensConfigurationOutput) Include() StorageLensBucketsAndRegionsPt
 	return o.ApplyT(func(v StorageLensConfiguration) *StorageLensBucketsAndRegions { return v.Include }).(StorageLensBucketsAndRegionsPtrOutput)
 }
 
+func (o StorageLensConfigurationOutput) IntAccessTiers() StorageLensIntAccessTiersPtrOutput {
+	return o.ApplyT(func(v StorageLensConfiguration) *StorageLensIntAccessTiers { return v.IntAccessTiers }).(StorageLensIntAccessTiersPtrOutput)
+}
+
 // Specifies whether the Amazon S3 Storage Lens configuration is enabled or disabled.
 func (o StorageLensConfigurationOutput) IsEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v StorageLensConfiguration) bool { return v.IsEnabled }).(pulumi.BoolOutput)
@@ -13512,6 +13526,460 @@ func (o StorageLensConfigurationOutput) PrefixDelimiter() pulumi.StringPtrOutput
 // The ARN for the Amazon S3 Storage Lens configuration.
 func (o StorageLensConfigurationOutput) StorageLensArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StorageLensConfiguration) *string { return v.StorageLensArn }).(pulumi.StringPtrOutput)
+}
+
+// Prefix-level settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+type StorageLensCostAndUsageReportsPrefixLevel struct {
+	// Specifies whether publishing prefix-level metrics to AWS Cost and Usage Reports is enabled or disabled.
+	IsEnabled         bool                                             `pulumi:"isEnabled"`
+	SelectionCriteria *StorageLensCostAndUsageReportsSelectionCriteria `pulumi:"selectionCriteria"`
+}
+
+// StorageLensCostAndUsageReportsPrefixLevelInput is an input type that accepts StorageLensCostAndUsageReportsPrefixLevelArgs and StorageLensCostAndUsageReportsPrefixLevelOutput values.
+// You can construct a concrete instance of `StorageLensCostAndUsageReportsPrefixLevelInput` via:
+//
+//	StorageLensCostAndUsageReportsPrefixLevelArgs{...}
+type StorageLensCostAndUsageReportsPrefixLevelInput interface {
+	pulumi.Input
+
+	ToStorageLensCostAndUsageReportsPrefixLevelOutput() StorageLensCostAndUsageReportsPrefixLevelOutput
+	ToStorageLensCostAndUsageReportsPrefixLevelOutputWithContext(context.Context) StorageLensCostAndUsageReportsPrefixLevelOutput
+}
+
+// Prefix-level settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+type StorageLensCostAndUsageReportsPrefixLevelArgs struct {
+	// Specifies whether publishing prefix-level metrics to AWS Cost and Usage Reports is enabled or disabled.
+	IsEnabled         pulumi.BoolInput                                        `pulumi:"isEnabled"`
+	SelectionCriteria StorageLensCostAndUsageReportsSelectionCriteriaPtrInput `pulumi:"selectionCriteria"`
+}
+
+func (StorageLensCostAndUsageReportsPrefixLevelArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensCostAndUsageReportsPrefixLevel)(nil)).Elem()
+}
+
+func (i StorageLensCostAndUsageReportsPrefixLevelArgs) ToStorageLensCostAndUsageReportsPrefixLevelOutput() StorageLensCostAndUsageReportsPrefixLevelOutput {
+	return i.ToStorageLensCostAndUsageReportsPrefixLevelOutputWithContext(context.Background())
+}
+
+func (i StorageLensCostAndUsageReportsPrefixLevelArgs) ToStorageLensCostAndUsageReportsPrefixLevelOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsPrefixLevelOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensCostAndUsageReportsPrefixLevelOutput)
+}
+
+func (i StorageLensCostAndUsageReportsPrefixLevelArgs) ToStorageLensCostAndUsageReportsPrefixLevelPtrOutput() StorageLensCostAndUsageReportsPrefixLevelPtrOutput {
+	return i.ToStorageLensCostAndUsageReportsPrefixLevelPtrOutputWithContext(context.Background())
+}
+
+func (i StorageLensCostAndUsageReportsPrefixLevelArgs) ToStorageLensCostAndUsageReportsPrefixLevelPtrOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsPrefixLevelPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensCostAndUsageReportsPrefixLevelOutput).ToStorageLensCostAndUsageReportsPrefixLevelPtrOutputWithContext(ctx)
+}
+
+// StorageLensCostAndUsageReportsPrefixLevelPtrInput is an input type that accepts StorageLensCostAndUsageReportsPrefixLevelArgs, StorageLensCostAndUsageReportsPrefixLevelPtr and StorageLensCostAndUsageReportsPrefixLevelPtrOutput values.
+// You can construct a concrete instance of `StorageLensCostAndUsageReportsPrefixLevelPtrInput` via:
+//
+//	        StorageLensCostAndUsageReportsPrefixLevelArgs{...}
+//
+//	or:
+//
+//	        nil
+type StorageLensCostAndUsageReportsPrefixLevelPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensCostAndUsageReportsPrefixLevelPtrOutput() StorageLensCostAndUsageReportsPrefixLevelPtrOutput
+	ToStorageLensCostAndUsageReportsPrefixLevelPtrOutputWithContext(context.Context) StorageLensCostAndUsageReportsPrefixLevelPtrOutput
+}
+
+type storageLensCostAndUsageReportsPrefixLevelPtrType StorageLensCostAndUsageReportsPrefixLevelArgs
+
+func StorageLensCostAndUsageReportsPrefixLevelPtr(v *StorageLensCostAndUsageReportsPrefixLevelArgs) StorageLensCostAndUsageReportsPrefixLevelPtrInput {
+	return (*storageLensCostAndUsageReportsPrefixLevelPtrType)(v)
+}
+
+func (*storageLensCostAndUsageReportsPrefixLevelPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensCostAndUsageReportsPrefixLevel)(nil)).Elem()
+}
+
+func (i *storageLensCostAndUsageReportsPrefixLevelPtrType) ToStorageLensCostAndUsageReportsPrefixLevelPtrOutput() StorageLensCostAndUsageReportsPrefixLevelPtrOutput {
+	return i.ToStorageLensCostAndUsageReportsPrefixLevelPtrOutputWithContext(context.Background())
+}
+
+func (i *storageLensCostAndUsageReportsPrefixLevelPtrType) ToStorageLensCostAndUsageReportsPrefixLevelPtrOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsPrefixLevelPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensCostAndUsageReportsPrefixLevelPtrOutput)
+}
+
+// Prefix-level settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+type StorageLensCostAndUsageReportsPrefixLevelOutput struct{ *pulumi.OutputState }
+
+func (StorageLensCostAndUsageReportsPrefixLevelOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensCostAndUsageReportsPrefixLevel)(nil)).Elem()
+}
+
+func (o StorageLensCostAndUsageReportsPrefixLevelOutput) ToStorageLensCostAndUsageReportsPrefixLevelOutput() StorageLensCostAndUsageReportsPrefixLevelOutput {
+	return o
+}
+
+func (o StorageLensCostAndUsageReportsPrefixLevelOutput) ToStorageLensCostAndUsageReportsPrefixLevelOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsPrefixLevelOutput {
+	return o
+}
+
+func (o StorageLensCostAndUsageReportsPrefixLevelOutput) ToStorageLensCostAndUsageReportsPrefixLevelPtrOutput() StorageLensCostAndUsageReportsPrefixLevelPtrOutput {
+	return o.ToStorageLensCostAndUsageReportsPrefixLevelPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensCostAndUsageReportsPrefixLevelOutput) ToStorageLensCostAndUsageReportsPrefixLevelPtrOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsPrefixLevelPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensCostAndUsageReportsPrefixLevel) *StorageLensCostAndUsageReportsPrefixLevel {
+		return &v
+	}).(StorageLensCostAndUsageReportsPrefixLevelPtrOutput)
+}
+
+// Specifies whether publishing prefix-level metrics to AWS Cost and Usage Reports is enabled or disabled.
+func (o StorageLensCostAndUsageReportsPrefixLevelOutput) IsEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v StorageLensCostAndUsageReportsPrefixLevel) bool { return v.IsEnabled }).(pulumi.BoolOutput)
+}
+
+func (o StorageLensCostAndUsageReportsPrefixLevelOutput) SelectionCriteria() StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput {
+	return o.ApplyT(func(v StorageLensCostAndUsageReportsPrefixLevel) *StorageLensCostAndUsageReportsSelectionCriteria {
+		return v.SelectionCriteria
+	}).(StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput)
+}
+
+type StorageLensCostAndUsageReportsPrefixLevelPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensCostAndUsageReportsPrefixLevelPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensCostAndUsageReportsPrefixLevel)(nil)).Elem()
+}
+
+func (o StorageLensCostAndUsageReportsPrefixLevelPtrOutput) ToStorageLensCostAndUsageReportsPrefixLevelPtrOutput() StorageLensCostAndUsageReportsPrefixLevelPtrOutput {
+	return o
+}
+
+func (o StorageLensCostAndUsageReportsPrefixLevelPtrOutput) ToStorageLensCostAndUsageReportsPrefixLevelPtrOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsPrefixLevelPtrOutput {
+	return o
+}
+
+func (o StorageLensCostAndUsageReportsPrefixLevelPtrOutput) Elem() StorageLensCostAndUsageReportsPrefixLevelOutput {
+	return o.ApplyT(func(v *StorageLensCostAndUsageReportsPrefixLevel) StorageLensCostAndUsageReportsPrefixLevel {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensCostAndUsageReportsPrefixLevel
+		return ret
+	}).(StorageLensCostAndUsageReportsPrefixLevelOutput)
+}
+
+// Specifies whether publishing prefix-level metrics to AWS Cost and Usage Reports is enabled or disabled.
+func (o StorageLensCostAndUsageReportsPrefixLevelPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *StorageLensCostAndUsageReportsPrefixLevel) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+func (o StorageLensCostAndUsageReportsPrefixLevelPtrOutput) SelectionCriteria() StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput {
+	return o.ApplyT(func(v *StorageLensCostAndUsageReportsPrefixLevel) *StorageLensCostAndUsageReportsSelectionCriteria {
+		if v == nil {
+			return nil
+		}
+		return v.SelectionCriteria
+	}).(StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput)
+}
+
+// Settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+type StorageLensCostAndUsageReportsPublish struct {
+	PrefixLevel *StorageLensCostAndUsageReportsPrefixLevel `pulumi:"prefixLevel"`
+}
+
+// StorageLensCostAndUsageReportsPublishInput is an input type that accepts StorageLensCostAndUsageReportsPublishArgs and StorageLensCostAndUsageReportsPublishOutput values.
+// You can construct a concrete instance of `StorageLensCostAndUsageReportsPublishInput` via:
+//
+//	StorageLensCostAndUsageReportsPublishArgs{...}
+type StorageLensCostAndUsageReportsPublishInput interface {
+	pulumi.Input
+
+	ToStorageLensCostAndUsageReportsPublishOutput() StorageLensCostAndUsageReportsPublishOutput
+	ToStorageLensCostAndUsageReportsPublishOutputWithContext(context.Context) StorageLensCostAndUsageReportsPublishOutput
+}
+
+// Settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+type StorageLensCostAndUsageReportsPublishArgs struct {
+	PrefixLevel StorageLensCostAndUsageReportsPrefixLevelPtrInput `pulumi:"prefixLevel"`
+}
+
+func (StorageLensCostAndUsageReportsPublishArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensCostAndUsageReportsPublish)(nil)).Elem()
+}
+
+func (i StorageLensCostAndUsageReportsPublishArgs) ToStorageLensCostAndUsageReportsPublishOutput() StorageLensCostAndUsageReportsPublishOutput {
+	return i.ToStorageLensCostAndUsageReportsPublishOutputWithContext(context.Background())
+}
+
+func (i StorageLensCostAndUsageReportsPublishArgs) ToStorageLensCostAndUsageReportsPublishOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsPublishOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensCostAndUsageReportsPublishOutput)
+}
+
+func (i StorageLensCostAndUsageReportsPublishArgs) ToStorageLensCostAndUsageReportsPublishPtrOutput() StorageLensCostAndUsageReportsPublishPtrOutput {
+	return i.ToStorageLensCostAndUsageReportsPublishPtrOutputWithContext(context.Background())
+}
+
+func (i StorageLensCostAndUsageReportsPublishArgs) ToStorageLensCostAndUsageReportsPublishPtrOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsPublishPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensCostAndUsageReportsPublishOutput).ToStorageLensCostAndUsageReportsPublishPtrOutputWithContext(ctx)
+}
+
+// StorageLensCostAndUsageReportsPublishPtrInput is an input type that accepts StorageLensCostAndUsageReportsPublishArgs, StorageLensCostAndUsageReportsPublishPtr and StorageLensCostAndUsageReportsPublishPtrOutput values.
+// You can construct a concrete instance of `StorageLensCostAndUsageReportsPublishPtrInput` via:
+//
+//	        StorageLensCostAndUsageReportsPublishArgs{...}
+//
+//	or:
+//
+//	        nil
+type StorageLensCostAndUsageReportsPublishPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensCostAndUsageReportsPublishPtrOutput() StorageLensCostAndUsageReportsPublishPtrOutput
+	ToStorageLensCostAndUsageReportsPublishPtrOutputWithContext(context.Context) StorageLensCostAndUsageReportsPublishPtrOutput
+}
+
+type storageLensCostAndUsageReportsPublishPtrType StorageLensCostAndUsageReportsPublishArgs
+
+func StorageLensCostAndUsageReportsPublishPtr(v *StorageLensCostAndUsageReportsPublishArgs) StorageLensCostAndUsageReportsPublishPtrInput {
+	return (*storageLensCostAndUsageReportsPublishPtrType)(v)
+}
+
+func (*storageLensCostAndUsageReportsPublishPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensCostAndUsageReportsPublish)(nil)).Elem()
+}
+
+func (i *storageLensCostAndUsageReportsPublishPtrType) ToStorageLensCostAndUsageReportsPublishPtrOutput() StorageLensCostAndUsageReportsPublishPtrOutput {
+	return i.ToStorageLensCostAndUsageReportsPublishPtrOutputWithContext(context.Background())
+}
+
+func (i *storageLensCostAndUsageReportsPublishPtrType) ToStorageLensCostAndUsageReportsPublishPtrOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsPublishPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensCostAndUsageReportsPublishPtrOutput)
+}
+
+// Settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+type StorageLensCostAndUsageReportsPublishOutput struct{ *pulumi.OutputState }
+
+func (StorageLensCostAndUsageReportsPublishOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensCostAndUsageReportsPublish)(nil)).Elem()
+}
+
+func (o StorageLensCostAndUsageReportsPublishOutput) ToStorageLensCostAndUsageReportsPublishOutput() StorageLensCostAndUsageReportsPublishOutput {
+	return o
+}
+
+func (o StorageLensCostAndUsageReportsPublishOutput) ToStorageLensCostAndUsageReportsPublishOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsPublishOutput {
+	return o
+}
+
+func (o StorageLensCostAndUsageReportsPublishOutput) ToStorageLensCostAndUsageReportsPublishPtrOutput() StorageLensCostAndUsageReportsPublishPtrOutput {
+	return o.ToStorageLensCostAndUsageReportsPublishPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensCostAndUsageReportsPublishOutput) ToStorageLensCostAndUsageReportsPublishPtrOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsPublishPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensCostAndUsageReportsPublish) *StorageLensCostAndUsageReportsPublish {
+		return &v
+	}).(StorageLensCostAndUsageReportsPublishPtrOutput)
+}
+
+func (o StorageLensCostAndUsageReportsPublishOutput) PrefixLevel() StorageLensCostAndUsageReportsPrefixLevelPtrOutput {
+	return o.ApplyT(func(v StorageLensCostAndUsageReportsPublish) *StorageLensCostAndUsageReportsPrefixLevel {
+		return v.PrefixLevel
+	}).(StorageLensCostAndUsageReportsPrefixLevelPtrOutput)
+}
+
+type StorageLensCostAndUsageReportsPublishPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensCostAndUsageReportsPublishPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensCostAndUsageReportsPublish)(nil)).Elem()
+}
+
+func (o StorageLensCostAndUsageReportsPublishPtrOutput) ToStorageLensCostAndUsageReportsPublishPtrOutput() StorageLensCostAndUsageReportsPublishPtrOutput {
+	return o
+}
+
+func (o StorageLensCostAndUsageReportsPublishPtrOutput) ToStorageLensCostAndUsageReportsPublishPtrOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsPublishPtrOutput {
+	return o
+}
+
+func (o StorageLensCostAndUsageReportsPublishPtrOutput) Elem() StorageLensCostAndUsageReportsPublishOutput {
+	return o.ApplyT(func(v *StorageLensCostAndUsageReportsPublish) StorageLensCostAndUsageReportsPublish {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensCostAndUsageReportsPublish
+		return ret
+	}).(StorageLensCostAndUsageReportsPublishOutput)
+}
+
+func (o StorageLensCostAndUsageReportsPublishPtrOutput) PrefixLevel() StorageLensCostAndUsageReportsPrefixLevelPtrOutput {
+	return o.ApplyT(func(v *StorageLensCostAndUsageReportsPublish) *StorageLensCostAndUsageReportsPrefixLevel {
+		if v == nil {
+			return nil
+		}
+		return v.PrefixLevel
+	}).(StorageLensCostAndUsageReportsPrefixLevelPtrOutput)
+}
+
+// Selection criteria for the data that Amazon S3 Storage Lens publishes to AWS Cost and Usage Reports.
+type StorageLensCostAndUsageReportsSelectionCriteria struct {
+	// The maximum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MaxDepth defaults to 3.
+	MaxDepth *int `pulumi:"maxDepth"`
+	// The minimum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MinDepth defaults to 1.
+	MinDepth *int `pulumi:"minDepth"`
+}
+
+// StorageLensCostAndUsageReportsSelectionCriteriaInput is an input type that accepts StorageLensCostAndUsageReportsSelectionCriteriaArgs and StorageLensCostAndUsageReportsSelectionCriteriaOutput values.
+// You can construct a concrete instance of `StorageLensCostAndUsageReportsSelectionCriteriaInput` via:
+//
+//	StorageLensCostAndUsageReportsSelectionCriteriaArgs{...}
+type StorageLensCostAndUsageReportsSelectionCriteriaInput interface {
+	pulumi.Input
+
+	ToStorageLensCostAndUsageReportsSelectionCriteriaOutput() StorageLensCostAndUsageReportsSelectionCriteriaOutput
+	ToStorageLensCostAndUsageReportsSelectionCriteriaOutputWithContext(context.Context) StorageLensCostAndUsageReportsSelectionCriteriaOutput
+}
+
+// Selection criteria for the data that Amazon S3 Storage Lens publishes to AWS Cost and Usage Reports.
+type StorageLensCostAndUsageReportsSelectionCriteriaArgs struct {
+	// The maximum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MaxDepth defaults to 3.
+	MaxDepth pulumi.IntPtrInput `pulumi:"maxDepth"`
+	// The minimum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MinDepth defaults to 1.
+	MinDepth pulumi.IntPtrInput `pulumi:"minDepth"`
+}
+
+func (StorageLensCostAndUsageReportsSelectionCriteriaArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensCostAndUsageReportsSelectionCriteria)(nil)).Elem()
+}
+
+func (i StorageLensCostAndUsageReportsSelectionCriteriaArgs) ToStorageLensCostAndUsageReportsSelectionCriteriaOutput() StorageLensCostAndUsageReportsSelectionCriteriaOutput {
+	return i.ToStorageLensCostAndUsageReportsSelectionCriteriaOutputWithContext(context.Background())
+}
+
+func (i StorageLensCostAndUsageReportsSelectionCriteriaArgs) ToStorageLensCostAndUsageReportsSelectionCriteriaOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsSelectionCriteriaOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensCostAndUsageReportsSelectionCriteriaOutput)
+}
+
+func (i StorageLensCostAndUsageReportsSelectionCriteriaArgs) ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutput() StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput {
+	return i.ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutputWithContext(context.Background())
+}
+
+func (i StorageLensCostAndUsageReportsSelectionCriteriaArgs) ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensCostAndUsageReportsSelectionCriteriaOutput).ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutputWithContext(ctx)
+}
+
+// StorageLensCostAndUsageReportsSelectionCriteriaPtrInput is an input type that accepts StorageLensCostAndUsageReportsSelectionCriteriaArgs, StorageLensCostAndUsageReportsSelectionCriteriaPtr and StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput values.
+// You can construct a concrete instance of `StorageLensCostAndUsageReportsSelectionCriteriaPtrInput` via:
+//
+//	        StorageLensCostAndUsageReportsSelectionCriteriaArgs{...}
+//
+//	or:
+//
+//	        nil
+type StorageLensCostAndUsageReportsSelectionCriteriaPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutput() StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput
+	ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutputWithContext(context.Context) StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput
+}
+
+type storageLensCostAndUsageReportsSelectionCriteriaPtrType StorageLensCostAndUsageReportsSelectionCriteriaArgs
+
+func StorageLensCostAndUsageReportsSelectionCriteriaPtr(v *StorageLensCostAndUsageReportsSelectionCriteriaArgs) StorageLensCostAndUsageReportsSelectionCriteriaPtrInput {
+	return (*storageLensCostAndUsageReportsSelectionCriteriaPtrType)(v)
+}
+
+func (*storageLensCostAndUsageReportsSelectionCriteriaPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensCostAndUsageReportsSelectionCriteria)(nil)).Elem()
+}
+
+func (i *storageLensCostAndUsageReportsSelectionCriteriaPtrType) ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutput() StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput {
+	return i.ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutputWithContext(context.Background())
+}
+
+func (i *storageLensCostAndUsageReportsSelectionCriteriaPtrType) ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput)
+}
+
+// Selection criteria for the data that Amazon S3 Storage Lens publishes to AWS Cost and Usage Reports.
+type StorageLensCostAndUsageReportsSelectionCriteriaOutput struct{ *pulumi.OutputState }
+
+func (StorageLensCostAndUsageReportsSelectionCriteriaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensCostAndUsageReportsSelectionCriteria)(nil)).Elem()
+}
+
+func (o StorageLensCostAndUsageReportsSelectionCriteriaOutput) ToStorageLensCostAndUsageReportsSelectionCriteriaOutput() StorageLensCostAndUsageReportsSelectionCriteriaOutput {
+	return o
+}
+
+func (o StorageLensCostAndUsageReportsSelectionCriteriaOutput) ToStorageLensCostAndUsageReportsSelectionCriteriaOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsSelectionCriteriaOutput {
+	return o
+}
+
+func (o StorageLensCostAndUsageReportsSelectionCriteriaOutput) ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutput() StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput {
+	return o.ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensCostAndUsageReportsSelectionCriteriaOutput) ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensCostAndUsageReportsSelectionCriteria) *StorageLensCostAndUsageReportsSelectionCriteria {
+		return &v
+	}).(StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput)
+}
+
+// The maximum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MaxDepth defaults to 3.
+func (o StorageLensCostAndUsageReportsSelectionCriteriaOutput) MaxDepth() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v StorageLensCostAndUsageReportsSelectionCriteria) *int { return v.MaxDepth }).(pulumi.IntPtrOutput)
+}
+
+// The minimum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MinDepth defaults to 1.
+func (o StorageLensCostAndUsageReportsSelectionCriteriaOutput) MinDepth() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v StorageLensCostAndUsageReportsSelectionCriteria) *int { return v.MinDepth }).(pulumi.IntPtrOutput)
+}
+
+type StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensCostAndUsageReportsSelectionCriteria)(nil)).Elem()
+}
+
+func (o StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput) ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutput() StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput {
+	return o
+}
+
+func (o StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput) ToStorageLensCostAndUsageReportsSelectionCriteriaPtrOutputWithContext(ctx context.Context) StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput {
+	return o
+}
+
+func (o StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput) Elem() StorageLensCostAndUsageReportsSelectionCriteriaOutput {
+	return o.ApplyT(func(v *StorageLensCostAndUsageReportsSelectionCriteria) StorageLensCostAndUsageReportsSelectionCriteria {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensCostAndUsageReportsSelectionCriteria
+		return ret
+	}).(StorageLensCostAndUsageReportsSelectionCriteriaOutput)
+}
+
+// The maximum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MaxDepth defaults to 3.
+func (o StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput) MaxDepth() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *StorageLensCostAndUsageReportsSelectionCriteria) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxDepth
+	}).(pulumi.IntPtrOutput)
+}
+
+// The minimum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MinDepth defaults to 1.
+func (o StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput) MinDepth() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *StorageLensCostAndUsageReportsSelectionCriteria) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MinDepth
+	}).(pulumi.IntPtrOutput)
 }
 
 // Specifies how Amazon S3 Storage Lens metrics should be exported.
@@ -15504,6 +15972,146 @@ func (o StorageLensGroupTagArrayOutput) Index(i pulumi.IntInput) StorageLensGrou
 	}).(StorageLensGroupTagOutput)
 }
 
+// Metric breakdown per Intelligent-Tiering access tiers.
+type StorageLensIntAccessTiers struct {
+	// Specifies whether metric breakdown per Intelligent-Tiering access tiers is enabled or disabled.
+	IsEnabled *bool `pulumi:"isEnabled"`
+}
+
+// StorageLensIntAccessTiersInput is an input type that accepts StorageLensIntAccessTiersArgs and StorageLensIntAccessTiersOutput values.
+// You can construct a concrete instance of `StorageLensIntAccessTiersInput` via:
+//
+//	StorageLensIntAccessTiersArgs{...}
+type StorageLensIntAccessTiersInput interface {
+	pulumi.Input
+
+	ToStorageLensIntAccessTiersOutput() StorageLensIntAccessTiersOutput
+	ToStorageLensIntAccessTiersOutputWithContext(context.Context) StorageLensIntAccessTiersOutput
+}
+
+// Metric breakdown per Intelligent-Tiering access tiers.
+type StorageLensIntAccessTiersArgs struct {
+	// Specifies whether metric breakdown per Intelligent-Tiering access tiers is enabled or disabled.
+	IsEnabled pulumi.BoolPtrInput `pulumi:"isEnabled"`
+}
+
+func (StorageLensIntAccessTiersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensIntAccessTiers)(nil)).Elem()
+}
+
+func (i StorageLensIntAccessTiersArgs) ToStorageLensIntAccessTiersOutput() StorageLensIntAccessTiersOutput {
+	return i.ToStorageLensIntAccessTiersOutputWithContext(context.Background())
+}
+
+func (i StorageLensIntAccessTiersArgs) ToStorageLensIntAccessTiersOutputWithContext(ctx context.Context) StorageLensIntAccessTiersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensIntAccessTiersOutput)
+}
+
+func (i StorageLensIntAccessTiersArgs) ToStorageLensIntAccessTiersPtrOutput() StorageLensIntAccessTiersPtrOutput {
+	return i.ToStorageLensIntAccessTiersPtrOutputWithContext(context.Background())
+}
+
+func (i StorageLensIntAccessTiersArgs) ToStorageLensIntAccessTiersPtrOutputWithContext(ctx context.Context) StorageLensIntAccessTiersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensIntAccessTiersOutput).ToStorageLensIntAccessTiersPtrOutputWithContext(ctx)
+}
+
+// StorageLensIntAccessTiersPtrInput is an input type that accepts StorageLensIntAccessTiersArgs, StorageLensIntAccessTiersPtr and StorageLensIntAccessTiersPtrOutput values.
+// You can construct a concrete instance of `StorageLensIntAccessTiersPtrInput` via:
+//
+//	        StorageLensIntAccessTiersArgs{...}
+//
+//	or:
+//
+//	        nil
+type StorageLensIntAccessTiersPtrInput interface {
+	pulumi.Input
+
+	ToStorageLensIntAccessTiersPtrOutput() StorageLensIntAccessTiersPtrOutput
+	ToStorageLensIntAccessTiersPtrOutputWithContext(context.Context) StorageLensIntAccessTiersPtrOutput
+}
+
+type storageLensIntAccessTiersPtrType StorageLensIntAccessTiersArgs
+
+func StorageLensIntAccessTiersPtr(v *StorageLensIntAccessTiersArgs) StorageLensIntAccessTiersPtrInput {
+	return (*storageLensIntAccessTiersPtrType)(v)
+}
+
+func (*storageLensIntAccessTiersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensIntAccessTiers)(nil)).Elem()
+}
+
+func (i *storageLensIntAccessTiersPtrType) ToStorageLensIntAccessTiersPtrOutput() StorageLensIntAccessTiersPtrOutput {
+	return i.ToStorageLensIntAccessTiersPtrOutputWithContext(context.Background())
+}
+
+func (i *storageLensIntAccessTiersPtrType) ToStorageLensIntAccessTiersPtrOutputWithContext(ctx context.Context) StorageLensIntAccessTiersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StorageLensIntAccessTiersPtrOutput)
+}
+
+// Metric breakdown per Intelligent-Tiering access tiers.
+type StorageLensIntAccessTiersOutput struct{ *pulumi.OutputState }
+
+func (StorageLensIntAccessTiersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StorageLensIntAccessTiers)(nil)).Elem()
+}
+
+func (o StorageLensIntAccessTiersOutput) ToStorageLensIntAccessTiersOutput() StorageLensIntAccessTiersOutput {
+	return o
+}
+
+func (o StorageLensIntAccessTiersOutput) ToStorageLensIntAccessTiersOutputWithContext(ctx context.Context) StorageLensIntAccessTiersOutput {
+	return o
+}
+
+func (o StorageLensIntAccessTiersOutput) ToStorageLensIntAccessTiersPtrOutput() StorageLensIntAccessTiersPtrOutput {
+	return o.ToStorageLensIntAccessTiersPtrOutputWithContext(context.Background())
+}
+
+func (o StorageLensIntAccessTiersOutput) ToStorageLensIntAccessTiersPtrOutputWithContext(ctx context.Context) StorageLensIntAccessTiersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v StorageLensIntAccessTiers) *StorageLensIntAccessTiers {
+		return &v
+	}).(StorageLensIntAccessTiersPtrOutput)
+}
+
+// Specifies whether metric breakdown per Intelligent-Tiering access tiers is enabled or disabled.
+func (o StorageLensIntAccessTiersOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v StorageLensIntAccessTiers) *bool { return v.IsEnabled }).(pulumi.BoolPtrOutput)
+}
+
+type StorageLensIntAccessTiersPtrOutput struct{ *pulumi.OutputState }
+
+func (StorageLensIntAccessTiersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**StorageLensIntAccessTiers)(nil)).Elem()
+}
+
+func (o StorageLensIntAccessTiersPtrOutput) ToStorageLensIntAccessTiersPtrOutput() StorageLensIntAccessTiersPtrOutput {
+	return o
+}
+
+func (o StorageLensIntAccessTiersPtrOutput) ToStorageLensIntAccessTiersPtrOutputWithContext(ctx context.Context) StorageLensIntAccessTiersPtrOutput {
+	return o
+}
+
+func (o StorageLensIntAccessTiersPtrOutput) Elem() StorageLensIntAccessTiersOutput {
+	return o.ApplyT(func(v *StorageLensIntAccessTiers) StorageLensIntAccessTiers {
+		if v != nil {
+			return *v
+		}
+		var ret StorageLensIntAccessTiers
+		return ret
+	}).(StorageLensIntAccessTiersOutput)
+}
+
+// Specifies whether metric breakdown per Intelligent-Tiering access tiers is enabled or disabled.
+func (o StorageLensIntAccessTiersPtrOutput) IsEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *StorageLensIntAccessTiers) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.IsEnabled
+	}).(pulumi.BoolPtrOutput)
+}
+
 // Prefix-level metrics configurations.
 type StorageLensPrefixLevel struct {
 	// A property for the prefix-level storage metrics for Amazon S3 Storage Lens.
@@ -16688,6 +17296,12 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensCloudWatchMetricsInput)(nil)).Elem(), StorageLensCloudWatchMetricsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensCloudWatchMetricsPtrInput)(nil)).Elem(), StorageLensCloudWatchMetricsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensConfigurationInput)(nil)).Elem(), StorageLensConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensCostAndUsageReportsPrefixLevelInput)(nil)).Elem(), StorageLensCostAndUsageReportsPrefixLevelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensCostAndUsageReportsPrefixLevelPtrInput)(nil)).Elem(), StorageLensCostAndUsageReportsPrefixLevelArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensCostAndUsageReportsPublishInput)(nil)).Elem(), StorageLensCostAndUsageReportsPublishArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensCostAndUsageReportsPublishPtrInput)(nil)).Elem(), StorageLensCostAndUsageReportsPublishArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensCostAndUsageReportsSelectionCriteriaInput)(nil)).Elem(), StorageLensCostAndUsageReportsSelectionCriteriaArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensCostAndUsageReportsSelectionCriteriaPtrInput)(nil)).Elem(), StorageLensCostAndUsageReportsSelectionCriteriaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensDataExportInput)(nil)).Elem(), StorageLensDataExportArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensDataExportPtrInput)(nil)).Elem(), StorageLensDataExportArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensDetailedStatusCodesMetricsInput)(nil)).Elem(), StorageLensDetailedStatusCodesMetricsArgs{})
@@ -16711,6 +17325,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensGroupSelectionCriteriaPtrInput)(nil)).Elem(), StorageLensGroupSelectionCriteriaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensGroupTagInput)(nil)).Elem(), StorageLensGroupTagArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensGroupTagArrayInput)(nil)).Elem(), StorageLensGroupTagArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensIntAccessTiersInput)(nil)).Elem(), StorageLensIntAccessTiersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensIntAccessTiersPtrInput)(nil)).Elem(), StorageLensIntAccessTiersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensPrefixLevelInput)(nil)).Elem(), StorageLensPrefixLevelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensPrefixLevelPtrInput)(nil)).Elem(), StorageLensPrefixLevelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StorageLensPrefixLevelStorageMetricsInput)(nil)).Elem(), StorageLensPrefixLevelStorageMetricsArgs{})
@@ -16892,6 +17508,12 @@ func init() {
 	pulumi.RegisterOutputType(StorageLensCloudWatchMetricsOutput{})
 	pulumi.RegisterOutputType(StorageLensCloudWatchMetricsPtrOutput{})
 	pulumi.RegisterOutputType(StorageLensConfigurationOutput{})
+	pulumi.RegisterOutputType(StorageLensCostAndUsageReportsPrefixLevelOutput{})
+	pulumi.RegisterOutputType(StorageLensCostAndUsageReportsPrefixLevelPtrOutput{})
+	pulumi.RegisterOutputType(StorageLensCostAndUsageReportsPublishOutput{})
+	pulumi.RegisterOutputType(StorageLensCostAndUsageReportsPublishPtrOutput{})
+	pulumi.RegisterOutputType(StorageLensCostAndUsageReportsSelectionCriteriaOutput{})
+	pulumi.RegisterOutputType(StorageLensCostAndUsageReportsSelectionCriteriaPtrOutput{})
 	pulumi.RegisterOutputType(StorageLensDataExportOutput{})
 	pulumi.RegisterOutputType(StorageLensDataExportPtrOutput{})
 	pulumi.RegisterOutputType(StorageLensDetailedStatusCodesMetricsOutput{})
@@ -16916,6 +17538,8 @@ func init() {
 	pulumi.RegisterOutputType(StorageLensGroupSelectionCriteriaPtrOutput{})
 	pulumi.RegisterOutputType(StorageLensGroupTagOutput{})
 	pulumi.RegisterOutputType(StorageLensGroupTagArrayOutput{})
+	pulumi.RegisterOutputType(StorageLensIntAccessTiersOutput{})
+	pulumi.RegisterOutputType(StorageLensIntAccessTiersPtrOutput{})
 	pulumi.RegisterOutputType(StorageLensPrefixLevelOutput{})
 	pulumi.RegisterOutputType(StorageLensPrefixLevelPtrOutput{})
 	pulumi.RegisterOutputType(StorageLensPrefixLevelStorageMetricsOutput{})

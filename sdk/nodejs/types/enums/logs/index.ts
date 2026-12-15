@@ -8,6 +8,7 @@ export const AccountPolicyPolicyType = {
     FieldIndexPolicy: "FIELD_INDEX_POLICY",
     TransformerPolicy: "TRANSFORMER_POLICY",
     MetricExtractionPolicy: "METRIC_EXTRACTION_POLICY",
+    RetentionPolicy: "RETENTION_POLICY",
 } as const;
 
 /**
@@ -80,6 +81,7 @@ export const LogGroupClass = {
     Standard: "STANDARD",
     InfrequentAccess: "INFREQUENT_ACCESS",
     Delivery: "DELIVERY",
+    Essentials: "ESSENTIALS",
 } as const;
 
 /**

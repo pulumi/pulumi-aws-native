@@ -56,6 +56,18 @@ export class OidcProvider extends pulumi.CustomResource {
      */
     declare public readonly clientIdList: pulumi.Output<string[] | undefined>;
     /**
+     * The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+     */
+    declare public readonly contextProvider: pulumi.Output<outputs.iam.OidcProviderContextProvider | undefined>;
+    /**
+     * The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+     */
+    declare public readonly identityCenterInstanceArn: pulumi.Output<string | undefined>;
+    /**
+     * The Amazon Resource Name (ARN) of the identity store associated with the IAM Identity Center instance.
+     */
+    declare public /*out*/ readonly identityStoreArn: pulumi.Output<string>;
+    /**
      * A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide* .
      */
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
@@ -82,13 +94,19 @@ export class OidcProvider extends pulumi.CustomResource {
         opts = opts || {};
         if (!opts.id) {
             resourceInputs["clientIdList"] = args?.clientIdList;
+            resourceInputs["contextProvider"] = args?.contextProvider;
+            resourceInputs["identityCenterInstanceArn"] = args?.identityCenterInstanceArn;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["thumbprintList"] = args?.thumbprintList;
             resourceInputs["url"] = args?.url;
             resourceInputs["arn"] = undefined /*out*/;
+            resourceInputs["identityStoreArn"] = undefined /*out*/;
         } else {
             resourceInputs["arn"] = undefined /*out*/;
             resourceInputs["clientIdList"] = undefined /*out*/;
+            resourceInputs["contextProvider"] = undefined /*out*/;
+            resourceInputs["identityCenterInstanceArn"] = undefined /*out*/;
+            resourceInputs["identityStoreArn"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["thumbprintList"] = undefined /*out*/;
             resourceInputs["url"] = undefined /*out*/;
@@ -108,6 +126,14 @@ export interface OidcProviderArgs {
      * A list of client IDs (also known as audiences) that are associated with the specified IAM OIDC provider resource object. For more information, see [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) .
      */
     clientIdList?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The context provider configuration for the OIDC provider, used to map claims from the identity provider token into trusted context.
+     */
+    contextProvider?: pulumi.Input<inputs.iam.OidcProviderContextProviderArgs | undefined>;
+    /**
+     * The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OIDC provider.
+     */
+    identityCenterInstanceArn?: pulumi.Input<string | undefined>;
     /**
      * A list of tags that are attached to the specified IAM OIDC provider. The returned list of tags is sorted by tag key. For more information about tagging, see [Tagging IAM resources](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags.html) in the *IAM User Guide* .
      */

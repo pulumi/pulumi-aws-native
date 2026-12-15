@@ -29,10 +29,13 @@ __all__ = [
     'AutomationRulesFindingFieldsUpdateVerificationState',
     'ConfigurationPolicyParameterConfigurationValueType',
     'ConnectorAzureScopeConfigurationScopeType',
+    'ConnectorGcpScopeConfigurationScopeType',
     'ConnectorV2AzureScopeConfigurationScopeType',
+    'ConnectorV2GcpScopeConfigurationScopeType',
     'DelegatedAdminStatus',
     'FindingAggregatorRegionLinkingMode',
     'HubV2NetworkScanningStatus',
+    'HubV2SecurityHubPlan',
     'InsightDateRangeUnit',
     'InsightMapFilterComparison',
     'InsightStringFilterComparison',
@@ -318,6 +321,12 @@ class ConnectorAzureScopeConfigurationScopeType(_builtins.str, Enum):
     SUBSCRIPTION = "SUBSCRIPTION"
 
 
+@pulumi.type_token("aws-native:securityhub:ConnectorGcpScopeConfigurationScopeType")
+class ConnectorGcpScopeConfigurationScopeType(_builtins.str, Enum):
+    PROJECT = "PROJECT"
+    ORGANIZATION = "ORGANIZATION"
+
+
 @pulumi.type_token("aws-native:securityhub:ConnectorV2AzureScopeConfigurationScopeType")
 class ConnectorV2AzureScopeConfigurationScopeType(_builtins.str, Enum):
     """
@@ -325,6 +334,15 @@ class ConnectorV2AzureScopeConfigurationScopeType(_builtins.str, Enum):
     """
     TENANT = "TENANT"
     SUBSCRIPTION = "SUBSCRIPTION"
+
+
+@pulumi.type_token("aws-native:securityhub:ConnectorV2GcpScopeConfigurationScopeType")
+class ConnectorV2GcpScopeConfigurationScopeType(_builtins.str, Enum):
+    """
+    The scope type for the GCP connector
+    """
+    PROJECT = "PROJECT"
+    ORGANIZATION = "ORGANIZATION"
 
 
 @pulumi.type_token("aws-native:securityhub:DelegatedAdminStatus")
@@ -349,6 +367,7 @@ class FindingAggregatorRegionLinkingMode(_builtins.str, Enum):
     ALL_REGIONS = "ALL_REGIONS"
     ALL_REGIONS_EXCEPT_SPECIFIED = "ALL_REGIONS_EXCEPT_SPECIFIED"
     SPECIFIED_REGIONS = "SPECIFIED_REGIONS"
+    NO_REGIONS = "NO_REGIONS"
 
 
 @pulumi.type_token("aws-native:securityhub:HubV2NetworkScanningStatus")
@@ -358,6 +377,15 @@ class HubV2NetworkScanningStatus(_builtins.str, Enum):
     """
     ENABLED = "ENABLED"
     DISABLED = "DISABLED"
+
+
+@pulumi.type_token("aws-native:securityhub:HubV2SecurityHubPlan")
+class HubV2SecurityHubPlan(_builtins.str, Enum):
+    """
+    The Security Hub plan for this account and Region: SECURITYHUB or SECURITYHUB_ESSENTIALS. Available only in the AWS commercial partition. If you omit this property, CloudFormation doesn't change the plan, except that a rollback can restore SECURITYHUB_ESSENTIALS when the restored template sets NetworkScanning to ENABLED. A new hub uses SECURITYHUB_ESSENTIALS unless an organization policy sets a different plan, in which case you must specify that plan. SECURITYHUB doesn't support Network Scanning: changing to SECURITYHUB disables it, and you can't set NetworkScanning to ENABLED with SECURITYHUB.
+    """
+    SECURITYHUB = "SECURITYHUB"
+    SECURITYHUB_ESSENTIALS = "SECURITYHUB_ESSENTIALS"
 
 
 @pulumi.type_token("aws-native:securityhub:InsightDateRangeUnit")

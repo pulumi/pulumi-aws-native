@@ -10,13 +10,19 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.AppIntegrations.Outputs
 {
 
+    /// <summary>
+    /// The contact handling configuration for the application.
+    /// </summary>
     [OutputType]
     public sealed class ApplicationContactHandling
     {
-        public readonly Pulumi.AwsNative.AppIntegrations.ApplicationContactHandlingScope Scope;
+        /// <summary>
+        /// Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
+        /// </summary>
+        public readonly Pulumi.AwsNative.AppIntegrations.ApplicationContactHandlingScope? Scope;
 
         [OutputConstructor]
-        private ApplicationContactHandling(Pulumi.AwsNative.AppIntegrations.ApplicationContactHandlingScope scope)
+        private ApplicationContactHandling(Pulumi.AwsNative.AppIntegrations.ApplicationContactHandlingScope? scope)
         {
             Scope = scope;
         }

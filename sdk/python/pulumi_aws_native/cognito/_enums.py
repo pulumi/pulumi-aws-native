@@ -13,8 +13,10 @@ __all__ = [
     'TermsEnforcementType',
     'TermsSourceType',
     'UserPoolClientRefreshTokenRotationFeature',
+    'UserPoolDcrConfigurationEnableStatus',
     'UserPoolEncryptionKeyType',
     'UserPoolIssuerConfigurationType',
+    'UserPoolSessionConfigurationAttachmentUserSessionTracking',
     'UserPoolTier',
     'UserPoolWebAuthnFactorConfiguration',
 ]
@@ -74,6 +76,12 @@ class UserPoolClientRefreshTokenRotationFeature(_builtins.str, Enum):
     DISABLED = "DISABLED"
 
 
+@pulumi.type_token("aws-native:cognito:UserPoolDcrConfigurationEnableStatus")
+class UserPoolDcrConfigurationEnableStatus(_builtins.str, Enum):
+    ENABLED = "Enabled"
+    DISABLED = "Disabled"
+
+
 @pulumi.type_token("aws-native:cognito:UserPoolEncryptionKeyType")
 class UserPoolEncryptionKeyType(_builtins.str, Enum):
     AWS_OWNED_KEY = "AWS_OWNED_KEY"
@@ -84,6 +92,15 @@ class UserPoolEncryptionKeyType(_builtins.str, Enum):
 class UserPoolIssuerConfigurationType(_builtins.str, Enum):
     ORIGINAL = "ORIGINAL"
     UPDATED = "UPDATED"
+
+
+@pulumi.type_token("aws-native:cognito:UserPoolSessionConfigurationAttachmentUserSessionTracking")
+class UserPoolSessionConfigurationAttachmentUserSessionTracking(_builtins.str, Enum):
+    """
+    Whether server-side user session tracking is enabled for the user pool. Requires the ESSENTIALS or PLUS feature plan.
+    """
+    ENABLED = "ENABLED"
+    DISABLED = "DISABLED"
 
 
 @pulumi.type_token("aws-native:cognito:UserPoolTier")

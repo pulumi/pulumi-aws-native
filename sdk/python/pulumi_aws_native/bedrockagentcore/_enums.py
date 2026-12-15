@@ -13,6 +13,7 @@ __all__ = [
     'BrowserCustomBrowserStatus',
     'BrowserProfileStatus',
     'CapacityProviderCapacityReservationSpecificationCapacityReservationPreference',
+    'CapacityProviderCpuOptionsNestedVirtualization',
     'CapacityProviderEbsVolumeConfigurationVolumeType',
     'CapacityProviderEphemeralEbsVolumeConfigurationVolumeType',
     'CapacityProviderLaunchParametersMonitoring',
@@ -39,6 +40,7 @@ __all__ = [
     'GatewayPolicyEngineMode',
     'GatewayRateLimitPeriod',
     'GatewayRateLimitStatus',
+    'GatewayResponseInterceptionMode',
     'GatewayRuleFallbackError',
     'GatewayRulePrincipalMatchOperator',
     'GatewayRuleStatus',
@@ -51,6 +53,7 @@ __all__ = [
     'GatewayTargetPassthroughProtocolType',
     'GatewayTargetRestApiMethod',
     'GatewayTargetSchemaType',
+    'GatewayTargetSvidSigningAlgorithm',
     'GatewayTargetTargetProtocolType',
     'GatewayTargetTargetStatus',
     'GatewayWafFailureMode',
@@ -108,10 +111,13 @@ __all__ = [
     'PaymentConnectorProvisionMode',
     'PaymentConnectorStatus',
     'PaymentConnectorType',
+    'PaymentCredentialProviderAmazonPayEnvironmentType',
+    'PaymentCredentialProviderAmazonPayRegionType',
+    'PaymentCredentialProviderPayPalEnvironmentType',
     'PaymentCredentialProviderSecretSourceType',
     'PaymentCredentialProviderVendorType',
     'PaymentManagerAuthorizerType',
-    'PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator',
+    'PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator',
     'PaymentManagerCustomClaimValidationTypeInboundTokenClaimValueType',
     'PaymentManagerStatus',
     'PolicyEnforcementMode',
@@ -121,10 +127,12 @@ __all__ = [
     'RuntimeAgentManagedRuntimeType',
     'RuntimeAgentStatus',
     'RuntimeClaimMatchOperator',
+    'RuntimeCpuArchitecture',
     'RuntimeEndpointAgentRuntimeEndpointStatus',
     'RuntimeInboundTokenClaimValueType',
     'RuntimeManagedVpcResourceEndpointIpAddressType',
     'RuntimeNetworkMode',
+    'RuntimePrivilegeMode',
     'RuntimeProtocolConfiguration',
 ]
 
@@ -188,6 +196,15 @@ class CapacityProviderCapacityReservationSpecificationCapacityReservationPrefere
     CAPACITY_RESERVATIONS_ONLY = "capacity-reservations-only"
     OPEN = "open"
     NONE = "none"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:CapacityProviderCpuOptionsNestedVirtualization")
+class CapacityProviderCpuOptionsNestedVirtualization(_builtins.str, Enum):
+    """
+    Indicates whether nested virtualization is enabled on the instances, which exposes hardware virtualization (KVM) to agents. Default: DISABLED.
+    """
+    ENABLED = "ENABLED"
+    DISABLED = "DISABLED"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:CapacityProviderEbsVolumeConfigurationVolumeType")
@@ -304,7 +321,7 @@ class ConsentPortalStatus(_builtins.str, Enum):
 @pulumi.type_token("aws-native:bedrockagentcore:DatasetSchemaType")
 class DatasetSchemaType(_builtins.str, Enum):
     """
-    Versioned schema type governing the structure of examples. Immutable after creation.
+    Deprecated. This property is ignored by the service; whether an example is predefined or simulated is inferred from its fields. Versioned schema type governing the structure of examples.
     """
     AGENTCORE_EVALUATION_PREDEFINED_V1 = "AGENTCORE_EVALUATION_PREDEFINED_V1"
     AGENTCORE_EVALUATION_SIMULATED_V1 = "AGENTCORE_EVALUATION_SIMULATED_V1"
@@ -435,6 +452,12 @@ class GatewayRateLimitStatus(_builtins.str, Enum):
     DELETING = "DELETING"
 
 
+@pulumi.type_token("aws-native:bedrockagentcore:GatewayResponseInterceptionMode")
+class GatewayResponseInterceptionMode(_builtins.str, Enum):
+    BUFFERED = "BUFFERED"
+    STREAM = "STREAM"
+
+
 @pulumi.type_token("aws-native:bedrockagentcore:GatewayRuleFallbackError")
 class GatewayRuleFallbackError(_builtins.str, Enum):
     CONNECTION_ERROR = "CONNECTION_ERROR"
@@ -484,6 +507,7 @@ class GatewayTargetCredentialProviderType(_builtins.str, Enum):
     API_KEY = "API_KEY"
     CALLER_IAM_CREDENTIALS = "CALLER_IAM_CREDENTIALS"
     JWT_PASSTHROUGH = "JWT_PASSTHROUGH"
+    JWT_SVID = "JWT_SVID"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:GatewayTargetEndpointIpAddressType")
@@ -525,6 +549,12 @@ class GatewayTargetSchemaType(_builtins.str, Enum):
     ARRAY = "array"
     BOOLEAN = "boolean"
     INTEGER = "integer"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:GatewayTargetSvidSigningAlgorithm")
+class GatewayTargetSvidSigningAlgorithm(_builtins.str, Enum):
+    RS256 = "RS256"
+    ES384 = "ES384"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:GatewayTargetTargetProtocolType")
@@ -618,6 +648,7 @@ class HarnessNetworkConfigurationNetworkMode(_builtins.str, Enum):
 class HarnessOAuthCredentialProviderGrantType(_builtins.str, Enum):
     CLIENT_CREDENTIALS = "CLIENT_CREDENTIALS"
     AUTHORIZATION_CODE = "AUTHORIZATION_CODE"
+    TOKEN_EXCHANGE = "TOKEN_EXCHANGE"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:HarnessOpenAiModelConfigApiFormat")
@@ -1064,6 +1095,38 @@ class PaymentConnectorStatus(_builtins.str, Enum):
 class PaymentConnectorType(_builtins.str, Enum):
     COINBASE_CDP = "CoinbaseCDP"
     STRIPE_PRIVY = "StripePrivy"
+    STRIPE = "Stripe"
+    PAY_PAL = "PayPal"
+    AMAZON_PAY = "AmazonPay"
+    AWS_BILLING = "AwsBilling"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayEnvironmentType")
+class PaymentCredentialProviderAmazonPayEnvironmentType(_builtins.str, Enum):
+    """
+    The Amazon Pay API environment
+    """
+    LIVE = "LIVE"
+    SANDBOX = "SANDBOX"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:PaymentCredentialProviderAmazonPayRegionType")
+class PaymentCredentialProviderAmazonPayRegionType(_builtins.str, Enum):
+    """
+    The Amazon Pay region the merchant's authorization token belongs to. AgentCore uses it to pick the Amazon Pay API host.
+    """
+    NA = "NA"
+    EU = "EU"
+    JP = "JP"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:PaymentCredentialProviderPayPalEnvironmentType")
+class PaymentCredentialProviderPayPalEnvironmentType(_builtins.str, Enum):
+    """
+    The PayPal API environment
+    """
+    LIVE = "LIVE"
+    SANDBOX = "SANDBOX"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:PaymentCredentialProviderSecretSourceType")
@@ -1082,6 +1145,9 @@ class PaymentCredentialProviderVendorType(_builtins.str, Enum):
     """
     COINBASE_CDP = "CoinbaseCDP"
     STRIPE_PRIVY = "StripePrivy"
+    STRIPE = "Stripe"
+    PAY_PAL = "PayPal"
+    AMAZON_PAY = "AmazonPay"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:PaymentManagerAuthorizerType")
@@ -1093,8 +1159,8 @@ class PaymentManagerAuthorizerType(_builtins.str, Enum):
     AWS_IAM = "AWS_IAM"
 
 
-@pulumi.type_token("aws-native:bedrockagentcore:PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator")
-class PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator(_builtins.str, Enum):
+@pulumi.type_token("aws-native:bedrockagentcore:PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator")
+class PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator(_builtins.str, Enum):
     EQUALS = "EQUALS"
     CONTAINS = "CONTAINS"
     CONTAINS_ANY = "CONTAINS_ANY"
@@ -1194,6 +1260,15 @@ class RuntimeClaimMatchOperator(_builtins.str, Enum):
     CONTAINS_ANY = "CONTAINS_ANY"
 
 
+@pulumi.type_token("aws-native:bedrockagentcore:RuntimeCpuArchitecture")
+class RuntimeCpuArchitecture(_builtins.str, Enum):
+    """
+    CPU architecture for the agent runtime
+    """
+    ARM64 = "ARM64"
+    X8664 = "X86_64"
+
+
 @pulumi.type_token("aws-native:bedrockagentcore:RuntimeEndpointAgentRuntimeEndpointStatus")
 class RuntimeEndpointAgentRuntimeEndpointStatus(_builtins.str, Enum):
     CREATING = "CREATING"
@@ -1230,6 +1305,15 @@ class RuntimeNetworkMode(_builtins.str, Enum):
     """
     PUBLIC = "PUBLIC"
     VPC = "VPC"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:RuntimePrivilegeMode")
+class RuntimePrivilegeMode(_builtins.str, Enum):
+    """
+    The privilege mode for the operating system
+    """
+    STANDARD = "STANDARD"
+    PRIVILEGED = "PRIVILEGED"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:RuntimeProtocolConfiguration")

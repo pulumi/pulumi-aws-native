@@ -7,13 +7,26 @@ import pulumi
 from enum import Enum
 
 __all__ = [
+    'ApplicationAuthConfigAuthType',
     'ApplicationContactHandlingScope',
     'ApplicationType',
 ]
 
 
+@pulumi.type_token("aws-native:appintegrations:ApplicationAuthConfigAuthType")
+class ApplicationAuthConfigAuthType(_builtins.str, Enum):
+    """
+    The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
+    """
+    API_KEY = "API_KEY"
+    CONNECT_JWT = "CONNECT_JWT"
+
+
 @pulumi.type_token("aws-native:appintegrations:ApplicationContactHandlingScope")
 class ApplicationContactHandlingScope(_builtins.str, Enum):
+    """
+    Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
+    """
     CROSS_CONTACTS = "CROSS_CONTACTS"
     PER_CONTACT = "PER_CONTACT"
 
@@ -21,8 +34,9 @@ class ApplicationContactHandlingScope(_builtins.str, Enum):
 @pulumi.type_token("aws-native:appintegrations:ApplicationType")
 class ApplicationType(_builtins.str, Enum):
     """
-    The type of application
+    The type of application.
     """
     STANDARD = "STANDARD"
     SERVICE = "SERVICE"
     MCP_SERVER = "MCP_SERVER"
+    A2A_SERVER = "A2A_SERVER"

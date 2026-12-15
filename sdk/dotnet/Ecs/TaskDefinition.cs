@@ -459,6 +459,13 @@ namespace Pulumi.AwsNative.Ecs
         public Output<string?> TaskRoleArn { get; private set; } = null!;
 
         /// <summary>
+        /// The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+        ///   Trusted execution is supported only for Amazon ECS Managed Instances.
+        /// </summary>
+        [Output("trustedExecutionConfiguration")]
+        public Output<Outputs.TaskDefinitionTrustedExecutionConfiguration?> TrustedExecutionConfiguration { get; private set; } = null!;
+
+        /// <summary>
         /// The list of data volume definitions for the task. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon Elastic Container Service Developer Guide*.
         ///   The ``host`` and ``sourcePath`` parameters aren't supported for tasks run on FARGATElong.
         /// </summary>
@@ -701,6 +708,13 @@ namespace Pulumi.AwsNative.Ecs
         /// </summary>
         [Input("taskRoleArn")]
         public Input<string>? TaskRoleArn { get; set; }
+
+        /// <summary>
+        /// The trusted execution configuration for tasks that use this task definition, including the isolation mode and, if configured, an attestation policy.
+        ///   Trusted execution is supported only for Amazon ECS Managed Instances.
+        /// </summary>
+        [Input("trustedExecutionConfiguration")]
+        public Input<Inputs.TaskDefinitionTrustedExecutionConfigurationArgs>? TrustedExecutionConfiguration { get; set; }
 
         [Input("volumes")]
         private InputList<Inputs.TaskDefinitionVolumeArgs>? _volumes;

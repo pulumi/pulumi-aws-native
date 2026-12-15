@@ -38,6 +38,10 @@ export interface GetRuleResult {
      */
     readonly name?: string;
     /**
+     * The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+     */
+    readonly preEvaluationFilters?: outputs.connect.RulePreEvaluationFilters;
+    /**
      * The publish status of the rule.
      *  *Allowed values*: ``DRAFT`` | ``PUBLISHED``
      */
@@ -46,6 +50,7 @@ export interface GetRuleResult {
      * The Amazon Resource Name (ARN) of the rule.
      */
     readonly ruleArn?: string;
+    readonly ruleCapabilityTiers?: enums.connect.RuleCapabilityTiersItem[];
     /**
      * The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.
      */

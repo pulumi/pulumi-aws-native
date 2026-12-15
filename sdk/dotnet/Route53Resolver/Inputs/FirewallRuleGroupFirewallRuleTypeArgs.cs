@@ -15,6 +15,9 @@ namespace Pulumi.AwsNative.Route53Resolver.Inputs
     /// </summary>
     public sealed class FirewallRuleGroupFirewallRuleTypeArgs : global::Pulumi.ResourceArgs
     {
+        [Input("autoAllowlist")]
+        public Input<Inputs.FirewallRuleGroupAutoAllowlistConfigArgs>? AutoAllowlist { get; set; }
+
         [Input("firewallAdvancedContentCategory")]
         public Input<Inputs.FirewallRuleGroupFirewallAdvancedContentCategoryConfigArgs>? FirewallAdvancedContentCategory { get; set; }
 

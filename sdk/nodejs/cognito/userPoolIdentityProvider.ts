@@ -2,6 +2,9 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
+import * as inputs from "../types/input";
+import * as outputs from "../types/output";
+import * as enums from "../types/enums";
 import * as utilities from "../utilities";
 
 /**
@@ -44,6 +47,7 @@ export class UserPoolIdentityProvider extends pulumi.CustomResource {
         return obj['__pulumiType'] === UserPoolIdentityProvider.__pulumiType;
     }
 
+    declare public readonly acrMapping: pulumi.Output<outputs.cognito.UserPoolIdentityProviderAcrMapping | undefined>;
     /**
      * A mapping of IdP attributes to standard and custom user pool attributes. Specify a user pool attribute as the key of the key-value pair, and the IdP attribute claim name as the value.
      */
@@ -117,6 +121,7 @@ export class UserPoolIdentityProvider extends pulumi.CustomResource {
             if (args?.userPoolId === undefined && !opts.urn) {
                 throw new Error("Missing required property 'userPoolId'");
             }
+            resourceInputs["acrMapping"] = args?.acrMapping;
             resourceInputs["attributeMapping"] = args?.attributeMapping;
             resourceInputs["idpIdentifiers"] = args?.idpIdentifiers;
             resourceInputs["providerDetails"] = args?.providerDetails;
@@ -124,6 +129,7 @@ export class UserPoolIdentityProvider extends pulumi.CustomResource {
             resourceInputs["providerType"] = args?.providerType;
             resourceInputs["userPoolId"] = args?.userPoolId;
         } else {
+            resourceInputs["acrMapping"] = undefined /*out*/;
             resourceInputs["attributeMapping"] = undefined /*out*/;
             resourceInputs["idpIdentifiers"] = undefined /*out*/;
             resourceInputs["providerDetails"] = undefined /*out*/;
@@ -142,6 +148,7 @@ export class UserPoolIdentityProvider extends pulumi.CustomResource {
  * The set of arguments for constructing a UserPoolIdentityProvider resource.
  */
 export interface UserPoolIdentityProviderArgs {
+    acrMapping?: pulumi.Input<inputs.cognito.UserPoolIdentityProviderAcrMappingArgs | undefined>;
     /**
      * A mapping of IdP attributes to standard and custom user pool attributes. Specify a user pool attribute as the key of the key-value pair, and the IdP attribute claim name as the value.
      */

@@ -76,6 +76,10 @@ export class Runtime extends pulumi.CustomResource {
      */
     declare public readonly capacityProviderConfiguration: pulumi.Output<outputs.bedrockagentcore.RuntimeCapacityProviderConfiguration | undefined>;
     /**
+     * CPU configurations for the agent runtime
+     */
+    declare public readonly cpuConfigurations: pulumi.Output<outputs.bedrockagentcore.RuntimeCpuConfiguration[] | undefined>;
+    /**
      * Timestamp when the Agent was created
      */
     declare public /*out*/ readonly createdAt: pulumi.Output<string>;
@@ -95,6 +99,10 @@ export class Runtime extends pulumi.CustomResource {
      * Filesystem configurations for the agent runtime
      */
     declare public readonly filesystemConfigurations: pulumi.Output<outputs.bedrockagentcore.RuntimeFilesystemConfiguration[] | undefined>;
+    /**
+     * Lifecycle hooks for the agent runtime
+     */
+    declare public readonly hooksConfiguration: pulumi.Output<outputs.bedrockagentcore.RuntimeHooksConfiguration | undefined>;
     /**
      * When resource was last updated
      */
@@ -120,6 +128,10 @@ export class Runtime extends pulumi.CustomResource {
      */
     declare public readonly requestHeaderConfiguration: pulumi.Output<outputs.bedrockagentcore.RuntimeRequestHeaderConfiguration | undefined>;
     /**
+     * Resource configurations for the agent runtime
+     */
+    declare public readonly resourceConfigurations: pulumi.Output<outputs.bedrockagentcore.RuntimeResourceConfiguration[] | undefined>;
+    /**
      * Amazon Resource Name (ARN) of an IAM role
      */
     declare public readonly roleArn: pulumi.Output<string>;
@@ -135,6 +147,7 @@ export class Runtime extends pulumi.CustomResource {
      * Workload identity details for the agent
      */
     declare public /*out*/ readonly workloadIdentityDetails: pulumi.Output<outputs.bedrockagentcore.RuntimeWorkloadIdentityDetails>;
+    declare public readonly workloadIdentityTemplateArn: pulumi.Output<string | undefined>;
 
     /**
      * Create a Runtime resource with the given unique name, arguments, and options.
@@ -160,16 +173,20 @@ export class Runtime extends pulumi.CustomResource {
             resourceInputs["agentRuntimeName"] = args?.agentRuntimeName;
             resourceInputs["authorizerConfiguration"] = args?.authorizerConfiguration;
             resourceInputs["capacityProviderConfiguration"] = args?.capacityProviderConfiguration;
+            resourceInputs["cpuConfigurations"] = args?.cpuConfigurations;
             resourceInputs["description"] = args?.description;
             resourceInputs["environmentVariables"] = args?.environmentVariables;
             resourceInputs["filesystemConfigurations"] = args?.filesystemConfigurations;
+            resourceInputs["hooksConfiguration"] = args?.hooksConfiguration;
             resourceInputs["lifecycleConfiguration"] = args?.lifecycleConfiguration;
             resourceInputs["networkConfiguration"] = args?.networkConfiguration;
             resourceInputs["platformVersion"] = args?.platformVersion;
             resourceInputs["protocolConfiguration"] = args?.protocolConfiguration;
             resourceInputs["requestHeaderConfiguration"] = args?.requestHeaderConfiguration;
+            resourceInputs["resourceConfigurations"] = args?.resourceConfigurations;
             resourceInputs["roleArn"] = args?.roleArn;
             resourceInputs["tags"] = args?.tags;
+            resourceInputs["workloadIdentityTemplateArn"] = args?.workloadIdentityTemplateArn;
             resourceInputs["agentRuntimeArn"] = undefined /*out*/;
             resourceInputs["agentRuntimeId"] = undefined /*out*/;
             resourceInputs["agentRuntimeVersion"] = undefined /*out*/;
@@ -186,24 +203,28 @@ export class Runtime extends pulumi.CustomResource {
             resourceInputs["agentRuntimeVersion"] = undefined /*out*/;
             resourceInputs["authorizerConfiguration"] = undefined /*out*/;
             resourceInputs["capacityProviderConfiguration"] = undefined /*out*/;
+            resourceInputs["cpuConfigurations"] = undefined /*out*/;
             resourceInputs["createdAt"] = undefined /*out*/;
             resourceInputs["description"] = undefined /*out*/;
             resourceInputs["environmentVariables"] = undefined /*out*/;
             resourceInputs["failureReason"] = undefined /*out*/;
             resourceInputs["filesystemConfigurations"] = undefined /*out*/;
+            resourceInputs["hooksConfiguration"] = undefined /*out*/;
             resourceInputs["lastUpdatedAt"] = undefined /*out*/;
             resourceInputs["lifecycleConfiguration"] = undefined /*out*/;
             resourceInputs["networkConfiguration"] = undefined /*out*/;
             resourceInputs["platformVersion"] = undefined /*out*/;
             resourceInputs["protocolConfiguration"] = undefined /*out*/;
             resourceInputs["requestHeaderConfiguration"] = undefined /*out*/;
+            resourceInputs["resourceConfigurations"] = undefined /*out*/;
             resourceInputs["roleArn"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["workloadIdentityDetails"] = undefined /*out*/;
+            resourceInputs["workloadIdentityTemplateArn"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["agentRuntimeName"] };
+        const replaceOnChanges = { replaceOnChanges: ["agentRuntimeName", "cpuConfigurations[*]"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(Runtime.__pulumiType, name, resourceInputs, opts);
     }
@@ -230,6 +251,10 @@ export interface RuntimeArgs {
      */
     capacityProviderConfiguration?: pulumi.Input<inputs.bedrockagentcore.RuntimeCapacityProviderConfigurationArgs | undefined>;
     /**
+     * CPU configurations for the agent runtime
+     */
+    cpuConfigurations?: pulumi.Input<pulumi.Input<inputs.bedrockagentcore.RuntimeCpuConfigurationArgs>[] | undefined>;
+    /**
      * Description of the resource
      */
     description?: pulumi.Input<string | undefined>;
@@ -241,6 +266,10 @@ export interface RuntimeArgs {
      * Filesystem configurations for the agent runtime
      */
     filesystemConfigurations?: pulumi.Input<pulumi.Input<inputs.bedrockagentcore.RuntimeFilesystemConfigurationArgs>[] | undefined>;
+    /**
+     * Lifecycle hooks for the agent runtime
+     */
+    hooksConfiguration?: pulumi.Input<inputs.bedrockagentcore.RuntimeHooksConfigurationArgs | undefined>;
     /**
      * Lifecycle configuration for managing runtime sessions
      */
@@ -262,6 +291,10 @@ export interface RuntimeArgs {
      */
     requestHeaderConfiguration?: pulumi.Input<inputs.bedrockagentcore.RuntimeRequestHeaderConfigurationArgs | undefined>;
     /**
+     * Resource configurations for the agent runtime
+     */
+    resourceConfigurations?: pulumi.Input<pulumi.Input<inputs.bedrockagentcore.RuntimeResourceConfigurationArgs>[] | undefined>;
+    /**
      * Amazon Resource Name (ARN) of an IAM role
      */
     roleArn: pulumi.Input<string>;
@@ -269,4 +302,5 @@ export interface RuntimeArgs {
      * The tags for the agent.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    workloadIdentityTemplateArn?: pulumi.Input<string | undefined>;
 }

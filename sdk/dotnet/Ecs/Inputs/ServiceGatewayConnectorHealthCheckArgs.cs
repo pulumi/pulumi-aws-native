@@ -10,29 +10,59 @@ using Pulumi.Serialization;
 namespace Pulumi.AwsNative.Ecs.Inputs
 {
 
+    /// <summary>
+    /// The health check configuration that a gateway uses to evaluate the targets associated with a gateway connector.
+    /// </summary>
     public sealed class ServiceGatewayConnectorHealthCheckArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// The approximate amount of time, in seconds, between health checks of an individual target.
+        /// </summary>
         [Input("healthCheckIntervalSeconds")]
         public Input<int>? HealthCheckIntervalSeconds { get; set; }
 
+        /// <summary>
+        /// The destination path for health check requests.
+        /// </summary>
         [Input("healthCheckPath")]
         public Input<string>? HealthCheckPath { get; set; }
 
+        /// <summary>
+        /// The port that the gateway uses to perform health checks on the targets.
+        /// </summary>
         [Input("healthCheckPort")]
         public Input<int>? HealthCheckPort { get; set; }
 
+        /// <summary>
+        /// The protocol that the gateway uses to perform health checks.
+        ///  Valid values:
+        ///   +  ``HTTP`` - Health checks are performed over HTTP.
+        ///   +  ``HTTPS`` - Health checks are performed over HTTPS.
+        /// </summary>
         [Input("healthCheckProtocol")]
         public Input<Pulumi.AwsNative.Ecs.ServiceGatewayConnectorHealthCheckHealthCheckProtocol>? HealthCheckProtocol { get; set; }
 
+        /// <summary>
+        /// The amount of time, in seconds, during which no response from a target means a failed health check.
+        /// </summary>
         [Input("healthCheckTimeoutSeconds")]
         public Input<int>? HealthCheckTimeoutSeconds { get; set; }
 
+        /// <summary>
+        /// The number of consecutive successful health checks that a target must pass before the gateway considers it healthy.
+        /// </summary>
         [Input("healthyThresholdCount")]
         public Input<int>? HealthyThresholdCount { get; set; }
 
+        /// <summary>
+        /// The HTTP or gRPC codes that indicate a successful health check response from a target.
+        /// </summary>
         [Input("matcher")]
         public Input<Inputs.ServiceGatewayConnectorHealthCheckMatcherArgs>? Matcher { get; set; }
 
+        /// <summary>
+        /// The number of consecutive failed health checks that a target must fail before the gateway considers it unhealthy.
+        /// </summary>
         [Input("unhealthyThresholdCount")]
         public Input<int>? UnhealthyThresholdCount { get; set; }
 

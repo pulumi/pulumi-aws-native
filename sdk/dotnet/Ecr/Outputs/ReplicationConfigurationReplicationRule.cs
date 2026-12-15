@@ -17,6 +17,10 @@ namespace Pulumi.AwsNative.Ecr.Outputs
     public sealed class ReplicationConfigurationReplicationRule
     {
         /// <summary>
+        /// The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
+        /// </summary>
+        public readonly Outputs.ReplicationConfigurationDeleteReplication? DeleteReplication;
+        /// <summary>
         /// An array of objects representing the destination for a replication rule.
         /// </summary>
         public readonly ImmutableArray<Outputs.ReplicationConfigurationReplicationDestination> Destinations;
@@ -27,10 +31,13 @@ namespace Pulumi.AwsNative.Ecr.Outputs
 
         [OutputConstructor]
         private ReplicationConfigurationReplicationRule(
+            Outputs.ReplicationConfigurationDeleteReplication? deleteReplication,
+
             ImmutableArray<Outputs.ReplicationConfigurationReplicationDestination> destinations,
 
             ImmutableArray<Outputs.ReplicationConfigurationRepositoryFilter> repositoryFilters)
         {
+            DeleteReplication = deleteReplication;
             Destinations = destinations;
             RepositoryFilters = repositoryFilters;
         }

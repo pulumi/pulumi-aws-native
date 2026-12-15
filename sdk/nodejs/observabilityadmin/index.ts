@@ -5,10 +5,20 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { ConnectorArgs } from "./connector";
+export type Connector = import("./connector").Connector;
+export const Connector: typeof import("./connector").Connector = null as any;
+utilities.lazyLoad(exports, ["Connector"], () => require("./connector"));
+
 export { DatasetIntegrationArgs } from "./datasetIntegration";
 export type DatasetIntegration = import("./datasetIntegration").DatasetIntegration;
 export const DatasetIntegration: typeof import("./datasetIntegration").DatasetIntegration = null as any;
 utilities.lazyLoad(exports, ["DatasetIntegration"], () => require("./datasetIntegration"));
+
+export { GetConnectorArgs, GetConnectorResult, GetConnectorOutputArgs } from "./getConnector";
+export const getConnector: typeof import("./getConnector").getConnector = null as any;
+export const getConnectorOutput: typeof import("./getConnector").getConnectorOutput = null as any;
+utilities.lazyLoad(exports, ["getConnector","getConnectorOutput"], () => require("./getConnector"));
 
 export { GetDatasetIntegrationArgs, GetDatasetIntegrationResult, GetDatasetIntegrationOutputArgs } from "./getDatasetIntegration";
 export const getDatasetIntegration: typeof import("./getDatasetIntegration").getDatasetIntegration = null as any;
@@ -83,6 +93,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "aws-native:observabilityadmin:Connector":
+                return new Connector(name, <any>undefined, { urn })
             case "aws-native:observabilityadmin:DatasetIntegration":
                 return new DatasetIntegration(name, <any>undefined, { urn })
             case "aws-native:observabilityadmin:OrganizationCentralizationRule":

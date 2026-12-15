@@ -27,6 +27,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ConnectPeer{}
 	case "aws-native:networkmanager:Connection":
 		r = &Connection{}
+	case "aws-native:networkmanager:ContextStore":
+		r = &ContextStore{}
+	case "aws-native:networkmanager:ContextStoreAssociation":
+		r = &ContextStoreAssociation{}
 	case "aws-native:networkmanager:CoreNetwork":
 		r = &CoreNetwork{}
 	case "aws-native:networkmanager:CoreNetworkPrefixListAssociation":
@@ -47,6 +51,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Site{}
 	case "aws-native:networkmanager:SiteToSiteVpnAttachment":
 		r = &SiteToSiteVpnAttachment{}
+	case "aws-native:networkmanager:SseConnect":
+		r = &SseConnect{}
+	case "aws-native:networkmanager:SseConnectTransitGatewayAttachment":
+		r = &SseConnectTransitGatewayAttachment{}
 	case "aws-native:networkmanager:TransitGatewayPeering":
 		r = &TransitGatewayPeering{}
 	case "aws-native:networkmanager:TransitGatewayRegistration":

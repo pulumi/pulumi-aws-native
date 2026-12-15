@@ -4,8 +4,8 @@
     "@types/node": "^8.0.0"
   },
   "dependencies": {
-    "@pulumi/pulumi": "3.276.0",
-    "@pulumi/aws": "7.55.0"
+    "@pulumi/pulumi": "3.280.0",
+    "@pulumi/aws": "7.58.0"
   },
   "peerDependencies": {
     "@pulumi/aws-native": "dev"

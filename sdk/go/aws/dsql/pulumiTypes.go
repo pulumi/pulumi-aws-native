@@ -13,12 +13,581 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// An Advanced monitoring metric group.
+type ClusterMetricGroup struct {
+	// The name of the metric group. Valid values: STATEMENT_STATISTICS.
+	MetricGroup ClusterMetricGroupMetricGroup `pulumi:"metricGroup"`
+}
+
+// ClusterMetricGroupInput is an input type that accepts ClusterMetricGroupArgs and ClusterMetricGroupOutput values.
+// You can construct a concrete instance of `ClusterMetricGroupInput` via:
+//
+//	ClusterMetricGroupArgs{...}
+type ClusterMetricGroupInput interface {
+	pulumi.Input
+
+	ToClusterMetricGroupOutput() ClusterMetricGroupOutput
+	ToClusterMetricGroupOutputWithContext(context.Context) ClusterMetricGroupOutput
+}
+
+// An Advanced monitoring metric group.
+type ClusterMetricGroupArgs struct {
+	// The name of the metric group. Valid values: STATEMENT_STATISTICS.
+	MetricGroup ClusterMetricGroupMetricGroupInput `pulumi:"metricGroup"`
+}
+
+func (ClusterMetricGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterMetricGroup)(nil)).Elem()
+}
+
+func (i ClusterMetricGroupArgs) ToClusterMetricGroupOutput() ClusterMetricGroupOutput {
+	return i.ToClusterMetricGroupOutputWithContext(context.Background())
+}
+
+func (i ClusterMetricGroupArgs) ToClusterMetricGroupOutputWithContext(ctx context.Context) ClusterMetricGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterMetricGroupOutput)
+}
+
+// ClusterMetricGroupArrayInput is an input type that accepts ClusterMetricGroupArray and ClusterMetricGroupArrayOutput values.
+// You can construct a concrete instance of `ClusterMetricGroupArrayInput` via:
+//
+//	ClusterMetricGroupArray{ ClusterMetricGroupArgs{...} }
+type ClusterMetricGroupArrayInput interface {
+	pulumi.Input
+
+	ToClusterMetricGroupArrayOutput() ClusterMetricGroupArrayOutput
+	ToClusterMetricGroupArrayOutputWithContext(context.Context) ClusterMetricGroupArrayOutput
+}
+
+type ClusterMetricGroupArray []ClusterMetricGroupInput
+
+func (ClusterMetricGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterMetricGroup)(nil)).Elem()
+}
+
+func (i ClusterMetricGroupArray) ToClusterMetricGroupArrayOutput() ClusterMetricGroupArrayOutput {
+	return i.ToClusterMetricGroupArrayOutputWithContext(context.Background())
+}
+
+func (i ClusterMetricGroupArray) ToClusterMetricGroupArrayOutputWithContext(ctx context.Context) ClusterMetricGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterMetricGroupArrayOutput)
+}
+
+// An Advanced monitoring metric group.
+type ClusterMetricGroupOutput struct{ *pulumi.OutputState }
+
+func (ClusterMetricGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterMetricGroup)(nil)).Elem()
+}
+
+func (o ClusterMetricGroupOutput) ToClusterMetricGroupOutput() ClusterMetricGroupOutput {
+	return o
+}
+
+func (o ClusterMetricGroupOutput) ToClusterMetricGroupOutputWithContext(ctx context.Context) ClusterMetricGroupOutput {
+	return o
+}
+
+// The name of the metric group. Valid values: STATEMENT_STATISTICS.
+func (o ClusterMetricGroupOutput) MetricGroup() ClusterMetricGroupMetricGroupOutput {
+	return o.ApplyT(func(v ClusterMetricGroup) ClusterMetricGroupMetricGroup { return v.MetricGroup }).(ClusterMetricGroupMetricGroupOutput)
+}
+
+type ClusterMetricGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (ClusterMetricGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ClusterMetricGroup)(nil)).Elem()
+}
+
+func (o ClusterMetricGroupArrayOutput) ToClusterMetricGroupArrayOutput() ClusterMetricGroupArrayOutput {
+	return o
+}
+
+func (o ClusterMetricGroupArrayOutput) ToClusterMetricGroupArrayOutputWithContext(ctx context.Context) ClusterMetricGroupArrayOutput {
+	return o
+}
+
+func (o ClusterMetricGroupArrayOutput) Index(i pulumi.IntInput) ClusterMetricGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClusterMetricGroup {
+		return vs[0].([]ClusterMetricGroup)[vs[1].(int)]
+	}).(ClusterMetricGroupOutput)
+}
+
+// Restores the cluster from a source cluster's data at a point in time.
+type ClusterPointInTimeSource struct {
+	// The ID or ARN of the source cluster, in the same account and Region. A deleted cluster that is still inside its recovery window can be a source.
+	SourceClusterIdentifier string                   `pulumi:"sourceClusterIdentifier"`
+	Target                  ClusterPointInTimeTarget `pulumi:"target"`
+}
+
+// ClusterPointInTimeSourceInput is an input type that accepts ClusterPointInTimeSourceArgs and ClusterPointInTimeSourceOutput values.
+// You can construct a concrete instance of `ClusterPointInTimeSourceInput` via:
+//
+//	ClusterPointInTimeSourceArgs{...}
+type ClusterPointInTimeSourceInput interface {
+	pulumi.Input
+
+	ToClusterPointInTimeSourceOutput() ClusterPointInTimeSourceOutput
+	ToClusterPointInTimeSourceOutputWithContext(context.Context) ClusterPointInTimeSourceOutput
+}
+
+// Restores the cluster from a source cluster's data at a point in time.
+type ClusterPointInTimeSourceArgs struct {
+	// The ID or ARN of the source cluster, in the same account and Region. A deleted cluster that is still inside its recovery window can be a source.
+	SourceClusterIdentifier pulumi.StringInput            `pulumi:"sourceClusterIdentifier"`
+	Target                  ClusterPointInTimeTargetInput `pulumi:"target"`
+}
+
+func (ClusterPointInTimeSourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterPointInTimeSource)(nil)).Elem()
+}
+
+func (i ClusterPointInTimeSourceArgs) ToClusterPointInTimeSourceOutput() ClusterPointInTimeSourceOutput {
+	return i.ToClusterPointInTimeSourceOutputWithContext(context.Background())
+}
+
+func (i ClusterPointInTimeSourceArgs) ToClusterPointInTimeSourceOutputWithContext(ctx context.Context) ClusterPointInTimeSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterPointInTimeSourceOutput)
+}
+
+func (i ClusterPointInTimeSourceArgs) ToClusterPointInTimeSourcePtrOutput() ClusterPointInTimeSourcePtrOutput {
+	return i.ToClusterPointInTimeSourcePtrOutputWithContext(context.Background())
+}
+
+func (i ClusterPointInTimeSourceArgs) ToClusterPointInTimeSourcePtrOutputWithContext(ctx context.Context) ClusterPointInTimeSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterPointInTimeSourceOutput).ToClusterPointInTimeSourcePtrOutputWithContext(ctx)
+}
+
+// ClusterPointInTimeSourcePtrInput is an input type that accepts ClusterPointInTimeSourceArgs, ClusterPointInTimeSourcePtr and ClusterPointInTimeSourcePtrOutput values.
+// You can construct a concrete instance of `ClusterPointInTimeSourcePtrInput` via:
+//
+//	        ClusterPointInTimeSourceArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterPointInTimeSourcePtrInput interface {
+	pulumi.Input
+
+	ToClusterPointInTimeSourcePtrOutput() ClusterPointInTimeSourcePtrOutput
+	ToClusterPointInTimeSourcePtrOutputWithContext(context.Context) ClusterPointInTimeSourcePtrOutput
+}
+
+type clusterPointInTimeSourcePtrType ClusterPointInTimeSourceArgs
+
+func ClusterPointInTimeSourcePtr(v *ClusterPointInTimeSourceArgs) ClusterPointInTimeSourcePtrInput {
+	return (*clusterPointInTimeSourcePtrType)(v)
+}
+
+func (*clusterPointInTimeSourcePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterPointInTimeSource)(nil)).Elem()
+}
+
+func (i *clusterPointInTimeSourcePtrType) ToClusterPointInTimeSourcePtrOutput() ClusterPointInTimeSourcePtrOutput {
+	return i.ToClusterPointInTimeSourcePtrOutputWithContext(context.Background())
+}
+
+func (i *clusterPointInTimeSourcePtrType) ToClusterPointInTimeSourcePtrOutputWithContext(ctx context.Context) ClusterPointInTimeSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterPointInTimeSourcePtrOutput)
+}
+
+// Restores the cluster from a source cluster's data at a point in time.
+type ClusterPointInTimeSourceOutput struct{ *pulumi.OutputState }
+
+func (ClusterPointInTimeSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterPointInTimeSource)(nil)).Elem()
+}
+
+func (o ClusterPointInTimeSourceOutput) ToClusterPointInTimeSourceOutput() ClusterPointInTimeSourceOutput {
+	return o
+}
+
+func (o ClusterPointInTimeSourceOutput) ToClusterPointInTimeSourceOutputWithContext(ctx context.Context) ClusterPointInTimeSourceOutput {
+	return o
+}
+
+func (o ClusterPointInTimeSourceOutput) ToClusterPointInTimeSourcePtrOutput() ClusterPointInTimeSourcePtrOutput {
+	return o.ToClusterPointInTimeSourcePtrOutputWithContext(context.Background())
+}
+
+func (o ClusterPointInTimeSourceOutput) ToClusterPointInTimeSourcePtrOutputWithContext(ctx context.Context) ClusterPointInTimeSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterPointInTimeSource) *ClusterPointInTimeSource {
+		return &v
+	}).(ClusterPointInTimeSourcePtrOutput)
+}
+
+// The ID or ARN of the source cluster, in the same account and Region. A deleted cluster that is still inside its recovery window can be a source.
+func (o ClusterPointInTimeSourceOutput) SourceClusterIdentifier() pulumi.StringOutput {
+	return o.ApplyT(func(v ClusterPointInTimeSource) string { return v.SourceClusterIdentifier }).(pulumi.StringOutput)
+}
+
+func (o ClusterPointInTimeSourceOutput) Target() ClusterPointInTimeTargetOutput {
+	return o.ApplyT(func(v ClusterPointInTimeSource) ClusterPointInTimeTarget { return v.Target }).(ClusterPointInTimeTargetOutput)
+}
+
+type ClusterPointInTimeSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterPointInTimeSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterPointInTimeSource)(nil)).Elem()
+}
+
+func (o ClusterPointInTimeSourcePtrOutput) ToClusterPointInTimeSourcePtrOutput() ClusterPointInTimeSourcePtrOutput {
+	return o
+}
+
+func (o ClusterPointInTimeSourcePtrOutput) ToClusterPointInTimeSourcePtrOutputWithContext(ctx context.Context) ClusterPointInTimeSourcePtrOutput {
+	return o
+}
+
+func (o ClusterPointInTimeSourcePtrOutput) Elem() ClusterPointInTimeSourceOutput {
+	return o.ApplyT(func(v *ClusterPointInTimeSource) ClusterPointInTimeSource {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterPointInTimeSource
+		return ret
+	}).(ClusterPointInTimeSourceOutput)
+}
+
+// The ID or ARN of the source cluster, in the same account and Region. A deleted cluster that is still inside its recovery window can be a source.
+func (o ClusterPointInTimeSourcePtrOutput) SourceClusterIdentifier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterPointInTimeSource) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.SourceClusterIdentifier
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o ClusterPointInTimeSourcePtrOutput) Target() ClusterPointInTimeTargetPtrOutput {
+	return o.ApplyT(func(v *ClusterPointInTimeSource) *ClusterPointInTimeTarget {
+		if v == nil {
+			return nil
+		}
+		return &v.Target
+	}).(ClusterPointInTimeTargetPtrOutput)
+}
+
+// The point in the source cluster's history to restore. Specify exactly one of Timestamp or Timespec.
+type ClusterPointInTimeTarget struct {
+	Timespec *ClusterTimespec `pulumi:"timespec"`
+	// An instant in RFC 3339 format, for example 2026-06-13T18:30:00Z. Fractional seconds are kept to the millisecond.
+	Timestamp *string `pulumi:"timestamp"`
+}
+
+// ClusterPointInTimeTargetInput is an input type that accepts ClusterPointInTimeTargetArgs and ClusterPointInTimeTargetOutput values.
+// You can construct a concrete instance of `ClusterPointInTimeTargetInput` via:
+//
+//	ClusterPointInTimeTargetArgs{...}
+type ClusterPointInTimeTargetInput interface {
+	pulumi.Input
+
+	ToClusterPointInTimeTargetOutput() ClusterPointInTimeTargetOutput
+	ToClusterPointInTimeTargetOutputWithContext(context.Context) ClusterPointInTimeTargetOutput
+}
+
+// The point in the source cluster's history to restore. Specify exactly one of Timestamp or Timespec.
+type ClusterPointInTimeTargetArgs struct {
+	Timespec ClusterTimespecPtrInput `pulumi:"timespec"`
+	// An instant in RFC 3339 format, for example 2026-06-13T18:30:00Z. Fractional seconds are kept to the millisecond.
+	Timestamp pulumi.StringPtrInput `pulumi:"timestamp"`
+}
+
+func (ClusterPointInTimeTargetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterPointInTimeTarget)(nil)).Elem()
+}
+
+func (i ClusterPointInTimeTargetArgs) ToClusterPointInTimeTargetOutput() ClusterPointInTimeTargetOutput {
+	return i.ToClusterPointInTimeTargetOutputWithContext(context.Background())
+}
+
+func (i ClusterPointInTimeTargetArgs) ToClusterPointInTimeTargetOutputWithContext(ctx context.Context) ClusterPointInTimeTargetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterPointInTimeTargetOutput)
+}
+
+func (i ClusterPointInTimeTargetArgs) ToClusterPointInTimeTargetPtrOutput() ClusterPointInTimeTargetPtrOutput {
+	return i.ToClusterPointInTimeTargetPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterPointInTimeTargetArgs) ToClusterPointInTimeTargetPtrOutputWithContext(ctx context.Context) ClusterPointInTimeTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterPointInTimeTargetOutput).ToClusterPointInTimeTargetPtrOutputWithContext(ctx)
+}
+
+// ClusterPointInTimeTargetPtrInput is an input type that accepts ClusterPointInTimeTargetArgs, ClusterPointInTimeTargetPtr and ClusterPointInTimeTargetPtrOutput values.
+// You can construct a concrete instance of `ClusterPointInTimeTargetPtrInput` via:
+//
+//	        ClusterPointInTimeTargetArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterPointInTimeTargetPtrInput interface {
+	pulumi.Input
+
+	ToClusterPointInTimeTargetPtrOutput() ClusterPointInTimeTargetPtrOutput
+	ToClusterPointInTimeTargetPtrOutputWithContext(context.Context) ClusterPointInTimeTargetPtrOutput
+}
+
+type clusterPointInTimeTargetPtrType ClusterPointInTimeTargetArgs
+
+func ClusterPointInTimeTargetPtr(v *ClusterPointInTimeTargetArgs) ClusterPointInTimeTargetPtrInput {
+	return (*clusterPointInTimeTargetPtrType)(v)
+}
+
+func (*clusterPointInTimeTargetPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterPointInTimeTarget)(nil)).Elem()
+}
+
+func (i *clusterPointInTimeTargetPtrType) ToClusterPointInTimeTargetPtrOutput() ClusterPointInTimeTargetPtrOutput {
+	return i.ToClusterPointInTimeTargetPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterPointInTimeTargetPtrType) ToClusterPointInTimeTargetPtrOutputWithContext(ctx context.Context) ClusterPointInTimeTargetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterPointInTimeTargetPtrOutput)
+}
+
+// The point in the source cluster's history to restore. Specify exactly one of Timestamp or Timespec.
+type ClusterPointInTimeTargetOutput struct{ *pulumi.OutputState }
+
+func (ClusterPointInTimeTargetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterPointInTimeTarget)(nil)).Elem()
+}
+
+func (o ClusterPointInTimeTargetOutput) ToClusterPointInTimeTargetOutput() ClusterPointInTimeTargetOutput {
+	return o
+}
+
+func (o ClusterPointInTimeTargetOutput) ToClusterPointInTimeTargetOutputWithContext(ctx context.Context) ClusterPointInTimeTargetOutput {
+	return o
+}
+
+func (o ClusterPointInTimeTargetOutput) ToClusterPointInTimeTargetPtrOutput() ClusterPointInTimeTargetPtrOutput {
+	return o.ToClusterPointInTimeTargetPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterPointInTimeTargetOutput) ToClusterPointInTimeTargetPtrOutputWithContext(ctx context.Context) ClusterPointInTimeTargetPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterPointInTimeTarget) *ClusterPointInTimeTarget {
+		return &v
+	}).(ClusterPointInTimeTargetPtrOutput)
+}
+
+func (o ClusterPointInTimeTargetOutput) Timespec() ClusterTimespecPtrOutput {
+	return o.ApplyT(func(v ClusterPointInTimeTarget) *ClusterTimespec { return v.Timespec }).(ClusterTimespecPtrOutput)
+}
+
+// An instant in RFC 3339 format, for example 2026-06-13T18:30:00Z. Fractional seconds are kept to the millisecond.
+func (o ClusterPointInTimeTargetOutput) Timestamp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterPointInTimeTarget) *string { return v.Timestamp }).(pulumi.StringPtrOutput)
+}
+
+type ClusterPointInTimeTargetPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterPointInTimeTargetPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterPointInTimeTarget)(nil)).Elem()
+}
+
+func (o ClusterPointInTimeTargetPtrOutput) ToClusterPointInTimeTargetPtrOutput() ClusterPointInTimeTargetPtrOutput {
+	return o
+}
+
+func (o ClusterPointInTimeTargetPtrOutput) ToClusterPointInTimeTargetPtrOutputWithContext(ctx context.Context) ClusterPointInTimeTargetPtrOutput {
+	return o
+}
+
+func (o ClusterPointInTimeTargetPtrOutput) Elem() ClusterPointInTimeTargetOutput {
+	return o.ApplyT(func(v *ClusterPointInTimeTarget) ClusterPointInTimeTarget {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterPointInTimeTarget
+		return ret
+	}).(ClusterPointInTimeTargetOutput)
+}
+
+func (o ClusterPointInTimeTargetPtrOutput) Timespec() ClusterTimespecPtrOutput {
+	return o.ApplyT(func(v *ClusterPointInTimeTarget) *ClusterTimespec {
+		if v == nil {
+			return nil
+		}
+		return v.Timespec
+	}).(ClusterTimespecPtrOutput)
+}
+
+// An instant in RFC 3339 format, for example 2026-06-13T18:30:00Z. Fractional seconds are kept to the millisecond.
+func (o ClusterPointInTimeTargetPtrOutput) Timestamp() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterPointInTimeTarget) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Timestamp
+	}).(pulumi.StringPtrOutput)
+}
+
 // A map of key and value pairs to use to tag your cluster.
 type ClusterTag struct {
 	// The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 	Key string `pulumi:"key"`
 	// The value for the tag. You can specify a value that is 1 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 	Value string `pulumi:"value"`
+}
+
+// An instant as seconds and nanoseconds since 1970-01-01T00:00:00Z.
+type ClusterTimespec struct {
+	// Nanoseconds added to Seconds, from 0 to 999999999. Defaults to 0.
+	Nanoseconds *int `pulumi:"nanoseconds"`
+	// Whole seconds since 1970-01-01T00:00:00Z.
+	Seconds int `pulumi:"seconds"`
+}
+
+// ClusterTimespecInput is an input type that accepts ClusterTimespecArgs and ClusterTimespecOutput values.
+// You can construct a concrete instance of `ClusterTimespecInput` via:
+//
+//	ClusterTimespecArgs{...}
+type ClusterTimespecInput interface {
+	pulumi.Input
+
+	ToClusterTimespecOutput() ClusterTimespecOutput
+	ToClusterTimespecOutputWithContext(context.Context) ClusterTimespecOutput
+}
+
+// An instant as seconds and nanoseconds since 1970-01-01T00:00:00Z.
+type ClusterTimespecArgs struct {
+	// Nanoseconds added to Seconds, from 0 to 999999999. Defaults to 0.
+	Nanoseconds pulumi.IntPtrInput `pulumi:"nanoseconds"`
+	// Whole seconds since 1970-01-01T00:00:00Z.
+	Seconds pulumi.IntInput `pulumi:"seconds"`
+}
+
+func (ClusterTimespecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterTimespec)(nil)).Elem()
+}
+
+func (i ClusterTimespecArgs) ToClusterTimespecOutput() ClusterTimespecOutput {
+	return i.ToClusterTimespecOutputWithContext(context.Background())
+}
+
+func (i ClusterTimespecArgs) ToClusterTimespecOutputWithContext(ctx context.Context) ClusterTimespecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterTimespecOutput)
+}
+
+func (i ClusterTimespecArgs) ToClusterTimespecPtrOutput() ClusterTimespecPtrOutput {
+	return i.ToClusterTimespecPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterTimespecArgs) ToClusterTimespecPtrOutputWithContext(ctx context.Context) ClusterTimespecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterTimespecOutput).ToClusterTimespecPtrOutputWithContext(ctx)
+}
+
+// ClusterTimespecPtrInput is an input type that accepts ClusterTimespecArgs, ClusterTimespecPtr and ClusterTimespecPtrOutput values.
+// You can construct a concrete instance of `ClusterTimespecPtrInput` via:
+//
+//	        ClusterTimespecArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterTimespecPtrInput interface {
+	pulumi.Input
+
+	ToClusterTimespecPtrOutput() ClusterTimespecPtrOutput
+	ToClusterTimespecPtrOutputWithContext(context.Context) ClusterTimespecPtrOutput
+}
+
+type clusterTimespecPtrType ClusterTimespecArgs
+
+func ClusterTimespecPtr(v *ClusterTimespecArgs) ClusterTimespecPtrInput {
+	return (*clusterTimespecPtrType)(v)
+}
+
+func (*clusterTimespecPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterTimespec)(nil)).Elem()
+}
+
+func (i *clusterTimespecPtrType) ToClusterTimespecPtrOutput() ClusterTimespecPtrOutput {
+	return i.ToClusterTimespecPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterTimespecPtrType) ToClusterTimespecPtrOutputWithContext(ctx context.Context) ClusterTimespecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterTimespecPtrOutput)
+}
+
+// An instant as seconds and nanoseconds since 1970-01-01T00:00:00Z.
+type ClusterTimespecOutput struct{ *pulumi.OutputState }
+
+func (ClusterTimespecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterTimespec)(nil)).Elem()
+}
+
+func (o ClusterTimespecOutput) ToClusterTimespecOutput() ClusterTimespecOutput {
+	return o
+}
+
+func (o ClusterTimespecOutput) ToClusterTimespecOutputWithContext(ctx context.Context) ClusterTimespecOutput {
+	return o
+}
+
+func (o ClusterTimespecOutput) ToClusterTimespecPtrOutput() ClusterTimespecPtrOutput {
+	return o.ToClusterTimespecPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterTimespecOutput) ToClusterTimespecPtrOutputWithContext(ctx context.Context) ClusterTimespecPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterTimespec) *ClusterTimespec {
+		return &v
+	}).(ClusterTimespecPtrOutput)
+}
+
+// Nanoseconds added to Seconds, from 0 to 999999999. Defaults to 0.
+func (o ClusterTimespecOutput) Nanoseconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ClusterTimespec) *int { return v.Nanoseconds }).(pulumi.IntPtrOutput)
+}
+
+// Whole seconds since 1970-01-01T00:00:00Z.
+func (o ClusterTimespecOutput) Seconds() pulumi.IntOutput {
+	return o.ApplyT(func(v ClusterTimespec) int { return v.Seconds }).(pulumi.IntOutput)
+}
+
+type ClusterTimespecPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterTimespecPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterTimespec)(nil)).Elem()
+}
+
+func (o ClusterTimespecPtrOutput) ToClusterTimespecPtrOutput() ClusterTimespecPtrOutput {
+	return o
+}
+
+func (o ClusterTimespecPtrOutput) ToClusterTimespecPtrOutputWithContext(ctx context.Context) ClusterTimespecPtrOutput {
+	return o
+}
+
+func (o ClusterTimespecPtrOutput) Elem() ClusterTimespecOutput {
+	return o.ApplyT(func(v *ClusterTimespec) ClusterTimespec {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterTimespec
+		return ret
+	}).(ClusterTimespecOutput)
+}
+
+// Nanoseconds added to Seconds, from 0 to 999999999. Defaults to 0.
+func (o ClusterTimespecPtrOutput) Nanoseconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ClusterTimespec) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Nanoseconds
+	}).(pulumi.IntPtrOutput)
+}
+
+// Whole seconds since 1970-01-01T00:00:00Z.
+func (o ClusterTimespecPtrOutput) Seconds() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ClusterTimespec) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Seconds
+	}).(pulumi.IntPtrOutput)
 }
 
 // The encryption configuration details for the cluster.
@@ -274,11 +843,298 @@ func (o MultiRegionPropertiesPropertiesPtrOutput) WitnessRegion() pulumi.StringP
 	}).(pulumi.StringPtrOutput)
 }
 
+// Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+type SourceProperties struct {
+	PointInTime ClusterPointInTimeSource `pulumi:"pointInTime"`
+}
+
+// SourcePropertiesInput is an input type that accepts SourcePropertiesArgs and SourcePropertiesOutput values.
+// You can construct a concrete instance of `SourcePropertiesInput` via:
+//
+//	SourcePropertiesArgs{...}
+type SourcePropertiesInput interface {
+	pulumi.Input
+
+	ToSourcePropertiesOutput() SourcePropertiesOutput
+	ToSourcePropertiesOutputWithContext(context.Context) SourcePropertiesOutput
+}
+
+// Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+type SourcePropertiesArgs struct {
+	PointInTime ClusterPointInTimeSourceInput `pulumi:"pointInTime"`
+}
+
+func (SourcePropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SourceProperties)(nil)).Elem()
+}
+
+func (i SourcePropertiesArgs) ToSourcePropertiesOutput() SourcePropertiesOutput {
+	return i.ToSourcePropertiesOutputWithContext(context.Background())
+}
+
+func (i SourcePropertiesArgs) ToSourcePropertiesOutputWithContext(ctx context.Context) SourcePropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SourcePropertiesOutput)
+}
+
+func (i SourcePropertiesArgs) ToSourcePropertiesPtrOutput() SourcePropertiesPtrOutput {
+	return i.ToSourcePropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i SourcePropertiesArgs) ToSourcePropertiesPtrOutputWithContext(ctx context.Context) SourcePropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SourcePropertiesOutput).ToSourcePropertiesPtrOutputWithContext(ctx)
+}
+
+// SourcePropertiesPtrInput is an input type that accepts SourcePropertiesArgs, SourcePropertiesPtr and SourcePropertiesPtrOutput values.
+// You can construct a concrete instance of `SourcePropertiesPtrInput` via:
+//
+//	        SourcePropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type SourcePropertiesPtrInput interface {
+	pulumi.Input
+
+	ToSourcePropertiesPtrOutput() SourcePropertiesPtrOutput
+	ToSourcePropertiesPtrOutputWithContext(context.Context) SourcePropertiesPtrOutput
+}
+
+type sourcePropertiesPtrType SourcePropertiesArgs
+
+func SourcePropertiesPtr(v *SourcePropertiesArgs) SourcePropertiesPtrInput {
+	return (*sourcePropertiesPtrType)(v)
+}
+
+func (*sourcePropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SourceProperties)(nil)).Elem()
+}
+
+func (i *sourcePropertiesPtrType) ToSourcePropertiesPtrOutput() SourcePropertiesPtrOutput {
+	return i.ToSourcePropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *sourcePropertiesPtrType) ToSourcePropertiesPtrOutputWithContext(ctx context.Context) SourcePropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SourcePropertiesPtrOutput)
+}
+
+// Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+type SourcePropertiesOutput struct{ *pulumi.OutputState }
+
+func (SourcePropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SourceProperties)(nil)).Elem()
+}
+
+func (o SourcePropertiesOutput) ToSourcePropertiesOutput() SourcePropertiesOutput {
+	return o
+}
+
+func (o SourcePropertiesOutput) ToSourcePropertiesOutputWithContext(ctx context.Context) SourcePropertiesOutput {
+	return o
+}
+
+func (o SourcePropertiesOutput) ToSourcePropertiesPtrOutput() SourcePropertiesPtrOutput {
+	return o.ToSourcePropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o SourcePropertiesOutput) ToSourcePropertiesPtrOutputWithContext(ctx context.Context) SourcePropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SourceProperties) *SourceProperties {
+		return &v
+	}).(SourcePropertiesPtrOutput)
+}
+
+func (o SourcePropertiesOutput) PointInTime() ClusterPointInTimeSourceOutput {
+	return o.ApplyT(func(v SourceProperties) ClusterPointInTimeSource { return v.PointInTime }).(ClusterPointInTimeSourceOutput)
+}
+
+type SourcePropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (SourcePropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SourceProperties)(nil)).Elem()
+}
+
+func (o SourcePropertiesPtrOutput) ToSourcePropertiesPtrOutput() SourcePropertiesPtrOutput {
+	return o
+}
+
+func (o SourcePropertiesPtrOutput) ToSourcePropertiesPtrOutputWithContext(ctx context.Context) SourcePropertiesPtrOutput {
+	return o
+}
+
+func (o SourcePropertiesPtrOutput) Elem() SourcePropertiesOutput {
+	return o.ApplyT(func(v *SourceProperties) SourceProperties {
+		if v != nil {
+			return *v
+		}
+		var ret SourceProperties
+		return ret
+	}).(SourcePropertiesOutput)
+}
+
+func (o SourcePropertiesPtrOutput) PointInTime() ClusterPointInTimeSourcePtrOutput {
+	return o.ApplyT(func(v *SourceProperties) *ClusterPointInTimeSource {
+		if v == nil {
+			return nil
+		}
+		return &v.PointInTime
+	}).(ClusterPointInTimeSourcePtrOutput)
+}
+
+// Kinesis stream target configuration.
+type StreamKinesisTargetDefinition struct {
+	// The ARN of the IAM role that grants permission to write to the Kinesis stream. This can be a standard role (arn:aws:iam::account-id:role/role-name) or a role with a path prefix (arn:aws:iam::account-id:role/service-role/role-name), such as roles auto-created by the console.
+	RoleArn string `pulumi:"roleArn"`
+	// The ARN of the Kinesis stream.
+	StreamArn string `pulumi:"streamArn"`
+}
+
+// StreamKinesisTargetDefinitionInput is an input type that accepts StreamKinesisTargetDefinitionArgs and StreamKinesisTargetDefinitionOutput values.
+// You can construct a concrete instance of `StreamKinesisTargetDefinitionInput` via:
+//
+//	StreamKinesisTargetDefinitionArgs{...}
+type StreamKinesisTargetDefinitionInput interface {
+	pulumi.Input
+
+	ToStreamKinesisTargetDefinitionOutput() StreamKinesisTargetDefinitionOutput
+	ToStreamKinesisTargetDefinitionOutputWithContext(context.Context) StreamKinesisTargetDefinitionOutput
+}
+
+// Kinesis stream target configuration.
+type StreamKinesisTargetDefinitionArgs struct {
+	// The ARN of the IAM role that grants permission to write to the Kinesis stream. This can be a standard role (arn:aws:iam::account-id:role/role-name) or a role with a path prefix (arn:aws:iam::account-id:role/service-role/role-name), such as roles auto-created by the console.
+	RoleArn pulumi.StringInput `pulumi:"roleArn"`
+	// The ARN of the Kinesis stream.
+	StreamArn pulumi.StringInput `pulumi:"streamArn"`
+}
+
+func (StreamKinesisTargetDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamKinesisTargetDefinition)(nil)).Elem()
+}
+
+func (i StreamKinesisTargetDefinitionArgs) ToStreamKinesisTargetDefinitionOutput() StreamKinesisTargetDefinitionOutput {
+	return i.ToStreamKinesisTargetDefinitionOutputWithContext(context.Background())
+}
+
+func (i StreamKinesisTargetDefinitionArgs) ToStreamKinesisTargetDefinitionOutputWithContext(ctx context.Context) StreamKinesisTargetDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamKinesisTargetDefinitionOutput)
+}
+
+// Kinesis stream target configuration.
+type StreamKinesisTargetDefinitionOutput struct{ *pulumi.OutputState }
+
+func (StreamKinesisTargetDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamKinesisTargetDefinition)(nil)).Elem()
+}
+
+func (o StreamKinesisTargetDefinitionOutput) ToStreamKinesisTargetDefinitionOutput() StreamKinesisTargetDefinitionOutput {
+	return o
+}
+
+func (o StreamKinesisTargetDefinitionOutput) ToStreamKinesisTargetDefinitionOutputWithContext(ctx context.Context) StreamKinesisTargetDefinitionOutput {
+	return o
+}
+
+// The ARN of the IAM role that grants permission to write to the Kinesis stream. This can be a standard role (arn:aws:iam::account-id:role/role-name) or a role with a path prefix (arn:aws:iam::account-id:role/service-role/role-name), such as roles auto-created by the console.
+func (o StreamKinesisTargetDefinitionOutput) RoleArn() pulumi.StringOutput {
+	return o.ApplyT(func(v StreamKinesisTargetDefinition) string { return v.RoleArn }).(pulumi.StringOutput)
+}
+
+// The ARN of the Kinesis stream.
+func (o StreamKinesisTargetDefinitionOutput) StreamArn() pulumi.StringOutput {
+	return o.ApplyT(func(v StreamKinesisTargetDefinition) string { return v.StreamArn }).(pulumi.StringOutput)
+}
+
+// A key-value pair to associate with a resource.
+type StreamTag struct {
+	// Unique tag key, maximum 128 Unicode characters in UTF-8.
+	Key string `pulumi:"key"`
+	// Tag value, maximum 256 Unicode characters in UTF-8.
+	Value string `pulumi:"value"`
+}
+
+// The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.
+type StreamTargetDefinition struct {
+	// The Amazon Kinesis Data Streams target: the ARN of the Kinesis data stream and the ARN of the IAM role that Aurora DSQL assumes to write to it.
+	Kinesis StreamKinesisTargetDefinition `pulumi:"kinesis"`
+}
+
+// StreamTargetDefinitionInput is an input type that accepts StreamTargetDefinitionArgs and StreamTargetDefinitionOutput values.
+// You can construct a concrete instance of `StreamTargetDefinitionInput` via:
+//
+//	StreamTargetDefinitionArgs{...}
+type StreamTargetDefinitionInput interface {
+	pulumi.Input
+
+	ToStreamTargetDefinitionOutput() StreamTargetDefinitionOutput
+	ToStreamTargetDefinitionOutputWithContext(context.Context) StreamTargetDefinitionOutput
+}
+
+// The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.
+type StreamTargetDefinitionArgs struct {
+	// The Amazon Kinesis Data Streams target: the ARN of the Kinesis data stream and the ARN of the IAM role that Aurora DSQL assumes to write to it.
+	Kinesis StreamKinesisTargetDefinitionInput `pulumi:"kinesis"`
+}
+
+func (StreamTargetDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamTargetDefinition)(nil)).Elem()
+}
+
+func (i StreamTargetDefinitionArgs) ToStreamTargetDefinitionOutput() StreamTargetDefinitionOutput {
+	return i.ToStreamTargetDefinitionOutputWithContext(context.Background())
+}
+
+func (i StreamTargetDefinitionArgs) ToStreamTargetDefinitionOutputWithContext(ctx context.Context) StreamTargetDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StreamTargetDefinitionOutput)
+}
+
+// The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.
+type StreamTargetDefinitionOutput struct{ *pulumi.OutputState }
+
+func (StreamTargetDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StreamTargetDefinition)(nil)).Elem()
+}
+
+func (o StreamTargetDefinitionOutput) ToStreamTargetDefinitionOutput() StreamTargetDefinitionOutput {
+	return o
+}
+
+func (o StreamTargetDefinitionOutput) ToStreamTargetDefinitionOutputWithContext(ctx context.Context) StreamTargetDefinitionOutput {
+	return o
+}
+
+// The Amazon Kinesis Data Streams target: the ARN of the Kinesis data stream and the ARN of the IAM role that Aurora DSQL assumes to write to it.
+func (o StreamTargetDefinitionOutput) Kinesis() StreamKinesisTargetDefinitionOutput {
+	return o.ApplyT(func(v StreamTargetDefinition) StreamKinesisTargetDefinition { return v.Kinesis }).(StreamKinesisTargetDefinitionOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterMetricGroupInput)(nil)).Elem(), ClusterMetricGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterMetricGroupArrayInput)(nil)).Elem(), ClusterMetricGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterPointInTimeSourceInput)(nil)).Elem(), ClusterPointInTimeSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterPointInTimeSourcePtrInput)(nil)).Elem(), ClusterPointInTimeSourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterPointInTimeTargetInput)(nil)).Elem(), ClusterPointInTimeTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterPointInTimeTargetPtrInput)(nil)).Elem(), ClusterPointInTimeTargetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterTimespecInput)(nil)).Elem(), ClusterTimespecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterTimespecPtrInput)(nil)).Elem(), ClusterTimespecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MultiRegionPropertiesPropertiesInput)(nil)).Elem(), MultiRegionPropertiesPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MultiRegionPropertiesPropertiesPtrInput)(nil)).Elem(), MultiRegionPropertiesPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SourcePropertiesInput)(nil)).Elem(), SourcePropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SourcePropertiesPtrInput)(nil)).Elem(), SourcePropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamKinesisTargetDefinitionInput)(nil)).Elem(), StreamKinesisTargetDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StreamTargetDefinitionInput)(nil)).Elem(), StreamTargetDefinitionArgs{})
+	pulumi.RegisterOutputType(ClusterMetricGroupOutput{})
+	pulumi.RegisterOutputType(ClusterMetricGroupArrayOutput{})
+	pulumi.RegisterOutputType(ClusterPointInTimeSourceOutput{})
+	pulumi.RegisterOutputType(ClusterPointInTimeSourcePtrOutput{})
+	pulumi.RegisterOutputType(ClusterPointInTimeTargetOutput{})
+	pulumi.RegisterOutputType(ClusterPointInTimeTargetPtrOutput{})
+	pulumi.RegisterOutputType(ClusterTimespecOutput{})
+	pulumi.RegisterOutputType(ClusterTimespecPtrOutput{})
 	pulumi.RegisterOutputType(EncryptionDetailsPropertiesOutput{})
 	pulumi.RegisterOutputType(EncryptionDetailsPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(MultiRegionPropertiesPropertiesOutput{})
 	pulumi.RegisterOutputType(MultiRegionPropertiesPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(SourcePropertiesOutput{})
+	pulumi.RegisterOutputType(SourcePropertiesPtrOutput{})
+	pulumi.RegisterOutputType(StreamKinesisTargetDefinitionOutput{})
+	pulumi.RegisterOutputType(StreamTargetDefinitionOutput{})
 }

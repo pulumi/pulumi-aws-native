@@ -5,6 +5,16 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { AutonomousDatabaseArgs } from "./autonomousDatabase";
+export type AutonomousDatabase = import("./autonomousDatabase").AutonomousDatabase;
+export const AutonomousDatabase: typeof import("./autonomousDatabase").AutonomousDatabase = null as any;
+utilities.lazyLoad(exports, ["AutonomousDatabase"], () => require("./autonomousDatabase"));
+
+export { AutonomousDatabaseBackupArgs } from "./autonomousDatabaseBackup";
+export type AutonomousDatabaseBackup = import("./autonomousDatabaseBackup").AutonomousDatabaseBackup;
+export const AutonomousDatabaseBackup: typeof import("./autonomousDatabaseBackup").AutonomousDatabaseBackup = null as any;
+utilities.lazyLoad(exports, ["AutonomousDatabaseBackup"], () => require("./autonomousDatabaseBackup"));
+
 export { CloudAutonomousVmClusterArgs } from "./cloudAutonomousVmCluster";
 export type CloudAutonomousVmCluster = import("./cloudAutonomousVmCluster").CloudAutonomousVmCluster;
 export const CloudAutonomousVmCluster: typeof import("./cloudAutonomousVmCluster").CloudAutonomousVmCluster = null as any;
@@ -19,6 +29,16 @@ export { CloudVmClusterArgs } from "./cloudVmCluster";
 export type CloudVmCluster = import("./cloudVmCluster").CloudVmCluster;
 export const CloudVmCluster: typeof import("./cloudVmCluster").CloudVmCluster = null as any;
 utilities.lazyLoad(exports, ["CloudVmCluster"], () => require("./cloudVmCluster"));
+
+export { GetAutonomousDatabaseArgs, GetAutonomousDatabaseResult, GetAutonomousDatabaseOutputArgs } from "./getAutonomousDatabase";
+export const getAutonomousDatabase: typeof import("./getAutonomousDatabase").getAutonomousDatabase = null as any;
+export const getAutonomousDatabaseOutput: typeof import("./getAutonomousDatabase").getAutonomousDatabaseOutput = null as any;
+utilities.lazyLoad(exports, ["getAutonomousDatabase","getAutonomousDatabaseOutput"], () => require("./getAutonomousDatabase"));
+
+export { GetAutonomousDatabaseBackupArgs, GetAutonomousDatabaseBackupResult, GetAutonomousDatabaseBackupOutputArgs } from "./getAutonomousDatabaseBackup";
+export const getAutonomousDatabaseBackup: typeof import("./getAutonomousDatabaseBackup").getAutonomousDatabaseBackup = null as any;
+export const getAutonomousDatabaseBackupOutput: typeof import("./getAutonomousDatabaseBackup").getAutonomousDatabaseBackupOutput = null as any;
+utilities.lazyLoad(exports, ["getAutonomousDatabaseBackup","getAutonomousDatabaseBackupOutput"], () => require("./getAutonomousDatabaseBackup"));
 
 export { GetCloudAutonomousVmClusterArgs, GetCloudAutonomousVmClusterResult, GetCloudAutonomousVmClusterOutputArgs } from "./getCloudAutonomousVmCluster";
 export const getCloudAutonomousVmCluster: typeof import("./getCloudAutonomousVmCluster").getCloudAutonomousVmCluster = null as any;
@@ -63,6 +83,10 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "aws-native:odb:AutonomousDatabase":
+                return new AutonomousDatabase(name, <any>undefined, { urn })
+            case "aws-native:odb:AutonomousDatabaseBackup":
+                return new AutonomousDatabaseBackup(name, <any>undefined, { urn })
             case "aws-native:odb:CloudAutonomousVmCluster":
                 return new CloudAutonomousVmCluster(name, <any>undefined, { urn })
             case "aws-native:odb:CloudExadataInfrastructure":

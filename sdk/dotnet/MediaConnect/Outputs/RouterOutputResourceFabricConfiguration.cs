@@ -17,11 +17,20 @@ namespace Pulumi.AwsNative.MediaConnect.Outputs
     public sealed class RouterOutputResourceFabricConfiguration
     {
         public readonly Pulumi.AwsNative.MediaConnect.RouterOutputResourceFabricLatencyMode RecoveryLatencyMode;
+        public readonly Union<Outputs.RouterOutputResourceFabricSwitchingConfiguration0Properties, Outputs.RouterOutputResourceFabricSwitchingConfiguration1Properties>? SwitchingConfiguration;
+        public readonly Pulumi.AwsNative.MediaConnect.RouterOutputResourceFabricSwitchingMode? SwitchingMode;
 
         [OutputConstructor]
-        private RouterOutputResourceFabricConfiguration(Pulumi.AwsNative.MediaConnect.RouterOutputResourceFabricLatencyMode recoveryLatencyMode)
+        private RouterOutputResourceFabricConfiguration(
+            Pulumi.AwsNative.MediaConnect.RouterOutputResourceFabricLatencyMode recoveryLatencyMode,
+
+            Union<Outputs.RouterOutputResourceFabricSwitchingConfiguration0Properties, Outputs.RouterOutputResourceFabricSwitchingConfiguration1Properties>? switchingConfiguration,
+
+            Pulumi.AwsNative.MediaConnect.RouterOutputResourceFabricSwitchingMode? switchingMode)
         {
             RecoveryLatencyMode = recoveryLatencyMode;
+            SwitchingConfiguration = switchingConfiguration;
+            SwitchingMode = switchingMode;
         }
     }
 }

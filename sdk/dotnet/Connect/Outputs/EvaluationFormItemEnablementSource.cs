@@ -16,10 +16,15 @@ namespace Pulumi.AwsNative.Connect.Outputs
     [OutputType]
     public sealed class EvaluationFormItemEnablementSource
     {
+        public readonly Pulumi.AwsNative.Connect.EvaluationFormAiMetricsField? AiMetricsField;
+        public readonly string? ContactAttributeKey;
+        public readonly Pulumi.AwsNative.Connect.EvaluationFormContactField? ContactField;
+        public readonly Pulumi.AwsNative.Connect.EvaluationFormEvaluationMetadataField? EvaluationMetadataField;
         /// <summary>
         /// A referenceId of the source item.
         /// </summary>
         public readonly string? RefId;
+        public readonly string? SegmentAttributeKey;
         /// <summary>
         /// A type of source item.
         /// </summary>
@@ -27,11 +32,26 @@ namespace Pulumi.AwsNative.Connect.Outputs
 
         [OutputConstructor]
         private EvaluationFormItemEnablementSource(
+            Pulumi.AwsNative.Connect.EvaluationFormAiMetricsField? aiMetricsField,
+
+            string? contactAttributeKey,
+
+            Pulumi.AwsNative.Connect.EvaluationFormContactField? contactField,
+
+            Pulumi.AwsNative.Connect.EvaluationFormEvaluationMetadataField? evaluationMetadataField,
+
             string? refId,
+
+            string? segmentAttributeKey,
 
             Pulumi.AwsNative.Connect.EvaluationFormItemEnablementSourceType type)
         {
+            AiMetricsField = aiMetricsField;
+            ContactAttributeKey = contactAttributeKey;
+            ContactField = contactField;
+            EvaluationMetadataField = evaluationMetadataField;
             RefId = refId;
+            SegmentAttributeKey = segmentAttributeKey;
             Type = type;
         }
     }

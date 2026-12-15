@@ -763,6 +763,34 @@ namespace Pulumi.AwsNative.SecurityHub
         public override string ToString() => _value;
     }
 
+    [EnumType]
+    public readonly struct ConnectorGcpScopeConfigurationScopeType : IEquatable<ConnectorGcpScopeConfigurationScopeType>
+    {
+        private readonly string _value;
+
+        private ConnectorGcpScopeConfigurationScopeType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ConnectorGcpScopeConfigurationScopeType Project { get; } = new ConnectorGcpScopeConfigurationScopeType("PROJECT");
+        public static ConnectorGcpScopeConfigurationScopeType Organization { get; } = new ConnectorGcpScopeConfigurationScopeType("ORGANIZATION");
+
+        public static bool operator ==(ConnectorGcpScopeConfigurationScopeType left, ConnectorGcpScopeConfigurationScopeType right) => left.Equals(right);
+        public static bool operator !=(ConnectorGcpScopeConfigurationScopeType left, ConnectorGcpScopeConfigurationScopeType right) => !left.Equals(right);
+
+        public static explicit operator string(ConnectorGcpScopeConfigurationScopeType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ConnectorGcpScopeConfigurationScopeType other && Equals(other);
+        public bool Equals(ConnectorGcpScopeConfigurationScopeType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     /// <summary>
     /// The scope type for the Azure connector
     /// </summary>
@@ -787,6 +815,37 @@ namespace Pulumi.AwsNative.SecurityHub
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is ConnectorV2AzureScopeConfigurationScopeType other && Equals(other);
         public bool Equals(ConnectorV2AzureScopeConfigurationScopeType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The scope type for the GCP connector
+    /// </summary>
+    [EnumType]
+    public readonly struct ConnectorV2GcpScopeConfigurationScopeType : IEquatable<ConnectorV2GcpScopeConfigurationScopeType>
+    {
+        private readonly string _value;
+
+        private ConnectorV2GcpScopeConfigurationScopeType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static ConnectorV2GcpScopeConfigurationScopeType Project { get; } = new ConnectorV2GcpScopeConfigurationScopeType("PROJECT");
+        public static ConnectorV2GcpScopeConfigurationScopeType Organization { get; } = new ConnectorV2GcpScopeConfigurationScopeType("ORGANIZATION");
+
+        public static bool operator ==(ConnectorV2GcpScopeConfigurationScopeType left, ConnectorV2GcpScopeConfigurationScopeType right) => left.Equals(right);
+        public static bool operator !=(ConnectorV2GcpScopeConfigurationScopeType left, ConnectorV2GcpScopeConfigurationScopeType right) => !left.Equals(right);
+
+        public static explicit operator string(ConnectorV2GcpScopeConfigurationScopeType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is ConnectorV2GcpScopeConfigurationScopeType other && Equals(other);
+        public bool Equals(ConnectorV2GcpScopeConfigurationScopeType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -846,6 +905,7 @@ namespace Pulumi.AwsNative.SecurityHub
         public static FindingAggregatorRegionLinkingMode AllRegions { get; } = new FindingAggregatorRegionLinkingMode("ALL_REGIONS");
         public static FindingAggregatorRegionLinkingMode AllRegionsExceptSpecified { get; } = new FindingAggregatorRegionLinkingMode("ALL_REGIONS_EXCEPT_SPECIFIED");
         public static FindingAggregatorRegionLinkingMode SpecifiedRegions { get; } = new FindingAggregatorRegionLinkingMode("SPECIFIED_REGIONS");
+        public static FindingAggregatorRegionLinkingMode NoRegions { get; } = new FindingAggregatorRegionLinkingMode("NO_REGIONS");
 
         public static bool operator ==(FindingAggregatorRegionLinkingMode left, FindingAggregatorRegionLinkingMode right) => left.Equals(right);
         public static bool operator !=(FindingAggregatorRegionLinkingMode left, FindingAggregatorRegionLinkingMode right) => !left.Equals(right);
@@ -886,6 +946,37 @@ namespace Pulumi.AwsNative.SecurityHub
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is HubV2NetworkScanningStatus other && Equals(other);
         public bool Equals(HubV2NetworkScanningStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The Security Hub plan for this account and Region: SECURITYHUB or SECURITYHUB_ESSENTIALS. Available only in the AWS commercial partition. If you omit this property, CloudFormation doesn't change the plan, except that a rollback can restore SECURITYHUB_ESSENTIALS when the restored template sets NetworkScanning to ENABLED. A new hub uses SECURITYHUB_ESSENTIALS unless an organization policy sets a different plan, in which case you must specify that plan. SECURITYHUB doesn't support Network Scanning: changing to SECURITYHUB disables it, and you can't set NetworkScanning to ENABLED with SECURITYHUB.
+    /// </summary>
+    [EnumType]
+    public readonly struct HubV2SecurityHubPlan : IEquatable<HubV2SecurityHubPlan>
+    {
+        private readonly string _value;
+
+        private HubV2SecurityHubPlan(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static HubV2SecurityHubPlan Securityhub { get; } = new HubV2SecurityHubPlan("SECURITYHUB");
+        public static HubV2SecurityHubPlan SecurityhubEssentials { get; } = new HubV2SecurityHubPlan("SECURITYHUB_ESSENTIALS");
+
+        public static bool operator ==(HubV2SecurityHubPlan left, HubV2SecurityHubPlan right) => left.Equals(right);
+        public static bool operator !=(HubV2SecurityHubPlan left, HubV2SecurityHubPlan right) => !left.Equals(right);
+
+        public static explicit operator string(HubV2SecurityHubPlan value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is HubV2SecurityHubPlan other && Equals(other);
+        public bool Equals(HubV2SecurityHubPlan other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;

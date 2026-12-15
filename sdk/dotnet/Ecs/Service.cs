@@ -103,6 +103,9 @@ namespace Pulumi.AwsNative.Ecs
         [Output("forceNewDeployment")]
         public Output<Outputs.ServiceForceNewDeployment?> ForceNewDeployment { get; private set; } = null!;
 
+        /// <summary>
+        /// The gateway connectors that attach the service to a gateway ingress path. You can specify at most one gateway connector.
+        /// </summary>
         [Output("gatewayConnectors")]
         public Output<ImmutableArray<Outputs.ServiceGatewayConnector>> GatewayConnectors { get; private set; } = null!;
 
@@ -378,6 +381,10 @@ namespace Pulumi.AwsNative.Ecs
 
         [Input("gatewayConnectors")]
         private InputList<Inputs.ServiceGatewayConnectorArgs>? _gatewayConnectors;
+
+        /// <summary>
+        /// The gateway connectors that attach the service to a gateway ingress path. You can specify at most one gateway connector.
+        /// </summary>
         public InputList<Inputs.ServiceGatewayConnectorArgs> GatewayConnectors
         {
             get => _gatewayConnectors ?? (_gatewayConnectors = new InputList<Inputs.ServiceGatewayConnectorArgs>());

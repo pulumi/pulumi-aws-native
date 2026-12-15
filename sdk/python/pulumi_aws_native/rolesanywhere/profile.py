@@ -26,6 +26,7 @@ class ProfileArgs:
     def __init__(__self__, *,
                  role_arns: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  accept_role_session_name: pulumi.Input[Optional[_builtins.bool]] = None,
+                 alias_name: pulumi.Input[Optional[_builtins.str]] = None,
                  attribute_mappings: pulumi.Input[Optional[Sequence[pulumi.Input['ProfileAttributeMappingArgs']]]] = None,
                  duration_seconds: pulumi.Input[Optional[_builtins.float]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -39,6 +40,7 @@ class ProfileArgs:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] role_arns: A list of IAM role ARNs that can be assumed when this profile is specified in a CreateSession request.
         :param pulumi.Input[_builtins.bool] accept_role_session_name: Used to determine if a custom role session name will be accepted in a temporary credential request.
+        :param pulumi.Input[_builtins.str] alias_name: The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
         :param pulumi.Input[Sequence[pulumi.Input['ProfileAttributeMappingArgs']]] attribute_mappings: A mapping applied to the authenticating end-entity certificate.
         :param pulumi.Input[_builtins.float] duration_seconds: The number of seconds vended session credentials will be valid for
         :param pulumi.Input[_builtins.bool] enabled: The enabled status of the resource.
@@ -51,6 +53,8 @@ class ProfileArgs:
         pulumi.set(__self__, "role_arns", role_arns)
         if accept_role_session_name is not None:
             pulumi.set(__self__, "accept_role_session_name", accept_role_session_name)
+        if alias_name is not None:
+            pulumi.set(__self__, "alias_name", alias_name)
         if attribute_mappings is not None:
             pulumi.set(__self__, "attribute_mappings", attribute_mappings)
         if duration_seconds is not None:
@@ -91,6 +95,18 @@ class ProfileArgs:
     @accept_role_session_name.setter
     def accept_role_session_name(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "accept_role_session_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="aliasName")
+    def alias_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        """
+        return pulumi.get(self, "alias_name")
+
+    @alias_name.setter
+    def alias_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "alias_name", value)
 
     @_builtins.property
     @pulumi.getter(name="attributeMappings")
@@ -196,6 +212,7 @@ class Profile(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  accept_role_session_name: pulumi.Input[Optional[_builtins.bool]] = None,
+                 alias_name: pulumi.Input[Optional[_builtins.str]] = None,
                  attribute_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ProfileAttributeMappingArgs', 'ProfileAttributeMappingArgsDict', 'outputs.ProfileAttributeMapping']]]]] = None,
                  duration_seconds: pulumi.Input[Optional[_builtins.float]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -212,6 +229,7 @@ class Profile(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] accept_role_session_name: Used to determine if a custom role session name will be accepted in a temporary credential request.
+        :param pulumi.Input[_builtins.str] alias_name: The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ProfileAttributeMappingArgs', 'ProfileAttributeMappingArgsDict', 'outputs.ProfileAttributeMapping']]]] attribute_mappings: A mapping applied to the authenticating end-entity certificate.
         :param pulumi.Input[_builtins.float] duration_seconds: The number of seconds vended session credentials will be valid for
         :param pulumi.Input[_builtins.bool] enabled: The enabled status of the resource.
@@ -247,6 +265,7 @@ class Profile(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  accept_role_session_name: pulumi.Input[Optional[_builtins.bool]] = None,
+                 alias_name: pulumi.Input[Optional[_builtins.str]] = None,
                  attribute_mappings: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ProfileAttributeMappingArgs', 'ProfileAttributeMappingArgsDict', 'outputs.ProfileAttributeMapping']]]]] = None,
                  duration_seconds: pulumi.Input[Optional[_builtins.float]] = None,
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -266,6 +285,7 @@ class Profile(pulumi.CustomResource):
             __props__ = ProfileArgs.__new__(ProfileArgs)
 
             __props__.__dict__["accept_role_session_name"] = accept_role_session_name
+            __props__.__dict__["alias_name"] = alias_name
             __props__.__dict__["attribute_mappings"] = attribute_mappings
             __props__.__dict__["duration_seconds"] = duration_seconds
             __props__.__dict__["enabled"] = enabled
@@ -277,6 +297,7 @@ class Profile(pulumi.CustomResource):
             __props__.__dict__["role_arns"] = role_arns
             __props__.__dict__["session_policy"] = session_policy
             __props__.__dict__["tags"] = tags
+            __props__.__dict__["alias_arn"] = None
             __props__.__dict__["profile_arn"] = None
             __props__.__dict__["profile_id"] = None
         replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["requireInstanceProperties"])
@@ -304,6 +325,8 @@ class Profile(pulumi.CustomResource):
         __props__ = ProfileArgs.__new__(ProfileArgs)
 
         __props__.__dict__["accept_role_session_name"] = None
+        __props__.__dict__["alias_arn"] = None
+        __props__.__dict__["alias_name"] = None
         __props__.__dict__["attribute_mappings"] = None
         __props__.__dict__["duration_seconds"] = None
         __props__.__dict__["enabled"] = None
@@ -330,6 +353,19 @@ class Profile(pulumi.CustomResource):
         Used to determine if a custom role session name will be accepted in a temporary credential request.
         """
         return pulumi.get(self, "accept_role_session_name")
+
+    @_builtins.property
+    @pulumi.getter(name="aliasArn")
+    def alias_arn(self) -> pulumi.Output[_builtins.str]:
+        return pulumi.get(self, "alias_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="aliasName")
+    def alias_name(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The alias name of the profile. It must be unique among the profiles in the account and Region, and names starting with aws/ are reserved. While AliasName is set in the template it is sent on every update: if the alias was changed outside CloudFormation and another resource now uses this name, updates fail until the template or that resource changes. To move or swap an alias between resources in one stack, use DependsOn so the resource that releases the alias is updated first, or make the change in two stack updates.
+        """
+        return pulumi.get(self, "alias_name")
 
     @_builtins.property
     @pulumi.getter(name="attributeMappings")

@@ -74,6 +74,16 @@
             }
           },
           "additionalProperties" : false
+        },
+        "ContextSets" : {
+          "type" : "object",
+          "maxProperties" : 100,
+          "patternProperties" : {
+            "^[A-Za-z0-9_]{1,32}$" : {
+              "$ref" : "#/definitions/ContextSet"
+            }
+          },
+          "additionalProperties" : false
         }
       },
       "additionalProperties" : false
@@ -105,6 +115,29 @@
         }
       },
       "additionalProperties" : false
+    },
+    "ContextSet" : {
+      "type" : "object",
+      "properties" : {
+        "Definition" : {
+          "type" : "array",
+          "insertionOrder" : true,
+          "uniqueItems" : false,
+          "minItems" : 1,
+          "maxItems" : 1000,
+          "items" : {
+            "$ref" : "#/definitions/ContextDefinition"
+          }
+        }
+      },
+      "required" : [ "Definition" ],
+      "additionalProperties" : false
+    },
+    "ContextDefinition" : {
+      "type" : "string",
+      "minLength" : 1,
+      "maxLength" : 64,
+      "pattern" : "^.*$"
     },
     "VariableDefinition" : {
       "type" : "string",

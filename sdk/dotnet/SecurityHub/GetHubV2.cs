@@ -68,6 +68,7 @@ namespace Pulumi.AwsNative.SecurityHub
         /// </summary>
         public readonly string? HubV2Arn;
         public readonly Outputs.HubV2NetworkScanning? NetworkScanning;
+        public readonly Pulumi.AwsNative.SecurityHub.HubV2SecurityHubPlan? SecurityHubPlan;
         /// <summary>
         /// The date and time when the service was enabled in the account.
         /// </summary>
@@ -83,12 +84,15 @@ namespace Pulumi.AwsNative.SecurityHub
 
             Outputs.HubV2NetworkScanning? networkScanning,
 
+            Pulumi.AwsNative.SecurityHub.HubV2SecurityHubPlan? securityHubPlan,
+
             string? subscribedAt,
 
             ImmutableDictionary<string, string>? tags)
         {
             HubV2Arn = hubV2Arn;
             NetworkScanning = networkScanning;
+            SecurityHubPlan = securityHubPlan;
             SubscribedAt = subscribedAt;
             Tags = tags;
         }

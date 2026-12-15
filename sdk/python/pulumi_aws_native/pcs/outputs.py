@@ -19,8 +19,12 @@ from ._enums import *
 __all__ = [
     'ClusterEndpoint',
     'ClusterErrorInfo',
+    'ComputeNodeGroupDeepHealthCheckOnStart',
+    'ComputeNodeGroupDeepHealthChecks',
     'ComputeNodeGroupErrorInfo',
+    'ComputeNodeGroupHealthMonitoring',
     'ComputeNodeGroupInstanceConfig',
+    'ComputeNodeGroupInstanceHealthChecks',
     'ComputeNodeGroupNodeLifecycleActions',
     'ComputeNodeGroupNodeLifecycleScript',
     'ComputeNodeGroupNodeLifecycleStages',
@@ -163,6 +167,93 @@ class ClusterErrorInfo(dict):
 
 
 @pulumi.output_type
+class ComputeNodeGroupDeepHealthCheckOnStart(dict):
+    """
+    The deep health check that runs when an instance starts.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "repairAction":
+            suggest = "repair_action"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ComputeNodeGroupDeepHealthCheckOnStart. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ComputeNodeGroupDeepHealthCheckOnStart.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ComputeNodeGroupDeepHealthCheckOnStart.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 profile: 'ComputeNodeGroupDeepHealthCheckOnStartProfile',
+                 repair_action: Optional['ComputeNodeGroupDeepHealthCheckOnStartRepairAction'] = None):
+        """
+        The deep health check that runs when an instance starts.
+
+        :param 'ComputeNodeGroupDeepHealthCheckOnStartProfile' profile: The depth of the deep health check (NONE, QUICK, MEDIUM or LONG).
+        :param 'ComputeNodeGroupDeepHealthCheckOnStartRepairAction' repair_action: The action AWS PCS takes on an instance that fails the deep health check.
+        """
+        pulumi.set(__self__, "profile", profile)
+        if repair_action is not None:
+            pulumi.set(__self__, "repair_action", repair_action)
+
+    @_builtins.property
+    @pulumi.getter
+    def profile(self) -> 'ComputeNodeGroupDeepHealthCheckOnStartProfile':
+        """
+        The depth of the deep health check (NONE, QUICK, MEDIUM or LONG).
+        """
+        return pulumi.get(self, "profile")
+
+    @_builtins.property
+    @pulumi.getter(name="repairAction")
+    def repair_action(self) -> Optional['ComputeNodeGroupDeepHealthCheckOnStartRepairAction']:
+        """
+        The action AWS PCS takes on an instance that fails the deep health check.
+        """
+        return pulumi.get(self, "repair_action")
+
+
+@pulumi.output_type
+class ComputeNodeGroupDeepHealthChecks(dict):
+    """
+    Deep health checks that run at defined points in an instance's lifecycle.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "onStart":
+            suggest = "on_start"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ComputeNodeGroupDeepHealthChecks. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ComputeNodeGroupDeepHealthChecks.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ComputeNodeGroupDeepHealthChecks.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 on_start: 'outputs.ComputeNodeGroupDeepHealthCheckOnStart'):
+        """
+        Deep health checks that run at defined points in an instance's lifecycle.
+        """
+        pulumi.set(__self__, "on_start", on_start)
+
+    @_builtins.property
+    @pulumi.getter(name="onStart")
+    def on_start(self) -> 'outputs.ComputeNodeGroupDeepHealthCheckOnStart':
+        return pulumi.get(self, "on_start")
+
+
+@pulumi.output_type
 class ComputeNodeGroupErrorInfo(dict):
     """
     An error that occurred during resource provisioning.
@@ -196,6 +287,58 @@ class ComputeNodeGroupErrorInfo(dict):
         The detailed error information.
         """
         return pulumi.get(self, "message")
+
+
+@pulumi.output_type
+class ComputeNodeGroupHealthMonitoring(dict):
+    """
+    Continuous health monitoring of running instances.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "repairAction":
+            suggest = "repair_action"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ComputeNodeGroupHealthMonitoring. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ComputeNodeGroupHealthMonitoring.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ComputeNodeGroupHealthMonitoring.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 mode: 'ComputeNodeGroupHealthMonitoringMode',
+                 repair_action: Optional['ComputeNodeGroupHealthMonitoringRepairAction'] = None):
+        """
+        Continuous health monitoring of running instances.
+
+        :param 'ComputeNodeGroupHealthMonitoringMode' mode: Whether health monitoring is turned on (STANDARD) or off (NONE).
+        :param 'ComputeNodeGroupHealthMonitoringRepairAction' repair_action: The action AWS PCS takes on an instance that fails health monitoring.
+        """
+        pulumi.set(__self__, "mode", mode)
+        if repair_action is not None:
+            pulumi.set(__self__, "repair_action", repair_action)
+
+    @_builtins.property
+    @pulumi.getter
+    def mode(self) -> 'ComputeNodeGroupHealthMonitoringMode':
+        """
+        Whether health monitoring is turned on (STANDARD) or off (NONE).
+        """
+        return pulumi.get(self, "mode")
+
+    @_builtins.property
+    @pulumi.getter(name="repairAction")
+    def repair_action(self) -> Optional['ComputeNodeGroupHealthMonitoringRepairAction']:
+        """
+        The action AWS PCS takes on an instance that fails health monitoring.
+        """
+        return pulumi.get(self, "repair_action")
 
 
 @pulumi.output_type
@@ -237,6 +380,52 @@ class ComputeNodeGroupInstanceConfig(dict):
         The EC2 instance type that AWS PCS can provision in the compute node group.
         """
         return pulumi.get(self, "instance_type")
+
+
+@pulumi.output_type
+class ComputeNodeGroupInstanceHealthChecks(dict):
+    """
+    Health checks that AWS PCS runs on the compute node group's instances.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "deepHealthChecks":
+            suggest = "deep_health_checks"
+        elif key == "healthMonitoring":
+            suggest = "health_monitoring"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ComputeNodeGroupInstanceHealthChecks. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ComputeNodeGroupInstanceHealthChecks.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ComputeNodeGroupInstanceHealthChecks.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 deep_health_checks: Optional['outputs.ComputeNodeGroupDeepHealthChecks'] = None,
+                 health_monitoring: Optional['outputs.ComputeNodeGroupHealthMonitoring'] = None):
+        """
+        Health checks that AWS PCS runs on the compute node group's instances.
+        """
+        if deep_health_checks is not None:
+            pulumi.set(__self__, "deep_health_checks", deep_health_checks)
+        if health_monitoring is not None:
+            pulumi.set(__self__, "health_monitoring", health_monitoring)
+
+    @_builtins.property
+    @pulumi.getter(name="deepHealthChecks")
+    def deep_health_checks(self) -> Optional['outputs.ComputeNodeGroupDeepHealthChecks']:
+        return pulumi.get(self, "deep_health_checks")
+
+    @_builtins.property
+    @pulumi.getter(name="healthMonitoring")
+    def health_monitoring(self) -> Optional['outputs.ComputeNodeGroupHealthMonitoring']:
+        return pulumi.get(self, "health_monitoring")
 
 
 @pulumi.output_type

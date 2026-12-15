@@ -17,6 +17,7 @@ namespace Pulumi.AwsNative.InspectorV2.Outputs
         /// Details specific to updating an integration with GitHub.
         /// </summary>
         public readonly Outputs.CodeSecurityIntegrationUpdateGitHubIntegrationDetail? Github;
+        public readonly Outputs.CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail? GithubEnterpriseServer;
         /// <summary>
         /// Details specific to updating an integration with a self-managed GitLab instance.
         /// </summary>
@@ -26,9 +27,12 @@ namespace Pulumi.AwsNative.InspectorV2.Outputs
         private CodeSecurityIntegrationUpdateDetails(
             Outputs.CodeSecurityIntegrationUpdateGitHubIntegrationDetail? github,
 
+            Outputs.CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetail? githubEnterpriseServer,
+
             Outputs.CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetail? gitlabSelfManaged)
         {
             Github = github;
+            GithubEnterpriseServer = githubEnterpriseServer;
             GitlabSelfManaged = gitlabSelfManaged;
         }
     }

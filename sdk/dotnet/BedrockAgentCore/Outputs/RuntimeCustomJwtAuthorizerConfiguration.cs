@@ -26,6 +26,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Outputs
         public readonly ImmutableArray<string> AllowedClients;
         public readonly ImmutableArray<string> AllowedScopes;
         public readonly Outputs.RuntimeAllowedWorkloadConfiguration? AllowedWorkloadConfiguration;
+        public readonly ImmutableArray<Outputs.RuntimeCertificateConfiguration> CertificateConfigurations;
         public readonly ImmutableArray<Outputs.RuntimeCustomClaimValidationType> CustomClaims;
         /// <summary>
         /// The configuration authorization.
@@ -44,6 +45,8 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Outputs
 
             Outputs.RuntimeAllowedWorkloadConfiguration? allowedWorkloadConfiguration,
 
+            ImmutableArray<Outputs.RuntimeCertificateConfiguration> certificateConfigurations,
+
             ImmutableArray<Outputs.RuntimeCustomClaimValidationType> customClaims,
 
             string discoveryUrl,
@@ -56,6 +59,7 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Outputs
             AllowedClients = allowedClients;
             AllowedScopes = allowedScopes;
             AllowedWorkloadConfiguration = allowedWorkloadConfiguration;
+            CertificateConfigurations = certificateConfigurations;
             CustomClaims = customClaims;
             DiscoveryUrl = discoveryUrl;
             PrivateEndpoint = privateEndpoint;

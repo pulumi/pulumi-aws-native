@@ -590,6 +590,16 @@ export namespace acmpca {
     }
 
     /**
+     * The service affiliation of a service-affiliated certificate authority. A service-affiliated certificate authority issues certificates only for the single AWS service named by its affiliation, and requires UsageMode to be set to SERVICE_AFFILIATED at creation. A certificate authority whose affiliation requires multiple Regions (for example, IAM_WORKLOAD_IDENTITY) is created as a multi-Region primary; its Region replicas are created and managed outside CloudFormation, and while any replica exists the certificate authority cannot be deleted, so stack deletion fails until every replica is removed.
+     */
+    export interface CertificateAuthorityServiceAffiliationArgs {
+        /**
+         * The token that names the single AWS service permitted to issue from the CA.
+         */
+        serviceAffiliationCode: pulumi.Input<string>;
+    }
+
+    /**
      * Structure that contains X.500 distinguished name information for your CA.
      */
     export interface CertificateAuthoritySubjectArgs {
@@ -915,6 +925,16 @@ export namespace acmpca {
 
 export namespace agentregistry {
     /**
+     * The identifier value. Exactly one member is set.
+     */
+    export interface PublisherIdentifierArgs {
+        /**
+         * The fully qualified domain name (RFC 1035/1123) with at least two labels, in lowercase. The service stores domain names in lowercase, so specify the value in lowercase to avoid drift.
+         */
+        domain: pulumi.Input<string>;
+    }
+
+    /**
      * Configuration for the registry's record approval workflow.
      */
     export interface RegistryApprovalConfigurationArgs {
@@ -977,7 +997,7 @@ export namespace agentregistry {
          */
         customClaims?: pulumi.Input<pulumi.Input<inputs.agentregistry.RegistryCustomClaimValidationTypeArgs>[] | undefined>;
         /**
-         * The OpenID Connect discovery URL used to retrieve the identity provider's metadata and signing keys.
+         * The OpenID Connect discovery or OAuth 2.0 authorization server metadata URL used to retrieve the identity provider's metadata and signing keys. The URL contains /.well-known/openid-configuration or /.well-known/oauth-authorization-server, respectively.
          */
         discoveryUrl: pulumi.Input<string>;
     }
@@ -1037,6 +1057,14 @@ export namespace agentregistry {
      */
     export interface RegistryRecordAgentSkillsAdditionalDataArgs {
         skillMd?: pulumi.Input<inputs.agentregistry.RegistryRecordAgentSkillsMdDescriptorArgs | undefined>;
+        /**
+         * The source that the registry synchronizes the full skill package from. You can't set it together with SkillMd.Source or SkillMd Data.
+         */
+        skillPackage?: pulumi.Input<inputs.agentregistry.RegistryRecordAgentSkillsPackageDescriptorArgs | undefined>;
+        /**
+         * The provider-specific settings of the record's skill source.
+         */
+        sourceConfiguration?: pulumi.Input<inputs.agentregistry.RegistryRecordAgentSkillsSourceConfigurationArgs | undefined>;
     }
 
     /**
@@ -1061,6 +1089,26 @@ export namespace agentregistry {
          */
         dataSchemaVersion?: pulumi.Input<string | undefined>;
         source?: pulumi.Input<inputs.agentregistry.RegistryRecordSkillMdSourceArgs | undefined>;
+    }
+
+    /**
+     * The skill package descriptor. It names the source that the registry synchronizes a skill package (a ZIP archive that follows the Agent Skills specification) from. The registry validates the package, stores it, and sets SkillMd Data from the package's SKILL.md.
+     */
+    export interface RegistryRecordAgentSkillsPackageDescriptorArgs {
+        /**
+         * The source of the skill package, as an s3:// URL of a ZIP object.
+         */
+        source?: pulumi.Input<inputs.agentregistry.RegistryRecordSkillMdSourceArgs | undefined>;
+    }
+
+    /**
+     * The provider-specific settings of a skill source. Specify the member that matches the source's provider, such as S3 for an Amazon S3 source.
+     */
+    export interface RegistryRecordAgentSkillsSourceConfigurationArgs {
+        /**
+         * The settings of an Amazon S3 source.
+         */
+        s3: pulumi.Input<inputs.agentregistry.RegistryRecordS3SourceConfigurationArgs>;
     }
 
     /**
@@ -1195,20 +1243,58 @@ export namespace agentregistry {
     }
 
     /**
-     * Source configuration for a SkillMd document. Unlike MCP/A2A sources, SkillMd does not support credential providers.
+     * The settings of a skill source that the registry reads from Amazon S3.
+     */
+    export interface RegistryRecordS3SourceConfigurationArgs {
+        /**
+         * The ID of the AWS account that owns the source bucket. The registry checks that the bucket belongs to this account each time it reads the source. If you omit it for a source that uses an IAM role, the registry expects the bucket in the role's account. A source without a credential provider, which the registry reads as a public object, requires it.
+         */
+        bucketOwnerAccountId?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The source that the registry synchronizes agent skills content from: a SKILL.md document in SkillMd.Source, or a skill package in SkillPackage.Source.
      */
     export interface RegistryRecordSkillMdSourceArgs {
         fromUrl?: pulumi.Input<inputs.agentregistry.RegistryRecordSkillMdSourceFromUrlArgs | undefined>;
     }
 
     /**
-     * URL-based source for SkillMd content (sync is skipped; content is provided inline via Data).
+     * URL-based source of agent skills content. With an s3:// URL, the registry reads the Amazon S3 object when the record is created, and again whenever the URL, the credential provider or the bucket owner changes. Each read replaces the SKILL.md Data and sets the record's Name and Description from the name and description in the SKILL.md frontmatter, so set Name and Description to the same values and don't set SkillMd Data. An https:// URL is a reference URL that the registry doesn't synchronize from: where Amazon S3 skill synchronization is available, the registry accepts an https:// URL only on a record that already stores it, with the content provided inline in SkillMd Data.
      */
     export interface RegistryRecordSkillMdSourceFromUrlArgs {
         /**
-         * URL source for the SkillMd document.
+         * The credential provider that the registry uses to read the source. For an Amazon S3 source, specify an IAM role in your account that the agent-registry.amazonaws.com service principal can assume and that can read the object. Omit it to read a public object, and set SourceConfiguration.S3.BucketOwnerAccountId instead.
+         */
+        credentialProviderConfigurations?: pulumi.Input<pulumi.Input<inputs.agentregistry.RegistryRecordSkillSourceCredentialProviderConfigurationArgs>[] | undefined>;
+        /**
+         * The URL of the source. For synchronization, specify an s3://<bucket>/<key> URL that names one object in a bucket in the same AWS Region as the registry: a SKILL.md object for SkillMd, or a skill package ZIP object for SkillPackage.
          */
         url: pulumi.Input<string>;
+    }
+
+    /**
+     * A credential provider configuration that the registry uses to read an agent skills source. An Amazon S3 source takes an IAM role.
+     */
+    export interface RegistryRecordSkillSourceCredentialProviderConfigurationArgs {
+        /**
+         * The credential provider details.
+         */
+        credentialProvider: pulumi.Input<inputs.agentregistry.RegistryRecordSkillSourceCredentialProviderUnionArgs>;
+        /**
+         * The type of the credential provider.
+         */
+        credentialProviderType: pulumi.Input<enums.agentregistry.RegistryRecordSkillSourceCredentialProviderConfigurationCredentialProviderType>;
+    }
+
+    /**
+     * The credential provider details of an agent skills source. Specify IamCredentialProvider.
+     */
+    export interface RegistryRecordSkillSourceCredentialProviderUnionArgs {
+        /**
+         * The IAM role that the registry assumes to read the source. For an Amazon S3 source, omit Service or set it to s3, and omit Region or set it to the registry's Region.
+         */
+        iamCredentialProvider?: pulumi.Input<inputs.agentregistry.RegistryRecordIamCredentialProviderArgs | undefined>;
     }
 
     /**
@@ -1574,6 +1660,913 @@ export namespace amplify {
          * The prefix setting for the subdomain.
          */
         prefix: pulumi.Input<string>;
+    }
+
+}
+
+export namespace amplifygen3 {
+    /**
+     * Delivery of access logs to CloudWatch Logs.
+     */
+    export interface AppAccessLogCloudWatchLogsConfigArgs {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.AppAccessLogCloudWatchLogsConfigStatus>;
+    }
+
+    /**
+     * Access log delivery settings.
+     */
+    export interface AppAccessLogConfigArgs {
+        /**
+         * Delivery of access logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: pulumi.Input<inputs.amplifygen3.AppAccessLogCloudWatchLogsConfigArgs | undefined>;
+        /**
+         * Delivery of access logs to Amazon S3.
+         */
+        s3Config?: pulumi.Input<inputs.amplifygen3.AppAccessLogS3ConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of access logs to Amazon S3.
+     */
+    export interface AppAccessLogS3ConfigArgs {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.AppAccessLogS3ConfigStatus>;
+    }
+
+    /**
+     * The app's backend. An empty object adds a backend with default settings. Removing it deletes the backend and its data.
+     */
+    export interface AppBackendArgs {
+        /**
+         * Where the migration files are, as a path from the root of the source.
+         */
+        migrationsDirectory?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * How the app's frontend is built.
+     */
+    export interface AppBuildConfigArgs {
+        /**
+         * The command that builds the app.
+         */
+        buildCommand: pulumi.Input<string>;
+        /**
+         * The command that installs dependencies.
+         */
+        installCommand: pulumi.Input<string>;
+        /**
+         * The directory that the build writes its output to.
+         */
+        outputDirectory: pulumi.Input<string>;
+        /**
+         * The directory, relative to the repository root, that the build runs in.
+         */
+        rootDirectory?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Delivery of database logs to CloudWatch Logs.
+     */
+    export interface AppDatabaseCloudWatchLogsConfigArgs {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.AppDatabaseCloudWatchLogsConfigStatus>;
+    }
+
+    /**
+     * Database settings for the environment's backend.
+     */
+    export interface AppDatabaseConfigArgs {
+        /**
+         * The number of days to keep database backups.
+         */
+        backupRetentionDays?: pulumi.Input<number | undefined>;
+        /**
+         * The maximum backend capacity units.
+         */
+        maxBackendCapacityUnits?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Database log delivery settings.
+     */
+    export interface AppDatabaseLogConfigArgs {
+        /**
+         * Delivery of database logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: pulumi.Input<inputs.amplifygen3.AppDatabaseCloudWatchLogsConfigArgs | undefined>;
+        /**
+         * Delivery of database logs to Amazon S3.
+         */
+        s3Config?: pulumi.Input<inputs.amplifygen3.AppDatabaseS3ConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of database logs to Amazon S3.
+     */
+    export interface AppDatabaseS3ConfigArgs {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.AppDatabaseS3ConfigStatus>;
+    }
+
+    /**
+     * How the environment alias routes traffic.
+     */
+    export interface AppEnvironmentAliasConfigArgs {
+        /**
+         * The routing mode.
+         */
+        routingMode?: pulumi.Input<enums.amplifygen3.AppEnvironmentAliasConfigRoutingMode | undefined>;
+    }
+
+    /**
+     * Backend settings for the environment.
+     */
+    export interface AppEnvironmentBackendArgs {
+        /**
+         * The authentication configuration document.
+         */
+        auth?: any | undefined;
+        /**
+         * Database settings for the environment's backend.
+         */
+        database?: pulumi.Input<inputs.amplifygen3.AppDatabaseConfigArgs | undefined>;
+        /**
+         * Database log delivery settings.
+         */
+        databaseLogConfig?: pulumi.Input<inputs.amplifygen3.AppDatabaseLogConfigArgs | undefined>;
+    }
+
+    /**
+     * The source configuration of the environment.
+     */
+    export interface AppEnvironmentSourceConfigArgs {
+        /**
+         * The Git branches the environment deploys from.
+         */
+        gitSource: pulumi.Input<inputs.amplifygen3.AppGitSourceArgs>;
+    }
+
+    /**
+     * An environment variable for one of the app's prescribed environments.
+     */
+    export interface AppEnvironmentVariableArgs {
+        /**
+         * A comment about the environment variable.
+         */
+        comment?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the environment variable.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * Where the environment variable is available.
+         */
+        scope?: pulumi.Input<enums.amplifygen3.AppEnvironmentVariableScope | undefined>;
+        /**
+         * Whether the value is plaintext or sensitive.
+         */
+        type: pulumi.Input<enums.amplifygen3.AppEnvironmentVariableType>;
+        /**
+         * The write-only value of the environment variable.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Web hosting settings for the environment.
+     */
+    export interface AppEnvironmentWebArgs {
+        /**
+         * Access log delivery settings.
+         */
+        accessLogConfig?: pulumi.Input<inputs.amplifygen3.AppAccessLogConfigArgs | undefined>;
+        /**
+         * How the environment alias routes traffic.
+         */
+        environmentAliasConfig?: pulumi.Input<inputs.amplifygen3.AppEnvironmentAliasConfigArgs | undefined>;
+        /**
+         * Skew protection settings.
+         */
+        skewProtectionConfig?: pulumi.Input<inputs.amplifygen3.AppSkewProtectionConfigArgs | undefined>;
+    }
+
+    /**
+     * A GitHub repository source.
+     */
+    export interface AppGitHubSourceArgs {
+        /**
+         * The branch that the production environment deploys. CreateApp uses it only to set the branch patterns of the production and preview environments; the app does not keep it.
+         */
+        productionBranch: pulumi.Input<string>;
+        /**
+         * The URL of the repository.
+         */
+        repositoryUrl: pulumi.Input<string>;
+    }
+
+    /**
+     * A GitLab repository source.
+     */
+    export interface AppGitLabSourceArgs {
+        /**
+         * The owner of the repository.
+         */
+        owner: pulumi.Input<string>;
+        /**
+         * The branch that the production environment deploys. CreateApp uses it only to set the branch patterns of the production and preview environments; the app does not keep it.
+         */
+        productionBranch: pulumi.Input<string>;
+        /**
+         * The URL of the repository.
+         */
+        repositoryUrl: pulumi.Input<string>;
+    }
+
+    /**
+     * The Git branches the environment deploys from.
+     */
+    export interface AppGitSourceArgs {
+        /**
+         * Patterns of the branches that the environment deploys.
+         */
+        branchMatchPatterns: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * The Git events that start a deployment.
+         */
+        deploymentTriggerEvents?: pulumi.Input<pulumi.Input<enums.amplifygen3.AppGitSourceDeploymentTriggerEventsItem>[] | undefined>;
+    }
+
+    /**
+     * How deployments roll out to the environment.
+     */
+    export interface AppGradualRolloutConfigArgs {
+        /**
+         * A preset gradual rollout strategy.
+         */
+        presetConfig: pulumi.Input<inputs.amplifygen3.AppPresetConfigArgs>;
+    }
+
+    /**
+     * The network connectors that the environment's build and runtime compute use.
+     */
+    export interface AppNetworkConfigArgs {
+        /**
+         * The ARN of the network connector that builds use.
+         */
+        buildNetworkConnectorArn?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the network connector that runtime compute uses.
+         */
+        computeNetworkConnectorArn?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Configuration of one of the two environments that every app has.
+     */
+    export interface AppPrescribedEnvironmentArgs {
+        /**
+         * Backend settings for the environment.
+         */
+        backend?: pulumi.Input<inputs.amplifygen3.AppEnvironmentBackendArgs | undefined>;
+        /**
+         * When the environment was created.
+         */
+        createdAt?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the environment.
+         */
+        environmentArn?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the environment.
+         */
+        environmentName?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the IAM role that the environment's compute assumes.
+         */
+        environmentRoleArn: pulumi.Input<string>;
+        /**
+         * SCOPED limits the role with session policies; FULL assumes it with its full permissions.
+         */
+        environmentRolePermissionMode?: pulumi.Input<enums.amplifygen3.AppPrescribedEnvironmentEnvironmentRolePermissionMode | undefined>;
+        /**
+         * Environment variables for the environment. Changes take effect on the next deployment.
+         */
+        environmentVariables?: pulumi.Input<pulumi.Input<inputs.amplifygen3.AppEnvironmentVariableArgs>[] | undefined>;
+        /**
+         * How deployments roll out to the environment.
+         */
+        gradualRolloutConfig?: pulumi.Input<inputs.amplifygen3.AppGradualRolloutConfigArgs | undefined>;
+        /**
+         * The network connectors that the environment's build and runtime compute use.
+         */
+        networkConfig?: pulumi.Input<inputs.amplifygen3.AppNetworkConfigArgs | undefined>;
+        /**
+         * The source configuration of the environment.
+         */
+        sourceConfig?: pulumi.Input<inputs.amplifygen3.AppEnvironmentSourceConfigArgs | undefined>;
+        /**
+         * WAF log delivery settings.
+         */
+        wafLogConfigs?: pulumi.Input<pulumi.Input<inputs.amplifygen3.AppWafLogConfigArgs>[] | undefined>;
+        /**
+         * Web hosting settings for the environment.
+         */
+        web?: pulumi.Input<inputs.amplifygen3.AppEnvironmentWebArgs | undefined>;
+    }
+
+    /**
+     * A preset gradual rollout strategy.
+     */
+    export interface AppPresetConfigArgs {
+        /**
+         * The rollout preset.
+         */
+        preset: pulumi.Input<enums.amplifygen3.AppPresetConfigPreset>;
+    }
+
+    /**
+     * Skew protection settings.
+     */
+    export interface AppSkewProtectionConfigArgs {
+        /**
+         * The maximum age of the skew protection cookie, in seconds.
+         */
+        cookieMaxAgeSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * Whether skew protection is enabled.
+         */
+        status?: pulumi.Input<enums.amplifygen3.AppSkewProtectionConfigStatus | undefined>;
+    }
+
+    /**
+     * The Git repository the app builds from. Specify exactly one source.
+     */
+    export interface AppSourceConfigArgs {
+        /**
+         * A GitHub repository source.
+         */
+        gitHubSource?: pulumi.Input<inputs.amplifygen3.AppGitHubSourceArgs | undefined>;
+        /**
+         * A GitLab repository source.
+         */
+        gitLabSource?: pulumi.Input<inputs.amplifygen3.AppGitLabSourceArgs | undefined>;
+    }
+
+    /**
+     * Delivery of WAF logs to CloudWatch Logs.
+     */
+    export interface AppWafCloudWatchLogsConfigArgs {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Which requests to log.
+         */
+        scope?: pulumi.Input<enums.amplifygen3.AppWafCloudWatchLogsConfigScope | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.AppWafCloudWatchLogsConfigStatus>;
+    }
+
+    /**
+     * WAF log delivery settings.
+     */
+    export interface AppWafLogConfigArgs {
+        /**
+         * Delivery of WAF logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: pulumi.Input<inputs.amplifygen3.AppWafCloudWatchLogsConfigArgs | undefined>;
+        /**
+         * Delivery of WAF logs to Amazon S3.
+         */
+        s3Config?: pulumi.Input<inputs.amplifygen3.AppWafS3ConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of WAF logs to Amazon S3.
+     */
+    export interface AppWafS3ConfigArgs {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Which requests to log.
+         */
+        scope?: pulumi.Input<enums.amplifygen3.AppWafS3ConfigScope | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.AppWafS3ConfigStatus>;
+    }
+
+    /**
+     * Web hosting settings for the app.
+     */
+    export interface AppWebArgs {
+        /**
+         * How the app's frontend is built.
+         */
+        buildConfig?: pulumi.Input<inputs.amplifygen3.AppBuildConfigArgs | undefined>;
+    }
+
+    /**
+     * Routes the domain to an alias of an environment.
+     */
+    export interface DomainAssociationAliasRoutingArgs {
+        /**
+         * The ARN of the alias.
+         */
+        aliasArn: pulumi.Input<string>;
+    }
+
+    /**
+     * Redirects requests for the domain to a URL.
+     */
+    export interface DomainAssociationRedirectRoutingArgs {
+        /**
+         * The HTTP status code of the redirect.
+         */
+        statusCode: pulumi.Input<enums.amplifygen3.DomainAssociationRedirectRoutingStatusCode>;
+        /**
+         * The URL to redirect to.
+         */
+        targetUrl: pulumi.Input<string>;
+    }
+
+    /**
+     * Where requests for the domain go. Specify exactly one of Alias and Redirect.
+     */
+    export interface DomainAssociationRoutingArgs {
+        /**
+         * Routes the domain to an alias of an environment.
+         */
+        alias?: pulumi.Input<inputs.amplifygen3.DomainAssociationAliasRoutingArgs | undefined>;
+        /**
+         * Redirects requests for the domain to a URL.
+         */
+        redirect?: pulumi.Input<inputs.amplifygen3.DomainAssociationRedirectRoutingArgs | undefined>;
+    }
+
+    /**
+     * Delivery of access logs to CloudWatch Logs.
+     */
+    export interface EnvironmentAccessLogCloudWatchLogsConfigArgs {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.EnvironmentAccessLogCloudWatchLogsConfigStatus>;
+    }
+
+    /**
+     * Access log delivery settings.
+     */
+    export interface EnvironmentAccessLogConfigArgs {
+        /**
+         * Delivery of access logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentAccessLogCloudWatchLogsConfigArgs | undefined>;
+        /**
+         * Delivery of access logs to Amazon S3.
+         */
+        s3Config?: pulumi.Input<inputs.amplifygen3.EnvironmentAccessLogS3ConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of access logs to Amazon S3.
+     */
+    export interface EnvironmentAccessLogS3ConfigArgs {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.EnvironmentAccessLogS3ConfigStatus>;
+    }
+
+    /**
+     * How the environment alias routes traffic.
+     */
+    export interface EnvironmentAliasConfigArgs {
+        /**
+         * The routing mode.
+         */
+        routingMode?: pulumi.Input<enums.amplifygen3.EnvironmentAliasConfigRoutingMode | undefined>;
+    }
+
+    /**
+     * Backend settings for the environment.
+     */
+    export interface EnvironmentBackendArgs {
+        /**
+         * The authentication configuration document.
+         */
+        auth?: any | undefined;
+        /**
+         * Database settings for the environment's backend.
+         */
+        database?: pulumi.Input<inputs.amplifygen3.EnvironmentDatabaseConfigArgs | undefined>;
+        /**
+         * Database log delivery settings.
+         */
+        databaseLogConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentDatabaseLogConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of database logs to CloudWatch Logs.
+     */
+    export interface EnvironmentDatabaseCloudWatchLogsConfigArgs {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.EnvironmentDatabaseCloudWatchLogsConfigStatus>;
+    }
+
+    /**
+     * Database settings for the environment's backend.
+     */
+    export interface EnvironmentDatabaseConfigArgs {
+        /**
+         * The number of days to keep database backups.
+         */
+        backupRetentionDays?: pulumi.Input<number | undefined>;
+        /**
+         * The maximum backend capacity units.
+         */
+        maxBackendCapacityUnits?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Database log delivery settings.
+     */
+    export interface EnvironmentDatabaseLogConfigArgs {
+        /**
+         * Delivery of database logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentDatabaseCloudWatchLogsConfigArgs | undefined>;
+        /**
+         * Delivery of database logs to Amazon S3.
+         */
+        s3Config?: pulumi.Input<inputs.amplifygen3.EnvironmentDatabaseS3ConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of database logs to Amazon S3.
+     */
+    export interface EnvironmentDatabaseS3ConfigArgs {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.EnvironmentDatabaseS3ConfigStatus>;
+    }
+
+    /**
+     * The Git branches the environment deploys from.
+     */
+    export interface EnvironmentGitSourceArgs {
+        /**
+         * Patterns of the branches that the environment deploys.
+         */
+        branchMatchPatterns: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * The Git events that start a deployment.
+         */
+        deploymentTriggerEvents?: pulumi.Input<pulumi.Input<enums.amplifygen3.EnvironmentGitSourceDeploymentTriggerEventsItem>[] | undefined>;
+    }
+
+    /**
+     * How deployments roll out to the environment.
+     */
+    export interface EnvironmentGradualRolloutConfigArgs {
+        /**
+         * A preset gradual rollout strategy.
+         */
+        presetConfig: pulumi.Input<inputs.amplifygen3.EnvironmentPresetConfigArgs>;
+    }
+
+    /**
+     * The network connectors that the environment's build and runtime compute use.
+     */
+    export interface EnvironmentNetworkConfigArgs {
+        /**
+         * The ARN of the network connector that builds use.
+         */
+        buildNetworkConnectorArn?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the network connector that runtime compute uses.
+         */
+        computeNetworkConnectorArn?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * A preset gradual rollout strategy.
+     */
+    export interface EnvironmentPresetConfigArgs {
+        /**
+         * The rollout preset.
+         */
+        preset: pulumi.Input<enums.amplifygen3.EnvironmentPresetConfigPreset>;
+    }
+
+    /**
+     * Skew protection settings.
+     */
+    export interface EnvironmentSkewProtectionConfigArgs {
+        /**
+         * The maximum age of the skew protection cookie, in seconds.
+         */
+        cookieMaxAgeSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * Whether skew protection is enabled.
+         */
+        status?: pulumi.Input<enums.amplifygen3.EnvironmentSkewProtectionConfigStatus | undefined>;
+    }
+
+    /**
+     * The source configuration of the environment.
+     */
+    export interface EnvironmentSourceConfigArgs {
+        /**
+         * The Git branches the environment deploys from.
+         */
+        gitSource: pulumi.Input<inputs.amplifygen3.EnvironmentGitSourceArgs>;
+    }
+
+    /**
+     * An environment variable for the environment.
+     */
+    export interface EnvironmentVariableArgs {
+        /**
+         * A comment about the environment variable.
+         */
+        comment?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the environment variable.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * Where the environment variable is available.
+         */
+        scope?: pulumi.Input<enums.amplifygen3.EnvironmentVariableScope | undefined>;
+        /**
+         * Whether the value is plaintext or sensitive.
+         */
+        type: pulumi.Input<enums.amplifygen3.EnvironmentVariableType>;
+        /**
+         * The write-only value of the environment variable.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Delivery of WAF logs to CloudWatch Logs.
+     */
+    export interface EnvironmentWafCloudWatchLogsConfigArgs {
+        /**
+         * The ARN of the log group that receives the logs.
+         */
+        logGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Which requests to log.
+         */
+        scope?: pulumi.Input<enums.amplifygen3.EnvironmentWafCloudWatchLogsConfigScope | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.EnvironmentWafCloudWatchLogsConfigStatus>;
+    }
+
+    /**
+     * WAF log delivery settings.
+     */
+    export interface EnvironmentWafLogConfigArgs {
+        /**
+         * Delivery of WAF logs to CloudWatch Logs.
+         */
+        cloudWatchLogsConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentWafCloudWatchLogsConfigArgs | undefined>;
+        /**
+         * Delivery of WAF logs to Amazon S3.
+         */
+        s3Config?: pulumi.Input<inputs.amplifygen3.EnvironmentWafS3ConfigArgs | undefined>;
+    }
+
+    /**
+     * Delivery of WAF logs to Amazon S3.
+     */
+    export interface EnvironmentWafS3ConfigArgs {
+        /**
+         * The ARN of the bucket that receives the logs.
+         */
+        bucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The percentage of requests to log, from 0 to 100.
+         */
+        samplingRate?: pulumi.Input<number | undefined>;
+        /**
+         * Which requests to log.
+         */
+        scope?: pulumi.Input<enums.amplifygen3.EnvironmentWafS3ConfigScope | undefined>;
+        /**
+         * Whether delivery is enabled.
+         */
+        status: pulumi.Input<enums.amplifygen3.EnvironmentWafS3ConfigStatus>;
+    }
+
+    /**
+     * Web hosting settings for the environment.
+     */
+    export interface EnvironmentWebArgs {
+        /**
+         * Access log delivery settings.
+         */
+        accessLogConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentAccessLogConfigArgs | undefined>;
+        /**
+         * How the environment alias routes traffic.
+         */
+        environmentAliasConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentAliasConfigArgs | undefined>;
+        /**
+         * Skew protection settings.
+         */
+        skewProtectionConfig?: pulumi.Input<inputs.amplifygen3.EnvironmentSkewProtectionConfigArgs | undefined>;
+    }
+
+    /**
+     * An Amazon Bedrock model integration.
+     */
+    export interface IntegrationConfigurationBedrockConfigurationArgs {
+        /**
+         * The ID of the foundation model or system-defined inference profile.
+         */
+        modelId?: pulumi.Input<string | undefined>;
+        /**
+         * The Region that apps invoke Amazon Bedrock in.
+         */
+        regionName: pulumi.Input<string>;
+    }
+
+    /**
+     * A custom resource integration.
+     */
+    export interface IntegrationConfigurationCustomConfigurationArgs {
+        /**
+         * The ARN of the custom resource, when the target is ARN-addressable.
+         */
+        resourceArn?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * An Amazon Aurora DSQL cluster integration.
+     */
+    export interface IntegrationConfigurationDsqlConfigurationArgs {
+        /**
+         * The ARN of the Aurora DSQL cluster.
+         */
+        clusterArn: pulumi.Input<string>;
+        /**
+         * The database user that apps connect as.
+         */
+        databaseUser: pulumi.Input<string>;
+    }
+
+    /**
+     * An environment variable the integration provides to connected apps. For a custom integration, the customer defines each variable with Value and Type. For other integration types, the type provides the variables, and an entry can only rename one with KeyOverride.
+     */
+    export interface IntegrationConfigurationEnvironmentVariableArgs {
+        /**
+         * The name of a variable the integration type provides.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * The name that connected apps see the variable as, in place of Key. Must differ from Key. Required for integration types other than custom.
+         */
+        keyOverride?: pulumi.Input<string | undefined>;
+        /**
+         * Whether a custom integration's variable value is plaintext or sensitive. Required for custom integrations and can't be changed for an existing Key. Not allowed for other integration types.
+         */
+        type?: pulumi.Input<enums.amplifygen3.IntegrationConfigurationEnvironmentVariableType | undefined>;
+        /**
+         * The value of a custom integration's variable. Write-only. CloudFormation can't detect drift on it. Not allowed for other integration types.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The resource the integration targets. Specify exactly one member, matching IntegrationTypeId.
+     */
+    export interface IntegrationConfigurationResourceConfigurationArgs {
+        /**
+         * An Amazon Bedrock model. Use with integration type aws:bedrock:model.
+         */
+        bedrock?: pulumi.Input<inputs.amplifygen3.IntegrationConfigurationBedrockConfigurationArgs | undefined>;
+        /**
+         * A custom resource. Use with integration type custom.
+         */
+        custom?: pulumi.Input<inputs.amplifygen3.IntegrationConfigurationCustomConfigurationArgs | undefined>;
+        /**
+         * An Aurora DSQL cluster. Use with integration type aws:dsql:cluster.
+         */
+        dsql?: pulumi.Input<inputs.amplifygen3.IntegrationConfigurationDsqlConfigurationArgs | undefined>;
+        /**
+         * An Amazon S3 bucket. Use with integration type aws:s3:bucket.
+         */
+        s3?: pulumi.Input<inputs.amplifygen3.IntegrationConfigurationS3ConfigurationArgs | undefined>;
+    }
+
+    /**
+     * An Amazon S3 bucket integration.
+     */
+    export interface IntegrationConfigurationS3ConfigurationArgs {
+        /**
+         * The ARN of the Amazon S3 bucket.
+         */
+        bucketArn: pulumi.Input<string>;
     }
 
 }
@@ -2258,6 +3251,51 @@ export namespace apigateway {
         stageName?: pulumi.Input<string | undefined>;
     }
 
+    export interface AuthorizerJwtAdditionalClaimArgs {
+        /**
+         * The claim name. Can't be iss, aud, exp, nbf, iat, scope or scp.
+         */
+        claimName: pulumi.Input<string>;
+        /**
+         * The value the claim must have. Leave it out to check only that the claim is present.
+         */
+        expectedValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The claim's format. SINGLE_STRING is the only format.
+         */
+        format: pulumi.Input<string>;
+        /**
+         * Whether the token must carry the claim. Defaults to false.
+         */
+        required?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface AuthorizerJwtConfigurationArgs {
+        /**
+         * The signing algorithms the authorizer accepts: RS256, RS384, RS512, ES256, ES384 or ES512.
+         */
+        defaultAlgorithms: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * The token issuers the authorizer accepts.
+         */
+        issuers: pulumi.Input<pulumi.Input<inputs.apigateway.AuthorizerJwtIssuerArgs>[]>;
+    }
+
+    export interface AuthorizerJwtIssuerArgs {
+        /**
+         * Other claims the token must carry.
+         */
+        additionalClaims?: pulumi.Input<pulumi.Input<inputs.apigateway.AuthorizerJwtAdditionalClaimArgs>[] | undefined>;
+        /**
+         * The values that the token's aud claim must contain at least one of.
+         */
+        audiences: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * The HTTPS URL that the token's iss claim must match.
+         */
+        issuer: pulumi.Input<string>;
+    }
+
     /**
      * The ``AccessLogSetting`` property type specifies settings for logging access in this stage.
      *  ``AccessLogSetting`` is a property of the [StageDescription](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigateway-deployment-stagedescription.html) property type.
@@ -2311,7 +3349,7 @@ export namespace apigateway {
     }
 
     /**
-     * The ``MethodSetting`` property type configures settings for all methods in a stage.
+     * The ``MethodSetting`` property type configures settings for all methods in a stage. If you modify this property type, you must create a new deployment for your API.
      *  The ``MethodSettings`` property of the [Amazon API Gateway Deployment StageDescription](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-apigateway-deployment-stagedescription.html) property type contains a list of ``MethodSetting`` property types.
      */
     export interface DeploymentMethodSettingArgs {
@@ -3160,6 +4198,291 @@ export namespace apigatewayv2 {
          */
         throttlingRateLimit?: pulumi.Input<number | undefined>;
     }
+}
+
+export namespace apiportal {
+    /**
+     * Identifies a discovered API by its source resource, method, hostname, port, and path.
+     */
+    export interface ManagedApiApiSignatureArgs {
+        /**
+         * The front-door hostname of the API.
+         */
+        hostname: pulumi.Input<string>;
+        /**
+         * The HTTP method of the API.
+         */
+        method: pulumi.Input<enums.apiportal.ManagedApiApiSignatureMethod>;
+        /**
+         * The route path of the API.
+         */
+        path: pulumi.Input<string>;
+        /**
+         * The port the API is served on.
+         */
+        port: pulumi.Input<number>;
+        /**
+         * ARN of the source-service resource (API Gateway stage, load balancer, or CloudFront distribution).
+         */
+        resourceArn: pulumi.Input<string>;
+    }
+
+    /**
+     * Scopes organization-wide discovery. Exactly one of ExclusionFilters or InclusionFilters is set.
+     */
+    export interface OrganizationDiscoveryConfigurationDiscoveryFiltersArgs {
+        exclusionFilters?: pulumi.Input<inputs.apiportal.OrganizationDiscoveryConfigurationExclusionFiltersArgs | undefined>;
+        inclusionFilters?: pulumi.Input<inputs.apiportal.OrganizationDiscoveryConfigurationInclusionFiltersArgs | undefined>;
+    }
+
+    /**
+     * Resources matching any of these filters are excluded from discovery.
+     */
+    export interface OrganizationDiscoveryConfigurationExclusionFiltersArgs {
+        /**
+         * AWS account IDs to exclude from discovery.
+         */
+        accountIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Organizational unit IDs to exclude from discovery.
+         */
+        organizationalUnitIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Resource ARNs to exclude from discovery.
+         */
+        resourceArns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * Only resources matching any of these filters are included in discovery.
+     */
+    export interface OrganizationDiscoveryConfigurationInclusionFiltersArgs {
+        /**
+         * AWS account IDs to include in discovery.
+         */
+        accountIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Organizational unit IDs to include in discovery.
+         */
+        organizationalUnitIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * Represents a domain name and certificate for a portal.
+     */
+    export interface PortalAcmManagedArgs {
+        /**
+         * The certificate ARN.
+         */
+        certificateArn: pulumi.Input<string>;
+        /**
+         * The domain name.
+         */
+        domainName: pulumi.Input<string>;
+    }
+
+    /**
+     * Represents an authorization configuration for a portal.
+     */
+    export interface PortalAuthorizationArgs {
+        authorizationConfig: pulumi.Input<inputs.apiportal.PortalAuthorizationConfigArgs>;
+        /**
+         * Whether fine-grained access control is enforced for the portal. No default: the template states the posture explicitly.
+         */
+        fineGrainedAccessControl: pulumi.Input<enums.apiportal.PortalAuthorizationFineGrainedAccessControl>;
+    }
+
+    /**
+     * Exactly one of the members is set: None for no authorization, or CognitoConfig for Amazon Cognito.
+     */
+    export interface PortalAuthorizationConfigArgs {
+        cognitoConfig?: pulumi.Input<inputs.apiportal.PortalCognitoConfigArgs | undefined>;
+        none?: pulumi.Input<inputs.apiportal.PortalNoneArgs | undefined>;
+    }
+
+    /**
+     * The configuration for using Amazon Cognito user pools to control access to your portal.
+     */
+    export interface PortalCognitoConfigArgs {
+        /**
+         * The app client ID.
+         */
+        appClientId: pulumi.Input<string>;
+        /**
+         * The user pool ARN.
+         */
+        userPoolArn: pulumi.Input<string>;
+        /**
+         * The user pool domain.
+         */
+        userPoolDomain: pulumi.Input<string>;
+    }
+
+    /**
+     * Contains the content that is visible to portal consumers including the themes, display names, and description.
+     */
+    export interface PortalContentArgs {
+        /**
+         * A description of the portal.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * The display name for the portal.
+         */
+        displayName: pulumi.Input<string>;
+        theme: pulumi.Input<inputs.apiportal.PortalThemeArgs>;
+    }
+
+    /**
+     * Represents custom colors for a published portal.
+     */
+    export interface PortalCustomColorsArgs {
+        accentColor: pulumi.Input<string>;
+        backgroundColor: pulumi.Input<string>;
+        errorValidationColor: pulumi.Input<string>;
+        headerColor: pulumi.Input<string>;
+        navigationColor: pulumi.Input<string>;
+        textColor: pulumi.Input<string>;
+    }
+
+    /**
+     * Represents an endpoint configuration for a portal.
+     */
+    export interface PortalEndpointConfigurationArgs {
+        acmManaged?: pulumi.Input<inputs.apiportal.PortalAcmManagedArgs | undefined>;
+        /**
+         * The ARN of the ACM certificate.
+         */
+        certificateArn?: pulumi.Input<string | undefined>;
+        /**
+         * The domain name.
+         */
+        domainName?: pulumi.Input<string | undefined>;
+        none?: pulumi.Input<inputs.apiportal.PortalNoneArgs | undefined>;
+        /**
+         * The portal default domain name. Generated and managed by API Portal.
+         */
+        portalDefaultDomainName?: pulumi.Input<string | undefined>;
+        /**
+         * The portal domain hosted zone identifier.
+         */
+        portalDomainHostedZoneId?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Provide no authorization for your portal. This makes your portal publicly accessible on the web.
+     */
+    export interface PortalNoneArgs {
+    }
+
+    /**
+     * Defines the theme for a portal.
+     */
+    export interface PortalThemeArgs {
+        customColors: pulumi.Input<inputs.apiportal.PortalCustomColorsArgs>;
+        /**
+         * The timestamp when the logo was last uploaded.
+         */
+        logoUploadedAt?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Three-mode content: write with either Overrides or None; the service populates ApiUrl, OperationName and Body on Read.
+     */
+    export interface ProductApiPageDisplayContentArgs {
+        /**
+         * Service-rendered API URL. Read-only.
+         */
+        apiUrl?: pulumi.Input<string | undefined>;
+        /**
+         * Service-rendered documentation body. Read-only.
+         */
+        body?: pulumi.Input<string | undefined>;
+        none?: pulumi.Input<inputs.apiportal.ProductApiPageNoneArgs | undefined>;
+        /**
+         * Service-rendered operation name. Read-only.
+         */
+        operationName?: pulumi.Input<string | undefined>;
+        overrides?: pulumi.Input<inputs.apiportal.ProductApiPageDisplayContentOverridesArgs | undefined>;
+    }
+
+    /**
+     * Customer-supplied overrides for the service-rendered API documentation.
+     */
+    export interface ProductApiPageDisplayContentOverridesArgs {
+        /**
+         * Override for the API URL.
+         */
+        apiUrl?: pulumi.Input<string | undefined>;
+        /**
+         * Override for the documentation body.
+         */
+        body?: pulumi.Input<string | undefined>;
+        /**
+         * Override for the operation name.
+         */
+        operationName?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Marker selecting the default service-rendered content with no overrides.
+     */
+    export interface ProductApiPageNoneArgs {
+    }
+
+    /**
+     * Configuration controlling how APIs are selected for the product.
+     */
+    export interface ProductApiSelectionConfigurationArgs {
+        /**
+         * The mode used to select APIs for the product.
+         */
+        apiSelectionMode: pulumi.Input<enums.apiportal.ProductApiSelectionConfigurationApiSelectionMode>;
+        /**
+         * The filters that select the product's Managed APIs. Required for RULE_BASED, rejected for CUSTOM. Filters are combined with AND, the values within one filter with OR, and evaluated only over the account's Managed APIs. Replaced as a whole on update, not merged.
+         */
+        ruleFilters?: pulumi.Input<pulumi.Input<inputs.apiportal.ProductRuleFilterArgs>[] | undefined>;
+    }
+
+    /**
+     * A named grouping of ProductApiPage ARNs inside DisplayOrder.Contents. To represent a labeled placeholder section without endpoints, supply an empty ProductApiPageArns list.
+     */
+    export interface ProductDisplayOrderSectionArgs {
+        /**
+         * Ordered ProductApiPage ARNs shown under this section. Required; use an empty list for a placeholder section.
+         */
+        productApiPageArns: pulumi.Input<pulumi.Input<string>[]>;
+        sectionName: pulumi.Input<string>;
+    }
+
+    /**
+     * The displayed content of the product page.
+     */
+    export interface ProductPageDisplayContentArgs {
+        /**
+         * Markdown-formatted body of the product page.
+         */
+        body: pulumi.Input<string>;
+        /**
+         * The title of the product page.
+         */
+        title: pulumi.Input<string>;
+    }
+
+    /**
+     * A filter that selects Managed APIs by one attribute. Values are compared to the attribute as literals: exact and case-sensitive, no wildcards.
+     */
+    export interface ProductRuleFilterArgs {
+        /**
+         * The Managed API attribute to match on.
+         */
+        key: pulumi.Input<enums.apiportal.ProductRuleFilterKey>;
+        /**
+         * The values to match. The filter matches when the attribute equals any of them.
+         */
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
 }
 
 export namespace appconfig {
@@ -4941,14 +6264,44 @@ export namespace appflow {
 }
 
 export namespace appintegrations {
+    /**
+     * The authentication settings that Connect Customer uses to call an external application endpoint.
+     */
+    export interface ApplicationAuthConfigArgs {
+        /**
+         * The value that Connect Customer uses as the audience (aud) claim of the JSON Web Token (JWT) that it issues. You can specify it only when AuthType is CONNECT_JWT. If you don't specify it, the audience is the AccessUrl of the application. The value can't contain connect.amazonaws.com.
+         */
+        audienceOverride?: pulumi.Input<string | undefined>;
+        /**
+         * The type of authentication that Connect Customer uses to call the external application endpoint. Required for A2A_SERVER applications. API_KEY uses the AWS Secrets Manager secret in CredentialProviderIdentifier. CONNECT_JWT issues a short-lived, signed JSON Web Token (JWT) and doesn't need a stored credential.
+         */
+        authType: pulumi.Input<enums.appintegrations.ApplicationAuthConfigAuthType>;
+        /**
+         * The ARN of the AWS Secrets Manager secret that stores the credentials. The secret must be accessible to Connect Customer. Required when AuthType is API_KEY. Don't specify it when AuthType is CONNECT_JWT.
+         */
+        credentialProviderIdentifier?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The configuration settings for the application.
+     */
     export interface ApplicationConfigArgs {
         contactHandling?: pulumi.Input<inputs.appintegrations.ApplicationContactHandlingArgs | undefined>;
     }
 
+    /**
+     * The contact handling configuration for the application.
+     */
     export interface ApplicationContactHandlingArgs {
-        scope: pulumi.Input<enums.appintegrations.ApplicationContactHandlingScope>;
+        /**
+         * Indicates whether the application refreshes for each contact or refreshes only with each new browser session.
+         */
+        scope?: pulumi.Input<enums.appintegrations.ApplicationContactHandlingScope | undefined>;
     }
 
+    /**
+     * The external URL source for the application.
+     */
     export interface ApplicationExternalUrlConfigArgs {
         /**
          * The URL to access the application.
@@ -4960,19 +6313,28 @@ export namespace appintegrations {
         approvedOrigins?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
+    /**
+     * The iframe configuration for the application.
+     */
     export interface ApplicationIframeConfigArgs {
+        /**
+         * The list of features that are allowed in the iframe.
+         */
         allow?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The list of sandbox attributes for the iframe.
+         */
         sandbox?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     /**
-     * Application source config
+     * The configuration for where the application should be loaded from.
      */
     export interface ApplicationSourceConfigPropertiesArgs {
         /**
          * The external URL source for the application.
          */
-        externalUrlConfig: pulumi.Input<inputs.appintegrations.ApplicationExternalUrlConfigArgs>;
+        externalUrlConfig?: pulumi.Input<inputs.appintegrations.ApplicationExternalUrlConfigArgs | undefined>;
     }
 
     /**
@@ -6917,6 +8279,50 @@ export namespace appstream {
         vpceId: pulumi.Input<string>;
     }
 
+    /**
+     * The configuration for agent access on an image builder. Agent access enables AI agents to interact with the image builder desktop.
+     */
+    export interface ImageBuilderAgentAccessConfigArgs {
+        /**
+         * The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. Required when ScreenshotsUploadEnabled is true.
+         */
+        s3BucketArn?: pulumi.Input<string | undefined>;
+        /**
+         * The image format for agent screen captures.
+         */
+        screenImageFormat: pulumi.Input<string>;
+        /**
+         * The screen resolution for the agent streaming environment.
+         */
+        screenResolution: pulumi.Input<string>;
+        /**
+         * Indicates whether screenshot uploads to Amazon S3 are enabled for agent sessions.
+         */
+        screenshotsUploadEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The list of agent access settings that define permissions for each agent action. You must specify at least one setting. Agent actions that aren't listed are disabled, so list only the actions that you enable.
+         */
+        settings: pulumi.Input<pulumi.Input<inputs.appstream.ImageBuilderAgentAccessSettingArgs>[]>;
+        /**
+         * The user control mode for agent sessions. This setting determines how users can interact with agent sessions. Valid values are VIEW_ONLY, VIEW_STOP, and DISABLED.
+         */
+        userControlMode?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * A permission setting for an agent action. Each setting specifies an agent action and whether it is enabled or disabled.
+     */
+    export interface ImageBuilderAgentAccessSettingArgs {
+        /**
+         * The agent action to configure. Valid values are COMPUTER_VISION, COMPUTER_INPUT, and FORWARD_MCP_TOOLS. COMPUTER_VISION allows agents to take screenshots of the desktop. COMPUTER_INPUT allows agents to click, type, and scroll on the desktop and requires COMPUTER_VISION to also be enabled. FORWARD_MCP_TOOLS allows agents to interact with applications and the desktop operating system through direct MCP calls rather than using computer use tools.
+         */
+        agentAction: pulumi.Input<string>;
+        /**
+         * Whether the agent action is enabled or disabled.
+         */
+        permission: pulumi.Input<string>;
+    }
+
     export interface ImageBuilderDomainJoinInfoArgs {
         /**
          * The fully qualified name of the directory (for example, corp.example.com).
@@ -6962,7 +8368,15 @@ export namespace appstream {
      */
     export interface StackAgentAccessConfigArgs {
         /**
-         * The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. Required when ScreenshotsUploadEnabled is true.
+         * The Amazon Resource Name (ARN) of the customer managed symmetric encryption KMS key that encrypts Replay Session artifacts while WorkSpaces Applications processes them. The key must be in the same Region as the stack, and ReplaySessionEnabled must be true. To remove the key, use AttributesToDelete with the AGENT_ACCESS_CONFIG_KMS_KEY_ARN value.
+         */
+        kmsKeyArn?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether Replay Session is enabled for agent sessions. WorkSpaces Applications delivers a video combining session screenshots, a transcript, and a report for each session. Requires the COMPUTER_VISION agent action. Setting this attribute to false also removes the KmsKeyArn value from the stack.
+         */
+        replaySessionEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots and Replay Session artifacts are stored. Required when ScreenshotsUploadEnabled or ReplaySessionEnabled is true.
          */
         s3BucketArn?: pulumi.Input<string | undefined>;
         /**
@@ -8400,6 +9814,31 @@ export namespace arczonalshift {
          */
         outcomeAlarms: pulumi.Input<pulumi.Input<inputs.arczonalshift.ZonalAutoshiftConfigurationControlConditionArgs>[]>;
     }
+}
+
+export namespace assurance {
+    /**
+     * Identity store configuration for the environment. AWS Assurance creates and manages the IAM Identity Center application on the customer's behalf.
+     */
+    export interface EnvironmentIdentityStoreArgs {
+        /**
+         * ARN of the IAM Identity Center application created and managed by AWS Assurance.
+         */
+        applicationArn?: pulumi.Input<string | undefined>;
+        /**
+         * IAM role assumed via Trusted Identity Propagation to vend credentials for Identity Center users.
+         */
+        identityCenterRole: pulumi.Input<string>;
+        /**
+         * ARN of the customer's IAM Identity Center instance.
+         */
+        instanceArn: pulumi.Input<string>;
+        /**
+         * Region of the IAM Identity Center instance.
+         */
+        region?: pulumi.Input<string | undefined>;
+    }
+
 }
 
 export namespace athena {
@@ -11055,6 +12494,449 @@ export namespace backup {
     }
 }
 
+export namespace backupexternal {
+    /**
+     * Network configuration for the appliance. Subnet-level settings are fixed at create time; DNS, NTP, and domain settings can be updated.
+     */
+    export interface ApplianceNetworkConfigurationArgs {
+        /**
+         * The DNS servers for the appliance.
+         */
+        dnsServers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The DNS domain name for the appliance.
+         */
+        domainName?: pulumi.Input<string | undefined>;
+        /**
+         * The NTP servers for the appliance.
+         */
+        ntpServers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The DNS search domains for the appliance.
+         */
+        searchDomains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The gateway of the subnet the appliance nodes are attached to. Set at create time and immutable.
+         */
+        subnetGateway: pulumi.Input<string>;
+        /**
+         * The subnet mask of the subnet the appliance nodes are attached to. Set at create time and immutable.
+         */
+        subnetMask: pulumi.Input<string>;
+    }
+
+    /**
+     * The provider configuration. Exactly one member must be set, matching ProviderType.
+     */
+    export interface ResourceProviderConfigurationArgs {
+        mssqlServer?: pulumi.Input<inputs.backupexternal.ResourceProviderMssqlServerConfigurationArgs | undefined>;
+        nasShare?: pulumi.Input<inputs.backupexternal.ResourceProviderNasShareConfigurationArgs | undefined>;
+        oracledbCluster?: pulumi.Input<inputs.backupexternal.ResourceProviderOracledbClusterConfigurationArgs | undefined>;
+        oracledbServer?: pulumi.Input<inputs.backupexternal.ResourceProviderOracledbServerConfigurationArgs | undefined>;
+        serverHost?: pulumi.Input<inputs.backupexternal.ResourceProviderServerHostConfigurationArgs | undefined>;
+        vmwareEsxi?: pulumi.Input<inputs.backupexternal.ResourceProviderVmwareEsxiConfigurationArgs | undefined>;
+        vmwareVcenter?: pulumi.Input<inputs.backupexternal.ResourceProviderVmwareVcenterConfigurationArgs | undefined>;
+    }
+
+    /**
+     * Target configuration for Microsoft SQL Server database targets discovered by this provider.
+     */
+    export interface ResourceProviderMssqlDatabaseTargetConfigurationArgs {
+        /**
+         * Number of parallel streams to use for the backup.
+         */
+        backupStreamCount?: pulumi.Input<number | undefined>;
+        /**
+         * Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days.
+         */
+        fullBackupAfterDays: pulumi.Input<number>;
+        /**
+         * Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *).
+         */
+        fullBackupAfterScheduleExpression?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to take a copy-only backup, which does not disturb the normal backup sequence. Used during migration from another backup solution.
+         */
+        isCopyOnlyFull: pulumi.Input<boolean>;
+        /**
+         * If log backup is enabled, the frequency for log backup in minutes.
+         */
+        logBackupFrequencyInMinutes?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Provider configuration for a Microsoft SQL Server resource.
+     */
+    export interface ResourceProviderMssqlServerConfigurationArgs {
+        /**
+         * The network endpoint (IP address, hostname, or FQDN) used to connect to the SQL Server.
+         */
+        endpoint: pulumi.Input<string>;
+    }
+
+    /**
+     * Target configuration for NAS filesystem targets discovered by this provider.
+     */
+    export interface ResourceProviderNasFilesystemTargetConfigurationArgs {
+        /**
+         * Whether to allow unencrypted data transfer when backing up the filesystem.
+         */
+        allowUnencryptedDataTransfer: pulumi.Input<boolean>;
+    }
+
+    /**
+     * Provider configuration for a NAS share resource.
+     */
+    export interface ResourceProviderNasShareConfigurationArgs {
+        /**
+         * The protocol used to connect to the NAS share.
+         */
+        protocol: pulumi.Input<enums.backupexternal.ResourceProviderNasShareConfigurationProtocol>;
+        /**
+         * NAS share path (e.g. "10.0.0.1:/nfs_share" or "//10.0.0.1/smb_share").
+         */
+        sharePath: pulumi.Input<string>;
+    }
+
+    /**
+     * Provider configuration for an Oracle RAC cluster resource.
+     */
+    export interface ResourceProviderOracledbClusterConfigurationArgs {
+        /**
+         * Alternative endpoint used if the SCAN endpoint is not directly reachable.
+         */
+        alternativeEndpoint?: pulumi.Input<string | undefined>;
+        /**
+         * The SCAN endpoint used to connect to the cluster.
+         */
+        endpoint: pulumi.Input<string>;
+    }
+
+    /**
+     * Target configuration for Oracle Database targets discovered by this provider.
+     */
+    export interface ResourceProviderOracledbDatabaseTargetConfigurationArgs {
+        /**
+         * Number of parallel channels to use for the backup.
+         */
+        backupChannelCount?: pulumi.Input<number | undefined>;
+        /**
+         * Hostname of the node to use as the backup leader.
+         */
+        backupNodeHostName?: pulumi.Input<string | undefined>;
+        /**
+         * Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days.
+         */
+        fullBackupAfterDays: pulumi.Input<number>;
+        /**
+         * Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *).
+         */
+        fullBackupAfterScheduleExpression?: pulumi.Input<string | undefined>;
+        /**
+         * If log backup is enabled, the frequency for log backup in minutes.
+         */
+        logBackupFrequencyInMinutes?: pulumi.Input<number | undefined>;
+        /**
+         * The log retention period for the host in hours.
+         */
+        logRetentionOnHostInHours?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Provider configuration for a standalone Oracle Database server resource.
+     */
+    export interface ResourceProviderOracledbServerConfigurationArgs {
+        /**
+         * The network endpoint (IP address, hostname, or FQDN) used to connect to the Oracle Database server.
+         */
+        endpoint: pulumi.Input<string>;
+    }
+
+    /**
+     * A script to run after a backup.
+     */
+    export interface ResourceProviderPostBackupScriptArgs {
+        /**
+         * Parameters passed to the script.
+         */
+        scriptParams?: pulumi.Input<string | undefined>;
+        /**
+         * A relative path to a script within the user_scripts folder in the agent installation directory on the server.
+         */
+        scriptPath: pulumi.Input<string>;
+        /**
+         * The timeout for the script in minutes.
+         */
+        timeoutInMinutes?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * A script to run before a backup.
+     */
+    export interface ResourceProviderPreBackupScriptArgs {
+        /**
+         * Whether to continue the backup even if the pre-backup script fails.
+         */
+        continueBackupOnScriptFailure: pulumi.Input<boolean>;
+        /**
+         * Parameters passed to the script.
+         */
+        scriptParams?: pulumi.Input<string | undefined>;
+        /**
+         * A relative path to a script within the user_scripts folder in the agent installation directory on the server.
+         */
+        scriptPath: pulumi.Input<string>;
+        /**
+         * The timeout for the script in minutes.
+         */
+        timeoutInMinutes?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Per-target-type configuration applied to targets this provider discovers.
+     */
+    export interface ResourceProviderResourceTargetConfigurationsArgs {
+        mssqlDatabase?: pulumi.Input<inputs.backupexternal.ResourceProviderMssqlDatabaseTargetConfigurationArgs | undefined>;
+        nasFilesystem?: pulumi.Input<inputs.backupexternal.ResourceProviderNasFilesystemTargetConfigurationArgs | undefined>;
+        oracledbDatabase?: pulumi.Input<inputs.backupexternal.ResourceProviderOracledbDatabaseTargetConfigurationArgs | undefined>;
+        serverFilesystem?: pulumi.Input<inputs.backupexternal.ResourceProviderServerFilesystemTargetConfigurationArgs | undefined>;
+        vmwareVm?: pulumi.Input<inputs.backupexternal.ResourceProviderVmwareVmTargetConfigurationArgs | undefined>;
+    }
+
+    /**
+     * Target configuration for server filesystem targets discovered by this provider.
+     */
+    export interface ResourceProviderServerFilesystemTargetConfigurationArgs {
+        /**
+         * The backup consistency level to use for server filesystem targets.
+         */
+        backupConsistency?: pulumi.Input<enums.backupexternal.ResourceProviderServerFilesystemTargetConfigurationBackupConsistency | undefined>;
+        postBackupScript?: pulumi.Input<inputs.backupexternal.ResourceProviderPostBackupScriptArgs | undefined>;
+        preBackupScript?: pulumi.Input<inputs.backupexternal.ResourceProviderPreBackupScriptArgs | undefined>;
+    }
+
+    /**
+     * Provider configuration for a server host resource (Windows or Linux).
+     */
+    export interface ResourceProviderServerHostConfigurationArgs {
+        /**
+         * The network endpoint (IP address, hostname, or FQDN) used to connect to the server host.
+         */
+        endpoint: pulumi.Input<string>;
+    }
+
+    /**
+     * A key-value pair to associate with the resource provider.
+     */
+    export interface ResourceProviderTagArgs {
+        /**
+         * The key of the tag.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * The value of the tag.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    /**
+     * Provider configuration for a VMware ESXi resource.
+     */
+    export interface ResourceProviderVmwareEsxiConfigurationArgs {
+        /**
+         * The network endpoint (IP address, hostname, or FQDN) used to connect to the ESXi host.
+         */
+        endpoint: pulumi.Input<string>;
+        /**
+         * Maximum number of concurrent backup streams per datastore.
+         */
+        maxConcurrentStreamsPerDatastore?: pulumi.Input<number | undefined>;
+        /**
+         * Minimum GB of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set.
+         */
+        minFreeDatastoreSpaceForBackupGb?: pulumi.Input<number | undefined>;
+        /**
+         * Minimum percentage of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set.
+         */
+        minFreeDatastoreSpaceForBackupPercentage?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Provider configuration for a VMware vCenter resource.
+     */
+    export interface ResourceProviderVmwareVcenterConfigurationArgs {
+        /**
+         * The network endpoint (IP address, hostname, or FQDN) used to connect to the vCenter.
+         */
+        endpoint: pulumi.Input<string>;
+        /**
+         * Maximum number of concurrent backup streams per datastore.
+         */
+        maxConcurrentStreamsPerDatastore?: pulumi.Input<number | undefined>;
+        /**
+         * Maximum number of VMs that can be backed up concurrently from a vCenter.
+         */
+        maxConcurrentVmBackups?: pulumi.Input<number | undefined>;
+        /**
+         * Minimum GB of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set.
+         */
+        minFreeDatastoreSpaceForBackupGb?: pulumi.Input<number | undefined>;
+        /**
+         * Minimum percentage of free datastore space required for a backup to proceed. Only one of MinFreeDatastoreSpaceForBackupPercentage or MinFreeDatastoreSpaceForBackupGB may be set.
+         */
+        minFreeDatastoreSpaceForBackupPercentage?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Target configuration for VMware VM targets discovered by this provider.
+     */
+    export interface ResourceProviderVmwareVmTargetConfigurationArgs {
+        /**
+         * The backup consistency level to use for VMware VM targets.
+         */
+        backupConsistency?: pulumi.Input<enums.backupexternal.ResourceProviderVmwareVmTargetConfigurationBackupConsistency | undefined>;
+    }
+
+    /**
+     * Per-target-type backup configuration. Exactly one member is set, matching TargetType.
+     */
+    export interface ResourceTargetConfigurationArgs {
+        mssqlDatabase?: pulumi.Input<inputs.backupexternal.ResourceTargetMssqlDatabaseTargetConfigurationArgs | undefined>;
+        nasFilesystem?: pulumi.Input<inputs.backupexternal.ResourceTargetNasFilesystemTargetConfigurationArgs | undefined>;
+        oracledbDatabase?: pulumi.Input<inputs.backupexternal.ResourceTargetOracledbDatabaseTargetConfigurationArgs | undefined>;
+        serverFilesystem?: pulumi.Input<inputs.backupexternal.ResourceTargetServerFilesystemTargetConfigurationArgs | undefined>;
+        vmwareVm?: pulumi.Input<inputs.backupexternal.ResourceTargetVmwareVmTargetConfigurationArgs | undefined>;
+    }
+
+    /**
+     * Target configuration for Microsoft SQL Server database targets.
+     */
+    export interface ResourceTargetMssqlDatabaseTargetConfigurationArgs {
+        /**
+         * Number of parallel streams to use for the backup.
+         */
+        backupStreamCount?: pulumi.Input<number | undefined>;
+        /**
+         * Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days.
+         */
+        fullBackupAfterDays: pulumi.Input<number>;
+        /**
+         * Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *).
+         */
+        fullBackupAfterScheduleExpression?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to take a copy-only backup, which does not disturb the normal backup sequence. Used during migration from another backup solution.
+         */
+        isCopyOnlyFull: pulumi.Input<boolean>;
+        /**
+         * If log backup is enabled, the frequency for log backup in minutes.
+         */
+        logBackupFrequencyInMinutes?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Target configuration for NAS filesystem targets.
+     */
+    export interface ResourceTargetNasFilesystemTargetConfigurationArgs {
+        /**
+         * Whether to allow unencrypted data transfer when backing up the filesystem.
+         */
+        allowUnencryptedDataTransfer: pulumi.Input<boolean>;
+    }
+
+    /**
+     * Target configuration for Oracle Database targets.
+     */
+    export interface ResourceTargetOracledbDatabaseTargetConfigurationArgs {
+        /**
+         * Number of parallel channels to use for the backup.
+         */
+        backupChannelCount?: pulumi.Input<number | undefined>;
+        /**
+         * Hostname of the node to use as the backup leader.
+         */
+        backupNodeHostName?: pulumi.Input<string | undefined>;
+        /**
+         * Threshold, in days, that decides whether a backup job takes a full or an incremental backup. A full backup is taken when the target's most recent full backup is older than this many days.
+         */
+        fullBackupAfterDays: pulumi.Input<number>;
+        /**
+         * Optional cron expression that also forces a full backup when no full backup has been taken since it last matched. Evaluated alongside FullBackupAfterDays. Only cron expressions are supported, e.g. cron(0 3 ? * SUN *).
+         */
+        fullBackupAfterScheduleExpression?: pulumi.Input<string | undefined>;
+        /**
+         * If log backup is enabled, the frequency for log backup in minutes.
+         */
+        logBackupFrequencyInMinutes?: pulumi.Input<number | undefined>;
+        /**
+         * The log retention period for the host in hours.
+         */
+        logRetentionOnHostInHours?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * A script to run after a backup.
+     */
+    export interface ResourceTargetPostBackupScriptArgs {
+        /**
+         * Parameters passed to the script.
+         */
+        scriptParams?: pulumi.Input<string | undefined>;
+        /**
+         * A relative path to a script within the user_scripts folder in the agent installation directory on the server.
+         */
+        scriptPath: pulumi.Input<string>;
+        /**
+         * The timeout for the script in minutes.
+         */
+        timeoutInMinutes?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * A script to run before a backup.
+     */
+    export interface ResourceTargetPreBackupScriptArgs {
+        /**
+         * Whether to continue the backup even if the pre-backup script fails.
+         */
+        continueBackupOnScriptFailure: pulumi.Input<boolean>;
+        /**
+         * Parameters passed to the script.
+         */
+        scriptParams?: pulumi.Input<string | undefined>;
+        /**
+         * A relative path to a script within the user_scripts folder in the agent installation directory on the server.
+         */
+        scriptPath: pulumi.Input<string>;
+        /**
+         * The timeout for the script in minutes.
+         */
+        timeoutInMinutes?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Target configuration for server filesystem targets.
+     */
+    export interface ResourceTargetServerFilesystemTargetConfigurationArgs {
+        /**
+         * The backup consistency level to use for server filesystem targets.
+         */
+        backupConsistency?: pulumi.Input<enums.backupexternal.ResourceTargetServerFilesystemTargetConfigurationBackupConsistency | undefined>;
+        postBackupScript?: pulumi.Input<inputs.backupexternal.ResourceTargetPostBackupScriptArgs | undefined>;
+        preBackupScript?: pulumi.Input<inputs.backupexternal.ResourceTargetPreBackupScriptArgs | undefined>;
+    }
+
+    /**
+     * Target configuration for VMware VM targets.
+     */
+    export interface ResourceTargetVmwareVmTargetConfigurationArgs {
+        /**
+         * The backup consistency level to use for VMware VM targets.
+         */
+        backupConsistency?: pulumi.Input<enums.backupexternal.ResourceTargetVmwareVmTargetConfigurationBackupConsistency | undefined>;
+    }
+}
+
 export namespace backupgateway {
 }
 
@@ -11763,6 +13645,11 @@ export namespace batch {
         value?: pulumi.Input<string | undefined>;
     }
 
+    export interface JobDefinitionEksContainerLinuxCapabilitiesArgs {
+        add?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        drop?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
     export interface JobDefinitionEksContainerResourceRequirementsArgs {
         /**
          * The type and quantity of the resources to reserve for the container. The values vary based on the `name` that's specified. Resources can be requested using either the `limits` or the `requests` objects.
@@ -11791,6 +13678,7 @@ export namespace batch {
          * Whether or not a container or a Kubernetes pod is allowed to gain more privileges than its parent process. The default value is `false` .
          */
         allowPrivilegeEscalation?: pulumi.Input<boolean | undefined>;
+        capabilities?: pulumi.Input<inputs.batch.JobDefinitionEksContainerLinuxCapabilitiesArgs | undefined>;
         /**
          * When this parameter is `true` , the container is given elevated permissions on the host container instance. The level of permissions are similar to the `root` user permissions. The default value is `false` . This parameter maps to `privileged` policy in the [Privileged pod security policies](https://docs.aws.amazon.com/https://kubernetes.io/docs/concepts/security/pod-security-policy/#privileged) in the *Kubernetes documentation* .
          */
@@ -11811,6 +13699,7 @@ export namespace batch {
          * When this parameter is specified, the container is run as the specified user ID ( `uid` ). If this parameter isn't specified, the default is the user that's specified in the image metadata. This parameter maps to `RunAsUser` and `MustRanAs` policy in the [Users and groups pod security policies](https://docs.aws.amazon.com/https://kubernetes.io/docs/concepts/security/pod-security-policy/#users-and-groups) in the *Kubernetes documentation* .
          */
         runAsUser?: pulumi.Input<number | undefined>;
+        seccompProfile?: pulumi.Input<inputs.batch.JobDefinitionEksSeccompProfileArgs | undefined>;
     }
 
     export interface JobDefinitionEksContainerVolumeMountArgs {
@@ -11926,6 +13815,7 @@ export namespace batch {
          * Metadata about the Kubernetes pod. For more information, see [Understanding Kubernetes Objects](https://docs.aws.amazon.com/https://kubernetes.io/docs/concepts/overview/working-with-objects/kubernetes-objects/) in the *Kubernetes documentation* .
          */
         metadata?: pulumi.Input<inputs.batch.JobDefinitionEksMetadataArgs | undefined>;
+        securityContext?: pulumi.Input<inputs.batch.JobDefinitionEksPodSecurityContextArgs | undefined>;
         /**
          * The name of the service account that's used to run the pod. For more information, see [Kubernetes service accounts](https://docs.aws.amazon.com/eks/latest/userguide/service-accounts.html) and [Configure a Kubernetes service account to assume an IAM role](https://docs.aws.amazon.com/eks/latest/userguide/associate-service-account-role.html) in the *Amazon EKS User Guide* and [Configure service accounts for pods](https://docs.aws.amazon.com/https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/) in the *Kubernetes documentation* .
          */
@@ -11940,11 +13830,24 @@ export namespace batch {
         volumes?: pulumi.Input<pulumi.Input<inputs.batch.JobDefinitionEksVolumeArgs>[] | undefined>;
     }
 
+    export interface JobDefinitionEksPodSecurityContextArgs {
+        fsGroup?: pulumi.Input<number | undefined>;
+        runAsGroup?: pulumi.Input<number | undefined>;
+        runAsNonRoot?: pulumi.Input<boolean | undefined>;
+        runAsUser?: pulumi.Input<number | undefined>;
+        seccompProfile?: pulumi.Input<inputs.batch.JobDefinitionEksSeccompProfileArgs | undefined>;
+    }
+
     export interface JobDefinitionEksPropertiesArgs {
         /**
          * The properties for the Kubernetes pod resources of a job.
          */
         podProperties?: pulumi.Input<inputs.batch.JobDefinitionEksPodPropertiesArgs | undefined>;
+    }
+
+    export interface JobDefinitionEksSeccompProfileArgs {
+        localhostProfile?: pulumi.Input<string | undefined>;
+        type: pulumi.Input<string>;
     }
 
     export interface JobDefinitionEksSecretArgs {
@@ -17006,6 +18909,16 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * The CPU options for the instances.
+     */
+    export interface CapacityProviderCpuOptionsArgs {
+        /**
+         * Indicates whether nested virtualization is enabled on the instances, which exposes hardware virtualization (KVM) to agents. Default: DISABLED.
+         */
+        nestedVirtualization?: pulumi.Input<enums.bedrockagentcore.CapacityProviderCpuOptionsNestedVirtualization | undefined>;
+    }
+
+    /**
      * Configuration for an EBS-backed persistent volume.
      */
     export interface CapacityProviderEbsVolumeConfigurationArgs {
@@ -17143,6 +19056,7 @@ export namespace bedrockagentcore {
      */
     export interface CapacityProviderLaunchParametersArgs {
         capacityReservationSpecification?: pulumi.Input<inputs.bedrockagentcore.CapacityProviderCapacityReservationSpecificationArgs | undefined>;
+        cpuOptions?: pulumi.Input<inputs.bedrockagentcore.CapacityProviderCpuOptionsArgs | undefined>;
         /**
          * The block device mapping for ephemeral (instance store) volumes.
          */
@@ -17342,7 +19256,7 @@ export namespace bedrockagentcore {
      */
     export interface DatasetInlineExamplesSourceArgs {
         /**
-         * Examples to add. Each example is a free-form JSON document validated against the declared schemaType.
+         * Examples to add. Each example is a free-form JSON document validated against the scenario rules.
          */
         examples: pulumi.Input<any[]>;
     }
@@ -17570,6 +19484,14 @@ export namespace bedrockagentcore {
         claimMatchValue: pulumi.Input<inputs.bedrockagentcore.GatewayClaimMatchValueType0PropertiesArgs | inputs.bedrockagentcore.GatewayClaimMatchValueType1PropertiesArgs>;
     }
 
+    export interface GatewayCertificateConfiguration0PropertiesArgs {
+        s3: pulumi.Input<inputs.bedrockagentcore.GatewayS3CertificateConfigurationArgs>;
+    }
+
+    export interface GatewayCertificateConfiguration1PropertiesArgs {
+        secretsManager: pulumi.Input<inputs.bedrockagentcore.GatewaySecretsManagerCertificateConfigurationArgs>;
+    }
+
     export interface GatewayClaimMatchValueType0PropertiesArgs {
         matchValueString: pulumi.Input<string>;
     }
@@ -17589,15 +19511,23 @@ export namespace bedrockagentcore {
         allowedAudience?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         allowedClients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         allowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        certificateConfigurations?: pulumi.Input<pulumi.Input<inputs.bedrockagentcore.GatewayCertificateConfiguration0PropertiesArgs | inputs.bedrockagentcore.GatewayCertificateConfiguration1PropertiesArgs>[] | undefined>;
         customClaims?: pulumi.Input<pulumi.Input<inputs.bedrockagentcore.GatewayCustomClaimValidationTypeArgs>[] | undefined>;
         discoveryUrl: pulumi.Input<string>;
         privateEndpoint?: pulumi.Input<inputs.bedrockagentcore.GatewayPrivateEndpoint0PropertiesArgs | inputs.bedrockagentcore.GatewayPrivateEndpoint1PropertiesArgs | undefined>;
+    }
+
+    export interface GatewayDomainOverrideArgs {
+        alternateDomains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        defaultDomain: pulumi.Input<string>;
     }
 
     export interface GatewayInterceptorConfigurationArgs {
         inputConfiguration?: pulumi.Input<inputs.bedrockagentcore.GatewayInterceptorInputConfigurationArgs | undefined>;
         interceptionPoints: pulumi.Input<pulumi.Input<enums.bedrockagentcore.GatewayInterceptionPoint>[]>;
         interceptor: pulumi.Input<inputs.bedrockagentcore.InterceptorConfigurationPropertiesArgs>;
+        responseInterceptionMode?: pulumi.Input<enums.bedrockagentcore.GatewayResponseInterceptionMode | undefined>;
+        responseStreamingConfiguration?: pulumi.Input<inputs.bedrockagentcore.GatewayResponseStreamingConfigurationArgs | undefined>;
     }
 
     export interface GatewayInterceptorInputConfigurationArgs {
@@ -17677,6 +19607,10 @@ export namespace bedrockagentcore {
     export interface GatewayRateLimitRateConfigArgs {
         period: pulumi.Input<enums.bedrockagentcore.GatewayRateLimitPeriod>;
         rate: pulumi.Input<number>;
+    }
+
+    export interface GatewayResponseStreamingConfigurationArgs {
+        maxEventsPerInvocation?: pulumi.Input<number | undefined>;
     }
 
     export interface GatewayRuleAction0PropertiesArgs {
@@ -17806,6 +19740,15 @@ export namespace bedrockagentcore {
         trafficSplit: pulumi.Input<pulumi.Input<inputs.bedrockagentcore.GatewayRuleTargetTrafficSplitEntryArgs>[]>;
     }
 
+    export interface GatewayS3CertificateConfigurationArgs {
+        bucketOwnerAccountId?: pulumi.Input<string | undefined>;
+        uri: pulumi.Input<string>;
+    }
+
+    export interface GatewaySecretsManagerCertificateConfigurationArgs {
+        secretArn: pulumi.Input<string>;
+    }
+
     export interface GatewaySelfManagedLatticeResourcePropertiesArgs {
         resourceConfigurationIdentifier: pulumi.Input<string>;
     }
@@ -17899,11 +19842,15 @@ export namespace bedrockagentcore {
         iamCredentialProvider: pulumi.Input<inputs.bedrockagentcore.GatewayTargetIamCredentialProviderArgs>;
     }
 
+    export interface GatewayTargetCredentialProvider3PropertiesArgs {
+        svidCredentialProvider: pulumi.Input<inputs.bedrockagentcore.GatewayTargetSvidCredentialProviderArgs>;
+    }
+
     export interface GatewayTargetCredentialProviderConfigurationArgs {
         /**
          * The credential provider for the gateway target.
          */
-        credentialProvider?: pulumi.Input<inputs.bedrockagentcore.GatewayTargetCredentialProvider0PropertiesArgs | inputs.bedrockagentcore.GatewayTargetCredentialProvider1PropertiesArgs | inputs.bedrockagentcore.GatewayTargetCredentialProvider2PropertiesArgs | undefined>;
+        credentialProvider?: pulumi.Input<inputs.bedrockagentcore.GatewayTargetCredentialProvider0PropertiesArgs | inputs.bedrockagentcore.GatewayTargetCredentialProvider1PropertiesArgs | inputs.bedrockagentcore.GatewayTargetCredentialProvider2PropertiesArgs | inputs.bedrockagentcore.GatewayTargetCredentialProvider3PropertiesArgs | undefined>;
         /**
          * The credential provider type for the gateway target.
          */
@@ -18098,6 +20045,11 @@ export namespace bedrockagentcore {
     export interface GatewayTargetStickinessConfigurationArgs {
         identifier: pulumi.Input<string>;
         timeout?: pulumi.Input<number | undefined>;
+    }
+
+    export interface GatewayTargetSvidCredentialProviderArgs {
+        audiences?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        signingAlgorithm?: pulumi.Input<enums.bedrockagentcore.GatewayTargetSvidSigningAlgorithm | undefined>;
     }
 
     export interface GatewayTargetTargetConfiguration0PropertiesArgs {
@@ -18382,6 +20334,20 @@ export namespace bedrockagentcore {
         sns?: pulumi.Input<inputs.bedrockagentcore.HarnessHookSnsTargetArgs | undefined>;
     }
 
+    /**
+     * IAM credentials used to SigV4-sign requests.
+     */
+    export interface HarnessIamCredentialProviderArgs {
+        /**
+         * The AWS Region used for SigV4 signing.
+         */
+        region?: pulumi.Input<string | undefined>;
+        /**
+         * The AWS service name used for SigV4 signing.
+         */
+        service: pulumi.Input<string>;
+    }
+
     export interface HarnessInlineFunctionConfigArgs {
         description: pulumi.Input<string>;
         /**
@@ -18391,7 +20357,13 @@ export namespace bedrockagentcore {
     }
 
     export interface HarnessLifecycleConfigurationArgs {
+        /**
+         * Timeout in seconds for idle runtime sessions. When a session remains idle for this duration, it will be automatically terminated. Valid range: 60 to 28800 seconds (8 hours), and must be less than or equal to MaxLifetime. Default: 900 seconds (15 minutes).
+         */
         idleRuntimeSessionTimeout?: pulumi.Input<number | undefined>;
+        /**
+         * Maximum lifetime for the instance in seconds. Once reached, instances will be automatically terminated and replaced. Valid range: 60 to 28800 seconds (8 hours). Default: 28800 seconds (8 hours).
+         */
         maxLifetime?: pulumi.Input<number | undefined>;
     }
 
@@ -18503,7 +20475,25 @@ export namespace bedrockagentcore {
 
     export interface HarnessRemoteMcpConfigArgs {
         headers?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * How the harness authenticates to this MCP endpoint. Defaults to None if omitted.
+         */
+        outboundAuth?: pulumi.Input<inputs.bedrockagentcore.HarnessRemoteMcpOutboundAuthArgs | undefined>;
         url: pulumi.Input<string>;
+    }
+
+    /**
+     * Authentication method for calling a remote MCP server.
+     */
+    export interface HarnessRemoteMcpOutboundAuthArgs {
+        /**
+         * SigV4-sign requests using the harness execution role. Region defaults to the harness Region if omitted.
+         */
+        awsIam?: pulumi.Input<inputs.bedrockagentcore.HarnessIamCredentialProviderArgs | undefined>;
+        /**
+         * No authentication.
+         */
+        none?: any | undefined;
     }
 
     /**
@@ -19007,9 +20997,18 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * A reference to a private CA certificate. Specify exactly one certificate source.
+     */
+    export interface OAuth2CredentialProviderCertificateConfigurationArgs {
+        s3?: pulumi.Input<inputs.bedrockagentcore.OAuth2CredentialProviderS3CertificateConfigurationArgs | undefined>;
+        secretsManager?: pulumi.Input<inputs.bedrockagentcore.OAuth2CredentialProviderSecretsManagerCertificateConfigurationArgs | undefined>;
+    }
+
+    /**
      * Input configuration for a custom OAuth2 provider
      */
     export interface OAuth2CredentialProviderCustomOauth2ProviderConfigInputArgs {
+        certificateConfigurations?: pulumi.Input<pulumi.Input<inputs.bedrockagentcore.OAuth2CredentialProviderCertificateConfigurationArgs>[] | undefined>;
         /**
          * The client authentication method to use when authenticating with the token endpoint
          */
@@ -19171,7 +21170,7 @@ export namespace bedrockagentcore {
     export interface OAuth2CredentialProviderOauth2DiscoveryArgs {
         authorizationServerMetadata?: pulumi.Input<inputs.bedrockagentcore.OAuth2CredentialProviderOauth2AuthorizationServerMetadataArgs | undefined>;
         /**
-         * The discovery URL for the OAuth2 provider
+         * OpenID Connect discovery URL or OAuth 2.0 authorization server metadata URL
          */
         discoveryUrl?: pulumi.Input<string | undefined>;
     }
@@ -19242,6 +21241,20 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+     */
+    export interface OAuth2CredentialProviderS3CertificateConfigurationArgs {
+        /**
+         * The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+         */
+        bucketOwnerAccountId?: pulumi.Input<string | undefined>;
+        /**
+         * The URI of the Amazon S3 object that contains the PEM-encoded certificate
+         */
+        uri: pulumi.Input<string>;
+    }
+
+    /**
      * Input configuration for a Salesforce OAuth2 provider
      */
     export interface OAuth2CredentialProviderSalesforceOauth2ProviderConfigInputArgs {
@@ -19263,6 +21276,16 @@ export namespace bedrockagentcore {
          * The ID or ARN of the secret in AWS Secrets Manager
          */
         secretId: pulumi.Input<string>;
+    }
+
+    /**
+     * A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+     */
+    export interface OAuth2CredentialProviderSecretsManagerCertificateConfigurationArgs {
+        /**
+         * The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+         */
+        secretArn: pulumi.Input<string>;
     }
 
     /**
@@ -19445,7 +21468,10 @@ export namespace bedrockagentcore {
     }
 
     export interface PaymentConnectorCredentialsProviderConfigurationArgs {
+        amazonPay?: pulumi.Input<inputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfigurationArgs | undefined>;
         coinbaseCdp?: pulumi.Input<inputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfigurationArgs | undefined>;
+        payPal?: pulumi.Input<inputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfigurationArgs | undefined>;
+        stripe?: pulumi.Input<inputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfigurationArgs | undefined>;
         stripePrivy?: pulumi.Input<inputs.bedrockagentcore.PaymentConnectorPaymentCredentialProviderConfigurationArgs | undefined>;
     }
 
@@ -19454,6 +21480,28 @@ export namespace bedrockagentcore {
          * The ARN of the payment credential provider
          */
         credentialProviderArn: pulumi.Input<string>;
+    }
+
+    /**
+     * Amazon Pay configuration with merchant identifiers and a delegated authorization token
+     */
+    export interface PaymentCredentialProviderAmazonPayConfigurationInputArgs {
+        amazonPayRegion: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderAmazonPayRegionType>;
+        /**
+         * The delegated authorization token, supplied inline. Mutually exclusive with AuthorizationTokenConfig.
+         */
+        authorizationToken?: pulumi.Input<string | undefined>;
+        authorizationTokenConfig?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderSecretReferenceArgs | undefined>;
+        authorizationTokenSource?: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType | undefined>;
+        environment: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderAmazonPayEnvironmentType>;
+        /**
+         * The Amazon Pay merchant (seller) ID
+         */
+        merchantId: pulumi.Input<string>;
+        /**
+         * The Amazon Pay store (client) ID
+         */
+        storeId: pulumi.Input<string>;
     }
 
     /**
@@ -19479,10 +21527,30 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * PayPal configuration with REST app credentials
+     */
+    export interface PaymentCredentialProviderPayPalConfigurationInputArgs {
+        /**
+         * The PayPal REST app client ID
+         */
+        clientId: pulumi.Input<string>;
+        /**
+         * The PayPal REST app client secret, supplied inline. Mutually exclusive with ClientSecretConfig.
+         */
+        clientSecret?: pulumi.Input<string | undefined>;
+        clientSecretConfig?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderSecretReferenceArgs | undefined>;
+        clientSecretSource?: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType | undefined>;
+        environment: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderPayPalEnvironmentType>;
+    }
+
+    /**
      * Provider configuration input containing secrets for creation/update
      */
     export interface PaymentCredentialProviderPaymentProviderConfigurationInputArgs {
+        amazonPayConfiguration?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderAmazonPayConfigurationInputArgs | undefined>;
         coinbaseCdpConfiguration?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderCoinbaseCdpConfigurationInputArgs | undefined>;
+        payPalConfiguration?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderPayPalConfigurationInputArgs | undefined>;
+        stripeConfiguration?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderStripeConfigurationInputArgs | undefined>;
         stripePrivyConfiguration?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderStripePrivyConfigurationInputArgs | undefined>;
     }
 
@@ -19498,6 +21566,22 @@ export namespace bedrockagentcore {
          * The ID or ARN of the secret in AWS Secrets Manager
          */
         secretId: pulumi.Input<string>;
+    }
+
+    /**
+     * Stripe configuration with a restricted key, supplied inline (MANAGED) or as a Secrets Manager reference (EXTERNAL)
+     */
+    export interface PaymentCredentialProviderStripeConfigurationInputArgs {
+        /**
+         * The Stripe publishable key (pk_live_* or pk_test_*). Its mode must match the restricted key's.
+         */
+        publishableKey?: pulumi.Input<string | undefined>;
+        /**
+         * The Stripe restricted key (rk_live_* or rk_test_*), supplied inline. Mutually exclusive with RestrictedKeyConfig.
+         */
+        restrictedKey?: pulumi.Input<string | undefined>;
+        restrictedKeyConfig?: pulumi.Input<inputs.bedrockagentcore.PaymentCredentialProviderSecretReferenceArgs | undefined>;
+        restrictedKeySource?: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType | undefined>;
     }
 
     /**
@@ -19526,33 +21610,30 @@ export namespace bedrockagentcore {
         authorizationPrivateKeySource?: pulumi.Input<enums.bedrockagentcore.PaymentCredentialProviderSecretSourceType | undefined>;
     }
 
-    /**
-     * The authorizer configuration for the payment manager
-     */
     export interface PaymentManagerAuthorizerConfigurationPropertiesArgs {
-        customJwtAuthorizer: pulumi.Input<inputs.bedrockagentcore.PaymentManagerCustomJwtAuthorizerArgs>;
+        customJwtAuthorizer: pulumi.Input<inputs.bedrockagentcore.PaymentManagerCustomJwtAuthorizerConfigurationArgs>;
     }
 
-    export interface PaymentManagerAuthorizingClaimMatchValueArgs {
-        claimMatchOperator: pulumi.Input<enums.bedrockagentcore.PaymentManagerAuthorizingClaimMatchValueClaimMatchOperator>;
-        claimMatchValue: pulumi.Input<inputs.bedrockagentcore.PaymentManagerClaimMatchValue0PropertiesArgs | inputs.bedrockagentcore.PaymentManagerClaimMatchValue1PropertiesArgs>;
+    export interface PaymentManagerAuthorizingClaimMatchValueTypeArgs {
+        claimMatchOperator: pulumi.Input<enums.bedrockagentcore.PaymentManagerAuthorizingClaimMatchValueTypeClaimMatchOperator>;
+        claimMatchValue: pulumi.Input<inputs.bedrockagentcore.PaymentManagerClaimMatchValueType0PropertiesArgs | inputs.bedrockagentcore.PaymentManagerClaimMatchValueType1PropertiesArgs>;
     }
 
-    export interface PaymentManagerClaimMatchValue0PropertiesArgs {
+    export interface PaymentManagerClaimMatchValueType0PropertiesArgs {
         matchValueString: pulumi.Input<string>;
     }
 
-    export interface PaymentManagerClaimMatchValue1PropertiesArgs {
+    export interface PaymentManagerClaimMatchValueType1PropertiesArgs {
         matchValueStringList: pulumi.Input<pulumi.Input<string>[]>;
     }
 
     export interface PaymentManagerCustomClaimValidationTypeArgs {
-        authorizingClaimMatchValue: pulumi.Input<inputs.bedrockagentcore.PaymentManagerAuthorizingClaimMatchValueArgs>;
+        authorizingClaimMatchValue: pulumi.Input<inputs.bedrockagentcore.PaymentManagerAuthorizingClaimMatchValueTypeArgs>;
         inboundTokenClaimName: pulumi.Input<string>;
         inboundTokenClaimValueType: pulumi.Input<enums.bedrockagentcore.PaymentManagerCustomClaimValidationTypeInboundTokenClaimValueType>;
     }
 
-    export interface PaymentManagerCustomJwtAuthorizerArgs {
+    export interface PaymentManagerCustomJwtAuthorizerConfigurationArgs {
         allowedAudience?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         allowedClients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         allowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -19576,6 +21657,42 @@ export namespace bedrockagentcore {
     export interface PolicyDefinitionArgs {
         cedar?: pulumi.Input<inputs.bedrockagentcore.PolicyCedarPolicyArgs | undefined>;
         policy?: pulumi.Input<inputs.bedrockagentcore.PolicyStatementArgs | undefined>;
+    }
+
+    /**
+     * An API key credential provider used by a policy information provider to authenticate outbound requests.
+     */
+    export interface PolicyEngineApiKeyCredentialProviderArgs {
+        /**
+         * The ARN of the API key credential provider.
+         */
+        arn: pulumi.Input<string>;
+    }
+
+    /**
+     * Marker indicating the policy information provider authenticates using the policy engine's IAM identity.
+     */
+    export interface PolicyEngineIamCredentialsArgs {
+    }
+
+    /**
+     * The configuration for a single policy information provider on the policy engine.
+     */
+    export interface PolicyEnginePolicyInformationProviderConfigurationArgs {
+        credentialProvider: pulumi.Input<inputs.bedrockagentcore.PolicyEnginePolicyInformationProviderCredentialProviderArgs>;
+        settings?: pulumi.Input<{[key: string]: any} | undefined>;
+        /**
+         * The HTTPS endpoint the policy information provider calls.
+         */
+        url?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The credential provider a policy information provider uses to authenticate outbound requests.
+     */
+    export interface PolicyEnginePolicyInformationProviderCredentialProviderArgs {
+        apiKey?: pulumi.Input<inputs.bedrockagentcore.PolicyEngineApiKeyCredentialProviderArgs | undefined>;
+        iam?: pulumi.Input<inputs.bedrockagentcore.PolicyEngineIamCredentialsArgs | undefined>;
     }
 
     /**
@@ -19623,10 +21740,18 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * Hooks that run while the platform builds a runtime version, before any session exists
+     */
+    export interface RuntimeBuildLifecycleHooksArgs {
+        warmup?: pulumi.Input<inputs.bedrockagentcore.RuntimeLifecycleHookArgs | undefined>;
+    }
+
+    /**
      * Configuration for a capacity provider
      */
     export interface RuntimeCapacityProviderConfigurationArgs {
         capacityProviderArn: pulumi.Input<string>;
+        operatingSystemConfiguration?: pulumi.Input<inputs.bedrockagentcore.RuntimeOperatingSystemConfigurationArgs | undefined>;
     }
 
     /**
@@ -19635,6 +21760,14 @@ export namespace bedrockagentcore {
     export interface RuntimeCapacityProviderVolumeConfigurationArgs {
         mountPath: pulumi.Input<string>;
         volumeName: pulumi.Input<string>;
+    }
+
+    /**
+     * A reference to a private CA certificate. Specify exactly one certificate source.
+     */
+    export interface RuntimeCertificateConfigurationArgs {
+        s3?: pulumi.Input<inputs.bedrockagentcore.RuntimeS3CertificateConfigurationArgs | undefined>;
+        secretsManager?: pulumi.Input<inputs.bedrockagentcore.RuntimeSecretsManagerCertificateConfigurationArgs | undefined>;
     }
 
     /**
@@ -19669,6 +21802,13 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * CPU configuration for the agent runtime
+     */
+    export interface RuntimeCpuConfigurationArgs {
+        architecture: pulumi.Input<enums.bedrockagentcore.RuntimeCpuArchitecture>;
+    }
+
+    /**
      * Required custom claim
      */
     export interface RuntimeCustomClaimValidationTypeArgs {
@@ -19691,6 +21831,7 @@ export namespace bedrockagentcore {
         allowedClients?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         allowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         allowedWorkloadConfiguration?: pulumi.Input<inputs.bedrockagentcore.RuntimeAllowedWorkloadConfigurationArgs | undefined>;
+        certificateConfigurations?: pulumi.Input<pulumi.Input<inputs.bedrockagentcore.RuntimeCertificateConfigurationArgs>[] | undefined>;
         customClaims?: pulumi.Input<pulumi.Input<inputs.bedrockagentcore.RuntimeCustomClaimValidationTypeArgs>[] | undefined>;
         /**
          * The configuration authorization.
@@ -19714,8 +21855,16 @@ export namespace bedrockagentcore {
     export interface RuntimeFilesystemConfigurationArgs {
         capacityProviderVolume?: pulumi.Input<inputs.bedrockagentcore.RuntimeCapacityProviderVolumeConfigurationArgs | undefined>;
         efsAccessPoint?: pulumi.Input<inputs.bedrockagentcore.RuntimeEfsAccessPointConfigurationArgs | undefined>;
+        s3BucketMount?: pulumi.Input<inputs.bedrockagentcore.RuntimeS3BucketMountConfigurationArgs | undefined>;
         s3FilesAccessPoint?: pulumi.Input<inputs.bedrockagentcore.RuntimeS3FilesAccessPointConfigurationArgs | undefined>;
         sessionStorage?: pulumi.Input<inputs.bedrockagentcore.RuntimeSessionStorageConfigurationArgs | undefined>;
+    }
+
+    /**
+     * Lifecycle hooks that the platform runs at fixed points in the runtime's lifecycle
+     */
+    export interface RuntimeHooksConfigurationArgs {
+        build?: pulumi.Input<inputs.bedrockagentcore.RuntimeBuildLifecycleHooksArgs | undefined>;
     }
 
     /**
@@ -19726,6 +21875,17 @@ export namespace bedrockagentcore {
          * The ARN of the bedrock-agentcore hosting environment
          */
         arn: pulumi.Input<string>;
+    }
+
+    /**
+     * Sends an HTTP POST to the agent's container. Any 2xx response ends the hook; anything else fails it. The path and port must not be a route the platform already calls on the container, such as the protocol's invocation path or the default health check.
+     */
+    export interface RuntimeHttpPostLifecycleHookActionArgs {
+        path: pulumi.Input<string>;
+        /**
+         * Port in the agent's container the platform sends the POST to. Defaults to the runtime's server port.
+         */
+        port?: pulumi.Input<number | undefined>;
     }
 
     /**
@@ -19740,6 +21900,27 @@ export namespace bedrockagentcore {
          * Maximum lifetime in seconds for runtime sessions
          */
         maxLifetime?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * A lifecycle hook and the action it runs
+     */
+    export interface RuntimeLifecycleHookArgs {
+        action: pulumi.Input<inputs.bedrockagentcore.RuntimeLifecycleHookActionArgs>;
+    }
+
+    /**
+     * The action a lifecycle hook runs. HttpPost is the only action.
+     */
+    export interface RuntimeLifecycleHookActionArgs {
+        httpPost: pulumi.Input<inputs.bedrockagentcore.RuntimeHttpPostLifecycleHookActionArgs>;
+    }
+
+    /**
+     * Linux-specific operating system configuration
+     */
+    export interface RuntimeLinuxOperatingSystemConfigurationArgs {
+        privilegeMode?: pulumi.Input<enums.bedrockagentcore.RuntimePrivilegeMode | undefined>;
     }
 
     /**
@@ -19781,6 +21962,13 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * Operating system configuration for the agent runtime
+     */
+    export interface RuntimeOperatingSystemConfigurationArgs {
+        linux?: pulumi.Input<inputs.bedrockagentcore.RuntimeLinuxOperatingSystemConfigurationArgs | undefined>;
+    }
+
+    /**
      * Private endpoint configuration. Exactly one of SelfManagedLatticeResource or ManagedVpcResource must be specified.
      */
     export interface RuntimePrivateEndpointArgs {
@@ -19807,6 +21995,53 @@ export namespace bedrockagentcore {
     }
 
     /**
+     * Resource configuration for an agent runtime
+     */
+    export interface RuntimeResourceConfigurationArgs {
+        /**
+         * The minimum amount of memory in MiB to allocate to the agent runtime
+         */
+        minimumMemoryInMiB: pulumi.Input<number>;
+    }
+
+    /**
+     * Configuration for mounting an S3 bucket into the session with Mountpoint for Amazon S3
+     */
+    export interface RuntimeS3BucketMountConfigurationArgs {
+        /**
+         * Name of the S3 bucket to mount
+         */
+        bucket: pulumi.Input<string>;
+        mountPath: pulumi.Input<string>;
+        /**
+         * S3 key prefix to mount. A trailing / is added if missing. May contain the {runtimeSessionId} placeholder, which is replaced with the session ID; that session ID must be 33-256 letters, digits, - or _, starting with a letter or digit. If omitted, the whole bucket is mounted
+         */
+        prefix?: pulumi.Input<string | undefined>;
+        /**
+         * AWS account ID of the expected bucket owner. Defaults to the runtime's account
+         */
+        s3BucketOwner?: pulumi.Input<string | undefined>;
+        /**
+         * Region of the S3 bucket. Defaults to the runtime's region
+         */
+        s3BucketRegion?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * A reference to a PEM-encoded private CA certificate stored as an Amazon S3 object
+     */
+    export interface RuntimeS3CertificateConfigurationArgs {
+        /**
+         * The account ID of the Amazon S3 bucket owner, used for cross-account access to the bucket
+         */
+        bucketOwnerAccountId?: pulumi.Input<string | undefined>;
+        /**
+         * The URI of the Amazon S3 object that contains the PEM-encoded certificate
+         */
+        uri: pulumi.Input<string>;
+    }
+
+    /**
      * Configuration for S3 Files access point filesystem
      */
     export interface RuntimeS3FilesAccessPointConfigurationArgs {
@@ -19830,6 +22065,16 @@ export namespace bedrockagentcore {
          * S3 object version ID
          */
         versionId?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * A reference to a PEM-encoded private CA certificate stored in an AWS Secrets Manager secret
+     */
+    export interface RuntimeSecretsManagerCertificateConfigurationArgs {
+        /**
+         * The ARN of the AWS Secrets Manager secret that contains the PEM-encoded certificate
+         */
+        secretArn: pulumi.Input<string>;
     }
 
     /**
@@ -21232,6 +23477,13 @@ export namespace chime {
         timePeriod: pulumi.Input<number>;
     }
 
+    export interface SipMediaApplicationEndpointArgs {
+        /**
+         * Valid Amazon Resource Name (ARN) of the Lambda function.
+         */
+        lambdaArn: pulumi.Input<string>;
+    }
+
     /**
      * The configuration settings for the Kinesis video stream.
      */
@@ -21868,6 +24120,7 @@ export namespace cleanrooms {
          * The S3 prefix to unload the protected job results.
          */
         keyPrefix?: pulumi.Input<string | undefined>;
+        resultFormat?: pulumi.Input<enums.cleanrooms.MembershipResultFormat | undefined>;
     }
 
     export interface MembershipProtectedQueryOutputConfigurationArgs {
@@ -22108,6 +24361,176 @@ export namespace cloud9 {
         repositoryUrl: pulumi.Input<string>;
     }
 
+}
+
+export namespace cloudextensions {
+    /**
+     * Defaults for the entries in this profile. An entry inherits each default it does not set.
+     */
+    export interface ExtensionDefaultsPropertiesArgs {
+        /**
+         * The IAM role an extension assumes when calling AWS services.
+         */
+        executionRole?: pulumi.Input<string | undefined>;
+        /**
+         * Defaults for the interfaces of the profile's entries, by interface type.
+         */
+        interfaceDefaults?: pulumi.Input<inputs.cloudextensions.ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesArgs | undefined>;
+    }
+
+    /**
+     * Defaults for the interfaces of the profile's entries, by interface type.
+     */
+    export interface ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesArgs {
+        /**
+         * Defaults for HTTP interfaces.
+         */
+        http?: pulumi.Input<inputs.cloudextensions.ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesHttpPropertiesArgs | undefined>;
+    }
+
+    /**
+     * Defaults for HTTP interfaces.
+     */
+    export interface ExtensionDefaultsPropertiesInterfaceDefaultsPropertiesHttpPropertiesArgs {
+        /**
+         * How clients authenticate to HTTP interfaces. When omitted, clients sign with the runtime's AWS credentials (RuntimeCredentials).
+         */
+        authentication?: pulumi.Input<inputs.cloudextensions.ProfileAuthenticationArgs | undefined>;
+    }
+
+    /**
+     * Controls how clients identify themselves when interacting with an extension interface. Exactly one member is set.
+     */
+    export interface ProfileAuthenticationArgs {
+        /**
+         * Clients sign their requests with SigV4 using a key the service issues for the interface.
+         */
+        extensionKey?: pulumi.Input<inputs.cloudextensions.ProfileAuthenticationExtensionKeyPropertiesArgs | undefined>;
+        /**
+         * Whether clients may interact with the extension interface without authenticating.
+         */
+        none?: pulumi.Input<boolean | undefined>;
+        /**
+         * Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
+         */
+        runtimeCredentials?: any | undefined;
+    }
+
+    /**
+     * Clients sign their requests with SigV4 using a key the service issues for the interface.
+     */
+    export interface ProfileAuthenticationExtensionKeyPropertiesArgs {
+        /**
+         * The service-generated access key id.
+         */
+        accessKeyId?: pulumi.Input<string | undefined>;
+        /**
+         * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+         */
+        secretKey?: pulumi.Input<inputs.cloudextensions.ProfileAuthenticationExtensionKeyPropertiesSecretKeyPropertiesArgs | undefined>;
+    }
+
+    /**
+     * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+     */
+    export interface ProfileAuthenticationExtensionKeyPropertiesSecretKeyPropertiesArgs {
+        /**
+         * The secret key value supplied inline.
+         */
+        literal?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of a Secrets Manager secret holding the secret key.
+         */
+        reference?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Controls how clients identify themselves when interacting with an extension interface. Exactly one member is set.
+     */
+    export interface ProfileEntryAuthenticationArgs {
+        /**
+         * Clients sign their requests with SigV4 using a key the service issues for the interface.
+         */
+        extensionKey?: pulumi.Input<inputs.cloudextensions.ProfileEntryAuthenticationExtensionKeyPropertiesArgs | undefined>;
+        /**
+         * Whether clients may interact with the extension interface without authenticating.
+         */
+        none?: pulumi.Input<boolean | undefined>;
+        /**
+         * Clients sign their requests with SigV4 using the AWS credentials the runtime holds.
+         */
+        runtimeCredentials?: any | undefined;
+    }
+
+    /**
+     * Clients sign their requests with SigV4 using a key the service issues for the interface.
+     */
+    export interface ProfileEntryAuthenticationExtensionKeyPropertiesArgs {
+        /**
+         * The service-generated access key id.
+         */
+        accessKeyId?: pulumi.Input<string | undefined>;
+        /**
+         * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+         */
+        secretKey?: pulumi.Input<inputs.cloudextensions.ProfileEntryAuthenticationExtensionKeyPropertiesSecretKeyPropertiesArgs | undefined>;
+    }
+
+    /**
+     * The secret key, supplied inline or by reference to a Secrets Manager secret. Omit it to have the service generate one.
+     */
+    export interface ProfileEntryAuthenticationExtensionKeyPropertiesSecretKeyPropertiesArgs {
+        /**
+         * The secret key value supplied inline.
+         */
+        literal?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of a Secrets Manager secret holding the secret key.
+         */
+        reference?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Options for one interface the extension declares.
+     */
+    export interface ProfileEntryInterfaceArgs {
+        /**
+         * Options for an HTTP interface.
+         */
+        http: pulumi.Input<inputs.cloudextensions.ProfileEntryInterfaceHttpPropertiesArgs>;
+        /**
+         * The id of an interface the extension declares.
+         */
+        interfaceId: pulumi.Input<string>;
+    }
+
+    /**
+     * Options for an HTTP interface.
+     */
+    export interface ProfileEntryInterfaceHttpPropertiesArgs {
+        /**
+         * How clients authenticate to the interface. When omitted, the interface uses the profile default.
+         */
+        authentication?: pulumi.Input<inputs.cloudextensions.ProfileEntryAuthenticationArgs | undefined>;
+        /**
+         * The base path the service serves the interface under, one path segment without a slash.
+         */
+        basePath?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Controls which extension version this entry tracks and how it adopts new releases.
+     */
+    export interface VersionPolicyPropertiesArgs {
+        /**
+         * The update strategy to use when a new extension version is available.
+         */
+        updateStrategy?: pulumi.Input<enums.cloudextensions.ProfileEntryVersionPolicyPropertiesUpdateStrategy | undefined>;
+        /**
+         * An optional version selector that constrains which extension versions are eligible.
+         */
+        versionSelector?: pulumi.Input<string | undefined>;
+    }
 }
 
 export namespace cloudformation {
@@ -22587,6 +25010,10 @@ export namespace cloudfront {
          * The Amazon Resource Name (ARN) of the key value store association.
          */
         keyValueStoreArn: pulumi.Input<string>;
+    }
+
+    export interface ConnectionGroupViewerFallbackArgs {
+        distributionId: pulumi.Input<string>;
     }
 
     /**
@@ -23085,6 +25512,7 @@ export namespace cloudfront {
          * Specifies which IP protocol CloudFront uses when connecting to your origin. If your origin uses both IPv4 and IPv6 protocols, you can choose ``dualstack`` to help optimize reliability.
          */
         ipAddressType?: pulumi.Input<enums.cloudfront.DistributionCustomOriginConfigIpAddressType | undefined>;
+        originHttpVersion?: pulumi.Input<enums.cloudfront.DistributionCustomOriginConfigOriginHttpVersion | undefined>;
         /**
          * Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds.
          *  For more information, see [Keep-alive timeout (custom origins only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout) in the *Amazon CloudFront Developer Guide*.
@@ -23696,6 +26124,11 @@ export namespace cloudfront {
         webAcl?: pulumi.Input<inputs.cloudfront.DistributionTenantWebAclCustomizationArgs | undefined>;
     }
 
+    export interface DistributionTenantDomainMappingArgs {
+        domain: pulumi.Input<string>;
+        serveOn: pulumi.Input<enums.cloudfront.DistributionTenantDomainMappingServeOn>;
+    }
+
     /**
      * The customizations that you specified for the distribution tenant for geographic restrictions.
      */
@@ -23858,6 +26291,7 @@ export namespace cloudfront {
      * An Amazon CloudFront VPC origin configuration.
      */
     export interface DistributionVpcOriginConfigArgs {
+        originHttpVersion?: pulumi.Input<enums.cloudfront.DistributionVpcOriginConfigOriginHttpVersion | undefined>;
         /**
          * Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds.
          *  For more information, see [Keep-alive timeout (custom origins only)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginKeepaliveTimeout) in the *Amazon CloudFront Developer Guide*.
@@ -23876,6 +26310,106 @@ export namespace cloudfront {
          * The VPC origin ID.
          */
         vpcOriginId: pulumi.Input<string>;
+    }
+
+    /**
+     * A content type paired with the field-level encryption profile that encrypts it.
+     */
+    export interface FieldLevelEncryptionConfigContentTypeProfileArgs {
+        /**
+         * The content type CloudFront encrypts. The service accepts only application/x-www-form-urlencoded.
+         */
+        contentType: pulumi.Input<string>;
+        /**
+         * The encryption format CloudFront uses for this content type.
+         */
+        format: pulumi.Input<enums.cloudfront.FieldLevelEncryptionConfigContentTypeProfileFormat>;
+        /**
+         * The identifier of the field-level encryption profile CloudFront uses for this content type. Required, so that it cannot be omitted: the service accepts a content-type profile with the member absent on create and refuses one on update, and an update sends the whole profile list, so a configuration created that way could never be updated again. Supply an empty string to configure a content type and forward it WITHOUT field-level encryption. That mode is available through this resource and round-trips: create, update and read all accept and return the empty string, and it is the service's own encoding for the state -- asked for a content-type list with no items, CloudFront returns one item whose ProfileId is empty. Note that this is not the same as omitting the content type from the configuration, because ForwardWhenContentTypeIsUnknown governs only content types absent from it.
+         */
+        profileId: pulumi.Input<string>;
+    }
+
+    /**
+     * How CloudFront handles content types, including the profile paired with each one.
+     */
+    export interface FieldLevelEncryptionConfigContentTypeProfileConfigArgs {
+        /**
+         * The content types paired with a profile. Required, and at least one item, because the service synthesizes one default item when the list is absent or empty, so neither state round-trips.
+         */
+        contentTypeProfiles: pulumi.Input<pulumi.Input<inputs.cloudfront.FieldLevelEncryptionConfigContentTypeProfileArgs>[]>;
+        /**
+         * Whether CloudFront forwards a request when the content type names a profile that does not exist.
+         */
+        forwardWhenContentTypeIsUnknown: pulumi.Input<boolean>;
+    }
+
+    /**
+     * A query argument paired with the field-level encryption profile that encrypts it.
+     */
+    export interface FieldLevelEncryptionConfigQueryArgProfileArgs {
+        /**
+         * The identifier of the field-level encryption profile CloudFront uses for this query argument.
+         */
+        profileId: pulumi.Input<string>;
+        /**
+         * The query argument that CloudFront encrypts with the paired profile.
+         */
+        queryArg: pulumi.Input<string>;
+    }
+
+    /**
+     * How CloudFront handles query arguments, including the profile paired with each one.
+     */
+    export interface FieldLevelEncryptionConfigQueryArgProfileConfigArgs {
+        /**
+         * Whether CloudFront forwards a request when the query argument names a profile that does not exist.
+         */
+        forwardWhenQueryArgProfileIsUnknown: pulumi.Input<boolean>;
+        /**
+         * The query arguments paired with a profile. Required because the service returns an empty list rather than preserving absence, so an omitted value cannot round-trip. An empty list is accepted and is preserved.
+         */
+        queryArgProfiles: pulumi.Input<pulumi.Input<inputs.cloudfront.FieldLevelEncryptionConfigQueryArgProfileArgs>[]>;
+    }
+
+    /**
+     * The configuration of a field-level encryption profile.
+     */
+    export interface FieldLevelEncryptionProfileConfigArgs {
+        /**
+         * A unique value that identifies the creation request. Caller references are unique within an AWS account and cannot be changed after creation.
+         */
+        callerReference: pulumi.Input<string>;
+        /**
+         * An optional comment describing the field-level encryption profile.
+         */
+        comment?: pulumi.Input<string | undefined>;
+        /**
+         * The encryption entities of the field-level encryption profile. At least one entity is required.
+         */
+        encryptionEntities: pulumi.Input<pulumi.Input<inputs.cloudfront.FieldLevelEncryptionProfileEncryptionEntityArgs>[]>;
+        /**
+         * The name of the field-level encryption profile. Names are unique within an AWS account.
+         */
+        name: pulumi.Input<string>;
+    }
+
+    /**
+     * A public key, its provider identity, and the field patterns CloudFront encrypts with that key.
+     */
+    export interface FieldLevelEncryptionProfileEncryptionEntityArgs {
+        /**
+         * The request-body field names to encrypt. A pattern is either a full field name or leading characters followed by a wildcard (*). Patterns are case-sensitive and must not overlap.
+         */
+        fieldPatterns: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * The provider associated with the public key. The same value must be supplied with the private key for an application to decrypt the data.
+         */
+        providerId: pulumi.Input<string>;
+        /**
+         * The identifier of the CloudFront public key used to encrypt the fields that match the patterns.
+         */
+        publicKeyId: pulumi.Input<string>;
     }
 
     /**
@@ -23993,10 +26527,11 @@ export namespace cloudfront {
          *   +  ``always`` – CloudFront signs all origin requests, overwriting the ``Authorization`` header from the viewer request if one exists.
          *   +  ``never`` – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.
          *   +  ``no-override`` – If the viewer request doesn't contain the ``Authorization`` header, then CloudFront signs the origin request. If the viewer request contains the ``Authorization`` header, then CloudFront doesn't sign the origin request and instead passes along the ``Authorization`` header from the viewer request. *WARNING: To pass along the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
+         *   +  ``always-amz-auth`` – CloudFront signs all origin requests with Amazon authentication headers. If the viewer request contains the ``Authorization`` header, then CloudFront also forwards that header to the origin. This value is only valid with Lambda-Web origins. *WARNING: To forward the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.*
          */
         signingBehavior: pulumi.Input<string>;
         /**
-         * The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid value is ``sigv4``.
+         * The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid values are ``sigv4`` and ``sigv4a``.
          */
         signingProtocol: pulumi.Input<string>;
     }
@@ -24912,9 +27447,12 @@ export namespace cloudwatch {
         resources?: pulumi.Input<pulumi.Input<inputs.cloudwatch.AccessGrantResourceScopeArgs>[] | undefined>;
     }
 
+    /**
+     * Settings that change the content of the notifications and events that the alarm sends when its state changes.
+     */
     export interface AlarmActionConfigurationArgs {
         /**
-         * Whether the alarm's tags are included in its action notifications and state-change events.
+         * Settings for including the alarm's tags in its action notifications and state-change events.
          */
         alarmTagsPropagation?: pulumi.Input<inputs.cloudwatch.AlarmTagsPropagationArgs | undefined>;
     }
@@ -25061,17 +27599,28 @@ export namespace cloudwatch {
         recoveryPeriod?: pulumi.Input<number | undefined>;
     }
 
+    /**
+     * Includes the alarm's tags in the notifications that the alarm sends to SNS topics and LAMlong functions. The tags are also included in the alarm's state-change events in EVlong. Other types of alarm actions don't receive the tags.
+     *  By default, the alarm's tags aren't included.
+     *  Use this to route or filter notifications and events by tag, such as by team or environment. You can also use it to read the alarm's tags without looking them up separately.
+     *  To limit which tags are included, specify either ``IncludedTagKeys`` or ``ExcludedTagKeys``. You can't specify both. If you specify neither, all of the alarm's tags are included. This includes tags that you add to the alarm later.
+     */
     export interface AlarmTagsPropagationArgs {
         /**
-         * Whether the alarm's tags are included in its action notifications and state-change events.
+         * Set to ``true`` to include the alarm's tags. Set to ``false`` to stop including them.
+         *  When this is ``true``, you must have the ``cloudwatch:ListTagsForResource`` permission on the alarm to create or update it.
          */
         enabled: pulumi.Input<boolean>;
         /**
-         * The tag keys to leave out. Cannot be specified together with IncludedTagKeys.
+         * The tag keys to exclude. All of the alarm's tags except those with these keys are included.
+         *  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+         *  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
          */
         excludedTagKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The only tag keys to include. Cannot be specified together with ExcludedTagKeys.
+         * The tag keys to include. Only the alarm's tags with these keys are included.
+         *  You can specify 1 to 50 tag keys. Each tag key must be 1 to 128 characters long.
+         *  You can't specify both ``IncludedTagKeys`` and ``ExcludedTagKeys``.
          */
         includedTagKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
@@ -25103,6 +27652,200 @@ export namespace cloudwatch {
          *  You can change this value at any time, including after the warm-up period ends. If you change it after the warm-up period ends, the new value does not restart the warm-up period.
          */
         warmUpPeriodDurationInMinutes?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * The thresholds that set the alert's state. Specify at least one of WarningThreshold and CriticalThreshold.
+     */
+    export interface AlertConditionArgs {
+        /**
+         * The comparison operator. Valid values: GT, GTE, LT, LTE (greater than, greater than or equal to, less than, less than or equal to).
+         */
+        comparator?: pulumi.Input<enums.cloudwatch.AlertConditionComparator | undefined>;
+        /**
+         * The value at which the alert enters the CRITICAL state.
+         */
+        criticalThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * The result field to compare against the threshold. Required when ThresholdMode is FIELD_VALUE.
+         */
+        thresholdField?: pulumi.Input<string | undefined>;
+        /**
+         * How the threshold is applied. COUNT_OF_RESULTS compares the number of rows the query returns. FIELD_VALUE compares the value of ThresholdField in each result row; each row is tracked separately.
+         */
+        thresholdMode?: pulumi.Input<enums.cloudwatch.AlertConditionThresholdMode | undefined>;
+        /**
+         * The value at which the alert enters the WARNING state.
+         */
+        warningThreshold?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * How often the alert is evaluated, and how long a change must last before the state changes.
+     */
+    export interface AlertEvaluationArgs {
+        /**
+         * The time between evaluations, in seconds. Valid values: 30, 60, 120, 300, 600, 900, 1800, 3600.
+         */
+        intervalSeconds: pulumi.Input<number>;
+        /**
+         * How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+         */
+        pendingDurationSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+         */
+        recoveryDurationSeconds?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * How the alert behaves when an evaluation returns no data. If omitted, the alert reports NODATA.
+     */
+    export interface AlertNoDataArgs {
+        /**
+         * The state to report when an evaluation returns no data. Valid values: OK, WARNING, CRITICAL, NODATA.
+         */
+        treatAs: pulumi.Input<enums.cloudwatch.AlertNoDataTreatAs>;
+    }
+
+    /**
+     * A notification rule: which alert states trigger it, and where the notification is sent.
+     */
+    export interface AlertNotificationRuleArgs {
+        target: pulumi.Input<inputs.cloudwatch.AlertTargetArgs>;
+        trigger: pulumi.Input<inputs.cloudwatch.AlertTriggerArgs>;
+    }
+
+    /**
+     * The query the alert runs, and the language it is written in.
+     */
+    export interface AlertQueryArgs {
+        /**
+         * The query expression. For PromQL, the series value is returned in a field named value.
+         */
+        expression: pulumi.Input<string>;
+        /**
+         * The query language. Valid values: SQL, PROMQL.
+         */
+        language: pulumi.Input<enums.cloudwatch.AlertQueryLanguage>;
+    }
+
+    /**
+     * The rule that defines how the alert is evaluated. Specify exactly one of TelemetryRule and SloRule. An alert cannot change from one to the other: an update that does so fails. To change the kind, give the alert a new logical ID, so that CloudFormation creates a new alert and deletes the old one.
+     */
+    export interface AlertRuleArgs {
+        sloRule?: pulumi.Input<inputs.cloudwatch.AlertSloRuleArgs | undefined>;
+        telemetryRule?: pulumi.Input<inputs.cloudwatch.AlertTelemetryRuleArgs | undefined>;
+    }
+
+    /**
+     * What changes the alert's state. Specify exactly one of BurnRate and ErrorBudget.
+     */
+    export interface AlertSloAlertConditionArgs {
+        burnRate?: pulumi.Input<inputs.cloudwatch.AlertSloBurnRateConditionArgs | undefined>;
+        errorBudget?: pulumi.Input<inputs.cloudwatch.AlertSloErrorBudgetConditionArgs | undefined>;
+    }
+
+    /**
+     * A burn-rate condition. With one window, the burn rate over WindowMinutes is compared with the thresholds. With ShortWindowMinutes as well, the lower of the two burn rates is compared, so the alert changes state only when both windows breach. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value.
+     */
+    export interface AlertSloBurnRateConditionArgs {
+        /**
+         * The alert is CRITICAL when the burn rate reaches this multiple of the sustainable rate. Greater than 0, and greater than WarningThreshold when both are set.
+         */
+        criticalThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * The short window of a pair, in minutes. A multiple of 5, from 5 through 10080, and shorter than WindowMinutes. Omit for a single window. Recommended pairs: 60/5, 360/30, 1440/60 and 4320/360.
+         */
+        shortWindowMinutes?: pulumi.Input<number | undefined>;
+        /**
+         * The alert is WARNING when the burn rate reaches this multiple of the sustainable rate. Greater than 0.
+         */
+        warningThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * The burn-rate window, in minutes. A multiple of 5, from 5 through 10080 (7 days). WindowMinutes x 60 must be at least Evaluation IntervalSeconds.
+         */
+        windowMinutes: pulumi.Input<number>;
+    }
+
+    /**
+     * An error-budget condition on the share of the error budget used over the SLO's window, from 0 to 1. Specify at least one of WarningThreshold and CriticalThreshold. Each is breached at or above its value. A CriticalThreshold of 1 is breached when the SLO misses its target.
+     */
+    export interface AlertSloErrorBudgetConditionArgs {
+        /**
+         * The alert is CRITICAL when the used share reaches this value. Greater than 0, at most 1, and greater than WarningThreshold when both are set.
+         */
+        criticalThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * The alert is WARNING when the used share reaches this value. Greater than 0, at most 1.
+         */
+        warningThreshold?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * How often the alert is evaluated, and how long a change must last before the state changes.
+     */
+    export interface AlertSloEvaluationArgs {
+        /**
+         * The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
+         */
+        intervalSeconds: pulumi.Input<number>;
+        /**
+         * How long a threshold breach must last before the alert changes state, in seconds. Must be a multiple of IntervalSeconds. 0 changes state immediately.
+         */
+        pendingDurationSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * How long the result must stay within its thresholds before the alert returns to OK, in seconds. Must be a multiple of IntervalSeconds. 0 returns to OK immediately.
+         */
+        recoveryDurationSeconds?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * A rule on the burn rate or the error budget of a service level objective (SLO) in the same space as the alert.
+     */
+    export interface AlertSloRuleArgs {
+        condition: pulumi.Input<inputs.cloudwatch.AlertSloAlertConditionArgs>;
+        evaluation: pulumi.Input<inputs.cloudwatch.AlertSloEvaluationArgs>;
+        noData?: pulumi.Input<inputs.cloudwatch.AlertNoDataArgs | undefined>;
+        /**
+         * The ID of the SLO. It must be in the same space as the alert.
+         */
+        sloId: pulumi.Input<string>;
+    }
+
+    /**
+     * Where the notification is sent.
+     */
+    export interface AlertTargetArgs {
+        /**
+         * The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
+         */
+        arn: pulumi.Input<string>;
+        metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * The target type. Valid values: sns, slack, pagerduty, investigation.
+         */
+        type: pulumi.Input<enums.cloudwatch.AlertTargetType>;
+    }
+
+    /**
+     * A rule that queries telemetry, evaluates the result against a condition, and sets how missing data is handled.
+     */
+    export interface AlertTelemetryRuleArgs {
+        condition: pulumi.Input<inputs.cloudwatch.AlertConditionArgs>;
+        evaluation: pulumi.Input<inputs.cloudwatch.AlertEvaluationArgs>;
+        noData?: pulumi.Input<inputs.cloudwatch.AlertNoDataArgs | undefined>;
+        query: pulumi.Input<inputs.cloudwatch.AlertQueryArgs>;
+    }
+
+    /**
+     * The alert states that trigger the notification rule.
+     */
+    export interface AlertTriggerArgs {
+        /**
+         * The alert states that trigger this rule. A notification is sent when the alert enters any listed state. If omitted or empty, every state triggers the rule.
+         */
+        stateValues?: pulumi.Input<pulumi.Input<enums.cloudwatch.AlertTriggerStateValuesItem>[] | undefined>;
     }
 
     /**
@@ -25197,6 +27940,92 @@ export namespace cloudwatch {
      */
     export interface DomainIdentityProviderConfigurationArgs {
         identityCenterConfiguration?: pulumi.Input<inputs.cloudwatch.DomainIdentityCenterConfigurationArgs | undefined>;
+    }
+
+    /**
+     * An AgentCore Runtime target. Each run specifies one of its endpoints.
+     */
+    export interface ExperimentAgentCoreRuntimeDefinitionArgs {
+        /**
+         * The ARN of the AgentCore Runtime.
+         */
+        runtimeArn: pulumi.Input<string>;
+    }
+
+    /**
+     * The configuration for an experiment's type. Set exactly one member, matching ExperimentType.
+     */
+    export interface ExperimentConfigArgs {
+        dataset: pulumi.Input<inputs.cloudwatch.ExperimentDatasetExperimentConfigArgs>;
+    }
+
+    /**
+     * Any other target, such as a prompt, a model, or a script. Used by runs reported from your own code.
+     */
+    export interface ExperimentCustomDefinitionArgs {
+    }
+
+    /**
+     * Configuration for a DATASET experiment, whose runs test the target against a dataset's cases.
+     */
+    export interface ExperimentDatasetExperimentConfigArgs {
+        /**
+         * Whether to collect statistics from the target's spans after each run ends. When true, the execution role needs telemetry query permissions, and the queries are billed to the account.
+         */
+        collectTraceStats?: pulumi.Input<boolean | undefined>;
+        /**
+         * The ARN of the IAM role that the service assumes to perform hosted runs and write run records. The role's trust policy must allow the CloudWatch service principal to assume it, with conditions on the experiment's account (aws:SourceAccount) and ARN (aws:SourceArn).
+         */
+        executionRoleArn: pulumi.Input<string>;
+        /**
+         * The name of a Standard-class log group in the account for run results, starting with /aws/cloudwatch/experiments/. Each run writes to its own log stream in it.
+         */
+        resultsLogGroup: pulumi.Input<string>;
+        /**
+         * The log groups that contain the target's spans, if they are not in aws/spans.
+         */
+        traceLogGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * A service target reached over HTTPS.
+     */
+    export interface ExperimentHttpsEndpointDefinitionArgs {
+        /**
+         * The base URL of the service. Must use https:// and cannot include userinfo, a query, or a fragment.
+         */
+        baseUrl: pulumi.Input<string>;
+    }
+
+    /**
+     * The target that an experiment tests. Each run specifies the version of the target it tests.
+     */
+    export interface ExperimentTargetArgs {
+        /**
+         * The kind of target and its identity. Cannot be changed after the experiment is created.
+         */
+        definition: pulumi.Input<inputs.cloudwatch.ExperimentTargetDefinitionArgs>;
+        /**
+         * The environment the target runs in, for example beta or prod. Copied, with ServiceName, into every case and run record.
+         */
+        environment: pulumi.Input<string>;
+        /**
+         * A display name for the target.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * The service.name of the target's spans. Copied, with Environment, into every case and run record. Control characters, apostrophes and backslashes are not allowed.
+         */
+        serviceName: pulumi.Input<string>;
+    }
+
+    /**
+     * The kind of target, with its identity. Set exactly one member.
+     */
+    export interface ExperimentTargetDefinitionArgs {
+        agentCoreRuntime?: pulumi.Input<inputs.cloudwatch.ExperimentAgentCoreRuntimeDefinitionArgs | undefined>;
+        custom?: pulumi.Input<inputs.cloudwatch.ExperimentCustomDefinitionArgs | undefined>;
+        httpsEndpoint?: pulumi.Input<inputs.cloudwatch.ExperimentHttpsEndpointDefinitionArgs | undefined>;
     }
 
     /**
@@ -25429,11 +28258,11 @@ export namespace cloudwatch {
      */
     export interface SpaceEncryptionConfigurationArgs {
         /**
-         * Whether the space is encrypted with an AWS owned key or a customer managed key.
+         * Which kind of key to use. Required.
          */
         encryptionStrategy: pulumi.Input<enums.cloudwatch.SpaceEncryptionConfigurationEncryptionStrategy>;
         /**
-         * The Amazon Resource Name (ARN) of the customer managed KMS key. Required when encryptionStrategy is CUSTOMER_MANAGED.
+         * Customer managed KMS key ARN. Required when encryptionStrategy is CUSTOMER_MANAGED, and must be omitted when it is AWS_OWNED. Must be a symmetric ENCRYPT_DECRYPT key in the caller's account and region.
          */
         kmsKeyArn?: pulumi.Input<string | undefined>;
     }
@@ -27449,6 +30278,17 @@ export namespace cognito {
         recoveryMechanisms?: pulumi.Input<pulumi.Input<inputs.cognito.UserPoolRecoveryOptionArgs>[] | undefined>;
     }
 
+    export interface UserPoolAcrConfigurationArgs {
+        level1?: pulumi.Input<inputs.cognito.UserPoolAcrLevelConfigArgs | undefined>;
+        level2?: pulumi.Input<inputs.cognito.UserPoolAcrLevelConfigArgs | undefined>;
+        level3?: pulumi.Input<inputs.cognito.UserPoolAcrLevelConfigArgs | undefined>;
+        level4?: pulumi.Input<inputs.cognito.UserPoolAcrLevelConfigArgs | undefined>;
+    }
+
+    export interface UserPoolAcrLevelConfigArgs {
+        acrValue: pulumi.Input<string>;
+    }
+
     export interface UserPoolAddOnsArgs {
         /**
          * Threat protection configuration options for additional authentication types in your user pool, including custom authentication.
@@ -27522,6 +30362,16 @@ export namespace cognito {
         retryGracePeriodSeconds?: pulumi.Input<number | undefined>;
     }
 
+    /**
+     * Managed login single sign-on session settings for the app client.
+     */
+    export interface UserPoolClientSessionConfigurationAttachmentSsoSessionArgs {
+        /**
+         * The maximum time in minutes since the last authentication during which this app client can reuse an existing managed login SSO session without asking the user to sign in again. 0 means the app client always asks the user to sign in.
+         */
+        maxValidityMinutes: pulumi.Input<number>;
+    }
+
     export interface UserPoolClientTokenValidityUnitsArgs {
         /**
          * A time unit for the value that you set in the `AccessTokenValidity` parameter. The default `AccessTokenValidity` time unit is `hours` . `AccessTokenValidity` duration can range from five minutes to one day.
@@ -27561,6 +30411,14 @@ export namespace cognito {
          * You must use a `LambdaVersion` of `V1_0` with a custom sender function.
          */
         lambdaVersion?: pulumi.Input<string | undefined>;
+    }
+
+    export interface UserPoolDcrConfigurationArgs {
+        allowedScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        authenticatedGrantTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        enableStatus?: pulumi.Input<enums.cognito.UserPoolDcrConfigurationEnableStatus | undefined>;
+        openDcrEnabled?: pulumi.Input<boolean | undefined>;
+        openDcrGrantTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface UserPoolDeviceConfigurationArgs {
@@ -27645,6 +30503,13 @@ export namespace cognito {
         inTemplateId?: pulumi.Input<string | undefined>;
         originationIdentity?: pulumi.Input<string | undefined>;
         region?: pulumi.Input<string | undefined>;
+    }
+
+    export interface UserPoolIdentityProviderAcrMappingArgs {
+        level1?: pulumi.Input<string | undefined>;
+        level2?: pulumi.Input<string | undefined>;
+        level3?: pulumi.Input<string | undefined>;
+        level4?: pulumi.Input<string | undefined>;
     }
 
     export interface UserPoolInboundFederationArgs {
@@ -28037,6 +30902,16 @@ export namespace cognito {
          * Specifies the constraints for an attribute of the string type.
          */
         stringAttributeConstraints?: pulumi.Input<inputs.cognito.UserPoolStringAttributeConstraintsArgs | undefined>;
+    }
+
+    /**
+     * Token session settings that apply to every app client in the user pool.
+     */
+    export interface UserPoolSessionConfigurationAttachmentTokenSessionArgs {
+        /**
+         * The maximum number of concurrent token sessions per user across all app clients. When a new session would exceed this number, the least recently used session ends.
+         */
+        maxPerUser: pulumi.Input<number>;
     }
 
     export interface UserPoolSignInPolicyArgs {
@@ -28504,6 +31379,18 @@ export namespace computeoptimizer {
          */
         accountIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
+         * List of account IDs to exclude from the organization rule. Excluded accounts take precedence over included organizational units and accounts.
+         */
+        excludedAccountIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * List of organizational unit or organization root IDs to exclude from the organization rule. Exclusions include accounts in descendant organizational units and take precedence over included organizational units and accounts.
+         */
+        excludedOrganizationalUnitIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * List of organizational unit or organization root IDs where the organization rule applies. The rule also applies to accounts in descendant organizational units.
+         */
+        organizationalUnitIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
          * When the rule should be applied relative to account rules
          */
         ruleApplyOrder?: pulumi.Input<enums.computeoptimizer.AutomationRuleOrganizationConfigurationRuleApplyOrder | undefined>;
@@ -28806,6 +31693,30 @@ export namespace configuration {
     }
 
     /**
+     * The global tag scope of the managed conformance pack. If specified, only resources with this tag key and value pair are in scope of the conformance pack.
+     */
+    export interface ConformancePackScopeArgs {
+        /**
+         * The tag key of the tag scope. Only resources with this tag key are in scope of the conformance pack.
+         */
+        tagKey: pulumi.Input<string>;
+        /**
+         * The tag value of the tag scope. If omitted, resources are in scope based on the presence of the tag key alone, regardless of its value.
+         */
+        tagValue?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The source of a managed conformance pack. Specifying Source creates a managed conformance pack, whose Config rules are managed by AWS. You can only specify one of Source or the template body or template S3Uri fields.
+     */
+    export interface ConformancePackSourceArgs {
+        /**
+         * The identifier specifying which managed conformance pack is being deployed.
+         */
+        sourceIdentifier: pulumi.Input<string>;
+    }
+
+    /**
      * Configuration for connecting to Microsoft Azure.
      */
     export interface ConnectorAzureConnectorConfigurationArgs {
@@ -28820,13 +31731,35 @@ export namespace configuration {
     }
 
     /**
-     * The configuration for the connector. Specify the third-party cloud provider configuration.
+     * The configuration for the connector. Specify exactly one third-party cloud provider configuration: Azure or Gcp.
      */
     export interface ConnectorConfigurationArgs {
         /**
          * The configuration for connecting to Microsoft Azure.
          */
         azure?: pulumi.Input<inputs.configuration.ConnectorAzureConnectorConfigurationArgs | undefined>;
+        /**
+         * The configuration for connecting to Google Cloud.
+         */
+        gcp?: pulumi.Input<inputs.configuration.ConnectorGcpConnectorConfigurationArgs | undefined>;
+    }
+
+    /**
+     * Configuration for connecting to Google Cloud.
+     */
+    export interface ConnectorGcpConnectorConfigurationArgs {
+        /**
+         * The ID of the Google Cloud organization that contains the connector's management project, which is the project of the service account in ServiceAccountEmail. Required if the management project belongs to an organization. A connector needs an organization ID to record an entire organization or more than one project. Omit it only if the management project doesn't belong to an organization. In that case, the connector can record only the management project.
+         */
+        gcpOrganizationId?: pulumi.Input<string | undefined>;
+        /**
+         * The email address of the Google Cloud service account that AWS Config uses.
+         */
+        serviceAccountEmail: pulumi.Input<string>;
+        /**
+         * The full resource name of the workload identity pool provider that AWS Config uses to federate into Google Cloud.
+         */
+        workloadIdentityPoolProvider: pulumi.Input<string>;
     }
 
     export interface DeliveryChannelConfigSnapshotDeliveryPropertiesArgs {
@@ -29035,6 +31968,16 @@ export namespace connect {
         requiredFields?: pulumi.Input<pulumi.Input<inputs.connect.TaskTemplateRequiredFieldInfoArgs>[] | undefined>;
     }
 
+    /**
+     * The contact hooks for the task template.
+     */
+    export interface ContactHooksPropertiesArgs {
+        /**
+         * The identifier (arn) of the flow module that runs when an agent attempts to disconnect from a task created by referencing this template. If no agent ever connects to the task, the flow module runs when the task is terminated.
+         */
+        wrapUpFlowArn?: pulumi.Input<string | undefined>;
+    }
+
     export interface DataTableRecordPropertiesArgs {
         primaryValues?: pulumi.Input<pulumi.Input<inputs.connect.DataTableRecordValueArgs>[] | undefined>;
         values: pulumi.Input<pulumi.Input<inputs.connect.DataTableRecordValueArgs>[]>;
@@ -29152,6 +32095,7 @@ export namespace connect {
      * An operand of the enablement condition.
      */
     export interface EvaluationFormItemEnablementConditionOperandArgs {
+        condition?: pulumi.Input<inputs.connect.EvaluationFormItemEnablementConditionArgs | undefined>;
         /**
          * An expression of the enablement condition.
          */
@@ -29198,10 +32142,15 @@ export namespace connect {
      * An enablement expression source item.
      */
     export interface EvaluationFormItemEnablementSourceArgs {
+        aiMetricsField?: pulumi.Input<enums.connect.EvaluationFormAiMetricsField | undefined>;
+        contactAttributeKey?: pulumi.Input<string | undefined>;
+        contactField?: pulumi.Input<enums.connect.EvaluationFormContactField | undefined>;
+        evaluationMetadataField?: pulumi.Input<enums.connect.EvaluationFormEvaluationMetadataField | undefined>;
         /**
          * A referenceId of the source item.
          */
         refId?: pulumi.Input<string | undefined>;
+        segmentAttributeKey?: pulumi.Input<string | undefined>;
         /**
          * A type of source item.
          */
@@ -29212,10 +32161,13 @@ export namespace connect {
      * An enablement expression source value.
      */
     export interface EvaluationFormItemEnablementSourceValueArgs {
+        booleanValue?: pulumi.Input<boolean | undefined>;
+        numericValue?: pulumi.Input<number | undefined>;
         /**
          * A referenceId of the source value.
          */
         refId?: pulumi.Input<string | undefined>;
+        stringValue?: pulumi.Input<string | undefined>;
         /**
          * A type of source item value.
          */
@@ -30335,16 +33287,13 @@ export namespace connect {
     }
 
     export interface RuleInAppNotificationRecipientTypeArgs {
-        /**
-         * The list of recipients by user arns.
-         */
         userArns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
-        /**
-         * The collection of recipients who are identified by user tags
-         */
         userTags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     }
 
+    /**
+     * A map of localized notification content where keys are locale codes and values are the notification text in that locale. Each localized string can be 0-500 visible characters.
+     */
     export interface RuleNotificationContentArgs {
         deDe?: pulumi.Input<string | undefined>;
         enUs?: pulumi.Input<string | undefined>;
@@ -30374,6 +33323,44 @@ export namespace connect {
     }
 
     /**
+     * A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource attribute.
+     */
+    export interface RulePreEvaluationFilterArgs {
+        /**
+         * The key of the attribute to filter on. For tag filters, this is the tag key.
+         */
+        filterKey: pulumi.Input<string>;
+        /**
+         * The type of filter to apply. Valid values: ``TAG``.
+         */
+        filterType: pulumi.Input<enums.connect.RulePreEvaluationFilterFilterType>;
+        /**
+         * The value to match against. For tag filters, this is the tag value.
+         */
+        filterValue: pulumi.Input<string>;
+        /**
+         * The comparison operator for the filter condition. Valid values: ``EQUALS``.
+         */
+        operator: pulumi.Input<enums.connect.RulePreEvaluationFilterOperator>;
+        /**
+         * The type of resource to filter on. Valid values:
+         *   +  ``CONTACT`` - Filter on attributes of the contact, such as tags assigned to the contact.
+         *   +  ``CONTACT_EVALUATION`` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules triggered on the ``OnContactEvaluationSubmit`` event source.
+         */
+        resourceType: pulumi.Input<enums.connect.RulePreEvaluationFilterResourceType>;
+    }
+
+    /**
+     * The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+     */
+    export interface RulePreEvaluationFiltersArgs {
+        /**
+         * A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the rule.
+         */
+        andConditions?: pulumi.Input<pulumi.Input<inputs.connect.RulePreEvaluationFilterArgs>[] | undefined>;
+    }
+
+    /**
      * Information about the reference when the ``referenceType`` is ``URL``. Otherwise, null. (Supports variable injection in the ``Value`` field.)
      */
     export interface RuleReferenceArgs {
@@ -30391,9 +33378,6 @@ export namespace connect {
     export interface RuleSendInAppNotificationActionArgs {
         content: pulumi.Input<inputs.connect.RuleNotificationContentArgs>;
         exclusion?: pulumi.Input<inputs.connect.RuleInAppNotificationRecipientTypeArgs | undefined>;
-        /**
-         * The priority of the notification.
-         */
         priority?: pulumi.Input<enums.connect.RuleSendInAppNotificationActionPriority | undefined>;
         recipient: pulumi.Input<inputs.connect.RuleInAppNotificationRecipientTypeArgs>;
     }
@@ -31703,6 +34687,21 @@ export namespace connectcampaignsv2 {
     export interface CampaignWhatsAppOutboundModeArgs {
         agentlessConfig?: pulumi.Input<inputs.connectcampaignsv2.CampaignAgentlessConfigArgs | undefined>;
     }
+
+    /**
+     * Encryption config for the Connect instance. Sensitive data is always encrypted; if disabled the service encrypts with its own key, if enabled a KMS key must be provided and KMS charges apply.
+     */
+    export interface InstanceOnboardingEncryptionConfigArgs {
+        /**
+         * Whether custom (KMS) encryption is enabled.
+         */
+        enabled: pulumi.Input<boolean>;
+        encryptionType?: pulumi.Input<enums.connectcampaignsv2.InstanceOnboardingEncryptionType | undefined>;
+        /**
+         * The KMS key ARN used when custom encryption is enabled.
+         */
+        keyArn?: pulumi.Input<string | undefined>;
+    }
 }
 
 export namespace controltower {
@@ -31720,6 +34719,233 @@ export namespace controltower {
          * The value of a key/value pair. It can be of type `array` , `string` , `number` , `object` , or `boolean` . [Note: The *Type* field that follows may show a single type such as Number, which is only one possible type.]
          */
         value: pulumi.Input<pulumi.Input<string | number | any | boolean>[] | string | number | any | boolean>;
+    }
+
+}
+
+export namespace credentialbroker {
+    export interface CredentialProviderApiKeyCredentialProviderConfigurationInputArgs {
+        apiKeySecretInput?: pulumi.Input<inputs.credentialbroker.CredentialProviderApiKeySecretInput0PropertiesArgs | inputs.credentialbroker.CredentialProviderApiKeySecretInput1PropertiesArgs | undefined>;
+    }
+
+    export interface CredentialProviderApiKeySecretInput0PropertiesArgs {
+        /**
+         * An API key a credential provider presents to a third party. Write-only on the control plane:
+         * supply it when creating or updating a provider and the service stores it in AWS Secrets
+         * Manager, where reads return only the ARN of the secret holding it.
+         */
+        apiKey: pulumi.Input<string>;
+    }
+
+    export interface CredentialProviderApiKeySecretInput1PropertiesArgs {
+        apiKeySecretReference: pulumi.Input<inputs.credentialbroker.CredentialProviderSecretReferenceArgs>;
+    }
+
+    export interface CredentialProviderAtlassianOAuthConfigurationInputArgs {
+        clientAuthenticationConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputArgs | undefined>;
+    }
+
+    export interface CredentialProviderAuthorizationServerMetadataArgs {
+        authorizationEndpoint?: pulumi.Input<string | undefined>;
+        issuer: pulumi.Input<string>;
+        tokenEndpoint: pulumi.Input<string>;
+    }
+
+    export interface CredentialProviderClientAuthenticationConfigurationInputArgs {
+        clientAuthenticationMethod?: pulumi.Input<enums.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputClientAuthenticationMethod | undefined>;
+        clientId: pulumi.Input<string>;
+        clientSecret?: pulumi.Input<inputs.credentialbroker.CredentialProviderClientSecretInput0PropertiesArgs | inputs.credentialbroker.CredentialProviderClientSecretInput1PropertiesArgs | undefined>;
+    }
+
+    export interface CredentialProviderClientSecretInput0PropertiesArgs {
+        clientSecret: pulumi.Input<string>;
+    }
+
+    export interface CredentialProviderClientSecretInput1PropertiesArgs {
+        clientSecretReference: pulumi.Input<inputs.credentialbroker.CredentialProviderSecretReferenceArgs>;
+    }
+
+    export interface CredentialProviderCognitoOAuthConfigurationInputArgs {
+        clientAuthenticationConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputArgs | undefined>;
+        cognitoRegion?: pulumi.Input<string | undefined>;
+        onBehalfOfTokenExchangeConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationInputArgs | undefined>;
+        userPoolId: pulumi.Input<string>;
+    }
+
+    export interface CredentialProviderConfigurationInput0PropertiesArgs {
+        oauthConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderOAuthCredentialProviderConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderConfigurationInput1PropertiesArgs {
+        apiKeyConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderApiKeyCredentialProviderConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderCustomOAuthConfigurationInputArgs {
+        clientAuthenticationConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputArgs | undefined>;
+        oauthDiscovery: pulumi.Input<inputs.credentialbroker.CredentialProviderOAuthDiscovery0PropertiesArgs | inputs.credentialbroker.CredentialProviderOAuthDiscovery1PropertiesArgs>;
+        onBehalfOfTokenExchangeConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationInputArgs | undefined>;
+    }
+
+    export interface CredentialProviderCustomerManagedEncryptionArgs {
+        kmsKeyIdentifier: pulumi.Input<string>;
+    }
+
+    export interface CredentialProviderGithubOAuthConfigurationInputArgs {
+        clientAuthenticationConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputArgs | undefined>;
+    }
+
+    export interface CredentialProviderGoogleOAuthConfigurationInputArgs {
+        clientAuthenticationConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputArgs | undefined>;
+    }
+
+    export interface CredentialProviderLinkedinOAuthConfigurationInputArgs {
+        clientAuthenticationConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputArgs | undefined>;
+    }
+
+    export interface CredentialProviderMicrosoftOAuthConfigurationInputArgs {
+        clientAuthenticationConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputArgs | undefined>;
+        onBehalfOfTokenExchangeConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationInputArgs | undefined>;
+        tenantId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface CredentialProviderOAuthCredentialProviderConfigurationInputArgs {
+        allowedGrantTypes?: pulumi.Input<pulumi.Input<enums.credentialbroker.CredentialProviderOAuthCredentialProviderConfigurationInputAllowedGrantTypesItem>[] | undefined>;
+        allowedSessionBindingUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        providerEncryptionConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderProviderEncryptionConfiguration0PropertiesArgs | inputs.credentialbroker.CredentialProviderProviderEncryptionConfiguration1PropertiesArgs | undefined>;
+        vendorConfigurationInput?: pulumi.Input<inputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput0PropertiesArgs | inputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput1PropertiesArgs | inputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput2PropertiesArgs | inputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput3PropertiesArgs | inputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput4PropertiesArgs | inputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput5PropertiesArgs | inputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput6PropertiesArgs | inputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput7PropertiesArgs | inputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput8PropertiesArgs | inputs.credentialbroker.CredentialProviderOAuthVendorConfigurationInput9PropertiesArgs | undefined>;
+    }
+
+    export interface CredentialProviderOAuthDiscovery0PropertiesArgs {
+        discoveryUrl: pulumi.Input<string>;
+    }
+
+    export interface CredentialProviderOAuthDiscovery1PropertiesArgs {
+        authorizationServerMetadata: pulumi.Input<inputs.credentialbroker.CredentialProviderAuthorizationServerMetadataArgs>;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput0PropertiesArgs {
+        githubConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderGithubOAuthConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput1PropertiesArgs {
+        googleConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderGoogleOAuthConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput2PropertiesArgs {
+        cognitoConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderCognitoOAuthConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput3PropertiesArgs {
+        microsoftConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderMicrosoftOAuthConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput4PropertiesArgs {
+        atlassianConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderAtlassianOAuthConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput5PropertiesArgs {
+        oktaConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderOktaOAuthConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput6PropertiesArgs {
+        slackConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderSlackOAuthConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput7PropertiesArgs {
+        salesforceConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderSalesforceOAuthConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput8PropertiesArgs {
+        linkedinConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderLinkedinOAuthConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderOAuthVendorConfigurationInput9PropertiesArgs {
+        customConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderCustomOAuthConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderOktaOAuthConfigurationInputArgs {
+        clientAuthenticationConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputArgs | undefined>;
+        oktaDomain: pulumi.Input<string>;
+        onBehalfOfTokenExchangeConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationInputArgs | undefined>;
+    }
+
+    export interface CredentialProviderOnBehalfOfTokenExchangeConfigurationInputArgs {
+        subjectTokenSource: pulumi.Input<inputs.credentialbroker.CredentialProviderSubjectTokenSourceConfiguration0PropertiesArgs | inputs.credentialbroker.CredentialProviderSubjectTokenSourceConfiguration1PropertiesArgs | inputs.credentialbroker.CredentialProviderSubjectTokenSourceConfiguration2PropertiesArgs>;
+        tokenExchangeActorConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderTokenExchangeActorConfigurationInputArgs | undefined>;
+        tokenExchangeRequesterConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderTokenExchangeRequesterConfigurationInput0PropertiesArgs | inputs.credentialbroker.CredentialProviderTokenExchangeRequesterConfigurationInput1PropertiesArgs | undefined>;
+    }
+
+    export interface CredentialProviderPoolCustomerManagedEncryptionArgs {
+        /**
+         * The ARN of the customer managed AWS KMS key. A key ID, alias name or alias ARN is not accepted.
+         */
+        kmsKeyIdentifier: pulumi.Input<string>;
+    }
+
+    export interface CredentialProviderPoolEncryptionConfiguration0PropertiesArgs {
+        customerManaged: pulumi.Input<inputs.credentialbroker.CredentialProviderPoolCustomerManagedEncryptionArgs>;
+    }
+
+    export interface CredentialProviderPoolEncryptionConfiguration1PropertiesArgs {
+        serviceManaged: any;
+    }
+
+    export interface CredentialProviderPoolIdentityCenterConfigurationArgs {
+        idcInstanceArn: pulumi.Input<string>;
+    }
+
+    export interface CredentialProviderProviderEncryptionConfiguration0PropertiesArgs {
+        customerManaged: pulumi.Input<inputs.credentialbroker.CredentialProviderCustomerManagedEncryptionArgs>;
+    }
+
+    export interface CredentialProviderProviderEncryptionConfiguration1PropertiesArgs {
+        inheritFromPool: any;
+    }
+
+    export interface CredentialProviderSalesforceOAuthConfigurationInputArgs {
+        clientAuthenticationConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputArgs | undefined>;
+        instanceUrl: pulumi.Input<string>;
+        onBehalfOfTokenExchangeConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderOnBehalfOfTokenExchangeConfigurationInputArgs | undefined>;
+    }
+
+    export interface CredentialProviderSecretReferenceArgs {
+        jsonKey: pulumi.Input<string>;
+        secretId: pulumi.Input<string>;
+    }
+
+    export interface CredentialProviderSlackOAuthConfigurationInputArgs {
+        clientAuthenticationConfiguration?: pulumi.Input<inputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputArgs | undefined>;
+    }
+
+    export interface CredentialProviderSubjectTokenSourceConfiguration0PropertiesArgs {
+        iamIdentityCenter: any;
+    }
+
+    export interface CredentialProviderSubjectTokenSourceConfiguration1PropertiesArgs {
+        /**
+         * Amazon Resource Name of a credential provider. Service-generated and stable for the life of
+         * the provider. The ARN embeds the parent pool, so it identifies the provider on its own without
+         * a separate pool identifier. Use it in IAM policies and anywhere an operation accepts a
+         * credential provider identifier.
+         */
+        credentialProvider: pulumi.Input<string>;
+    }
+
+    export interface CredentialProviderSubjectTokenSourceConfiguration2PropertiesArgs {
+        credentialProviderSelf: any;
+    }
+
+    export interface CredentialProviderTokenExchangeActorConfigurationInputArgs {
+        actorTokenContent: pulumi.Input<enums.credentialbroker.CredentialProviderTokenExchangeActorConfigurationInputActorTokenContent>;
+        actorTokenScopes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface CredentialProviderTokenExchangeRequesterConfigurationInput0PropertiesArgs {
+        requesterClientAuthenticationConfiguration: pulumi.Input<inputs.credentialbroker.CredentialProviderClientAuthenticationConfigurationInputArgs>;
+    }
+
+    export interface CredentialProviderTokenExchangeRequesterConfigurationInput1PropertiesArgs {
+        noClient: any;
     }
 
 }
@@ -31765,6 +34991,49 @@ export namespace customerprofiles {
     }
 
     /**
+     * Defines how to filter the objects coming in for calculated attributes.
+     */
+    export interface CalculatedAttributeDefinitionFilterArgs {
+        /**
+         * Holds the list of Filter groups within the Filter definition.
+         */
+        groups: pulumi.Input<pulumi.Input<inputs.customerprofiles.CalculatedAttributeDefinitionFilterGroupArgs>[]>;
+        include: pulumi.Input<enums.customerprofiles.CalculatedAttributeDefinitionFilterInclude>;
+    }
+
+    /**
+     * Object that defines how to filter the incoming objects for the calculated attribute.
+     */
+    export interface CalculatedAttributeDefinitionFilterAttributeDimensionArgs {
+        dimensionType: pulumi.Input<enums.customerprofiles.CalculatedAttributeDefinitionFilterDimensionType>;
+        /**
+         * The values to apply the DimensionType on.
+         */
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    /**
+     * Contains the map of attribute names to attribute dimensions.
+     */
+    export interface CalculatedAttributeDefinitionFilterDimensionArgs {
+        /**
+         * Is the attribute within the FilterDimension map
+         */
+        attributes: pulumi.Input<{[key: string]: pulumi.Input<inputs.customerprofiles.CalculatedAttributeDefinitionFilterAttributeDimensionArgs>}>;
+    }
+
+    /**
+     * Object that holds the dimensions to filter on.
+     */
+    export interface CalculatedAttributeDefinitionFilterGroupArgs {
+        /**
+         * Object that holds the attributes to filter on.
+         */
+        dimensions: pulumi.Input<pulumi.Input<inputs.customerprofiles.CalculatedAttributeDefinitionFilterDimensionArgs>[]>;
+        type: pulumi.Input<enums.customerprofiles.CalculatedAttributeDefinitionFilterGroupType>;
+    }
+
+    /**
      * The relative time period over which data is included in the aggregation.
      */
     export interface CalculatedAttributeDefinitionRangeArgs {
@@ -31779,7 +35048,7 @@ export namespace customerprofiles {
         /**
          * The unit of time.
          */
-        unit: pulumi.Input<enums.customerprofiles.CalculatedAttributeDefinitionRangeUnit>;
+        unit?: pulumi.Input<enums.customerprofiles.CalculatedAttributeDefinitionRangeUnit | undefined>;
         /**
          * The amount of time of the specified unit.
          */
@@ -35149,6 +38418,7 @@ export namespace datazone {
         projectDesignation?: pulumi.Input<string | undefined>;
         projectGrantFilter?: pulumi.Input<inputs.datazone.PolicyGrantProjectGrantFilterPropertiesArgs | undefined>;
         projectIdentifier?: pulumi.Input<string | undefined>;
+        userCreatedDesignationId?: pulumi.Input<string | undefined>;
     }
 
     export interface PolicyGrantUnitArgs {
@@ -35202,6 +38472,7 @@ export namespace datazone {
     export interface ProjectMembershipAssignmentArgs {
         designation: pulumi.Input<string>;
         member: pulumi.Input<inputs.datazone.ProjectMemberArgs>;
+        userCreatedDesignationId?: pulumi.Input<string | undefined>;
     }
 
     export interface ProjectMembershipMember0PropertiesArgs {
@@ -35317,6 +38588,15 @@ export namespace datazone {
         formName: pulumi.Input<string>;
     }
 
+}
+
+export namespace dax {
+    export interface ClusterSseSpecificationArgs {
+        /**
+         * Indicates whether server-side encryption is enabled (true) or disabled (false) on the cluster.
+         */
+        sseEnabled?: pulumi.Input<boolean | undefined>;
+    }
 }
 
 export namespace deadline {
@@ -35479,12 +38759,24 @@ export namespace deadline {
         min: pulumi.Input<number>;
     }
 
+    export interface FleetMultiRegionConfigurationArgs {
+        regionSelection: pulumi.Input<inputs.deadline.FleetRegionSelectionConfigurationArgs>;
+    }
+
     export interface FleetPersistentVolumeConfigurationArgs {
         iops?: pulumi.Input<number | undefined>;
         lastUsedTtlHours?: pulumi.Input<number | undefined>;
         mountPath: pulumi.Input<string>;
         sizeGiB?: pulumi.Input<number | undefined>;
         throughputMiB?: pulumi.Input<number | undefined>;
+    }
+
+    export interface FleetRegionConfigurationArgs {
+        region: pulumi.Input<string>;
+    }
+
+    export interface FleetRegionSelectionConfigurationArgs {
+        regions: pulumi.Input<pulumi.Input<inputs.deadline.FleetRegionConfigurationArgs>[]>;
     }
 
     export interface FleetServiceManagedEc2AutoScalingConfigurationArgs {
@@ -35497,6 +38789,7 @@ export namespace deadline {
         autoScalingConfiguration?: pulumi.Input<inputs.deadline.FleetServiceManagedEc2AutoScalingConfigurationArgs | undefined>;
         instanceCapabilities: pulumi.Input<inputs.deadline.FleetServiceManagedEc2InstanceCapabilitiesArgs>;
         instanceMarketOptions: pulumi.Input<inputs.deadline.FleetServiceManagedEc2InstanceMarketOptionsArgs>;
+        multiRegionConfiguration?: pulumi.Input<inputs.deadline.FleetMultiRegionConfigurationArgs | undefined>;
         persistentVolumeConfiguration?: pulumi.Input<inputs.deadline.FleetPersistentVolumeConfigurationArgs | undefined>;
         storageProfileId?: pulumi.Input<string | undefined>;
         vpcConfiguration?: pulumi.Input<inputs.deadline.FleetVpcConfigurationArgs | undefined>;
@@ -35534,6 +38827,7 @@ export namespace deadline {
     }
 
     export interface QueueJobAttachmentSettingsArgs {
+        multiRegionSettings?: pulumi.Input<inputs.deadline.QueueMultiRegionJobAttachmentSettingsArgs | undefined>;
         /**
          * The root prefix.
          */
@@ -35559,6 +38853,10 @@ export namespace deadline {
         windows?: pulumi.Input<inputs.deadline.QueueWindowsUserArgs | undefined>;
     }
 
+    export interface QueueMultiRegionJobAttachmentSettingsArgs {
+        regions: pulumi.Input<pulumi.Input<inputs.deadline.QueueRegionalJobAttachmentSettingArgs>[]>;
+    }
+
     export interface QueuePosixUserArgs {
         /**
          * The name of the POSIX user's group.
@@ -35575,6 +38873,12 @@ export namespace deadline {
     }
 
     export interface QueuePriorityFifoSchedulingConfigurationArgs {
+    }
+
+    export interface QueueRegionalJobAttachmentSettingArgs {
+        region: pulumi.Input<string>;
+        rootPrefix: pulumi.Input<string>;
+        s3BucketName: pulumi.Input<string>;
     }
 
     export interface QueueSchedulingConfigurationArgs {
@@ -35812,6 +39116,16 @@ export namespace devopsagent {
     }
 
     /**
+     * Configuration of the code change risk analysis automated testing capability. This capability does not support trigger filter groups.
+     */
+    export interface AssociationAutomatedTestingCapabilityConfigurationArgs {
+        /**
+         * Whether the capability is enabled for this association
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+    }
+
+    /**
      * AWS association for 'monitor' account
      */
     export interface AssociationAwsConfigurationArgs {
@@ -35864,6 +39178,34 @@ export namespace devopsagent {
     }
 
     /**
+     * Automated AWS DevOps Agent capabilities for the repository in this association. Code change risk analysis analyzes pull requests and merge requests for deployment risk, and automated testing extends that analysis by running tests against the change. Capabilities are supported for GitHub and GitLab associations. When this property is set, it fully defines both capabilities below: a capability omitted here is removed from the association. Removing this property from a template that previously set it disables both capabilities. Capabilities configured outside CloudFormation are left unchanged only while this property has never been set. On rollback, both capabilities are restored to the previous template's values, not to settings made outside CloudFormation. Other capabilities on the association are not affected. Updates read and rewrite the association's full capability set, so a capability change made outside CloudFormation while a stack update is in progress may be overwritten.
+     */
+    export interface AssociationCapabilitiesArgs {
+        /**
+         * Configuration for code change risk analysis, in which AWS DevOps Agent automatically analyzes pull requests and merge requests for deployment risk.
+         */
+        codeChangeRiskAnalysis?: pulumi.Input<inputs.devopsagent.AssociationCapabilityConfigurationArgs | undefined>;
+        /**
+         * Configuration for code change risk analysis automated testing, in which AWS DevOps Agent also runs tests against the change during the analysis.
+         */
+        codeChangeRiskAnalysisAutomatedTesting?: pulumi.Input<inputs.devopsagent.AssociationAutomatedTestingCapabilityConfigurationArgs | undefined>;
+    }
+
+    /**
+     * Configuration of a single capability
+     */
+    export interface AssociationCapabilityConfigurationArgs {
+        /**
+         * Whether the capability is enabled for this association
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Filter groups controlling when the capability triggers automatically. The capability triggers when any group matches. When omitted, all applicable events trigger the capability. Retained while the capability is disabled.
+         */
+        triggerFilterGroups?: pulumi.Input<pulumi.Input<inputs.devopsagent.AssociationTriggerFilterGroupArgs>[] | undefined>;
+    }
+
+    /**
      * Dynatrace monitoring configuration
      */
     export interface AssociationDynatraceConfigurationArgs {
@@ -35904,6 +39246,10 @@ export namespace devopsagent {
          */
         ownerType: pulumi.Input<enums.devopsagent.AssociationGitHubConfigurationOwnerType>;
         /**
+         * The ID of the release management association that this repository uses for automated testing
+         */
+        releaseManagementAssociationId?: pulumi.Input<string | undefined>;
+        /**
          * Associated Github repo ID
          */
         repoId: pulumi.Input<string>;
@@ -35933,6 +39279,10 @@ export namespace devopsagent {
          * Full GitLab project path (e.g., namespace/project-name)
          */
         projectPath: pulumi.Input<string>;
+        /**
+         * The ID of the release management association that this project uses for automated testing
+         */
+        releaseManagementAssociationId?: pulumi.Input<string | undefined>;
     }
 
     /**
@@ -36064,6 +39414,13 @@ export namespace devopsagent {
     }
 
     /**
+     * Specifies how AWS DevOps Agent reaches your application using a release management environment. Exactly one access type must be specified.
+     */
+    export interface AssociationNetworkAccessConfigurationArgs {
+        privateAccess?: pulumi.Input<inputs.devopsagent.AssociationPrivateNetworkAccessArgs | undefined>;
+    }
+
+    /**
      * PagerDuty integration configuration
      */
     export interface AssociationPagerDutyConfigurationArgs {
@@ -36079,6 +39436,44 @@ export namespace devopsagent {
          * List of PagerDuty service IDs available for the association
          */
         services: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    /**
+     * A regex-based match condition. Passes when the value matches any pattern.
+     */
+    export interface AssociationPatternFilterArgs {
+        /**
+         * Anchored full-match regex patterns, for example 'main' or 'release/.*'
+         */
+        patterns: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    /**
+     * Private network access to your application inside a VPC, reached through a private connection
+     */
+    export interface AssociationPrivateNetworkAccessArgs {
+        /**
+         * Name of the private connection that supplies the VPC configuration for this release management environment
+         */
+        privateConnectionName: pulumi.Input<string>;
+        /**
+         * Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC
+         */
+        runtimeRoleArn: pulumi.Input<string>;
+    }
+
+    /**
+     * Configuration for a release management environment. A release management environment defines how AWS DevOps Agent reaches your application, and other associations reference it to run automatic verification testing against that application.
+     */
+    export interface AssociationReleaseManagementConfigurationArgs {
+        /**
+         * The name for this release management environment
+         */
+        name: pulumi.Input<string>;
+        /**
+         * Specifies how AWS DevOps Agent reaches your application using this release management environment
+         */
+        networkAccess: pulumi.Input<inputs.devopsagent.AssociationNetworkAccessConfigurationArgs>;
     }
 
     /**
@@ -36098,6 +39493,7 @@ export namespace devopsagent {
         mcpServerSigV4?: pulumi.Input<inputs.devopsagent.AssociationMcpServerSigV4ConfigurationArgs | undefined>;
         mcpServerSplunk?: pulumi.Input<inputs.devopsagent.AssociationMcpServerSplunkConfigurationArgs | undefined>;
         pagerDuty?: pulumi.Input<inputs.devopsagent.AssociationPagerDutyConfigurationArgs | undefined>;
+        releaseManagement?: pulumi.Input<inputs.devopsagent.AssociationReleaseManagementConfigurationArgs | undefined>;
         serviceNow?: pulumi.Input<inputs.devopsagent.AssociationServiceNowConfigurationArgs | undefined>;
         slack?: pulumi.Input<inputs.devopsagent.AssociationSlackConfigurationArgs | undefined>;
         sourceAws?: pulumi.Input<inputs.devopsagent.AssociationSourceAwsConfigurationArgs | undefined>;
@@ -36193,6 +39589,20 @@ export namespace devopsagent {
         assumableRoleArn: pulumi.Input<string>;
         resources?: pulumi.Input<pulumi.Input<inputs.devopsagent.AssociationAwsResourceArgs>[] | undefined>;
         tags?: pulumi.Input<pulumi.Input<inputs.devopsagent.AssociationKeyValuePairArgs>[] | undefined>;
+    }
+
+    /**
+     * A group of trigger conditions. The group matches when all present conditions pass. At least one condition must be present.
+     */
+    export interface AssociationTriggerFilterGroupArgs {
+        /**
+         * Passes when the webhook event is one of the listed events
+         */
+        events?: pulumi.Input<pulumi.Input<enums.devopsagent.AssociationTriggerFilterGroupEventsItem>[] | undefined>;
+        /**
+         * Passes when the change request target branch matches
+         */
+        targetBranches?: pulumi.Input<inputs.devopsagent.AssociationPatternFilterArgs | undefined>;
     }
 
     /**
@@ -38724,6 +42134,14 @@ export namespace dms {
         certificateArn?: pulumi.Input<string | undefined>;
         databaseName: pulumi.Input<string>;
         port: pulumi.Input<number>;
+        /**
+         * The ARN for the role the application uses to access its Amazon S3 bucket.
+         */
+        s3AccessRoleArn?: pulumi.Input<string | undefined>;
+        /**
+         * The path for the Amazon S3 bucket that the application uses for accessing the user-defined schema.
+         */
+        s3Path?: pulumi.Input<string | undefined>;
         secretsManagerOracleAsmAccessRoleArn?: pulumi.Input<string | undefined>;
         secretsManagerOracleAsmSecretId?: pulumi.Input<string | undefined>;
         secretsManagerSecurityDbEncryptionAccessRoleArn?: pulumi.Input<string | undefined>;
@@ -38809,6 +42227,52 @@ export namespace drs {
 
 export namespace dsql {
     /**
+     * An Advanced monitoring metric group.
+     */
+    export interface ClusterMetricGroupArgs {
+        /**
+         * The name of the metric group. Valid values: STATEMENT_STATISTICS.
+         */
+        metricGroup: pulumi.Input<enums.dsql.ClusterMetricGroupMetricGroup>;
+    }
+
+    /**
+     * Restores the cluster from a source cluster's data at a point in time.
+     */
+    export interface ClusterPointInTimeSourceArgs {
+        /**
+         * The ID or ARN of the source cluster, in the same account and Region. A deleted cluster that is still inside its recovery window can be a source.
+         */
+        sourceClusterIdentifier: pulumi.Input<string>;
+        target: pulumi.Input<inputs.dsql.ClusterPointInTimeTargetArgs>;
+    }
+
+    /**
+     * The point in the source cluster's history to restore. Specify exactly one of Timestamp or Timespec.
+     */
+    export interface ClusterPointInTimeTargetArgs {
+        timespec?: pulumi.Input<inputs.dsql.ClusterTimespecArgs | undefined>;
+        /**
+         * An instant in RFC 3339 format, for example 2026-06-13T18:30:00Z. Fractional seconds are kept to the millisecond.
+         */
+        timestamp?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * An instant as seconds and nanoseconds since 1970-01-01T00:00:00Z.
+     */
+    export interface ClusterTimespecArgs {
+        /**
+         * Nanoseconds added to Seconds, from 0 to 999999999. Defaults to 0.
+         */
+        nanoseconds?: pulumi.Input<number | undefined>;
+        /**
+         * Whole seconds since 1970-01-01T00:00:00Z.
+         */
+        seconds: pulumi.Input<number>;
+    }
+
+    /**
      * The Multi-region properties associated to this cluster.
      */
     export interface MultiRegionPropertiesPropertiesArgs {
@@ -38820,6 +42284,37 @@ export namespace dsql {
          * The witness region in a multi-region cluster.
          */
         witnessRegion?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+     */
+    export interface SourcePropertiesArgs {
+        pointInTime: pulumi.Input<inputs.dsql.ClusterPointInTimeSourceArgs>;
+    }
+
+    /**
+     * Kinesis stream target configuration.
+     */
+    export interface StreamKinesisTargetDefinitionArgs {
+        /**
+         * The ARN of the IAM role that grants permission to write to the Kinesis stream. This can be a standard role (arn:aws:iam::account-id:role/role-name) or a role with a path prefix (arn:aws:iam::account-id:role/service-role/role-name), such as roles auto-created by the console.
+         */
+        roleArn: pulumi.Input<string>;
+        /**
+         * The ARN of the Kinesis stream.
+         */
+        streamArn: pulumi.Input<string>;
+    }
+
+    /**
+     * The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.
+     */
+    export interface StreamTargetDefinitionArgs {
+        /**
+         * The Amazon Kinesis Data Streams target: the ARN of the Kinesis data stream and the ARN of the IAM role that Aurora DSQL assumes to write to it.
+         */
+        kinesis: pulumi.Input<inputs.dsql.StreamKinesisTargetDefinitionArgs>;
     }
 }
 
@@ -39516,8 +43011,19 @@ export namespace dynamodb {
         s3KeyPrefix?: pulumi.Input<string | undefined>;
     }
 
+    /**
+     * An element in the search schema of a vector index.
+     */
     export interface TableSearchSchemaElementArgs {
+        /**
+         * The name of the attribute. This attribute must also be declared in the table's ``AttributeDefinitions``.
+         */
         attributeName: pulumi.Input<string>;
+        /**
+         * The role of the attribute in the search schema. Valid values:
+         *   +  ``HASH`` - A partition key that partitions the vector index for independent scaling. When specified, you must provide this attribute's value in the ``SearchConditionExpression``.
+         *   +  ``INLINE_FILTER`` - An attribute projected into the vector index for filtering at the storage layer during search. Inline filters are optional in the ``SearchConditionExpression``.
+         */
         searchSchemaElementType: pulumi.Input<enums.dynamodb.TableSearchSchemaElementSearchSchemaElementType>;
     }
 
@@ -39597,16 +43103,44 @@ export namespace dynamodb {
         enabled: pulumi.Input<boolean>;
     }
 
+    /**
+     * The definition of a vector attribute for a vector index.
+     */
     export interface TableVectorAttributeArgs {
+        /**
+         * The name of the vector attribute.
+         */
         attributeName: pulumi.Input<string>;
     }
 
+    /**
+     * Contains the configuration settings for a vector index, including the index name, vector attribute, dimensions, distance function, search schema, and projection.
+     */
     export interface TableVectorIndexArgs {
+        /**
+         * The number of dimensions in each vector.
+         */
         dimensions: pulumi.Input<number>;
+        /**
+         * The distance function used to calculate similarity between vectors. Valid values: ``COSINE``, ``EUCLIDEAN``, ``DOT_PRODUCT``.
+         */
         distanceFunction: pulumi.Input<enums.dynamodb.TableVectorIndexDistanceFunction>;
+        /**
+         * The name of the vector index.
+         */
         indexName: pulumi.Input<string>;
+        /**
+         * Specifies attributes that are copied (projected) from the table into the vector index.
+         */
         projection: pulumi.Input<inputs.dynamodb.TableProjectionArgs>;
+        /**
+         * The search schema that defines partition key and inline filter attributes for the vector index.
+         *  Every attribute that you reference in ``SearchSchema`` must also be declared in the table's ``AttributeDefinitions``, the same way key attributes are declared for a global secondary index. Otherwise, the request fails with a ``ValidationException``.
+         */
         searchSchema?: pulumi.Input<pulumi.Input<inputs.dynamodb.TableSearchSchemaElementArgs>[] | undefined>;
+        /**
+         * The vector attribute configuration for the index.
+         */
         vectorAttribute: pulumi.Input<inputs.dynamodb.TableVectorAttributeArgs>;
     }
 
@@ -39718,6 +43252,175 @@ export namespace ec2 {
          * The tags to apply to the resource.
          */
         tags?: pulumi.Input<pulumi.Input<inputs.ec2.CapacityReservationTagArgs>[] | undefined>;
+    }
+
+    export interface ClientVpnEndpointAuthorizationPolicyArgs {
+        /**
+         * A brief description of the authorization policy.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * The Cedar policy document.
+         */
+        policyDocument: pulumi.Input<string>;
+        /**
+         * Whether the authorization policy runs in shadow (observe-only) mode.
+         */
+        shadowMode?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ClientVpnEndpointCertificateAuthenticationRequestArgs {
+        /**
+         * The ARN of the client certificate. The certificate must be signed by a certificate authority (CA) and it must be provisioned in Certificate Manager (ACM).
+         */
+        clientRootCertificateChainArn: pulumi.Input<string>;
+    }
+
+    export interface ClientVpnEndpointClientAuthenticationRequestArgs {
+        /**
+         * Information about the Active Directory to be used, if applicable. You must provide this information if *Type* is `directory-service-authentication` .
+         */
+        activeDirectory?: pulumi.Input<inputs.ec2.ClientVpnEndpointDirectoryServiceAuthenticationRequestArgs | undefined>;
+        /**
+         * Information about the IAM SAML identity provider, if applicable.
+         */
+        federatedAuthentication?: pulumi.Input<inputs.ec2.ClientVpnEndpointFederatedAuthenticationRequestArgs | undefined>;
+        /**
+         * Information about the authentication certificates to be used, if applicable. You must provide this information if *Type* is `certificate-authentication` .
+         */
+        mutualAuthentication?: pulumi.Input<inputs.ec2.ClientVpnEndpointCertificateAuthenticationRequestArgs | undefined>;
+        /**
+         * The type of client authentication to be used.
+         */
+        type: pulumi.Input<string>;
+    }
+
+    export interface ClientVpnEndpointClientConnectOptionsArgs {
+        /**
+         * Indicates whether client connect options are enabled. The default is `false` (not enabled).
+         */
+        enabled: pulumi.Input<boolean>;
+        /**
+         * The Amazon Resource Name (ARN) of the AWS Lambda function used for connection authorization.
+         */
+        lambdaFunctionArn?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ClientVpnEndpointClientLoginBannerOptionsArgs {
+        /**
+         * Customizable text that will be displayed in a banner on AWS provided clients when a VPN session is established. UTF-8 encoded characters only. Maximum of 1400 characters.
+         */
+        bannerText?: pulumi.Input<string | undefined>;
+        /**
+         * Enable or disable a customizable text banner that will be displayed on AWS provided clients when a VPN session is established.
+         *
+         * Valid values: `true | false`
+         *
+         * Default value: `false`
+         */
+        enabled: pulumi.Input<boolean>;
+    }
+
+    export interface ClientVpnEndpointClientRouteEnforcementOptionsArgs {
+        /**
+         * Enable or disable Client Route Enforcement. The state can either be `true` (enabled) or `false` (disabled). The default is `false` .
+         *
+         * Valid values: `true | false`
+         *
+         * Default value: `false`
+         */
+        enforced?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface ClientVpnEndpointConnectionLogOptionsArgs {
+        /**
+         * The name of the CloudWatch Logs log group. Required if connection logging is enabled.
+         */
+        cloudwatchLogGroup?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the CloudWatch Logs log stream to which the connection data is published.
+         */
+        cloudwatchLogStream?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether connection logging is enabled.
+         */
+        enabled: pulumi.Input<boolean>;
+        /**
+         * Indicates whether authorization-policy evaluation context is included in the connection logs.
+         */
+        includeAuthorizationPolicyContext?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface ClientVpnEndpointDevicePostureOptionsArgs {
+        /**
+         * Whether device posture is enabled for the Client VPN endpoint.
+         */
+        enabled: pulumi.Input<boolean>;
+        /**
+         * The device-posture trust providers.
+         */
+        trustProviders: pulumi.Input<pulumi.Input<inputs.ec2.ClientVpnEndpointDevicePostureTrustProviderArgs>[]>;
+    }
+
+    export interface ClientVpnEndpointDevicePostureTrustProviderArgs {
+        /**
+         * The URL of the public signing key. Conditionally required by the provider type and enforced server-side (crowdstrike/jumpcloud require it, jamf rejects it).
+         */
+        publicSigningKeyUrl?: pulumi.Input<string | undefined>;
+        /**
+         * The tenant identifier registered with the trust provider.
+         */
+        tenantId: pulumi.Input<string>;
+        /**
+         * The device-posture trust provider type.
+         */
+        trustProviderType: pulumi.Input<string>;
+    }
+
+    export interface ClientVpnEndpointDirectoryServiceAuthenticationRequestArgs {
+        /**
+         * The ID of the Active Directory to be used for authentication.
+         */
+        directoryId: pulumi.Input<string>;
+    }
+
+    export interface ClientVpnEndpointFederatedAuthenticationRequestArgs {
+        /**
+         * The Amazon Resource Name (ARN) of the IAM SAML identity provider.
+         */
+        samlProviderArn: pulumi.Input<string>;
+        /**
+         * The Amazon Resource Name (ARN) of the IAM SAML identity provider for the self-service portal.
+         */
+        selfServiceSamlProviderArn?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ClientVpnEndpointTagArgs {
+        /**
+         * The tag key.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * The tag value.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface ClientVpnEndpointTagSpecificationArgs {
+        /**
+         * The type of resource to tag. To tag a Client VPN endpoint, `ResourceType` must be `client-vpn-endpoint` .
+         */
+        resourceType: pulumi.Input<string>;
+        /**
+         * The tags to apply to the resource.
+         */
+        tags: pulumi.Input<pulumi.Input<inputs.ec2.ClientVpnEndpointTagArgs>[]>;
+    }
+
+    export interface ClientVpnEndpointTransitGatewayConfigurationArgs {
+        availabilityZoneIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        availabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        transitGatewayId: pulumi.Input<string>;
     }
 
     /**
@@ -40662,6 +44365,61 @@ export namespace ec2 {
         enabled?: pulumi.Input<boolean | undefined>;
     }
 
+    /**
+     * A single CIDR range to label mapping.
+     */
+    export interface FcaPolicyCidrMappingArgs {
+        /**
+         * The label for the CIDR range.
+         */
+        cidrLabel: pulumi.Input<string>;
+        /**
+         * The CIDR range.
+         */
+        cidrRange: pulumi.Input<string>;
+    }
+
+    /**
+     * CIDR range specifications, used when the reporting granularity is 'cidr'.
+     */
+    export interface FcaPolicyCidrRangeSpecificationsArgs {
+        /**
+         * The CIDR range to label mappings.
+         */
+        prefixes: pulumi.Input<pulumi.Input<inputs.ec2.FcaPolicyCidrMappingArgs>[]>;
+        /**
+         * The type of prefixes the mappings apply to.
+         */
+        prefixesType: pulumi.Input<string>;
+    }
+
+    /**
+     * The FCA policy document for EC2 instance cost allocation.
+     */
+    export interface FcaPolicyInstanceFcaPolicyDocumentArgs {
+        cidrRangeSpecifications?: pulumi.Input<inputs.ec2.FcaPolicyCidrRangeSpecificationsArgs | undefined>;
+        dimensions: pulumi.Input<pulumi.Input<enums.ec2.FcaPolicyDimensionListItem>[]>;
+        reportingGranularity: pulumi.Input<pulumi.Input<enums.ec2.FcaPolicyReportingGranularityListItem>[]>;
+    }
+
+    /**
+     * The FCA policy document for NAT gateway cost allocation.
+     */
+    export interface FcaPolicyNatFcaPolicyDocumentArgs {
+        cidrRangeSpecifications?: pulumi.Input<inputs.ec2.FcaPolicyCidrRangeSpecificationsArgs | undefined>;
+        dimensions: pulumi.Input<pulumi.Input<enums.ec2.FcaPolicyDimensionListItem>[]>;
+        reportingGranularity: pulumi.Input<pulumi.Input<enums.ec2.FcaPolicyReportingGranularityListItem>[]>;
+    }
+
+    /**
+     * The FCA policy document for VPC peering connection cost allocation.
+     */
+    export interface FcaPolicyPcxFcaPolicyDocumentArgs {
+        cidrRangeSpecifications?: pulumi.Input<inputs.ec2.FcaPolicyCidrRangeSpecificationsArgs | undefined>;
+        dimensions: pulumi.Input<pulumi.Input<enums.ec2.FcaPolicyDimensionListItem>[]>;
+        reportingGranularity: pulumi.Input<pulumi.Input<enums.ec2.FcaPolicyReportingGranularityListItem>[]>;
+    }
+
     export interface FlowLogTagFieldSpecificationArgs {
         resourceType: pulumi.Input<string>;
         tagKeys: pulumi.Input<pulumi.Input<string>[]>;
@@ -40750,6 +44508,10 @@ export namespace ec2 {
          * The ID of the snapshot.
          */
         snapshotId?: pulumi.Input<string | undefined>;
+        /**
+         * The throughput that the volume supports, in MiB/s. This parameter is valid only for gp3 volumes. Valid Range: minimum value of 125, maximum value of 2000.
+         */
+        throughput?: pulumi.Input<number | undefined>;
         /**
          * The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.
          */
@@ -43747,6 +47509,17 @@ export namespace ec2 {
         transitGatewayAsn?: pulumi.Input<number | undefined>;
     }
 
+    export interface TransitGatewayPeeringAttachmentOptionsArgs {
+        /**
+         * Whether to enable MultipathResilience on this side of the peering attachment.
+         */
+        allowMultipathResilience?: pulumi.Input<boolean | undefined>;
+        /**
+         * The MultipathResilience mode. Only valid when AllowMultipathResilience is true.
+         */
+        multipathResilienceMode?: pulumi.Input<enums.ec2.TransitGatewayPeeringAttachmentOptionsMultipathResilienceMode | undefined>;
+    }
+
     export interface TransitGatewayPolicyTableEntryTransitGatewayPolicyRuleArgs {
         /**
          * The destination CIDR block for the transit gateway policy rule.
@@ -44104,6 +47877,32 @@ export namespace ec2 {
         userInfoEndpoint?: pulumi.Input<string | undefined>;
     }
 
+    export interface VolumeMultiAvailabilityZoneConfigurationArgs {
+        /**
+         * The type of Multi-Availability Zone configuration for the volume. Valid values: multi-az-1. For this configuration, the volume is synchronously replicated to a standby replica in a second Availability Zone.
+         */
+        configurationType?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether to force-detach the volume from any instance in the current standby Availability Zone as part of relocating the standby replica. Applies only when you change the standby Availability Zone of an existing volume. Before EBS can relocate the standby replica, the volume must be detached from the current standby Availability Zone. If the volume is attached and you do not set this property to true, the update fails. Setting it to true is highly recommended when the standby Availability Zone is unavailable, because a normal detach might not complete. This value is not returned when reading the volume and is ignored when creating a volume.
+         */
+        forceDetachStandby?: pulumi.Input<boolean | undefined>;
+        /**
+         * The standby Availability Zone for the Multi-Availability Zone volume. You must specify exactly one. To move the standby replica to a different Availability Zone, change this value.
+         */
+        standbyAvailabilityZones?: pulumi.Input<pulumi.Input<inputs.ec2.VolumeStandbyAvailabilityZoneArgs>[] | undefined>;
+    }
+
+    export interface VolumeStandbyAvailabilityZoneArgs {
+        /**
+         * The name of the standby Availability Zone. For example, us-east-1a.
+         */
+        availabilityZone?: pulumi.Input<string | undefined>;
+        /**
+         * The ID of the standby Availability Zone. For example, use1-az1.
+         */
+        availabilityZoneId?: pulumi.Input<string | undefined>;
+    }
+
     /**
      * Describes the configuration and state of VPC encryption controls.
      *  For more information, see [Enforce VPC encryption in transit](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-encryption-controls.html) in the *Amazon VPC User Guide*.
@@ -44220,6 +48019,21 @@ export namespace ec2 {
         state?: pulumi.Input<string | undefined>;
         type?: pulumi.Input<string | undefined>;
         value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface VpcPeeringConnectionOptionsArgs {
+        /**
+         * If true, enables a local VPC to resolve public DNS hostnames to private IP addresses when queried from instances in the peer VPC.
+         */
+        allowDnsResolutionFromRemoteVpc?: pulumi.Input<boolean | undefined>;
+        /**
+         * If true, allows multipath resilience on this side of the peering connection. Multipath resilience is enabled only when both the requester and accepter sides allow it; MultipathResilienceStatus reports the result.
+         */
+        allowMultipathResilience?: pulumi.Input<boolean | undefined>;
+        /**
+         * The mode of multipath resilience on the peering connection. Applies when AllowMultipathResilience is true.
+         */
+        multipathResilienceMode?: pulumi.Input<enums.ec2.VpcPeeringConnectionOptionsMultipathResilienceMode | undefined>;
     }
 
     /**
@@ -44365,6 +48179,7 @@ export namespace ec2 {
          * Options for logging VPN tunnel activity.
          */
         logOptions?: pulumi.Input<inputs.ec2.VpnConnectionVpnTunnelLogOptionsSpecificationArgs | undefined>;
+        phase1AdditionalKeyExchanges?: pulumi.Input<any[] | undefined>;
         /**
          * One or more encryption algorithms that are permitted for the VPN tunnel for phase 1 IKE negotiations.
          *  Valid values: ``AES128`` | ``AES256`` | ``AES128-GCM-16`` | ``AES256-GCM-16``
@@ -44386,6 +48201,7 @@ export namespace ec2 {
          *  Valid values: ``2`` | ``14`` | ``15`` | ``16`` | ``17`` | ``18`` | ``19`` | ``20`` | ``21`` | ``22`` | ``23`` | ``24``
          */
         phase1dhGroupNumbers?: pulumi.Input<pulumi.Input<inputs.ec2.VpnConnectionPhase1dhGroupNumbersRequestListValueArgs>[] | undefined>;
+        phase2AdditionalKeyExchanges?: pulumi.Input<any[] | undefined>;
         /**
          * One or more encryption algorithms that are permitted for the VPN tunnel for phase 2 IKE negotiations.
          *  Valid values: ``AES128`` | ``AES256`` | ``AES128-GCM-16`` | ``AES256-GCM-16``
@@ -44497,6 +48313,16 @@ export namespace ecr {
     }
 
     /**
+     * The delete replication configuration for a replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals in the source registry to the replication destinations.
+     */
+    export interface ReplicationConfigurationDeleteReplicationArgs {
+        /**
+         * Specifies whether delete replication is enabled. If set to ``true``, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to ``false``, the service does not replicate image deletions or image tag removals.
+         */
+        enabled: pulumi.Input<boolean>;
+    }
+
+    /**
      * An array of objects representing the destination for a replication rule.
      */
     export interface ReplicationConfigurationReplicationDestinationArgs {
@@ -44514,6 +48340,10 @@ export namespace ecr {
      * An array of objects representing the replication destinations and repository filters for a replication configuration.
      */
     export interface ReplicationConfigurationReplicationRuleArgs {
+        /**
+         * The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
+         */
+        deleteReplication?: pulumi.Input<inputs.ecr.ReplicationConfigurationDeleteReplicationArgs | undefined>;
         /**
          * An array of objects representing the destination for a replication rule.
          */
@@ -44778,6 +48608,7 @@ export namespace ecs {
          * The network configuration for Amazon ECS Managed Instances. This specifies the subnets and security groups that instances use for network connectivity.
          */
         networkConfiguration: pulumi.Input<inputs.ecs.CapacityProviderManagedInstancesNetworkConfigurationArgs>;
+        nitroEnclavesEnabled?: pulumi.Input<boolean | undefined>;
         /**
          * The storage configuration for Amazon ECS Managed Instances. This defines the root volume size and type for the instances.
          */
@@ -45394,7 +49225,6 @@ export namespace ecs {
      *  Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
      *  You must use the following platforms for the Fargate launch type:
      *   +  Linux platform version ``1.4.0`` or later.
-     *   +  Windows platform version ``1.0.0`` or later.
      *
      *  Consider the following when using the Fargate launch type:
      *   +  The file is handled like a native Docker env-file.
@@ -45589,6 +49419,7 @@ export namespace ecs {
      *   +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
      *       For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
      *       For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+     *       For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
      *   +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
      *   +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
      *   +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -45598,6 +49429,7 @@ export namespace ecs {
          * The log driver to use for the container.
          *  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
          *  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+         *  For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
          *  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
          *  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
          *   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -45622,6 +49454,17 @@ export namespace ecs {
          * The secrets to pass to the log configuration. For more information, see [Specifying sensitive data](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/specifying-sensitive-data.html) in the *Amazon Elastic Container Service Developer Guide*.
          */
         secretOptions?: pulumi.Input<pulumi.Input<inputs.ecs.DaemonTaskDefinitionSecretArgs>[] | undefined>;
+    }
+
+    /**
+     * The configuration for a log driver volume in a daemon task definition. The volume contains the log files for each container on the container instance that uses the specified log driver in its ``logConfiguration``. Containers that use a different log driver don't write log files to the volume.
+     *  For the ``json-file`` log driver, the volume has one directory for each container, named with the container ID. Each directory contains the container's log file, ``<container-id>-json.log``, and any rotated log files. After a container stops and Amazon ECS removes it, Amazon ECS deletes the container's directory. Read the log files before the container is removed.
+     */
+    export interface DaemonTaskDefinitionLogDriverVolumeConfigurationArgs {
+        /**
+         * The log driver whose log files the volume contains. The only supported value is ``json-file``.
+         */
+        driver: pulumi.Input<string>;
     }
 
     /**
@@ -45754,6 +49597,7 @@ export namespace ecs {
          *  Windows containers can mount whole directories on the same drive as ``$env:ProgramData``. Windows containers can't mount directories on a different drive, and mount point can't be across drives. For example, you can mount ``C:\my\path:C:\my\path`` and ``D:\:D:\``, but not ``D:\my\path:C:\my\path`` or ``D:\:C:\my\path``.
          */
         host?: pulumi.Input<inputs.ecs.DaemonTaskDefinitionHostVolumePropertiesArgs | undefined>;
+        logDriverVolumeConfiguration?: pulumi.Input<inputs.ecs.DaemonTaskDefinitionLogDriverVolumeConfigurationArgs | undefined>;
         /**
          * The name of the volume. Up to 255 letters (uppercase and lowercase), numbers, underscores, and hyphens are allowed.
          *  When using a volume configured at launch, the ``name`` is required and must also be specified as the volume name in the ``ServiceVolumeConfiguration`` or ``TaskVolumeConfiguration`` parameter when creating your service or standalone task.
@@ -46122,6 +49966,10 @@ export namespace ecs {
          *   To enable access logs, you must also specify a ``logConfiguration`` in the ``serviceConnectConfiguration``.
          */
         accessLogConfiguration?: pulumi.Input<inputs.ecs.ServiceConnectAccessLogConfigurationArgs | undefined>;
+        /**
+         * The settings for the Service Connect proxy container that Amazon ECS adds to each task in this service. Each object in the list sets exactly one setting, and each setting can appear only once in the list.
+         *  Your changes to these settings apply only to tasks that Amazon ECS launches after you update the service. Your running tasks keep their existing settings until Amazon ECS replaces them. If you update the ``serviceConnectConfiguration`` of your service and don't include ``containerConfigurations``, the proxy container settings return to their defaults.
+         */
         containerConfigurations?: pulumi.Input<pulumi.Input<inputs.ecs.ServiceConnectContainerConfigurationArgs>[] | undefined>;
         /**
          * Specifies whether to use Service Connect with this service.
@@ -46134,6 +49982,7 @@ export namespace ecs {
          *   +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
          *       For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
          *       For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+         *       For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
          *   +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
          *   +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
          *   +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -46151,7 +50000,13 @@ export namespace ecs {
         services?: pulumi.Input<pulumi.Input<inputs.ecs.ServiceConnectServiceArgs>[] | undefined>;
     }
 
+    /**
+     * Contains a configuration setting for the Service Connect proxy container, such as the log level. Specify exactly one member in each object.
+     */
     export interface ServiceConnectContainerConfigurationArgs {
+        /**
+         * The log level of the Service Connect proxy container. Set the log level to ``debug`` to collect more detailed proxy logs when you troubleshoot connectivity issues between services, and set it back to ``info`` when you finish. Debug logging increases the volume of logs that the proxy container writes. If you don't specify a log level, the default is ``info``.
+         */
         logLevel?: pulumi.Input<enums.ecs.ServiceConnectContainerConfigurationLogLevel | undefined>;
     }
 
@@ -46522,29 +50377,103 @@ export namespace ecs {
         forceNewDeploymentNonce?: pulumi.Input<string | undefined>;
     }
 
+    /**
+     * A gateway connector that attaches an Amazon ECS service to a gateway ingress path. The connector specifies the service port that receives gateway-managed ingress traffic, along with the health check and traffic filters that the gateway applies. A service can have at most one gateway connector.
+     */
     export interface ServiceGatewayConnectorArgs {
+        /**
+         * The deregistration delay settings for the targets of this connector.
+         */
+        deregistrationDelay?: pulumi.Input<inputs.ecs.ServiceGatewayConnectorDeregistrationDelayArgs | undefined>;
+        /**
+         * The filters that control which gateway ingress paths the connector applies to.
+         */
         filters?: pulumi.Input<inputs.ecs.ServiceGatewayConnectorFiltersArgs | undefined>;
+        /**
+         * The health check that the gateway uses to determine whether the targets for this connector are healthy.
+         */
         healthCheck?: pulumi.Input<inputs.ecs.ServiceGatewayConnectorHealthCheckArgs | undefined>;
+        /**
+         * The name of the service port that the gateway routes ingress traffic to.
+         */
         portName: pulumi.Input<string>;
     }
 
+    /**
+     * The amount of time to allow in-flight requests to complete before a deregistering target is removed.
+     */
+    export interface ServiceGatewayConnectorDeregistrationDelayArgs {
+        /**
+         * The amount of time, in seconds, to wait before a deregistering target is removed. A value of ``0`` removes the target immediately. The valid range is 0-3600 seconds. The default value is 300 seconds.
+         */
+        timeoutSeconds?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * The filters that determine which gateway ingress paths a connector applies to.
+     */
     export interface ServiceGatewayConnectorFiltersArgs {
+        /**
+         * The access types of the gateway ingress paths that the connector applies to.
+         *  The access type can be one of the following values:
+         *   +  ``PUBLIC`` - The ingress path is publicly accessible.
+         *   +  ``PRIVATE`` - The ingress path is only accessible privately.
+         */
         accessTypes?: pulumi.Input<pulumi.Input<enums.ecs.ServiceGatewayConnectorFiltersAccessTypesItem>[] | undefined>;
     }
 
+    /**
+     * The health check configuration that a gateway uses to evaluate the targets associated with a gateway connector.
+     */
     export interface ServiceGatewayConnectorHealthCheckArgs {
+        /**
+         * The approximate amount of time, in seconds, between health checks of an individual target.
+         */
         healthCheckIntervalSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * The destination path for health check requests.
+         */
         healthCheckPath?: pulumi.Input<string | undefined>;
+        /**
+         * The port that the gateway uses to perform health checks on the targets.
+         */
         healthCheckPort?: pulumi.Input<number | undefined>;
+        /**
+         * The protocol that the gateway uses to perform health checks.
+         *  Valid values:
+         *   +  ``HTTP`` - Health checks are performed over HTTP.
+         *   +  ``HTTPS`` - Health checks are performed over HTTPS.
+         */
         healthCheckProtocol?: pulumi.Input<enums.ecs.ServiceGatewayConnectorHealthCheckHealthCheckProtocol | undefined>;
+        /**
+         * The amount of time, in seconds, during which no response from a target means a failed health check.
+         */
         healthCheckTimeoutSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * The number of consecutive successful health checks that a target must pass before the gateway considers it healthy.
+         */
         healthyThresholdCount?: pulumi.Input<number | undefined>;
+        /**
+         * The HTTP or gRPC codes that indicate a successful health check response from a target.
+         */
         matcher?: pulumi.Input<inputs.ecs.ServiceGatewayConnectorHealthCheckMatcherArgs | undefined>;
+        /**
+         * The number of consecutive failed health checks that a target must fail before the gateway considers it unhealthy.
+         */
         unhealthyThresholdCount?: pulumi.Input<number | undefined>;
     }
 
+    /**
+     * The codes that indicate a successful health check response from a target.
+     */
     export interface ServiceGatewayConnectorHealthCheckMatcherArgs {
+        /**
+         * The gRPC codes that indicate a successful response from a target.
+         */
         grpcCode?: pulumi.Input<string | undefined>;
+        /**
+         * The HTTP codes that indicate a successful response from a target.
+         */
         httpCode?: pulumi.Input<string | undefined>;
     }
 
@@ -46616,6 +50545,7 @@ export namespace ecs {
      *   +  Amazon ECS currently supports a subset of the logging drivers available to the Docker daemon. Additional log drivers may be available in future releases of the Amazon ECS container agent.
      *       For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
      *       For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``,``syslog``, ``splunk``, and ``awsfirelens``.
+     *       For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
      *   +  This parameter requires version 1.18 of the Docker Remote API or greater on your container instance.
      *   +  For tasks that are hosted on Amazon EC2 instances, the Amazon ECS container agent must register the available logging drivers with the ``ECS_AVAILABLE_LOGGING_DRIVERS`` environment variable before containers placed on that instance can use these log configuration options. For more information, see [Amazon ECS container agent configuration](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-agent-config.html) in the *Amazon Elastic Container Service Developer Guide*.
      *   +  For tasks that are on FARGATElong, because you don't have access to the underlying infrastructure your tasks are hosted on, any additional software needed must be installed outside of the task. For example, the Fluentd output aggregators or a remote host running Logstash to send Gelf logs to.
@@ -46625,6 +50555,7 @@ export namespace ecs {
          * The log driver to use for the container.
          *  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
          *  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+         *  For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
          *  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
          *  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
          *   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -47318,7 +51249,6 @@ export namespace ecs {
      *  Environment variable files are objects in Amazon S3 and all Amazon S3 security considerations apply.
      *  You must use the following platforms for the Fargate launch type:
      *   +  Linux platform version ``1.4.0`` or later.
-     *   +  Windows platform version ``1.0.0`` or later.
      *
      *  Consider the following when using the Fargate launch type:
      *   +  The file is handled like a native Docker env-file.
@@ -47340,7 +51270,6 @@ export namespace ecs {
      * The amount of ephemeral storage to allocate for the task. This parameter is used to expand the total amount of ephemeral storage available, beyond the default amount, for tasks hosted on FARGATElong. For more information, see [Using data volumes in tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_data_volumes.html) in the *Amazon ECS Developer Guide;*.
      *   For tasks using the Fargate launch type, the task requires the following platforms:
      *   +  Linux platform version ``1.4.0`` or later.
-     *   +  Windows platform version ``1.0.0`` or later.
      */
     export interface TaskDefinitionEphemeralStorageArgs {
         /**
@@ -47556,6 +51485,7 @@ export namespace ecs {
          * The log driver to use for the container.
          *  For tasks on FARGATElong, the supported log drivers are ``awslogs``, ``splunk``, and ``awsfirelens``.
          *  For tasks hosted on Amazon EC2 instances, the supported log drivers are ``awslogs``, ``fluentd``, ``gelf``, ``json-file``, ``journald``, ``syslog``, ``splunk``, and ``awsfirelens``.
+         *  For tasks on Amazon ECS Managed Instances, the supported log drivers are ``awslogs``, ``splunk``, ``awsfirelens``, and ``json-file``.
          *  For more information about using the ``awslogs`` log driver, see [Send Amazon ECS logs to CloudWatch](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_awslogs.html) in the *Amazon Elastic Container Service Developer Guide*.
          *  For more information about using the ``awsfirelens`` log driver, see [Send Amazon ECS logs to an service or Partner](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/using_firelens.html).
          *   If you have a custom driver that isn't listed, you can fork the Amazon ECS container agent project that's [available on GitHub](https://docs.aws.amazon.com/https://github.com/aws/amazon-ecs-agent) and customize it to work with that driver. We encourage you to submit pull requests for changes that you would like to have included. However, we don't currently provide support for running modified copies of this software.
@@ -47600,13 +51530,17 @@ export namespace ecs {
         sourceVolume?: pulumi.Input<string | undefined>;
     }
 
+    /**
+     * The GPU memory and compute limits for a container that shares a GPU by using NVIDIA Multi-Process Service (MPS). Amazon ECS assigns the container a single GPU that has enough memory available. Other containers that use MPS can share the same GPU.
+     */
     export interface TaskDefinitionNvidiaMpsAllocationArgs {
         /**
-         * The maximum percentage of the GPU's compute capacity that the container can use.
+         * The maximum percentage of the GPU's compute capacity that the container can use. Amazon ECS sets the ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE`` environment variable in the container to this value. This value is a limit, not a reservation.
+         *  If you don't specify this parameter, Amazon ECS doesn't set ``CUDA_MPS_ACTIVE_THREAD_PERCENTAGE``, and the active thread percentage of the MPS server on the container instance applies. By default, this is 100 percent.
          */
         maxComputePercent?: pulumi.Input<number | undefined>;
         /**
-         * The amount of GPU memory, in MiB, allocated to the container.
+         * The amount of GPU memory, in MiB, to allocate to the container. Amazon ECS assigns the container a GPU that has at least the specified amount of memory available, and sets the ``CUDA_MPS_PINNED_DEVICE_MEM_LIMIT`` environment variable in the container to limit its memory to this amount. The memory must be available on a single GPU. If more than one container in a task uses ``nvidiaMps``, Amazon ECS assigns them the same GPU, which must have enough memory available for all of them.
          */
         memory: pulumi.Input<number>;
     }
@@ -47731,6 +51665,10 @@ export namespace ecs {
      * The type and amount of a resource to assign to a container. The supported resource types are GPUs, Neuron devices, and Elastic Inference accelerators. For more information, see [Working with GPUs on Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-gpu.html) or [Working with Amazon Elastic Inference on Amazon ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-inference.html) in the *Amazon Elastic Container Service Developer Guide*
      */
     export interface TaskDefinitionResourceRequirementArgs {
+        /**
+         * The strategy that the container uses to share a GPU with other containers. Specify a sharing strategy only when the type is ``GPU``. For a GPU resource requirement, specify either ``value`` or ``sharingStrategy``, but not both. If you don't specify a sharing strategy, the container has exclusive use of each GPU that Amazon ECS assigns to it. The containers in a task that request GPUs must all use the same option.
+         *  You can use GPU sharing with tasks that run on Amazon EC2 instances or Amazon ECS Managed Instances. Task definitions that require ``EXTERNAL`` compatibility don't support GPU sharing.
+         */
         sharingStrategy?: pulumi.Input<inputs.ecs.TaskDefinitionSharingStrategyArgs | undefined>;
         /**
          * The type of resource to assign to a container.
@@ -47738,6 +51676,7 @@ export namespace ecs {
         type: pulumi.Input<string>;
         /**
          * The value for the specified resource type.
+         *  You must specify this parameter unless the type is ``GPU`` and you specify ``sharingStrategy``.
          *  When the type is ``GPU``, the value is the number of physical ``GPUs`` the Amazon ECS container agent reserves for the container. The number of GPUs that's reserved for all containers in a task can't exceed the number of available GPUs on the container instance that the task is launched on. You can also specify ``ALL`` to allocate all available GPUs on the instance to the container.
          *  When the type is ``NeuronDevice``, the value must be ``ALL``. This allocates all available Neuron devices on the instance to the container. Only one container in a task can specify ``NeuronDevice`` resources. This resource type is only supported on Managed Instances.
          *  When the type is ``InferenceAccelerator``, the ``value`` matches the ``deviceName`` for an [InferenceAccelerator](https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_InferenceAccelerator.html) specified in a task definition.
@@ -47823,7 +51762,13 @@ export namespace ecs {
         valueFrom: pulumi.Input<string>;
     }
 
+    /**
+     * The strategy that a container uses to share a GPU with other containers. Specify exactly one member.
+     */
     export interface TaskDefinitionSharingStrategyArgs {
+        /**
+         * Shares a GPU between containers by using NVIDIA Multi-Process Service (MPS). You specify the GPU memory to allocate to the container and, optionally, the maximum percentage of the GPU's compute capacity that the container can use.
+         */
         nvidiaMps: pulumi.Input<inputs.ecs.TaskDefinitionNvidiaMpsAllocationArgs>;
     }
 
@@ -47871,6 +51816,24 @@ export namespace ecs {
          * The maximum size (in MiB) of the tmpfs volume.
          */
         size: pulumi.Input<number>;
+    }
+
+    /**
+     * The trusted execution configuration for a task. This configuration controls the isolation mode and attestation policy. You set this configuration when you register a task definition.
+     *   Trusted execution is supported only for Amazon ECS Managed Instances.
+     */
+    export interface TaskDefinitionTrustedExecutionConfigurationArgs {
+        /**
+         * The base64-encoded attestation policy envelope for the task. The policy specifies which containers are allowed to run and the runtime configuration that is cryptographically attested. This parameter is required when ``isolationMode`` is ``CONFIDENTIAL_SANDBOX``.
+         */
+        attestationPolicy?: pulumi.Input<string | undefined>;
+        /**
+         * The isolation mode for tasks that use this task definition. The isolation mode determines how a task is isolated from other tasks on the same Amazon EC2 instance.
+         *   +  ``SHARED``: The task shares the underlying Amazon EC2 instance with other tasks. This is the default isolation mode.
+         *   +  ``ISOLATED_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System. Each task's sandbox is isolated from every other task's sandbox on the same Amazon EC2 instance, so one task can't access another task's memory or storage. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+         *   +  ``CONFIDENTIAL_SANDBOX``: The task runs in its own [Nitro Sandbox](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/amazon-ec2-nitro-sandboxes.html), which is a lightweight virtual machine that is isolated by the AWS Nitro System, with cryptographic attestation. The host can't access the sandbox's memory or storage, and only the approved workload can decrypt data that you encrypt with your KMSlong key. For more information, see [Isolated and confidential tasks](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/isolated-confidential-tasks.html) in *Amazon Elastic Container Service Developer Guide*.
+         */
+        isolationMode: pulumi.Input<enums.ecs.TaskDefinitionTrustedExecutionConfigurationIsolationMode>;
     }
 
     /**
@@ -48395,11 +52358,11 @@ export namespace eks {
     }
 
     /**
-     * Todo: add description
+     * Indicates the current configuration of the block storage capability on your EKS Auto Mode cluster. For example, if the capability is enabled or disabled. If the block storage capability is enabled, EKS Auto Mode will create and delete EBS volumes in your AWS account.
      */
     export interface ClusterBlockStorageArgs {
         /**
-         * Todo: add description
+         * Indicates if the block storage capability is enabled on your EKS Auto Mode cluster. If the block storage capability is enabled, EKS Auto Mode will create and delete EBS volumes in your AWS account.
          */
         enabled?: pulumi.Input<boolean | undefined>;
     }
@@ -48416,19 +52379,19 @@ export namespace eks {
     }
 
     /**
-     * Todo: add description
+     * Indicates the current configuration of the compute capability on your EKS Auto Mode cluster. For example, if the capability is enabled or disabled. If the compute capability is enabled, EKS Auto Mode will create and delete EC2 Managed Instances in your AWS account.
      */
     export interface ClusterComputeConfigArgs {
         /**
-         * Todo: add description
+         * Request to enable or disable the compute capability on your EKS Auto Mode cluster. If the compute capability is enabled, EKS Auto Mode will create and delete EC2 Managed Instances in your AWS account.
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
-         * Todo: add description
+         * Configuration for node pools that defines the compute resources for your EKS Auto Mode cluster. Valid values are general-purpose and system.
          */
         nodePools?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * Todo: add description
+         * The ARN of the IAM Role EKS will assign to EC2 Managed Instances in your EKS Auto Mode cluster. This value cannot be changed after the compute capability of EKS Auto Mode is enabled.
          */
         nodeRoleArn?: pulumi.Input<string | undefined>;
     }
@@ -48458,11 +52421,11 @@ export namespace eks {
     }
 
     /**
-     * Todo: add description
+     * Indicates the current configuration of the load balancing capability on your EKS Auto Mode cluster. For example, if the capability is enabled or disabled.
      */
     export interface ClusterElasticLoadBalancingArgs {
         /**
-         * Todo: add description
+         * Indicates if the load balancing capability is enabled on your EKS Auto Mode cluster. If the load balancing capability is enabled, EKS Auto Mode will create and delete load balancers in your AWS account.
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
@@ -48556,7 +52519,7 @@ export namespace eks {
      */
     export interface ClusterKubernetesNetworkConfigArgs {
         /**
-         * Todo: add description
+         * Request to enable or disable the load balancing capability on your EKS Auto Mode cluster.
          */
         elasticLoadBalancing?: pulumi.Input<inputs.eks.ClusterElasticLoadBalancingArgs | undefined>;
         /**
@@ -48762,11 +52725,11 @@ export namespace eks {
     }
 
     /**
-     * Todo: add description
+     * Request to update the configuration of the storage capability of your EKS Auto Mode cluster. For example, enable the capability.
      */
     export interface ClusterStorageConfigArgs {
         /**
-         * Todo: add description
+         * Request to configure EBS Block Storage settings for your EKS Auto Mode cluster.
          */
         blockStorage?: pulumi.Input<inputs.eks.ClusterBlockStorageArgs | undefined>;
     }
@@ -49058,6 +53021,23 @@ export namespace eks {
         reuseOnScaleIn?: pulumi.Input<boolean | undefined>;
     }
 
+    /**
+     * The workload identity configuration of the pod identity association. When enabled, the association also provisions a SPIFFE identity for the workload. Setting Enabled to false disables workload identity and keeps the ARNs. Removing the property from the template leaves the association unchanged; set Enabled to false to disable workload identity.
+     */
+    export interface PodIdentityAssociationWorkloadIdentityConfigArgs {
+        /**
+         * Whether workload identity is enabled for the association. Enabling it requires TemplateArn and ProviderArn, and cannot be combined with TargetRoleArn.
+         */
+        enabled: pulumi.Input<boolean>;
+        /**
+         * The ARN of the customer-owned IAM workload identity provider that produces the trusted context assertion for the workload.
+         */
+        providerArn?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the customer-owned IAM workload identity template that renders the workload's SPIFFE identity.
+         */
+        templateArn?: pulumi.Input<string | undefined>;
+    }
 }
 
 export namespace elasticache {
@@ -49670,6 +53650,57 @@ export namespace elasticloadbalancing {
     export interface LoadBalancerPolicyItemArgs {
         name?: pulumi.Input<string | undefined>;
         value?: pulumi.Input<string | undefined>;
+    }
+
+}
+
+export namespace elasticloadbalancingproxy {
+    /**
+     * A configurable proxy attribute. Attributes you do not specify are set to their service-assigned default values.
+     */
+    export interface ProxyAttributeArgs {
+        /**
+         * The name of the attribute.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * The value of the attribute.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    /**
+     * The configuration archive for the proxy. This is a bundle of the files referenced by the configuration file.
+     */
+    export interface ProxyConfigurationArchiveArgs {
+        /**
+         * The base64-encoded contents of the proxy configuration archive. The decoded contents must be a valid ZIP archive with at least one entry. The archive can be at most 10 MB (10,485,760 bytes), with at most 50 entries and at most 50 MB (52,428,800 bytes) of uncompressed content.
+         */
+        configurationBytes: pulumi.Input<string>;
+    }
+
+    /**
+     * The configuration file for the proxy.
+     */
+    export interface ProxyConfigurationFileArgs {
+        /**
+         * The base64-encoded contents of the proxy configuration file. The decoded contents must be a valid Envoy bootstrap configuration for the requested proxy version, and can be at most 128 KB (131,072 bytes).
+         */
+        configurationBytes: pulumi.Input<string>;
+    }
+
+    /**
+     * The IP addressing configuration of the proxy. This configuration cannot be changed after the proxy is created.
+     */
+    export interface ProxyIpAddressingConfigurationArgs {
+        /**
+         * The IPv4 addressability of the proxy.
+         */
+        ipv4Addressability: pulumi.Input<enums.elasticloadbalancingproxy.ProxyIpAddressingConfigurationIpv4Addressability>;
+        /**
+         * The IPv6 addressability of the proxy.
+         */
+        ipv6Addressability: pulumi.Input<enums.elasticloadbalancingproxy.ProxyIpAddressingConfigurationIpv6Addressability>;
     }
 
 }
@@ -50609,6 +54640,209 @@ export namespace elasticloadbalancingv2 {
 
 }
 
+export namespace elasticsearch {
+    export interface DomainAdvancedSecurityOptionsInputArgs {
+        anonymousAuthEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * True to enable fine-grained access control. You must also enable encryption of data at rest and node-to-node encryption.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * True to enable the internal user database.
+         */
+        internalUserDatabaseEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * Specifies information about the master user.
+         */
+        masterUserOptions?: pulumi.Input<inputs.elasticsearch.DomainMasterUserOptionsArgs | undefined>;
+    }
+
+    export interface DomainCognitoOptionsArgs {
+        /**
+         * Whether to enable or disable Amazon Cognito authentication for OpenSearch Dashboards. See [Amazon Cognito authentication for OpenSearch Dashboards](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/cognito-auth.html) .
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The Amazon Cognito identity pool ID that you want OpenSearch Service to use for OpenSearch Dashboards authentication. Required if you enable Cognito authentication.
+         */
+        identityPoolId?: pulumi.Input<string | undefined>;
+        /**
+         * The `AmazonESCognitoAccess` role that allows OpenSearch Service to configure your user pool and identity pool. Required if you enable Cognito authentication.
+         */
+        roleArn?: pulumi.Input<string | undefined>;
+        /**
+         * The Amazon Cognito user pool ID that you want OpenSearch Service to use for OpenSearch Dashboards authentication. Required if you enable Cognito authentication.
+         */
+        userPoolId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DomainColdStorageOptionsArgs {
+        /**
+         * Whether to enable or disable cold storage on the domain. You must enable UltraWarm storage in order to enable cold storage.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DomainEbsOptionsArgs {
+        /**
+         * Specifies whether Amazon EBS volumes are attached to data nodes in the OpenSearch Service domain.
+         */
+        ebsEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The number of I/O operations per second (IOPS) that the volume supports. This property applies only to provisioned IOPS EBS volume types.
+         */
+        iops?: pulumi.Input<number | undefined>;
+        /**
+         * The size (in GiB) of the EBS volume for each data node. The minimum and maximum size of an EBS volume depends on the EBS volume type and the instance type to which it is attached. For more information, see [EBS volume size limits](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/limits.html#ebsresource) in the *Amazon OpenSearch Service Developer Guide* .
+         */
+        volumeSize?: pulumi.Input<number | undefined>;
+        /**
+         * The EBS volume type to use with the OpenSearch Service domain, such as standard, gp2, or io1. For more information about each type, see [Amazon EBS volume types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html) in the *Amazon EC2 User Guide for Linux Instances* .
+         */
+        volumeType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DomainElasticsearchClusterConfigArgs {
+        /**
+         * Specifies cold storage options for the domain.
+         */
+        coldStorageOptions?: pulumi.Input<inputs.elasticsearch.DomainColdStorageOptionsArgs | undefined>;
+        /**
+         * The number of instances to use for the master node. If you specify this property, you must specify true for the DedicatedMasterEnabled property.
+         */
+        dedicatedMasterCount?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates whether to use a dedicated master node for the OpenSearch Service domain. A dedicated master node is a cluster node that performs cluster management tasks, but doesn't hold data or respond to data upload requests. Dedicated master nodes offload cluster management tasks to increase the stability of your search clusters. See [Dedicated master nodes in Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-dedicatedmasternodes.html) .
+         */
+        dedicatedMasterEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The hardware configuration of the computer that hosts the dedicated master node, such as `m3.medium.elasticsearch` . If you specify this property, you must specify true for the `DedicatedMasterEnabled` property. For valid values, see [Supported instance types in Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/supported-instance-types.html) .
+         */
+        dedicatedMasterType?: pulumi.Input<string | undefined>;
+        /**
+         * The number of data nodes (instances) to use in the OpenSearch Service domain.
+         */
+        instanceCount?: pulumi.Input<number | undefined>;
+        /**
+         * The instance type for your data nodes, such as `m3.medium.elasticsearch` . For valid values, see [Supported instance types in Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/supported-instance-types.html) .
+         */
+        instanceType?: pulumi.Input<string | undefined>;
+        /**
+         * The number of warm nodes in the cluster. Required if you enable warm storage.
+         */
+        warmCount?: pulumi.Input<number | undefined>;
+        /**
+         * Whether to enable warm storage for the cluster.
+         */
+        warmEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The instance type for the cluster's warm nodes. Required if you enable warm storage.
+         */
+        warmType?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies zone awareness configuration options. Only use if `ZoneAwarenessEnabled` is `true` .
+         */
+        zoneAwarenessConfig?: pulumi.Input<inputs.elasticsearch.DomainZoneAwarenessConfigArgs | undefined>;
+        /**
+         * Indicates whether to enable zone awareness for the OpenSearch Service domain. When you enable zone awareness, OpenSearch Service allocates the nodes and replica index shards that belong to a cluster across two Availability Zones (AZs) in the same region to prevent data loss and minimize downtime in the event of node or data center failure. Don't enable zone awareness if your cluster has no replica index shards or is a single-node cluster. For more information, see [Configuring a multi-AZ domain in Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/managedomains-multiaz.html) .
+         */
+        zoneAwarenessEnabled?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DomainEncryptionAtRestOptionsArgs {
+        /**
+         * Specify `true` to enable encryption at rest.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The KMS key ID. Takes the form `1a2a3a4-1a2a-3a4a-5a6a-1a2a3a4a5a6a` . Required if you enable encryption at rest.
+         */
+        kmsKeyId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DomainEndpointOptionsArgs {
+        /**
+         * The fully qualified URL for your custom endpoint. Required if you enabled a custom endpoint for the domain.
+         */
+        customEndpoint?: pulumi.Input<string | undefined>;
+        /**
+         * The Certificate Manager ARN for your domain's SSL/TLS certificate. Required if you enabled a custom endpoint for the domain.
+         */
+        customEndpointCertificateArn?: pulumi.Input<string | undefined>;
+        /**
+         * True to enable a custom endpoint for the domain. If enabled, you must also provide values for `CustomEndpoint` and `CustomEndpointCertificateArn` .
+         */
+        customEndpointEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * True to require that all traffic to the domain arrive over HTTPS.
+         */
+        enforceHttps?: pulumi.Input<boolean | undefined>;
+        /**
+         * The minimum TLS version required for traffic to the domain. Valid values are TLS 1.3 (recommended) or 1.2:
+         *
+         * - `Policy-Min-TLS-1-0-2019-07`
+         * - `Policy-Min-TLS-1-2-2019-07`
+         */
+        tlsSecurityPolicy?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DomainLogPublishingOptionArgs {
+        cloudWatchLogsLogGroupArn?: pulumi.Input<string | undefined>;
+        enabled?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DomainMasterUserOptionsArgs {
+        /**
+         * ARN for the master user. Only specify if `InternalUserDatabaseEnabled` is false in `AdvancedSecurityOptions` .
+         */
+        masterUserArn?: pulumi.Input<string | undefined>;
+        /**
+         * Username for the master user. Only specify if `InternalUserDatabaseEnabled` is true in `AdvancedSecurityOptions` .
+         */
+        masterUserName?: pulumi.Input<string | undefined>;
+        /**
+         * Password for the master user. Only specify if `InternalUserDatabaseEnabled` is true in `AdvancedSecurityOptions` .
+         */
+        masterUserPassword?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DomainNodeToNodeEncryptionOptionsArgs {
+        /**
+         * Specifies whether node-to-node encryption is enabled, as a Boolean.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DomainSnapshotOptionsArgs {
+        /**
+         * The hour in UTC during which the service takes an automated daily snapshot of the indices in the OpenSearch Service domain. For example, if you specify 0, OpenSearch Service takes an automated snapshot everyday between midnight and 1 am. You can specify a value between 0 and 23.
+         */
+        automatedSnapshotStartHour?: pulumi.Input<number | undefined>;
+    }
+
+    export interface DomainVpcOptionsArgs {
+        /**
+         * The list of security group IDs that are associated with the VPC endpoints for the domain. If you don't provide a security group ID, OpenSearch Service uses the default security group for the VPC. To learn more, see [Security groups for your VPC](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html) in the *Amazon VPC User Guide* .
+         */
+        securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Provide one subnet ID for each Availability Zone that your domain uses. For example, you must specify three subnet IDs for a three Availability Zone domain. To learn more, see [VPCs and subnets](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Subnets.html) in the *Amazon VPC User Guide* .
+         *
+         * Required if you're creating your domain inside a VPC.
+         */
+        subnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface DomainZoneAwarenessConfigArgs {
+        /**
+         * If you enabled multiple Availability Zones (AZs), the number of AZs that you want the domain to use.
+         *
+         * Valid values are `2` and `3` . Default is 2.
+         */
+        availabilityZoneCount?: pulumi.Input<number | undefined>;
+    }
+}
+
 export namespace elementalinference {
     export interface FeedAspectRatioArgs {
         height: pulumi.Input<number>;
@@ -50667,6 +54901,670 @@ export namespace elementalinference {
 }
 
 export namespace emr {
+    export interface ClusterApplicationArgs {
+        /**
+         * This option is for advanced users only. This is meta information about third-party applications that third-party vendors use for testing purposes.
+         */
+        additionalInfo?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * Arguments for Amazon EMR to pass to the application
+         */
+        args?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The name of the application.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * The version of the application.
+         */
+        version?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ClusterAutoScalingPolicyArgs {
+        /**
+         * The upper and lower Amazon EC2 instance limits for an automatic scaling policy. Automatic scaling activity will not cause an instance group to grow above or below these limits.
+         */
+        constraints: pulumi.Input<inputs.emr.ClusterScalingConstraintsArgs>;
+        /**
+         * The scale-in and scale-out rules that comprise the automatic scaling policy.
+         */
+        rules: pulumi.Input<pulumi.Input<inputs.emr.ClusterScalingRuleArgs>[]>;
+    }
+
+    export interface ClusterAutoTerminationPolicyArgs {
+        /**
+         * Specifies the amount of idle time in seconds after which the cluster automatically terminates. You can specify a minimum of 60 seconds and a maximum of 604800 seconds (seven days)
+         */
+        idleTimeout?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ClusterBootstrapActionConfigArgs {
+        /**
+         * The name of the bootstrap action.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * The script run by the bootstrap action.
+         */
+        scriptBootstrapAction: pulumi.Input<inputs.emr.ClusterScriptBootstrapActionConfigArgs>;
+    }
+
+    export interface ClusterCloudWatchAlarmDefinitionArgs {
+        /**
+         * Determines how the metric specified by MetricName is compared to the value specified by Threshold.
+         */
+        comparisonOperator: pulumi.Input<enums.emr.ClusterCloudWatchAlarmDefinitionComparisonOperator>;
+        /**
+         * A CloudWatch metric dimension.
+         */
+        dimensions?: pulumi.Input<pulumi.Input<inputs.emr.ClusterMetricDimensionArgs>[] | undefined>;
+        /**
+         * The number of periods, in five-minute increments, during which the alarm condition must exist before the alarm triggers automatic scaling activity. The default value is 1.
+         */
+        evaluationPeriods?: pulumi.Input<number | undefined>;
+        /**
+         * The name of the CloudWatch metric that is watched to determine an alarm condition.
+         */
+        metricName: pulumi.Input<string>;
+        /**
+         * The namespace for the CloudWatch metric. The default is AWS/ElasticMapReduce.
+         */
+        namespace?: pulumi.Input<string | undefined>;
+        /**
+         * The period, in seconds, over which the statistic is applied. EMR CloudWatch metrics are emitted every five minutes (300 seconds), so if an EMR CloudWatch metric is specified, specify 300.
+         */
+        period: pulumi.Input<number>;
+        /**
+         * The statistic to apply to the metric associated with the alarm. The default is AVERAGE.
+         */
+        statistic?: pulumi.Input<enums.emr.ClusterCloudWatchAlarmDefinitionStatistic | undefined>;
+        /**
+         * The value against which the specified statistic is compared.
+         */
+        threshold: pulumi.Input<number>;
+        /**
+         * The unit of measure associated with the CloudWatch metric being watched. The value specified for Unit must correspond to the units specified in the CloudWatch metric.
+         */
+        unit?: pulumi.Input<enums.emr.ClusterCloudWatchAlarmDefinitionUnit | undefined>;
+    }
+
+    /**
+     * Holds CloudWatch log configuration settings and metadata that specify settings like log files to monitor and where to send them.
+     */
+    export interface ClusterCloudWatchLogConfigurationArgs {
+        /**
+         * Specifies if CloudWatch logging is enabled.
+         */
+        enabled: pulumi.Input<boolean>;
+        /**
+         * The ARN of the encryption key used to encrypt the logs.
+         */
+        encryptionKeyArn?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the CloudWatch log group where logs are published.
+         */
+        logGroupName?: pulumi.Input<string | undefined>;
+        /**
+         * The prefix of the log stream name.
+         */
+        logStreamNamePrefix?: pulumi.Input<string | undefined>;
+        /**
+         * A map of log types to file names for publishing logs to the standard output or standard error streams for CloudWatch. Valid log types include STEP_LOGS, SPARK_DRIVER, and SPARK_EXECUTOR. Valid file names for each type include STDOUT and STDERR.
+         */
+        logTypes?: pulumi.Input<{[key: string]: pulumi.Input<pulumi.Input<string>[]>} | undefined>;
+    }
+
+    export interface ClusterComputeLimitsArgs {
+        /**
+         *  The upper boundary of EC2 units. It is measured through vCPU cores or instances for instance groups and measured through units for instance fleets. Managed scaling activities are not allowed beyond this boundary. The limit only applies to the core and task nodes. The master node cannot be scaled after initial configuration.
+         */
+        maximumCapacityUnits: pulumi.Input<number>;
+        /**
+         * The upper boundary of EC2 units for core node type in a cluster. It is measured through vCPU cores or instances for instance groups and measured through units for instance fleets. The core units are not allowed to scale beyond this boundary. The parameter is used to split capacity allocation between core and task nodes.
+         */
+        maximumCoreCapacityUnits?: pulumi.Input<number | undefined>;
+        /**
+         *  The upper boundary of On-Demand EC2 units. It is measured through vCPU cores or instances for instance groups and measured through units for instance fleets. The On-Demand units are not allowed to scale beyond this boundary. The parameter is used to split capacity allocation between On-Demand and Spot Instances.
+         */
+        maximumOnDemandCapacityUnits?: pulumi.Input<number | undefined>;
+        /**
+         * The lower boundary of EC2 units. It is measured through vCPU cores or instances for instance groups and measured through units for instance fleets. Managed scaling activities are not allowed beyond this boundary. The limit only applies to the core and task nodes. The master node cannot be scaled after initial configuration.
+         */
+        minimumCapacityUnits: pulumi.Input<number>;
+        /**
+         * The unit type used for specifying a managed scaling policy.
+         */
+        unitType: pulumi.Input<enums.emr.ClusterComputeLimitsUnitType>;
+    }
+
+    export interface ClusterEbsBlockDeviceConfigArgs {
+        /**
+         * EBS volume specifications such as volume type, IOPS, size (GiB) and throughput (MiB/s) that are requested for the EBS volume attached to an Amazon EC2 instance in the cluster.
+         */
+        volumeSpecification: pulumi.Input<inputs.emr.ClusterVolumeSpecificationArgs>;
+        /**
+         * Number of EBS volumes with a specific volume configuration that are associated with every instance in the instance group. Use of this property can confuse CloudFormation drift detection. The EbsBlockDeviceConfigs read from the system may return a list with one entry per volume,replacing any entry specified in the template with a VolumesPerInstance greater than one by that many entries containing only the VolumeSpecification.Thus to avoid false drift detection, it is recommended to supply repeated entries in EbsBlockDeviceConfigs for any VolumeSpecification which is intended to be repeated and not to use this property.
+         */
+        volumesPerInstance?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ClusterEbsConfigurationArgs {
+        /**
+         * An array of Amazon EBS volume specifications attached to a cluster instance.
+         */
+        ebsBlockDeviceConfigs?: pulumi.Input<pulumi.Input<inputs.emr.ClusterEbsBlockDeviceConfigArgs>[] | undefined>;
+        /**
+         * Indicates whether an Amazon EBS volume is EBS-optimized.
+         */
+        ebsOptimized?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface ClusterEmrConfigurationArgs {
+        /**
+         * The classification within a configuration.
+         */
+        classification?: pulumi.Input<string | undefined>;
+        configurationProperties?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        configurations?: pulumi.Input<pulumi.Input<inputs.emr.ClusterEmrConfigurationArgs>[] | undefined>;
+    }
+
+    export interface ClusterHadoopJarStepConfigArgs {
+        /**
+         * A list of command line arguments passed to the JAR file's main function when executed.
+         */
+        args?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * A path to a JAR file run during the step.
+         */
+        jar: pulumi.Input<string>;
+        /**
+         * The name of the main class in the specified Java file. If not specified, the JAR file should specify a Main-Class in its manifest file.
+         */
+        mainClass?: pulumi.Input<string | undefined>;
+        /**
+         * A list of Java properties that are set when the step runs. You can use these properties to pass key-value pairs to your main function.
+         */
+        stepProperties?: pulumi.Input<pulumi.Input<inputs.emr.ClusterKeyValueArgs>[] | undefined>;
+    }
+
+    export interface ClusterInstanceFleetConfigArgs {
+        /**
+         * The instance type configurations that define the Amazon EC2 instances in the instance fleet.
+         */
+        instanceTypeConfigs?: pulumi.Input<pulumi.Input<inputs.emr.ClusterInstanceTypeConfigArgs>[] | undefined>;
+        /**
+         * The launch specification for the instance fleet.
+         */
+        launchSpecifications?: pulumi.Input<inputs.emr.ClusterInstanceFleetProvisioningSpecificationsArgs | undefined>;
+        /**
+         * The friendly name of the instance fleet.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * The resize specification for the instance fleet.
+         */
+        resizeSpecifications?: pulumi.Input<inputs.emr.ClusterInstanceFleetResizingSpecificationsArgs | undefined>;
+        /**
+         * The target capacity of On-Demand units for the instance fleet, which determines how many On-Demand Instances to provision
+         */
+        targetOnDemandCapacity?: pulumi.Input<number | undefined>;
+        /**
+         * The target capacity of Spot units for the instance fleet, which determines how many Spot Instances to provision.
+         */
+        targetSpotCapacity?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ClusterInstanceFleetProvisioningSpecificationsArgs {
+        /**
+         * The launch specification for On-Demand Instances in the instance fleet, which determines the allocation strategy and capacity reservation options.
+         *
+         * > The instance fleet configuration is available only in Amazon EMR releases 4.8.0 and later, excluding 5.0.x versions. On-Demand Instances allocation strategy is available in Amazon EMR releases 5.12.1 and later.
+         */
+        onDemandSpecification?: pulumi.Input<inputs.emr.ClusterOnDemandProvisioningSpecificationArgs | undefined>;
+        /**
+         * The launch specification for Spot instances in the fleet, which determines the allocation strategy, defined duration, and provisioning timeout behavior.
+         */
+        spotSpecification?: pulumi.Input<inputs.emr.ClusterSpotProvisioningSpecificationArgs | undefined>;
+    }
+
+    export interface ClusterInstanceFleetResizingSpecificationsArgs {
+        /**
+         * The resize specification for On-Demand Instances in the instance fleet, which contains the allocation strategy, capacity reservation options, and the resize timeout period.
+         */
+        onDemandResizeSpecification?: pulumi.Input<inputs.emr.ClusterOnDemandResizingSpecificationArgs | undefined>;
+        /**
+         * The resize specification for Spot Instances in the instance fleet, which contains the allocation strategy and the resize timeout period.
+         */
+        spotResizeSpecification?: pulumi.Input<inputs.emr.ClusterSpotResizingSpecificationArgs | undefined>;
+    }
+
+    export interface ClusterInstanceGroupConfigArgs {
+        /**
+         * An automatic scaling policy for a core instance group or task instance group in an Amazon EMR cluster. The automatic scaling policy defines how an instance group dynamically adds and terminates EC2 instances in response to the value of a CloudWatch metric.
+         */
+        autoScalingPolicy?: pulumi.Input<inputs.emr.ClusterAutoScalingPolicyArgs | undefined>;
+        /**
+         * If specified, indicates that the instance group uses Spot Instances. This is the maximum price you are willing to pay for Spot Instances. Specify OnDemandPrice to set the amount equal to the On-Demand price, or specify an amount in USD.
+         */
+        bidPrice?: pulumi.Input<string | undefined>;
+        /**
+         * The list of configurations supplied for an EMR cluster instance group. You can specify a separate configuration for each instance group (master, core, and task).
+         */
+        configurations?: pulumi.Input<pulumi.Input<inputs.emr.ClusterEmrConfigurationArgs>[] | undefined>;
+        /**
+         * The custom AMI ID to use for the provisioned instance group.
+         */
+        customAmiId?: pulumi.Input<string | undefined>;
+        /**
+         * EBS configurations that will be attached to each EC2 instance in the instance group.
+         */
+        ebsConfiguration?: pulumi.Input<inputs.emr.ClusterEbsConfigurationArgs | undefined>;
+        /**
+         * Target number of instances for the instance group.
+         */
+        instanceCount: pulumi.Input<number>;
+        /**
+         * The EC2 instance type for all instances in the instance group.
+         */
+        instanceType: pulumi.Input<string>;
+        /**
+         * Market type of the EC2 instances used to create a cluster node.
+         */
+        market?: pulumi.Input<enums.emr.ClusterInstanceGroupConfigMarket | undefined>;
+        /**
+         * Friendly name given to the instance group.
+         */
+        name?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ClusterInstanceTypeConfigArgs {
+        /**
+         * The bid price for each EC2 Spot Instance type as defined by InstanceType. Expressed in USD. If neither BidPrice nor BidPriceAsPercentageOfOnDemandPrice is provided, BidPriceAsPercentageOfOnDemandPrice defaults to 100%.
+         */
+        bidPrice?: pulumi.Input<string | undefined>;
+        /**
+         * The bid price, as a percentage of On-Demand price, for each EC2 Spot Instance as defined by InstanceType. Expressed as a number (for example, 20 specifies 20%). If neither BidPrice nor BidPriceAsPercentageOfOnDemandPrice is provided, BidPriceAsPercentageOfOnDemandPrice defaults to 100%.
+         */
+        bidPriceAsPercentageOfOnDemandPrice?: pulumi.Input<number | undefined>;
+        /**
+         * A configuration classification that applies when provisioning cluster instances, which can include configurations for applications and software that run on the cluster.
+         */
+        configurations?: pulumi.Input<pulumi.Input<inputs.emr.ClusterEmrConfigurationArgs>[] | undefined>;
+        /**
+         * The custom AMI ID to use for the instance type.
+         */
+        customAmiId?: pulumi.Input<string | undefined>;
+        /**
+         * The configuration of Amazon Elastic Block Store (Amazon EBS) attached to each instance as defined by InstanceType.
+         */
+        ebsConfiguration?: pulumi.Input<inputs.emr.ClusterEbsConfigurationArgs | undefined>;
+        /**
+         * An EC2 instance type, such as m3.xlarge.
+         */
+        instanceType: pulumi.Input<string>;
+        /**
+         * The priority at which Amazon EMR launches the Amazon EC2 instances with this instance type. Priority starts at 0, which is the highest priority. Amazon EMR considers the highest priority first.
+         */
+        priority?: pulumi.Input<number | undefined>;
+        /**
+         * The number of units that a provisioned instance of this type provides toward fulfilling the target capacities defined in InstanceFleetConfig. This value is 1 for a master instance fleet, and must be 1 or greater for core and task instance fleets. Defaults to 1 if not specified.
+         */
+        weightedCapacity?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ClusterJobFlowInstancesConfigArgs {
+        /**
+         * A list of additional Amazon EC2 security group IDs for the master node.
+         */
+        additionalMasterSecurityGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * A list of additional Amazon EC2 security group IDs for the core and task nodes.
+         */
+        additionalSlaveSecurityGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Describes the EC2 instances and instance configurations for the core instance fleet when using clusters with the instance fleet configuration.
+         */
+        coreInstanceFleet?: pulumi.Input<inputs.emr.ClusterInstanceFleetConfigArgs | undefined>;
+        /**
+         * Configuration for the instance groups in a cluster.
+         */
+        coreInstanceGroup?: pulumi.Input<inputs.emr.ClusterInstanceGroupConfigArgs | undefined>;
+        /**
+         * The name of the EC2 key pair that can be used to connect to the master node using SSH as the user called 'hadoop'.
+         */
+        ec2KeyName?: pulumi.Input<string | undefined>;
+        /**
+         * Applies to clusters that use the uniform instance group configuration. To launch the cluster in Amazon Virtual Private Cloud (Amazon VPC), set this parameter to the identifier of the Amazon VPC subnet where you want the cluster to launch. If you do not specify this value and your account supports EC2-Classic, the cluster launches in EC2-Classic.
+         */
+        ec2SubnetId?: pulumi.Input<string | undefined>;
+        /**
+         * Applies to clusters that use the instance fleet configuration. When multiple EC2 subnet IDs are specified, Amazon EMR evaluates them and launches instances in the optimal subnet.
+         */
+        ec2SubnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The identifier of the Amazon EC2 security group for the master node. If you specify EmrManagedMasterSecurityGroup, you must also specify EmrManagedSlaveSecurityGroup.
+         */
+        emrManagedMasterSecurityGroup?: pulumi.Input<string | undefined>;
+        /**
+         * The identifier of the Amazon EC2 security group for the core and task nodes. If you specify EmrManagedSlaveSecurityGroup, you must also specify EmrManagedMasterSecurityGroup.
+         */
+        emrManagedSlaveSecurityGroup?: pulumi.Input<string | undefined>;
+        /**
+         * Applies only to Amazon EMR release versions earlier than 4.0. The Hadoop version for the cluster. Valid inputs are "0.18" (no longer maintained), "0.20" (no longer maintained), "0.20.205" (no longer maintained), "1.0.3", "2.2.0", or "2.4.0". If you do not set this value, the default of 0.18 is used, unless the AmiVersion parameter is set in the RunJobFlow call, in which case the default version of Hadoop for that AMI version is used.
+         */
+        hadoopVersion?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether the cluster should remain available after completing all steps. Defaults to true. For more information about configuring cluster termination, see Control Cluster Termination in the EMR Management Guide.
+         */
+        keepJobFlowAliveWhenNoSteps?: pulumi.Input<boolean | undefined>;
+        /**
+         * Describes the EC2 instances and instance configurations for the master instance fleet when using clusters with the instance fleet configuration.
+         */
+        masterInstanceFleet?: pulumi.Input<inputs.emr.ClusterInstanceFleetConfigArgs | undefined>;
+        /**
+         * Configuration for the instance groups in a cluster.
+         */
+        masterInstanceGroup?: pulumi.Input<inputs.emr.ClusterInstanceGroupConfigArgs | undefined>;
+        /**
+         * The Availability Zone in which the cluster runs.
+         */
+        placement?: pulumi.Input<inputs.emr.ClusterPlacementTypeArgs | undefined>;
+        /**
+         * The identifier of the Amazon EC2 security group for the Amazon EMR service to access clusters in VPC private subnets.
+         */
+        serviceAccessSecurityGroup?: pulumi.Input<string | undefined>;
+        /**
+         * Describes the EC2 instances and instance configurations for the task instance fleets when using clusters with the instance fleet configuration. These task instance fleets are added to the cluster as part of the cluster launch. Each task instance fleet must have a unique name specified so that CloudFormation can differentiate between the task instance fleets.
+         *
+         * > You can currently specify only one task instance fleet for a cluster. After creating the cluster, you can only modify the mutable properties of `InstanceFleetConfig` , which are `TargetOnDemandCapacity` and `TargetSpotCapacity` . Modifying any other property results in cluster replacement. > To allow a maximum of 30 Amazon EC2 instance types per fleet, include `TaskInstanceFleets` when you create your cluster. If you create your cluster without `TaskInstanceFleets` , Amazon EMR uses its default allocation strategy, which allows for a maximum of five Amazon EC2 instance types.
+         */
+        taskInstanceFleets?: pulumi.Input<pulumi.Input<inputs.emr.ClusterInstanceFleetConfigArgs>[] | undefined>;
+        /**
+         * Configuration for the instance groups in a cluster.
+         */
+        taskInstanceGroups?: pulumi.Input<pulumi.Input<inputs.emr.ClusterInstanceGroupConfigArgs>[] | undefined>;
+        /**
+         * Specifies whether to lock the cluster to prevent the Amazon EC2 instances from being terminated by API call, user intervention, or in the event of a job-flow error.
+         */
+        terminationProtected?: pulumi.Input<boolean | undefined>;
+        /**
+         * Indicates whether Amazon EMR should gracefully replace core nodes that have degraded within the cluster.
+         */
+        unhealthyNodeReplacement?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface ClusterKerberosAttributesArgs {
+        /**
+         * The Active Directory password for ADDomainJoinUser.
+         */
+        adDomainJoinPassword?: pulumi.Input<string | undefined>;
+        /**
+         * Required only when establishing a cross-realm trust with an Active Directory domain. A user with sufficient privileges to join resources to the domain.
+         */
+        adDomainJoinUser?: pulumi.Input<string | undefined>;
+        /**
+         * Required only when establishing a cross-realm trust with a KDC in a different realm. The cross-realm principal password, which must be identical across realms.
+         */
+        crossRealmTrustPrincipalPassword?: pulumi.Input<string | undefined>;
+        /**
+         * The password used within the cluster for the kadmin service on the cluster-dedicated KDC, which maintains Kerberos principals, password policies, and keytabs for the cluster.
+         */
+        kdcAdminPassword: pulumi.Input<string>;
+        /**
+         * The name of the Kerberos realm to which all nodes in a cluster belong. For example, EC2.INTERNAL.
+         */
+        realm: pulumi.Input<string>;
+    }
+
+    export interface ClusterKeyValueArgs {
+        /**
+         * The unique identifier of a key-value pair.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * The value part of the identified key.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ClusterManagedScalingPolicyArgs {
+        /**
+         * The Amazon EC2 unit limits for a managed scaling policy. The managed scaling activity of a cluster is not allowed to go above or below these limits. The limit only applies to the core and task nodes. The master node cannot be scaled after initial configuration.
+         */
+        computeLimits?: pulumi.Input<inputs.emr.ClusterComputeLimitsArgs | undefined>;
+        /**
+         * Determines whether a custom scaling utilization performance index can be set. Possible values include *ADVANCED* or *DEFAULT* .
+         */
+        scalingStrategy?: pulumi.Input<string | undefined>;
+        /**
+         * An integer value that represents an advanced scaling strategy. Setting a higher value optimizes for performance. Setting a lower value optimizes for resource conservation. Setting the value to 50 balances performance and resource conservation. Possible values are 1, 25, 50, 75, and 100.
+         */
+        utilizationPerformanceIndex?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ClusterMetricDimensionArgs {
+        /**
+         * The dimension name.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * The dimension value.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    /**
+     * Contains CloudWatch log configuration metadata and settings.
+     */
+    export interface ClusterMonitoringConfigurationArgs {
+        cloudWatchLogConfiguration?: pulumi.Input<inputs.emr.ClusterCloudWatchLogConfigurationArgs | undefined>;
+    }
+
+    export interface ClusterOnDemandCapacityReservationOptionsArgs {
+        /**
+         * Supported values: none, open
+         */
+        capacityReservationPreference?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the Capacity Reservation resource group in which to run the instance.
+         */
+        capacityReservationResourceGroupArn?: pulumi.Input<string | undefined>;
+        /**
+         * Supported values: use-capacity-reservations-first
+         */
+        usageStrategy?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ClusterOnDemandProvisioningSpecificationArgs {
+        /**
+         * Specifies the strategy to use in launching On-Demand instance fleets. Currently, the only option is lowest-price (the default), which launches the lowest price first.
+         */
+        allocationStrategy: pulumi.Input<string>;
+        /**
+         * The launch specification for On-Demand instances in the instance fleet, which determines the allocation strategy.
+         */
+        capacityReservationOptions?: pulumi.Input<inputs.emr.ClusterOnDemandCapacityReservationOptionsArgs | undefined>;
+    }
+
+    export interface ClusterOnDemandResizingSpecificationArgs {
+        /**
+         * Specifies the allocation strategy to use to launch On-Demand instances during a resize. The default is `lowest-price` .
+         */
+        allocationStrategy?: pulumi.Input<string | undefined>;
+        capacityReservationOptions?: pulumi.Input<inputs.emr.ClusterOnDemandCapacityReservationOptionsArgs | undefined>;
+        /**
+         * On-Demand resize timeout in minutes. If On-Demand Instances are not provisioned within this time, the resize workflow stops. The minimum value is 5 minutes, and the maximum value is 10,080 minutes (7 days). The timeout applies to all resize workflows on the Instance Fleet. The resize could be triggered by Amazon EMR Managed Scaling or by the customer (via Amazon EMR Console, Amazon EMR CLI modify-instance-fleet or Amazon EMR SDK ModifyInstanceFleet API) or by Amazon EMR due to Amazon EC2 Spot Reclamation.
+         */
+        timeoutDurationMinutes?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ClusterPlacementGroupConfigArgs {
+        /**
+         * Role of the instance in the cluster.
+         */
+        instanceRole: pulumi.Input<enums.emr.ClusterPlacementGroupConfigInstanceRole>;
+        /**
+         * Amazon EC2 Placement Group strategy associated with instance role.
+         */
+        placementStrategy?: pulumi.Input<enums.emr.ClusterPlacementGroupConfigPlacementStrategy | undefined>;
+    }
+
+    export interface ClusterPlacementTypeArgs {
+        /**
+         * The Amazon EC2 Availability Zone for the cluster. AvailabilityZone is used for uniform instance groups, while AvailabilityZones (plural) is used for instance fleets.
+         */
+        availabilityZone: pulumi.Input<string>;
+    }
+
+    export interface ClusterScalingActionArgs {
+        /**
+         * Not available for instance groups. Instance groups use the market type specified for the group.
+         */
+        market?: pulumi.Input<enums.emr.ClusterScalingActionMarket | undefined>;
+        /**
+         * The type of adjustment the automatic scaling activity makes when triggered, and the periodicity of the adjustment.
+         */
+        simpleScalingPolicyConfiguration: pulumi.Input<inputs.emr.ClusterSimpleScalingPolicyConfigurationArgs>;
+    }
+
+    export interface ClusterScalingConstraintsArgs {
+        /**
+         * The upper boundary of EC2 instances in an instance group beyond which scaling activities are not allowed to grow. Scale-out activities will not add instances beyond this boundary.
+         */
+        maxCapacity: pulumi.Input<number>;
+        /**
+         * The lower boundary of EC2 instances in an instance group below which scaling activities are not allowed to shrink. Scale-in activities will not terminate instances below this boundary.
+         */
+        minCapacity: pulumi.Input<number>;
+    }
+
+    export interface ClusterScalingRuleArgs {
+        /**
+         * The conditions that trigger an automatic scaling activity.
+         */
+        action: pulumi.Input<inputs.emr.ClusterScalingActionArgs>;
+        /**
+         * A friendly, more verbose description of the automatic scaling rule.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * The name used to identify an automatic scaling rule. Rule names must be unique within a scaling policy.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * The CloudWatch alarm definition that determines when automatic scaling activity is triggered.
+         */
+        trigger: pulumi.Input<inputs.emr.ClusterScalingTriggerArgs>;
+    }
+
+    export interface ClusterScalingTriggerArgs {
+        /**
+         * The definition of a CloudWatch metric alarm. When the defined alarm conditions are met along with other trigger parameters, scaling activity begins.
+         */
+        cloudWatchAlarmDefinition: pulumi.Input<inputs.emr.ClusterCloudWatchAlarmDefinitionArgs>;
+    }
+
+    export interface ClusterScriptBootstrapActionConfigArgs {
+        /**
+         * A list of command line arguments to pass to the bootstrap action script.
+         */
+        args?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Location in Amazon S3 of the script to run during a bootstrap action.
+         */
+        path: pulumi.Input<string>;
+    }
+
+    export interface ClusterSimpleScalingPolicyConfigurationArgs {
+        /**
+         * The way in which EC2 instances are added (if ScalingAdjustment is a positive number) or terminated (if ScalingAdjustment is a negative number) each time the scaling activity is triggered. CHANGE_IN_CAPACITY is the default. CHANGE_IN_CAPACITY indicates that the EC2 instance count increments or decrements by ScalingAdjustment, which should be expressed as an integer. PERCENT_CHANGE_IN_CAPACITY indicates the instance count increments or decrements by the percentage specified by ScalingAdjustment, which should be expressed as an integer. For example, 20 indicates an increase in 20% increments of cluster capacity. EXACT_CAPACITY indicates the scaling activity results in an instance group with the number of EC2 instances specified by ScalingAdjustment, which should be expressed as a positive integer.
+         */
+        adjustmentType?: pulumi.Input<enums.emr.ClusterSimpleScalingPolicyConfigurationAdjustmentType | undefined>;
+        /**
+         * The amount of time, in seconds, after a scaling activity completes before any further trigger-related scaling activities can start. The default value is 0.
+         */
+        coolDown?: pulumi.Input<number | undefined>;
+        /**
+         * The amount by which to scale in or scale out, based on the specified AdjustmentType. A positive value adds to the instance group's EC2 instance count while a negative number removes instances. If AdjustmentType is set to EXACT_CAPACITY, the number should only be a positive integer. If AdjustmentType is set to PERCENT_CHANGE_IN_CAPACITY, the value should express the percentage as an integer. For example, -20 indicates a decrease in 20% increments of cluster capacity.
+         */
+        scalingAdjustment: pulumi.Input<number>;
+    }
+
+    export interface ClusterSpotProvisioningSpecificationArgs {
+        /**
+         * Specifies the strategy to use in launching Spot Instance fleets. Currently, the only option is capacity-optimized (the default), which launches instances from Spot Instance pools with optimal capacity for the number of instances that are launching.
+         */
+        allocationStrategy?: pulumi.Input<string | undefined>;
+        /**
+         * The defined duration for Spot Instances (also known as Spot blocks) in minutes. When specified, the Spot Instance does not terminate before the defined duration expires, and defined duration pricing for Spot Instances applies. Valid values are 60, 120, 180, 240, 300, or 360. The duration period starts as soon as a Spot Instance receives its instance ID. At the end of the duration, Amazon EC2 marks the Spot Instance for termination and provides a Spot Instance termination notice, which gives the instance a two-minute warning before it terminates.
+         */
+        blockDurationMinutes?: pulumi.Input<number | undefined>;
+        /**
+         * The action to take when TargetSpotCapacity has not been fulfilled when the TimeoutDurationMinutes has expired; that is, when all Spot Instances could not be provisioned within the Spot provisioning timeout. Valid values are TERMINATE_CLUSTER and SWITCH_TO_ON_DEMAND. SWITCH_TO_ON_DEMAND specifies that if no Spot Instances are available, On-Demand Instances should be provisioned to fulfill any remaining Spot capacity.
+         */
+        timeoutAction: pulumi.Input<enums.emr.ClusterSpotProvisioningSpecificationTimeoutAction>;
+        /**
+         * The spot provisioning timeout period in minutes. If Spot Instances are not provisioned within this time period, the TimeOutAction is taken. Minimum value is 5 and maximum value is 1440. The timeout applies only during initial provisioning, when the cluster is first created.
+         */
+        timeoutDurationMinutes: pulumi.Input<number>;
+    }
+
+    export interface ClusterSpotResizingSpecificationArgs {
+        /**
+         * Specifies the allocation strategy to use to launch Spot instances during a resize. If you run Amazon EMR releases 6.9.0 or higher, the default is `price-capacity-optimized` . If you run Amazon EMR releases 6.8.0 or lower, the default is `capacity-optimized` .
+         */
+        allocationStrategy?: pulumi.Input<string | undefined>;
+        /**
+         * Spot resize timeout in minutes. If Spot Instances are not provisioned within this time, the resize workflow will stop provisioning of Spot instances. Minimum value is 5 minutes and maximum value is 10,080 minutes (7 days). The timeout applies to all resize workflows on the Instance Fleet. The resize could be triggered by Amazon EMR Managed Scaling or by the customer (via Amazon EMR Console, Amazon EMR CLI modify-instance-fleet or Amazon EMR SDK ModifyInstanceFleet API) or by Amazon EMR due to Amazon EC2 Spot Reclamation.
+         */
+        timeoutDurationMinutes?: pulumi.Input<number | undefined>;
+    }
+
+    export interface ClusterStepConfigArgs {
+        /**
+         * The action to take when the step fails. Use one of the following values:
+         *
+         *     TERMINATE_CLUSTER - Shuts down the cluster.
+         *     
+         *     CANCEL_AND_WAIT - Cancels any pending steps and returns the cluster to the WAITING state.
+         *     
+         *     CONTINUE - Continues to the next step in the queue.
+         *     
+         *     TERMINATE_JOB_FLOW - Shuts down the cluster. TERMINATE_JOB_FLOW is provided for backward compatibility. We recommend using TERMINATE_CLUSTER instead.
+         *  If a cluster's StepConcurrencyLevel is greater than 1, do not use AddJobFlowSteps to submit a step with this parameter set to CANCEL_AND_WAIT or TERMINATE_CLUSTER. The step is not submitted and the action fails with a message that the ActionOnFailure setting is not valid.
+         *
+         * If you change a cluster's StepConcurrencyLevel to be greater than 1 while a step is running, the ActionOnFailure parameter may not behave as you expect. In this case, for a step that fails with this parameter set to CANCEL_AND_WAIT, pending steps and the running step are not canceled; for a step that fails with this parameter set to TERMINATE_CLUSTER, the cluster does not terminate.
+         */
+        actionOnFailure?: pulumi.Input<enums.emr.ClusterStepConfigActionOnFailure | undefined>;
+        /**
+         * The JAR file used for the step.
+         */
+        hadoopJarStep: pulumi.Input<inputs.emr.ClusterHadoopJarStepConfigArgs>;
+        /**
+         * The name of the step.
+         */
+        name: pulumi.Input<string>;
+    }
+
+    export interface ClusterVolumeSpecificationArgs {
+        /**
+         * The number of I/O operations per second (IOPS) that the volume supports.
+         */
+        iops?: pulumi.Input<number | undefined>;
+        /**
+         * The volume size, in gibibytes (GiB). This can be a number from 1 - 1024. If the volume type is EBS-optimized, the minimum value is 10.
+         */
+        sizeInGb: pulumi.Input<number>;
+        /**
+         * The throughput, in mebibyte per second (MiB/s). This optional parameter can be a number from 125 - 1000 and is valid only for gp3 volumes.
+         */
+        throughput?: pulumi.Input<number | undefined>;
+        /**
+         * The volume type. Volume types supported are gp3, gp2, io1, st1, sc1, and standard.
+         */
+        volumeType: pulumi.Input<string>;
+    }
+
     /**
      * Configuration specifies optional configurations for customizing open-source big data applications and environment parameters.
      */
@@ -51524,6 +56422,10 @@ export namespace emrserverless {
          * The IAM IdentityCenter instance arn
          */
         identityCenterInstanceArn?: pulumi.Input<string | undefined>;
+        /**
+         * Enables user background sessions for this application so sessions can continue running after users log out of their interactive notebook or their Identity Center sessions expire.
+         */
+        userBackgroundSessionsEnabled?: pulumi.Input<boolean | undefined>;
     }
 
     /**
@@ -52767,7 +57669,7 @@ export namespace eventsv2 {
     }
 
     /**
-     * Event source configuration. Exactly one of the two variants must be set.
+     * Event source configuration. Exactly one of the three variants must be set.
      */
     export interface EventSourceConfigurationArgs {
         /**
@@ -52778,6 +57680,47 @@ export namespace eventsv2 {
          * Configuration for forwarding a partner event source's events.
          */
         partnerEventsConfiguration?: pulumi.Input<inputs.eventsv2.EventSourcePartnerEventsConfigurationArgs | undefined>;
+        /**
+         * Configuration for receiving events that an external provider sends to a webhook URL.
+         */
+        webhookEventsConfiguration?: pulumi.Input<inputs.eventsv2.EventSourceWebhookEventsConfigurationArgs | undefined>;
+    }
+
+    /**
+     * Values Amazon EventBridge generated for the event source that depend on its type. Only the member for the event source's type is set.
+     */
+    export interface EventSourceDetailsArgs {
+        /**
+         * Values generated for a webhook event source.
+         */
+        webhookDetails?: pulumi.Input<inputs.eventsv2.EventSourceWebhookDetailsArgs | undefined>;
+    }
+
+    /**
+     * Log settings for the webhook requests an event source receives.
+     */
+    export interface EventSourceLogConfigurationArgs {
+        /**
+         * Specifies whether the webhook request payload is included in emitted log records.
+         *
+         * Valid values:
+         * - FULL - The payload is included in every emitted record.
+         * - ON_ERROR_ONLY - The payload is included only in error records.
+         *
+         * If you do not specify a value, EventBridge uses ON_ERROR_ONLY.
+         */
+        includePayload?: pulumi.Input<enums.eventsv2.EventSourceLogConfigurationIncludePayload | undefined>;
+        /**
+         * The minimum level of the log records EventBridge emits.
+         *
+         * Valid values:
+         * - OFF - No log records are emitted.
+         * - ERROR - Only error records are emitted.
+         * - INFO - Error and informational records are emitted.
+         *
+         * If you do not specify a level, EventBridge uses OFF.
+         */
+        level?: pulumi.Input<enums.eventsv2.EventSourceLogConfigurationLevel | undefined>;
     }
 
     /**
@@ -52810,6 +57753,176 @@ export namespace eventsv2 {
          * A filter pattern, as a JSON string, that defines which events from the specified partner event source are forwarded to the event bus. If you do not specify a pattern, all events from the partner event source are forwarded.
          */
         pattern?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * How the provider authenticates its webhook requests. Exactly one of the three variants must be set.
+     */
+    export interface EventSourceWebhookAuthConfigurationArgs {
+        /**
+         * The provider sends HTTP Basic authentication credentials.
+         */
+        basicHttpAuthConfiguration?: pulumi.Input<inputs.eventsv2.EventSourceWebhookBasicHttpAuthConfigurationArgs | undefined>;
+        /**
+         * The provider signs each request with a hash-based message authentication code (HMAC) of the secret.
+         */
+        hmacAuthConfiguration?: pulumi.Input<inputs.eventsv2.EventSourceWebhookHmacAuthConfigurationArgs | undefined>;
+        /**
+         * The provider sends the secret as the value of an HTTP header.
+         */
+        staticTokenAuthConfiguration?: pulumi.Input<inputs.eventsv2.EventSourceWebhookStaticTokenAuthConfigurationArgs | undefined>;
+    }
+
+    /**
+     * The provider sends HTTP Basic authentication credentials: an Authorization header with the value "Basic " followed by the Base64 encoding of username:password. Specify both Username and Password, or omit both and Amazon EventBridge generates the pair. Specifying only one fails the request. EventBridge stores both only in AWS Secrets Manager and never returns them.
+     */
+    export interface EventSourceWebhookBasicHttpAuthConfigurationArgs {
+        /**
+         * The password. Set on create only: changing this value in a template has no effect. To change the password, call RotateWebhookCredentials. The username and the webhook URL do not change.
+         */
+        password?: pulumi.Input<string | undefined>;
+        /**
+         * The username. Cannot contain a colon or whitespace. Changing the username requires replacing the event source, which also requires a new Name and gives the event source a new webhook URL. RotateWebhookCredentials cannot change the username.
+         */
+        username?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Deduplication settings for a webhook event source's events.
+     */
+    export interface EventSourceWebhookDeduplicationConfigurationArgs {
+        /**
+         * How EventBridge detects duplicate events.
+         *
+         * Valid values:
+         * - CONTENT_BASED - Detects duplicates by a hash of the event content.
+         */
+        deduplicationType: pulumi.Input<enums.eventsv2.EventSourceWebhookDeduplicationConfigurationDeduplicationType>;
+    }
+
+    /**
+     * Values Amazon EventBridge generated for a webhook event source.
+     */
+    export interface EventSourceWebhookDetailsArgs {
+        /**
+         * The ARN of the AWS Secrets Manager secret, in your account, that holds the webhook credential.
+         */
+        secretArn?: pulumi.Input<string | undefined>;
+        /**
+         * The HTTPS URL to configure at the event provider. The URL does not change for the life of the event source. Treat the URL as a credential. The URL appears in stack describe output and in drift detection results.
+         */
+        webhookUrl?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Receive events from an external provider, such as a SaaS application, that sends them as HTTPS POST requests to a webhook URL. The provider authenticates with an HTTP scheme instead of AWS credentials.
+     */
+    export interface EventSourceWebhookEventsConfigurationArgs {
+        /**
+         * How the provider authenticates its requests. Set exactly one authentication type. You can't change the type after you create the event source.
+         */
+        authConfiguration: pulumi.Input<inputs.eventsv2.EventSourceWebhookAuthConfigurationArgs>;
+        /**
+         * Deduplicates the event source's events on the event bus. If you do not specify a configuration, EventBridge does not deduplicate events.
+         */
+        deduplicationConfiguration?: pulumi.Input<inputs.eventsv2.EventSourceWebhookDeduplicationConfigurationArgs | undefined>;
+        /**
+         * The AWS KMS key that encrypts the event source's secret in AWS Secrets Manager. If you do not specify a key, the secret is encrypted with the AWS managed key aws/secretsmanager. A key you specify must be an enabled customer managed key in your account and Region. Changing the key re-encrypts the secret under the new key. The previous key can still decrypt the stored versions until the credential is next rotated.
+         */
+        kmsKeyIdentifier?: pulumi.Input<string | undefined>;
+        /**
+         * The log records Amazon EventBridge delivers for the webhook requests this event source receives. If you do not specify a configuration, EventBridge delivers no logs. Logs are delivered to the destinations you configure with Amazon CloudWatch Logs vended log delivery.
+         */
+        logConfiguration?: pulumi.Input<inputs.eventsv2.EventSourceLogConfigurationArgs | undefined>;
+        /**
+         * The HTTP request headers to add to each event's metadata, up to 20. Header names are case-insensitive and cannot repeat. Amazon EventBridge adds each header under its lowercase name. If you do not specify headers, EventBridge adds none. You cannot list headers that carry credentials or describe the network path, or the header that carries the static token.
+         */
+        metadataHttpHeaders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The ARN of the IAM role that Amazon EventBridge assumes to put the webhook's events on the event bus. The role must belong to the calling account.
+         */
+        roleArn: pulumi.Input<string>;
+    }
+
+    /**
+     * The provider signs each request with a hash-based message authentication code (HMAC) of the secret. Amazon EventBridge accepts the request if any signature in SignatureHttpHeader matches.
+     */
+    export interface EventSourceWebhookHmacAuthConfigurationArgs {
+        /**
+         * The hash algorithm the provider uses to compute the signature.
+         *
+         * Valid values:
+         * - SHA256 - SHA-256.
+         * - SHA1 - SHA-1. Not recommended. Use SHA1 only for interoperability with a provider that cannot sign with SHA-256.
+         */
+        algorithm: pulumi.Input<enums.eventsv2.EventSourceWebhookHmacAuthConfigurationAlgorithm>;
+        /**
+         * The separator between parts of the signature header value, for example a comma for a header value of t=1727816400,v1=<signature>, or a space when the header carries several signatures. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
+         */
+        delimiter?: pulumi.Input<string | undefined>;
+        /**
+         * How the provider encodes the signature in the header.
+         *
+         * Valid values:
+         * - HEX - Hexadecimal.
+         * - BASE64 - Base64.
+         */
+        encoding: pulumi.Input<enums.eventsv2.EventSourceWebhookHmacAuthConfigurationEncoding>;
+        /**
+         * The name of the header that carries the message ID. Required when SignedMessageComposition is MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY.
+         */
+        messageIdHttpHeader?: pulumi.Input<string | undefined>;
+        /**
+         * How the secret is encoded. RAW uses the secret's characters as the signing key. BASE64 decodes the secret first, as required by providers that issue Base64-encoded signing keys, such as those following the Standard Webhooks specification. If you do not specify an encoding, EventBridge uses RAW. Changing the encoding replaces the event source.
+         */
+        secretEncoding?: pulumi.Input<enums.eventsv2.EventSourceWebhookHmacAuthConfigurationSecretEncoding | undefined>;
+        /**
+         * The signing key shared with the provider. If you do not specify a key, EventBridge generates one. EventBridge stores the key only in AWS Secrets Manager and never returns it. Set on create only: changing this value in a template has no effect. To change the key, call RotateWebhookCredentials. The webhook URL does not change.
+         */
+        secretValue?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the header that carries the signature, for example X-Hub-Signature-256. When TimestampHttpHeader names the same header, Delimiter, SignaturePrefix and TimestampPrefix are all required.
+         */
+        signatureHttpHeader: pulumi.Input<string>;
+        /**
+         * The text that precedes the signature in the header value, for example sha256=. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
+         */
+        signaturePrefix?: pulumi.Input<string | undefined>;
+        /**
+         * How the provider assembles the message it signs from the request.
+         *
+         * Valid values:
+         * - BODY - The request body alone.
+         * - TIMESTAMP_DOT_BODY - <timestamp>.<body>. Requires TimestampHttpHeader.
+         * - MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY - <messageId>.<timestamp>.<body>, as in the Standard Webhooks specification. Requires TimestampHttpHeader and MessageIdHttpHeader.
+         */
+        signedMessageComposition: pulumi.Input<enums.eventsv2.EventSourceWebhookHmacAuthConfigurationSignedMessageComposition>;
+        /**
+         * The name of the header that carries the request timestamp. Required when SignedMessageComposition is TIMESTAMP_DOT_BODY or MESSAGE_ID_DOT_TIMESTAMP_DOT_BODY, or when TimestampToleranceInSeconds is set. When it names the same header as SignatureHttpHeader, Delimiter, SignaturePrefix and TimestampPrefix are all required.
+         */
+        timestampHttpHeader?: pulumi.Input<string | undefined>;
+        /**
+         * The text that precedes the timestamp in the header value, for example t=. Required when TimestampHttpHeader is the same header as SignatureHttpHeader.
+         */
+        timestampPrefix?: pulumi.Input<string | undefined>;
+        /**
+         * The maximum difference, in seconds, allowed between the request timestamp and the time EventBridge receives the request. Requests outside this window are rejected. If you do not specify a tolerance, EventBridge uses 300 seconds. Requires TimestampHttpHeader.
+         */
+        timestampToleranceInSeconds?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * The provider sends the secret as the value of an HTTP header.
+     */
+    export interface EventSourceWebhookStaticTokenAuthConfigurationArgs {
+        /**
+         * The token the provider sends in the header. If you do not specify a token, Amazon EventBridge generates one. EventBridge stores the token only in AWS Secrets Manager and never returns it. Set on create only: changing this value in a template has no effect. To change the token, call RotateWebhookCredentials. The webhook URL does not change.
+         */
+        secretValue?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the header that carries the secret, for example X-Webhook-Secret. Must be a valid header name as defined in RFC 7230.
+         */
+        tokenHttpHeader: pulumi.Input<string>;
     }
 
     /**
@@ -52898,6 +58011,10 @@ export namespace eventsv2 {
          * Parameters for invoking an AWS Lambda function target.
          */
         lambdaParameters?: pulumi.Input<inputs.eventsv2.SubscriberInvokeConfigurationLambdaParametersPropertiesArgs | undefined>;
+        /**
+         * Parameters for producing events to an Amazon Managed Streaming for Apache Kafka (Amazon MSK) cluster, used when TargetArn is an Amazon MSK cluster ARN.
+         */
+        mskParameters?: pulumi.Input<inputs.eventsv2.SubscriberInvokeConfigurationMskParametersPropertiesArgs | undefined>;
         /**
          * The ARN of the IAM role the service assumes to invoke the target. The role must belong to the same account as the subscriber.
          */
@@ -53002,6 +58119,40 @@ export namespace eventsv2 {
          * The tenant identifier for multi-tenant Lambda functions. Accepts a literal value or a JSONata expression.
          */
         tenantId?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Parameters for producing events to an Amazon Managed Streaming for Apache Kafka (Amazon MSK) cluster, used when TargetArn is an Amazon MSK cluster ARN.
+     */
+    export interface SubscriberInvokeConfigurationMskParametersPropertiesArgs {
+        /**
+         * Producer acknowledgement mode. ALL waits for all in-sync replicas. LEADER waits for the partition leader only. Defaults to ALL.
+         */
+        acks?: pulumi.Input<enums.eventsv2.SubscriberInvokeConfigurationMskParametersPropertiesAcks | undefined>;
+        /**
+         * Producer client.id passed to the Kafka broker. A literal, not a JSONata expression.
+         */
+        clientId?: pulumi.Input<string | undefined>;
+        /**
+         * Producer compression codec applied to the record batch. Defaults to NONE.
+         */
+        compression?: pulumi.Input<enums.eventsv2.SubscriberInvokeConfigurationMskParametersPropertiesCompression | undefined>;
+        /**
+         * Specifies how the service connects to the Amazon MSK cluster. PUBLIC connects through the cluster's public access. PRIVATE connects through the cluster's multi-VPC private connectivity. You must turn on the chosen connectivity path, with IAM access control, on the cluster.
+         */
+        connectivity: pulumi.Input<enums.eventsv2.SubscriberInvokeConfigurationMskParametersPropertiesConnectivity>;
+        /**
+         * Kafka record headers attached to each produced record.
+         */
+        headers?: pulumi.Input<pulumi.Input<inputs.eventsv2.SubscriberMskHeaderArgs>[] | undefined>;
+        /**
+         * Kafka record key. Accepts a literal or a JSONata expression; the resolved value selects the destination partition.
+         */
+        partitionKey?: pulumi.Input<string | undefined>;
+        /**
+         * Name of the Kafka topic events are produced to. Accepts a literal or a JSONata expression.
+         */
+        topicName: pulumi.Input<string>;
     }
 
     /**
@@ -53132,6 +58283,14 @@ export namespace eventsv2 {
          * The attribute value for the String and Number data types (and String.Array for Amazon SNS targets).
          */
         stringValue?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * A single Kafka record header. Key and Value each accept a literal or a JSONata expression.
+     */
+    export interface SubscriberMskHeaderArgs {
+        key: pulumi.Input<string>;
+        value?: pulumi.Input<string | undefined>;
     }
 
     /**
@@ -54767,6 +59926,85 @@ export namespace fsx {
     }
 
     /**
+     * A rule that retains snapshots with a SnapMirror label on the destination.
+     */
+    export interface SnapmirrorPolicyRetentionRuleArgs {
+        /**
+         * The number of snapshots with this label to retain on the destination.
+         */
+        count: pulumi.Input<number>;
+        /**
+         * The name of an ONTAP job schedule that creates snapshots with this label on the destination.
+         */
+        creationSchedule?: pulumi.Input<string | undefined>;
+        /**
+         * The SnapMirror label of the snapshots this rule retains.
+         */
+        label: pulumi.Input<string>;
+    }
+
+    /**
+     * The destination of the SnapMirror relationship.
+     */
+    export interface SnapmirrorRelationshipDestinationArgs {
+        /**
+         * The destination volume, as <svm-name>:<volume-name>.
+         */
+        path?: pulumi.Input<string | undefined>;
+        /**
+         * The ID of the destination volume. It must be a data-protection (DP) volume.
+         */
+        volumeId: pulumi.Input<string>;
+    }
+
+    /**
+     * The source of the SnapMirror relationship.
+     */
+    export interface SnapmirrorRelationshipSourceArgs {
+        /**
+         * The source volume, as <svm-name>:<volume-name>. For a source on the destination SVM, use that SVM's name. For a source on a peered SVM, use the peer SVM name or its local alias, as seen from the destination SVM.
+         */
+        path: pulumi.Input<string>;
+    }
+
+    /**
+     * How long to retain snapshots created by a schedule.
+     */
+    export interface SnapshotPolicyRetentionPeriodArgs {
+        /**
+         * The unit of the retention period, or INFINITE to retain snapshots indefinitely.
+         */
+        type: pulumi.Input<enums.fsx.SnapshotPolicyRetentionPeriodType>;
+        /**
+         * The length of the retention period, in the unit given by Type.
+         */
+        value?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * A schedule within a snapshot policy.
+     */
+    export interface SnapshotPolicyScheduleArgs {
+        /**
+         * The maximum number of snapshots to retain for this schedule.
+         */
+        count: pulumi.Input<number>;
+        /**
+         * The name of the ONTAP job schedule that triggers snapshot creation, for example hourly, daily, or weekly.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * The prefix applied to the names of snapshots created by this schedule.
+         */
+        prefix?: pulumi.Input<string | undefined>;
+        retentionPeriod?: pulumi.Input<inputs.fsx.SnapshotPolicyRetentionPeriodArgs | undefined>;
+        /**
+         * The SnapMirror label applied to snapshots created by this schedule. SnapMirror policies use this label to select snapshots to replicate.
+         */
+        snapmirrorLabel?: pulumi.Input<string | undefined>;
+    }
+
+    /**
      * Describes the self-managed Microsoft Active Directory to which you want to join the SVM.
      */
     export interface StorageVirtualMachineActiveDirectoryConfigurationArgs {
@@ -54844,6 +60082,20 @@ export namespace fsx {
         options: pulumi.Input<pulumi.Input<string>[]>;
     }
 
+    /**
+     * Creates the volume as an ONTAP FlexClone of an existing volume in the same SVM. After the volume is created, changing or removing CloneConfiguration isn't supported: the update fails and the clone is unchanged.
+     */
+    export interface VolumeCloneConfigurationArgs {
+        /**
+         * The ID of the volume to clone. It must be in the same storage virtual machine (SVM) as the new volume.
+         */
+        parentVolumeId: pulumi.Input<string>;
+        /**
+         * The ID of a snapshot of the parent volume to clone from. If you omit it, the clone is created from the parent volume's current state. Required when this volume's OntapVolumeType is DP (the parent volume must then also be DP).
+         */
+        snapshotId?: pulumi.Input<string | undefined>;
+    }
+
     export interface VolumeNfsExportsArgs {
         /**
          * The configuration object for mounting a Network File System (NFS) file system.
@@ -54856,6 +60108,10 @@ export namespace fsx {
          * Used to specify the configuration options for an FSx for ONTAP volume's storage aggregate or aggregates.
          */
         aggregateConfiguration?: pulumi.Input<inputs.fsx.VolumeAggregateConfigurationArgs | undefined>;
+        /**
+         * Creates the volume as an ONTAP FlexClone of an existing volume. The clone takes SizeInMegabytes and StorageEfficiencyEnabled from the parent volume: omit them, or set them to the parent's values.
+         */
+        cloneConfiguration?: pulumi.Input<inputs.fsx.VolumeCloneConfigurationArgs | undefined>;
         /**
          * A boolean flag indicating whether tags for the volume should be copied to backups.
          */
@@ -55776,6 +61032,20 @@ export namespace gamelift {
     }
 
     /**
+     * The destination to deliver a game session queue's placement logs to. Omit DestinationArn for a CLOUDWATCH or S3 destination to have GameLift create one; FIREHOSE requires DestinationArn.
+     */
+    export interface GameSessionQueueDeliveryDestinationArgs {
+        /**
+         * The Amazon Resource Name (ARN) of the resource that receives the placement logs. The resource type must match LogDestination (a CloudWatch Logs log group, S3 bucket, or Firehose delivery stream). Required for FIREHOSE; optional for CLOUDWATCH and S3.
+         */
+        destinationArn?: pulumi.Input<string | undefined>;
+        /**
+         * The type of service that receives the game session queue's placement logs.
+         */
+        logDestination: pulumi.Input<enums.gamelift.GameSessionQueueDeliveryDestinationLogDestination>;
+    }
+
+    /**
      * A fleet or alias designated in a game session queue.
      */
     export interface GameSessionQueueDestinationArgs {
@@ -55790,6 +61060,16 @@ export namespace gamelift {
          * A list of locations to allow game session placement in, in the form of AWS Region codes such as `us-west-2` .
          */
         allowedLocations?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * A policy that determines where a game session queue's placement logs are delivered.
+     */
+    export interface GameSessionQueueLogConfigurationArgs {
+        /**
+         * The set of destinations that receive the game session queue's placement logs. A queue can deliver logs to between 1 and 3 destinations.
+         */
+        deliveryDestinations: pulumi.Input<pulumi.Input<inputs.gamelift.GameSessionQueueDeliveryDestinationArgs>[]>;
     }
 
     /**
@@ -55980,6 +61260,21 @@ export namespace globalaccelerator {
 
 export namespace glue {
     /**
+     * Configuration for synchronizing assets from the external data source. Omitting this property on an update leaves the stored configuration unchanged; set Status to DISABLED to stop synchronizing assets.
+     */
+    export interface CatalogAssetsSyncConfigurationArgs {
+        managedCrawlerDetails?: pulumi.Input<inputs.glue.CatalogManagedCrawlerDetailsArgs | undefined>;
+        /**
+         * How often the crawler synchronizes assets, in minutes. Glue enforces a service-side minimum that may be higher than the minimum accepted here.
+         */
+        refreshIntervalMinutes?: pulumi.Input<number | undefined>;
+        /**
+         * Whether asset synchronization is enabled.
+         */
+        status: pulumi.Input<enums.glue.CatalogAssetsSyncConfigurationStatus>;
+    }
+
+    /**
      * Data lake access properties for the catalog.
      */
     export interface CatalogDataLakeAccessPropertiesArgs {
@@ -56028,6 +61323,20 @@ export namespace glue {
     }
 
     /**
+     * Details about an error.
+     */
+    export interface CatalogErrorDetailArgs {
+        /**
+         * The code associated with this error.
+         */
+        errorCode?: pulumi.Input<string | undefined>;
+        /**
+         * A message describing the error.
+         */
+        errorMessage?: pulumi.Input<string | undefined>;
+    }
+
+    /**
      * A FederatedCatalog structure that references an entity outside the Glue Data Catalog.
      */
     export interface CatalogFederatedCatalogArgs {
@@ -56036,9 +61345,44 @@ export namespace glue {
          */
         connectionName?: pulumi.Input<string | undefined>;
         /**
+         * The type of connection used to access the federated catalog. Synchronization is only supported for certain connection types.
+         */
+        connectionType?: pulumi.Input<string | undefined>;
+        /**
          * A unique identifier for the federated catalog.
          */
         identifier?: pulumi.Input<string | undefined>;
+        syncConfiguration?: pulumi.Input<inputs.glue.CatalogSyncConfigurationArgs | undefined>;
+    }
+
+    /**
+     * Configuration for synchronizing lineage from the external data source. Omitting this property on an update leaves the stored configuration unchanged; set Status to DISABLED to stop synchronizing lineage.
+     */
+    export interface CatalogLineageSyncConfigurationArgs {
+        managedCrawlerDetails?: pulumi.Input<inputs.glue.CatalogManagedCrawlerDetailsArgs | undefined>;
+        /**
+         * How often the crawler synchronizes lineage, in minutes. Glue enforces a service-side minimum that may be higher than the minimum accepted here.
+         */
+        refreshIntervalMinutes?: pulumi.Input<number | undefined>;
+        /**
+         * Whether lineage synchronization is enabled.
+         */
+        status: pulumi.Input<enums.glue.CatalogLineageSyncConfigurationStatus>;
+    }
+
+    /**
+     * The state of the crawler Glue manages on your behalf for a synchronization mode. Returned by the service; Glue rejects it as input.
+     */
+    export interface CatalogManagedCrawlerDetailsArgs {
+        /**
+         * The Amazon Resource Name (ARN) of the crawler.
+         */
+        crawlerArn?: pulumi.Input<string | undefined>;
+        error?: pulumi.Input<inputs.glue.CatalogErrorDetailArgs | undefined>;
+        /**
+         * The provisioning state of the crawler.
+         */
+        status?: pulumi.Input<enums.glue.CatalogManagedCrawlerDetailsStatus | undefined>;
     }
 
     /**
@@ -56061,6 +61405,18 @@ export namespace glue {
          */
         customProperties?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         dataLakeAccessProperties?: pulumi.Input<inputs.glue.CatalogDataLakeAccessPropertiesArgs | undefined>;
+    }
+
+    /**
+     * Configuration for synchronizing a federated catalog with its external data source. Removing this property does not disable synchronization: Glue keeps the stored configuration for anything omitted from an update. To stop synchronizing, set the Status of each mode to DISABLED.
+     */
+    export interface CatalogSyncConfigurationArgs {
+        assetsSyncConfiguration?: pulumi.Input<inputs.glue.CatalogAssetsSyncConfigurationArgs | undefined>;
+        lineageSyncConfiguration?: pulumi.Input<inputs.glue.CatalogLineageSyncConfigurationArgs | undefined>;
+        /**
+         * The IAM role, in the catalog owner's account, that the crawlers Glue manages on your behalf assume.
+         */
+        roleArn: pulumi.Input<string>;
     }
 
     /**
@@ -58314,6 +63670,10 @@ export namespace glue {
      */
     export interface UserDefinedFunctionResourceUriArgs {
         /**
+         * The time at which Glue recorded the resource as last modified in Amazon S3 for a Lake Formation governed function.
+         */
+        lastModified?: pulumi.Input<string | undefined>;
+        /**
          * The type of the resource.
          */
         resourceType?: pulumi.Input<enums.glue.UserDefinedFunctionResourceUriResourceType | undefined>;
@@ -59732,6 +65092,42 @@ export namespace iam {
     }
 
     /**
+     * Configuration that maps claims from an OIDC identity provider token into trusted context.
+     */
+    export interface OidcProviderContextProviderArgs {
+        /**
+         * The list of key definitions that map source keys from the identity provider to target context keys.
+         */
+        keyDefinitionList?: pulumi.Input<pulumi.Input<inputs.iam.OidcProviderContextProviderKeyDefinitionArgs>[] | undefined>;
+        /**
+         * The source key from the identity provider token used to derive the subject.
+         */
+        subjectSourceKey: pulumi.Input<string>;
+        /**
+         * The source key from the identity provider token used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+         */
+        subjectTypeSourceKey?: pulumi.Input<string | undefined>;
+        /**
+         * The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+         */
+        subjectTypeValue?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * A mapping from a source key in the identity provider token to a target context key.
+     */
+    export interface OidcProviderContextProviderKeyDefinitionArgs {
+        /**
+         * The key in the identity provider token.
+         */
+        sourceKey: pulumi.Input<string>;
+        /**
+         * The target context key the source key maps to.
+         */
+        targetKey?: pulumi.Input<string | undefined>;
+    }
+
+    /**
      * Contains information about an attached policy.
      *  An attached policy is a managed policy that has been attached to a user, group, or role.
      *  For more information about managed policies, refer to [Managed Policies and Inline Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/policies-managed-vs-inline.html) in the *User Guide*.
@@ -59745,6 +65141,42 @@ export namespace iam {
          * The friendly name (not ARN) identifying the policy.
          */
         policyName: pulumi.Input<string>;
+    }
+
+    /**
+     * The context provider configuration for the SAML provider (Trusted Context Injection).
+     */
+    export interface SamlProviderContextProviderArgs {
+        /**
+         * A list of source-to-target key mappings, up to 10. Order is not significant.
+         */
+        keyDefinitionList?: pulumi.Input<pulumi.Input<inputs.iam.SamlProviderContextProviderKeyDefinitionArgs>[] | undefined>;
+        /**
+         * The source key from the identity provider assertion used to derive the subject.
+         */
+        subjectSourceKey: pulumi.Input<string>;
+        /**
+         * The source key from the identity provider assertion used to derive the subject type. Mutually exclusive with SubjectTypeValue.
+         */
+        subjectTypeSourceKey?: pulumi.Input<string | undefined>;
+        /**
+         * The static subject type value. Mutually exclusive with SubjectTypeSourceKey. An empty value is treated as absent.
+         */
+        subjectTypeValue?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * A source-to-target key mapping for the context provider.
+     */
+    export interface SamlProviderContextProviderKeyDefinitionArgs {
+        /**
+         * The source key in the identity provider assertion.
+         */
+        sourceKey: pulumi.Input<string>;
+        /**
+         * The target key to map the source key to.
+         */
+        targetKey?: pulumi.Input<string | undefined>;
     }
 
     /**
@@ -60214,6 +65646,14 @@ export namespace imagebuilder {
          * This sets whether Image Builder keeps a snapshot of the vulnerability scans that Amazon Inspector runs against the test instance when you create a new image.
          */
         imageScanningEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The type of vulnerability scan that Image Builder runs for AMI output when ImageScanningEnabled is true. Specify a single value. If you omit ImageScanningTypes, Image Builder uses TEST_INSTANCE_CVE. With TEST_INSTANCE_CVE, Amazon Inspector scans the test instance during image tests, and you must activate Amazon Inspector for Amazon EC2 scanning in your account. With ON_DEMAND_AMI_CVE, Amazon Inspector starts an on-demand scan of the output AMI during image tests. You must build from an image recipe, but you do not need to activate Amazon Inspector in your account.
+         */
+        imageScanningTypes?: pulumi.Input<pulumi.Input<enums.imagebuilder.ImagePipelineImageScanningConfigurationImageScanningTypesItem>[] | undefined>;
+        /**
+         * The condition that the output AMI's scan results must meet for the image to pass. You can set ScanResultCondition only when ImageScanningTypes is ON_DEMAND_AMI_CVE. If you omit it, Image Builder starts the scan but does not wait for it or use its results to pass or fail the image.
+         */
+        scanResultCondition?: pulumi.Input<inputs.imagebuilder.ImagePipelineScanResultConditionArgs | undefined>;
     }
 
     /**
@@ -60242,6 +65682,20 @@ export namespace imagebuilder {
          * The name of the log group for pipeline execution logs.
          */
         pipelineLogGroupName?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The condition that the output AMI's scan results must meet for the image to pass. When you set it, the test phase waits for the scan to finish, and Image Builder fails the image if a counted finding exceeds MaximumSeverityLabel.
+     */
+    export interface ImagePipelineScanResultConditionArgs {
+        /**
+         * Specifies whether only findings that have a fix available count toward MaximumSeverityLabel. When false, Image Builder counts every finding. The default is true.
+         */
+        fixAvailable?: pulumi.Input<boolean | undefined>;
+        /**
+         * The maximum severity allowed for findings on the output AMI. A finding above this severity fails the image, unless FixAvailable excludes it.
+         */
+        maximumSeverityLabel: pulumi.Input<enums.imagebuilder.ImagePipelineScanResultConditionMaximumSeverityLabel>;
     }
 
     /**
@@ -60415,6 +65869,20 @@ export namespace imagebuilder {
     }
 
     /**
+     * The condition that the output AMI's scan results must meet for the image to pass. When you set it, the test phase waits for the scan to finish, and Image Builder fails the image if a counted finding exceeds MaximumSeverityLabel.
+     */
+    export interface ImageScanResultConditionArgs {
+        /**
+         * Specifies whether only findings that have a fix available count toward MaximumSeverityLabel. When false, Image Builder counts every finding. The default is true.
+         */
+        fixAvailable?: pulumi.Input<boolean | undefined>;
+        /**
+         * The maximum severity allowed for findings on the output AMI. A finding above this severity fails the image, unless FixAvailable excludes it.
+         */
+        maximumSeverityLabel: pulumi.Input<enums.imagebuilder.ImageScanResultConditionMaximumSeverityLabel>;
+    }
+
+    /**
      * Contains settings for Image Builder image resource and container image scans.
      */
     export interface ImageScanningConfigurationArgs {
@@ -60426,6 +65894,14 @@ export namespace imagebuilder {
          * This sets whether Image Builder keeps a snapshot of the vulnerability scans that Amazon Inspector runs against the test instance when you create a new image.
          */
         imageScanningEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The type of vulnerability scan that Image Builder runs for AMI output when ImageScanningEnabled is true. Specify a single value. If you omit ImageScanningTypes, Image Builder uses TEST_INSTANCE_CVE. With TEST_INSTANCE_CVE, Amazon Inspector scans the test instance during image tests, and you must activate Amazon Inspector for Amazon EC2 scanning in your account. With ON_DEMAND_AMI_CVE, Amazon Inspector starts an on-demand scan of the output AMI during image tests. You must build from an image recipe, but you do not need to activate Amazon Inspector in your account.
+         */
+        imageScanningTypes?: pulumi.Input<pulumi.Input<enums.imagebuilder.ImageScanningConfigurationImageScanningTypesItem>[] | undefined>;
+        /**
+         * The condition that the output AMI's scan results must meet for the image to pass. You can set ScanResultCondition only when ImageScanningTypes is ON_DEMAND_AMI_CVE. If you omit it, Image Builder starts the scan but does not wait for it or use its results to pass or fail the image.
+         */
+        scanResultCondition?: pulumi.Input<inputs.imagebuilder.ImageScanResultConditionArgs | undefined>;
     }
 
     /**
@@ -60781,10 +66257,16 @@ export namespace inspectorv2 {
     }
 
     export interface CodeSecurityIntegrationCreateDetailsArgs {
+        githubEnterprise?: pulumi.Input<inputs.inspectorv2.CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs | undefined>;
         /**
          * Details specific to creating an integration with a self-managed GitLab instance.
          */
-        gitlabSelfManaged: pulumi.Input<inputs.inspectorv2.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs>;
+        gitlabSelfManaged?: pulumi.Input<inputs.inspectorv2.CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs | undefined>;
+    }
+
+    export interface CodeSecurityIntegrationCreateGitHubEnterpriseIntegrationDetailArgs {
+        instanceUrl: pulumi.Input<string>;
+        vpcConfiguration?: pulumi.Input<inputs.inspectorv2.CodeSecurityIntegrationVpcConfigurationArgs | undefined>;
     }
 
     export interface CodeSecurityIntegrationCreateGitLabSelfManagedIntegrationDetailArgs {
@@ -60796,6 +66278,11 @@ export namespace inspectorv2 {
          * The URL of the self-managed GitLab instance.
          */
         instanceUrl: pulumi.Input<string>;
+        vpcConfiguration?: pulumi.Input<inputs.inspectorv2.CodeSecurityIntegrationVpcConfigurationArgs | undefined>;
+    }
+
+    export interface CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs {
+        manifestCode: pulumi.Input<string>;
     }
 
     export interface CodeSecurityIntegrationUpdateDetailsArgs {
@@ -60803,10 +66290,22 @@ export namespace inspectorv2 {
          * Details specific to updating an integration with GitHub.
          */
         github?: pulumi.Input<inputs.inspectorv2.CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs | undefined>;
+        githubEnterpriseServer?: pulumi.Input<inputs.inspectorv2.CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs | undefined>;
         /**
          * Details specific to updating an integration with a self-managed GitLab instance.
          */
         gitlabSelfManaged?: pulumi.Input<inputs.inspectorv2.CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs | undefined>;
+    }
+
+    export interface CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs {
+        code: pulumi.Input<string>;
+        installationId: pulumi.Input<string>;
+        stateToken?: pulumi.Input<string | undefined>;
+    }
+
+    export interface CodeSecurityIntegrationUpdateGitHubEnterpriseServerIntegrationDetailArgs {
+        appInstallation?: pulumi.Input<inputs.inspectorv2.CodeSecurityIntegrationUpdateGitHubEnterpriseServerAppInstallationDetailArgs | undefined>;
+        appRegistration?: pulumi.Input<inputs.inspectorv2.CodeSecurityIntegrationGitHubEnterpriseServerAppRegistrationDetailArgs | undefined>;
     }
 
     export interface CodeSecurityIntegrationUpdateGitHubIntegrationDetailArgs {
@@ -60818,6 +66317,7 @@ export namespace inspectorv2 {
          * The installation ID of the GitHub App associated with the integration.
          */
         installationId: pulumi.Input<string>;
+        stateToken?: pulumi.Input<string | undefined>;
     }
 
     export interface CodeSecurityIntegrationUpdateGitLabSelfManagedIntegrationDetailArgs {
@@ -60825,6 +66325,16 @@ export namespace inspectorv2 {
          * The authorization code received from the self-managed GitLab instance to update the integration.
          */
         authCode: pulumi.Input<string>;
+        stateToken?: pulumi.Input<string | undefined>;
+    }
+
+    export interface CodeSecurityIntegrationVpcConfigurationArgs {
+        codeConnectionsHostArn?: pulumi.Input<string | undefined>;
+        securityGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        subnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        tlsCertificate?: pulumi.Input<string | undefined>;
+        vpcEndpointId: pulumi.Input<string>;
+        vpcId: pulumi.Input<string>;
     }
 
     export interface CodeSecurityScanConfigurationArgs {
@@ -60894,17 +66404,46 @@ export namespace inspectorv2 {
         vmScanning?: pulumi.Input<inputs.inspectorv2.ConnectorScopeConfigurationArgs | undefined>;
     }
 
-    export interface ConnectorProviderConfigurationArgs {
-        azure: pulumi.Input<inputs.inspectorv2.ConnectorAzureProviderConfigurationArgs>;
+    export interface ConnectorGcpProviderConfigurationArgs {
+        /**
+         * Whether to automatically install the VM scanner. Defaults to true.
+         */
+        autoInstallVmScanner?: pulumi.Input<boolean | undefined>;
+        /**
+         * The ARN of the AWS Config connector used for GCP resource discovery.
+         */
+        awsConfigConnectorArn: pulumi.Input<string>;
+        /**
+         * List of GCP regions to scan (e.g. us-central1).
+         */
+        gcpRegions: pulumi.Input<pulumi.Input<string>[]>;
+        scopeConfiguration: pulumi.Input<inputs.inspectorv2.ConnectorGcpScopeConfigurationMapArgs>;
     }
 
     /**
-     * Defines the scope of Azure resources to monitor for a specific resource type.
+     * Defines which GCP resource types to scan and at what scope level. GCP supports multiple capabilities per connector.
+     */
+    export interface ConnectorGcpScopeConfigurationMapArgs {
+        containerImageScanning?: pulumi.Input<inputs.inspectorv2.ConnectorScopeConfigurationArgs | undefined>;
+        serverlessScanning?: pulumi.Input<inputs.inspectorv2.ConnectorScopeConfigurationArgs | undefined>;
+        vmScanning?: pulumi.Input<inputs.inspectorv2.ConnectorScopeConfigurationArgs | undefined>;
+    }
+
+    /**
+     * Provider-specific configuration. Exactly one of Azure or Gcp must be set, matching the top-level Provider field.
+     */
+    export interface ConnectorProviderConfigurationArgs {
+        azure?: pulumi.Input<inputs.inspectorv2.ConnectorAzureProviderConfigurationArgs | undefined>;
+        gcp?: pulumi.Input<inputs.inspectorv2.ConnectorGcpProviderConfigurationArgs | undefined>;
+    }
+
+    /**
+     * Defines the scope of cloud resources to monitor for a specific resource type.
      */
     export interface ConnectorScopeConfigurationArgs {
         scopeType: pulumi.Input<enums.inspectorv2.ConnectorScopeType>;
         /**
-         * List of subscription IDs. Empty for TENANT scope.
+         * List of scope identifiers. For Azure, subscription IDs (empty for TENANT scope). For GCP, project IDs or organization ID (empty for ORGANIZATION scope).
          */
         scopeValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         state?: pulumi.Input<enums.inspectorv2.ConnectorScopeState | undefined>;
@@ -61074,7 +66613,10 @@ export namespace inspectorv2 {
         epoch?: pulumi.Input<inputs.inspectorv2.FilterNumberFilterArgs | undefined>;
         filePath?: pulumi.Input<inputs.inspectorv2.FilterStringFilterArgs | undefined>;
         name?: pulumi.Input<inputs.inspectorv2.FilterStringFilterArgs | undefined>;
+        purlQualifier?: pulumi.Input<inputs.inspectorv2.FilterPurlQualifierFilterArgs | undefined>;
         release?: pulumi.Input<inputs.inspectorv2.FilterStringFilterArgs | undefined>;
+        runtimeReachability?: pulumi.Input<inputs.inspectorv2.FilterRuntimeReachabilityFilterArgs | undefined>;
+        runtimeReachabilityReason?: pulumi.Input<inputs.inspectorv2.FilterRuntimeReachabilityReasonFilterArgs | undefined>;
         sourceLambdaLayerArn?: pulumi.Input<inputs.inspectorv2.FilterStringFilterArgs | undefined>;
         sourceLayerHash?: pulumi.Input<inputs.inspectorv2.FilterStringFilterArgs | undefined>;
         version?: pulumi.Input<inputs.inspectorv2.FilterStringFilterArgs | undefined>;
@@ -61083,6 +66625,22 @@ export namespace inspectorv2 {
     export interface FilterPortRangeFilterArgs {
         beginInclusive?: pulumi.Input<number | undefined>;
         endInclusive?: pulumi.Input<number | undefined>;
+    }
+
+    export interface FilterPurlQualifierFilterArgs {
+        comparison: pulumi.Input<enums.inspectorv2.FilterMapComparison>;
+        key: pulumi.Input<enums.inspectorv2.FilterPurlQualifierKey>;
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface FilterRuntimeReachabilityFilterArgs {
+        comparison: pulumi.Input<enums.inspectorv2.FilterRuntimeReachabilityComparison>;
+        value: pulumi.Input<enums.inspectorv2.FilterRuntimeReachability>;
+    }
+
+    export interface FilterRuntimeReachabilityReasonFilterArgs {
+        comparison: pulumi.Input<enums.inspectorv2.FilterRuntimeReachabilityComparison>;
+        value: pulumi.Input<enums.inspectorv2.FilterRuntimeReachabilityReason>;
     }
 
     export interface FilterStringFilterArgs {
@@ -68322,6 +73880,62 @@ export namespace kinesis {
     }
 
     /**
+     * Mutable attributes that control queue consumption behavior.
+     */
+    export interface QueueAttributesArgs {
+        /**
+         * The dead-letter configuration applied to records that exceed the maximum receive count.
+         */
+        deadLetterConfiguration?: pulumi.Input<inputs.kinesis.QueueDeadLetterConfigurationArgs | undefined>;
+        /**
+         * The duration, in seconds, that a received record is hidden from subsequent receive calls after being handed out to a consumer. Defaults to 30 seconds.
+         */
+        visibilityTimeoutSeconds?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Configuration controlling where records are sent after exceeding the maximum receive count.
+     */
+    export interface QueueDeadLetterConfigurationArgs {
+        /**
+         * The maximum number of times a record can be received before it is moved to the dead-letter target. Required when TargetType is BUILT_IN.
+         */
+        maxReceiveCount?: pulumi.Input<number | undefined>;
+        /**
+         * The dead-letter target type. BUILT_IN uses a service-managed dead-letter target; NONE disables dead-lettering.
+         */
+        targetType: pulumi.Input<enums.kinesis.QueueDeadLetterConfigurationTargetType>;
+    }
+
+    /**
+     * The starting position in the source stream from which the queue reads records.
+     */
+    export interface QueueStartingPositionArgs {
+        /**
+         * The timestamp to start reading from. Required when Type is AT_TIMESTAMP; the timestamp must not be in the future.
+         */
+        timestamp?: pulumi.Input<string | undefined>;
+        /**
+         * The starting position type.
+         */
+        type: pulumi.Input<enums.kinesis.QueueStartingPositionType>;
+    }
+
+    /**
+     * The configuration of the Kinesis stream that the queue reads from.
+     */
+    export interface QueueStreamConfigurationArgs {
+        /**
+         * The position in the stream from which the queue starts reading records.
+         */
+        startingPosition?: pulumi.Input<inputs.kinesis.QueueStartingPositionArgs | undefined>;
+        /**
+         * The Amazon resource name (ARN) of the Kinesis data stream that the queue reads from.
+         */
+        streamArn: pulumi.Input<string>;
+    }
+
+    /**
      * When specified, enables or updates server-side encryption using an AWS KMS key for a specified stream. Removing this property from your stack template and updating your stack disables encryption.
      */
     export interface StreamEncryptionArgs {
@@ -68755,6 +74369,57 @@ export namespace kinesisanalyticsv2 {
          */
         logLevel?: pulumi.Input<enums.kinesisanalyticsv2.ApplicationZeppelinMonitoringConfigurationLogLevel | undefined>;
     }
+
+    /**
+     * A KMS encryption configuration for snapshot data: the key type, and the key when it is a customer managed key.
+     */
+    export interface SnapshotEncryptionConfigurationDescriptionArgs {
+        /**
+         * The ARN of the customer managed KMS key. Required when KeyType is CUSTOMER_MANAGED_KEY; must be omitted for AWS_OWNED_KEY.
+         */
+        keyId?: pulumi.Input<string | undefined>;
+        /**
+         * The type of KMS key: AWS_OWNED_KEY or CUSTOMER_MANAGED_KEY.
+         */
+        keyType: pulumi.Input<enums.kinesisanalyticsv2.SnapshotEncryptionConfigurationDescriptionKeyType>;
+    }
+
+    /**
+     * The Amazon S3 location to import a snapshot from, and the role the service assumes to read it.
+     */
+    export interface SnapshotImportSourceConfigurationArgs {
+        /**
+         * The ARN of the IAM role that the service assumes to read the snapshot files from Amazon S3 (and to decrypt them, if they are encrypted with a customer managed key).
+         */
+        importRoleArn: pulumi.Input<string>;
+        /**
+         * The encryption of the snapshot files in Amazon S3.
+         */
+        sourceEncryptionConfiguration?: pulumi.Input<inputs.kinesisanalyticsv2.SnapshotEncryptionConfigurationDescriptionArgs | undefined>;
+        /**
+         * The Amazon S3 bucket and key prefix that hold the snapshot files, for example the prefix an ExportSnapshot operation wrote them to.
+         */
+        sourceS3PrefixLocation: pulumi.Input<inputs.kinesisanalyticsv2.SnapshotS3PrefixLocationArgs>;
+        /**
+         * The type of storage the snapshot is imported from.
+         */
+        sourceType: pulumi.Input<enums.kinesisanalyticsv2.SnapshotImportSourceConfigurationSourceType>;
+    }
+
+    /**
+     * An Amazon S3 prefix location.
+     */
+    export interface SnapshotS3PrefixLocationArgs {
+        /**
+         * The ARN of the S3 bucket.
+         */
+        bucketArn: pulumi.Input<string>;
+        /**
+         * The S3 key prefix.
+         */
+        keyPrefix: pulumi.Input<string>;
+    }
+
 }
 
 export namespace kinesisfirehose {
@@ -70039,6 +75704,24 @@ export namespace lakeformation {
         filterExpression?: pulumi.Input<string | undefined>;
     }
 
+    export interface DataLakeSettingsDataLakePrincipalArgs {
+        /**
+         * An identifier for the Lake Formation principal.
+         */
+        dataLakePrincipalIdentifier: pulumi.Input<string>;
+    }
+
+    export interface DataLakeSettingsPrincipalPermissionsArgs {
+        /**
+         * The permissions that are granted to the principal.
+         */
+        permissions: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * The principal who is granted permissions.
+         */
+        principal: pulumi.Input<inputs.lakeformation.DataLakeSettingsDataLakePrincipalArgs>;
+    }
+
     /**
      * A structure for the catalog object.
      *   This is an object with no properties that effectively behaves as a true or false. A valid input for this property type in both yaml or json is null or ``{}``.
@@ -70411,7 +76094,7 @@ export namespace lambda {
      */
     export interface BuildConfigPropertiesRuntimeConfigPropertiesArgs {
         /**
-         * The runtime identifier.
+         * The runtime identifier. Either a short runtime name (for example, nodejs24.x) or a Lambda runtime ARN.
          */
         runtime: pulumi.Input<string>;
     }
@@ -70421,7 +76104,7 @@ export namespace lambda {
      */
     export interface CapacityProviderInstanceRequirementsArgs {
         /**
-         * A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+         * A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
          */
         allowedInstanceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -70429,7 +76112,7 @@ export namespace lambda {
          */
         architectures?: pulumi.Input<pulumi.Input<enums.lambda.CapacityProviderArchitecture>[] | undefined>;
         /**
-         * A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+         * A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
          */
         excludedInstanceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
@@ -70509,7 +76192,7 @@ export namespace lambda {
      */
     export interface CapacityProviderTargetTrackingScalingPolicyArgs {
         /**
-         * The predefined metric type to track for scaling decisions.
+         * The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances.
          */
         predefinedMetricType: pulumi.Input<enums.lambda.CapacityProviderPredefinedMetricType>;
         /**
@@ -70746,6 +76429,10 @@ export namespace lambda {
     export interface EventSourceMappingSchemaRegistryAccessConfigArgs {
         /**
          * The type of authentication Lambda uses to access your schema registry.
+         *   +  ``BASIC_AUTH`` – The Secrets Manager ARN of your secret key used for basic authentication with your Confluent schema registry.
+         *   +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication with your Confluent schema registry.
+         *   +  ``SERVER_ROOT_CA_CERTIFICATE`` – The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption with your Confluent schema registry.
+         *   +  ``OAUTHBEARER_AUTH`` – The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses to acquire an access token for your Confluent schema registry. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
          */
         type?: pulumi.Input<enums.lambda.EventSourceMappingSchemaRegistryAccessConfigType | undefined>;
         /**
@@ -70808,6 +76495,15 @@ export namespace lambda {
          * The identifier for the Kafka consumer group to join. The consumer group ID must be unique among all your Kafka event sources. After creating a Kafka event source mapping with the consumer group ID specified, you cannot update this value. For more information, see [Customizable consumer group ID](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-process.html#services-smaa-topic-add).
          */
         consumerGroupId?: pulumi.Input<string | undefined>;
+        /**
+         * The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+         *   +  ``Stream`` (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+         *   +  ``Queue`` – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+         *
+         *  If you omit this parameter, Lambda uses ``Stream``.
+         *  You cannot change ``ConsumptionMode`` after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+         *  When ``ConsumptionMode`` is ``Queue``, the ``StartingPosition``, ``StartingPositionTimestamp``, and ``MaximumBatchingWindowInSeconds`` parameters are not supported.
+         */
         consumptionMode?: pulumi.Input<enums.lambda.EventSourceMappingConsumptionMode | undefined>;
         /**
          * Specific configuration settings for a Kafka schema registry.
@@ -70830,12 +76526,26 @@ export namespace lambda {
          *   +  ``VIRTUAL_HOST`` –- (RabbitMQ) The name of the virtual host in your RabbitMQ broker. Lambda uses this RabbitMQ host as the event source. This property cannot be specified in an UpdateEventSourceMapping API call.
          *   +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – (Amazon MSK, self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication of your MSK/Apache Kafka brokers.
          *   +  ``SERVER_ROOT_CA_CERTIFICATE`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption of your Apache Kafka brokers.
+         *   +  ``OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses for SASL/OAUTHBEARER authentication with your Apache Kafka brokers. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
+         *   +  ``OAUTHBEARER_SCOPE`` – (Self-managed Apache Kafka) The OAuth 2.0 scope that Lambda requests when it acquires an access token. The ``URI`` field holds the scope value, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+         *   +  ``OAUTHBEARER_AUDIENCE`` – (Self-managed Apache Kafka) The OAuth 2.0 audience that Lambda requests when it acquires an access token. The ``URI`` field holds the audience value, not a secret ARN. This type requires either ``OAUTHBEARER_AUTH`` or ``IAM_OAUTHBEARER_AUTH``.
+         *   +  ``OAUTHBEARER_LOGICAL_CLUSTER`` – (Self-managed Apache Kafka) The logical cluster identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+         *   +  ``OAUTHBEARER_IDENTITY_POOL`` – (Self-managed Apache Kafka) The identity pool identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+         *   +  ``IAM_AUTH`` – (Self-managed Apache Kafka) Authenticate with IAMlong (IAM). Your function's execution role signs each connection, so there is no secret to provide. Omit the ``URI`` field for this type.
+         *   +  ``IAM_OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) Authenticate with an AWS web identity token over SASL/OAUTHBEARER. Lambda requests the token for your function's execution role, so there is no secret to provide. Omit the ``URI`` field for this type. This type requires ``OAUTHBEARER_AUDIENCE`` and does not support the other ``OAUTHBEARER`` types.
          */
         type?: pulumi.Input<enums.lambda.EventSourceMappingSourceAccessConfigurationType | undefined>;
         /**
          * The value for your chosen configuration in ``Type``. For example: ``"URI": "arn:aws:secretsmanager:us-east-1:01234567890:secret:MyBrokerSecretName"``.
          */
         uri?: pulumi.Input<string | undefined>;
+    }
+
+    export interface FunctionAcceleratorConfigArgs {
+        /**
+         * The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.
+         */
+        acceleratorMemorySize: pulumi.Input<number>;
     }
 
     /**
@@ -71011,6 +76721,17 @@ export namespace lambda {
          * Set this property to filter the system logs for your function that Lambda sends to CloudWatch. Lambda only sends system logs at the selected level of detail and lower, where ``DEBUG`` is the highest level and ``WARN`` is the lowest.
          */
         systemLogLevel?: pulumi.Input<enums.lambda.FunctionLoggingConfigSystemLogLevel | undefined>;
+    }
+
+    export interface FunctionRuntimeConfigArgs {
+        /**
+         * The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
+         */
+        runtimeAlias: pulumi.Input<string>;
+        /**
+         * The Amazon Resource Name (ARN) of the runtime that the function uses.
+         */
+        runtimeArn: pulumi.Input<string>;
     }
 
     /**
@@ -71190,6 +76911,16 @@ export namespace lambda {
     }
 
     /**
+     * Specifies whether Lambda assigns an Elastic IP address to each of the network connector's elastic network interfaces (ENIs). If you don't specify an Elastic IP configuration, no Elastic IP address is assigned. When you update this configuration, the change applies to the ENIs of the new connector version.
+     */
+    export interface NetworkConnectorElasticIpConfigurationArgs {
+        /**
+         * The Elastic IP address type for the connector's ENIs. With None, Lambda doesn't assign an Elastic IP address. With ServiceManaged, Lambda allocates a service-managed Elastic IP address in your account for each ENI, associates it with that ENI, and releases it when it deletes the ENI. The connector's operator role must allow the ec2:AllocateAddress and ec2:AssociateAddress actions on Elastic IP addresses and on the connector's ENIs.
+         */
+        type: pulumi.Input<enums.lambda.NetworkConnectorElasticIpConfigurationType>;
+    }
+
+    /**
      * The VPC egress configuration for the network connector. Specifies the subnets, security groups, and network protocol for routing outbound traffic through your VPC.
      */
     export interface NetworkConnectorVpcEgressConfigurationArgs {
@@ -71197,6 +76928,7 @@ export namespace lambda {
          * The types of Lambda compute resources that can use this connector. Supported values are MicroVm and WebFunction.
          */
         associatedComputeResourceTypes: pulumi.Input<pulumi.Input<enums.lambda.NetworkConnectorVpcEgressConfigurationAssociatedComputeResourceTypesItem>[]>;
+        elasticIpConfiguration?: pulumi.Input<inputs.lambda.NetworkConnectorElasticIpConfigurationArgs | undefined>;
         /**
          * The network protocol for the connector. Specify IPv4 for IPv4-only networking, or DualStack for both IPv4 and IPv6.
          */
@@ -71209,6 +76941,50 @@ export namespace lambda {
          * The IDs of the VPC subnets where Lambda provisions elastic network interfaces (ENIs). Specify 1 to 16 subnets. All subnets must be in the same VPC.
          */
         subnetIds: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    /**
+     * The publisher's lifecycle declaration for the alias. Omitting it removes any stored declaration.
+     */
+    export interface RuntimeAliasReleaseLifecycleArgs {
+        /**
+         * The date on which the alias becomes deprecated. A UTC calendar date in yyyy-mm-dd format.
+         */
+        deprecationDate?: pulumi.Input<string | undefined>;
+        /**
+         * The date on which creating new functions on this alias is blocked. A UTC calendar date in yyyy-mm-dd format.
+         */
+        functionCreateBlockDate?: pulumi.Input<string | undefined>;
+        /**
+         * The date on which updating existing functions on this alias is blocked. A UTC calendar date in yyyy-mm-dd format.
+         */
+        functionUpdateBlockDate?: pulumi.Input<string | undefined>;
+        /**
+         * The release state of the alias. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+         */
+        releaseState?: pulumi.Input<enums.lambda.RuntimeAliasReleaseLifecycleReleaseState | undefined>;
+    }
+
+    /**
+     * The publisher's lifecycle declaration for the runtime. Omitting it removes any stored declaration.
+     */
+    export interface RuntimeReleaseLifecycleArgs {
+        /**
+         * The date on which the runtime becomes deprecated. A UTC calendar date in yyyy-mm-dd format.
+         */
+        deprecationDate?: pulumi.Input<string | undefined>;
+        /**
+         * The date on which creating new functions on this runtime is blocked. A UTC calendar date in yyyy-mm-dd format.
+         */
+        functionCreateBlockDate?: pulumi.Input<string | undefined>;
+        /**
+         * The date on which updating existing functions on this runtime is blocked. A UTC calendar date in yyyy-mm-dd format.
+         */
+        functionUpdateBlockDate?: pulumi.Input<string | undefined>;
+        /**
+         * The release state of the runtime. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+         */
+        releaseState?: pulumi.Input<enums.lambda.RuntimeReleaseLifecycleReleaseState | undefined>;
     }
 
     /**
@@ -73061,6 +78837,43 @@ export namespace licensemanager {
          */
         end: pulumi.Input<string>;
     }
+
+    /**
+     * Details of the license configurations and asset groups that this generator reports on.
+     */
+    export interface ReportGeneratorReportContextArgs {
+        /**
+         * Amazon Resource Names (ARNs) of the license asset groups to include in the report.
+         */
+        licenseAssetGroupArns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Amazon Resource Names (ARNs) of the license configurations that this generator reports on.
+         */
+        licenseConfigurationArns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * End date for the report data collection period.
+         */
+        reportEndDate?: pulumi.Input<string | undefined>;
+        /**
+         * Start date for the report data collection period.
+         */
+        reportStartDate?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Details about how frequently reports are generated.
+     */
+    export interface ReportGeneratorReportFrequencyArgs {
+        /**
+         * Time period between each report. The period can be daily, weekly, or monthly.
+         */
+        period?: pulumi.Input<enums.licensemanager.ReportGeneratorReportFrequencyPeriod | undefined>;
+        /**
+         * Number of times within the frequency period that a report is generated. The only supported value is 1.
+         */
+        value?: pulumi.Input<number | undefined>;
+    }
+
 }
 
 export namespace licensemanagerlinuxsubscriptions {
@@ -74753,6 +80566,12 @@ export namespace mediaconnect {
     }
 
     /**
+     * The automatic RTMP naming configuration, where MediaConnect generates the application and stream names. This type does not require any additional settings.
+     */
+    export interface FlowAutomaticRtmpPushNamingConfigurationArgs {
+    }
+
+    /**
      * Configures settings for the BlackFrames metric.
      */
     export interface FlowBlackFramesArgs {
@@ -74988,6 +80807,20 @@ export namespace mediaconnect {
          * UTC time when the maintenance will happen. Use 24-hour HH:MM format. Minutes must be 00. Example: 13:00. The default value is 02:00.
          */
         maintenanceStartHour: pulumi.Input<string>;
+    }
+
+    /**
+     * The manual RTMP naming configuration, where you specify the application and stream names.
+     */
+    export interface FlowManualRtmpPushNamingConfigurationArgs {
+        /**
+         * The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://ingestAddress/applicationName/streamName.
+         */
+        applicationName: pulumi.Input<string>;
+        /**
+         * The name of the RTMP stream. The stream name forms the final segment of the RTMP URL path.
+         */
+        streamName: pulumi.Input<string>;
     }
 
     /**
@@ -75268,6 +81101,27 @@ export namespace mediaconnect {
     }
 
     /**
+     * The TLS encryption configuration for destinations that present a certificate from a publicly trusted certificate authority. This type does not require any additional settings.
+     */
+    export interface FlowOutputPublicTlsEncryptionConfigurationArgs {
+    }
+
+    /**
+     * The settings for an output that pushes a stream to a destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS encryption is specified. These settings include the application and stream names, and optional TLS encryption configuration.
+     */
+    export interface FlowOutputRtmpPushSettingsArgs {
+        /**
+         * The name of the RTMP application on the destination server. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://destinationAddress/applicationName/streamName.
+         */
+        applicationName: pulumi.Input<string>;
+        /**
+         * The name of the RTMP stream that the output publishes to the destination application. The stream name forms the final segment of the RTMP URL path.
+         */
+        streamName: pulumi.Input<string>;
+        tlsEncryption?: pulumi.Input<inputs.mediaconnect.FlowOutputTlsEncryptionArgs | undefined>;
+    }
+
+    /**
      * The configuration settings for transit encryption of a flow output using AWS Secrets Manager, including the secret ARN and role ARN.
      */
     export interface FlowOutputSecretsManagerEncryptionKeyConfigurationArgs {
@@ -75282,6 +81136,21 @@ export namespace mediaconnect {
     }
 
     /**
+     * The Transport Layer Security (TLS) encryption settings used to establish a secure connection to a destination.
+     */
+    export interface FlowOutputTlsEncryptionArgs {
+        encryptionConfiguration: pulumi.Input<inputs.mediaconnect.FlowOutputTlsEncryptionConfigurationPropertiesArgs>;
+        encryptionType?: pulumi.Input<enums.mediaconnect.FlowOutputTlsEncryptionType | undefined>;
+    }
+
+    /**
+     * The configuration settings for TLS encryption.
+     */
+    export interface FlowOutputTlsEncryptionConfigurationPropertiesArgs {
+        public: pulumi.Input<inputs.mediaconnect.FlowOutputPublicTlsEncryptionConfigurationArgs>;
+    }
+
+    /**
      * The settings for attaching a VPC interface to an output.
      */
     export interface FlowOutputVpcInterfaceAttachmentArgs {
@@ -75289,6 +81158,41 @@ export namespace mediaconnect {
          * The name of the VPC interface to use for this output.
          */
         vpcInterfaceName?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The read-only details for the RTMP (Real-Time Messaging Protocol) source.
+     */
+    export interface FlowRtmpPushDetailsArgs {
+        /**
+         * The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://ingestAddress/applicationName/streamName.
+         */
+        applicationName: pulumi.Input<string>;
+        /**
+         * The name of the RTMP stream. The stream name forms the final segment of the RTMP URL path.
+         */
+        streamName: pulumi.Input<string>;
+    }
+
+    /**
+     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
+     */
+    export interface FlowRtmpPushNamingConfiguration0PropertiesArgs {
+        manual: pulumi.Input<inputs.mediaconnect.FlowManualRtmpPushNamingConfigurationArgs>;
+    }
+
+    /**
+     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
+     */
+    export interface FlowRtmpPushNamingConfiguration1PropertiesArgs {
+        automatic: pulumi.Input<inputs.mediaconnect.FlowAutomaticRtmpPushNamingConfigurationArgs>;
+    }
+
+    /**
+     * The settings for the RTMP (Real-Time Messaging Protocol) source.
+     */
+    export interface FlowRtmpPushSettingsArgs {
+        namingConfiguration: pulumi.Input<inputs.mediaconnect.FlowRtmpPushNamingConfiguration0PropertiesArgs | inputs.mediaconnect.FlowRtmpPushNamingConfiguration1PropertiesArgs>;
     }
 
     /**
@@ -75387,6 +81291,8 @@ export namespace mediaconnect {
          * The decryption configuration for the flow source when router integration is enabled.
          */
         routerIntegrationTransitDecryption?: pulumi.Input<inputs.mediaconnect.FlowTransitEncryptionArgs | undefined>;
+        rtmpPushDetails?: pulumi.Input<inputs.mediaconnect.FlowRtmpPushDetailsArgs | undefined>;
+        rtmpPushSettings?: pulumi.Input<inputs.mediaconnect.FlowRtmpPushSettingsArgs | undefined>;
         /**
          * The port that the flow uses to send outbound requests to initiate connection with the sender for fujitsu-qos protocol.
          */
@@ -75427,6 +81333,12 @@ export namespace mediaconnect {
          * The range of IP addresses that should be allowed to contribute content to your source. These IP addresses should be in the form of a Classless Inter-Domain Routing (CIDR) block; for example, 10.0.0.0/16.
          */
         whitelistCidr?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The automatic RTMP naming configuration, where MediaConnect generates the application and stream names. This type does not require any additional settings.
+     */
+    export interface FlowSourceAutomaticRtmpPushNamingConfigurationArgs {
     }
 
     /**
@@ -75486,6 +81398,20 @@ export namespace mediaconnect {
     }
 
     /**
+     * The manual RTMP naming configuration, where you specify the application and stream names.
+     */
+    export interface FlowSourceManualRtmpPushNamingConfigurationArgs {
+        /**
+         * The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://ingestAddress/applicationName/streamName.
+         */
+        applicationName: pulumi.Input<string>;
+        /**
+         * The name of the RTMP stream. The stream name forms the final segment of the RTMP URL path.
+         */
+        streamName: pulumi.Input<string>;
+    }
+
+    /**
      * The settings for source monitoring.
      */
     export interface FlowSourceMonitoringConfigArgs {
@@ -75505,6 +81431,27 @@ export namespace mediaconnect {
          * Contains the settings for video stream metrics monitoring.
          */
         videoMonitoringSettings?: pulumi.Input<pulumi.Input<inputs.mediaconnect.FlowVideoMonitoringSettingArgs>[] | undefined>;
+    }
+
+    /**
+     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
+     */
+    export interface FlowSourceRtmpPushNamingConfiguration0PropertiesArgs {
+        manual: pulumi.Input<inputs.mediaconnect.FlowSourceManualRtmpPushNamingConfigurationArgs>;
+    }
+
+    /**
+     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
+     */
+    export interface FlowSourceRtmpPushNamingConfiguration1PropertiesArgs {
+        automatic: pulumi.Input<inputs.mediaconnect.FlowSourceAutomaticRtmpPushNamingConfigurationArgs>;
+    }
+
+    /**
+     * The settings for the RTMP (Real-Time Messaging Protocol) source.
+     */
+    export interface FlowSourceRtmpPushSettingsArgs {
+        namingConfiguration: pulumi.Input<inputs.mediaconnect.FlowSourceRtmpPushNamingConfiguration0PropertiesArgs | inputs.mediaconnect.FlowSourceRtmpPushNamingConfiguration1PropertiesArgs>;
     }
 
     /**
@@ -75629,6 +81576,12 @@ export namespace mediaconnect {
     }
 
     /**
+     * The automatic RTMP naming configuration, where MediaConnect generates the application and stream names. This type does not require any additional settings.
+     */
+    export interface RouterInputAutomaticRtmpPushNamingConfigurationArgs {
+    }
+
+    /**
      * Detects black frames in the router input's source content and reports them through a CloudWatch metric, an EventBridge event, and a router input message.
      */
     export interface RouterInputBlackFramesConfigurationArgs {
@@ -75744,7 +81697,7 @@ export namespace mediaconnect {
         /**
          * A list of exactly two protocol configurations for the failover input sources. Both must use the same protocol type.
          */
-        protocolConfigurations: pulumi.Input<pulumi.Input<inputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration0PropertiesArgs | inputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration1PropertiesArgs | inputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration2PropertiesArgs | inputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration3PropertiesArgs>[]>;
+        protocolConfigurations: pulumi.Input<pulumi.Input<inputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration0PropertiesArgs | inputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration1PropertiesArgs | inputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration2PropertiesArgs | inputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration3PropertiesArgs | inputs.mediaconnect.RouterInputFailoverRouterInputProtocolConfiguration4PropertiesArgs>[]>;
         sourcePriorityMode: pulumi.Input<enums.mediaconnect.RouterInputFailoverInputSourcePriorityMode>;
     }
 
@@ -75766,13 +81719,20 @@ export namespace mediaconnect {
      * Protocol configuration settings for failover router inputs.
      */
     export interface RouterInputFailoverRouterInputProtocolConfiguration2PropertiesArgs {
-        srtCaller: pulumi.Input<inputs.mediaconnect.RouterInputSrtCallerRouterInputConfigurationArgs>;
+        rtmpPush: pulumi.Input<inputs.mediaconnect.RouterInputRtmpPushRouterInputConfigurationArgs>;
     }
 
     /**
      * Protocol configuration settings for failover router inputs.
      */
     export interface RouterInputFailoverRouterInputProtocolConfiguration3PropertiesArgs {
+        srtCaller: pulumi.Input<inputs.mediaconnect.RouterInputSrtCallerRouterInputConfigurationArgs>;
+    }
+
+    /**
+     * Protocol configuration settings for failover router inputs.
+     */
+    export interface RouterInputFailoverRouterInputProtocolConfiguration4PropertiesArgs {
         rtp: pulumi.Input<inputs.mediaconnect.RouterInputRtpRouterInputConfigurationArgs>;
     }
 
@@ -75821,6 +81781,20 @@ export namespace mediaconnect {
      */
     export interface RouterInputMaintenanceConfiguration1PropertiesArgs {
         default: pulumi.Input<inputs.mediaconnect.RouterInputDefaultMaintenanceConfigurationArgs>;
+    }
+
+    /**
+     * The manual RTMP naming configuration, where you specify the application and stream names.
+     */
+    export interface RouterInputManualRtmpPushNamingConfigurationArgs {
+        /**
+         * The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern rtmp://ingestAddress/applicationName/streamName.
+         */
+        applicationName: pulumi.Input<string>;
+        /**
+         * The name of the RTMP stream. The stream name forms the final segment of the RTMP URL path.
+         */
+        streamName: pulumi.Input<string>;
     }
 
     /**
@@ -75891,7 +81865,7 @@ export namespace mediaconnect {
         /**
          * A list of exactly two protocol configurations for the merge input sources. Both must use the same protocol type.
          */
-        protocolConfigurations: pulumi.Input<pulumi.Input<inputs.mediaconnect.RouterInputMergeRouterInputProtocolConfiguration0PropertiesArgs | inputs.mediaconnect.RouterInputMergeRouterInputProtocolConfiguration1PropertiesArgs>[]>;
+        protocolConfigurations: pulumi.Input<pulumi.Input<inputs.mediaconnect.RouterInputMergeRouterInputProtocolConfiguration0PropertiesArgs | inputs.mediaconnect.RouterInputMergeRouterInputProtocolConfiguration1PropertiesArgs | inputs.mediaconnect.RouterInputMergeRouterInputProtocolConfiguration2PropertiesArgs | inputs.mediaconnect.RouterInputMergeRouterInputProtocolConfiguration3PropertiesArgs>[]>;
     }
 
     /**
@@ -75906,6 +81880,20 @@ export namespace mediaconnect {
      */
     export interface RouterInputMergeRouterInputProtocolConfiguration1PropertiesArgs {
         rist: pulumi.Input<inputs.mediaconnect.RouterInputRistRouterInputConfigurationArgs>;
+    }
+
+    /**
+     * Protocol configuration settings for merge router inputs.
+     */
+    export interface RouterInputMergeRouterInputProtocolConfiguration2PropertiesArgs {
+        srtListener: pulumi.Input<inputs.mediaconnect.RouterInputSrtListenerRouterInputConfigurationArgs>;
+    }
+
+    /**
+     * Protocol configuration settings for merge router inputs.
+     */
+    export interface RouterInputMergeRouterInputProtocolConfiguration3PropertiesArgs {
+        srtCaller: pulumi.Input<inputs.mediaconnect.RouterInputSrtCallerRouterInputConfigurationArgs>;
     }
 
     /**
@@ -75937,13 +81925,20 @@ export namespace mediaconnect {
      * The protocol configuration settings for a router input.
      */
     export interface RouterInputProtocolConfiguration2PropertiesArgs {
-        srtCaller: pulumi.Input<inputs.mediaconnect.RouterInputSrtCallerRouterInputConfigurationArgs>;
+        rtmpPush: pulumi.Input<inputs.mediaconnect.RouterInputRtmpPushRouterInputConfigurationArgs>;
     }
 
     /**
      * The protocol configuration settings for a router input.
      */
     export interface RouterInputProtocolConfiguration3PropertiesArgs {
+        srtCaller: pulumi.Input<inputs.mediaconnect.RouterInputSrtCallerRouterInputConfigurationArgs>;
+    }
+
+    /**
+     * The protocol configuration settings for a router input.
+     */
+    export interface RouterInputProtocolConfiguration4PropertiesArgs {
         rtp: pulumi.Input<inputs.mediaconnect.RouterInputRtpRouterInputConfigurationArgs>;
     }
 
@@ -75966,6 +81961,32 @@ export namespace mediaconnect {
      */
     export interface RouterInputRouterContentQualityAnalysisConfigurationPropertiesArgs {
         contentLevel: pulumi.Input<inputs.mediaconnect.RouterInputContentQualityAnalysisFeatureConfigurationArgs>;
+    }
+
+    /**
+     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
+     */
+    export interface RouterInputRtmpPushNamingConfiguration0PropertiesArgs {
+        manual: pulumi.Input<inputs.mediaconnect.RouterInputManualRtmpPushNamingConfigurationArgs>;
+    }
+
+    /**
+     * The configuration settings for the RTMP (Real-Time Messaging Protocol) application and stream names.
+     */
+    export interface RouterInputRtmpPushNamingConfiguration1PropertiesArgs {
+        automatic: pulumi.Input<inputs.mediaconnect.RouterInputAutomaticRtmpPushNamingConfigurationArgs>;
+    }
+
+    /**
+     * The configuration settings for a router input using the RTMP (Real-Time Messaging Protocol) protocol.
+     */
+    export interface RouterInputRtmpPushRouterInputConfigurationArgs {
+        namingConfiguration: pulumi.Input<inputs.mediaconnect.RouterInputRtmpPushNamingConfiguration0PropertiesArgs | inputs.mediaconnect.RouterInputRtmpPushNamingConfiguration1PropertiesArgs>;
+        namingType?: pulumi.Input<enums.mediaconnect.RouterInputRtmpPushNamingType | undefined>;
+        /**
+         * The port number for the RTMP protocol. The only valid value is 1935.
+         */
+        port: pulumi.Input<number>;
     }
 
     /**
@@ -76066,7 +82087,7 @@ export namespace mediaconnect {
          */
         networkInterfaceArn: pulumi.Input<string>;
         protocol?: pulumi.Input<enums.mediaconnect.RouterInputProtocol | undefined>;
-        protocolConfiguration: pulumi.Input<inputs.mediaconnect.RouterInputProtocolConfiguration0PropertiesArgs | inputs.mediaconnect.RouterInputProtocolConfiguration1PropertiesArgs | inputs.mediaconnect.RouterInputProtocolConfiguration2PropertiesArgs | inputs.mediaconnect.RouterInputProtocolConfiguration3PropertiesArgs>;
+        protocolConfiguration: pulumi.Input<inputs.mediaconnect.RouterInputProtocolConfiguration0PropertiesArgs | inputs.mediaconnect.RouterInputProtocolConfiguration1PropertiesArgs | inputs.mediaconnect.RouterInputProtocolConfiguration2PropertiesArgs | inputs.mediaconnect.RouterInputProtocolConfiguration3PropertiesArgs | inputs.mediaconnect.RouterInputProtocolConfiguration4PropertiesArgs>;
     }
 
     /**
@@ -76186,6 +82207,22 @@ export namespace mediaconnect {
      */
     export interface RouterOutputResourceFabricConfigurationArgs {
         recoveryLatencyMode: pulumi.Input<enums.mediaconnect.RouterOutputResourceFabricLatencyMode>;
+        switchingConfiguration?: pulumi.Input<inputs.mediaconnect.RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs | inputs.mediaconnect.RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs | undefined>;
+        switchingMode?: pulumi.Input<enums.mediaconnect.RouterOutputResourceFabricSwitchingMode | undefined>;
+    }
+
+    /**
+     * The configuration settings for switching between router inputs.
+     */
+    export interface RouterOutputResourceFabricSwitchingConfiguration0PropertiesArgs {
+        immediate: pulumi.Input<inputs.mediaconnect.RouterOutputResourceImmediateFabricSwitchingConfigurationArgs>;
+    }
+
+    /**
+     * The configuration settings for switching between router inputs.
+     */
+    export interface RouterOutputResourceFabricSwitchingConfiguration1PropertiesArgs {
+        keyFrame: pulumi.Input<inputs.mediaconnect.RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs>;
     }
 
     /**
@@ -76208,6 +82245,22 @@ export namespace mediaconnect {
      */
     export interface RouterOutputResourceFlowTransitEncryptionKeyConfiguration1PropertiesArgs {
         automatic: pulumi.Input<inputs.mediaconnect.RouterOutputResourceAutomaticEncryptionKeyConfigurationArgs>;
+    }
+
+    /**
+     * The switching configuration where the router output switches to the new router input immediately. This type does not require any additional settings.
+     */
+    export interface RouterOutputResourceImmediateFabricSwitchingConfigurationArgs {
+    }
+
+    /**
+     * The switching configuration where the router output waits for a key frame on the new router input before it switches.
+     */
+    export interface RouterOutputResourceKeyFrameFabricSwitchingConfigurationArgs {
+        /**
+         * The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000.
+         */
+        keyFrameWaitMilliseconds?: pulumi.Input<number | undefined>;
     }
 
     /**
@@ -76862,6 +82915,14 @@ export namespace medialive {
      * Pair of multicast url and source ip address (optional) that make up a multicast source.
      */
     export interface InputMulticastSourceArgs {
+        /**
+         * This represents the ip address of the device sending the secondary multicast stream.
+         */
+        secondarySourceIp?: pulumi.Input<string | undefined>;
+        /**
+         * This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.
+         */
+        secondaryUrl?: pulumi.Input<string | undefined>;
         /**
          * This represents the ip address of the device sending the multicast stream.
          */
@@ -78141,6 +84202,7 @@ export namespace mediapackagev2 {
     export interface OriginEndpointDashManifestConfigurationArgs {
         audioTimelinePattern?: pulumi.Input<enums.mediapackagev2.OriginEndpointDashAudioTimelinePattern | undefined>;
         availabilityStartTimeConfiguration?: pulumi.Input<inputs.mediapackagev2.OriginEndpointDashAvailabilityStartTimeConfigurationPropertiesArgs | undefined>;
+        bandwidthReportingMode?: pulumi.Input<enums.mediapackagev2.OriginEndpointDashBandwidthReportingMode | undefined>;
         /**
          * <p>The base URL to use for retrieving segments.</p>
          */
@@ -79862,6 +85924,20 @@ export namespace mgn {
     }
 
     /**
+     * Maps a source CIDR range to the corresponding target CIDR range to use in the target network.
+     */
+    export interface NetworkMigrationDefinitionCidrMappingArgs {
+        /**
+         * The original CIDR range in the source network.
+         */
+        originalCidr: pulumi.Input<string>;
+        /**
+         * The updated CIDR range to use in the target network.
+         */
+        updatedCidr: pulumi.Input<string>;
+    }
+
+    /**
      * Configuration for a migration source environment.
      */
     export interface NetworkMigrationDefinitionSourceConfigurationArgs {
@@ -80178,6 +86254,12 @@ export namespace msk {
         topicArn: pulumi.Input<string>;
     }
 
+    export interface ClusterAuthorizerLogsArgs {
+        cloudWatchLogs?: pulumi.Input<inputs.msk.ClusterCloudWatchLogsArgs | undefined>;
+        firehose?: pulumi.Input<inputs.msk.ClusterFirehoseArgs | undefined>;
+        s3?: pulumi.Input<inputs.msk.ClusterS3Args | undefined>;
+    }
+
     export interface ClusterBrokerLogsArgs {
         cloudWatchLogs?: pulumi.Input<inputs.msk.ClusterCloudWatchLogsArgs | undefined>;
         /**
@@ -80233,6 +86315,7 @@ export namespace msk {
          * Contains information about storage volumes attached to Amazon MSK broker nodes.
          */
         storageInfo?: pulumi.Input<inputs.msk.ClusterStorageInfoArgs | undefined>;
+        topicReassignment?: pulumi.Input<enums.msk.ClusterBrokerNodeGroupInfoTopicReassignment | undefined>;
     }
 
     export interface ClusterClientAuthenticationArgs {
@@ -80358,10 +86441,11 @@ export namespace msk {
     }
 
     export interface ClusterLoggingInfoArgs {
+        authorizerLogs?: pulumi.Input<inputs.msk.ClusterAuthorizerLogsArgs | undefined>;
         /**
          * You can configure your MSK cluster to send broker logs to different destination types. This configuration specifies the details of these destinations.
          */
-        brokerLogs: pulumi.Input<inputs.msk.ClusterBrokerLogsArgs>;
+        brokerLogs?: pulumi.Input<inputs.msk.ClusterBrokerLogsArgs | undefined>;
     }
 
     export interface ClusterNodeExporterArgs {
@@ -81031,6 +87115,13 @@ export namespace mwaaserverless {
         type: pulumi.Input<enums.mwaaserverless.WorkflowEncryptionConfigurationType>;
     }
 
+    /**
+     * Contains the environment variables that tasks in a workflow use during execution.
+     */
+    export interface WorkflowEnvironmentArgs {
+        variables: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    }
+
     export interface WorkflowLoggingConfigurationArgs {
         logGroupName: pulumi.Input<string>;
     }
@@ -81213,6 +87304,24 @@ export namespace networkfirewall {
          * The protocol the proxy listener uses.
          */
         type?: pulumi.Input<enums.networkfirewall.FirewallListenerPropertyType | undefined>;
+    }
+
+    /**
+     * A request for Network Firewall to create a NAT gateway for a proxy-mode firewall, one per Availability Zone the firewall serves. Network Firewall creates the NAT gateway in the specified subnet and the firewall proxies egress traffic through it. The NAT subnet must be a different subnet than the firewall endpoint subnet in the same Availability Zone.
+     */
+    export interface FirewallNatGatewayCreateMappingArgs {
+        /**
+         * The allocation IDs of the Elastic IP addresses to assign to the NAT gateway. At least one is required.
+         */
+        allocationIds: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * The private IPv4 addresses for the NAT gateway, from the NAT subnet's range. Specify one for each Elastic IP in AllocationIds.
+         */
+        privateIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The unique identifier of the subnet that Network Firewall creates the NAT gateway in. This must be a public subnet with a route to an internet gateway.
+         */
+        subnetId: pulumi.Input<string>;
     }
 
     /**
@@ -81431,7 +87540,7 @@ export namespace networkfirewall {
     }
 
     /**
-     * The VPC and subnets for a proxy-mode firewall's endpoint. Provide this instead of the top-level VpcId and SubnetMappings when NoSourcePreservation is true.
+     * The VPC and endpoint subnets for a proxy-mode firewall. To create a proxy-mode firewall, provide this and NatGatewayCreateMappings instead of the top-level VpcId and SubnetMappings. VpcId can't be changed after creation. To add an Availability Zone, add an endpoint subnet in that zone here together with a matching NatGatewayCreateMappings entry; to remove an Availability Zone, remove its endpoint subnet.
      */
     export interface FirewallVpcEndpointArgs {
         subnetMappings?: pulumi.Input<pulumi.Input<inputs.networkfirewall.FirewallSubnetMappingArgs>[] | undefined>;
@@ -81509,6 +87618,10 @@ export namespace networkfirewall {
          * For more information about CIDR notation, see the Wikipedia entry [Classless Inter-Domain Routing](https://docs.aws.amazon.com/https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) .
          */
         addressDefinition: pulumi.Input<string>;
+    }
+
+    export interface RuleGroupContextSetArgs {
+        definition: pulumi.Input<pulumi.Input<string>[]>;
     }
 
     export interface RuleGroupCustomActionArgs {
@@ -81680,6 +87793,7 @@ export namespace networkfirewall {
     }
 
     export interface RuleGroupRuleVariablesArgs {
+        contextSets?: pulumi.Input<{[key: string]: pulumi.Input<inputs.networkfirewall.RuleGroupContextSetArgs>} | undefined>;
         /**
          * A list of IP addresses and address ranges, in CIDR notation.
          */
@@ -81894,6 +88008,10 @@ export namespace networkfirewall {
 
     export interface TlsInspectionConfigurationServerCertificateScopeArgs {
         /**
+         * Which firewall traffic the scope applies to. TRANSPARENT_FIREWALL_ONLY applies it to traffic the firewall inspects transparently, EXPLICIT_PROXY_ONLY to traffic sent to a proxy-mode firewall's proxy, and ALL to both. If you don't specify it, the scope applies to both (ALL).
+         */
+        deploymentMode?: pulumi.Input<enums.networkfirewall.TlsInspectionConfigurationServerCertificateScopeDeploymentMode | undefined>;
+        /**
          * The destination ports to decrypt for inspection, in Transmission Control Protocol (TCP) format. If not specified, this matches with any destination port.
          *
          * You can specify individual ports, for example `1994` , and you can specify port ranges, such as `1990:1994` .
@@ -81973,6 +88091,20 @@ export namespace networkflowmonitor {
     }
 
     /**
+     * A target that is monitored by a performance monitor.
+     */
+    export interface PerformanceMonitorTargetArgs {
+        /**
+         * The identifier of the target.
+         */
+        identifier: pulumi.Input<string>;
+        /**
+         * The type of the target.
+         */
+        type: pulumi.Input<enums.networkflowmonitor.PerformanceMonitorTargetType>;
+    }
+
+    /**
      * A target ID is an internally-generated identifier for a target.
      */
     export interface ScopeTargetIdArgs {
@@ -82006,6 +88138,24 @@ export namespace networkflowmonitor {
 }
 
 export namespace networkmanager {
+    /**
+     * A NAT gateway rule on the attachment.
+     */
+    export interface ConnectAttachmentNatRuleArgs {
+        /**
+         * The IPv4 CIDR that source traffic is matched against for translation.
+         */
+        matchSourceCidr: pulumi.Input<string>;
+        /**
+         * The IPv4 CIDR that matched source traffic is translated into. Must have the same prefix length as MatchSourceCidr.
+         */
+        natCidr: pulumi.Input<string>;
+        /**
+         * The rule number that uniquely identifies the NAT rule on the attachment.
+         */
+        ruleNumber: pulumi.Input<number>;
+    }
+
     /**
      * Connect attachment options for protocol
      */
@@ -82059,6 +88209,24 @@ export namespace networkmanager {
     }
 
     /**
+     * A NAT gateway rule on the attachment.
+     */
+    export interface DirectConnectGatewayAttachmentNatRuleArgs {
+        /**
+         * The IPv4 CIDR that source traffic is matched against for translation.
+         */
+        matchSourceCidr: pulumi.Input<string>;
+        /**
+         * The IPv4 CIDR that matched source traffic is translated into. Must have the same prefix length as MatchSourceCidr.
+         */
+        natCidr: pulumi.Input<string>;
+        /**
+         * The rule number that uniquely identifies the NAT rule on the attachment.
+         */
+        ruleNumber: pulumi.Input<number>;
+    }
+
+    /**
      * The bandwidth for the link.
      */
     export interface LinkBandwidthArgs {
@@ -82091,6 +88259,49 @@ export namespace networkmanager {
     }
 
     /**
+     * A NAT gateway rule on the attachment.
+     */
+    export interface SiteToSiteVpnAttachmentNatRuleArgs {
+        /**
+         * The IPv4 CIDR that source traffic is matched against for translation.
+         */
+        matchSourceCidr: pulumi.Input<string>;
+        /**
+         * The IPv4 CIDR that matched source traffic is translated into. Must have the same prefix length as MatchSourceCidr.
+         */
+        natCidr: pulumi.Input<string>;
+        /**
+         * The rule number that uniquely identifies the NAT rule on the attachment.
+         */
+        ruleNumber: pulumi.Input<number>;
+    }
+
+    /**
+     * A region participating in an SSE connect and its per-region peer health status.
+     */
+    export interface SseConnectSseRegionArgs {
+        regionName: pulumi.Input<string>;
+    }
+
+    /**
+     * A NAT gateway rule on the attachment.
+     */
+    export interface VpcAttachmentNatRuleArgs {
+        /**
+         * The IPv4 CIDR that source traffic is matched against for translation.
+         */
+        matchSourceCidr: pulumi.Input<string>;
+        /**
+         * The IPv4 CIDR that matched source traffic is translated into. Must have the same prefix length as MatchSourceCidr.
+         */
+        natCidr: pulumi.Input<string>;
+        /**
+         * The rule number that uniquely identifies the NAT rule on the attachment.
+         */
+        ruleNumber: pulumi.Input<number>;
+    }
+
+    /**
      * Vpc options of the attachment.
      */
     export interface VpcAttachmentVpcOptionsArgs {
@@ -82117,6 +88328,30 @@ export namespace networkmonitor {
 }
 
 export namespace networksecuritymanager {
+    export interface DeploymentAssociatedPolicyArgs {
+        /**
+         * ARN of the associated policy.
+         */
+        policyArn: pulumi.Input<string>;
+    }
+
+    export interface DeploymentAssociatedScopeArgs {
+        /**
+         * ARN of the associated scope.
+         */
+        scopeArn: pulumi.Input<string>;
+    }
+
+    /**
+     * Configuration settings for the deployment.
+     */
+    export interface DeploymentConfigurationArgs {
+        /**
+         * Whether cross-account visibility is enabled for the deployment.
+         */
+        enableCrossAccountVisibility: pulumi.Input<boolean>;
+    }
+
     /**
      * Associates either a template or a rule with a policy.
      */
@@ -82135,6 +88370,7 @@ export namespace networksecuritymanager {
      * Configuration settings for policy behavior.
      */
     export interface PolicyConfigurationArgs {
+        igwFirewallConfig?: pulumi.Input<inputs.networksecuritymanager.PolicyIgwFirewallConfigArgs | undefined>;
         /**
          * Controls automatic remediation of non-compliant resources.
          */
@@ -82144,6 +88380,34 @@ export namespace networksecuritymanager {
          */
         resourcesCleanUp?: pulumi.Input<boolean | undefined>;
         wafConfig?: pulumi.Input<inputs.networksecuritymanager.PolicyWafConfigArgs | undefined>;
+    }
+
+    /**
+     * Internet gateway firewall policy settings. Populated only for IGW_FIREWALL firewall type policies.
+     */
+    export interface PolicyIgwFirewallConfigArgs {
+        /**
+         * The default internet connectivity treatment applied to subnets in scope unless a subnet connectivity override applies. Required for IGW_FIREWALL policies.
+         */
+        defaultSubnetConnectivity?: pulumi.Input<enums.networksecuritymanager.PolicyIgwFirewallConfigDefaultSubnetConnectivity | undefined>;
+        /**
+         * An ordered list of subnet connectivity overrides. When a subnet matches more than one override, the first match applies. At most one override per connectivity type.
+         */
+        subnetConnectivityOverrides?: pulumi.Input<pulumi.Input<inputs.networksecuritymanager.PolicySubnetConnectivityOverrideArgs>[] | undefined>;
+    }
+
+    /**
+     * Applies a connectivity treatment other than the policy default to the subnets that the referenced scope selects.
+     */
+    export interface PolicySubnetConnectivityOverrideArgs {
+        /**
+         * The connectivity treatment applied to the subnets that the referenced scope selects.
+         */
+        connectivityType: pulumi.Input<enums.networksecuritymanager.PolicySubnetConnectivityOverrideConnectivityType>;
+        /**
+         * The ARN of the IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE scope whose selected subnets receive ConnectivityType.
+         */
+        scopes: pulumi.Input<pulumi.Input<string>[]>;
     }
 
     /**
@@ -82304,6 +88568,205 @@ export namespace oam {
 }
 
 export namespace observabilityadmin {
+    /**
+     * The Azure tenant and application the connector authenticates as.
+     */
+    export interface ConnectorAzureConnectorConfigurationArgs {
+        /**
+         * The client ID of the Azure application.
+         */
+        clientIdentifier: pulumi.Input<string>;
+        /**
+         * The Azure tenant ID.
+         */
+        tenantIdentifier: pulumi.Input<string>;
+    }
+
+    /**
+     * An Azure Event Hubs namespace configuration.
+     */
+    export interface ConnectorAzureEventHubConfigurationArgs {
+        /**
+         * The number of partitions.
+         */
+        partitionCount: pulumi.Input<number>;
+        /**
+         * The Event Hubs tier.
+         */
+        tier: pulumi.Input<enums.observabilityadmin.ConnectorAzureEventHubConfigurationTier>;
+    }
+
+    /**
+     * Flow log storage accounts in one region.
+     */
+    export interface ConnectorAzureFlowLogStorageAccountScopeArgs {
+        /**
+         * An Azure region name, for example eastus.
+         */
+        region: pulumi.Input<string>;
+        /**
+         * The storage account resource IDs.
+         */
+        storageAccountIds: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    /**
+     * Where Azure flow logs are stored.
+     */
+    export interface ConnectorAzureFlowLogsInfrastructureArgs {
+        /**
+         * Flow logs in storage that AWS manages.
+         */
+        awsManaged?: pulumi.Input<inputs.observabilityadmin.ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs | undefined>;
+        /**
+         * Flow logs in storage accounts you manage.
+         */
+        customerManaged?: pulumi.Input<inputs.observabilityadmin.ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs | undefined>;
+    }
+
+    /**
+     * Flow logs in storage that AWS manages.
+     */
+    export interface ConnectorAzureFlowLogsInfrastructureAwsManagedPropertiesArgs {
+        /**
+         * How many days to keep the flow logs.
+         */
+        retentionDays: pulumi.Input<number>;
+    }
+
+    /**
+     * Flow logs in storage accounts you manage.
+     */
+    export interface ConnectorAzureFlowLogsInfrastructureCustomerManagedPropertiesArgs {
+        /**
+         * The storage accounts, grouped by region.
+         */
+        storageAccounts: pulumi.Input<pulumi.Input<inputs.observabilityadmin.ConnectorAzureFlowLogStorageAccountScopeArgs>[]>;
+    }
+
+    /**
+     * The Azure infrastructure that carries the telemetry.
+     */
+    export interface ConnectorAzureInfrastructureArgs {
+        /**
+         * The Event Hubs configuration.
+         */
+        eventHubs?: pulumi.Input<pulumi.Input<inputs.observabilityadmin.ConnectorAzureEventHubConfigurationArgs>[] | undefined>;
+        flowLogs?: pulumi.Input<inputs.observabilityadmin.ConnectorAzureFlowLogsInfrastructureArgs | undefined>;
+        /**
+         * An Azure subscription ID.
+         */
+        subscriptionId?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Azure resources in one region.
+     */
+    export interface ConnectorAzureResourceIdScopeArgs {
+        /**
+         * An Azure region name, for example eastus.
+         */
+        region: pulumi.Input<string>;
+        /**
+         * The Azure resource IDs.
+         */
+        resourceIds: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    /**
+     * The Azure resources to collect telemetry from.
+     */
+    export interface ConnectorAzureScopeArgs {
+        /**
+         * The Azure regions.
+         */
+        regions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The Azure resource types.
+         */
+        resourceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Specific Azure resources, grouped by region.
+         */
+        resources?: pulumi.Input<pulumi.Input<inputs.observabilityadmin.ConnectorAzureResourceIdScopeArgs>[] | undefined>;
+        subscriptions?: pulumi.Input<inputs.observabilityadmin.ConnectorAzureSubscriptionScopeArgs | undefined>;
+        /**
+         * Azure resource tag filters.
+         */
+        tagFilters?: pulumi.Input<pulumi.Input<inputs.observabilityadmin.ConnectorTagFilterArgs>[] | undefined>;
+    }
+
+    /**
+     * A set of Azure telemetry types and the scope to collect them from.
+     */
+    export interface ConnectorAzureScopeItemArgs {
+        scope: pulumi.Input<inputs.observabilityadmin.ConnectorAzureScopeArgs>;
+        /**
+         * The Azure telemetry types.
+         */
+        telemetryTypes: pulumi.Input<pulumi.Input<enums.observabilityadmin.ConnectorAzureScopeItemTelemetryTypesItem>[]>;
+    }
+
+    /**
+     * All subscriptions, or a list of subscription IDs.
+     */
+    export interface ConnectorAzureSubscriptionScopeArgs {
+        /**
+         * Every subscription the connector can access.
+         */
+        all?: any | undefined;
+        /**
+         * The subscription IDs.
+         */
+        ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * The provider-specific configuration of the connector.
+     */
+    export interface ConnectorConfigurationArgs {
+        azure?: pulumi.Input<inputs.observabilityadmin.ConnectorAzureConnectorConfigurationArgs | undefined>;
+    }
+
+    /**
+     * Matches Azure resources that have a tag key with one of the values.
+     */
+    export interface ConnectorTagFilterArgs {
+        /**
+         * The tag key.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * The tag values.
+         */
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    /**
+     * Which Azure telemetry the connector collects, and the Azure infrastructure that carries it.
+     */
+    export interface ConnectorTelemetryManifestArgs {
+        infrastructure?: pulumi.Input<inputs.observabilityadmin.ConnectorTelemetryManifestInfrastructureArgs | undefined>;
+        source: pulumi.Input<inputs.observabilityadmin.ConnectorTelemetryManifestSourceArgs>;
+    }
+
+    /**
+     * The Azure infrastructure for the telemetry.
+     */
+    export interface ConnectorTelemetryManifestInfrastructureArgs {
+        azure?: pulumi.Input<inputs.observabilityadmin.ConnectorAzureInfrastructureArgs | undefined>;
+    }
+
+    /**
+     * The telemetry sources.
+     */
+    export interface ConnectorTelemetryManifestSourceArgs {
+        /**
+         * The Azure telemetry types to collect and the scope to collect them from.
+         */
+        azure?: pulumi.Input<pulumi.Input<inputs.observabilityadmin.ConnectorAzureScopeItemArgs>[] | undefined>;
+    }
+
     export interface OrganizationCentralizationRuleCentralizationRuleArgs {
         /**
          * Configuration determining where the telemetry data should be centralized, backed up, as well as encryption configuration for the primary and backup destinations.
@@ -82352,6 +88815,10 @@ export namespace observabilityadmin {
          * Configuration defining the backup region and an optional KMS key for the backup destination.
          */
         backupConfiguration?: pulumi.Input<inputs.observabilityadmin.OrganizationCentralizationRuleLogsBackupConfigurationArgs | undefined>;
+        /**
+         * Specifies whether deletion protection is enabled for new destination log groups created by this centralization rule. Existing destination log groups are not modified, and removing this setting does not disable protection on destination log groups previously created with it enabled.
+         */
+        logGroupDeletionProtection?: pulumi.Input<enums.observabilityadmin.OrganizationCentralizationRuleDestinationLogsConfigurationLogGroupDeletionProtection | undefined>;
         logGroupNameConfiguration?: pulumi.Input<inputs.observabilityadmin.OrganizationCentralizationRuleLogGroupNameConfigurationArgs | undefined>;
         /**
          * The encryption configuration for centralization destination log groups.
@@ -83032,6 +89499,288 @@ export namespace observabilityadmin {
 
 export namespace odb {
     /**
+     * The AWS Secrets Manager configuration for the ADMIN password.
+     */
+    export interface AutonomousDatabaseAdminPasswordSourceConfigurationArgs {
+        /**
+         * The type of external ID used for the role assumption.
+         */
+        externalIdType?: pulumi.Input<enums.odb.AutonomousDatabaseAdminPasswordSourceConfigurationExternalIdType | undefined>;
+        /**
+         * The ARN of the IAM role that grants access to the secret.
+         */
+        iamRoleArn?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the AWS Secrets Manager secret that contains the ADMIN password.
+         */
+        secretArn: pulumi.Input<string>;
+    }
+
+    /**
+     * The AWS KMS encryption key configuration for the Autonomous Database.
+     */
+    export interface AutonomousDatabaseAwsEncryptionKeyConfigurationArgs {
+        /**
+         * The type of external ID used for the role assumption.
+         */
+        externalIdType?: pulumi.Input<enums.odb.AutonomousDatabaseAwsEncryptionKeyConfigurationExternalIdType | undefined>;
+        /**
+         * The ARN of the IAM role that grants access to the AWS KMS key.
+         */
+        iamRoleArn?: pulumi.Input<string | undefined>;
+        /**
+         * The ID or ARN of the AWS KMS key.
+         */
+        kmsKeyId?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Configuration for creating a refreshable clone.
+     */
+    export interface AutonomousDatabaseCloneToRefreshableConfigurationArgs {
+        /**
+         * The frequency of automatic refresh, in seconds.
+         */
+        autoRefreshFrequencyInSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * The maximum lag for automatic refresh, in seconds.
+         */
+        autoRefreshPointLagInSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * The type of clone to create.
+         */
+        cloneType?: pulumi.Input<enums.odb.AutonomousDatabaseCloneToRefreshableConfigurationCloneType | undefined>;
+        /**
+         * The open mode of the clone.
+         */
+        openMode?: pulumi.Input<enums.odb.AutonomousDatabaseCloneToRefreshableConfigurationOpenMode | undefined>;
+        /**
+         * The refresh mode of the clone.
+         */
+        refreshableMode?: pulumi.Input<enums.odb.AutonomousDatabaseCloneToRefreshableConfigurationRefreshableMode | undefined>;
+        /**
+         * The ID or ARN of the source Autonomous Database.
+         */
+        sourceAutonomousDatabaseId: pulumi.Input<string>;
+        /**
+         * The time at which automatic refresh starts.
+         */
+        timeOfAutoRefreshStart?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Configuration for creating a cross-Region Autonomous Data Guard standby.
+     */
+    export interface AutonomousDatabaseCrossRegionDataGuardConfigurationArgs {
+        /**
+         * The ARN of the source Autonomous Database.
+         */
+        sourceAutonomousDatabaseArn: pulumi.Input<string>;
+    }
+
+    /**
+     * Configuration for creating a cross-Region disaster recovery peer.
+     */
+    export interface AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs {
+        /**
+         * Indicates whether automatic backups are replicated to the peer.
+         */
+        isReplicateAutomaticBackups?: pulumi.Input<boolean | undefined>;
+        /**
+         * The type of disaster recovery.
+         */
+        remoteDisasterRecoveryType: pulumi.Input<enums.odb.AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationRemoteDisasterRecoveryType>;
+        /**
+         * The ARN of the source Autonomous Database.
+         */
+        sourceAutonomousDatabaseArn: pulumi.Input<string>;
+    }
+
+    /**
+     * A contact to receive notification from Oracle about maintenance updates.
+     */
+    export interface AutonomousDatabaseCustomerContactArgs {
+        /**
+         * The email address of the contact.
+         */
+        email?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Configuration for cloning an existing Autonomous Database.
+     */
+    export interface AutonomousDatabaseDatabaseCloneConfigurationArgs {
+        /**
+         * The type of clone to create.
+         */
+        cloneType: pulumi.Input<enums.odb.AutonomousDatabaseDatabaseCloneConfigurationCloneType>;
+        /**
+         * The ID or ARN of the source Autonomous Database to clone from.
+         */
+        sourceAutonomousDatabaseId: pulumi.Input<string>;
+    }
+
+    /**
+     * Information about a database tool.
+     */
+    export interface AutonomousDatabaseDatabaseToolArgs {
+        /**
+         * The compute count for the tool.
+         */
+        computeCount?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates whether the tool is enabled.
+         */
+        isEnabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The maximum idle time, in minutes.
+         */
+        maxIdleTimeInMinutes?: pulumi.Input<number | undefined>;
+        /**
+         * The name of the database tool.
+         */
+        name?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The customer-managed encryption key configuration for the Autonomous Database.
+     */
+    export interface AutonomousDatabaseEncryptionKeyConfigurationArgs {
+        /**
+         * The AWS KMS encryption key configuration.
+         */
+        awsEncryptionKey?: pulumi.Input<inputs.odb.AutonomousDatabaseAwsEncryptionKeyConfigurationArgs | undefined>;
+    }
+
+    /**
+     * The long-term backup schedule configuration.
+     */
+    export interface AutonomousDatabaseLongTermBackupScheduleArgs {
+        /**
+         * Indicates whether the long-term backup schedule is disabled.
+         */
+        isDisabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The repeat cadence of the long-term backup schedule.
+         */
+        repeatCadence?: pulumi.Input<enums.odb.AutonomousDatabaseLongTermBackupScheduleRepeatCadence | undefined>;
+        /**
+         * The retention period, in days, for long-term backups.
+         */
+        retentionPeriodInDays?: pulumi.Input<number | undefined>;
+        /**
+         * The time of the backup.
+         */
+        timeOfBackup?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Configuration for creating an Autonomous Database from a point in time.
+     */
+    export interface AutonomousDatabasePointInTimeRestoreConfigurationArgs {
+        /**
+         * The list of tablespace numbers to clone.
+         */
+        cloneTableSpaceList?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+        /**
+         * The type of clone to create.
+         */
+        cloneType: pulumi.Input<enums.odb.AutonomousDatabasePointInTimeRestoreConfigurationCloneType>;
+        /**
+         * The ID or ARN of the source Autonomous Database.
+         */
+        sourceAutonomousDatabaseId: pulumi.Input<string>;
+        /**
+         * The point in time to which the Autonomous Database is restored.
+         */
+        timestamp?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether to restore to the latest available backup timestamp.
+         */
+        useLatestAvailableBackupTimestamp?: pulumi.Input<boolean | undefined>;
+    }
+
+    /**
+     * Summary information about the elastic resource pool.
+     */
+    export interface AutonomousDatabaseResourcePoolSummaryArgs {
+        /**
+         * Indicates whether the resource pool is disabled.
+         */
+        isDisabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The size of the resource pool.
+         */
+        poolSize?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Configuration for creating an Autonomous Database from a backup.
+     */
+    export interface AutonomousDatabaseRestoreFromBackupConfigurationArgs {
+        /**
+         * The ID or ARN of the Autonomous Database backup to restore from.
+         */
+        autonomousDatabaseBackupId: pulumi.Input<string>;
+        /**
+         * The list of tablespace numbers to clone.
+         */
+        cloneTableSpaceList?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+        /**
+         * The type of clone to create.
+         */
+        cloneType: pulumi.Input<enums.odb.AutonomousDatabaseRestoreFromBackupConfigurationCloneType>;
+    }
+
+    /**
+     * The scheduling details for a scheduled start or stop of the Autonomous Database.
+     */
+    export interface AutonomousDatabaseScheduledOperationDetailsArgs {
+        /**
+         * The day of the week for the scheduled operation.
+         */
+        dayOfWeek: pulumi.Input<enums.odb.AutonomousDatabaseScheduledOperationDetailsDayOfWeek>;
+        /**
+         * The scheduled start time, in hh:mm format.
+         */
+        scheduledStartTime?: pulumi.Input<string | undefined>;
+        /**
+         * The scheduled stop time, in hh:mm format.
+         */
+        scheduledStopTime?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The source configuration used to create the Autonomous Database from an existing database, a backup, or a cross-Region peer. Specify exactly one member, matching the Source property.
+     */
+    export interface AutonomousDatabaseSourceConfigurationArgs {
+        /**
+         * Configuration for creating a refreshable clone.
+         */
+        cloneToRefreshable?: pulumi.Input<inputs.odb.AutonomousDatabaseCloneToRefreshableConfigurationArgs | undefined>;
+        /**
+         * Configuration for creating a cross-Region Autonomous Data Guard standby.
+         */
+        crossRegionDataGuard?: pulumi.Input<inputs.odb.AutonomousDatabaseCrossRegionDataGuardConfigurationArgs | undefined>;
+        /**
+         * Configuration for creating a cross-Region disaster recovery peer.
+         */
+        crossRegionDisasterRecovery?: pulumi.Input<inputs.odb.AutonomousDatabaseCrossRegionDisasterRecoveryConfigurationArgs | undefined>;
+        /**
+         * Configuration for cloning an existing Autonomous Database.
+         */
+        databaseClone?: pulumi.Input<inputs.odb.AutonomousDatabaseDatabaseCloneConfigurationArgs | undefined>;
+        /**
+         * Configuration for creating an Autonomous Database from a point in time.
+         */
+        pointInTimeRestore?: pulumi.Input<inputs.odb.AutonomousDatabasePointInTimeRestoreConfigurationArgs | undefined>;
+        /**
+         * Configuration for creating an Autonomous Database from a backup.
+         */
+        restoreFromBackup?: pulumi.Input<inputs.odb.AutonomousDatabaseRestoreFromBackupConfigurationArgs | undefined>;
+    }
+
+    /**
      * An AWS Identity and Access Management (IAM) service role associated with the Autonomous VM cluster.
      */
     export interface CloudAutonomousVmClusterIamRoleArgs {
@@ -83520,6 +90269,30 @@ export namespace opensearch {
     export interface DataSourceTypeArgs {
         s3GlueDataCatalog?: pulumi.Input<inputs.opensearch.DataSourceS3GlueDataCatalogArgs | undefined>;
     }
+}
+
+export namespace opensearchmemory {
+    export interface SpaceEncryptionConfigurationArgs {
+        kmsKeyArn?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SpaceMemoryStrategyArgs {
+        configuration?: pulumi.Input<inputs.opensearchmemory.SpaceMemoryStrategyConfigurationArgs | undefined>;
+        description?: pulumi.Input<string | undefined>;
+        name: pulumi.Input<string>;
+        type: pulumi.Input<enums.opensearchmemory.SpaceMemoryStrategyType>;
+    }
+
+    export interface SpaceMemoryStrategyConfigurationArgs {
+        consolidationEnabled?: pulumi.Input<boolean | undefined>;
+        extractEveryNMessages?: pulumi.Input<number | undefined>;
+        extractEveryNTokens?: pulumi.Input<number | undefined>;
+        extractionPrompt?: pulumi.Input<string | undefined>;
+        extractionSeedRecentN?: pulumi.Input<number | undefined>;
+        extractionSeedTopK?: pulumi.Input<number | undefined>;
+        idleTimeoutSeconds?: pulumi.Input<number | undefined>;
+    }
+
 }
 
 export namespace opensearchserverless {
@@ -84326,6 +91099,20 @@ export namespace osis {
     }
 
     /**
+     * Configuration settings for the VPC endpoint.
+     */
+    export interface PipelineEndpointVpcOptionsArgs {
+        /**
+         * A list of security group IDs that control network access to the pipeline endpoint.
+         */
+        securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * A list of subnet IDs where the pipeline endpoint network interfaces are created.
+         */
+        subnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
      * Key-value pairs to configure log publishing.
      */
     export interface PipelineLogPublishingOptionsArgs {
@@ -84797,6 +91584,41 @@ export namespace pcaconnectorscep {
 
 export namespace pcs {
     /**
+     * The deep health check that runs when an instance starts.
+     */
+    export interface ComputeNodeGroupDeepHealthCheckOnStartArgs {
+        /**
+         * The depth of the deep health check (NONE, QUICK, MEDIUM or LONG).
+         */
+        profile: pulumi.Input<enums.pcs.ComputeNodeGroupDeepHealthCheckOnStartProfile>;
+        /**
+         * The action AWS PCS takes on an instance that fails the deep health check.
+         */
+        repairAction?: pulumi.Input<enums.pcs.ComputeNodeGroupDeepHealthCheckOnStartRepairAction | undefined>;
+    }
+
+    /**
+     * Deep health checks that run at defined points in an instance's lifecycle.
+     */
+    export interface ComputeNodeGroupDeepHealthChecksArgs {
+        onStart: pulumi.Input<inputs.pcs.ComputeNodeGroupDeepHealthCheckOnStartArgs>;
+    }
+
+    /**
+     * Continuous health monitoring of running instances.
+     */
+    export interface ComputeNodeGroupHealthMonitoringArgs {
+        /**
+         * Whether health monitoring is turned on (STANDARD) or off (NONE).
+         */
+        mode: pulumi.Input<enums.pcs.ComputeNodeGroupHealthMonitoringMode>;
+        /**
+         * The action AWS PCS takes on an instance that fails health monitoring.
+         */
+        repairAction?: pulumi.Input<enums.pcs.ComputeNodeGroupHealthMonitoringRepairAction | undefined>;
+    }
+
+    /**
      * An EC2 instance configuration AWS PCS uses to launch compute nodes.
      */
     export interface ComputeNodeGroupInstanceConfigArgs {
@@ -84804,6 +91626,14 @@ export namespace pcs {
          * The EC2 instance type that AWS PCS can provision in the compute node group.
          */
         instanceType?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Health checks that AWS PCS runs on the compute node group's instances.
+     */
+    export interface ComputeNodeGroupInstanceHealthChecksArgs {
+        deepHealthChecks?: pulumi.Input<inputs.pcs.ComputeNodeGroupDeepHealthChecksArgs | undefined>;
+        healthMonitoring?: pulumi.Input<inputs.pcs.ComputeNodeGroupHealthMonitoringArgs | undefined>;
     }
 
     /**
@@ -87272,10 +94102,12 @@ export namespace quicksight {
     }
 
     export interface AnalysisAssetOptionsArgs {
+        customActionDefaults?: pulumi.Input<inputs.quicksight.AnalysisVisualCustomActionDefaultsArgs | undefined>;
         /**
          * Determines the timezone for the analysis.
          */
         timezone?: pulumi.Input<string | undefined>;
+        visualMessages?: pulumi.Input<inputs.quicksight.AnalysisVisualMessagesArgs | undefined>;
         /**
          * Determines the week start day for an analysis.
          */
@@ -94154,10 +100986,10 @@ export namespace quicksight {
          *             following:</p>
          *          <ul>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+         *                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
          *             </li>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+         *                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
          *             </li>
          *             <li>
          *                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -94571,7 +101403,7 @@ export namespace quicksight {
 
     /**
      * <p>A <i>sheet</i>, which is an object that contains a set of visuals that
-     *             are viewed together on one page in Amazon Quick. Every analysis and dashboard
+     *             are viewed together on one page in Quick. Every analysis and dashboard
      *             contains at least one sheet. Each sheet contains at least one visualization widget, for
      *             example a chart, pivot table, or narrative insight. Sheets can be associated with other
      *             components, such as controls, filters, and so on.</p>
@@ -94621,6 +101453,7 @@ export namespace quicksight {
          * - `INTERACTIVE` : Creates a sheet for an interactive dashboard.
          */
         contentType?: pulumi.Input<enums.quicksight.AnalysisSheetContentType | undefined>;
+        customActionDefaults?: pulumi.Input<inputs.quicksight.AnalysisVisualCustomActionDefaultsArgs | undefined>;
         /**
          * A description of the sheet.
          */
@@ -96251,6 +103084,10 @@ export namespace quicksight {
         trigger: pulumi.Input<enums.quicksight.AnalysisVisualCustomActionTrigger>;
     }
 
+    export interface AnalysisVisualCustomActionDefaultsArgs {
+        highlightOperation?: pulumi.Input<inputs.quicksight.AnalysisVisualHighlightOperationArgs | undefined>;
+    }
+
     export interface AnalysisVisualCustomActionOperationArgs {
         /**
          * The filter operation that filters data included in a visual or in an entire sheet.
@@ -96270,6 +103107,10 @@ export namespace quicksight {
         urlOperation?: pulumi.Input<inputs.quicksight.AnalysisCustomActionUrlOperationArgs | undefined>;
     }
 
+    export interface AnalysisVisualHighlightOperationArgs {
+        trigger: pulumi.Input<enums.quicksight.AnalysisVisualHighlightTrigger>;
+    }
+
     export interface AnalysisVisualInteractionOptionsArgs {
         /**
          * The context menu options for a visual.
@@ -96286,6 +103127,21 @@ export namespace quicksight {
          * The availaiblity status of a visual's menu options.
          */
         availabilityStatus?: pulumi.Input<enums.quicksight.AnalysisDashboardBehavior | undefined>;
+    }
+
+    export interface AnalysisVisualMessageConfigurationArgs {
+        description?: pulumi.Input<string | undefined>;
+        descriptionVisibility?: pulumi.Input<enums.quicksight.AnalysisVisibility | undefined>;
+        enabled?: pulumi.Input<boolean | undefined>;
+        linkText?: pulumi.Input<string | undefined>;
+        linkUrl?: pulumi.Input<string | undefined>;
+        linkVisibility?: pulumi.Input<enums.quicksight.AnalysisVisibility | undefined>;
+        title?: pulumi.Input<string | undefined>;
+        titleVisibility?: pulumi.Input<enums.quicksight.AnalysisVisibility | undefined>;
+    }
+
+    export interface AnalysisVisualMessagesArgs {
+        noDataMessage?: pulumi.Input<inputs.quicksight.AnalysisVisualMessageConfigurationArgs | undefined>;
     }
 
     export interface AnalysisVisualPaletteArgs {
@@ -97273,6 +104129,7 @@ export namespace quicksight {
     }
 
     export interface DashboardAssetOptionsArgs {
+        customActionDefaults?: pulumi.Input<inputs.quicksight.DashboardVisualCustomActionDefaultsArgs | undefined>;
         /**
          * A list of dataset ARNS to exclude from Dashboard Q&A.
          */
@@ -97285,6 +104142,7 @@ export namespace quicksight {
          * Determines the timezone for the analysis.
          */
         timezone?: pulumi.Input<string | undefined>;
+        visualMessages?: pulumi.Input<inputs.quicksight.DashboardVisualMessagesArgs | undefined>;
         /**
          * Determines the week start day for an analysis.
          */
@@ -104277,10 +111135,10 @@ export namespace quicksight {
          *             following:</p>
          *          <ul>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+         *                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
          *             </li>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+         *                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
          *             </li>
          *             <li>
          *                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -104735,6 +111593,7 @@ export namespace quicksight {
          * - `INTERACTIVE` : Creates a sheet for an interactive dashboard.
          */
         contentType?: pulumi.Input<enums.quicksight.DashboardSheetContentType | undefined>;
+        customActionDefaults?: pulumi.Input<inputs.quicksight.DashboardVisualCustomActionDefaultsArgs | undefined>;
         /**
          * A description of the sheet.
          */
@@ -106423,6 +113282,10 @@ export namespace quicksight {
         trigger: pulumi.Input<enums.quicksight.DashboardVisualCustomActionTrigger>;
     }
 
+    export interface DashboardVisualCustomActionDefaultsArgs {
+        highlightOperation?: pulumi.Input<inputs.quicksight.DashboardVisualHighlightOperationArgs | undefined>;
+    }
+
     export interface DashboardVisualCustomActionOperationArgs {
         /**
          * The filter operation that filters data included in a visual or in an entire sheet.
@@ -106442,6 +113305,10 @@ export namespace quicksight {
         urlOperation?: pulumi.Input<inputs.quicksight.DashboardCustomActionUrlOperationArgs | undefined>;
     }
 
+    export interface DashboardVisualHighlightOperationArgs {
+        trigger: pulumi.Input<enums.quicksight.DashboardVisualHighlightTrigger>;
+    }
+
     export interface DashboardVisualInteractionOptionsArgs {
         /**
          * The context menu options for a visual.
@@ -106458,6 +113325,21 @@ export namespace quicksight {
          * The availaiblity status of a visual's menu options.
          */
         availabilityStatus?: pulumi.Input<enums.quicksight.DashboardBehavior | undefined>;
+    }
+
+    export interface DashboardVisualMessageConfigurationArgs {
+        description?: pulumi.Input<string | undefined>;
+        descriptionVisibility?: pulumi.Input<enums.quicksight.DashboardVisibility | undefined>;
+        enabled?: pulumi.Input<boolean | undefined>;
+        linkText?: pulumi.Input<string | undefined>;
+        linkUrl?: pulumi.Input<string | undefined>;
+        linkVisibility?: pulumi.Input<enums.quicksight.DashboardVisibility | undefined>;
+        title?: pulumi.Input<string | undefined>;
+        titleVisibility?: pulumi.Input<enums.quicksight.DashboardVisibility | undefined>;
+    }
+
+    export interface DashboardVisualMessagesArgs {
+        noDataMessage?: pulumi.Input<inputs.quicksight.DashboardVisualMessageConfigurationArgs | undefined>;
     }
 
     export interface DashboardVisualPaletteArgs {
@@ -109369,10 +116251,12 @@ export namespace quicksight {
     }
 
     export interface TemplateAssetOptionsArgs {
+        customActionDefaults?: pulumi.Input<inputs.quicksight.TemplateVisualCustomActionDefaultsArgs | undefined>;
         /**
          * Determines the timezone for the analysis.
          */
         timezone?: pulumi.Input<string | undefined>;
+        visualMessages?: pulumi.Input<inputs.quicksight.TemplateVisualMessagesArgs | undefined>;
         /**
          * Determines the week start day for an analysis.
          */
@@ -115935,10 +122819,10 @@ export namespace quicksight {
          *             following:</p>
          *          <ul>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+         *                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
          *             </li>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+         *                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
          *             </li>
          *             <li>
          *                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -116383,6 +123267,7 @@ export namespace quicksight {
          * - `INTERACTIVE` : Creates a sheet for an interactive dashboard.
          */
         contentType?: pulumi.Input<enums.quicksight.TemplateSheetContentType | undefined>;
+        customActionDefaults?: pulumi.Input<inputs.quicksight.TemplateVisualCustomActionDefaultsArgs | undefined>;
         /**
          * A description of the sheet.
          */
@@ -118026,6 +124911,10 @@ export namespace quicksight {
         trigger: pulumi.Input<enums.quicksight.TemplateVisualCustomActionTrigger>;
     }
 
+    export interface TemplateVisualCustomActionDefaultsArgs {
+        highlightOperation?: pulumi.Input<inputs.quicksight.TemplateVisualHighlightOperationArgs | undefined>;
+    }
+
     export interface TemplateVisualCustomActionOperationArgs {
         /**
          * The filter operation that filters data included in a visual or in an entire sheet.
@@ -118045,6 +124934,10 @@ export namespace quicksight {
         urlOperation?: pulumi.Input<inputs.quicksight.TemplateCustomActionUrlOperationArgs | undefined>;
     }
 
+    export interface TemplateVisualHighlightOperationArgs {
+        trigger: pulumi.Input<enums.quicksight.TemplateVisualHighlightTrigger>;
+    }
+
     export interface TemplateVisualInteractionOptionsArgs {
         /**
          * The context menu options for a visual.
@@ -118061,6 +124954,21 @@ export namespace quicksight {
          * The availaiblity status of a visual's menu options.
          */
         availabilityStatus?: pulumi.Input<enums.quicksight.TemplateDashboardBehavior | undefined>;
+    }
+
+    export interface TemplateVisualMessageConfigurationArgs {
+        description?: pulumi.Input<string | undefined>;
+        descriptionVisibility?: pulumi.Input<enums.quicksight.TemplateVisibility | undefined>;
+        enabled?: pulumi.Input<boolean | undefined>;
+        linkText?: pulumi.Input<string | undefined>;
+        linkUrl?: pulumi.Input<string | undefined>;
+        linkVisibility?: pulumi.Input<enums.quicksight.TemplateVisibility | undefined>;
+        title?: pulumi.Input<string | undefined>;
+        titleVisibility?: pulumi.Input<enums.quicksight.TemplateVisibility | undefined>;
+    }
+
+    export interface TemplateVisualMessagesArgs {
+        noDataMessage?: pulumi.Input<inputs.quicksight.TemplateVisualMessageConfigurationArgs | undefined>;
     }
 
     export interface TemplateVisualPaletteArgs {
@@ -118511,10 +125419,10 @@ export namespace quicksight {
          *             following:</p>
          *          <ul>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user or group associated with a data source or dataset. (This is common.)</p>
+         *                <p>The ARN of an Quick user or group associated with a data source or dataset. (This is common.)</p>
          *             </li>
          *             <li>
-         *                <p>The ARN of an Amazon Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
+         *                <p>The ARN of an Quick user, group, or namespace associated with an analysis, dashboard, template, or theme. (This is common.)</p>
          *             </li>
          *             <li>
          *                <p>The ARN of an Amazon Web Services account root: This is an IAM ARN rather than a QuickSight
@@ -118596,7 +125504,7 @@ export namespace quicksight {
     /**
      * <p>The theme colors that apply to UI and to charts, excluding data colors. The colors
      *             description is a hexadecimal color code that consists of six alphanumerical characters,
-     *             prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Amazon Quick</a> in the <i>Amazon Quick User
+     *             prefixed with <code>#</code>, for example #37BFF5. For more information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/themes-in-quicksight.html">Using Themes in Quick</a> in the <i>Quick User
      *                 Guide.</i>
      *          </p>
      */
@@ -119711,6 +126619,67 @@ export namespace redshift {
 }
 
 export namespace redshiftserverless {
+    export interface ExpressConfigurationConfigParameterArgs {
+        parameterKey?: pulumi.Input<string | undefined>;
+        parameterValue?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The logging configuration for the express configuration, including Amazon S3 Tables system-table log publishing.
+     */
+    export interface LoggingConfigurationPropertiesArgs {
+        /**
+         * The destination type for log publishing.
+         */
+        logDestinationType?: pulumi.Input<enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesLogDestinationType | undefined>;
+        /**
+         * The types of logs exported to Amazon CloudWatch for the workgroup. An empty list means no logs are exported.
+         */
+        logExports?: pulumi.Input<pulumi.Input<enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesLogExportsItem>[] | undefined>;
+        /**
+         * Whether to enable or disable S3 Tables log publishing.
+         */
+        s3TableAction?: pulumi.Input<enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesS3TableAction | undefined>;
+        /**
+         * The scope for S3 Tables publishing.
+         */
+        s3TableGranularity?: pulumi.Input<enums.redshiftserverless.ExpressConfigurationLoggingConfigurationPropertiesS3TableGranularity | undefined>;
+        /**
+         * The KMS key used to encrypt the published S3 Tables.
+         */
+        s3TableKmsKeyId?: pulumi.Input<string | undefined>;
+        /**
+         * The system tables (or "all") to publish to S3 Tables.
+         */
+        s3TableNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The current state of S3 Tables log publishing.
+         */
+        s3TablePublishStatus?: pulumi.Input<inputs.redshiftserverless.LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs | undefined>;
+    }
+
+    /**
+     * The current state of S3 Tables log publishing.
+     */
+    export interface LoggingConfigurationPropertiesS3TablePublishStatusPropertiesArgs {
+        /**
+         * True when enrolled in every current and future system table rather than an explicit list.
+         */
+        enabledAll?: pulumi.Input<boolean | undefined>;
+        /**
+         * Map of system table name to the last ingestion time (ISO-8601).
+         */
+        lastIngestionTimes?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * The identifier of the namespace in the S3 table bucket that holds the published tables.
+         */
+        s3TableNamespace?: pulumi.Input<string | undefined>;
+        /**
+         * The system tables currently being published.
+         */
+        s3Tables?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
     export interface NamespaceSnapshotCopyConfigurationArgs {
         /**
          * The ID of the KMS key to use to encrypt your snapshots in the destination AWS Region .
@@ -120698,6 +127667,10 @@ export namespace route53 {
          */
         enableSni?: pulumi.Input<boolean | undefined>;
         /**
+         * Whether the health check targets a public endpoint or a private endpoint inside a VPC. Defaults to PUBLIC. Adding this property to an existing health check's template replaces the health check; leave it unset for existing public health checks.
+         */
+        endpointType?: pulumi.Input<enums.route53.HealthCheckConfigPropertiesEndpointType | undefined>;
+        /**
          * The number of consecutive health checks that an endpoint must pass or fail for Amazon Route 53 to change the current status of the endpoint from unhealthy to healthy or vice versa. For more information, see [How Amazon Route 53 Determines Whether an Endpoint Is Healthy](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html) in the *Amazon Route 53 Developer Guide* .
          *
          * `FailureThreshold` is not supported when you specify a value for `Type` of `RECOVERY_CONTROL` .
@@ -120733,6 +127706,10 @@ export namespace route53 {
          * In addition, if the value that you specify for `Type` is `HTTP` , `HTTPS` , `HTTP_STR_MATCH` , or `HTTPS_STR_MATCH` , Route 53 passes the value of `FullyQualifiedDomainName` in the `Host` header, as it does when you specify a value for `IPAddress` . If the value of `Type` is `TCP` , Route 53 doesn't pass a `Host` header.
          */
         fullyQualifiedDomainName?: pulumi.Input<string | undefined>;
+        /**
+         * The ID or the Amazon Resource Name (ARN) of the health check source that Route 53 uses to reach a private endpoint. Required when EndpointType is PRIVATE.
+         */
+        healthCheckSourceId?: pulumi.Input<string | undefined>;
         /**
          * The number of child health checks that are associated with a `CALCULATED` health check that Amazon Route 53 must consider healthy for the `CALCULATED` health check to be considered healthy. To specify the child health checks that you want to associate with a `CALCULATED` health check, use the [ChildHealthChecks](https://docs.aws.amazon.com/Route53/latest/APIReference/API_UpdateHealthCheck.html#Route53-UpdateHealthCheck-request-ChildHealthChecks) element.
          *
@@ -120851,20 +127828,97 @@ export namespace route53 {
     }
 
     /**
-     * A complex type that contains an optional comment about your hosted zone. If you don't want to specify a comment, omit both the ``HostedZoneConfig`` and ``Comment`` elements.
+     * <p>A complex type that contains the VPC, subnets, and security groups for a health check source. You can't change these values after you create the source.</p>
+     */
+    export interface HealthCheckSourceConfigArgs {
+        /**
+         * <p>A complex type that contains one <code>SubnetConfiguration</code> element for each Availability Zone that Route 53 uses for private endpoint health checks in the Amazon Web Services Region. Each element must be in a different Availability Zone. Most Regions require three elements. Regions that have only two such Availability Zones, such as US West (N. California), require two elements. Route 53 creates network interfaces in each subnet and sends health check requests from all of them.</p>
+         */
+        subnetConfigurationList: pulumi.Input<pulumi.Input<inputs.route53.HealthCheckSourceSubnetConfigurationArgs>[]>;
+        /**
+         * <p>The ID of the VPC that contains the subnets for the health check source. All subnets in <code>SubnetConfigurationList</code> must belong to this VPC.</p>
+         */
+        vpcId: pulumi.Input<string>;
+    }
+
+    /**
+     * <p>A complex type that identifies one subnet for a health check source and the security groups that Route 53 associates with the network interfaces that it creates in that subnet.</p>
+     */
+    export interface HealthCheckSourceSubnetConfigurationArgs {
+        /**
+         * <p>The ID of the Availability Zone that contains the subnet, for example <code>use1-az1</code>. Specify the Availability Zone ID, not the Availability Zone name. Each subnet in a health check source must be in a different Availability Zone.</p>
+         */
+        availabilityZoneId: pulumi.Input<string>;
+        /**
+         * <p>The IDs of one to ten security groups in the same VPC to associate with the network interfaces that Route 53 creates in this subnet. The security groups must allow outbound traffic to the endpoints that the health checks monitor.</p>
+         */
+        securityGroupIdList: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * <p>The ID of the subnet. The subnet must have free IP addresses for the network interfaces that Route 53 creates.</p>
+         */
+        subnetId: pulumi.Input<string>;
+    }
+
+    /**
+     * A Change Guardrail setting for a hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change.
+     */
+    export interface HostedZoneChangeGuardrailArgs {
+        /**
+         * The name of the Change Guardrail. Valid values are ``NS_OCCLUSION_CHECK``, ``ALIAS_TARGET_CHECK``, ``ACTIVE_RECORD_CHECK``, and ``ACTIVE_DELEGATION_CHECK``. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other values are available only on the advanced tier.
+         */
+        name: pulumi.Input<enums.route53.HostedZoneChangeGuardrailName>;
+        /**
+         * The status of the Change Guardrail. ``ENABLED`` makes Route 53 block the corresponding change; ``DISABLED`` turns the guardrail off.
+         */
+        status: pulumi.Input<enums.route53.HostedZoneChangeGuardrailStatus>;
+    }
+
+    /**
+     * The change history feature of a hosted zone. This complex type is read-only and reports whether change history is enabled and, when enabled, the earliest time the hosted zone's change history can be read from.
+     */
+    export interface HostedZoneChangeHistoryArgs {
+        /**
+         * The earliest time the hosted zone's change history can be read from, as an ISO 8601 timestamp. Present only when ``Status`` is ``ENABLED``.
+         */
+        retentionStartsAt?: pulumi.Input<string | undefined>;
+        /**
+         * Whether change history is enabled for the hosted zone. Valid values are ``ENABLED`` and ``DISABLED``.
+         */
+        status?: pulumi.Input<enums.route53.HostedZoneChangeHistoryStatus | undefined>;
+    }
+
+    /**
+     * A complex type that contains an optional comment about your hosted zone and the hosted zone's service tier. If you don't want to specify a comment or a service tier, omit the ``HostedZoneConfig`` element and its child elements.
      */
     export interface HostedZoneConfigArgs {
         /**
          * Any comments that you want to include about the hosted zone.
          */
         comment?: pulumi.Input<string | undefined>;
+        /**
+         * The service tier of the hosted zone. Specify ``ADVANCED`` for the advanced tier; specify ``STANDARD`` or omit the property for the standard tier.
+         */
+        hostedZoneTier?: pulumi.Input<enums.route53.HostedZoneConfigHostedZoneTier | undefined>;
     }
 
     /**
      * Represents the features configuration for a hosted zone, including the status of various features and any associated failure reasons.
      */
     export interface HostedZoneFeaturesArgs {
+        /**
+         * The Change Guardrail settings for the hosted zone. When a guardrail is enabled, Route 53 blocks the corresponding change. ``NS_OCCLUSION_CHECK`` is available on both the standard and advanced tiers; the other guardrails are available only on the advanced tier.
+         */
+        changeGuardrails?: pulumi.Input<pulumi.Input<inputs.route53.HostedZoneChangeGuardrailArgs>[] | undefined>;
+        /**
+         * The change history setting for the hosted zone. This property is read-only and reports whether change history is enabled for the hosted zone.
+         */
+        changeHistory?: pulumi.Input<inputs.route53.HostedZoneChangeHistoryArgs | undefined>;
         enableAcceleratedRecovery?: pulumi.Input<boolean | undefined>;
+        /**
+         * Enables public DNS fallback for a private hosted zone. When a query for a name in the private hosted zone matches no existing name, Route 53 falls back to public DNS instead of returning a negative response. Fallback does not occur when the name exists but has no record of the requested type.
+         *  Supported on private hosted zones only, and only when the hosted zone is on the advanced tier.
+         */
+        enablePublicDnsFallback?: pulumi.Input<boolean | undefined>;
     }
 
     /**
@@ -120909,6 +127963,17 @@ export namespace route53 {
         hostedZoneId: pulumi.Input<string>;
     }
 
+    export interface RecordSetAzAffinityArgs {
+        /**
+         * The ID of the location, for example an Availability Zone ID such as use1-az1, or a Region such as us-east-1.
+         */
+        locationId: pulumi.Input<string>;
+        /**
+         * The type of the source location that the record set's answers apply to.
+         */
+        locationType: pulumi.Input<enums.route53.RecordSetAzAffinityLocationType>;
+    }
+
     export interface RecordSetCidrRoutingConfigArgs {
         /**
          * The CIDR collection ID.
@@ -120937,6 +128002,26 @@ export namespace route53 {
 }
 
 export namespace route53globalresolver {
+    /**
+     * A private DNS IP address of the core network endpoint. Specify exactly one of Ipv4Address or Ipv6Address. The IP address is the key of the entry: changing it adds the new address and then removes the old one.
+     */
+    export interface CoreNetworkEndpointIpAddressArgs {
+        /**
+         * Lowercase DNS label for the IP address. The service appends the endpoint ID to build the DNS name. The label of an existing IP address cannot be changed; to use a new label, change the IP address too.
+         */
+        dnsLabel: pulumi.Input<string>;
+        ipv4Address?: pulumi.Input<string | undefined>;
+        ipv6Address?: pulumi.Input<string | undefined>;
+        /**
+         * ALL to serve the IP address in every available region of the endpoint, or REGIONAL to serve it only in Regions.
+         */
+        regionScope: pulumi.Input<enums.route53globalresolver.CoreNetworkEndpointRegionScope>;
+        /**
+         * Regions that serve the IP address. Required when RegionScope is REGIONAL and not allowed when it is ALL. Must be a subset of AvailableRegions.
+         */
+        regions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
 }
 
 export namespace route53profiles {
@@ -121086,6 +128171,24 @@ export namespace route53recoveryreadiness {
 
 export namespace route53resolver {
     /**
+     * Configuration for an AutoAllowlist rule, which observes the domains resolved in the DNS traffic of the VPCs associated with the rule group. To review the observed domains, call ListFirewallRuleDomains. The rule allows only the domains on its managed domain list: the domains copied from ImportFromFirewallDomainListId when the rule is created and the domains that you add with UpdateFirewallDomains, such as suggestions that you approve. The rule is ALLOW-only, takes no Qtype or block settings, and uses INSPECT_REDIRECTION_DOMAIN. If CloudFormation replaces the rule group, for example when you change Name, or you remove this rule, DNS Firewall deletes the rule's domain list and the domains you added to it, and a new rule starts without the old rule's suggestions or denied domains; set UpdateReplacePolicy to Retain to keep the old rule group and its list. An AutoAllowlist rule that this stack did not create, for example one in an imported rule group, is left in place with its domain list when you remove it from the template; delete it with DeleteFirewallRule. If an update that removes the rule later rolls back, CloudFormation can recreate the rule but cannot restore the removed managed list or its domains.
+     */
+    export interface FirewallRuleGroupAutoAllowlistConfigArgs {
+        /**
+         * The ID of the managed domain list that DNS Firewall creates for the rule; the rule allows the domains on this list. Read-only.
+         */
+        autoAllowlistFirewallDomainListId?: pulumi.Input<string | undefined>;
+        /**
+         * Optional ID of a domain list in this account whose domains DNS Firewall copies onto the rule's domain list after it creates the rule. It must be a standard, regional list that you own. When the stack creates the rule, it waits while the source is importing or updating, and fails if the source is in a terminal state other than COMPLETE. If the stack operation that creates the rule group also creates the source list with Domains, add a DependsOn on the list: with a Ref alone, CloudFormation can start the rule group before the list's domains are added, and the stack can then fail or the rule can copy none of them. DNS Firewall uses it only for that copy: changing or removing it later does not modify the rule, which keeps reporting the ID it was created with. Drift detection reports a changed or added ID until the template matches the rule again; it does not report a removed ID. When the stack creates the rule, it also waits for the copy: the operation stays in progress until GetFirewallDomainList on AutoAllowlistFirewallDomainListId reports COMPLETE, and fails, rolling the change back, if the copy ends in COMPLETE_IMPORT_FAILED; this needs the route53resolver:GetFirewallDomainList permission. While the copy runs, the rule allows only the domains copied so far, so when you replace a rule that allows the source list, keep that rule in the same update and remove it in a later stack update. If the rule group already has an AutoAllowlist rule, for example one created with the console, the stack takes that rule over instead: it changes at most its Priority, reads no source, copies nothing and does not wait, and the rule keeps its own domain list; a template whose ImportFromFirewallDomainListId differs from the one that rule was created with is rejected. Before you remove a rule that allows the source list, add those domains to the AutoAllowlistFirewallDomainListId list with UpdateFirewallDomains.
+         */
+        importFromFirewallDomainListId?: pulumi.Input<string | undefined>;
+        /**
+         * The look-back window, in hours (1 to 168), of DNS traffic that DNS Firewall uses for the initial set of observed domains, from the VPCs associated with the rule group when the rule is created. It does not add domains to the rule's domain list. A rule created together with its rule group has no associated VPCs yet; the stack does not wait for the analysis, so associations created in the same stack are usually included. When the stack creates the rule with ImportFromFirewallDomainListId, it first waits for the copy, so those associations can miss the initial suggestions when the copy takes more than about two minutes, for example for a large list. To be certain, add the rule in a stack update after the rule group is associated. Cannot be changed after creation: because this is not a create-only property, CloudFormation accepts a changed value in a change set and the stack update then fails while it runs.
+         */
+        initialDataTimeframeHours: pulumi.Input<number>;
+    }
+
+    /**
      * Configuration for an advanced content category rule type.
      */
     export interface FirewallRuleGroupFirewallAdvancedContentCategoryConfigArgs {
@@ -121171,6 +128274,7 @@ export namespace route53resolver {
      * Firewall rule type union. Exactly one member must be set. Mutually exclusive with FirewallDomainListId and DnsThreatProtection/ConfidenceThreshold.
      */
     export interface FirewallRuleGroupFirewallRuleTypeArgs {
+        autoAllowlist?: pulumi.Input<inputs.route53resolver.FirewallRuleGroupAutoAllowlistConfigArgs | undefined>;
         firewallAdvancedContentCategory?: pulumi.Input<inputs.route53resolver.FirewallRuleGroupFirewallAdvancedContentCategoryConfigArgs | undefined>;
         firewallAdvancedThreatCategory?: pulumi.Input<inputs.route53resolver.FirewallRuleGroupFirewallAdvancedThreatCategoryConfigArgs | undefined>;
         partnerThreatProtection?: pulumi.Input<inputs.route53resolver.FirewallRuleGroupPartnerThreatProtectionConfigArgs | undefined>;
@@ -121718,11 +128822,11 @@ export namespace rum {
 export namespace s3 {
     export interface AccessGrantGranteeArgs {
         /**
-         * The unique identifier of the Grantee
+         * The unique identifier of the Grantee. For IAM, the ARN of an IAM role or user. For DIRECTORY_USER or DIRECTORY_GROUP, the IAM Identity Center user or group ID, or the user name or group display name. For ATTRIBUTE, a key=value claim, for example aws:TransactionContext/IdentityProvider/department=Finance.
          */
         granteeIdentifier: pulumi.Input<string>;
         /**
-         * Configures the transfer acceleration state for an Amazon S3 bucket.
+         * The type of the grantee: an IAM principal, a directory user, a directory group, or an attribute from the caller's identity provider.
          */
         granteeType: pulumi.Input<enums.s3.AccessGrantGranteeGranteeType>;
     }
@@ -123228,6 +130332,7 @@ export namespace s3 {
          * This property contains the details of the AWS Organization for the S3 Storage Lens configuration.
          */
         awsOrg?: pulumi.Input<inputs.s3.StorageLensAwsOrgArgs | undefined>;
+        costAndUsageReportsPublish?: pulumi.Input<inputs.s3.StorageLensCostAndUsageReportsPublishArgs | undefined>;
         /**
          * This property contains the details of this S3 Storage Lens configuration's metrics export.
          */
@@ -123248,6 +130353,7 @@ export namespace s3 {
          * This property contains the details of the bucket and or Regions included for Amazon S3 Storage Lens configuration.
          */
         include?: pulumi.Input<inputs.s3.StorageLensBucketsAndRegionsArgs | undefined>;
+        intAccessTiers?: pulumi.Input<inputs.s3.StorageLensIntAccessTiersArgs | undefined>;
         /**
          * Specifies whether the Amazon S3 Storage Lens configuration is enabled or disabled.
          */
@@ -123260,6 +130366,38 @@ export namespace s3 {
          * The ARN for the Amazon S3 Storage Lens configuration.
          */
         storageLensArn?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Prefix-level settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+     */
+    export interface StorageLensCostAndUsageReportsPrefixLevelArgs {
+        /**
+         * Specifies whether publishing prefix-level metrics to AWS Cost and Usage Reports is enabled or disabled.
+         */
+        isEnabled: pulumi.Input<boolean>;
+        selectionCriteria?: pulumi.Input<inputs.s3.StorageLensCostAndUsageReportsSelectionCriteriaArgs | undefined>;
+    }
+
+    /**
+     * Settings for publishing Amazon S3 Storage Lens metrics to AWS Cost and Usage Reports.
+     */
+    export interface StorageLensCostAndUsageReportsPublishArgs {
+        prefixLevel?: pulumi.Input<inputs.s3.StorageLensCostAndUsageReportsPrefixLevelArgs | undefined>;
+    }
+
+    /**
+     * Selection criteria for the data that Amazon S3 Storage Lens publishes to AWS Cost and Usage Reports.
+     */
+    export interface StorageLensCostAndUsageReportsSelectionCriteriaArgs {
+        /**
+         * The maximum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MaxDepth defaults to 3.
+         */
+        maxDepth?: pulumi.Input<number | undefined>;
+        /**
+         * The minimum prefix depth to publish to AWS Cost and Usage Reports. You must specify MinDepth and MaxDepth together, or neither. If you specify neither, MinDepth defaults to 1.
+         */
+        minDepth?: pulumi.Input<number | undefined>;
     }
 
     /**
@@ -123456,6 +130594,16 @@ export namespace s3 {
     export interface StorageLensGroupTagArgs {
         key: pulumi.Input<string>;
         value: pulumi.Input<string>;
+    }
+
+    /**
+     * Metric breakdown per Intelligent-Tiering access tiers.
+     */
+    export interface StorageLensIntAccessTiersArgs {
+        /**
+         * Specifies whether metric breakdown per Intelligent-Tiering access tiers is enabled or disabled.
+         */
+        isEnabled?: pulumi.Input<boolean | undefined>;
     }
 
     /**
@@ -123982,6 +131130,101 @@ export namespace s3outposts {
 
 export namespace s3tables {
     /**
+     * Specifies the AWS Organization for an organization-level Storage Lens configuration.
+     */
+    export interface StorageLensAwsOrgArgs {
+        /**
+         * The ARN of the AWS Organization.
+         */
+        arn: pulumi.Input<string>;
+    }
+
+    /**
+     * Specifies whether Storage Lens metrics are published to CloudWatch.
+     */
+    export interface StorageLensCloudWatchMetricsArgs {
+        /**
+         * Indicates whether CloudWatch publishing is enabled.
+         */
+        isEnabled: pulumi.Input<boolean>;
+    }
+
+    /**
+     * Specifies where Storage Lens metrics are exported.
+     */
+    export interface StorageLensDataExportArgs {
+        cloudWatchMetrics?: pulumi.Input<inputs.s3tables.StorageLensCloudWatchMetricsArgs | undefined>;
+        s3BucketDestination?: pulumi.Input<inputs.s3tables.StorageLensS3BucketDestinationArgs | undefined>;
+        storageLensTableDestination?: pulumi.Input<inputs.s3tables.StorageLensTableDestinationArgs | undefined>;
+    }
+
+    /**
+     * Specifies encryption settings for an export destination
+     */
+    export interface StorageLensEncryptionConfigurationArgs {
+        /**
+         * ARN of the KMS key to use for encryption
+         */
+        kmsKeyArn?: pulumi.Input<string | undefined>;
+        /**
+         * Server-side encryption algorithm
+         */
+        sseAlgorithm: pulumi.Input<enums.s3tables.StorageLensEncryptionConfigurationSseAlgorithm>;
+    }
+
+    /**
+     * Specifies the general purpose S3 bucket destination for the Storage Lens metrics export.
+     */
+    export interface StorageLensS3BucketDestinationArgs {
+        /**
+         * The AWS account ID that owns the destination bucket. Must match the account that owns the Storage Lens configuration.
+         */
+        accountId: pulumi.Input<string>;
+        /**
+         * The ARN of the destination bucket.
+         */
+        arn: pulumi.Input<string>;
+        encryption?: pulumi.Input<inputs.s3tables.StorageLensEncryptionConfigurationArgs | undefined>;
+        /**
+         * The export format.
+         */
+        format: pulumi.Input<enums.s3tables.StorageLensS3BucketDestinationFormat>;
+        /**
+         * The schema version of the export file.
+         */
+        outputSchemaVersion: pulumi.Input<enums.s3tables.StorageLensS3BucketDestinationOutputSchemaVersion>;
+        /**
+         * The prefix under which the export is written.
+         */
+        prefix?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Specifies a set of table buckets and regions that scope the Storage Lens configuration. Include and Exclude cannot both be set.
+     */
+    export interface StorageLensScopeArgs {
+        /**
+         * The list of AWS Regions.
+         */
+        regions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The list of table bucket ARNs.
+         */
+        tableBuckets?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * Specifies whether Storage Lens metrics are exported to S3 Tables in the account.
+     */
+    export interface StorageLensTableDestinationArgs {
+        encryption?: pulumi.Input<inputs.s3tables.StorageLensEncryptionConfigurationArgs | undefined>;
+        /**
+         * Indicates whether the S3 Tables export is enabled.
+         */
+        isEnabled: pulumi.Input<boolean>;
+    }
+
+    /**
      * Specifies encryption settings for the table bucket
      */
     export interface TableBucketEncryptionConfigurationArgs {
@@ -123996,6 +131239,21 @@ export namespace s3tables {
     }
 
     /**
+     * Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a table bucket.
+     */
+    export interface TableBucketLoggingConfigurationArgs {
+        /**
+         * The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the table bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple table buckets to the same target bucket. In this case, choose a different TargetPrefix for each table bucket so that you can tell their log objects apart.
+         */
+        targetBucket: pulumi.Input<string>;
+        targetObjectKeyFormat: pulumi.Input<inputs.s3tables.TableBucketTargetObjectKeyFormatArgs>;
+        /**
+         * The prefix for the keys of the log objects that are delivered to the target bucket.
+         */
+        targetPrefix: pulumi.Input<string>;
+    }
+
+    /**
      * Settings governing the Metric configuration for the table bucket.
      */
     export interface TableBucketMetricsConfigurationArgs {
@@ -124003,6 +131261,16 @@ export namespace s3tables {
          * Indicates whether Metrics are enabled.
          */
         status?: pulumi.Input<enums.s3tables.TableBucketMetricsConfigurationStatus | undefined>;
+    }
+
+    /**
+     * Amazon S3 keys for log objects are partitioned in the following format: [TargetPrefix][SourceAccountId]/[SourceRegion]/[SourceTableBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+     */
+    export interface TableBucketPartitionedPrefixArgs {
+        /**
+         * The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+         */
+        partitionDateSource: pulumi.Input<enums.s3tables.TableBucketPartitionedPrefixPartitionDateSource>;
     }
 
     /**
@@ -124053,6 +131321,13 @@ export namespace s3tables {
          * The storage class for the table bucket
          */
         storageClass?: pulumi.Input<enums.s3tables.TableBucketStorageClassConfigurationStorageClass | undefined>;
+    }
+
+    /**
+     * The key format of the log objects. Only PartitionedPrefix is supported.
+     */
+    export interface TableBucketTargetObjectKeyFormatArgs {
+        partitionedPrefix: pulumi.Input<inputs.s3tables.TableBucketPartitionedPrefixArgs>;
     }
 
     /**
@@ -124315,6 +131590,12 @@ export namespace s3vectors {
          * Non-filterable metadata keys allow you to enrich vectors with additional context during storage and retrieval. Unlike default metadata keys, these keys cannot be used as query filters. Non-filterable metadata keys can be retrieved but cannot be searched, queried, or filtered. You can access non-filterable metadata keys of your vectors after finding the vectors.
          */
         nonFilterableMetadataKeys?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        textSearchConfigurations?: pulumi.Input<pulumi.Input<inputs.s3vectors.IndexTextSearchConfigurationArgs>[] | undefined>;
+    }
+
+    export interface IndexTextSearchConfigurationArgs {
+        language?: pulumi.Input<enums.s3vectors.IndexTextSearchConfigurationLanguage | undefined>;
+        metadataKey: pulumi.Input<string>;
     }
 
     /**
@@ -125047,6 +132328,38 @@ export namespace sagemaker {
          * A cron expression that specifies the schedule that SageMaker follows when updating the AMI.
          */
         scheduleExpression: pulumi.Input<string>;
+    }
+
+    /**
+     * Priority class configuration.
+     */
+    export interface ClusterSchedulerConfigPriorityClassArgs {
+        /**
+         * Name of the priority class.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * Weight of the priority class. Range 0-100, default 0.
+         */
+        weight: pulumi.Input<number>;
+    }
+
+    /**
+     * Cluster policy configuration.
+     */
+    export interface ClusterSchedulerConfigSchedulerConfigArgs {
+        /**
+         * When enabled, entities borrow idle compute based on assigned FairShareWeight.
+         */
+        fairShare?: pulumi.Input<enums.sagemaker.ClusterSchedulerConfigSchedulerConfigFairShare | undefined>;
+        /**
+         * Configuration for sharing idle compute resources across entities.
+         */
+        idleResourceSharing?: pulumi.Input<enums.sagemaker.ClusterSchedulerConfigSchedulerConfigIdleResourceSharing | undefined>;
+        /**
+         * List of priority class configurations.
+         */
+        priorityClasses?: pulumi.Input<pulumi.Input<inputs.sagemaker.ClusterSchedulerConfigPriorityClassArgs>[] | undefined>;
     }
 
     /**
@@ -126363,6 +133676,20 @@ export namespace sagemaker {
     }
 
     /**
+     * Limits the requests per second that the endpoint accepts from other AWS Regions. The limit is MaxCrossRegionPercentPerEndpoint percent of MaxInvocationsPerSecondPerInstance multiplied by the number of InService instances, shared by all production variants and inference components of the endpoint. Requests from the endpoint's own Region are not counted. Not supported with serverless variants or AsyncInferenceConfig. If you don't specify it, requests from other Regions are not limited.
+     */
+    export interface EndpointConfigCrossRegionTrafficConfigArgs {
+        /**
+         * The percentage of the endpoint's capacity (MaxInvocationsPerSecondPerInstance multiplied by the number of InService instances) that requests from other Regions can use. Valid values are 1 to 100.
+         */
+        maxCrossRegionPercentPerEndpoint: pulumi.Input<number>;
+        /**
+         * The number of invocations per second that one InService instance can serve, used to size the limit on requests from other Regions. One value applies to every production variant, whatever its instance type. Valid values are 1 to 10000.
+         */
+        maxInvocationsPerSecondPerInstance: pulumi.Input<number>;
+    }
+
+    /**
      * Specifies how to capture endpoint data for model monitor. The data capture configuration applies to all production variants hosted at the endpoint.
      */
     export interface EndpointConfigDataCaptureConfigArgs {
@@ -127175,6 +134502,86 @@ export namespace sagemaker {
          * The name of the shadow variant.
          */
         shadowModelVariantName: pulumi.Input<string>;
+    }
+
+    /**
+     * How the Inference Router submits a request to a destination.
+     */
+    export interface InferenceRouterAsyncInferenceClientConfigArgs {
+        /**
+         * How long, in seconds, a request can wait for a destination to pick it up before it expires. The default is 900.
+         */
+        maxTimeInBacklogSeconds?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Set this when the routing target's destinations are asynchronous inference endpoints. A routing target without it serves real-time requests.
+     */
+    export interface InferenceRouterAsyncInferenceConfigArgs {
+        clientConfig?: pulumi.Input<inputs.sagemaker.InferenceRouterAsyncInferenceClientConfigArgs | undefined>;
+        outputConfig: pulumi.Input<inputs.sagemaker.InferenceRouterAsyncInferenceOutputConfigArgs>;
+    }
+
+    /**
+     * The SNS topics the Inference Router publishes a completion to. The notification carries the location of the result, not the result.
+     */
+    export interface InferenceRouterAsyncInferenceNotificationConfigArgs {
+        /**
+         * The ARN of a standard (not FIFO) SNS topic to notify when a request fails. It can be in any Region.
+         */
+        errorTopic?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of a standard (not FIFO) SNS topic to notify when a request succeeds. It can be in any Region.
+         */
+        successTopic?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Where the results of asynchronous requests are written. Every destination of the routing target writes to these paths.
+     */
+    export interface InferenceRouterAsyncInferenceOutputConfigArgs {
+        /**
+         * The AWS KMS key that encrypts the results. If any destination is in a different account or Region from the Inference Router, use a key ARN or an alias ARN.
+         */
+        kmsKeyId?: pulumi.Input<string | undefined>;
+        notificationConfig?: pulumi.Input<inputs.sagemaker.InferenceRouterAsyncInferenceNotificationConfigArgs | undefined>;
+        /**
+         * The Amazon S3 location for failed requests. It can be in any Region and account.
+         */
+        s3FailurePath: pulumi.Input<string>;
+        /**
+         * The Amazon S3 location for successful results. It can be in any Region and account.
+         */
+        s3OutputPath: pulumi.Input<string>;
+    }
+
+    /**
+     * One placement of a routing target's model. ResourceArn is the destination's identity: changing it is a removal plus an addition.
+     */
+    export interface InferenceRouterDestinationArgs {
+        /**
+         * The ARN of a SageMaker endpoint or inference component that serves the routing target. It can be in any Region and account within the Inference Router's partition.
+         */
+        resourceArn: pulumi.Input<string>;
+    }
+
+    /**
+     * A named logical model within the Inference Router. Callers pass Name on the inference request to select which model serves it.
+     */
+    export interface InferenceRouterRoutingTargetArgs {
+        asyncInferenceConfig?: pulumi.Input<inputs.sagemaker.InferenceRouterAsyncInferenceConfigArgs | undefined>;
+        /**
+         * The endpoints and inference components that serve this routing target.
+         */
+        destinations: pulumi.Input<pulumi.Input<inputs.sagemaker.InferenceRouterDestinationArgs>[]>;
+        /**
+         * The logical model name a caller passes at invoke time. Unique within an Inference Router.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * How the router prefers this routing target's destinations. LocalRegionFirst (the default) uses destinations in the router's Region first, then the others, each group in the order listed. InstancePoolOrder, for asynchronous routing targets only, tries destinations in order of the best instance pool they can serve from now. In both, degraded destinations are used after the others. If omitted, LocalRegionFirst is used and returned.
+         */
+        routingPreference?: pulumi.Input<enums.sagemaker.InferenceRouterRoutingTargetRoutingPreference | undefined>;
     }
 
     /**
@@ -131226,6 +138633,27 @@ export namespace scheduler {
     }
 
     /**
+     * EventBridge PutEvent V2 predefined target type
+     */
+    export interface ScheduleEventBridgePutEventsV2ParametersArgs {
+        /**
+         * Free-form string, with a maximum of 128 characters, used to decide what fields to expect in the event detail.
+         */
+        detailType: pulumi.Input<string>;
+        /**
+         * The source of the event.
+         */
+        source: pulumi.Input<string>;
+    }
+
+    /**
+     * EventBridge PutRawEvent predefined target type
+     */
+    export interface ScheduleEventBridgePutRawEventsParametersArgs {
+        metadata?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    }
+
+    /**
      * Flexible time window allows configuration of a window within which a schedule can be invoked
      */
     export interface ScheduleFlexibleTimeWindowArgs {
@@ -131357,6 +138785,8 @@ export namespace scheduler {
          * The templated target type for the EventBridge [`PutEvents`](https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PutEvents.html) API operation.
          */
         eventBridgeParameters?: pulumi.Input<inputs.scheduler.ScheduleEventBridgeParametersArgs | undefined>;
+        eventBridgePutEventsV2Parameters?: pulumi.Input<inputs.scheduler.ScheduleEventBridgePutEventsV2ParametersArgs | undefined>;
+        eventBridgePutRawEventsParameters?: pulumi.Input<inputs.scheduler.ScheduleEventBridgePutRawEventsParametersArgs | undefined>;
         /**
          * The text, or well-formed JSON, passed to the target. If you are configuring a templated Lambda, AWS Step Functions, or Amazon EventBridge target, the input must be a well-formed JSON. For all other target types, a JSON is not required. If you do not specify anything for this field, EventBridge Scheduler delivers a default notification to the target.
          */
@@ -131416,6 +138846,14 @@ export namespace secretsmanager {
          * The ARN of the KMS key that Secrets Manager used to encrypt the superuser secret, if you use the alternating users strategy and the superuser secret is encrypted with a customer managed key. You don't need to specify this property if the superuser secret is encrypted using the key aws/secretsmanager. CloudFormation grants the execution role for the Lambda rotation function Decrypt, DescribeKey, and GenerateDataKey permission to the key in this property.
          */
         masterSecretKmsKeyArn?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of an IAM managed policy to use as the permissions boundary for the execution role that CloudFormation creates for the Lambda rotation function.
+         */
+        permissionsBoundaryArn?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of an IAM role to use as this function's execution role. If a role isn't specified, one is created for you automatically. This parameter cannot be used together with PermissionsBoundaryArn.
+         */
+        roleArn?: pulumi.Input<string | undefined>;
         /**
          * The name of the Lambda rotation function.
          */
@@ -131923,6 +139361,10 @@ export namespace securityagent {
          */
         actors?: pulumi.Input<pulumi.Input<inputs.securityagent.PentestActorArgs>[] | undefined>;
         /**
+         * Client certificates that AWS Security Agent presents to target hosts that require mutual TLS (mTLS)
+         */
+        clientCertificates?: pulumi.Input<pulumi.Input<inputs.securityagent.PentestClientCertificateArgs>[] | undefined>;
+        /**
          * List of documents providing additional context for the pentest
          */
         documents?: pulumi.Input<pulumi.Input<inputs.securityagent.PentestDocumentInfoArgs>[] | undefined>;
@@ -131984,6 +139426,24 @@ export namespace securityagent {
          * Whether CI/CD pentesting is enabled. When enabled, the pentest must have at least one entry in Assets.IntegratedRepositories
          */
         enabled: pulumi.Input<boolean>;
+    }
+
+    /**
+     * Client certificate presented during the TLS handshake to the hosts it applies to
+     */
+    export interface PentestClientCertificateArgs {
+        /**
+         * Name of the client certificate, unique within the pentest
+         */
+        name: pulumi.Input<string>;
+        /**
+         * Target hosts the certificate applies to, as https://host[:port] origins
+         */
+        origins: pulumi.Input<pulumi.Input<string>[]>;
+        /**
+         * ARN of the Secrets Manager secret that holds the certificate and private key
+         */
+        secretArn: pulumi.Input<string>;
     }
 
     /**
@@ -132423,7 +139883,8 @@ export namespace securityhub {
         /**
          * The condition to apply to a string value when filtering Security Hub CSPM findings.
          *  To search for values that have the filter value, use one of the following comparison operators:
-         *   +  To search for values that include the filter value, use ``CONTAINS``. For example, the filter ``Title CONTAINS CloudFront`` matches findings that have a ``Title`` that includes the string CloudFront.
+         *   +  To search for values that include the filter value, use ``CONTAINS``. For example, the filter ``Title CONTAINS CloudFront`` matches findings that have a ``Title`` that includes the string ``CloudFront``.
+         *   +  To search for values that contain a word matching the filter value, regardless of case, use ``CONTAINS_WORD``. For example, the filter ``Title CONTAINS_WORD lambda`` matches a finding whose ``Title`` is ``GuardDuty Lambda Protection``, because the ``Title`` contains the word Lambda. Including special characters in the filter value might produce unexpected search results.
          *   +  To search for values that exactly match the filter value, use ``EQUALS``. For example, the filter ``AwsAccountId EQUALS 123456789012`` only matches findings that have an account ID of ``123456789012``.
          *   +  To search for values that start with the filter value, use ``PREFIX``. For example, the filter ``ResourceRegion PREFIX us`` matches findings that have a ``ResourceRegion`` that starts with ``us``. A ``ResourceRegion`` that starts with a different value, such as ``af``, ``ap``, or ``ca``, doesn't match.
          *
@@ -133121,8 +140582,23 @@ export namespace securityhub {
         scopeValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
+    export interface ConnectorGcpProviderConfigurationArgs {
+        awsConfigConnectorArn: pulumi.Input<string>;
+        gcpRegions: pulumi.Input<pulumi.Input<string>[]>;
+        scopeConfiguration: pulumi.Input<inputs.securityhub.ConnectorGcpScopeConfigurationArgs>;
+    }
+
+    export interface ConnectorGcpScopeConfigurationArgs {
+        scopeType: pulumi.Input<enums.securityhub.ConnectorGcpScopeConfigurationScopeType>;
+        scopeValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * The CSPM provider configuration for the connector
+     */
     export interface ConnectorProviderArgs {
-        azure: pulumi.Input<inputs.securityhub.ConnectorAzureProviderConfigurationArgs>;
+        azure?: pulumi.Input<inputs.securityhub.ConnectorAzureProviderConfigurationArgs | undefined>;
+        gcp?: pulumi.Input<inputs.securityhub.ConnectorGcpProviderConfigurationArgs | undefined>;
     }
 
     /**
@@ -133155,6 +140631,35 @@ export namespace securityhub {
     }
 
     /**
+     * The configuration settings required to establish an integration between AWS Security Hub and GCP
+     */
+    export interface ConnectorV2GcpProviderConfigurationArgs {
+        /**
+         * The ARN of the AWS Config connector used for the GCP integration
+         */
+        awsConfigConnectorArn: pulumi.Input<string>;
+        /**
+         * The list of GCP regions to include in the connector scope
+         */
+        gcpRegions: pulumi.Input<pulumi.Input<string>[]>;
+        scopeConfiguration: pulumi.Input<inputs.securityhub.ConnectorV2GcpScopeConfigurationArgs>;
+    }
+
+    /**
+     * The scope configuration for a GCP connector
+     */
+    export interface ConnectorV2GcpScopeConfigurationArgs {
+        /**
+         * The scope type for the GCP connector
+         */
+        scopeType: pulumi.Input<enums.securityhub.ConnectorV2GcpScopeConfigurationScopeType>;
+        /**
+         * The list of scope values for the GCP connector
+         */
+        scopeValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
      * The initial configuration settings required to establish an integration between Security Hub and Jira Cloud
      */
     export interface ConnectorV2JiraCloudProviderConfigurationArgs {
@@ -133169,6 +140674,7 @@ export namespace securityhub {
      */
     export interface ConnectorV2ProviderArgs {
         azure?: pulumi.Input<inputs.securityhub.ConnectorV2AzureProviderConfigurationArgs | undefined>;
+        gcp?: pulumi.Input<inputs.securityhub.ConnectorV2GcpProviderConfigurationArgs | undefined>;
         jiraCloud?: pulumi.Input<inputs.securityhub.ConnectorV2JiraCloudProviderConfigurationArgs | undefined>;
         serviceNow?: pulumi.Input<inputs.securityhub.ConnectorV2ServiceNowProviderConfigurationArgs | undefined>;
     }
@@ -133188,7 +140694,7 @@ export namespace securityhub {
     }
 
     /**
-     * Configuration for the Network Scanning opt-in feature of Security Hub V2. Network Scanning is available in the AWS commercial partition only; specifying this property in another partition, such as AWS GovCloud (US) or China, fails. This property is desired state: if you remove it from a stack that previously set it, the feature is disabled. If a stack has never set it, the feature is left as-is, so a stack that does not manage Network Scanning will not disable it. Network Scanning requires Security Hub V2 to be enabled in the same account and Region.
+     * Configuration for the Network Scanning opt-in feature of Security Hub V2. Network Scanning is available in the AWS commercial and AWS GovCloud (US) partitions only; specifying this property in another partition, such as China, fails. This property is desired state: if you remove it from a stack that previously set it, the feature is disabled. If a stack has never set it, the feature is left as-is. A rollback enables it again when the restored template declares it ENABLED, unless an organization policy or the account's current Security Hub configuration prevents it, and leaves it as-is when no template declared it. Network Scanning requires Security Hub V2 to be enabled in the same account and Region.
      */
     export interface HubV2NetworkScanningArgs {
         /**
@@ -135694,10 +143200,11 @@ export namespace ssm {
     }
 
     /**
-     * The configuration for the cloud connector. Currently supports Azure.
+     * The configuration for the cloud connector. Exactly one of AzureConfiguration or GcpConfiguration.
      */
     export interface CloudConnectorConfigurationArgs {
-        azureConfiguration: pulumi.Input<inputs.ssm.CloudConnectorAzureConfigurationArgs>;
+        azureConfiguration?: pulumi.Input<inputs.ssm.CloudConnectorAzureConfigurationArgs | undefined>;
+        gcpConfiguration?: pulumi.Input<inputs.ssm.CloudConnectorGcpConfigurationArgs | undefined>;
     }
 
     /**
@@ -135708,6 +143215,49 @@ export namespace ssm {
          * List of Azure subscriptions.
          */
         subscriptions: pulumi.Input<pulumi.Input<inputs.ssm.CloudConnectorAzureSubscriptionArgs>[]>;
+    }
+
+    /**
+     * Configuration for connecting to Google Cloud.
+     */
+    export interface CloudConnectorGcpConfigurationArgs {
+        /**
+         * The GCP organization ID. Required when Targets is omitted, which targets the entire organization. Cannot be changed after creation.
+         */
+        organizationId?: pulumi.Input<string | undefined>;
+        /**
+         * The GCP service account the connector impersonates. Its project is the connector's management project. Cannot be changed after creation.
+         */
+        serviceAccountEmail: pulumi.Input<string>;
+        targets?: pulumi.Input<inputs.ssm.CloudConnectorGcpConfigurationTargetsArgs | undefined>;
+        /**
+         * The resource name of the workload identity pool provider that trusts the connector's IAM role.
+         */
+        workloadIdentityPoolProvider: pulumi.Input<string>;
+    }
+
+    /**
+     * The targets for the cloud connector. If omitted, the entire organization is targeted.
+     */
+    export interface CloudConnectorGcpConfigurationTargetsArgs {
+        /**
+         * List of GCP projects.
+         */
+        projects: pulumi.Input<pulumi.Input<inputs.ssm.CloudConnectorGcpProjectArgs>[]>;
+    }
+
+    /**
+     * A GCP project with its ID and optional display name.
+     */
+    export interface CloudConnectorGcpProjectArgs {
+        /**
+         * The display name of the GCP project.
+         */
+        projectDisplayName?: pulumi.Input<string | undefined>;
+        /**
+         * The GCP project ID.
+         */
+        projectId: pulumi.Input<string>;
     }
 
     export interface DocumentAttachmentsSourceArgs {
@@ -137995,6 +145545,7 @@ export namespace transfer {
          * > If you want to preserve the original timestamp for your file, and modify other file attributes using `SETSTAT` , you can use Amazon EFS as backend storage with Transfer Family.
          */
         setStatOption?: pulumi.Input<enums.transfer.ServerSetStatOption | undefined>;
+        sftpPorts?: pulumi.Input<pulumi.Input<inputs.transfer.ServerSftpPortWithOptionsArgs>[] | undefined>;
         /**
          * A property used with Transfer Family servers that use the FTPS protocol. TLS Session Resumption provides a mechanism to resume or share a negotiated secret key between the control and data connection for an FTPS session. `TlsSessionResumptionMode` determines whether or not the server resumes recent, negotiated sessions through a unique session ID. This property is available during `CreateServer` and `UpdateServer` calls. If a `TlsSessionResumptionMode` value is not specified during `CreateServer` , it is set to `ENFORCED` by default.
          *
@@ -138021,6 +145572,11 @@ export namespace transfer {
          * By default, home directory mappings have a `TYPE` of `DIRECTORY` . If you enable this option, you would then need to explicitly set the `HomeDirectoryMapEntry` `Type` to `FILE` if you want a mapping to have a file target.
          */
         directoryListingOptimization?: pulumi.Input<enums.transfer.ServerDirectoryListingOptimization | undefined>;
+    }
+
+    export interface ServerSftpPortWithOptionsArgs {
+        communicationMode?: pulumi.Input<enums.transfer.ServerCommunicationMode | undefined>;
+        sftpPort: pulumi.Input<number>;
     }
 
     export interface ServerWorkflowDetailArgs {
@@ -138565,7 +146121,13 @@ export namespace vpclattice {
         weight?: pulumi.Input<number | undefined>;
     }
 
+    /**
+     * The CIDR ranges that make up a CIDR resource configuration. Only valid when ResourceConfigurationType is CIDR, and the resource gateway must have ResourceConfigDnsResolution set to IN_VPC.
+     */
     export interface ResourceConfigurationCidrResourceArgs {
+        /**
+         * The IPv4 CIDR ranges reachable through this resource configuration, in CIDR notation (for example, 10.0.0.0/24).
+         */
         cidrRanges: pulumi.Input<pulumi.Input<string>[]>;
     }
 
@@ -139122,6 +146684,30 @@ export namespace wafv2 {
     }
 
     /**
+     * Per-chain price configuration for a connected account. The deposit address is provisioned by the payments provider and is not specified here.
+     */
+    export interface RuleGroupConnectedAccountChainConfigArgs {
+        chain: pulumi.Input<enums.wafv2.RuleGroupConnectedAccountChain>;
+        prices: pulumi.Input<pulumi.Input<inputs.wafv2.RuleGroupConnectedAccountPriceArgs>[]>;
+    }
+
+    /**
+     * Configuration for a single connected account and the chains it accepts payment on.
+     */
+    export interface RuleGroupConnectedAccountConfigArgs {
+        connectedAccountArn: pulumi.Input<string>;
+        paymentNetworks: pulumi.Input<pulumi.Input<inputs.wafv2.RuleGroupConnectedAccountChainConfigArgs>[]>;
+    }
+
+    /**
+     * A connected-account price configuration. The payment provider rejects amounts below $0.01 and does not support sub-cent amounts.
+     */
+    export interface RuleGroupConnectedAccountPriceArgs {
+        amount: pulumi.Input<string>;
+        currency: pulumi.Input<enums.wafv2.RuleGroupCryptoCurrency>;
+    }
+
+    /**
      * The pattern to look for in the request cookies.
      */
     export interface RuleGroupCookieMatchPatternArgs {
@@ -139641,6 +147227,7 @@ export namespace wafv2 {
      * Configures monetization for the web ACL or rule group.
      */
     export interface RuleGroupMonetizationConfigArgs {
+        connectedAccountConfigs?: pulumi.Input<pulumi.Input<inputs.wafv2.RuleGroupConnectedAccountConfigArgs>[] | undefined>;
         cryptoConfig?: pulumi.Input<inputs.wafv2.RuleGroupCryptoConfigArgs | undefined>;
         currencyMode?: pulumi.Input<enums.wafv2.RuleGroupCurrencyMode | undefined>;
     }
@@ -140314,6 +147901,13 @@ export namespace wafv2 {
         customRequestHandling?: pulumi.Input<inputs.wafv2.WebAclCustomRequestHandlingArgs | undefined>;
     }
 
+    /**
+     * Configures whether AWS WAF may store request logs for this web ACL outside its origin Region for analytics. Omit to use the default for the scope.
+     */
+    export interface WebAclAnalyticsConfigArgs {
+        mode: pulumi.Input<enums.wafv2.WebAclAnalyticsMode>;
+    }
+
     export interface WebAclAndStatementArgs {
         /**
          * The statements to combine with AND logic. You can use any statements that can be nested.
@@ -140354,6 +147948,7 @@ export namespace wafv2 {
      * AssociationConfig for body inspection
      */
     export interface WebAclAssociationConfigArgs {
+        challengeJavascriptSdkInjection?: pulumi.Input<{[key: string]: pulumi.Input<inputs.wafv2.WebAclChallengeJavascriptSdkInjectionConfigArgs>} | undefined>;
         /**
          * Customizes the maximum size of the request body that your protected CloudFront, API Gateway, Amazon Cognito, App Runner, and Verified Access resources forward to AWS WAF for inspection. The default size is 16 KB (16,384 bytes). You can change the setting for any of the available resource types.
          *
@@ -140608,6 +148203,12 @@ export namespace wafv2 {
     }
 
     /**
+     * Configures the challenge JavaScript SDK injection for the associated resource.
+     */
+    export interface WebAclChallengeJavascriptSdkInjectionConfigArgs {
+    }
+
+    /**
      * Client side action config for AntiDDOS AMR.
      */
     export interface WebAclClientSideActionArgs {
@@ -140669,6 +148270,30 @@ export namespace wafv2 {
          * You can enable or disable the use of these rules, and you can configure how to use them when they are enabled.
          */
         challenge: pulumi.Input<inputs.wafv2.WebAclClientSideActionArgs>;
+    }
+
+    /**
+     * Per-chain price configuration for a connected account. The deposit address is provisioned by the payments provider and is not specified here.
+     */
+    export interface WebAclConnectedAccountChainConfigArgs {
+        chain: pulumi.Input<enums.wafv2.WebAclConnectedAccountChain>;
+        prices: pulumi.Input<pulumi.Input<inputs.wafv2.WebAclConnectedAccountPriceArgs>[]>;
+    }
+
+    /**
+     * Configuration for a single connected account and the chains it accepts payment on.
+     */
+    export interface WebAclConnectedAccountConfigArgs {
+        connectedAccountArn: pulumi.Input<string>;
+        paymentNetworks: pulumi.Input<pulumi.Input<inputs.wafv2.WebAclConnectedAccountChainConfigArgs>[]>;
+    }
+
+    /**
+     * A connected-account price configuration. The payment provider rejects amounts below $0.01 and does not support sub-cent amounts.
+     */
+    export interface WebAclConnectedAccountPriceArgs {
+        amount: pulumi.Input<string>;
+        currency: pulumi.Input<enums.wafv2.WebAclCryptoCurrency>;
     }
 
     /**
@@ -141328,6 +148953,7 @@ export namespace wafv2 {
      * Configures monetization for the web ACL or rule group.
      */
     export interface WebAclMonetizationConfigArgs {
+        connectedAccountConfigs?: pulumi.Input<pulumi.Input<inputs.wafv2.WebAclConnectedAccountConfigArgs>[] | undefined>;
         cryptoConfig?: pulumi.Input<inputs.wafv2.WebAclCryptoConfigArgs | undefined>;
         currencyMode?: pulumi.Input<enums.wafv2.WebAclCurrencyMode | undefined>;
     }
@@ -142876,6 +150502,13 @@ export namespace wisdom {
          * The custom word text.
          */
         text: pulumi.Input<string>;
+    }
+
+    export interface AiPromptAiPromptInferenceConfigurationArgs {
+        maxTokensToSample?: pulumi.Input<number | undefined>;
+        temperature?: pulumi.Input<number | undefined>;
+        topK?: pulumi.Input<number | undefined>;
+        topP?: pulumi.Input<number | undefined>;
     }
 
     export interface AiPromptAiPromptTemplateConfigurationArgs {

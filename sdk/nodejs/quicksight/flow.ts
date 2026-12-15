@@ -61,6 +61,10 @@ export class Flow extends pulumi.CustomResource {
     declare public readonly permissions: pulumi.Output<outputs.quicksight.FlowPermission[] | undefined>;
     declare public /*out*/ readonly publishState: pulumi.Output<enums.quicksight.FlowPublishState>;
     declare public /*out*/ readonly stepAliases: pulumi.Output<outputs.quicksight.FlowStepAliasMapping[]>;
+    /**
+     * A list of key-value pairs to associate with the flow resource.
+     */
+    declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
 
     /**
      * Create a Flow resource with the given unique name, arguments, and options.
@@ -84,6 +88,7 @@ export class Flow extends pulumi.CustomResource {
             resourceInputs["flowDefinition"] = args?.flowDefinition;
             resourceInputs["name"] = args?.name;
             resourceInputs["permissions"] = args?.permissions;
+            resourceInputs["tags"] = args?.tags;
             resourceInputs["arn"] = undefined /*out*/;
             resourceInputs["createdTime"] = undefined /*out*/;
             resourceInputs["flowId"] = undefined /*out*/;
@@ -102,6 +107,7 @@ export class Flow extends pulumi.CustomResource {
             resourceInputs["permissions"] = undefined /*out*/;
             resourceInputs["publishState"] = undefined /*out*/;
             resourceInputs["stepAliases"] = undefined /*out*/;
+            resourceInputs["tags"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const replaceOnChanges = { replaceOnChanges: ["awsAccountId"] };
@@ -122,4 +128,8 @@ export interface FlowArgs {
     flowDefinition: any;
     name?: pulumi.Input<string | undefined>;
     permissions?: pulumi.Input<pulumi.Input<inputs.quicksight.FlowPermissionArgs>[] | undefined>;
+    /**
+     * A list of key-value pairs to associate with the flow resource.
+     */
+    tags?: pulumi.Input<pulumi.Input<inputs.TagArgs>[] | undefined>;
 }

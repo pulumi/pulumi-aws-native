@@ -91,6 +91,9 @@ namespace Pulumi.AwsNative.Ec2
         [Output("multiAttachEnabled")]
         public Output<bool?> MultiAttachEnabled { get; private set; } = null!;
 
+        [Output("multiAvailabilityZoneConfiguration")]
+        public Output<Outputs.VolumeMultiAvailabilityZoneConfiguration?> MultiAvailabilityZoneConfiguration { get; private set; } = null!;
+
         /// <summary>
         /// The Amazon Resource Name (ARN) of the Outpost on which to create the volume.
         ///  If you intend to use a volume with an instance running on an outpost, then you must create the volume on the same outpost as the instance. You can't use a volume created in an AWS Region with an instance on an AWS outpost, or the other way around.
@@ -140,6 +143,9 @@ namespace Pulumi.AwsNative.Ec2
         /// </summary>
         [Output("throughput")]
         public Output<int?> Throughput { get; private set; } = null!;
+
+        [Output("trimOnAttach")]
+        public Output<string?> TrimOnAttach { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the volume.
@@ -282,6 +288,9 @@ namespace Pulumi.AwsNative.Ec2
         [Input("multiAttachEnabled")]
         public Input<bool>? MultiAttachEnabled { get; set; }
 
+        [Input("multiAvailabilityZoneConfiguration")]
+        public Input<Inputs.VolumeMultiAvailabilityZoneConfigurationArgs>? MultiAvailabilityZoneConfiguration { get; set; }
+
         /// <summary>
         /// The Amazon Resource Name (ARN) of the Outpost on which to create the volume.
         ///  If you intend to use a volume with an instance running on an outpost, then you must create the volume on the same outpost as the instance. You can't use a volume created in an AWS Region with an instance on an AWS outpost, or the other way around.
@@ -337,6 +346,9 @@ namespace Pulumi.AwsNative.Ec2
         /// </summary>
         [Input("throughput")]
         public Input<int>? Throughput { get; set; }
+
+        [Input("trimOnAttach")]
+        public Input<string>? TrimOnAttach { get; set; }
 
         /// <summary>
         /// Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as *volume initialization*. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.

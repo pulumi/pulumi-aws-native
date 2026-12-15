@@ -15,11 +15,20 @@ namespace Pulumi.AwsNative.Connect.Inputs
     /// </summary>
     public sealed class EvaluationFormItemEnablementSourceValueArgs : global::Pulumi.ResourceArgs
     {
+        [Input("booleanValue")]
+        public Input<bool>? BooleanValue { get; set; }
+
+        [Input("numericValue")]
+        public Input<double>? NumericValue { get; set; }
+
         /// <summary>
         /// A referenceId of the source value.
         /// </summary>
         [Input("refId")]
         public Input<string>? RefId { get; set; }
+
+        [Input("stringValue")]
+        public Input<string>? StringValue { get; set; }
 
         /// <summary>
         /// A type of source item value.

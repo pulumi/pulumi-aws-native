@@ -7,6 +7,10 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from ._enums import *
+from .bill_estimate import *
 from .bill_scenario import *
+from .get_bill_estimate import *
 from .get_bill_scenario import *
+from .get_workload_estimate import *
+from .workload_estimate import *
 from . import outputs

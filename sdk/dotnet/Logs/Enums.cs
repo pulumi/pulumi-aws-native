@@ -25,6 +25,7 @@ namespace Pulumi.AwsNative.Logs
         public static AccountPolicyPolicyType FieldIndexPolicy { get; } = new AccountPolicyPolicyType("FIELD_INDEX_POLICY");
         public static AccountPolicyPolicyType TransformerPolicy { get; } = new AccountPolicyPolicyType("TRANSFORMER_POLICY");
         public static AccountPolicyPolicyType MetricExtractionPolicy { get; } = new AccountPolicyPolicyType("METRIC_EXTRACTION_POLICY");
+        public static AccountPolicyPolicyType RetentionPolicy { get; } = new AccountPolicyPolicyType("RETENTION_POLICY");
 
         public static bool operator ==(AccountPolicyPolicyType left, AccountPolicyPolicyType right) => left.Equals(right);
         public static bool operator !=(AccountPolicyPolicyType left, AccountPolicyPolicyType right) => !left.Equals(right);
@@ -248,6 +249,7 @@ namespace Pulumi.AwsNative.Logs
         public static LogGroupClass Standard { get; } = new LogGroupClass("STANDARD");
         public static LogGroupClass InfrequentAccess { get; } = new LogGroupClass("INFREQUENT_ACCESS");
         public static LogGroupClass Delivery { get; } = new LogGroupClass("DELIVERY");
+        public static LogGroupClass Essentials { get; } = new LogGroupClass("ESSENTIALS");
 
         public static bool operator ==(LogGroupClass left, LogGroupClass right) => left.Equals(right);
         public static bool operator !=(LogGroupClass left, LogGroupClass right) => !left.Equals(right);

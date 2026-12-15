@@ -9,5 +9,9 @@ import typing
 from ._enums import *
 from .campaign import *
 from .get_campaign import *
+from .get_instance_integration import *
+from .get_instance_onboarding import *
+from .instance_integration import *
+from .instance_onboarding import *
 from ._inputs import *
 from . import outputs

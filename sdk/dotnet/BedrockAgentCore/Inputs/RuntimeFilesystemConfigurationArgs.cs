@@ -21,6 +21,9 @@ namespace Pulumi.AwsNative.BedrockAgentCore.Inputs
         [Input("efsAccessPoint")]
         public Input<Inputs.RuntimeEfsAccessPointConfigurationArgs>? EfsAccessPoint { get; set; }
 
+        [Input("s3BucketMount")]
+        public Input<Inputs.RuntimeS3BucketMountConfigurationArgs>? S3BucketMount { get; set; }
+
         [Input("s3FilesAccessPoint")]
         public Input<Inputs.RuntimeS3FilesAccessPointConfigurationArgs>? S3FilesAccessPoint { get; set; }
 

@@ -24,6 +24,9 @@ __all__ = [
     'ClusterNodeProvisioningMode',
     'ClusterNodeRecovery',
     'ClusterOrchestratorSlurmConfigSlurmConfigStrategy',
+    'ClusterSchedulerConfigSchedulerConfigFairShare',
+    'ClusterSchedulerConfigSchedulerConfigIdleResourceSharing',
+    'ClusterSchedulerConfigStatus',
     'ClusterSharedEnvironmentConfigFSxLustreDeletionPolicy',
     'ClusterSlurmConfigNodeType',
     'ClusterStatus',
@@ -57,6 +60,7 @@ __all__ = [
     'DomainUnifiedStudioSettingsStudioWebPortalAccess',
     'DomainUserSettingsAutoMountHomeEfs',
     'DomainUserSettingsStudioWebPortal',
+    'ExtensionStatus',
     'FeatureGroupFeatureDefinitionFeatureType',
     'FeatureGroupStorageType',
     'FeatureGroupTableFormat',
@@ -75,6 +79,8 @@ __all__ = [
     'InferenceExperimentModelInfrastructureConfigInfrastructureType',
     'InferenceExperimentStatus',
     'InferenceExperimentType',
+    'InferenceRouterRoutingTargetRoutingPreference',
+    'InferenceRouterStatus',
     'MlflowAppModelRegistrationMode',
     'MlflowAppStatus',
     'MlflowTrackingServerTrackingServerSize',
@@ -434,6 +440,7 @@ class ClusterDeepHealthCheckType(_builtins.str, Enum):
     """
     INSTANCE_STRESS = "InstanceStress"
     INSTANCE_CONNECTIVITY = "InstanceConnectivity"
+    MULTI_NODE_TRAINING_VALIDATION = "MultiNodeTrainingValidation"
 
 
 @pulumi.type_token("aws-native:sagemaker:ClusterKubernetesTaintEffect")
@@ -480,6 +487,43 @@ class ClusterOrchestratorSlurmConfigSlurmConfigStrategy(_builtins.str, Enum):
     OVERWRITE = "Overwrite"
     MANAGED = "Managed"
     MERGE = "Merge"
+
+
+@pulumi.type_token("aws-native:sagemaker:ClusterSchedulerConfigSchedulerConfigFairShare")
+class ClusterSchedulerConfigSchedulerConfigFairShare(_builtins.str, Enum):
+    """
+    When enabled, entities borrow idle compute based on assigned FairShareWeight.
+    """
+    ENABLED = "Enabled"
+    DISABLED = "Disabled"
+
+
+@pulumi.type_token("aws-native:sagemaker:ClusterSchedulerConfigSchedulerConfigIdleResourceSharing")
+class ClusterSchedulerConfigSchedulerConfigIdleResourceSharing(_builtins.str, Enum):
+    """
+    Configuration for sharing idle compute resources across entities.
+    """
+    ENABLED = "Enabled"
+    DISABLED = "Disabled"
+
+
+@pulumi.type_token("aws-native:sagemaker:ClusterSchedulerConfigStatus")
+class ClusterSchedulerConfigStatus(_builtins.str, Enum):
+    """
+    Status of the cluster policy.
+    """
+    CREATING = "Creating"
+    CREATE_FAILED = "CreateFailed"
+    CREATE_ROLLBACK_FAILED = "CreateRollbackFailed"
+    CREATED = "Created"
+    UPDATING = "Updating"
+    UPDATE_FAILED = "UpdateFailed"
+    UPDATE_ROLLBACK_FAILED = "UpdateRollbackFailed"
+    UPDATED = "Updated"
+    DELETING = "Deleting"
+    DELETE_FAILED = "DeleteFailed"
+    DELETE_ROLLBACK_FAILED = "DeleteRollbackFailed"
+    DELETED = "Deleted"
 
 
 @pulumi.type_token("aws-native:sagemaker:ClusterSharedEnvironmentConfigFSxLustreDeletionPolicy")
@@ -1013,6 +1057,21 @@ class DomainUserSettingsStudioWebPortal(_builtins.str, Enum):
     DISABLED = "DISABLED"
 
 
+@pulumi.type_token("aws-native:sagemaker:ExtensionStatus")
+class ExtensionStatus(_builtins.str, Enum):
+    """
+    The current status of the extension. CloudFormation doesn't wait for the extension to finish installing or updating on the cluster nodes. To check progress, use Status and NodeSummary.
+    """
+    CREATING = "Creating"
+    ACTIVE = "Active"
+    CREATE_FAILED = "CreateFailed"
+    UPDATING = "Updating"
+    DELETING = "Deleting"
+    DELETE_FAILED = "DeleteFailed"
+    DEGRADED = "Degraded"
+    UPDATE_FAILED = "UpdateFailed"
+
+
 @pulumi.type_token("aws-native:sagemaker:FeatureGroupFeatureDefinitionFeatureType")
 class FeatureGroupFeatureDefinitionFeatureType(_builtins.str, Enum):
     """
@@ -1183,6 +1242,27 @@ class InferenceExperimentType(_builtins.str, Enum):
     The type of the inference experiment that you want to run.
     """
     SHADOW_MODE = "ShadowMode"
+
+
+@pulumi.type_token("aws-native:sagemaker:InferenceRouterRoutingTargetRoutingPreference")
+class InferenceRouterRoutingTargetRoutingPreference(_builtins.str, Enum):
+    """
+    How the router prefers this routing target's destinations. LocalRegionFirst (the default) uses destinations in the router's Region first, then the others, each group in the order listed. InstancePoolOrder, for asynchronous routing targets only, tries destinations in order of the best instance pool they can serve from now. In both, degraded destinations are used after the others. If omitted, LocalRegionFirst is used and returned.
+    """
+    LOCAL_REGION_FIRST = "LocalRegionFirst"
+    INSTANCE_POOL_ORDER = "InstancePoolOrder"
+
+
+@pulumi.type_token("aws-native:sagemaker:InferenceRouterStatus")
+class InferenceRouterStatus(_builtins.str, Enum):
+    """
+    Where the Inference Router's most recent configuration write has got to. Writes commit synchronously; propagation to the data plane is asynchronous.
+    """
+    IN_SERVICE = "InService"
+    CREATING = "Creating"
+    UPDATING = "Updating"
+    FAILED = "Failed"
+    DELETING = "Deleting"
 
 
 @pulumi.type_token("aws-native:sagemaker:MlflowAppModelRegistrationMode")

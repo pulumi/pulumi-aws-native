@@ -64,6 +64,10 @@ namespace Pulumi.AwsNative.AgentRegistry
     public sealed class GetRegistryRecordResult
     {
         /// <summary>
+        /// The skill package that the registry stores for a skill record that synchronizes a skill package. The package's download URL isn't returned.
+        /// </summary>
+        public readonly Outputs.RegistryRecordArtifact? Artifact;
+        /// <summary>
         /// The timestamp when the registry record was created.
         /// </summary>
         public readonly string? CreatedAt;
@@ -91,6 +95,18 @@ namespace Pulumi.AwsNative.AgentRegistry
         /// </summary>
         public readonly string? Name;
         /// <summary>
+        /// The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+        /// </summary>
+        public readonly Pulumi.AwsNative.AgentRegistry.RegistryRecordQuarantineStatus? QuarantineStatus;
+        /// <summary>
+        /// The timestamp when the workload was quarantined.
+        /// </summary>
+        public readonly string? QuarantinedAt;
+        /// <summary>
+        /// The AWS account ID that quarantined the workload.
+        /// </summary>
+        public readonly string? QuarantinedBy;
+        /// <summary>
         /// The Amazon Resource Name (ARN) of the registry record.
         /// </summary>
         public readonly string? RecordArn;
@@ -108,6 +124,10 @@ namespace Pulumi.AwsNative.AgentRegistry
         public readonly string? RegistryArn;
         public readonly Pulumi.AwsNative.AgentRegistry.RegistryRecordStatus? Status;
         /// <summary>
+        /// The source that the registry last synchronized the record's skill content from, and the version that it read. Absent until the first successful synchronization.
+        /// </summary>
+        public readonly Outputs.RegistryRecordSynchronizedSource? SynchronizedSource;
+        /// <summary>
         /// Tags to assign to the registry record.
         /// </summary>
         public readonly ImmutableArray<Pulumi.AwsNative.Outputs.Tag> Tags;
@@ -118,6 +138,8 @@ namespace Pulumi.AwsNative.AgentRegistry
 
         [OutputConstructor]
         private GetRegistryRecordResult(
+            Outputs.RegistryRecordArtifact? artifact,
+
             string? createdAt,
 
             string? createdBy,
@@ -132,6 +154,12 @@ namespace Pulumi.AwsNative.AgentRegistry
 
             string? name,
 
+            Pulumi.AwsNative.AgentRegistry.RegistryRecordQuarantineStatus? quarantineStatus,
+
+            string? quarantinedAt,
+
+            string? quarantinedBy,
+
             string? recordArn,
 
             string? recordId,
@@ -142,10 +170,13 @@ namespace Pulumi.AwsNative.AgentRegistry
 
             Pulumi.AwsNative.AgentRegistry.RegistryRecordStatus? status,
 
+            Outputs.RegistryRecordSynchronizedSource? synchronizedSource,
+
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags,
 
             string? updatedAt)
         {
+            Artifact = artifact;
             CreatedAt = createdAt;
             CreatedBy = createdBy;
             CustomMetadata = customMetadata;
@@ -153,11 +184,15 @@ namespace Pulumi.AwsNative.AgentRegistry
             Descriptors = descriptors;
             DisplayName = displayName;
             Name = name;
+            QuarantineStatus = quarantineStatus;
+            QuarantinedAt = quarantinedAt;
+            QuarantinedBy = quarantinedBy;
             RecordArn = recordArn;
             RecordId = recordId;
             RecordVersion = recordVersion;
             RegistryArn = registryArn;
             Status = status;
+            SynchronizedSource = synchronizedSource;
             Tags = tags;
             UpdatedAt = updatedAt;
         }

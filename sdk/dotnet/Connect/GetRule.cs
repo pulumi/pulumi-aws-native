@@ -76,6 +76,10 @@ namespace Pulumi.AwsNative.Connect
         /// </summary>
         public readonly string? Name;
         /// <summary>
+        /// The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to enforce tag-based-access-control while applying rules.
+        /// </summary>
+        public readonly Outputs.RulePreEvaluationFilters? PreEvaluationFilters;
+        /// <summary>
         /// The publish status of the rule.
         ///  *Allowed values*: ``DRAFT`` | ``PUBLISHED``
         /// </summary>
@@ -84,6 +88,7 @@ namespace Pulumi.AwsNative.Connect
         /// The Amazon Resource Name (ARN) of the rule.
         /// </summary>
         public readonly string? RuleArn;
+        public readonly ImmutableArray<Pulumi.AwsNative.Connect.RuleCapabilityTiersItem> RuleCapabilityTiers;
         /// <summary>
         /// The tags used to organize, track, or control access for this resource. For example, { "tags": {"key1":"value1", "key2":"value2"} }.
         /// </summary>
@@ -97,17 +102,23 @@ namespace Pulumi.AwsNative.Connect
 
             string? name,
 
+            Outputs.RulePreEvaluationFilters? preEvaluationFilters,
+
             Pulumi.AwsNative.Connect.RulePublishStatus? publishStatus,
 
             string? ruleArn,
+
+            ImmutableArray<Pulumi.AwsNative.Connect.RuleCapabilityTiersItem> ruleCapabilityTiers,
 
             ImmutableArray<Pulumi.AwsNative.Outputs.Tag> tags)
         {
             Actions = actions;
             Function = function;
             Name = name;
+            PreEvaluationFilters = preEvaluationFilters;
             PublishStatus = publishStatus;
             RuleArn = ruleArn;
+            RuleCapabilityTiers = ruleCapabilityTiers;
             Tags = tags;
         }
     }

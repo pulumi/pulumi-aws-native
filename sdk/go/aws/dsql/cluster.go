@@ -28,14 +28,20 @@ type Cluster struct {
 	Identifier pulumi.StringOutput `pulumi:"identifier"`
 	// The KMS key that encrypts data on the cluster.
 	KmsEncryptionKey pulumi.StringPtrOutput `pulumi:"kmsEncryptionKey"`
+	// The Advanced monitoring metric groups to enable on the cluster. Omit to enable none.
+	MetricGroups ClusterMetricGroupArrayOutput `pulumi:"metricGroups"`
 	// The Multi-region properties associated to this cluster.
 	MultiRegionProperties MultiRegionPropertiesPropertiesPtrOutput `pulumi:"multiRegionProperties"`
 	// The IAM policy applied to the cluster resource.
 	PolicyDocument pulumi.StringPtrOutput `pulumi:"policyDocument"`
 	// The version number of the cluster's resource based policy
 	PolicyVersion pulumi.StringOutput `pulumi:"policyVersion"`
+	// The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+	RecoveryPeriodInDays pulumi.IntPtrOutput `pulumi:"recoveryPeriodInDays"`
 	// The Amazon Resource Name (ARN) for the cluster.
 	ResourceArn pulumi.StringOutput `pulumi:"resourceArn"`
+	// Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+	Source SourcePropertiesPtrOutput `pulumi:"source"`
 	// The status of the cluster.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A map of key and value pairs this cluster is tagged with.
@@ -53,6 +59,10 @@ func NewCluster(ctx *pulumi.Context,
 		args = &ClusterArgs{}
 	}
 
+	replaceOnChanges := pulumi.ReplaceOnChanges([]string{
+		"source",
+	})
+	opts = append(opts, replaceOnChanges)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource Cluster
 	err := ctx.RegisterResource("aws-native:dsql:Cluster", name, args, &resource, opts...)
@@ -96,10 +106,16 @@ type clusterArgs struct {
 	DeletionProtectionEnabled *bool `pulumi:"deletionProtectionEnabled"`
 	// The KMS key that encrypts data on the cluster.
 	KmsEncryptionKey *string `pulumi:"kmsEncryptionKey"`
+	// The Advanced monitoring metric groups to enable on the cluster. Omit to enable none.
+	MetricGroups []ClusterMetricGroup `pulumi:"metricGroups"`
 	// The Multi-region properties associated to this cluster.
 	MultiRegionProperties *MultiRegionPropertiesProperties `pulumi:"multiRegionProperties"`
 	// The IAM policy applied to the cluster resource.
 	PolicyDocument *string `pulumi:"policyDocument"`
+	// The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+	RecoveryPeriodInDays *int `pulumi:"recoveryPeriodInDays"`
+	// Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+	Source *SourceProperties `pulumi:"source"`
 	// A map of key and value pairs this cluster is tagged with.
 	Tags []aws.Tag `pulumi:"tags"`
 }
@@ -110,10 +126,16 @@ type ClusterArgs struct {
 	DeletionProtectionEnabled pulumi.BoolPtrInput
 	// The KMS key that encrypts data on the cluster.
 	KmsEncryptionKey pulumi.StringPtrInput
+	// The Advanced monitoring metric groups to enable on the cluster. Omit to enable none.
+	MetricGroups ClusterMetricGroupArrayInput
 	// The Multi-region properties associated to this cluster.
 	MultiRegionProperties MultiRegionPropertiesPropertiesPtrInput
 	// The IAM policy applied to the cluster resource.
 	PolicyDocument pulumi.StringPtrInput
+	// The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+	RecoveryPeriodInDays pulumi.IntPtrInput
+	// Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+	Source SourcePropertiesPtrInput
 	// A map of key and value pairs this cluster is tagged with.
 	Tags aws.TagArrayInput
 }
@@ -185,6 +207,11 @@ func (o ClusterOutput) KmsEncryptionKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.KmsEncryptionKey }).(pulumi.StringPtrOutput)
 }
 
+// The Advanced monitoring metric groups to enable on the cluster. Omit to enable none.
+func (o ClusterOutput) MetricGroups() ClusterMetricGroupArrayOutput {
+	return o.ApplyT(func(v *Cluster) ClusterMetricGroupArrayOutput { return v.MetricGroups }).(ClusterMetricGroupArrayOutput)
+}
+
 // The Multi-region properties associated to this cluster.
 func (o ClusterOutput) MultiRegionProperties() MultiRegionPropertiesPropertiesPtrOutput {
 	return o.ApplyT(func(v *Cluster) MultiRegionPropertiesPropertiesPtrOutput { return v.MultiRegionProperties }).(MultiRegionPropertiesPropertiesPtrOutput)
@@ -200,9 +227,19 @@ func (o ClusterOutput) PolicyVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.PolicyVersion }).(pulumi.StringOutput)
 }
 
+// The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+func (o ClusterOutput) RecoveryPeriodInDays() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *Cluster) pulumi.IntPtrOutput { return v.RecoveryPeriodInDays }).(pulumi.IntPtrOutput)
+}
+
 // The Amazon Resource Name (ARN) for the cluster.
 func (o ClusterOutput) ResourceArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.ResourceArn }).(pulumi.StringOutput)
+}
+
+// Creates this cluster from another cluster's data. Keep this property in the template for the life of the cluster: changing or removing it replaces the cluster with a new one, and CloudFormation deletes this cluster unless UpdateReplacePolicy is Retain.
+func (o ClusterOutput) Source() SourcePropertiesPtrOutput {
+	return o.ApplyT(func(v *Cluster) SourcePropertiesPtrOutput { return v.Source }).(SourcePropertiesPtrOutput)
 }
 
 // The status of the cluster.

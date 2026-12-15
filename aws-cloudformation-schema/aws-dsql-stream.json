@@ -1,0 +1,153 @@
+{
+  "typeName" : "AWS::DSQL::Stream",
+  "description" : "Resource Type definition for AWS::DSQL::Stream. A change data capture (CDC) stream for an Amazon Aurora DSQL cluster, delivering database changes to a target destination such as Amazon Kinesis Data Streams.",
+  "definitions" : {
+    "Tag" : {
+      "type" : "object",
+      "description" : "A key-value pair to associate with a resource.",
+      "properties" : {
+        "Key" : {
+          "type" : "string",
+          "description" : "Unique tag key, maximum 128 Unicode characters in UTF-8.",
+          "minLength" : 1,
+          "maxLength" : 128,
+          "pattern" : "^[a-zA-Z0-9_.:/=+\\-@ ]*$"
+        },
+        "Value" : {
+          "type" : "string",
+          "description" : "Tag value, maximum 256 Unicode characters in UTF-8.",
+          "minLength" : 0,
+          "maxLength" : 256,
+          "pattern" : "^[a-zA-Z0-9_.:/=+\\-@ ]*$"
+        }
+      },
+      "required" : [ "Key", "Value" ],
+      "additionalProperties" : false
+    },
+    "KinesisTargetDefinition" : {
+      "type" : "object",
+      "description" : "Kinesis stream target configuration.",
+      "properties" : {
+        "StreamArn" : {
+          "type" : "string",
+          "description" : "The ARN of the Kinesis stream.",
+          "minLength" : 1,
+          "maxLength" : 2048,
+          "pattern" : "^arn:aws[a-zA-Z-]*:kinesis:[a-z0-9-]*:[0-9]{12}:stream/[a-zA-Z0-9+=,.@_/\\-]+$"
+        },
+        "RoleArn" : {
+          "type" : "string",
+          "description" : "The ARN of the IAM role that grants permission to write to the Kinesis stream. This can be a standard role (arn:aws:iam::account-id:role/role-name) or a role with a path prefix (arn:aws:iam::account-id:role/service-role/role-name), such as roles auto-created by the console.",
+          "minLength" : 20,
+          "maxLength" : 2048,
+          "pattern" : "^arn:aws(-[^:]+)?:iam::[0-9]{12}:role(/[a-zA-Z0-9+=,.@_-]+)+$"
+        }
+      },
+      "required" : [ "StreamArn", "RoleArn" ],
+      "additionalProperties" : false
+    },
+    "TargetDefinition" : {
+      "type" : "object",
+      "description" : "The target destination configuration for the stream. Contains Kinesis stream configuration including stream ARN and IAM role ARN.",
+      "properties" : {
+        "Kinesis" : {
+          "description" : "The Amazon Kinesis Data Streams target: the ARN of the Kinesis data stream and the ARN of the IAM role that Aurora DSQL assumes to write to it.",
+          "$ref" : "#/definitions/KinesisTargetDefinition"
+        }
+      },
+      "required" : [ "Kinesis" ],
+      "additionalProperties" : false
+    }
+  },
+  "properties" : {
+    "ClusterIdentifier" : {
+      "type" : "string",
+      "description" : "The ID of the cluster for which to create the stream.",
+      "pattern" : "^[a-z0-9]{26}$"
+    },
+    "StreamIdentifier" : {
+      "type" : "string",
+      "description" : "The ID of the stream.",
+      "pattern" : "^[a-z0-9]{26}$"
+    },
+    "Arn" : {
+      "type" : "string",
+      "description" : "The Amazon Resource Name (ARN) of the stream.",
+      "pattern" : "^arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}/stream/[a-z0-9]{26}$"
+    },
+    "Status" : {
+      "type" : "string",
+      "description" : "The current status of the stream.",
+      "enum" : [ "CREATING", "ACTIVE", "DELETING", "DELETED", "FAILED", "IMPAIRED" ]
+    },
+    "CreationTime" : {
+      "type" : "string",
+      "description" : "The timestamp when the stream was created.",
+      "format" : "date-time"
+    },
+    "TargetDefinition" : {
+      "description" : "The target for the stream's change data capture records. The target is an Amazon Kinesis data stream.",
+      "$ref" : "#/definitions/TargetDefinition"
+    },
+    "Ordering" : {
+      "type" : "string",
+      "description" : "The ordering mode for the stream. Determines how change events are ordered when delivered to the target.",
+      "enum" : [ "UNORDERED" ]
+    },
+    "Format" : {
+      "type" : "string",
+      "description" : "The format of the stream records.",
+      "enum" : [ "JSON" ]
+    },
+    "Tags" : {
+      "type" : "array",
+      "description" : "An array of key-value pairs to apply to this stream.",
+      "insertionOrder" : false,
+      "uniqueItems" : true,
+      "maxItems" : 50,
+      "items" : {
+        "$ref" : "#/definitions/Tag"
+      }
+    }
+  },
+  "required" : [ "ClusterIdentifier", "TargetDefinition", "Ordering", "Format" ],
+  "additionalProperties" : false,
+  "readOnlyProperties" : [ "/properties/Arn", "/properties/StreamIdentifier", "/properties/Status", "/properties/CreationTime" ],
+  "createOnlyProperties" : [ "/properties/ClusterIdentifier", "/properties/TargetDefinition", "/properties/Ordering", "/properties/Format" ],
+  "primaryIdentifier" : [ "/properties/Arn" ],
+  "additionalIdentifiers" : [ [ "/properties/ClusterIdentifier", "/properties/StreamIdentifier" ] ],
+  "tagging" : {
+    "taggable" : true,
+    "tagOnCreate" : true,
+    "tagUpdatable" : true,
+    "cloudFormationSystemTags" : true,
+    "tagProperty" : "/properties/Tags",
+    "permissions" : [ "dsql:TagResource", "dsql:UntagResource", "dsql:ListTagsForResource" ]
+  },
+  "handlers" : {
+    "create" : {
+      "permissions" : [ "dsql:CreateStream", "dsql:GetStream", "iam:PassRole", "kms:Decrypt", "dsql:TagResource", "dsql:ListTagsForResource" ]
+    },
+    "read" : {
+      "permissions" : [ "dsql:GetStream", "dsql:ListTagsForResource" ]
+    },
+    "update" : {
+      "permissions" : [ "dsql:GetStream", "dsql:TagResource", "dsql:UntagResource", "dsql:ListTagsForResource" ]
+    },
+    "delete" : {
+      "permissions" : [ "dsql:DeleteStream", "dsql:GetStream" ]
+    },
+    "list" : {
+      "permissions" : [ "dsql:ListStreams" ],
+      "handlerSchema" : {
+        "properties" : {
+          "ClusterIdentifier" : {
+            "type" : "string",
+            "pattern" : "^[a-z0-9]{26}$"
+          }
+        },
+        "required" : [ "ClusterIdentifier" ]
+      }
+    }
+  }
+}

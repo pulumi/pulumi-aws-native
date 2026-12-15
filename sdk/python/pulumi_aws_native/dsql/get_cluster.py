@@ -15,6 +15,7 @@ else:
 from .. import _utilities
 from . import outputs
 from .. import outputs as _root_outputs
+from ._enums import *
 
 __all__ = [
     'GetClusterResult',
@@ -25,7 +26,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetClusterResult:
-    def __init__(__self__, creation_time=None, deletion_protection_enabled=None, encryption_details=None, endpoint=None, identifier=None, multi_region_properties=None, policy_document=None, policy_version=None, resource_arn=None, status=None, tags=None, vpc_endpoint=None, vpc_endpoint_service_name=None):
+    def __init__(__self__, creation_time=None, deletion_protection_enabled=None, encryption_details=None, endpoint=None, identifier=None, metric_groups=None, multi_region_properties=None, policy_document=None, policy_version=None, recovery_period_in_days=None, resource_arn=None, status=None, tags=None, vpc_endpoint=None, vpc_endpoint_service_name=None):
         if creation_time and not isinstance(creation_time, str):
             raise TypeError("Expected argument 'creation_time' to be a str")
         pulumi.set(__self__, "creation_time", creation_time)
@@ -41,6 +42,9 @@ class GetClusterResult:
         if identifier and not isinstance(identifier, str):
             raise TypeError("Expected argument 'identifier' to be a str")
         pulumi.set(__self__, "identifier", identifier)
+        if metric_groups and not isinstance(metric_groups, list):
+            raise TypeError("Expected argument 'metric_groups' to be a list")
+        pulumi.set(__self__, "metric_groups", metric_groups)
         if multi_region_properties and not isinstance(multi_region_properties, dict):
             raise TypeError("Expected argument 'multi_region_properties' to be a dict")
         pulumi.set(__self__, "multi_region_properties", multi_region_properties)
@@ -50,6 +54,9 @@ class GetClusterResult:
         if policy_version and not isinstance(policy_version, str):
             raise TypeError("Expected argument 'policy_version' to be a str")
         pulumi.set(__self__, "policy_version", policy_version)
+        if recovery_period_in_days and not isinstance(recovery_period_in_days, int):
+            raise TypeError("Expected argument 'recovery_period_in_days' to be a int")
+        pulumi.set(__self__, "recovery_period_in_days", recovery_period_in_days)
         if resource_arn and not isinstance(resource_arn, str):
             raise TypeError("Expected argument 'resource_arn' to be a str")
         pulumi.set(__self__, "resource_arn", resource_arn)
@@ -107,6 +114,14 @@ class GetClusterResult:
         return pulumi.get(self, "identifier")
 
     @_builtins.property
+    @pulumi.getter(name="metricGroups")
+    def metric_groups(self) -> Optional[Sequence['outputs.ClusterMetricGroup']]:
+        """
+        The Advanced monitoring metric groups to enable on the cluster. Omit to enable none.
+        """
+        return pulumi.get(self, "metric_groups")
+
+    @_builtins.property
     @pulumi.getter(name="multiRegionProperties")
     def multi_region_properties(self) -> Optional['outputs.MultiRegionPropertiesProperties']:
         """
@@ -129,6 +144,14 @@ class GetClusterResult:
         The version number of the cluster's resource based policy
         """
         return pulumi.get(self, "policy_version")
+
+    @_builtins.property
+    @pulumi.getter(name="recoveryPeriodInDays")
+    def recovery_period_in_days(self) -> Optional[_builtins.int]:
+        """
+        The number of days the cluster can be recovered back to, from 0 to 35. 0 turns point-in-time recovery off. If omitted on create, the service default applies; a cluster created from Source gets 0. Removing the property sets it to 0, which turns point-in-time recovery off.
+        """
+        return pulumi.get(self, "recovery_period_in_days")
 
     @_builtins.property
     @pulumi.getter(name="resourceArn")
@@ -182,9 +205,11 @@ class AwaitableGetClusterResult(GetClusterResult):
             encryption_details=self.encryption_details,
             endpoint=self.endpoint,
             identifier=self.identifier,
+            metric_groups=self.metric_groups,
             multi_region_properties=self.multi_region_properties,
             policy_document=self.policy_document,
             policy_version=self.policy_version,
+            recovery_period_in_days=self.recovery_period_in_days,
             resource_arn=self.resource_arn,
             status=self.status,
             tags=self.tags,
@@ -210,9 +235,11 @@ def get_cluster(identifier: Optional[_builtins.str] = None,
         encryption_details=pulumi.get(__ret__, 'encryption_details'),
         endpoint=pulumi.get(__ret__, 'endpoint'),
         identifier=pulumi.get(__ret__, 'identifier'),
+        metric_groups=pulumi.get(__ret__, 'metric_groups'),
         multi_region_properties=pulumi.get(__ret__, 'multi_region_properties'),
         policy_document=pulumi.get(__ret__, 'policy_document'),
         policy_version=pulumi.get(__ret__, 'policy_version'),
+        recovery_period_in_days=pulumi.get(__ret__, 'recovery_period_in_days'),
         resource_arn=pulumi.get(__ret__, 'resource_arn'),
         status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'),
@@ -235,9 +262,11 @@ def get_cluster_output(identifier: pulumi.Input[Optional[_builtins.str]] = None,
         encryption_details=pulumi.get(__response__, 'encryption_details'),
         endpoint=pulumi.get(__response__, 'endpoint'),
         identifier=pulumi.get(__response__, 'identifier'),
+        metric_groups=pulumi.get(__response__, 'metric_groups'),
         multi_region_properties=pulumi.get(__response__, 'multi_region_properties'),
         policy_document=pulumi.get(__response__, 'policy_document'),
         policy_version=pulumi.get(__response__, 'policy_version'),
+        recovery_period_in_days=pulumi.get(__response__, 'recovery_period_in_days'),
         resource_arn=pulumi.get(__response__, 'resource_arn'),
         status=pulumi.get(__response__, 'status'),
         tags=pulumi.get(__response__, 'tags'),

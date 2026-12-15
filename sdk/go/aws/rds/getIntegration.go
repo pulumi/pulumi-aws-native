@@ -33,13 +33,15 @@ type LookupIntegrationResult struct {
 	CreateTime *string `pulumi:"createTime"`
 	// Data filters for the integration. These filters determine which tables from the source database are sent to the target Amazon Redshift data warehouse.
 	DataFilter *string `pulumi:"dataFilter"`
+	DataRules  *string `pulumi:"dataRules"`
 	// A description of the integration.
 	Description *string `pulumi:"description"`
 	// The ARN of the integration.
 	IntegrationArn *string `pulumi:"integrationArn"`
 	// The name of the integration.
-	IntegrationName *string `pulumi:"integrationName"`
-	// A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+	IntegrationName *string                `pulumi:"integrationName"`
+	Statistics      *IntegrationStatistics `pulumi:"statistics"`
+	// An optional array of key-value pairs to apply to this integration.
 	Tags []aws.Tag `pulumi:"tags"`
 }
 
@@ -81,6 +83,10 @@ func (o LookupIntegrationResultOutput) DataFilter() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupIntegrationResult) *string { return v.DataFilter }).(pulumi.StringPtrOutput)
 }
 
+func (o LookupIntegrationResultOutput) DataRules() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupIntegrationResult) *string { return v.DataRules }).(pulumi.StringPtrOutput)
+}
+
 // A description of the integration.
 func (o LookupIntegrationResultOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupIntegrationResult) *string { return v.Description }).(pulumi.StringPtrOutput)
@@ -96,7 +102,11 @@ func (o LookupIntegrationResultOutput) IntegrationName() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v LookupIntegrationResult) *string { return v.IntegrationName }).(pulumi.StringPtrOutput)
 }
 
-// A list of tags. For more information, see [Tagging Amazon RDS Resources](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html) in the *Amazon RDS User Guide.*.
+func (o LookupIntegrationResultOutput) Statistics() IntegrationStatisticsPtrOutput {
+	return o.ApplyT(func(v LookupIntegrationResult) *IntegrationStatistics { return v.Statistics }).(IntegrationStatisticsPtrOutput)
+}
+
+// An optional array of key-value pairs to apply to this integration.
 func (o LookupIntegrationResultOutput) Tags() aws.TagArrayOutput {
 	return o.ApplyT(func(v LookupIntegrationResult) []aws.Tag { return v.Tags }).(aws.TagArrayOutput)
 }

@@ -90,6 +90,8 @@ __all__ = [
     'EventSourceMappingSelfManagedKafkaEventSourceConfigArgsDict',
     'EventSourceMappingSourceAccessConfigurationArgs',
     'EventSourceMappingSourceAccessConfigurationArgsDict',
+    'FunctionAcceleratorConfigArgs',
+    'FunctionAcceleratorConfigArgsDict',
     'FunctionCapacityProviderConfigArgs',
     'FunctionCapacityProviderConfigArgsDict',
     'FunctionCodeArgs',
@@ -110,6 +112,8 @@ __all__ = [
     'FunctionLambdaManagedInstancesCapacityProviderConfigArgsDict',
     'FunctionLoggingConfigArgs',
     'FunctionLoggingConfigArgsDict',
+    'FunctionRuntimeConfigArgs',
+    'FunctionRuntimeConfigArgsDict',
     'FunctionRuntimeManagementConfigArgs',
     'FunctionRuntimeManagementConfigArgsDict',
     'FunctionS3FilesConfigArgs',
@@ -146,8 +150,14 @@ __all__ = [
     'MicrovmImageResourcesArgsDict',
     'NetworkConnectorConfigArgs',
     'NetworkConnectorConfigArgsDict',
+    'NetworkConnectorElasticIpConfigurationArgs',
+    'NetworkConnectorElasticIpConfigurationArgsDict',
     'NetworkConnectorVpcEgressConfigurationArgs',
     'NetworkConnectorVpcEgressConfigurationArgsDict',
+    'RuntimeAliasReleaseLifecycleArgs',
+    'RuntimeAliasReleaseLifecycleArgsDict',
+    'RuntimeReleaseLifecycleArgs',
+    'RuntimeReleaseLifecycleArgsDict',
     'ServiceConfigPropertiesArgs',
     'ServiceConfigPropertiesArgsDict',
     'ServiceConfigPropertiesTelemetryConfigPropertiesArgs',
@@ -382,7 +392,7 @@ class BuildConfigPropertiesRuntimeConfigPropertiesArgsDict(TypedDict):
     """
     runtime: pulumi.Input[_builtins.str]
     """
-    The runtime identifier.
+    The runtime identifier. Either a short runtime name (for example, nodejs24.x) or a Lambda runtime ARN.
     """
 
 @pulumi.input_type
@@ -392,7 +402,7 @@ class BuildConfigPropertiesRuntimeConfigPropertiesArgs:
         """
         The runtime configuration for the revision.
 
-        :param pulumi.Input[_builtins.str] runtime: The runtime identifier.
+        :param pulumi.Input[_builtins.str] runtime: The runtime identifier. Either a short runtime name (for example, nodejs24.x) or a Lambda runtime ARN.
         """
         pulumi.set(__self__, "runtime", runtime)
 
@@ -400,7 +410,7 @@ class BuildConfigPropertiesRuntimeConfigPropertiesArgs:
     @pulumi.getter
     def runtime(self) -> pulumi.Input[_builtins.str]:
         """
-        The runtime identifier.
+        The runtime identifier. Either a short runtime name (for example, nodejs24.x) or a Lambda runtime ARN.
         """
         return pulumi.get(self, "runtime")
 
@@ -415,7 +425,7 @@ class CapacityProviderInstanceRequirementsArgsDict(TypedDict):
     """
     allowed_instance_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+    A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
     """
     architectures: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['CapacityProviderArchitecture']]]]]
     """
@@ -423,7 +433,7 @@ class CapacityProviderInstanceRequirementsArgsDict(TypedDict):
     """
     excluded_instance_types: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+    A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
     """
 
 @pulumi.input_type
@@ -435,9 +445,9 @@ class CapacityProviderInstanceRequirementsArgs:
         """
         Specifications that define the characteristics and constraints for compute instances used by the capacity provider.
 
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_instance_types: A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] allowed_instance_types: A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
         :param pulumi.Input[Sequence[pulumi.Input['CapacityProviderArchitecture']]] architectures: A list of supported CPU architectures for compute instances. Valid values include ``x86_64`` and ``arm64``.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_instance_types: A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] excluded_instance_types: A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
         """
         if allowed_instance_types is not None:
             pulumi.set(__self__, "allowed_instance_types", allowed_instance_types)
@@ -450,7 +460,7 @@ class CapacityProviderInstanceRequirementsArgs:
     @pulumi.getter(name="allowedInstanceTypes")
     def allowed_instance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+        A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for example ``g6.*``. If not specified, all compatible instance types are allowed.
         """
         return pulumi.get(self, "allowed_instance_types")
 
@@ -474,7 +484,7 @@ class CapacityProviderInstanceRequirementsArgs:
     @pulumi.getter(name="excludedInstanceTypes")
     def excluded_instance_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+        A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to specify an instance family, for example ``g6.*``.
         """
         return pulumi.get(self, "excluded_instance_types")
 
@@ -757,7 +767,7 @@ class CapacityProviderTargetTrackingScalingPolicyArgsDict(TypedDict):
     """
     predefined_metric_type: pulumi.Input['CapacityProviderPredefinedMetricType']
     """
-    The predefined metric type to track for scaling decisions.
+    The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances.
     """
     target_value: pulumi.Input[_builtins.float]
     """
@@ -772,7 +782,7 @@ class CapacityProviderTargetTrackingScalingPolicyArgs:
         """
         A scaling policy for the capacity provider that automatically adjusts capacity to maintain a target value for a specific metric.
 
-        :param pulumi.Input['CapacityProviderPredefinedMetricType'] predefined_metric_type: The predefined metric type to track for scaling decisions.
+        :param pulumi.Input['CapacityProviderPredefinedMetricType'] predefined_metric_type: The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances.
         :param pulumi.Input[_builtins.float] target_value: The target value for the metric that the scaling policy attempts to maintain through scaling actions.
         """
         pulumi.set(__self__, "predefined_metric_type", predefined_metric_type)
@@ -782,7 +792,7 @@ class CapacityProviderTargetTrackingScalingPolicyArgs:
     @pulumi.getter(name="predefinedMetricType")
     def predefined_metric_type(self) -> pulumi.Input['CapacityProviderPredefinedMetricType']:
         """
-        The predefined metric type to track for scaling decisions.
+        The predefined metric type to track for scaling decisions. Use ``LambdaCapacityProviderAverageCPUUtilization`` to scale on the average CPU utilization of compute instances, or ``LambdaCapacityProviderAverageGPUUtilization`` to scale on the average GPU utilization of GPU instances.
         """
         return pulumi.get(self, "predefined_metric_type")
 
@@ -1594,6 +1604,10 @@ class EventSourceMappingSchemaRegistryAccessConfigArgsDict(TypedDict):
     type: NotRequired[pulumi.Input[Optional['EventSourceMappingSchemaRegistryAccessConfigType']]]
     """
     The type of authentication Lambda uses to access your schema registry.
+      +  ``BASIC_AUTH`` – The Secrets Manager ARN of your secret key used for basic authentication with your Confluent schema registry.
+      +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication with your Confluent schema registry.
+      +  ``SERVER_ROOT_CA_CERTIFICATE`` – The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption with your Confluent schema registry.
+      +  ``OAUTHBEARER_AUTH`` – The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses to acquire an access token for your Confluent schema registry. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
     """
     uri: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1611,6 +1625,10 @@ class EventSourceMappingSchemaRegistryAccessConfigArgs:
          If you're working with a Confluent schema registry, choose the authentication method in the ``Type`` field, and provide the ASMlong secret ARN in the ``URI`` field.
 
         :param pulumi.Input['EventSourceMappingSchemaRegistryAccessConfigType'] type: The type of authentication Lambda uses to access your schema registry.
+                 +  ``BASIC_AUTH`` – The Secrets Manager ARN of your secret key used for basic authentication with your Confluent schema registry.
+                 +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication with your Confluent schema registry.
+                 +  ``SERVER_ROOT_CA_CERTIFICATE`` – The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption with your Confluent schema registry.
+                 +  ``OAUTHBEARER_AUTH`` – The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses to acquire an access token for your Confluent schema registry. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
         :param pulumi.Input[_builtins.str] uri: The URI of the secret (Secrets Manager secret ARN) to authenticate with your schema registry.
         """
         if type is not None:
@@ -1623,6 +1641,10 @@ class EventSourceMappingSchemaRegistryAccessConfigArgs:
     def type(self) -> pulumi.Input[Optional['EventSourceMappingSchemaRegistryAccessConfigType']]:
         """
         The type of authentication Lambda uses to access your schema registry.
+          +  ``BASIC_AUTH`` – The Secrets Manager ARN of your secret key used for basic authentication with your Confluent schema registry.
+          +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication with your Confluent schema registry.
+          +  ``SERVER_ROOT_CA_CERTIFICATE`` – The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption with your Confluent schema registry.
+          +  ``OAUTHBEARER_AUTH`` – The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses to acquire an access token for your Confluent schema registry. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
         """
         return pulumi.get(self, "type")
 
@@ -1826,6 +1848,15 @@ class EventSourceMappingSelfManagedKafkaEventSourceConfigArgsDict(TypedDict):
     The identifier for the Kafka consumer group to join. The consumer group ID must be unique among all your Kafka event sources. After creating a Kafka event source mapping with the consumer group ID specified, you cannot update this value. For more information, see [Customizable consumer group ID](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-process.html#services-smaa-topic-add).
     """
     consumption_mode: NotRequired[pulumi.Input[Optional['EventSourceMappingConsumptionMode']]]
+    """
+    The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+      +  ``Stream`` (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+      +  ``Queue`` – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+
+     If you omit this parameter, Lambda uses ``Stream``.
+     You cannot change ``ConsumptionMode`` after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+     When ``ConsumptionMode`` is ``Queue``, the ``StartingPosition``, ``StartingPositionTimestamp``, and ``MaximumBatchingWindowInSeconds`` parameters are not supported.
+    """
     schema_registry_config: NotRequired[pulumi.Input[Optional['EventSourceMappingSchemaRegistryConfigArgsDict']]]
     """
     Specific configuration settings for a Kafka schema registry.
@@ -1841,6 +1872,13 @@ class EventSourceMappingSelfManagedKafkaEventSourceConfigArgs:
         Specific configuration settings for a self-managed Apache Kafka event source.
 
         :param pulumi.Input[_builtins.str] consumer_group_id: The identifier for the Kafka consumer group to join. The consumer group ID must be unique among all your Kafka event sources. After creating a Kafka event source mapping with the consumer group ID specified, you cannot update this value. For more information, see [Customizable consumer group ID](https://docs.aws.amazon.com/lambda/latest/dg/with-kafka-process.html#services-smaa-topic-add).
+        :param pulumi.Input['EventSourceMappingConsumptionMode'] consumption_mode: The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+                 +  ``Stream`` (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+                 +  ``Queue`` – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+               
+                If you omit this parameter, Lambda uses ``Stream``.
+                You cannot change ``ConsumptionMode`` after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+                When ``ConsumptionMode`` is ``Queue``, the ``StartingPosition``, ``StartingPositionTimestamp``, and ``MaximumBatchingWindowInSeconds`` parameters are not supported.
         :param pulumi.Input['EventSourceMappingSchemaRegistryConfigArgs'] schema_registry_config: Specific configuration settings for a Kafka schema registry.
         """
         if consumer_group_id is not None:
@@ -1865,6 +1903,15 @@ class EventSourceMappingSelfManagedKafkaEventSourceConfigArgs:
     @_builtins.property
     @pulumi.getter(name="consumptionMode")
     def consumption_mode(self) -> pulumi.Input[Optional['EventSourceMappingConsumptionMode']]:
+        """
+        The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:
+          +  ``Stream`` (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.
+          +  ``Queue`` – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.
+
+         If you omit this parameter, Lambda uses ``Stream``.
+         You cannot change ``ConsumptionMode`` after you create the event source mapping. To use a different consumption mode, create a new event source mapping.
+         When ``ConsumptionMode`` is ``Queue``, the ``StartingPosition``, ``StartingPositionTimestamp``, and ``MaximumBatchingWindowInSeconds`` parameters are not supported.
+        """
         return pulumi.get(self, "consumption_mode")
 
     @consumption_mode.setter
@@ -1900,6 +1947,13 @@ class EventSourceMappingSourceAccessConfigurationArgsDict(TypedDict):
       +  ``VIRTUAL_HOST`` –- (RabbitMQ) The name of the virtual host in your RabbitMQ broker. Lambda uses this RabbitMQ host as the event source. This property cannot be specified in an UpdateEventSourceMapping API call.
       +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – (Amazon MSK, self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication of your MSK/Apache Kafka brokers.
       +  ``SERVER_ROOT_CA_CERTIFICATE`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption of your Apache Kafka brokers.
+      +  ``OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses for SASL/OAUTHBEARER authentication with your Apache Kafka brokers. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
+      +  ``OAUTHBEARER_SCOPE`` – (Self-managed Apache Kafka) The OAuth 2.0 scope that Lambda requests when it acquires an access token. The ``URI`` field holds the scope value, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+      +  ``OAUTHBEARER_AUDIENCE`` – (Self-managed Apache Kafka) The OAuth 2.0 audience that Lambda requests when it acquires an access token. The ``URI`` field holds the audience value, not a secret ARN. This type requires either ``OAUTHBEARER_AUTH`` or ``IAM_OAUTHBEARER_AUTH``.
+      +  ``OAUTHBEARER_LOGICAL_CLUSTER`` – (Self-managed Apache Kafka) The logical cluster identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+      +  ``OAUTHBEARER_IDENTITY_POOL`` – (Self-managed Apache Kafka) The identity pool identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+      +  ``IAM_AUTH`` – (Self-managed Apache Kafka) Authenticate with IAMlong (IAM). Your function's execution role signs each connection, so there is no secret to provide. Omit the ``URI`` field for this type.
+      +  ``IAM_OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) Authenticate with an AWS web identity token over SASL/OAUTHBEARER. Lambda requests the token for your function's execution role, so there is no secret to provide. Omit the ``URI`` field for this type. This type requires ``OAUTHBEARER_AUDIENCE`` and does not support the other ``OAUTHBEARER`` types.
     """
     uri: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1924,6 +1978,13 @@ class EventSourceMappingSourceAccessConfigurationArgs:
                  +  ``VIRTUAL_HOST`` –- (RabbitMQ) The name of the virtual host in your RabbitMQ broker. Lambda uses this RabbitMQ host as the event source. This property cannot be specified in an UpdateEventSourceMapping API call.
                  +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – (Amazon MSK, self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication of your MSK/Apache Kafka brokers.
                  +  ``SERVER_ROOT_CA_CERTIFICATE`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption of your Apache Kafka brokers.
+                 +  ``OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses for SASL/OAUTHBEARER authentication with your Apache Kafka brokers. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
+                 +  ``OAUTHBEARER_SCOPE`` – (Self-managed Apache Kafka) The OAuth 2.0 scope that Lambda requests when it acquires an access token. The ``URI`` field holds the scope value, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+                 +  ``OAUTHBEARER_AUDIENCE`` – (Self-managed Apache Kafka) The OAuth 2.0 audience that Lambda requests when it acquires an access token. The ``URI`` field holds the audience value, not a secret ARN. This type requires either ``OAUTHBEARER_AUTH`` or ``IAM_OAUTHBEARER_AUTH``.
+                 +  ``OAUTHBEARER_LOGICAL_CLUSTER`` – (Self-managed Apache Kafka) The logical cluster identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+                 +  ``OAUTHBEARER_IDENTITY_POOL`` – (Self-managed Apache Kafka) The identity pool identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+                 +  ``IAM_AUTH`` – (Self-managed Apache Kafka) Authenticate with IAMlong (IAM). Your function's execution role signs each connection, so there is no secret to provide. Omit the ``URI`` field for this type.
+                 +  ``IAM_OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) Authenticate with an AWS web identity token over SASL/OAUTHBEARER. Lambda requests the token for your function's execution role, so there is no secret to provide. Omit the ``URI`` field for this type. This type requires ``OAUTHBEARER_AUDIENCE`` and does not support the other ``OAUTHBEARER`` types.
         :param pulumi.Input[_builtins.str] uri: The value for your chosen configuration in ``Type``. For example: ``"URI": "arn:aws:secretsmanager:us-east-1:01234567890:secret:MyBrokerSecretName"``.
         """
         if type is not None:
@@ -1945,6 +2006,13 @@ class EventSourceMappingSourceAccessConfigurationArgs:
           +  ``VIRTUAL_HOST`` –- (RabbitMQ) The name of the virtual host in your RabbitMQ broker. Lambda uses this RabbitMQ host as the event source. This property cannot be specified in an UpdateEventSourceMapping API call.
           +  ``CLIENT_CERTIFICATE_TLS_AUTH`` – (Amazon MSK, self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication of your MSK/Apache Kafka brokers.
           +  ``SERVER_ROOT_CA_CERTIFICATE`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption of your Apache Kafka brokers.
+          +  ``OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses for SASL/OAUTHBEARER authentication with your Apache Kafka brokers. For the contents of the secret, see [Configuring the OAuth secret](https://docs.aws.amazon.com/lambda/latest/dg/kafka-cluster-auth.html#smaa-auth-oauth-secret).
+          +  ``OAUTHBEARER_SCOPE`` – (Self-managed Apache Kafka) The OAuth 2.0 scope that Lambda requests when it acquires an access token. The ``URI`` field holds the scope value, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+          +  ``OAUTHBEARER_AUDIENCE`` – (Self-managed Apache Kafka) The OAuth 2.0 audience that Lambda requests when it acquires an access token. The ``URI`` field holds the audience value, not a secret ARN. This type requires either ``OAUTHBEARER_AUTH`` or ``IAM_OAUTHBEARER_AUTH``.
+          +  ``OAUTHBEARER_LOGICAL_CLUSTER`` – (Self-managed Apache Kafka) The logical cluster identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+          +  ``OAUTHBEARER_IDENTITY_POOL`` – (Self-managed Apache Kafka) The identity pool identifier that Lambda sends to a Confluent Cloud broker. The ``URI`` field holds the identifier, not a secret ARN. This type requires ``OAUTHBEARER_AUTH``.
+          +  ``IAM_AUTH`` – (Self-managed Apache Kafka) Authenticate with IAMlong (IAM). Your function's execution role signs each connection, so there is no secret to provide. Omit the ``URI`` field for this type.
+          +  ``IAM_OAUTHBEARER_AUTH`` – (Self-managed Apache Kafka) Authenticate with an AWS web identity token over SASL/OAUTHBEARER. Lambda requests the token for your function's execution role, so there is no secret to provide. Omit the ``URI`` field for this type. This type requires ``OAUTHBEARER_AUDIENCE`` and does not support the other ``OAUTHBEARER`` types.
         """
         return pulumi.get(self, "type")
 
@@ -1963,6 +2031,34 @@ class EventSourceMappingSourceAccessConfigurationArgs:
     @uri.setter
     def uri(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "uri", value)
+
+
+class FunctionAcceleratorConfigArgsDict(TypedDict):
+    accelerator_memory_size: pulumi.Input[_builtins.int]
+    """
+    The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.
+    """
+
+@pulumi.input_type
+class FunctionAcceleratorConfigArgs:
+    def __init__(__self__, *,
+                 accelerator_memory_size: pulumi.Input[_builtins.int]):
+        """
+        :param pulumi.Input[_builtins.int] accelerator_memory_size: The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.
+        """
+        pulumi.set(__self__, "accelerator_memory_size", accelerator_memory_size)
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratorMemorySize")
+    def accelerator_memory_size(self) -> pulumi.Input[_builtins.int]:
+        """
+        The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.
+        """
+        return pulumi.get(self, "accelerator_memory_size")
+
+    @accelerator_memory_size.setter
+    def accelerator_memory_size(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "accelerator_memory_size", value)
 
 
 class FunctionCapacityProviderConfigArgsDict(TypedDict):
@@ -2656,6 +2752,53 @@ class FunctionLoggingConfigArgs:
     @system_log_level.setter
     def system_log_level(self, value: pulumi.Input[Optional['FunctionLoggingConfigSystemLogLevel']]):
         pulumi.set(self, "system_log_level", value)
+
+
+class FunctionRuntimeConfigArgsDict(TypedDict):
+    runtime_alias: pulumi.Input[_builtins.str]
+    """
+    The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
+    """
+    runtime_arn: pulumi.Input[_builtins.str]
+    """
+    The Amazon Resource Name (ARN) of the runtime that the function uses.
+    """
+
+@pulumi.input_type
+class FunctionRuntimeConfigArgs:
+    def __init__(__self__, *,
+                 runtime_alias: pulumi.Input[_builtins.str],
+                 runtime_arn: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] runtime_alias: The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
+        :param pulumi.Input[_builtins.str] runtime_arn: The Amazon Resource Name (ARN) of the runtime that the function uses.
+        """
+        pulumi.set(__self__, "runtime_alias", runtime_alias)
+        pulumi.set(__self__, "runtime_arn", runtime_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeAlias")
+    def runtime_alias(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
+        """
+        return pulumi.get(self, "runtime_alias")
+
+    @runtime_alias.setter
+    def runtime_alias(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "runtime_alias", value)
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeArn")
+    def runtime_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Amazon Resource Name (ARN) of the runtime that the function uses.
+        """
+        return pulumi.get(self, "runtime_arn")
+
+    @runtime_arn.setter
+    def runtime_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "runtime_arn", value)
 
 
 class FunctionRuntimeManagementConfigArgsDict(TypedDict):
@@ -3492,6 +3635,39 @@ class NetworkConnectorConfigArgs:
         pulumi.set(self, "vpc_egress_configuration", value)
 
 
+class NetworkConnectorElasticIpConfigurationArgsDict(TypedDict):
+    """
+    Specifies whether Lambda assigns an Elastic IP address to each of the network connector's elastic network interfaces (ENIs). If you don't specify an Elastic IP configuration, no Elastic IP address is assigned. When you update this configuration, the change applies to the ENIs of the new connector version.
+    """
+    type: pulumi.Input['NetworkConnectorElasticIpConfigurationType']
+    """
+    The Elastic IP address type for the connector's ENIs. With None, Lambda doesn't assign an Elastic IP address. With ServiceManaged, Lambda allocates a service-managed Elastic IP address in your account for each ENI, associates it with that ENI, and releases it when it deletes the ENI. The connector's operator role must allow the ec2:AllocateAddress and ec2:AssociateAddress actions on Elastic IP addresses and on the connector's ENIs.
+    """
+
+@pulumi.input_type
+class NetworkConnectorElasticIpConfigurationArgs:
+    def __init__(__self__, *,
+                 type: pulumi.Input['NetworkConnectorElasticIpConfigurationType']):
+        """
+        Specifies whether Lambda assigns an Elastic IP address to each of the network connector's elastic network interfaces (ENIs). If you don't specify an Elastic IP configuration, no Elastic IP address is assigned. When you update this configuration, the change applies to the ENIs of the new connector version.
+
+        :param pulumi.Input['NetworkConnectorElasticIpConfigurationType'] type: The Elastic IP address type for the connector's ENIs. With None, Lambda doesn't assign an Elastic IP address. With ServiceManaged, Lambda allocates a service-managed Elastic IP address in your account for each ENI, associates it with that ENI, and releases it when it deletes the ENI. The connector's operator role must allow the ec2:AllocateAddress and ec2:AssociateAddress actions on Elastic IP addresses and on the connector's ENIs.
+        """
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input['NetworkConnectorElasticIpConfigurationType']:
+        """
+        The Elastic IP address type for the connector's ENIs. With None, Lambda doesn't assign an Elastic IP address. With ServiceManaged, Lambda allocates a service-managed Elastic IP address in your account for each ENI, associates it with that ENI, and releases it when it deletes the ENI. The connector's operator role must allow the ec2:AllocateAddress and ec2:AssociateAddress actions on Elastic IP addresses and on the connector's ENIs.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input['NetworkConnectorElasticIpConfigurationType']):
+        pulumi.set(self, "type", value)
+
+
 class NetworkConnectorVpcEgressConfigurationArgsDict(TypedDict):
     """
     The VPC egress configuration for the network connector. Specifies the subnets, security groups, and network protocol for routing outbound traffic through your VPC.
@@ -3512,6 +3688,7 @@ class NetworkConnectorVpcEgressConfigurationArgsDict(TypedDict):
     """
     The IDs of the VPC subnets where Lambda provisions elastic network interfaces (ENIs). Specify 1 to 16 subnets. All subnets must be in the same VPC.
     """
+    elastic_ip_configuration: NotRequired[pulumi.Input[Optional['NetworkConnectorElasticIpConfigurationArgsDict']]]
 
 @pulumi.input_type
 class NetworkConnectorVpcEgressConfigurationArgs:
@@ -3519,7 +3696,8 @@ class NetworkConnectorVpcEgressConfigurationArgs:
                  associated_compute_resource_types: pulumi.Input[Sequence[pulumi.Input['NetworkConnectorVpcEgressConfigurationAssociatedComputeResourceTypesItem']]],
                  network_protocol: pulumi.Input['NetworkConnectorVpcEgressConfigurationNetworkProtocol'],
                  security_group_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
-                 subnet_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+                 subnet_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
+                 elastic_ip_configuration: pulumi.Input[Optional['NetworkConnectorElasticIpConfigurationArgs']] = None):
         """
         The VPC egress configuration for the network connector. Specifies the subnets, security groups, and network protocol for routing outbound traffic through your VPC.
 
@@ -3532,6 +3710,8 @@ class NetworkConnectorVpcEgressConfigurationArgs:
         pulumi.set(__self__, "network_protocol", network_protocol)
         pulumi.set(__self__, "security_group_ids", security_group_ids)
         pulumi.set(__self__, "subnet_ids", subnet_ids)
+        if elastic_ip_configuration is not None:
+            pulumi.set(__self__, "elastic_ip_configuration", elastic_ip_configuration)
 
     @_builtins.property
     @pulumi.getter(name="associatedComputeResourceTypes")
@@ -3580,6 +3760,203 @@ class NetworkConnectorVpcEgressConfigurationArgs:
     @subnet_ids.setter
     def subnet_ids(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
         pulumi.set(self, "subnet_ids", value)
+
+    @_builtins.property
+    @pulumi.getter(name="elasticIpConfiguration")
+    def elastic_ip_configuration(self) -> pulumi.Input[Optional['NetworkConnectorElasticIpConfigurationArgs']]:
+        return pulumi.get(self, "elastic_ip_configuration")
+
+    @elastic_ip_configuration.setter
+    def elastic_ip_configuration(self, value: pulumi.Input[Optional['NetworkConnectorElasticIpConfigurationArgs']]):
+        pulumi.set(self, "elastic_ip_configuration", value)
+
+
+class RuntimeAliasReleaseLifecycleArgsDict(TypedDict):
+    """
+    The publisher's lifecycle declaration for the alias. Omitting it removes any stored declaration.
+    """
+    deprecation_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The date on which the alias becomes deprecated. A UTC calendar date in yyyy-mm-dd format.
+    """
+    function_create_block_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The date on which creating new functions on this alias is blocked. A UTC calendar date in yyyy-mm-dd format.
+    """
+    function_update_block_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The date on which updating existing functions on this alias is blocked. A UTC calendar date in yyyy-mm-dd format.
+    """
+    release_state: NotRequired[pulumi.Input[Optional['RuntimeAliasReleaseLifecycleReleaseState']]]
+    """
+    The release state of the alias. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+    """
+
+@pulumi.input_type
+class RuntimeAliasReleaseLifecycleArgs:
+    def __init__(__self__, *,
+                 deprecation_date: pulumi.Input[Optional[_builtins.str]] = None,
+                 function_create_block_date: pulumi.Input[Optional[_builtins.str]] = None,
+                 function_update_block_date: pulumi.Input[Optional[_builtins.str]] = None,
+                 release_state: pulumi.Input[Optional['RuntimeAliasReleaseLifecycleReleaseState']] = None):
+        """
+        The publisher's lifecycle declaration for the alias. Omitting it removes any stored declaration.
+
+        :param pulumi.Input[_builtins.str] deprecation_date: The date on which the alias becomes deprecated. A UTC calendar date in yyyy-mm-dd format.
+        :param pulumi.Input[_builtins.str] function_create_block_date: The date on which creating new functions on this alias is blocked. A UTC calendar date in yyyy-mm-dd format.
+        :param pulumi.Input[_builtins.str] function_update_block_date: The date on which updating existing functions on this alias is blocked. A UTC calendar date in yyyy-mm-dd format.
+        :param pulumi.Input['RuntimeAliasReleaseLifecycleReleaseState'] release_state: The release state of the alias. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+        """
+        if deprecation_date is not None:
+            pulumi.set(__self__, "deprecation_date", deprecation_date)
+        if function_create_block_date is not None:
+            pulumi.set(__self__, "function_create_block_date", function_create_block_date)
+        if function_update_block_date is not None:
+            pulumi.set(__self__, "function_update_block_date", function_update_block_date)
+        if release_state is not None:
+            pulumi.set(__self__, "release_state", release_state)
+
+    @_builtins.property
+    @pulumi.getter(name="deprecationDate")
+    def deprecation_date(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The date on which the alias becomes deprecated. A UTC calendar date in yyyy-mm-dd format.
+        """
+        return pulumi.get(self, "deprecation_date")
+
+    @deprecation_date.setter
+    def deprecation_date(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "deprecation_date", value)
+
+    @_builtins.property
+    @pulumi.getter(name="functionCreateBlockDate")
+    def function_create_block_date(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The date on which creating new functions on this alias is blocked. A UTC calendar date in yyyy-mm-dd format.
+        """
+        return pulumi.get(self, "function_create_block_date")
+
+    @function_create_block_date.setter
+    def function_create_block_date(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "function_create_block_date", value)
+
+    @_builtins.property
+    @pulumi.getter(name="functionUpdateBlockDate")
+    def function_update_block_date(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The date on which updating existing functions on this alias is blocked. A UTC calendar date in yyyy-mm-dd format.
+        """
+        return pulumi.get(self, "function_update_block_date")
+
+    @function_update_block_date.setter
+    def function_update_block_date(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "function_update_block_date", value)
+
+    @_builtins.property
+    @pulumi.getter(name="releaseState")
+    def release_state(self) -> pulumi.Input[Optional['RuntimeAliasReleaseLifecycleReleaseState']]:
+        """
+        The release state of the alias. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+        """
+        return pulumi.get(self, "release_state")
+
+    @release_state.setter
+    def release_state(self, value: pulumi.Input[Optional['RuntimeAliasReleaseLifecycleReleaseState']]):
+        pulumi.set(self, "release_state", value)
+
+
+class RuntimeReleaseLifecycleArgsDict(TypedDict):
+    """
+    The publisher's lifecycle declaration for the runtime. Omitting it removes any stored declaration.
+    """
+    deprecation_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The date on which the runtime becomes deprecated. A UTC calendar date in yyyy-mm-dd format.
+    """
+    function_create_block_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The date on which creating new functions on this runtime is blocked. A UTC calendar date in yyyy-mm-dd format.
+    """
+    function_update_block_date: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The date on which updating existing functions on this runtime is blocked. A UTC calendar date in yyyy-mm-dd format.
+    """
+    release_state: NotRequired[pulumi.Input[Optional['RuntimeReleaseLifecycleReleaseState']]]
+    """
+    The release state of the runtime. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+    """
+
+@pulumi.input_type
+class RuntimeReleaseLifecycleArgs:
+    def __init__(__self__, *,
+                 deprecation_date: pulumi.Input[Optional[_builtins.str]] = None,
+                 function_create_block_date: pulumi.Input[Optional[_builtins.str]] = None,
+                 function_update_block_date: pulumi.Input[Optional[_builtins.str]] = None,
+                 release_state: pulumi.Input[Optional['RuntimeReleaseLifecycleReleaseState']] = None):
+        """
+        The publisher's lifecycle declaration for the runtime. Omitting it removes any stored declaration.
+
+        :param pulumi.Input[_builtins.str] deprecation_date: The date on which the runtime becomes deprecated. A UTC calendar date in yyyy-mm-dd format.
+        :param pulumi.Input[_builtins.str] function_create_block_date: The date on which creating new functions on this runtime is blocked. A UTC calendar date in yyyy-mm-dd format.
+        :param pulumi.Input[_builtins.str] function_update_block_date: The date on which updating existing functions on this runtime is blocked. A UTC calendar date in yyyy-mm-dd format.
+        :param pulumi.Input['RuntimeReleaseLifecycleReleaseState'] release_state: The release state of the runtime. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+        """
+        if deprecation_date is not None:
+            pulumi.set(__self__, "deprecation_date", deprecation_date)
+        if function_create_block_date is not None:
+            pulumi.set(__self__, "function_create_block_date", function_create_block_date)
+        if function_update_block_date is not None:
+            pulumi.set(__self__, "function_update_block_date", function_update_block_date)
+        if release_state is not None:
+            pulumi.set(__self__, "release_state", release_state)
+
+    @_builtins.property
+    @pulumi.getter(name="deprecationDate")
+    def deprecation_date(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The date on which the runtime becomes deprecated. A UTC calendar date in yyyy-mm-dd format.
+        """
+        return pulumi.get(self, "deprecation_date")
+
+    @deprecation_date.setter
+    def deprecation_date(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "deprecation_date", value)
+
+    @_builtins.property
+    @pulumi.getter(name="functionCreateBlockDate")
+    def function_create_block_date(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The date on which creating new functions on this runtime is blocked. A UTC calendar date in yyyy-mm-dd format.
+        """
+        return pulumi.get(self, "function_create_block_date")
+
+    @function_create_block_date.setter
+    def function_create_block_date(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "function_create_block_date", value)
+
+    @_builtins.property
+    @pulumi.getter(name="functionUpdateBlockDate")
+    def function_update_block_date(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The date on which updating existing functions on this runtime is blocked. A UTC calendar date in yyyy-mm-dd format.
+        """
+        return pulumi.get(self, "function_update_block_date")
+
+    @function_update_block_date.setter
+    def function_update_block_date(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "function_update_block_date", value)
+
+    @_builtins.property
+    @pulumi.getter(name="releaseState")
+    def release_state(self) -> pulumi.Input[Optional['RuntimeReleaseLifecycleReleaseState']]:
+        """
+        The release state of the runtime. DEPRECATED requires a DeprecationDate on or before today (UTC); PREVIEW and GA require a later DeprecationDate, or none. Reads report DEPRECATED once DeprecationDate is reached.
+        """
+        return pulumi.get(self, "release_state")
+
+    @release_state.setter
+    def release_state(self, value: pulumi.Input[Optional['RuntimeReleaseLifecycleReleaseState']]):
+        pulumi.set(self, "release_state", value)
 
 
 class ServiceConfigPropertiesArgsDict(TypedDict):

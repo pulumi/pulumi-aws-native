@@ -45,6 +45,9 @@ namespace Pulumi.AwsNative.DataZone
         [Output("projectIdentifier")]
         public Output<string> ProjectIdentifier { get; private set; } = null!;
 
+        [Output("userCreatedDesignationId")]
+        public Output<string?> UserCreatedDesignationId { get; private set; } = null!;
+
 
         /// <summary>
         /// Create a ProjectMembership resource with the given unique name, arguments, and options.
@@ -119,6 +122,9 @@ namespace Pulumi.AwsNative.DataZone
         /// </summary>
         [Input("projectIdentifier", required: true)]
         public Input<string> ProjectIdentifier { get; set; } = null!;
+
+        [Input("userCreatedDesignationId")]
+        public Input<string>? UserCreatedDesignationId { get; set; }
 
         public ProjectMembershipArgs()
         {

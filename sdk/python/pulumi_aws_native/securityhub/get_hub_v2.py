@@ -25,13 +25,16 @@ __all__ = [
 
 @pulumi.output_type
 class GetHubV2Result:
-    def __init__(__self__, hub_v2_arn=None, network_scanning=None, subscribed_at=None, tags=None):
+    def __init__(__self__, hub_v2_arn=None, network_scanning=None, security_hub_plan=None, subscribed_at=None, tags=None):
         if hub_v2_arn and not isinstance(hub_v2_arn, str):
             raise TypeError("Expected argument 'hub_v2_arn' to be a str")
         pulumi.set(__self__, "hub_v2_arn", hub_v2_arn)
         if network_scanning and not isinstance(network_scanning, dict):
             raise TypeError("Expected argument 'network_scanning' to be a dict")
         pulumi.set(__self__, "network_scanning", network_scanning)
+        if security_hub_plan and not isinstance(security_hub_plan, str):
+            raise TypeError("Expected argument 'security_hub_plan' to be a str")
+        pulumi.set(__self__, "security_hub_plan", security_hub_plan)
         if subscribed_at and not isinstance(subscribed_at, str):
             raise TypeError("Expected argument 'subscribed_at' to be a str")
         pulumi.set(__self__, "subscribed_at", subscribed_at)
@@ -51,6 +54,11 @@ class GetHubV2Result:
     @pulumi.getter(name="networkScanning")
     def network_scanning(self) -> Optional['outputs.HubV2NetworkScanning']:
         return pulumi.get(self, "network_scanning")
+
+    @_builtins.property
+    @pulumi.getter(name="securityHubPlan")
+    def security_hub_plan(self) -> Optional['HubV2SecurityHubPlan']:
+        return pulumi.get(self, "security_hub_plan")
 
     @_builtins.property
     @pulumi.getter(name="subscribedAt")
@@ -77,6 +85,7 @@ class AwaitableGetHubV2Result(GetHubV2Result):
         return GetHubV2Result(
             hub_v2_arn=self.hub_v2_arn,
             network_scanning=self.network_scanning,
+            security_hub_plan=self.security_hub_plan,
             subscribed_at=self.subscribed_at,
             tags=self.tags)
 
@@ -96,6 +105,7 @@ def get_hub_v2(hub_v2_arn: Optional[_builtins.str] = None,
     return AwaitableGetHubV2Result(
         hub_v2_arn=pulumi.get(__ret__, 'hub_v2_arn'),
         network_scanning=pulumi.get(__ret__, 'network_scanning'),
+        security_hub_plan=pulumi.get(__ret__, 'security_hub_plan'),
         subscribed_at=pulumi.get(__ret__, 'subscribed_at'),
         tags=pulumi.get(__ret__, 'tags'))
 def get_hub_v2_output(hub_v2_arn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -112,5 +122,6 @@ def get_hub_v2_output(hub_v2_arn: pulumi.Input[Optional[_builtins.str]] = None,
     return __ret__.apply(lambda __response__: GetHubV2Result(
         hub_v2_arn=pulumi.get(__response__, 'hub_v2_arn'),
         network_scanning=pulumi.get(__response__, 'network_scanning'),
+        security_hub_plan=pulumi.get(__response__, 'security_hub_plan'),
         subscribed_at=pulumi.get(__response__, 'subscribed_at'),
         tags=pulumi.get(__response__, 'tags')))

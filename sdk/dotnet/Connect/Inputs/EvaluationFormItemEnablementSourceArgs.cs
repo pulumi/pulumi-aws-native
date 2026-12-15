@@ -15,11 +15,26 @@ namespace Pulumi.AwsNative.Connect.Inputs
     /// </summary>
     public sealed class EvaluationFormItemEnablementSourceArgs : global::Pulumi.ResourceArgs
     {
+        [Input("aiMetricsField")]
+        public Input<Pulumi.AwsNative.Connect.EvaluationFormAiMetricsField>? AiMetricsField { get; set; }
+
+        [Input("contactAttributeKey")]
+        public Input<string>? ContactAttributeKey { get; set; }
+
+        [Input("contactField")]
+        public Input<Pulumi.AwsNative.Connect.EvaluationFormContactField>? ContactField { get; set; }
+
+        [Input("evaluationMetadataField")]
+        public Input<Pulumi.AwsNative.Connect.EvaluationFormEvaluationMetadataField>? EvaluationMetadataField { get; set; }
+
         /// <summary>
         /// A referenceId of the source item.
         /// </summary>
         [Input("refId")]
         public Input<string>? RefId { get; set; }
+
+        [Input("segmentAttributeKey")]
+        public Input<string>? SegmentAttributeKey { get; set; }
 
         /// <summary>
         /// A type of source item.

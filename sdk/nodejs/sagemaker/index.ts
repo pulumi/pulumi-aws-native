@@ -40,6 +40,11 @@ export type Cluster = import("./cluster").Cluster;
 export const Cluster: typeof import("./cluster").Cluster = null as any;
 utilities.lazyLoad(exports, ["Cluster"], () => require("./cluster"));
 
+export { ClusterSchedulerConfigArgs } from "./clusterSchedulerConfig";
+export type ClusterSchedulerConfig = import("./clusterSchedulerConfig").ClusterSchedulerConfig;
+export const ClusterSchedulerConfig: typeof import("./clusterSchedulerConfig").ClusterSchedulerConfig = null as any;
+utilities.lazyLoad(exports, ["ClusterSchedulerConfig"], () => require("./clusterSchedulerConfig"));
+
 export { CodeRepositoryArgs } from "./codeRepository";
 export type CodeRepository = import("./codeRepository").CodeRepository;
 export const CodeRepository: typeof import("./codeRepository").CodeRepository = null as any;
@@ -85,6 +90,11 @@ export type EndpointConfig = import("./endpointConfig").EndpointConfig;
 export const EndpointConfig: typeof import("./endpointConfig").EndpointConfig = null as any;
 utilities.lazyLoad(exports, ["EndpointConfig"], () => require("./endpointConfig"));
 
+export { EndpointPolicyArgs } from "./endpointPolicy";
+export type EndpointPolicy = import("./endpointPolicy").EndpointPolicy;
+export const EndpointPolicy: typeof import("./endpointPolicy").EndpointPolicy = null as any;
+utilities.lazyLoad(exports, ["EndpointPolicy"], () => require("./endpointPolicy"));
+
 export { ExperimentArgs } from "./experiment";
 export type Experiment = import("./experiment").Experiment;
 export const Experiment: typeof import("./experiment").Experiment = null as any;
@@ -94,6 +104,11 @@ export { ExperimentTrialComponentArgs } from "./experimentTrialComponent";
 export type ExperimentTrialComponent = import("./experimentTrialComponent").ExperimentTrialComponent;
 export const ExperimentTrialComponent: typeof import("./experimentTrialComponent").ExperimentTrialComponent = null as any;
 utilities.lazyLoad(exports, ["ExperimentTrialComponent"], () => require("./experimentTrialComponent"));
+
+export { ExtensionArgs } from "./extension";
+export type Extension = import("./extension").Extension;
+export const Extension: typeof import("./extension").Extension = null as any;
+utilities.lazyLoad(exports, ["Extension"], () => require("./extension"));
 
 export { FeatureGroupArgs } from "./featureGroup";
 export type FeatureGroup = import("./featureGroup").FeatureGroup;
@@ -135,6 +150,11 @@ export const getCluster: typeof import("./getCluster").getCluster = null as any;
 export const getClusterOutput: typeof import("./getCluster").getClusterOutput = null as any;
 utilities.lazyLoad(exports, ["getCluster","getClusterOutput"], () => require("./getCluster"));
 
+export { GetClusterSchedulerConfigArgs, GetClusterSchedulerConfigResult, GetClusterSchedulerConfigOutputArgs } from "./getClusterSchedulerConfig";
+export const getClusterSchedulerConfig: typeof import("./getClusterSchedulerConfig").getClusterSchedulerConfig = null as any;
+export const getClusterSchedulerConfigOutput: typeof import("./getClusterSchedulerConfig").getClusterSchedulerConfigOutput = null as any;
+utilities.lazyLoad(exports, ["getClusterSchedulerConfig","getClusterSchedulerConfigOutput"], () => require("./getClusterSchedulerConfig"));
+
 export { GetCodeRepositoryArgs, GetCodeRepositoryResult, GetCodeRepositoryOutputArgs } from "./getCodeRepository";
 export const getCodeRepository: typeof import("./getCodeRepository").getCodeRepository = null as any;
 export const getCodeRepositoryOutput: typeof import("./getCodeRepository").getCodeRepositoryOutput = null as any;
@@ -175,6 +195,11 @@ export const getEndpointConfig: typeof import("./getEndpointConfig").getEndpoint
 export const getEndpointConfigOutput: typeof import("./getEndpointConfig").getEndpointConfigOutput = null as any;
 utilities.lazyLoad(exports, ["getEndpointConfig","getEndpointConfigOutput"], () => require("./getEndpointConfig"));
 
+export { GetEndpointPolicyArgs, GetEndpointPolicyResult, GetEndpointPolicyOutputArgs } from "./getEndpointPolicy";
+export const getEndpointPolicy: typeof import("./getEndpointPolicy").getEndpointPolicy = null as any;
+export const getEndpointPolicyOutput: typeof import("./getEndpointPolicy").getEndpointPolicyOutput = null as any;
+utilities.lazyLoad(exports, ["getEndpointPolicy","getEndpointPolicyOutput"], () => require("./getEndpointPolicy"));
+
 export { GetExperimentArgs, GetExperimentResult, GetExperimentOutputArgs } from "./getExperiment";
 export const getExperiment: typeof import("./getExperiment").getExperiment = null as any;
 export const getExperimentOutput: typeof import("./getExperiment").getExperimentOutput = null as any;
@@ -184,6 +209,11 @@ export { GetExperimentTrialComponentArgs, GetExperimentTrialComponentResult, Get
 export const getExperimentTrialComponent: typeof import("./getExperimentTrialComponent").getExperimentTrialComponent = null as any;
 export const getExperimentTrialComponentOutput: typeof import("./getExperimentTrialComponent").getExperimentTrialComponentOutput = null as any;
 utilities.lazyLoad(exports, ["getExperimentTrialComponent","getExperimentTrialComponentOutput"], () => require("./getExperimentTrialComponent"));
+
+export { GetExtensionArgs, GetExtensionResult, GetExtensionOutputArgs } from "./getExtension";
+export const getExtension: typeof import("./getExtension").getExtension = null as any;
+export const getExtensionOutput: typeof import("./getExtension").getExtensionOutput = null as any;
+utilities.lazyLoad(exports, ["getExtension","getExtensionOutput"], () => require("./getExtension"));
 
 export { GetFeatureGroupArgs, GetFeatureGroupResult, GetFeatureGroupOutputArgs } from "./getFeatureGroup";
 export const getFeatureGroup: typeof import("./getFeatureGroup").getFeatureGroup = null as any;
@@ -219,6 +249,11 @@ export { GetInferenceExperimentArgs, GetInferenceExperimentResult, GetInferenceE
 export const getInferenceExperiment: typeof import("./getInferenceExperiment").getInferenceExperiment = null as any;
 export const getInferenceExperimentOutput: typeof import("./getInferenceExperiment").getInferenceExperimentOutput = null as any;
 utilities.lazyLoad(exports, ["getInferenceExperiment","getInferenceExperimentOutput"], () => require("./getInferenceExperiment"));
+
+export { GetInferenceRouterArgs, GetInferenceRouterResult, GetInferenceRouterOutputArgs } from "./getInferenceRouter";
+export const getInferenceRouter: typeof import("./getInferenceRouter").getInferenceRouter = null as any;
+export const getInferenceRouterOutput: typeof import("./getInferenceRouter").getInferenceRouterOutput = null as any;
+utilities.lazyLoad(exports, ["getInferenceRouter","getInferenceRouterOutput"], () => require("./getInferenceRouter"));
 
 export { GetMlflowAppArgs, GetMlflowAppResult, GetMlflowAppOutputArgs } from "./getMlflowApp";
 export const getMlflowApp: typeof import("./getMlflowApp").getMlflowApp = null as any;
@@ -360,6 +395,11 @@ export type InferenceExperiment = import("./inferenceExperiment").InferenceExper
 export const InferenceExperiment: typeof import("./inferenceExperiment").InferenceExperiment = null as any;
 utilities.lazyLoad(exports, ["InferenceExperiment"], () => require("./inferenceExperiment"));
 
+export { InferenceRouterArgs } from "./inferenceRouter";
+export type InferenceRouter = import("./inferenceRouter").InferenceRouter;
+export const InferenceRouter: typeof import("./inferenceRouter").InferenceRouter = null as any;
+utilities.lazyLoad(exports, ["InferenceRouter"], () => require("./inferenceRouter"));
+
 export { MlflowAppArgs } from "./mlflowApp";
 export type MlflowApp = import("./mlflowApp").MlflowApp;
 export const MlflowApp: typeof import("./mlflowApp").MlflowApp = null as any;
@@ -492,6 +532,8 @@ const _module = {
                 return new Artifact(name, <any>undefined, { urn })
             case "aws-native:sagemaker:Cluster":
                 return new Cluster(name, <any>undefined, { urn })
+            case "aws-native:sagemaker:ClusterSchedulerConfig":
+                return new ClusterSchedulerConfig(name, <any>undefined, { urn })
             case "aws-native:sagemaker:CodeRepository":
                 return new CodeRepository(name, <any>undefined, { urn })
             case "aws-native:sagemaker:ComputeQuota":
@@ -510,10 +552,14 @@ const _module = {
                 return new Endpoint(name, <any>undefined, { urn })
             case "aws-native:sagemaker:EndpointConfig":
                 return new EndpointConfig(name, <any>undefined, { urn })
+            case "aws-native:sagemaker:EndpointPolicy":
+                return new EndpointPolicy(name, <any>undefined, { urn })
             case "aws-native:sagemaker:Experiment":
                 return new Experiment(name, <any>undefined, { urn })
             case "aws-native:sagemaker:ExperimentTrialComponent":
                 return new ExperimentTrialComponent(name, <any>undefined, { urn })
+            case "aws-native:sagemaker:Extension":
+                return new Extension(name, <any>undefined, { urn })
             case "aws-native:sagemaker:FeatureGroup":
                 return new FeatureGroup(name, <any>undefined, { urn })
             case "aws-native:sagemaker:Hub":
@@ -528,6 +574,8 @@ const _module = {
                 return new InferenceComponent(name, <any>undefined, { urn })
             case "aws-native:sagemaker:InferenceExperiment":
                 return new InferenceExperiment(name, <any>undefined, { urn })
+            case "aws-native:sagemaker:InferenceRouter":
+                return new InferenceRouter(name, <any>undefined, { urn })
             case "aws-native:sagemaker:MlflowApp":
                 return new MlflowApp(name, <any>undefined, { urn })
             case "aws-native:sagemaker:MlflowTrackingServer":

@@ -176,6 +176,172 @@ func (in *launchConfigurationTemplateLaunchDispositionPtr) ToLaunchConfiguration
 	return pulumi.ToOutputWithContext(ctx, in).(LaunchConfigurationTemplateLaunchDispositionPtrOutput)
 }
 
+// Recovery mode to use during launch. FAST skips conversion to reduce recovery time. OPTIMAL runs full conversion for maximum compatibility.
+type LaunchConfigurationTemplateRecoveryMode string
+
+const (
+	LaunchConfigurationTemplateRecoveryModeFast    = LaunchConfigurationTemplateRecoveryMode("FAST")
+	LaunchConfigurationTemplateRecoveryModeOptimal = LaunchConfigurationTemplateRecoveryMode("OPTIMAL")
+)
+
+func (LaunchConfigurationTemplateRecoveryMode) ElementType() reflect.Type {
+	return reflect.TypeOf((*LaunchConfigurationTemplateRecoveryMode)(nil)).Elem()
+}
+
+func (e LaunchConfigurationTemplateRecoveryMode) ToLaunchConfigurationTemplateRecoveryModeOutput() LaunchConfigurationTemplateRecoveryModeOutput {
+	return pulumi.ToOutput(e).(LaunchConfigurationTemplateRecoveryModeOutput)
+}
+
+func (e LaunchConfigurationTemplateRecoveryMode) ToLaunchConfigurationTemplateRecoveryModeOutputWithContext(ctx context.Context) LaunchConfigurationTemplateRecoveryModeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(LaunchConfigurationTemplateRecoveryModeOutput)
+}
+
+func (e LaunchConfigurationTemplateRecoveryMode) ToLaunchConfigurationTemplateRecoveryModePtrOutput() LaunchConfigurationTemplateRecoveryModePtrOutput {
+	return e.ToLaunchConfigurationTemplateRecoveryModePtrOutputWithContext(context.Background())
+}
+
+func (e LaunchConfigurationTemplateRecoveryMode) ToLaunchConfigurationTemplateRecoveryModePtrOutputWithContext(ctx context.Context) LaunchConfigurationTemplateRecoveryModePtrOutput {
+	return LaunchConfigurationTemplateRecoveryMode(e).ToLaunchConfigurationTemplateRecoveryModeOutputWithContext(ctx).ToLaunchConfigurationTemplateRecoveryModePtrOutputWithContext(ctx)
+}
+
+func (e LaunchConfigurationTemplateRecoveryMode) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LaunchConfigurationTemplateRecoveryMode) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e LaunchConfigurationTemplateRecoveryMode) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e LaunchConfigurationTemplateRecoveryMode) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type LaunchConfigurationTemplateRecoveryModeOutput struct{ *pulumi.OutputState }
+
+func (LaunchConfigurationTemplateRecoveryModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LaunchConfigurationTemplateRecoveryMode)(nil)).Elem()
+}
+
+func (o LaunchConfigurationTemplateRecoveryModeOutput) ToLaunchConfigurationTemplateRecoveryModeOutput() LaunchConfigurationTemplateRecoveryModeOutput {
+	return o
+}
+
+func (o LaunchConfigurationTemplateRecoveryModeOutput) ToLaunchConfigurationTemplateRecoveryModeOutputWithContext(ctx context.Context) LaunchConfigurationTemplateRecoveryModeOutput {
+	return o
+}
+
+func (o LaunchConfigurationTemplateRecoveryModeOutput) ToLaunchConfigurationTemplateRecoveryModePtrOutput() LaunchConfigurationTemplateRecoveryModePtrOutput {
+	return o.ToLaunchConfigurationTemplateRecoveryModePtrOutputWithContext(context.Background())
+}
+
+func (o LaunchConfigurationTemplateRecoveryModeOutput) ToLaunchConfigurationTemplateRecoveryModePtrOutputWithContext(ctx context.Context) LaunchConfigurationTemplateRecoveryModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LaunchConfigurationTemplateRecoveryMode) *LaunchConfigurationTemplateRecoveryMode {
+		return &v
+	}).(LaunchConfigurationTemplateRecoveryModePtrOutput)
+}
+
+func (o LaunchConfigurationTemplateRecoveryModeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o LaunchConfigurationTemplateRecoveryModeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LaunchConfigurationTemplateRecoveryMode) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o LaunchConfigurationTemplateRecoveryModeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LaunchConfigurationTemplateRecoveryModeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e LaunchConfigurationTemplateRecoveryMode) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type LaunchConfigurationTemplateRecoveryModePtrOutput struct{ *pulumi.OutputState }
+
+func (LaunchConfigurationTemplateRecoveryModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LaunchConfigurationTemplateRecoveryMode)(nil)).Elem()
+}
+
+func (o LaunchConfigurationTemplateRecoveryModePtrOutput) ToLaunchConfigurationTemplateRecoveryModePtrOutput() LaunchConfigurationTemplateRecoveryModePtrOutput {
+	return o
+}
+
+func (o LaunchConfigurationTemplateRecoveryModePtrOutput) ToLaunchConfigurationTemplateRecoveryModePtrOutputWithContext(ctx context.Context) LaunchConfigurationTemplateRecoveryModePtrOutput {
+	return o
+}
+
+func (o LaunchConfigurationTemplateRecoveryModePtrOutput) Elem() LaunchConfigurationTemplateRecoveryModeOutput {
+	return o.ApplyT(func(v *LaunchConfigurationTemplateRecoveryMode) LaunchConfigurationTemplateRecoveryMode {
+		if v != nil {
+			return *v
+		}
+		var ret LaunchConfigurationTemplateRecoveryMode
+		return ret
+	}).(LaunchConfigurationTemplateRecoveryModeOutput)
+}
+
+func (o LaunchConfigurationTemplateRecoveryModePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o LaunchConfigurationTemplateRecoveryModePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *LaunchConfigurationTemplateRecoveryMode) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// LaunchConfigurationTemplateRecoveryModeInput is an input type that accepts values of the LaunchConfigurationTemplateRecoveryMode enum
+// A concrete instance of `LaunchConfigurationTemplateRecoveryModeInput` can be one of the following:
+//
+//	LaunchConfigurationTemplateRecoveryModeFast
+//	LaunchConfigurationTemplateRecoveryModeOptimal
+type LaunchConfigurationTemplateRecoveryModeInput interface {
+	pulumi.Input
+
+	ToLaunchConfigurationTemplateRecoveryModeOutput() LaunchConfigurationTemplateRecoveryModeOutput
+	ToLaunchConfigurationTemplateRecoveryModeOutputWithContext(context.Context) LaunchConfigurationTemplateRecoveryModeOutput
+}
+
+var launchConfigurationTemplateRecoveryModePtrType = reflect.TypeOf((**LaunchConfigurationTemplateRecoveryMode)(nil)).Elem()
+
+type LaunchConfigurationTemplateRecoveryModePtrInput interface {
+	pulumi.Input
+
+	ToLaunchConfigurationTemplateRecoveryModePtrOutput() LaunchConfigurationTemplateRecoveryModePtrOutput
+	ToLaunchConfigurationTemplateRecoveryModePtrOutputWithContext(context.Context) LaunchConfigurationTemplateRecoveryModePtrOutput
+}
+
+type launchConfigurationTemplateRecoveryModePtr string
+
+func LaunchConfigurationTemplateRecoveryModePtr(v string) LaunchConfigurationTemplateRecoveryModePtrInput {
+	return (*launchConfigurationTemplateRecoveryModePtr)(&v)
+}
+
+func (*launchConfigurationTemplateRecoveryModePtr) ElementType() reflect.Type {
+	return launchConfigurationTemplateRecoveryModePtrType
+}
+
+func (in *launchConfigurationTemplateRecoveryModePtr) ToLaunchConfigurationTemplateRecoveryModePtrOutput() LaunchConfigurationTemplateRecoveryModePtrOutput {
+	return pulumi.ToOutput(in).(LaunchConfigurationTemplateRecoveryModePtrOutput)
+}
+
+func (in *launchConfigurationTemplateRecoveryModePtr) ToLaunchConfigurationTemplateRecoveryModePtrOutputWithContext(ctx context.Context) LaunchConfigurationTemplateRecoveryModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(LaunchConfigurationTemplateRecoveryModePtrOutput)
+}
+
 // Target instance type right-sizing method.
 type LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethod string
 
@@ -1276,6 +1442,8 @@ func (in *replicationConfigurationTemplatePitPolicyRuleUnitsPtr) ToReplicationCo
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchConfigurationTemplateLaunchDispositionInput)(nil)).Elem(), LaunchConfigurationTemplateLaunchDisposition("STOPPED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchConfigurationTemplateLaunchDispositionPtrInput)(nil)).Elem(), LaunchConfigurationTemplateLaunchDisposition("STOPPED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LaunchConfigurationTemplateRecoveryModeInput)(nil)).Elem(), LaunchConfigurationTemplateRecoveryMode("FAST"))
+	pulumi.RegisterInputType(reflect.TypeOf((*LaunchConfigurationTemplateRecoveryModePtrInput)(nil)).Elem(), LaunchConfigurationTemplateRecoveryMode("FAST"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethodInput)(nil)).Elem(), LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethod("NONE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethodPtrInput)(nil)).Elem(), LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethod("NONE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ReplicationConfigurationTemplateDataPlaneRoutingInput)(nil)).Elem(), ReplicationConfigurationTemplateDataPlaneRouting("PRIVATE_IP"))
@@ -1290,6 +1458,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ReplicationConfigurationTemplatePitPolicyRuleUnitsPtrInput)(nil)).Elem(), ReplicationConfigurationTemplatePitPolicyRuleUnits("MINUTE"))
 	pulumi.RegisterOutputType(LaunchConfigurationTemplateLaunchDispositionOutput{})
 	pulumi.RegisterOutputType(LaunchConfigurationTemplateLaunchDispositionPtrOutput{})
+	pulumi.RegisterOutputType(LaunchConfigurationTemplateRecoveryModeOutput{})
+	pulumi.RegisterOutputType(LaunchConfigurationTemplateRecoveryModePtrOutput{})
 	pulumi.RegisterOutputType(LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethodOutput{})
 	pulumi.RegisterOutputType(LaunchConfigurationTemplateTargetInstanceTypeRightSizingMethodPtrOutput{})
 	pulumi.RegisterOutputType(RecoveryPlanStatusOutput{})

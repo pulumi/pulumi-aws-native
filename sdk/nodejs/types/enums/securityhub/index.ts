@@ -296,6 +296,13 @@ export const ConnectorAzureScopeConfigurationScopeType = {
  */
 export type ConnectorAzureScopeConfigurationScopeType = (typeof ConnectorAzureScopeConfigurationScopeType)[keyof typeof ConnectorAzureScopeConfigurationScopeType];
 
+export const ConnectorGcpScopeConfigurationScopeType = {
+    Project: "PROJECT",
+    Organization: "ORGANIZATION",
+} as const;
+
+export type ConnectorGcpScopeConfigurationScopeType = (typeof ConnectorGcpScopeConfigurationScopeType)[keyof typeof ConnectorGcpScopeConfigurationScopeType];
+
 export const ConnectorV2AzureScopeConfigurationScopeType = {
     Tenant: "TENANT",
     Subscription: "SUBSCRIPTION",
@@ -305,6 +312,16 @@ export const ConnectorV2AzureScopeConfigurationScopeType = {
  * The scope type for the Azure connector
  */
 export type ConnectorV2AzureScopeConfigurationScopeType = (typeof ConnectorV2AzureScopeConfigurationScopeType)[keyof typeof ConnectorV2AzureScopeConfigurationScopeType];
+
+export const ConnectorV2GcpScopeConfigurationScopeType = {
+    Project: "PROJECT",
+    Organization: "ORGANIZATION",
+} as const;
+
+/**
+ * The scope type for the GCP connector
+ */
+export type ConnectorV2GcpScopeConfigurationScopeType = (typeof ConnectorV2GcpScopeConfigurationScopeType)[keyof typeof ConnectorV2GcpScopeConfigurationScopeType];
 
 export const DelegatedAdminStatus = {
     Enabled: "ENABLED",
@@ -320,6 +337,7 @@ export const FindingAggregatorRegionLinkingMode = {
     AllRegions: "ALL_REGIONS",
     AllRegionsExceptSpecified: "ALL_REGIONS_EXCEPT_SPECIFIED",
     SpecifiedRegions: "SPECIFIED_REGIONS",
+    NoRegions: "NO_REGIONS",
 } as const;
 
 /**
@@ -341,6 +359,16 @@ export const HubV2NetworkScanningStatus = {
  * Whether the Network Scanning feature is enabled for this account and Region.
  */
 export type HubV2NetworkScanningStatus = (typeof HubV2NetworkScanningStatus)[keyof typeof HubV2NetworkScanningStatus];
+
+export const HubV2SecurityHubPlan = {
+    Securityhub: "SECURITYHUB",
+    SecurityhubEssentials: "SECURITYHUB_ESSENTIALS",
+} as const;
+
+/**
+ * The Security Hub plan for this account and Region: SECURITYHUB or SECURITYHUB_ESSENTIALS. Available only in the AWS commercial partition. If you omit this property, CloudFormation doesn't change the plan, except that a rollback can restore SECURITYHUB_ESSENTIALS when the restored template sets NetworkScanning to ENABLED. A new hub uses SECURITYHUB_ESSENTIALS unless an organization policy sets a different plan, in which case you must specify that plan. SECURITYHUB doesn't support Network Scanning: changing to SECURITYHUB disables it, and you can't set NetworkScanning to ENABLED with SECURITYHUB.
+ */
+export type HubV2SecurityHubPlan = (typeof HubV2SecurityHubPlan)[keyof typeof HubV2SecurityHubPlan];
 
 export const InsightDateRangeUnit = {
     Days: "DAYS",
