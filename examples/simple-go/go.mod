@@ -4,7 +4,7 @@ go 1.26.10
 
 require (
 	github.com/pulumi/pulumi-aws-native/sdk v1.89.0
-	github.com/pulumi/pulumi/sdk/v3 v3.280.0
+	github.com/pulumi/pulumi/sdk/v3 v3.281.0
 )
 
 require (
