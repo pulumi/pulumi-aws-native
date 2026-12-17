@@ -395,6 +395,12 @@ func (c *PathClassifier) pruneUnownedComputed(
 			}
 		}
 		if value.IsArray() {
+			if path == c.res.TagsProperty && c.res.TagsStyle.IsKeyValueArray() {
+				// A plain tag pair is indivisible. Pruning by index can erase its
+				// key before diff suppression can recognize an AWS-managed tag.
+				// Keep whole entries so real changes to user tags remain visible.
+				continue
+			}
 			// Arrays are owned at the containing property. We can prune
 			// unowned optional-computed fields inside object elements, but we
 			// intentionally do not delete emptied array elements here.
