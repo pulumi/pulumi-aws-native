@@ -52,6 +52,8 @@ __all__ = [
     'ServiceResourceTagArgsDict',
     'ServiceS3ReportOutputConfigurationArgs',
     'ServiceS3ReportOutputConfigurationArgsDict',
+    'TestTemplateActionArgs',
+    'TestTemplateActionArgsDict',
 ]
 
 class PolicyAvailabilitySloArgsDict(TypedDict):
@@ -934,5 +936,92 @@ class ServiceS3ReportOutputConfigurationArgs:
     @bucket_path.setter
     def bucket_path(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "bucket_path", value)
+
+
+class TestTemplateActionArgsDict(TypedDict):
+    action_id: pulumi.Input[_builtins.str]
+    """
+    The AWS FIS action ID, for example aws:ec2:stop-instances.
+    """
+    action_name: pulumi.Input[_builtins.str]
+    """
+    A name for the action, unique within the template.
+    """
+    parameters: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
+    """
+    The AWS FIS action parameters.
+    """
+    start_after: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The names of the actions that must finish before this action starts.
+    """
+
+@pulumi.input_type
+class TestTemplateActionArgs:
+    def __init__(__self__, *,
+                 action_id: pulumi.Input[_builtins.str],
+                 action_name: pulumi.Input[_builtins.str],
+                 parameters: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 start_after: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] action_id: The AWS FIS action ID, for example aws:ec2:stop-instances.
+        :param pulumi.Input[_builtins.str] action_name: A name for the action, unique within the template.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] parameters: The AWS FIS action parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] start_after: The names of the actions that must finish before this action starts.
+        """
+        pulumi.set(__self__, "action_id", action_id)
+        pulumi.set(__self__, "action_name", action_name)
+        if parameters is not None:
+            pulumi.set(__self__, "parameters", parameters)
+        if start_after is not None:
+            pulumi.set(__self__, "start_after", start_after)
+
+    @_builtins.property
+    @pulumi.getter(name="actionId")
+    def action_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The AWS FIS action ID, for example aws:ec2:stop-instances.
+        """
+        return pulumi.get(self, "action_id")
+
+    @action_id.setter
+    def action_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="actionName")
+    def action_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        A name for the action, unique within the template.
+        """
+        return pulumi.get(self, "action_name")
+
+    @action_name.setter
+    def action_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def parameters(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
+        """
+        The AWS FIS action parameters.
+        """
+        return pulumi.get(self, "parameters")
+
+    @parameters.setter
+    def parameters(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "parameters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="startAfter")
+    def start_after(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The names of the actions that must finish before this action starts.
+        """
+        return pulumi.get(self, "start_after")
+
+    @start_after.setter
+    def start_after(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "start_after", value)
 
 

@@ -55,6 +55,7 @@ __all__ = [
     'LoadBalancerSubnetMapping',
     'TargetGroupAttribute',
     'TargetGroupMatcher',
+    'TargetGroupQuicCidEncryption',
     'TargetGroupTargetDescription',
     'TrustStoreRevocation',
     'TrustStoreRevocationRevocationContent',
@@ -3045,6 +3046,56 @@ class TargetGroupMatcher(dict):
         For Application Load Balancers, you can specify values between 200 and 499, and the default value is 200. You can specify multiple values or a range of values.
         """
         return pulumi.get(self, "http_code")
+
+
+@pulumi.output_type
+class TargetGroupQuicCidEncryption(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "secretArn":
+            suggest = "secret_arn"
+        elif key == "secretStatus":
+            suggest = "secret_status"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in TargetGroupQuicCidEncryption. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        TargetGroupQuicCidEncryption.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        TargetGroupQuicCidEncryption.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 secret_arn: Optional[_builtins.str] = None,
+                 secret_status: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str secret_arn: The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key.
+        :param _builtins.str secret_status: The status of the ELB-managed secret. The possible values are active and impaired.
+        """
+        if secret_arn is not None:
+            pulumi.set(__self__, "secret_arn", secret_arn)
+        if secret_status is not None:
+            pulumi.set(__self__, "secret_status", secret_status)
+
+    @_builtins.property
+    @pulumi.getter(name="secretArn")
+    def secret_arn(self) -> Optional[_builtins.str]:
+        """
+        The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key.
+        """
+        return pulumi.get(self, "secret_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="secretStatus")
+    def secret_status(self) -> Optional[_builtins.str]:
+        """
+        The status of the ELB-managed secret. The possible values are active and impaired.
+        """
+        return pulumi.get(self, "secret_status")
 
 
 @pulumi.output_type

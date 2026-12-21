@@ -1818,6 +1818,9 @@ class EventSourceMappingSourceAccessConfiguration(dict):
 
 @pulumi.output_type
 class FunctionAcceleratorConfig(dict):
+    """
+    The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (``CapacityProviderConfig``) for Lambda Managed Instances.
+    """
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -1838,6 +1841,8 @@ class FunctionAcceleratorConfig(dict):
     def __init__(__self__, *,
                  accelerator_memory_size: _builtins.int):
         """
+        The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (``CapacityProviderConfig``) for Lambda Managed Instances.
+
         :param _builtins.int accelerator_memory_size: The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.
         """
         pulumi.set(__self__, "accelerator_memory_size", accelerator_memory_size)
@@ -2166,12 +2171,12 @@ class FunctionEnvironment(dict):
 @pulumi.output_type
 class FunctionEphemeralStorage(dict):
     """
-    The size of the function's ``/tmp`` directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB.
+    The size of the function's ``/tmp`` directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB. For functions that use ``AcceleratorConfig``, the maximum is 32,768 MB.
     """
     def __init__(__self__, *,
                  size: _builtins.int):
         """
-        The size of the function's ``/tmp`` directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB.
+        The size of the function's ``/tmp`` directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB. For functions that use ``AcceleratorConfig``, the maximum is 32,768 MB.
 
         :param _builtins.int size: The size of the function's ``/tmp`` directory.
         """
@@ -2493,27 +2498,17 @@ class FunctionRuntimeConfig(dict):
     def __init__(__self__, *,
                  runtime_alias: _builtins.str,
                  runtime_arn: _builtins.str):
-        """
-        :param _builtins.str runtime_alias: The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
-        :param _builtins.str runtime_arn: The Amazon Resource Name (ARN) of the runtime that the function uses.
-        """
         pulumi.set(__self__, "runtime_alias", runtime_alias)
         pulumi.set(__self__, "runtime_arn", runtime_arn)
 
     @_builtins.property
     @pulumi.getter(name="runtimeAlias")
     def runtime_alias(self) -> _builtins.str:
-        """
-        The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
-        """
         return pulumi.get(self, "runtime_alias")
 
     @_builtins.property
     @pulumi.getter(name="runtimeArn")
     def runtime_arn(self) -> _builtins.str:
-        """
-        The Amazon Resource Name (ARN) of the runtime that the function uses.
-        """
         return pulumi.get(self, "runtime_arn")
 
 

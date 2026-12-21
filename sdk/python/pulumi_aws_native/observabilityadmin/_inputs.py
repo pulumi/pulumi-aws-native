@@ -58,6 +58,8 @@ __all__ = [
     'OrganizationCentralizationRuleDestinationLogsConfigurationArgsDict',
     'OrganizationCentralizationRuleDestinationMetricsConfigurationArgs',
     'OrganizationCentralizationRuleDestinationMetricsConfigurationArgsDict',
+    'OrganizationCentralizationRuleDestinationProfilesConfigurationArgs',
+    'OrganizationCentralizationRuleDestinationProfilesConfigurationArgsDict',
     'OrganizationCentralizationRuleLogGroupNameConfigurationArgs',
     'OrganizationCentralizationRuleLogGroupNameConfigurationArgsDict',
     'OrganizationCentralizationRuleLogsBackupConfigurationArgs',
@@ -66,10 +68,14 @@ __all__ = [
     'OrganizationCentralizationRuleLogsEncryptionConfigurationArgsDict',
     'OrganizationCentralizationRuleMetricsBackupConfigurationArgs',
     'OrganizationCentralizationRuleMetricsBackupConfigurationArgsDict',
+    'OrganizationCentralizationRuleProfilesBackupConfigurationArgs',
+    'OrganizationCentralizationRuleProfilesBackupConfigurationArgsDict',
     'OrganizationCentralizationRuleSourceLogsConfigurationArgs',
     'OrganizationCentralizationRuleSourceLogsConfigurationArgsDict',
     'OrganizationCentralizationRuleSourceMetricsConfigurationArgs',
     'OrganizationCentralizationRuleSourceMetricsConfigurationArgsDict',
+    'OrganizationCentralizationRuleSourceProfilesConfigurationArgs',
+    'OrganizationCentralizationRuleSourceProfilesConfigurationArgsDict',
     'OrganizationCentralizationRuleTagPropagationConfigurationArgs',
     'OrganizationCentralizationRuleTagPropagationConfigurationArgsDict',
     'OrganizationTelemetryRuleActionConditionArgs',
@@ -986,6 +992,7 @@ class OrganizationCentralizationRuleCentralizationRuleDestinationArgsDict(TypedD
     Log specific configuration for centralization destination log groups.
     """
     destination_metrics_configuration: NotRequired[pulumi.Input[Optional['OrganizationCentralizationRuleDestinationMetricsConfigurationArgsDict']]]
+    destination_profiles_configuration: NotRequired[pulumi.Input[Optional['OrganizationCentralizationRuleDestinationProfilesConfigurationArgsDict']]]
 
 @pulumi.input_type
 class OrganizationCentralizationRuleCentralizationRuleDestinationArgs:
@@ -993,7 +1000,8 @@ class OrganizationCentralizationRuleCentralizationRuleDestinationArgs:
                  region: pulumi.Input[_builtins.str],
                  account: pulumi.Input[Optional[_builtins.str]] = None,
                  destination_logs_configuration: pulumi.Input[Optional['OrganizationCentralizationRuleDestinationLogsConfigurationArgs']] = None,
-                 destination_metrics_configuration: pulumi.Input[Optional['OrganizationCentralizationRuleDestinationMetricsConfigurationArgs']] = None):
+                 destination_metrics_configuration: pulumi.Input[Optional['OrganizationCentralizationRuleDestinationMetricsConfigurationArgs']] = None,
+                 destination_profiles_configuration: pulumi.Input[Optional['OrganizationCentralizationRuleDestinationProfilesConfigurationArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] region: The primary destination region to which telemetry data should be centralized.
         :param pulumi.Input[_builtins.str] account: The destination account (within the organization) to which the telemetry data should be centralized.
@@ -1006,6 +1014,8 @@ class OrganizationCentralizationRuleCentralizationRuleDestinationArgs:
             pulumi.set(__self__, "destination_logs_configuration", destination_logs_configuration)
         if destination_metrics_configuration is not None:
             pulumi.set(__self__, "destination_metrics_configuration", destination_metrics_configuration)
+        if destination_profiles_configuration is not None:
+            pulumi.set(__self__, "destination_profiles_configuration", destination_profiles_configuration)
 
     @_builtins.property
     @pulumi.getter
@@ -1052,6 +1062,15 @@ class OrganizationCentralizationRuleCentralizationRuleDestinationArgs:
     def destination_metrics_configuration(self, value: pulumi.Input[Optional['OrganizationCentralizationRuleDestinationMetricsConfigurationArgs']]):
         pulumi.set(self, "destination_metrics_configuration", value)
 
+    @_builtins.property
+    @pulumi.getter(name="destinationProfilesConfiguration")
+    def destination_profiles_configuration(self) -> pulumi.Input[Optional['OrganizationCentralizationRuleDestinationProfilesConfigurationArgs']]:
+        return pulumi.get(self, "destination_profiles_configuration")
+
+    @destination_profiles_configuration.setter
+    def destination_profiles_configuration(self, value: pulumi.Input[Optional['OrganizationCentralizationRuleDestinationProfilesConfigurationArgs']]):
+        pulumi.set(self, "destination_profiles_configuration", value)
+
 
 class OrganizationCentralizationRuleCentralizationRuleSourceArgsDict(TypedDict):
     regions: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
@@ -1067,6 +1086,7 @@ class OrganizationCentralizationRuleCentralizationRuleSourceArgsDict(TypedDict):
     Log specific configuration for centralization source log groups.
     """
     source_metrics_configuration: NotRequired[pulumi.Input[Optional['OrganizationCentralizationRuleSourceMetricsConfigurationArgsDict']]]
+    source_profiles_configuration: NotRequired[pulumi.Input[Optional['OrganizationCentralizationRuleSourceProfilesConfigurationArgsDict']]]
 
 @pulumi.input_type
 class OrganizationCentralizationRuleCentralizationRuleSourceArgs:
@@ -1074,7 +1094,8 @@ class OrganizationCentralizationRuleCentralizationRuleSourceArgs:
                  regions: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  scope: pulumi.Input[Optional[_builtins.str]] = None,
                  source_logs_configuration: pulumi.Input[Optional['OrganizationCentralizationRuleSourceLogsConfigurationArgs']] = None,
-                 source_metrics_configuration: pulumi.Input[Optional['OrganizationCentralizationRuleSourceMetricsConfigurationArgs']] = None):
+                 source_metrics_configuration: pulumi.Input[Optional['OrganizationCentralizationRuleSourceMetricsConfigurationArgs']] = None,
+                 source_profiles_configuration: pulumi.Input[Optional['OrganizationCentralizationRuleSourceProfilesConfigurationArgs']] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: The list of source regions from which telemetry data should be centralized.
         :param pulumi.Input[_builtins.str] scope: The organizational scope from which telemetry data should be centralized, specified using organization id, accounts or organizational unit ids.
@@ -1087,6 +1108,8 @@ class OrganizationCentralizationRuleCentralizationRuleSourceArgs:
             pulumi.set(__self__, "source_logs_configuration", source_logs_configuration)
         if source_metrics_configuration is not None:
             pulumi.set(__self__, "source_metrics_configuration", source_metrics_configuration)
+        if source_profiles_configuration is not None:
+            pulumi.set(__self__, "source_profiles_configuration", source_profiles_configuration)
 
     @_builtins.property
     @pulumi.getter
@@ -1132,6 +1155,15 @@ class OrganizationCentralizationRuleCentralizationRuleSourceArgs:
     @source_metrics_configuration.setter
     def source_metrics_configuration(self, value: pulumi.Input[Optional['OrganizationCentralizationRuleSourceMetricsConfigurationArgs']]):
         pulumi.set(self, "source_metrics_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceProfilesConfiguration")
+    def source_profiles_configuration(self) -> pulumi.Input[Optional['OrganizationCentralizationRuleSourceProfilesConfigurationArgs']]:
+        return pulumi.get(self, "source_profiles_configuration")
+
+    @source_profiles_configuration.setter
+    def source_profiles_configuration(self, value: pulumi.Input[Optional['OrganizationCentralizationRuleSourceProfilesConfigurationArgs']]):
+        pulumi.set(self, "source_profiles_configuration", value)
 
 
 class OrganizationCentralizationRuleDestinationLogsConfigurationArgsDict(TypedDict):
@@ -1246,6 +1278,26 @@ class OrganizationCentralizationRuleDestinationMetricsConfigurationArgs:
 
     @backup_configuration.setter
     def backup_configuration(self, value: pulumi.Input[Optional['OrganizationCentralizationRuleMetricsBackupConfigurationArgs']]):
+        pulumi.set(self, "backup_configuration", value)
+
+
+class OrganizationCentralizationRuleDestinationProfilesConfigurationArgsDict(TypedDict):
+    backup_configuration: NotRequired[pulumi.Input[Optional['OrganizationCentralizationRuleProfilesBackupConfigurationArgsDict']]]
+
+@pulumi.input_type
+class OrganizationCentralizationRuleDestinationProfilesConfigurationArgs:
+    def __init__(__self__, *,
+                 backup_configuration: pulumi.Input[Optional['OrganizationCentralizationRuleProfilesBackupConfigurationArgs']] = None):
+        if backup_configuration is not None:
+            pulumi.set(__self__, "backup_configuration", backup_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="backupConfiguration")
+    def backup_configuration(self) -> pulumi.Input[Optional['OrganizationCentralizationRuleProfilesBackupConfigurationArgs']]:
+        return pulumi.get(self, "backup_configuration")
+
+    @backup_configuration.setter
+    def backup_configuration(self, value: pulumi.Input[Optional['OrganizationCentralizationRuleProfilesBackupConfigurationArgs']]):
         pulumi.set(self, "backup_configuration", value)
 
 
@@ -1416,10 +1468,33 @@ class OrganizationCentralizationRuleMetricsBackupConfigurationArgs:
         pulumi.set(self, "region", value)
 
 
+class OrganizationCentralizationRuleProfilesBackupConfigurationArgsDict(TypedDict):
+    region: pulumi.Input[_builtins.str]
+
+@pulumi.input_type
+class OrganizationCentralizationRuleProfilesBackupConfigurationArgs:
+    def __init__(__self__, *,
+                 region: pulumi.Input[_builtins.str]):
+        pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "region")
+
+    @region.setter
+    def region(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region", value)
+
+
 class OrganizationCentralizationRuleSourceLogsConfigurationArgsDict(TypedDict):
     encrypted_log_group_strategy: pulumi.Input['OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy']
     """
     A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.
+    """
+    centralize_with_data_protection: NotRequired[pulumi.Input[Optional['OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection']]]
+    """
+    Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
     """
     data_source_selection_criteria: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     log_group_selection_criteria: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -1431,13 +1506,17 @@ class OrganizationCentralizationRuleSourceLogsConfigurationArgsDict(TypedDict):
 class OrganizationCentralizationRuleSourceLogsConfigurationArgs:
     def __init__(__self__, *,
                  encrypted_log_group_strategy: pulumi.Input['OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy'],
+                 centralize_with_data_protection: pulumi.Input[Optional['OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection']] = None,
                  data_source_selection_criteria: pulumi.Input[Optional[_builtins.str]] = None,
                  log_group_selection_criteria: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input['OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy'] encrypted_log_group_strategy: A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.
+        :param pulumi.Input['OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection'] centralize_with_data_protection: Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
         :param pulumi.Input[_builtins.str] log_group_selection_criteria: The selection criteria that specifies which source log groups to centralize. The selection criteria uses the same format as OAM link filters.
         """
         pulumi.set(__self__, "encrypted_log_group_strategy", encrypted_log_group_strategy)
+        if centralize_with_data_protection is not None:
+            pulumi.set(__self__, "centralize_with_data_protection", centralize_with_data_protection)
         if data_source_selection_criteria is not None:
             pulumi.set(__self__, "data_source_selection_criteria", data_source_selection_criteria)
         if log_group_selection_criteria is not None:
@@ -1454,6 +1533,18 @@ class OrganizationCentralizationRuleSourceLogsConfigurationArgs:
     @encrypted_log_group_strategy.setter
     def encrypted_log_group_strategy(self, value: pulumi.Input['OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy']):
         pulumi.set(self, "encrypted_log_group_strategy", value)
+
+    @_builtins.property
+    @pulumi.getter(name="centralizeWithDataProtection")
+    def centralize_with_data_protection(self) -> pulumi.Input[Optional['OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection']]:
+        """
+        Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+        """
+        return pulumi.get(self, "centralize_with_data_protection")
+
+    @centralize_with_data_protection.setter
+    def centralize_with_data_protection(self, value: pulumi.Input[Optional['OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection']]):
+        pulumi.set(self, "centralize_with_data_protection", value)
 
     @_builtins.property
     @pulumi.getter(name="dataSourceSelectionCriteria")
@@ -1495,6 +1586,26 @@ class OrganizationCentralizationRuleSourceMetricsConfigurationArgs:
     @metrics_selection_criteria.setter
     def metrics_selection_criteria(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "metrics_selection_criteria", value)
+
+
+class OrganizationCentralizationRuleSourceProfilesConfigurationArgsDict(TypedDict):
+    profiles_selection_criteria: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class OrganizationCentralizationRuleSourceProfilesConfigurationArgs:
+    def __init__(__self__, *,
+                 profiles_selection_criteria: pulumi.Input[Optional[_builtins.str]] = None):
+        if profiles_selection_criteria is not None:
+            pulumi.set(__self__, "profiles_selection_criteria", profiles_selection_criteria)
+
+    @_builtins.property
+    @pulumi.getter(name="profilesSelectionCriteria")
+    def profiles_selection_criteria(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "profiles_selection_criteria")
+
+    @profiles_selection_criteria.setter
+    def profiles_selection_criteria(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "profiles_selection_criteria", value)
 
 
 class OrganizationCentralizationRuleTagPropagationConfigurationArgsDict(TypedDict):

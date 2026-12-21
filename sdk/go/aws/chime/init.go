@@ -27,6 +27,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &MediaPipelineKinesisVideoStreamPool{}
 	case "aws-native:chime:SipMediaApplication":
 		r = &SipMediaApplication{}
+	case "aws-native:chime:VoiceConnector":
+		r = &VoiceConnector{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}

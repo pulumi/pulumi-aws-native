@@ -29,6 +29,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &ServiceFunction{}
 	case "aws-native:resiliencehubv2:System":
 		r = &System{}
+	case "aws-native:resiliencehubv2:TestTemplate":
+		r = &TestTemplate{}
 	case "aws-native:resiliencehubv2:UserJourney":
 		r = &UserJourney{}
 	default:

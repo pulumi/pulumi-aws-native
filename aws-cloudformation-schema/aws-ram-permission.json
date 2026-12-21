@@ -1,43 +1,72 @@
 {
-  "tagging" : {
-    "permissions" : [ "ram:TagResource", "ram:UntagResource" ],
-    "taggable" : true,
-    "tagOnCreate" : true,
-    "tagUpdatable" : true,
-    "tagProperty" : "/properties/Tags",
-    "cloudFormationSystemTags" : true
-  },
   "typeName" : "AWS::RAM::Permission",
-  "readOnlyProperties" : [ "/properties/Arn", "/properties/Version", "/properties/IsResourceTypeDefault", "/properties/PermissionType" ],
   "description" : "Resource type definition for AWS::RAM::Permission",
-  "createOnlyProperties" : [ "/properties/Name", "/properties/ResourceType", "/properties/PolicyTemplate" ],
-  "primaryIdentifier" : [ "/properties/Arn" ],
-  "required" : [ "Name", "ResourceType", "PolicyTemplate" ],
   "sourceUrl" : "https://github.com/aws-cloudformation/aws-cloudformation-resource-providers-ram",
-  "handlers" : {
-    "read" : {
-      "permissions" : [ "ram:GetPermission" ]
+  "additionalProperties" : false,
+  "properties" : {
+    "Arn" : {
+      "type" : "string"
     },
-    "create" : {
-      "permissions" : [ "ram:CreatePermission", "ram:TagResource" ]
+    "Name" : {
+      "description" : "The name of the permission.",
+      "type" : "string"
     },
-    "update" : {
-      "permissions" : [ "ram:CreatePermissionVersion", "ram:DeletePermissionVersion", "ram:SetDefaultPermissionVersion", "ram:GetPermission", "ram:ReplacePermissionAssociations", "ram:ListReplacePermissionAssociationsWork", "ram:ListPermissionVersions", "ram:UpdatePermission", "ram:UntagResource", "ram:TagResource" ]
+    "Version" : {
+      "description" : "Version of the permission.",
+      "type" : "string"
     },
-    "list" : {
-      "permissions" : [ "ram:ListPermissions", "ram:ListPermissionVersions" ]
+    "IsResourceTypeDefault" : {
+      "description" : "Set to true to use this as the default permission.",
+      "type" : "boolean"
     },
-    "delete" : {
-      "permissions" : [ "ram:DeletePermissionVersion", "ram:DeletePermission" ]
+    "PermissionType" : {
+      "type" : "string"
+    },
+    "Status" : {
+      "description" : "The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.",
+      "type" : "string"
+    },
+    "ResourceType" : {
+      "description" : "The resource type this permission can be used with.",
+      "type" : "string"
+    },
+    "PolicyTemplate" : {
+      "description" : "Policy template for the permission.",
+      "type" : "object"
+    },
+    "PermissionTemplateParameters" : {
+      "description" : "The template parameters declared by the permission's policy template, each with a name, type, and description.",
+      "type" : "array",
+      "insertionOrder" : false,
+      "maxItems" : 100,
+      "items" : {
+        "$ref" : "#/definitions/PermissionTemplateParameterDeclaration"
+      }
+    },
+    "Tags" : {
+      "type" : "array",
+      "uniqueItems" : false,
+      "insertionOrder" : false,
+      "items" : {
+        "$ref" : "#/definitions/Tag"
+      }
     }
   },
-  "additionalProperties" : false,
+  "required" : [ "Name", "ResourceType", "PolicyTemplate" ],
+  "primaryIdentifier" : [ "/properties/Arn" ],
+  "readOnlyProperties" : [ "/properties/Arn", "/properties/Version", "/properties/IsResourceTypeDefault", "/properties/PermissionType" ],
+  "createOnlyProperties" : [ "/properties/Name", "/properties/ResourceType", "/properties/PolicyTemplate", "/properties/PermissionTemplateParameters" ],
+  "writeOnlyProperties" : [ "/properties/PermissionTemplateParameters" ],
   "definitions" : {
     "PermissionTemplateParameterDeclaration" : {
       "description" : "A template parameter declared by a customer managed permission's policy template. The name is used as the placeholder in the policy template using the syntax @{parameterName}.",
-      "additionalProperties" : false,
       "type" : "object",
+      "additionalProperties" : false,
       "properties" : {
+        "Name" : {
+          "description" : "The name of the template parameter.",
+          "type" : "string"
+        },
         "Type" : {
           "description" : "The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.",
           "type" : "string",
@@ -46,68 +75,53 @@
         "Description" : {
           "description" : "A description of the template parameter that helps consumers understand what value to provide.",
           "type" : "string"
-        },
-        "Name" : {
-          "description" : "The name of the template parameter.",
-          "type" : "string"
         }
       },
       "required" : [ "Name", "Type", "Description" ]
     },
     "Tag" : {
-      "additionalProperties" : false,
       "type" : "object",
+      "additionalProperties" : false,
       "properties" : {
-        "Value" : {
-          "minLength" : 0,
-          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
-          "type" : "string",
-          "maxLength" : 256
-        },
         "Key" : {
-          "minLength" : 1,
-          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
           "type" : "string",
+          "description" : "The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
+          "minLength" : 1,
           "maxLength" : 128
+        },
+        "Value" : {
+          "type" : "string",
+          "description" : "The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.",
+          "minLength" : 0,
+          "maxLength" : 256
         }
       },
       "required" : [ "Key", "Value" ]
     }
   },
-  "properties" : {
-    "Version" : {
-      "description" : "Version of the permission.",
-      "type" : "string"
+  "tagging" : {
+    "taggable" : true,
+    "tagOnCreate" : true,
+    "tagUpdatable" : true,
+    "cloudFormationSystemTags" : true,
+    "tagProperty" : "/properties/Tags",
+    "permissions" : [ "ram:TagResource", "ram:UntagResource" ]
+  },
+  "handlers" : {
+    "create" : {
+      "permissions" : [ "ram:CreatePermission", "ram:TagResource" ]
     },
-    "PermissionType" : {
-      "type" : "string"
+    "read" : {
+      "permissions" : [ "ram:GetPermission" ]
     },
-    "ResourceType" : {
-      "description" : "The resource type this permission can be used with.",
-      "type" : "string"
+    "update" : {
+      "permissions" : [ "ram:CreatePermissionVersion", "ram:DeletePermissionVersion", "ram:SetDefaultPermissionVersion", "ram:GetPermission", "ram:ReplacePermissionAssociations", "ram:ListReplacePermissionAssociationsWork", "ram:ListPermissionVersions", "ram:UpdatePermission", "ram:UntagResource", "ram:TagResource" ]
     },
-    "Arn" : {
-      "type" : "string"
+    "delete" : {
+      "permissions" : [ "ram:DeletePermissionVersion", "ram:DeletePermission" ]
     },
-    "IsResourceTypeDefault" : {
-      "description" : "Set to true to use this as the default permission.",
-      "type" : "boolean"
-    },
-    "PolicyTemplate" : {
-      "description" : "Policy template for the permission.",
-      "type" : "object"
-    },
-    "Tags" : {
-      "uniqueItems" : false,
-      "insertionOrder" : false,
-      "type" : "array",
-      "items" : {
-        "$ref" : "#/definitions/Tag"
-      }
-    },
-    "Name" : {
-      "description" : "The name of the permission.",
-      "type" : "string"
+    "list" : {
+      "permissions" : [ "ram:ListPermissions", "ram:ListPermissionVersions" ]
     }
   }
 }

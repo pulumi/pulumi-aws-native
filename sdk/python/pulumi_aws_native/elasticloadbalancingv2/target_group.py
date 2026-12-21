@@ -36,6 +36,8 @@ class TargetGroupArgs:
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 quic_cid_encryption: pulumi.Input[Optional['TargetGroupQuicCidEncryptionArgs']] = None,
+                 quic_cid_encryption_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]] = None,
                  target_control_port: pulumi.Input[Optional[_builtins.int]] = None,
                  target_group_attributes: pulumi.Input[Optional[Sequence[pulumi.Input['TargetGroupAttributeArgs']]]] = None,
@@ -59,6 +61,8 @@ class TargetGroupArgs:
         :param pulumi.Input[_builtins.int] port: The port on which the targets receive traffic. This port is used unless you specify a port override when registering the target. If the target is a Lambda function, this parameter does not apply. If the protocol is GENEVE, the supported port is 6081.
         :param pulumi.Input[_builtins.str] protocol: The protocol to use for routing traffic to the targets.
         :param pulumi.Input[_builtins.str] protocol_version: [HTTP/HTTPS protocol] The protocol version. The possible values are GRPC, HTTP1, and HTTP2.
+        :param pulumi.Input['TargetGroupQuicCidEncryptionArgs'] quic_cid_encryption: The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+        :param pulumi.Input[_builtins.bool] quic_cid_encryption_enabled: Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
         :param pulumi.Input[Sequence[pulumi.Input['_root_inputs.TagArgs']]] tags: The tags.
         :param pulumi.Input[_builtins.int] target_control_port: The port that the target control agent uses to communicate the available capacity of targets to the load balancer.
         :param pulumi.Input[Sequence[pulumi.Input['TargetGroupAttributeArgs']]] target_group_attributes: The attributes.
@@ -93,6 +97,10 @@ class TargetGroupArgs:
             pulumi.set(__self__, "protocol", protocol)
         if protocol_version is not None:
             pulumi.set(__self__, "protocol_version", protocol_version)
+        if quic_cid_encryption is not None:
+            pulumi.set(__self__, "quic_cid_encryption", quic_cid_encryption)
+        if quic_cid_encryption_enabled is not None:
+            pulumi.set(__self__, "quic_cid_encryption_enabled", quic_cid_encryption_enabled)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if target_control_port is not None:
@@ -265,6 +273,30 @@ class TargetGroupArgs:
         pulumi.set(self, "protocol_version", value)
 
     @_builtins.property
+    @pulumi.getter(name="quicCidEncryption")
+    def quic_cid_encryption(self) -> pulumi.Input[Optional['TargetGroupQuicCidEncryptionArgs']]:
+        """
+        The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+        """
+        return pulumi.get(self, "quic_cid_encryption")
+
+    @quic_cid_encryption.setter
+    def quic_cid_encryption(self, value: pulumi.Input[Optional['TargetGroupQuicCidEncryptionArgs']]):
+        pulumi.set(self, "quic_cid_encryption", value)
+
+    @_builtins.property
+    @pulumi.getter(name="quicCidEncryptionEnabled")
+    def quic_cid_encryption_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
+        """
+        return pulumi.get(self, "quic_cid_encryption_enabled")
+
+    @quic_cid_encryption_enabled.setter
+    def quic_cid_encryption_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "quic_cid_encryption_enabled", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['_root_inputs.TagArgs']]]]:
         """
@@ -368,6 +400,8 @@ class TargetGroup(pulumi.CustomResource):
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 quic_cid_encryption: pulumi.Input[Optional[Union['TargetGroupQuicCidEncryptionArgs', 'TargetGroupQuicCidEncryptionArgsDict', 'outputs.TargetGroupQuicCidEncryption']]] = None,
+                 quic_cid_encryption_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  target_control_port: pulumi.Input[Optional[_builtins.int]] = None,
                  target_group_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TargetGroupAttributeArgs', 'TargetGroupAttributeArgsDict', 'outputs.TargetGroupAttribute']]]]] = None,
@@ -394,6 +428,8 @@ class TargetGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] port: The port on which the targets receive traffic. This port is used unless you specify a port override when registering the target. If the target is a Lambda function, this parameter does not apply. If the protocol is GENEVE, the supported port is 6081.
         :param pulumi.Input[_builtins.str] protocol: The protocol to use for routing traffic to the targets.
         :param pulumi.Input[_builtins.str] protocol_version: [HTTP/HTTPS protocol] The protocol version. The possible values are GRPC, HTTP1, and HTTP2.
+        :param pulumi.Input[Union['TargetGroupQuicCidEncryptionArgs', 'TargetGroupQuicCidEncryptionArgsDict', 'outputs.TargetGroupQuicCidEncryption']] quic_cid_encryption: The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+        :param pulumi.Input[_builtins.bool] quic_cid_encryption_enabled: Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
         :param pulumi.Input[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]] tags: The tags.
         :param pulumi.Input[_builtins.int] target_control_port: The port that the target control agent uses to communicate the available capacity of targets to the load balancer.
         :param pulumi.Input[Sequence[pulumi.Input[Union['TargetGroupAttributeArgs', 'TargetGroupAttributeArgsDict', 'outputs.TargetGroupAttribute']]]] target_group_attributes: The attributes.
@@ -439,6 +475,8 @@ class TargetGroup(pulumi.CustomResource):
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol_version: pulumi.Input[Optional[_builtins.str]] = None,
+                 quic_cid_encryption: pulumi.Input[Optional[Union['TargetGroupQuicCidEncryptionArgs', 'TargetGroupQuicCidEncryptionArgsDict', 'outputs.TargetGroupQuicCidEncryption']]] = None,
+                 quic_cid_encryption_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  target_control_port: pulumi.Input[Optional[_builtins.int]] = None,
                  target_group_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[Union['TargetGroupAttributeArgs', 'TargetGroupAttributeArgsDict', 'outputs.TargetGroupAttribute']]]]] = None,
@@ -468,6 +506,8 @@ class TargetGroup(pulumi.CustomResource):
             __props__.__dict__["port"] = port
             __props__.__dict__["protocol"] = protocol
             __props__.__dict__["protocol_version"] = protocol_version
+            __props__.__dict__["quic_cid_encryption"] = quic_cid_encryption
+            __props__.__dict__["quic_cid_encryption_enabled"] = quic_cid_encryption_enabled
             __props__.__dict__["tags"] = tags
             __props__.__dict__["target_control_port"] = target_control_port
             __props__.__dict__["target_group_attributes"] = target_group_attributes
@@ -479,7 +519,7 @@ class TargetGroup(pulumi.CustomResource):
             __props__.__dict__["target_group_arn"] = None
             __props__.__dict__["target_group_full_name"] = None
             __props__.__dict__["target_group_name"] = None
-        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["ipAddressType", "name", "port", "protocol", "protocolVersion", "targetType", "vpcId"])
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["ipAddressType", "name", "port", "protocol", "protocolVersion", "quicCidEncryptionEnabled", "targetType", "vpcId"])
         opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(TargetGroup, __self__).__init__(
             'aws-native:elasticloadbalancingv2:TargetGroup',
@@ -517,6 +557,8 @@ class TargetGroup(pulumi.CustomResource):
         __props__.__dict__["port"] = None
         __props__.__dict__["protocol"] = None
         __props__.__dict__["protocol_version"] = None
+        __props__.__dict__["quic_cid_encryption"] = None
+        __props__.__dict__["quic_cid_encryption_enabled"] = None
         __props__.__dict__["tags"] = None
         __props__.__dict__["target_control_port"] = None
         __props__.__dict__["target_group_arn"] = None
@@ -646,6 +688,22 @@ class TargetGroup(pulumi.CustomResource):
         [HTTP/HTTPS protocol] The protocol version. The possible values are GRPC, HTTP1, and HTTP2.
         """
         return pulumi.get(self, "protocol_version")
+
+    @_builtins.property
+    @pulumi.getter(name="quicCidEncryption")
+    def quic_cid_encryption(self) -> pulumi.Output[Optional['outputs.TargetGroupQuicCidEncryption']]:
+        """
+        The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+        """
+        return pulumi.get(self, "quic_cid_encryption")
+
+    @_builtins.property
+    @pulumi.getter(name="quicCidEncryptionEnabled")
+    def quic_cid_encryption_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
+        """
+        return pulumi.get(self, "quic_cid_encryption_enabled")
 
     @_builtins.property
     @pulumi.getter

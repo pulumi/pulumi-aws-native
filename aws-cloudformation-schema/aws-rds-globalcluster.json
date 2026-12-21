@@ -93,7 +93,8 @@
   } ],
   "additionalProperties" : false,
   "propertyTransform" : {
-    "/properties/GlobalClusterIdentifier" : "$lowercase(GlobalClusterIdentifier)"
+    "/properties/GlobalClusterIdentifier" : "$lowercase(GlobalClusterIdentifier)",
+    "/properties/SourceDBClusterIdentifier" : "$lowercase(SourceDBClusterIdentifier) $OR $join([\"arn:.+?:rds:.+?:.+?:cluster:\", $lowercase(SourceDBClusterIdentifier)])"
   },
   "readOnlyProperties" : [ "/properties/GlobalEndpoint" ],
   "createOnlyProperties" : [ "/properties/GlobalClusterIdentifier", "/properties/SourceDBClusterIdentifier", "/properties/StorageEncrypted", "/properties/Engine" ],

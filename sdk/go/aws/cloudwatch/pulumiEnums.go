@@ -2153,6 +2153,340 @@ func (o AlertTriggerStateValuesItemArrayOutput) Index(i pulumi.IntInput) AlertTr
 	}).(AlertTriggerStateValuesItemOutput)
 }
 
+type AnomalyDetectorMetricConfigurationAdaptationSpeed string
+
+const (
+	AnomalyDetectorMetricConfigurationAdaptationSpeedFast   = AnomalyDetectorMetricConfigurationAdaptationSpeed("FAST")
+	AnomalyDetectorMetricConfigurationAdaptationSpeedNormal = AnomalyDetectorMetricConfigurationAdaptationSpeed("NORMAL")
+	AnomalyDetectorMetricConfigurationAdaptationSpeedSlow   = AnomalyDetectorMetricConfigurationAdaptationSpeed("SLOW")
+)
+
+func (AnomalyDetectorMetricConfigurationAdaptationSpeed) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricConfigurationAdaptationSpeed)(nil)).Elem()
+}
+
+func (e AnomalyDetectorMetricConfigurationAdaptationSpeed) ToAnomalyDetectorMetricConfigurationAdaptationSpeedOutput() AnomalyDetectorMetricConfigurationAdaptationSpeedOutput {
+	return pulumi.ToOutput(e).(AnomalyDetectorMetricConfigurationAdaptationSpeedOutput)
+}
+
+func (e AnomalyDetectorMetricConfigurationAdaptationSpeed) ToAnomalyDetectorMetricConfigurationAdaptationSpeedOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationAdaptationSpeedOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(AnomalyDetectorMetricConfigurationAdaptationSpeedOutput)
+}
+
+func (e AnomalyDetectorMetricConfigurationAdaptationSpeed) ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput() AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput {
+	return e.ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutputWithContext(context.Background())
+}
+
+func (e AnomalyDetectorMetricConfigurationAdaptationSpeed) ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput {
+	return AnomalyDetectorMetricConfigurationAdaptationSpeed(e).ToAnomalyDetectorMetricConfigurationAdaptationSpeedOutputWithContext(ctx).ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutputWithContext(ctx)
+}
+
+func (e AnomalyDetectorMetricConfigurationAdaptationSpeed) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e AnomalyDetectorMetricConfigurationAdaptationSpeed) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e AnomalyDetectorMetricConfigurationAdaptationSpeed) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e AnomalyDetectorMetricConfigurationAdaptationSpeed) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type AnomalyDetectorMetricConfigurationAdaptationSpeedOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricConfigurationAdaptationSpeedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricConfigurationAdaptationSpeed)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedOutput) ToAnomalyDetectorMetricConfigurationAdaptationSpeedOutput() AnomalyDetectorMetricConfigurationAdaptationSpeedOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedOutput) ToAnomalyDetectorMetricConfigurationAdaptationSpeedOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationAdaptationSpeedOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedOutput) ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput() AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput {
+	return o.ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedOutput) ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AnomalyDetectorMetricConfigurationAdaptationSpeed) *AnomalyDetectorMetricConfigurationAdaptationSpeed {
+		return &v
+	}).(AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e AnomalyDetectorMetricConfigurationAdaptationSpeed) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e AnomalyDetectorMetricConfigurationAdaptationSpeed) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorMetricConfigurationAdaptationSpeed)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput) ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput() AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput) ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput) Elem() AnomalyDetectorMetricConfigurationAdaptationSpeedOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricConfigurationAdaptationSpeed) AnomalyDetectorMetricConfigurationAdaptationSpeed {
+		if v != nil {
+			return *v
+		}
+		var ret AnomalyDetectorMetricConfigurationAdaptationSpeed
+		return ret
+	}).(AnomalyDetectorMetricConfigurationAdaptationSpeedOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *AnomalyDetectorMetricConfigurationAdaptationSpeed) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// AnomalyDetectorMetricConfigurationAdaptationSpeedInput is an input type that accepts values of the AnomalyDetectorMetricConfigurationAdaptationSpeed enum
+// A concrete instance of `AnomalyDetectorMetricConfigurationAdaptationSpeedInput` can be one of the following:
+//
+//	AnomalyDetectorMetricConfigurationAdaptationSpeedFast
+//	AnomalyDetectorMetricConfigurationAdaptationSpeedNormal
+//	AnomalyDetectorMetricConfigurationAdaptationSpeedSlow
+type AnomalyDetectorMetricConfigurationAdaptationSpeedInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricConfigurationAdaptationSpeedOutput() AnomalyDetectorMetricConfigurationAdaptationSpeedOutput
+	ToAnomalyDetectorMetricConfigurationAdaptationSpeedOutputWithContext(context.Context) AnomalyDetectorMetricConfigurationAdaptationSpeedOutput
+}
+
+var anomalyDetectorMetricConfigurationAdaptationSpeedPtrType = reflect.TypeOf((**AnomalyDetectorMetricConfigurationAdaptationSpeed)(nil)).Elem()
+
+type AnomalyDetectorMetricConfigurationAdaptationSpeedPtrInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput() AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput
+	ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutputWithContext(context.Context) AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput
+}
+
+type anomalyDetectorMetricConfigurationAdaptationSpeedPtr string
+
+func AnomalyDetectorMetricConfigurationAdaptationSpeedPtr(v string) AnomalyDetectorMetricConfigurationAdaptationSpeedPtrInput {
+	return (*anomalyDetectorMetricConfigurationAdaptationSpeedPtr)(&v)
+}
+
+func (*anomalyDetectorMetricConfigurationAdaptationSpeedPtr) ElementType() reflect.Type {
+	return anomalyDetectorMetricConfigurationAdaptationSpeedPtrType
+}
+
+func (in *anomalyDetectorMetricConfigurationAdaptationSpeedPtr) ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput() AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput {
+	return pulumi.ToOutput(in).(AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput)
+}
+
+func (in *anomalyDetectorMetricConfigurationAdaptationSpeedPtr) ToAnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput)
+}
+
+type AnomalyDetectorMetricConfigurationOutlierFilteringStrength string
+
+const (
+	AnomalyDetectorMetricConfigurationOutlierFilteringStrengthMinimal  = AnomalyDetectorMetricConfigurationOutlierFilteringStrength("MINIMAL")
+	AnomalyDetectorMetricConfigurationOutlierFilteringStrengthModerate = AnomalyDetectorMetricConfigurationOutlierFilteringStrength("MODERATE")
+	AnomalyDetectorMetricConfigurationOutlierFilteringStrengthStrict   = AnomalyDetectorMetricConfigurationOutlierFilteringStrength("STRICT")
+)
+
+func (AnomalyDetectorMetricConfigurationOutlierFilteringStrength) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricConfigurationOutlierFilteringStrength)(nil)).Elem()
+}
+
+func (e AnomalyDetectorMetricConfigurationOutlierFilteringStrength) ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput() AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput {
+	return pulumi.ToOutput(e).(AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput)
+}
+
+func (e AnomalyDetectorMetricConfigurationOutlierFilteringStrength) ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput)
+}
+
+func (e AnomalyDetectorMetricConfigurationOutlierFilteringStrength) ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput() AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput {
+	return e.ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutputWithContext(context.Background())
+}
+
+func (e AnomalyDetectorMetricConfigurationOutlierFilteringStrength) ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput {
+	return AnomalyDetectorMetricConfigurationOutlierFilteringStrength(e).ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutputWithContext(ctx).ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutputWithContext(ctx)
+}
+
+func (e AnomalyDetectorMetricConfigurationOutlierFilteringStrength) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e AnomalyDetectorMetricConfigurationOutlierFilteringStrength) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e AnomalyDetectorMetricConfigurationOutlierFilteringStrength) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e AnomalyDetectorMetricConfigurationOutlierFilteringStrength) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricConfigurationOutlierFilteringStrength)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput) ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput() AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput) ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput) ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput() AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput {
+	return o.ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput) ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AnomalyDetectorMetricConfigurationOutlierFilteringStrength) *AnomalyDetectorMetricConfigurationOutlierFilteringStrength {
+		return &v
+	}).(AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e AnomalyDetectorMetricConfigurationOutlierFilteringStrength) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e AnomalyDetectorMetricConfigurationOutlierFilteringStrength) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorMetricConfigurationOutlierFilteringStrength)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput) ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput() AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput) ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput) Elem() AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricConfigurationOutlierFilteringStrength) AnomalyDetectorMetricConfigurationOutlierFilteringStrength {
+		if v != nil {
+			return *v
+		}
+		var ret AnomalyDetectorMetricConfigurationOutlierFilteringStrength
+		return ret
+	}).(AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *AnomalyDetectorMetricConfigurationOutlierFilteringStrength) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// AnomalyDetectorMetricConfigurationOutlierFilteringStrengthInput is an input type that accepts values of the AnomalyDetectorMetricConfigurationOutlierFilteringStrength enum
+// A concrete instance of `AnomalyDetectorMetricConfigurationOutlierFilteringStrengthInput` can be one of the following:
+//
+//	AnomalyDetectorMetricConfigurationOutlierFilteringStrengthMinimal
+//	AnomalyDetectorMetricConfigurationOutlierFilteringStrengthModerate
+//	AnomalyDetectorMetricConfigurationOutlierFilteringStrengthStrict
+type AnomalyDetectorMetricConfigurationOutlierFilteringStrengthInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput() AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput
+	ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutputWithContext(context.Context) AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput
+}
+
+var anomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrType = reflect.TypeOf((**AnomalyDetectorMetricConfigurationOutlierFilteringStrength)(nil)).Elem()
+
+type AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput() AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput
+	ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutputWithContext(context.Context) AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput
+}
+
+type anomalyDetectorMetricConfigurationOutlierFilteringStrengthPtr string
+
+func AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtr(v string) AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrInput {
+	return (*anomalyDetectorMetricConfigurationOutlierFilteringStrengthPtr)(&v)
+}
+
+func (*anomalyDetectorMetricConfigurationOutlierFilteringStrengthPtr) ElementType() reflect.Type {
+	return anomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrType
+}
+
+func (in *anomalyDetectorMetricConfigurationOutlierFilteringStrengthPtr) ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput() AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput {
+	return pulumi.ToOutput(in).(AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput)
+}
+
+func (in *anomalyDetectorMetricConfigurationOutlierFilteringStrengthPtr) ToAnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput)
+}
+
 // Who manages the grant.
 type DomainAccessGrantForOrganizationGrantType string
 
@@ -4404,6 +4738,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertTriggerStateValuesItemInput)(nil)).Elem(), AlertTriggerStateValuesItem("OK"))
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertTriggerStateValuesItemPtrInput)(nil)).Elem(), AlertTriggerStateValuesItem("OK"))
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertTriggerStateValuesItemArrayInput)(nil)).Elem(), AlertTriggerStateValuesItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricConfigurationAdaptationSpeedInput)(nil)).Elem(), AnomalyDetectorMetricConfigurationAdaptationSpeed("FAST"))
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricConfigurationAdaptationSpeedPtrInput)(nil)).Elem(), AnomalyDetectorMetricConfigurationAdaptationSpeed("FAST"))
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricConfigurationOutlierFilteringStrengthInput)(nil)).Elem(), AnomalyDetectorMetricConfigurationOutlierFilteringStrength("MINIMAL"))
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrInput)(nil)).Elem(), AnomalyDetectorMetricConfigurationOutlierFilteringStrength("MINIMAL"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainAccessGrantForOrganizationOrganizationAccessGrantPrincipalPrincipalTypeInput)(nil)).Elem(), DomainAccessGrantForOrganizationOrganizationAccessGrantPrincipalPrincipalType("IDC_USER"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainAccessGrantForOrganizationOrganizationAccessGrantPrincipalPrincipalTypePtrInput)(nil)).Elem(), DomainAccessGrantForOrganizationOrganizationAccessGrantPrincipalPrincipalType("IDC_USER"))
 	pulumi.RegisterInputType(reflect.TypeOf((*DomainAccessGrantForOrganizationPermissionInput)(nil)).Elem(), DomainAccessGrantForOrganizationPermission("ADMIN"))
@@ -4454,6 +4792,10 @@ func init() {
 	pulumi.RegisterOutputType(AlertTriggerStateValuesItemOutput{})
 	pulumi.RegisterOutputType(AlertTriggerStateValuesItemPtrOutput{})
 	pulumi.RegisterOutputType(AlertTriggerStateValuesItemArrayOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricConfigurationAdaptationSpeedOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricConfigurationOutlierFilteringStrengthOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput{})
 	pulumi.RegisterOutputType(DomainAccessGrantForOrganizationGrantTypeOutput{})
 	pulumi.RegisterOutputType(DomainAccessGrantForOrganizationGrantTypePtrOutput{})
 	pulumi.RegisterOutputType(DomainAccessGrantForOrganizationOrganizationAccessGrantPrincipalPrincipalTypeOutput{})

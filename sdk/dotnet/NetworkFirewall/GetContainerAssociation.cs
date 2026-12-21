@@ -68,7 +68,7 @@ namespace Pulumi.AwsNative.NetworkFirewall
         /// </summary>
         public readonly string? ContainerAssociationArn;
         /// <summary>
-        /// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+        /// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
         /// </summary>
         public readonly ImmutableArray<Outputs.ContainerAssociationContainerMonitoringConfiguration> ContainerMonitoringConfigurations;
         /// <summary>

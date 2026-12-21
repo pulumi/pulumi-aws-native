@@ -12,6 +12,12 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Inputs
 
     public sealed class OrganizationCentralizationRuleSourceLogsConfigurationArgs : global::Pulumi.ResourceArgs
     {
+        /// <summary>
+        /// Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+        /// </summary>
+        [Input("centralizeWithDataProtection")]
+        public Input<Pulumi.AwsNative.ObservabilityAdmin.OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection>? CentralizeWithDataProtection { get; set; }
+
         [Input("dataSourceSelectionCriteria")]
         public Input<string>? DataSourceSelectionCriteria { get; set; }
 

@@ -30,7 +30,7 @@ namespace Pulumi.AwsNative.SageMaker.Outputs
         /// </summary>
         public readonly string? SageMakerImageArn;
         /// <summary>
-        /// The Amazon Resource Name (ARN) of the image version created on the instance.
+        /// The Amazon Resource Name (ARN) of the image version created on the instance. To clear the value set for &lt;code&gt;SageMakerImageVersionArn&lt;/code&gt;, pass &lt;code&gt;None&lt;/code&gt; as the value.
         /// </summary>
         public readonly string? SageMakerImageVersionArn;
         /// <summary>

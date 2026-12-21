@@ -29,6 +29,16 @@ export const PermissionAssociationFeatureSet = {
  */
 export type PermissionAssociationFeatureSet = (typeof PermissionAssociationFeatureSet)[keyof typeof PermissionAssociationFeatureSet];
 
+export const PermissionTemplateParameterDeclarationType = {
+    String: "STRING",
+    StringList: "STRING_LIST",
+} as const;
+
+/**
+ * The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+ */
+export type PermissionTemplateParameterDeclarationType = (typeof PermissionTemplateParameterDeclarationType)[keyof typeof PermissionTemplateParameterDeclarationType];
+
 export const PrincipalAssociationStatus = {
     Associating: "ASSOCIATING",
     Associated: "ASSOCIATED",

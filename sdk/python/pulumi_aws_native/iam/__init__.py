@@ -20,6 +20,8 @@ from .get_service_linked_role import *
 from .get_user import *
 from .get_user_policy import *
 from .get_virtual_mfa_device import *
+from .get_workload_identity_provider import *
+from .get_workload_identity_template import *
 from .group import *
 from .group_policy import *
 from .instance_profile import *
@@ -33,5 +35,7 @@ from .service_linked_role import *
 from .user import *
 from .user_policy import *
 from .virtual_mfa_device import *
+from .workload_identity_provider import *
+from .workload_identity_template import *
 from ._inputs import *
 from . import outputs

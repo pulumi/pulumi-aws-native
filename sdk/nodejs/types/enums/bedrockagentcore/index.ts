@@ -328,6 +328,15 @@ export const GatewayPolicyEngineMode = {
 
 export type GatewayPolicyEngineMode = (typeof GatewayPolicyEngineMode)[keyof typeof GatewayPolicyEngineMode];
 
+export const GatewayProtocolType = {
+    Mcp: "MCP",
+} as const;
+
+/**
+ * The protocol type for the gateway target.
+ */
+export type GatewayProtocolType = (typeof GatewayProtocolType)[keyof typeof GatewayProtocolType];
+
 export const GatewayRateLimitPeriod = {
     Second: "second",
     Minute: "minute",

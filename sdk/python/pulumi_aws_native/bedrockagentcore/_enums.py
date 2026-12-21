@@ -38,6 +38,7 @@ __all__ = [
     'GatewayInterceptionPoint',
     'GatewayInterceptorPayloadExclusion',
     'GatewayPolicyEngineMode',
+    'GatewayProtocolType',
     'GatewayRateLimitPeriod',
     'GatewayRateLimitStatus',
     'GatewayResponseInterceptionMode',
@@ -430,6 +431,14 @@ class GatewayInterceptorPayloadExclusion(_builtins.str, Enum):
 class GatewayPolicyEngineMode(_builtins.str, Enum):
     LOG_ONLY = "LOG_ONLY"
     ENFORCE = "ENFORCE"
+
+
+@pulumi.type_token("aws-native:bedrockagentcore:GatewayProtocolType")
+class GatewayProtocolType(_builtins.str, Enum):
+    """
+    The protocol type for the gateway target.
+    """
+    MCP = "MCP"
 
 
 @pulumi.type_token("aws-native:bedrockagentcore:GatewayRateLimitPeriod")

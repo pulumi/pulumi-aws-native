@@ -5398,6 +5398,170 @@ func (in *integrationZendeskConnectorOperatorPtr) ToIntegrationZendeskConnectorO
 	return pulumi.ToOutputWithContext(ctx, in).(IntegrationZendeskConnectorOperatorPtrOutput)
 }
 
+// The intent domain the intent definition applies to.
+type IntentDefinitionIntentDomain string
+
+const (
+	IntentDefinitionIntentDomainDefault = IntentDefinitionIntentDomain("DEFAULT")
+)
+
+func (IntentDefinitionIntentDomain) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntentDefinitionIntentDomain)(nil)).Elem()
+}
+
+func (e IntentDefinitionIntentDomain) ToIntentDefinitionIntentDomainOutput() IntentDefinitionIntentDomainOutput {
+	return pulumi.ToOutput(e).(IntentDefinitionIntentDomainOutput)
+}
+
+func (e IntentDefinitionIntentDomain) ToIntentDefinitionIntentDomainOutputWithContext(ctx context.Context) IntentDefinitionIntentDomainOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(IntentDefinitionIntentDomainOutput)
+}
+
+func (e IntentDefinitionIntentDomain) ToIntentDefinitionIntentDomainPtrOutput() IntentDefinitionIntentDomainPtrOutput {
+	return e.ToIntentDefinitionIntentDomainPtrOutputWithContext(context.Background())
+}
+
+func (e IntentDefinitionIntentDomain) ToIntentDefinitionIntentDomainPtrOutputWithContext(ctx context.Context) IntentDefinitionIntentDomainPtrOutput {
+	return IntentDefinitionIntentDomain(e).ToIntentDefinitionIntentDomainOutputWithContext(ctx).ToIntentDefinitionIntentDomainPtrOutputWithContext(ctx)
+}
+
+func (e IntentDefinitionIntentDomain) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e IntentDefinitionIntentDomain) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e IntentDefinitionIntentDomain) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e IntentDefinitionIntentDomain) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type IntentDefinitionIntentDomainOutput struct{ *pulumi.OutputState }
+
+func (IntentDefinitionIntentDomainOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntentDefinitionIntentDomain)(nil)).Elem()
+}
+
+func (o IntentDefinitionIntentDomainOutput) ToIntentDefinitionIntentDomainOutput() IntentDefinitionIntentDomainOutput {
+	return o
+}
+
+func (o IntentDefinitionIntentDomainOutput) ToIntentDefinitionIntentDomainOutputWithContext(ctx context.Context) IntentDefinitionIntentDomainOutput {
+	return o
+}
+
+func (o IntentDefinitionIntentDomainOutput) ToIntentDefinitionIntentDomainPtrOutput() IntentDefinitionIntentDomainPtrOutput {
+	return o.ToIntentDefinitionIntentDomainPtrOutputWithContext(context.Background())
+}
+
+func (o IntentDefinitionIntentDomainOutput) ToIntentDefinitionIntentDomainPtrOutputWithContext(ctx context.Context) IntentDefinitionIntentDomainPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntentDefinitionIntentDomain) *IntentDefinitionIntentDomain {
+		return &v
+	}).(IntentDefinitionIntentDomainPtrOutput)
+}
+
+func (o IntentDefinitionIntentDomainOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o IntentDefinitionIntentDomainOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e IntentDefinitionIntentDomain) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o IntentDefinitionIntentDomainOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o IntentDefinitionIntentDomainOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e IntentDefinitionIntentDomain) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type IntentDefinitionIntentDomainPtrOutput struct{ *pulumi.OutputState }
+
+func (IntentDefinitionIntentDomainPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntentDefinitionIntentDomain)(nil)).Elem()
+}
+
+func (o IntentDefinitionIntentDomainPtrOutput) ToIntentDefinitionIntentDomainPtrOutput() IntentDefinitionIntentDomainPtrOutput {
+	return o
+}
+
+func (o IntentDefinitionIntentDomainPtrOutput) ToIntentDefinitionIntentDomainPtrOutputWithContext(ctx context.Context) IntentDefinitionIntentDomainPtrOutput {
+	return o
+}
+
+func (o IntentDefinitionIntentDomainPtrOutput) Elem() IntentDefinitionIntentDomainOutput {
+	return o.ApplyT(func(v *IntentDefinitionIntentDomain) IntentDefinitionIntentDomain {
+		if v != nil {
+			return *v
+		}
+		var ret IntentDefinitionIntentDomain
+		return ret
+	}).(IntentDefinitionIntentDomainOutput)
+}
+
+func (o IntentDefinitionIntentDomainPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o IntentDefinitionIntentDomainPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *IntentDefinitionIntentDomain) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// IntentDefinitionIntentDomainInput is an input type that accepts values of the IntentDefinitionIntentDomain enum
+// A concrete instance of `IntentDefinitionIntentDomainInput` can be one of the following:
+//
+//	IntentDefinitionIntentDomainDefault
+type IntentDefinitionIntentDomainInput interface {
+	pulumi.Input
+
+	ToIntentDefinitionIntentDomainOutput() IntentDefinitionIntentDomainOutput
+	ToIntentDefinitionIntentDomainOutputWithContext(context.Context) IntentDefinitionIntentDomainOutput
+}
+
+var intentDefinitionIntentDomainPtrType = reflect.TypeOf((**IntentDefinitionIntentDomain)(nil)).Elem()
+
+type IntentDefinitionIntentDomainPtrInput interface {
+	pulumi.Input
+
+	ToIntentDefinitionIntentDomainPtrOutput() IntentDefinitionIntentDomainPtrOutput
+	ToIntentDefinitionIntentDomainPtrOutputWithContext(context.Context) IntentDefinitionIntentDomainPtrOutput
+}
+
+type intentDefinitionIntentDomainPtr string
+
+func IntentDefinitionIntentDomainPtr(v string) IntentDefinitionIntentDomainPtrInput {
+	return (*intentDefinitionIntentDomainPtr)(&v)
+}
+
+func (*intentDefinitionIntentDomainPtr) ElementType() reflect.Type {
+	return intentDefinitionIntentDomainPtrType
+}
+
+func (in *intentDefinitionIntentDomainPtr) ToIntentDefinitionIntentDomainPtrOutput() IntentDefinitionIntentDomainPtrOutput {
+	return pulumi.ToOutput(in).(IntentDefinitionIntentDomainPtrOutput)
+}
+
+func (in *intentDefinitionIntentDomainPtr) ToIntentDefinitionIntentDomainPtrOutputWithContext(ctx context.Context) IntentDefinitionIntentDomainPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(IntentDefinitionIntentDomainPtrOutput)
+}
+
 // The content type of the field. Used for determining equality when searching.
 type ObjectTypeFieldContentType string
 
@@ -8228,6 +8392,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationTriggerTypePtrInput)(nil)).Elem(), IntegrationTriggerType("Scheduled"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationZendeskConnectorOperatorInput)(nil)).Elem(), IntegrationZendeskConnectorOperator("PROJECTION"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationZendeskConnectorOperatorPtrInput)(nil)).Elem(), IntegrationZendeskConnectorOperator("PROJECTION"))
+	pulumi.RegisterInputType(reflect.TypeOf((*IntentDefinitionIntentDomainInput)(nil)).Elem(), IntentDefinitionIntentDomain("DEFAULT"))
+	pulumi.RegisterInputType(reflect.TypeOf((*IntentDefinitionIntentDomainPtrInput)(nil)).Elem(), IntentDefinitionIntentDomain("DEFAULT"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ObjectTypeFieldContentTypeInput)(nil)).Elem(), ObjectTypeFieldContentType("STRING"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ObjectTypeFieldContentTypePtrInput)(nil)).Elem(), ObjectTypeFieldContentType("STRING"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ObjectTypeKeyStandardIdentifiersItemInput)(nil)).Elem(), ObjectTypeKeyStandardIdentifiersItem("PROFILE"))
@@ -8322,6 +8488,8 @@ func init() {
 	pulumi.RegisterOutputType(IntegrationTriggerTypePtrOutput{})
 	pulumi.RegisterOutputType(IntegrationZendeskConnectorOperatorOutput{})
 	pulumi.RegisterOutputType(IntegrationZendeskConnectorOperatorPtrOutput{})
+	pulumi.RegisterOutputType(IntentDefinitionIntentDomainOutput{})
+	pulumi.RegisterOutputType(IntentDefinitionIntentDomainPtrOutput{})
 	pulumi.RegisterOutputType(ObjectTypeFieldContentTypeOutput{})
 	pulumi.RegisterOutputType(ObjectTypeFieldContentTypePtrOutput{})
 	pulumi.RegisterOutputType(ObjectTypeKeyStandardIdentifiersItemOutput{})

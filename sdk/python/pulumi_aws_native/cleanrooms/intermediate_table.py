@@ -25,7 +25,7 @@ __all__ = ['IntermediateTableArgs', 'IntermediateTable']
 class IntermediateTableArgs:
     def __init__(__self__, *,
                  membership_identifier: pulumi.Input[_builtins.str],
-                 population_analysis_configuration: pulumi.Input['IntermediateTablePopulationAnalysisConfigurationArgs'],
+                 population_analysis_configuration: pulumi.Input[Union['IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs', 'IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs']],
                  analysis_rules: pulumi.Input[Optional[Sequence[pulumi.Input['IntermediateTableAnalysisRuleArgs']]]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  kms_key_arn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -58,11 +58,11 @@ class IntermediateTableArgs:
 
     @_builtins.property
     @pulumi.getter(name="populationAnalysisConfiguration")
-    def population_analysis_configuration(self) -> pulumi.Input['IntermediateTablePopulationAnalysisConfigurationArgs']:
+    def population_analysis_configuration(self) -> pulumi.Input[Union['IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs', 'IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs']]:
         return pulumi.get(self, "population_analysis_configuration")
 
     @population_analysis_configuration.setter
-    def population_analysis_configuration(self, value: pulumi.Input['IntermediateTablePopulationAnalysisConfigurationArgs']):
+    def population_analysis_configuration(self, value: pulumi.Input[Union['IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs', 'IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs']]):
         pulumi.set(self, "population_analysis_configuration", value)
 
     @_builtins.property
@@ -122,7 +122,7 @@ class IntermediateTable(pulumi.CustomResource):
                  kms_key_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  membership_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 population_analysis_configuration: pulumi.Input[Optional[Union['IntermediateTablePopulationAnalysisConfigurationArgs', 'IntermediateTablePopulationAnalysisConfigurationArgsDict', 'outputs.IntermediateTablePopulationAnalysisConfiguration']]] = None,
+                 population_analysis_configuration: pulumi.Input[Optional[Union[Union['IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs', 'IntermediateTablePopulationAnalysisConfiguration0PropertiesArgsDict', 'outputs.IntermediateTablePopulationAnalysisConfiguration0Properties'], Union['IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs', 'IntermediateTablePopulationAnalysisConfiguration1PropertiesArgsDict', 'outputs.IntermediateTablePopulationAnalysisConfiguration1Properties']]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         """
@@ -160,7 +160,7 @@ class IntermediateTable(pulumi.CustomResource):
                  kms_key_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  membership_identifier: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 population_analysis_configuration: pulumi.Input[Optional[Union['IntermediateTablePopulationAnalysisConfigurationArgs', 'IntermediateTablePopulationAnalysisConfigurationArgsDict', 'outputs.IntermediateTablePopulationAnalysisConfiguration']]] = None,
+                 population_analysis_configuration: pulumi.Input[Optional[Union[Union['IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs', 'IntermediateTablePopulationAnalysisConfiguration0PropertiesArgsDict', 'outputs.IntermediateTablePopulationAnalysisConfiguration0Properties'], Union['IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs', 'IntermediateTablePopulationAnalysisConfiguration1PropertiesArgsDict', 'outputs.IntermediateTablePopulationAnalysisConfiguration1Properties']]]] = None,
                  tags: pulumi.Input[Optional[Sequence[pulumi.Input[Union['_root_inputs.TagArgs', '_root_inputs.TagArgsDict', '_root_outputs.Tag']]]]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -285,7 +285,7 @@ class IntermediateTable(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="populationAnalysisConfiguration")
-    def population_analysis_configuration(self) -> pulumi.Output['outputs.IntermediateTablePopulationAnalysisConfiguration']:
+    def population_analysis_configuration(self) -> pulumi.Output[Union['outputs.IntermediateTablePopulationAnalysisConfiguration0Properties', 'outputs.IntermediateTablePopulationAnalysisConfiguration1Properties']]:
         return pulumi.get(self, "population_analysis_configuration")
 
     @_builtins.property

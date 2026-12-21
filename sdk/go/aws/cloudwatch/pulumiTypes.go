@@ -4533,6 +4533,1483 @@ func (o AlertTriggerOutput) StateValues() AlertTriggerStateValuesItemArrayOutput
 	return o.ApplyT(func(v AlertTrigger) []AlertTriggerStateValuesItem { return v.StateValues }).(AlertTriggerStateValuesItemArrayOutput)
 }
 
+type AnomalyDetectorDimension struct {
+	// The name of the dimension.
+	Name string `pulumi:"name"`
+	// The value of the dimension. Dimension values must contain only ASCII characters and must include at least one non-whitespace character. ASCII control characters are not supported as part of dimension values.
+	Value string `pulumi:"value"`
+}
+
+// AnomalyDetectorDimensionInput is an input type that accepts AnomalyDetectorDimensionArgs and AnomalyDetectorDimensionOutput values.
+// You can construct a concrete instance of `AnomalyDetectorDimensionInput` via:
+//
+//	AnomalyDetectorDimensionArgs{...}
+type AnomalyDetectorDimensionInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorDimensionOutput() AnomalyDetectorDimensionOutput
+	ToAnomalyDetectorDimensionOutputWithContext(context.Context) AnomalyDetectorDimensionOutput
+}
+
+type AnomalyDetectorDimensionArgs struct {
+	// The name of the dimension.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The value of the dimension. Dimension values must contain only ASCII characters and must include at least one non-whitespace character. ASCII control characters are not supported as part of dimension values.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (AnomalyDetectorDimensionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorDimension)(nil)).Elem()
+}
+
+func (i AnomalyDetectorDimensionArgs) ToAnomalyDetectorDimensionOutput() AnomalyDetectorDimensionOutput {
+	return i.ToAnomalyDetectorDimensionOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorDimensionArgs) ToAnomalyDetectorDimensionOutputWithContext(ctx context.Context) AnomalyDetectorDimensionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorDimensionOutput)
+}
+
+// AnomalyDetectorDimensionArrayInput is an input type that accepts AnomalyDetectorDimensionArray and AnomalyDetectorDimensionArrayOutput values.
+// You can construct a concrete instance of `AnomalyDetectorDimensionArrayInput` via:
+//
+//	AnomalyDetectorDimensionArray{ AnomalyDetectorDimensionArgs{...} }
+type AnomalyDetectorDimensionArrayInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorDimensionArrayOutput() AnomalyDetectorDimensionArrayOutput
+	ToAnomalyDetectorDimensionArrayOutputWithContext(context.Context) AnomalyDetectorDimensionArrayOutput
+}
+
+type AnomalyDetectorDimensionArray []AnomalyDetectorDimensionInput
+
+func (AnomalyDetectorDimensionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AnomalyDetectorDimension)(nil)).Elem()
+}
+
+func (i AnomalyDetectorDimensionArray) ToAnomalyDetectorDimensionArrayOutput() AnomalyDetectorDimensionArrayOutput {
+	return i.ToAnomalyDetectorDimensionArrayOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorDimensionArray) ToAnomalyDetectorDimensionArrayOutputWithContext(ctx context.Context) AnomalyDetectorDimensionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorDimensionArrayOutput)
+}
+
+type AnomalyDetectorDimensionOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorDimensionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorDimension)(nil)).Elem()
+}
+
+func (o AnomalyDetectorDimensionOutput) ToAnomalyDetectorDimensionOutput() AnomalyDetectorDimensionOutput {
+	return o
+}
+
+func (o AnomalyDetectorDimensionOutput) ToAnomalyDetectorDimensionOutputWithContext(ctx context.Context) AnomalyDetectorDimensionOutput {
+	return o
+}
+
+// The name of the dimension.
+func (o AnomalyDetectorDimensionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v AnomalyDetectorDimension) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The value of the dimension. Dimension values must contain only ASCII characters and must include at least one non-whitespace character. ASCII control characters are not supported as part of dimension values.
+func (o AnomalyDetectorDimensionOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v AnomalyDetectorDimension) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type AnomalyDetectorDimensionArrayOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorDimensionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AnomalyDetectorDimension)(nil)).Elem()
+}
+
+func (o AnomalyDetectorDimensionArrayOutput) ToAnomalyDetectorDimensionArrayOutput() AnomalyDetectorDimensionArrayOutput {
+	return o
+}
+
+func (o AnomalyDetectorDimensionArrayOutput) ToAnomalyDetectorDimensionArrayOutputWithContext(ctx context.Context) AnomalyDetectorDimensionArrayOutput {
+	return o
+}
+
+func (o AnomalyDetectorDimensionArrayOutput) Index(i pulumi.IntInput) AnomalyDetectorDimensionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AnomalyDetectorDimension {
+		return vs[0].([]AnomalyDetectorDimension)[vs[1].(int)]
+	}).(AnomalyDetectorDimensionOutput)
+}
+
+type AnomalyDetectorMetric struct {
+	// The dimensions for the metric.
+	Dimensions []AnomalyDetectorDimension `pulumi:"dimensions"`
+	// The name of the metric. This is a required field.
+	MetricName string `pulumi:"metricName"`
+	// The namespace of the metric.
+	Namespace string `pulumi:"namespace"`
+}
+
+// AnomalyDetectorMetricInput is an input type that accepts AnomalyDetectorMetricArgs and AnomalyDetectorMetricOutput values.
+// You can construct a concrete instance of `AnomalyDetectorMetricInput` via:
+//
+//	AnomalyDetectorMetricArgs{...}
+type AnomalyDetectorMetricInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricOutput() AnomalyDetectorMetricOutput
+	ToAnomalyDetectorMetricOutputWithContext(context.Context) AnomalyDetectorMetricOutput
+}
+
+type AnomalyDetectorMetricArgs struct {
+	// The dimensions for the metric.
+	Dimensions AnomalyDetectorDimensionArrayInput `pulumi:"dimensions"`
+	// The name of the metric. This is a required field.
+	MetricName pulumi.StringInput `pulumi:"metricName"`
+	// The namespace of the metric.
+	Namespace pulumi.StringInput `pulumi:"namespace"`
+}
+
+func (AnomalyDetectorMetricArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetric)(nil)).Elem()
+}
+
+func (i AnomalyDetectorMetricArgs) ToAnomalyDetectorMetricOutput() AnomalyDetectorMetricOutput {
+	return i.ToAnomalyDetectorMetricOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorMetricArgs) ToAnomalyDetectorMetricOutputWithContext(ctx context.Context) AnomalyDetectorMetricOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricOutput)
+}
+
+func (i AnomalyDetectorMetricArgs) ToAnomalyDetectorMetricPtrOutput() AnomalyDetectorMetricPtrOutput {
+	return i.ToAnomalyDetectorMetricPtrOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorMetricArgs) ToAnomalyDetectorMetricPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricOutput).ToAnomalyDetectorMetricPtrOutputWithContext(ctx)
+}
+
+// AnomalyDetectorMetricPtrInput is an input type that accepts AnomalyDetectorMetricArgs, AnomalyDetectorMetricPtr and AnomalyDetectorMetricPtrOutput values.
+// You can construct a concrete instance of `AnomalyDetectorMetricPtrInput` via:
+//
+//	        AnomalyDetectorMetricArgs{...}
+//
+//	or:
+//
+//	        nil
+type AnomalyDetectorMetricPtrInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricPtrOutput() AnomalyDetectorMetricPtrOutput
+	ToAnomalyDetectorMetricPtrOutputWithContext(context.Context) AnomalyDetectorMetricPtrOutput
+}
+
+type anomalyDetectorMetricPtrType AnomalyDetectorMetricArgs
+
+func AnomalyDetectorMetricPtr(v *AnomalyDetectorMetricArgs) AnomalyDetectorMetricPtrInput {
+	return (*anomalyDetectorMetricPtrType)(v)
+}
+
+func (*anomalyDetectorMetricPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorMetric)(nil)).Elem()
+}
+
+func (i *anomalyDetectorMetricPtrType) ToAnomalyDetectorMetricPtrOutput() AnomalyDetectorMetricPtrOutput {
+	return i.ToAnomalyDetectorMetricPtrOutputWithContext(context.Background())
+}
+
+func (i *anomalyDetectorMetricPtrType) ToAnomalyDetectorMetricPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricPtrOutput)
+}
+
+type AnomalyDetectorMetricOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetric)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricOutput) ToAnomalyDetectorMetricOutput() AnomalyDetectorMetricOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricOutput) ToAnomalyDetectorMetricOutputWithContext(ctx context.Context) AnomalyDetectorMetricOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricOutput) ToAnomalyDetectorMetricPtrOutput() AnomalyDetectorMetricPtrOutput {
+	return o.ToAnomalyDetectorMetricPtrOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricOutput) ToAnomalyDetectorMetricPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AnomalyDetectorMetric) *AnomalyDetectorMetric {
+		return &v
+	}).(AnomalyDetectorMetricPtrOutput)
+}
+
+// The dimensions for the metric.
+func (o AnomalyDetectorMetricOutput) Dimensions() AnomalyDetectorDimensionArrayOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetric) []AnomalyDetectorDimension { return v.Dimensions }).(AnomalyDetectorDimensionArrayOutput)
+}
+
+// The name of the metric. This is a required field.
+func (o AnomalyDetectorMetricOutput) MetricName() pulumi.StringOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetric) string { return v.MetricName }).(pulumi.StringOutput)
+}
+
+// The namespace of the metric.
+func (o AnomalyDetectorMetricOutput) Namespace() pulumi.StringOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetric) string { return v.Namespace }).(pulumi.StringOutput)
+}
+
+type AnomalyDetectorMetricPtrOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorMetric)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricPtrOutput) ToAnomalyDetectorMetricPtrOutput() AnomalyDetectorMetricPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricPtrOutput) ToAnomalyDetectorMetricPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricPtrOutput) Elem() AnomalyDetectorMetricOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetric) AnomalyDetectorMetric {
+		if v != nil {
+			return *v
+		}
+		var ret AnomalyDetectorMetric
+		return ret
+	}).(AnomalyDetectorMetricOutput)
+}
+
+// The dimensions for the metric.
+func (o AnomalyDetectorMetricPtrOutput) Dimensions() AnomalyDetectorDimensionArrayOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetric) []AnomalyDetectorDimension {
+		if v == nil {
+			return nil
+		}
+		return v.Dimensions
+	}).(AnomalyDetectorDimensionArrayOutput)
+}
+
+// The name of the metric. This is a required field.
+func (o AnomalyDetectorMetricPtrOutput) MetricName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetric) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.MetricName
+	}).(pulumi.StringPtrOutput)
+}
+
+// The namespace of the metric.
+func (o AnomalyDetectorMetricPtrOutput) Namespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetric) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Namespace
+	}).(pulumi.StringPtrOutput)
+}
+
+type AnomalyDetectorMetricCharacteristics struct {
+	// Set this parameter to true if values for this metric consistently include spikes that should not be considered to be anomalies. With this set to true, CloudWatch will expect to see spikes that occurred consistently during the model training period, and won't flag future similar spikes as anomalies.
+	PeriodicSpikes *bool `pulumi:"periodicSpikes"`
+}
+
+// AnomalyDetectorMetricCharacteristicsInput is an input type that accepts AnomalyDetectorMetricCharacteristicsArgs and AnomalyDetectorMetricCharacteristicsOutput values.
+// You can construct a concrete instance of `AnomalyDetectorMetricCharacteristicsInput` via:
+//
+//	AnomalyDetectorMetricCharacteristicsArgs{...}
+type AnomalyDetectorMetricCharacteristicsInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricCharacteristicsOutput() AnomalyDetectorMetricCharacteristicsOutput
+	ToAnomalyDetectorMetricCharacteristicsOutputWithContext(context.Context) AnomalyDetectorMetricCharacteristicsOutput
+}
+
+type AnomalyDetectorMetricCharacteristicsArgs struct {
+	// Set this parameter to true if values for this metric consistently include spikes that should not be considered to be anomalies. With this set to true, CloudWatch will expect to see spikes that occurred consistently during the model training period, and won't flag future similar spikes as anomalies.
+	PeriodicSpikes pulumi.BoolPtrInput `pulumi:"periodicSpikes"`
+}
+
+func (AnomalyDetectorMetricCharacteristicsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricCharacteristics)(nil)).Elem()
+}
+
+func (i AnomalyDetectorMetricCharacteristicsArgs) ToAnomalyDetectorMetricCharacteristicsOutput() AnomalyDetectorMetricCharacteristicsOutput {
+	return i.ToAnomalyDetectorMetricCharacteristicsOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorMetricCharacteristicsArgs) ToAnomalyDetectorMetricCharacteristicsOutputWithContext(ctx context.Context) AnomalyDetectorMetricCharacteristicsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricCharacteristicsOutput)
+}
+
+func (i AnomalyDetectorMetricCharacteristicsArgs) ToAnomalyDetectorMetricCharacteristicsPtrOutput() AnomalyDetectorMetricCharacteristicsPtrOutput {
+	return i.ToAnomalyDetectorMetricCharacteristicsPtrOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorMetricCharacteristicsArgs) ToAnomalyDetectorMetricCharacteristicsPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricCharacteristicsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricCharacteristicsOutput).ToAnomalyDetectorMetricCharacteristicsPtrOutputWithContext(ctx)
+}
+
+// AnomalyDetectorMetricCharacteristicsPtrInput is an input type that accepts AnomalyDetectorMetricCharacteristicsArgs, AnomalyDetectorMetricCharacteristicsPtr and AnomalyDetectorMetricCharacteristicsPtrOutput values.
+// You can construct a concrete instance of `AnomalyDetectorMetricCharacteristicsPtrInput` via:
+//
+//	        AnomalyDetectorMetricCharacteristicsArgs{...}
+//
+//	or:
+//
+//	        nil
+type AnomalyDetectorMetricCharacteristicsPtrInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricCharacteristicsPtrOutput() AnomalyDetectorMetricCharacteristicsPtrOutput
+	ToAnomalyDetectorMetricCharacteristicsPtrOutputWithContext(context.Context) AnomalyDetectorMetricCharacteristicsPtrOutput
+}
+
+type anomalyDetectorMetricCharacteristicsPtrType AnomalyDetectorMetricCharacteristicsArgs
+
+func AnomalyDetectorMetricCharacteristicsPtr(v *AnomalyDetectorMetricCharacteristicsArgs) AnomalyDetectorMetricCharacteristicsPtrInput {
+	return (*anomalyDetectorMetricCharacteristicsPtrType)(v)
+}
+
+func (*anomalyDetectorMetricCharacteristicsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorMetricCharacteristics)(nil)).Elem()
+}
+
+func (i *anomalyDetectorMetricCharacteristicsPtrType) ToAnomalyDetectorMetricCharacteristicsPtrOutput() AnomalyDetectorMetricCharacteristicsPtrOutput {
+	return i.ToAnomalyDetectorMetricCharacteristicsPtrOutputWithContext(context.Background())
+}
+
+func (i *anomalyDetectorMetricCharacteristicsPtrType) ToAnomalyDetectorMetricCharacteristicsPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricCharacteristicsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricCharacteristicsPtrOutput)
+}
+
+type AnomalyDetectorMetricCharacteristicsOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricCharacteristicsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricCharacteristics)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricCharacteristicsOutput) ToAnomalyDetectorMetricCharacteristicsOutput() AnomalyDetectorMetricCharacteristicsOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricCharacteristicsOutput) ToAnomalyDetectorMetricCharacteristicsOutputWithContext(ctx context.Context) AnomalyDetectorMetricCharacteristicsOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricCharacteristicsOutput) ToAnomalyDetectorMetricCharacteristicsPtrOutput() AnomalyDetectorMetricCharacteristicsPtrOutput {
+	return o.ToAnomalyDetectorMetricCharacteristicsPtrOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricCharacteristicsOutput) ToAnomalyDetectorMetricCharacteristicsPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricCharacteristicsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AnomalyDetectorMetricCharacteristics) *AnomalyDetectorMetricCharacteristics {
+		return &v
+	}).(AnomalyDetectorMetricCharacteristicsPtrOutput)
+}
+
+// Set this parameter to true if values for this metric consistently include spikes that should not be considered to be anomalies. With this set to true, CloudWatch will expect to see spikes that occurred consistently during the model training period, and won't flag future similar spikes as anomalies.
+func (o AnomalyDetectorMetricCharacteristicsOutput) PeriodicSpikes() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricCharacteristics) *bool { return v.PeriodicSpikes }).(pulumi.BoolPtrOutput)
+}
+
+type AnomalyDetectorMetricCharacteristicsPtrOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricCharacteristicsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorMetricCharacteristics)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricCharacteristicsPtrOutput) ToAnomalyDetectorMetricCharacteristicsPtrOutput() AnomalyDetectorMetricCharacteristicsPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricCharacteristicsPtrOutput) ToAnomalyDetectorMetricCharacteristicsPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricCharacteristicsPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricCharacteristicsPtrOutput) Elem() AnomalyDetectorMetricCharacteristicsOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricCharacteristics) AnomalyDetectorMetricCharacteristics {
+		if v != nil {
+			return *v
+		}
+		var ret AnomalyDetectorMetricCharacteristics
+		return ret
+	}).(AnomalyDetectorMetricCharacteristicsOutput)
+}
+
+// Set this parameter to true if values for this metric consistently include spikes that should not be considered to be anomalies. With this set to true, CloudWatch will expect to see spikes that occurred consistently during the model training period, and won't flag future similar spikes as anomalies.
+func (o AnomalyDetectorMetricCharacteristicsPtrOutput) PeriodicSpikes() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricCharacteristics) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.PeriodicSpikes
+	}).(pulumi.BoolPtrOutput)
+}
+
+type AnomalyDetectorMetricConfiguration struct {
+	AdaptationSpeed          *AnomalyDetectorMetricConfigurationAdaptationSpeed          `pulumi:"adaptationSpeed"`
+	ExcludedTimeRanges       []AnomalyDetectorRange                                      `pulumi:"excludedTimeRanges"`
+	MetricTimeZone           *string                                                     `pulumi:"metricTimeZone"`
+	OutlierFilteringStrength *AnomalyDetectorMetricConfigurationOutlierFilteringStrength `pulumi:"outlierFilteringStrength"`
+}
+
+// AnomalyDetectorMetricConfigurationInput is an input type that accepts AnomalyDetectorMetricConfigurationArgs and AnomalyDetectorMetricConfigurationOutput values.
+// You can construct a concrete instance of `AnomalyDetectorMetricConfigurationInput` via:
+//
+//	AnomalyDetectorMetricConfigurationArgs{...}
+type AnomalyDetectorMetricConfigurationInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricConfigurationOutput() AnomalyDetectorMetricConfigurationOutput
+	ToAnomalyDetectorMetricConfigurationOutputWithContext(context.Context) AnomalyDetectorMetricConfigurationOutput
+}
+
+type AnomalyDetectorMetricConfigurationArgs struct {
+	AdaptationSpeed          AnomalyDetectorMetricConfigurationAdaptationSpeedPtrInput          `pulumi:"adaptationSpeed"`
+	ExcludedTimeRanges       AnomalyDetectorRangeArrayInput                                     `pulumi:"excludedTimeRanges"`
+	MetricTimeZone           pulumi.StringPtrInput                                              `pulumi:"metricTimeZone"`
+	OutlierFilteringStrength AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrInput `pulumi:"outlierFilteringStrength"`
+}
+
+func (AnomalyDetectorMetricConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricConfiguration)(nil)).Elem()
+}
+
+func (i AnomalyDetectorMetricConfigurationArgs) ToAnomalyDetectorMetricConfigurationOutput() AnomalyDetectorMetricConfigurationOutput {
+	return i.ToAnomalyDetectorMetricConfigurationOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorMetricConfigurationArgs) ToAnomalyDetectorMetricConfigurationOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricConfigurationOutput)
+}
+
+func (i AnomalyDetectorMetricConfigurationArgs) ToAnomalyDetectorMetricConfigurationPtrOutput() AnomalyDetectorMetricConfigurationPtrOutput {
+	return i.ToAnomalyDetectorMetricConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorMetricConfigurationArgs) ToAnomalyDetectorMetricConfigurationPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricConfigurationOutput).ToAnomalyDetectorMetricConfigurationPtrOutputWithContext(ctx)
+}
+
+// AnomalyDetectorMetricConfigurationPtrInput is an input type that accepts AnomalyDetectorMetricConfigurationArgs, AnomalyDetectorMetricConfigurationPtr and AnomalyDetectorMetricConfigurationPtrOutput values.
+// You can construct a concrete instance of `AnomalyDetectorMetricConfigurationPtrInput` via:
+//
+//	        AnomalyDetectorMetricConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type AnomalyDetectorMetricConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricConfigurationPtrOutput() AnomalyDetectorMetricConfigurationPtrOutput
+	ToAnomalyDetectorMetricConfigurationPtrOutputWithContext(context.Context) AnomalyDetectorMetricConfigurationPtrOutput
+}
+
+type anomalyDetectorMetricConfigurationPtrType AnomalyDetectorMetricConfigurationArgs
+
+func AnomalyDetectorMetricConfigurationPtr(v *AnomalyDetectorMetricConfigurationArgs) AnomalyDetectorMetricConfigurationPtrInput {
+	return (*anomalyDetectorMetricConfigurationPtrType)(v)
+}
+
+func (*anomalyDetectorMetricConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorMetricConfiguration)(nil)).Elem()
+}
+
+func (i *anomalyDetectorMetricConfigurationPtrType) ToAnomalyDetectorMetricConfigurationPtrOutput() AnomalyDetectorMetricConfigurationPtrOutput {
+	return i.ToAnomalyDetectorMetricConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *anomalyDetectorMetricConfigurationPtrType) ToAnomalyDetectorMetricConfigurationPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricConfigurationPtrOutput)
+}
+
+type AnomalyDetectorMetricConfigurationOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricConfiguration)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricConfigurationOutput) ToAnomalyDetectorMetricConfigurationOutput() AnomalyDetectorMetricConfigurationOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricConfigurationOutput) ToAnomalyDetectorMetricConfigurationOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricConfigurationOutput) ToAnomalyDetectorMetricConfigurationPtrOutput() AnomalyDetectorMetricConfigurationPtrOutput {
+	return o.ToAnomalyDetectorMetricConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricConfigurationOutput) ToAnomalyDetectorMetricConfigurationPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AnomalyDetectorMetricConfiguration) *AnomalyDetectorMetricConfiguration {
+		return &v
+	}).(AnomalyDetectorMetricConfigurationPtrOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationOutput) AdaptationSpeed() AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricConfiguration) *AnomalyDetectorMetricConfigurationAdaptationSpeed {
+		return v.AdaptationSpeed
+	}).(AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationOutput) ExcludedTimeRanges() AnomalyDetectorRangeArrayOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricConfiguration) []AnomalyDetectorRange { return v.ExcludedTimeRanges }).(AnomalyDetectorRangeArrayOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationOutput) MetricTimeZone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricConfiguration) *string { return v.MetricTimeZone }).(pulumi.StringPtrOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationOutput) OutlierFilteringStrength() AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricConfiguration) *AnomalyDetectorMetricConfigurationOutlierFilteringStrength {
+		return v.OutlierFilteringStrength
+	}).(AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput)
+}
+
+type AnomalyDetectorMetricConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorMetricConfiguration)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricConfigurationPtrOutput) ToAnomalyDetectorMetricConfigurationPtrOutput() AnomalyDetectorMetricConfigurationPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricConfigurationPtrOutput) ToAnomalyDetectorMetricConfigurationPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricConfigurationPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricConfigurationPtrOutput) Elem() AnomalyDetectorMetricConfigurationOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricConfiguration) AnomalyDetectorMetricConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret AnomalyDetectorMetricConfiguration
+		return ret
+	}).(AnomalyDetectorMetricConfigurationOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationPtrOutput) AdaptationSpeed() AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricConfiguration) *AnomalyDetectorMetricConfigurationAdaptationSpeed {
+		if v == nil {
+			return nil
+		}
+		return v.AdaptationSpeed
+	}).(AnomalyDetectorMetricConfigurationAdaptationSpeedPtrOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationPtrOutput) ExcludedTimeRanges() AnomalyDetectorRangeArrayOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricConfiguration) []AnomalyDetectorRange {
+		if v == nil {
+			return nil
+		}
+		return v.ExcludedTimeRanges
+	}).(AnomalyDetectorRangeArrayOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationPtrOutput) MetricTimeZone() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MetricTimeZone
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o AnomalyDetectorMetricConfigurationPtrOutput) OutlierFilteringStrength() AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricConfiguration) *AnomalyDetectorMetricConfigurationOutlierFilteringStrength {
+		if v == nil {
+			return nil
+		}
+		return v.OutlierFilteringStrength
+	}).(AnomalyDetectorMetricConfigurationOutlierFilteringStrengthPtrOutput)
+}
+
+type AnomalyDetectorMetricDataQuery struct {
+	// The ID of the account where the metrics are located.
+	//
+	// If you are performing a `GetMetricData` operation in a monitoring account, use this to specify which account to retrieve this metric from.
+	//
+	// If you are performing a `PutMetricAlarm` operation, use this to specify which account contains the metric that the alarm is watching.
+	AccountId *string `pulumi:"accountId"`
+	// This field can contain either a Metrics Insights query, or a metric math expression to be performed on the returned data. For more information about Metrics Insights queries, see [Metrics Insights query components and syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-metrics-insights-querylanguage) in the *Amazon CloudWatch User Guide* .
+	//
+	// A math expression can use the `Id` of the other metrics or queries to refer to those metrics, and can also use the `Id` of other expressions to use the result of those expressions. For more information about metric math expressions, see [Metric Math Syntax and Functions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html#metric-math-syntax) in the *Amazon CloudWatch User Guide* .
+	//
+	// Within each MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+	Expression *string `pulumi:"expression"`
+	// A short name used to tie this object to the results in the response. This name must be unique within a single call to `GetMetricData` . If you are performing math expressions on this set of data, this name represents that data and can serve as a variable in the mathematical expression. The valid characters are letters, numbers, and underscore. The first character must be a lowercase letter.
+	Id string `pulumi:"id"`
+	// A human-readable label for this metric or expression. This is especially useful if this is an expression, so that you know what the value represents. If the metric or expression is shown in a CloudWatch dashboard widget, the label is shown. If Label is omitted, CloudWatch generates a default.
+	//
+	// You can put dynamic expressions into a label, so that it is more descriptive. For more information, see [Using Dynamic Labels](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/graph-dynamic-labels.html) .
+	Label *string `pulumi:"label"`
+	// The metric to be returned, along with statistics, period, and units. Use this parameter only if this object is retrieving a metric and not performing a math expression on returned data.
+	//
+	// Within one MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+	MetricStat *AnomalyDetectorMetricStat `pulumi:"metricStat"`
+	// The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` operation that includes a `StorageResolution of 1 second` .
+	Period *int `pulumi:"period"`
+	// When used in `GetMetricData` , this option indicates whether to return the timestamps and raw data values of this metric. If you are performing this call just to do math expressions and do not also need the raw data returned, you can specify `false` . If you omit this, the default of `true` is used.
+	//
+	// When used in `PutMetricAlarm` , specify `true` for the one expression result to use as the alarm. For all other metrics and expressions in the same `PutMetricAlarm` operation, specify `ReturnData` as False.
+	ReturnData *bool `pulumi:"returnData"`
+}
+
+// AnomalyDetectorMetricDataQueryInput is an input type that accepts AnomalyDetectorMetricDataQueryArgs and AnomalyDetectorMetricDataQueryOutput values.
+// You can construct a concrete instance of `AnomalyDetectorMetricDataQueryInput` via:
+//
+//	AnomalyDetectorMetricDataQueryArgs{...}
+type AnomalyDetectorMetricDataQueryInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricDataQueryOutput() AnomalyDetectorMetricDataQueryOutput
+	ToAnomalyDetectorMetricDataQueryOutputWithContext(context.Context) AnomalyDetectorMetricDataQueryOutput
+}
+
+type AnomalyDetectorMetricDataQueryArgs struct {
+	// The ID of the account where the metrics are located.
+	//
+	// If you are performing a `GetMetricData` operation in a monitoring account, use this to specify which account to retrieve this metric from.
+	//
+	// If you are performing a `PutMetricAlarm` operation, use this to specify which account contains the metric that the alarm is watching.
+	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
+	// This field can contain either a Metrics Insights query, or a metric math expression to be performed on the returned data. For more information about Metrics Insights queries, see [Metrics Insights query components and syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-metrics-insights-querylanguage) in the *Amazon CloudWatch User Guide* .
+	//
+	// A math expression can use the `Id` of the other metrics or queries to refer to those metrics, and can also use the `Id` of other expressions to use the result of those expressions. For more information about metric math expressions, see [Metric Math Syntax and Functions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html#metric-math-syntax) in the *Amazon CloudWatch User Guide* .
+	//
+	// Within each MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+	Expression pulumi.StringPtrInput `pulumi:"expression"`
+	// A short name used to tie this object to the results in the response. This name must be unique within a single call to `GetMetricData` . If you are performing math expressions on this set of data, this name represents that data and can serve as a variable in the mathematical expression. The valid characters are letters, numbers, and underscore. The first character must be a lowercase letter.
+	Id pulumi.StringInput `pulumi:"id"`
+	// A human-readable label for this metric or expression. This is especially useful if this is an expression, so that you know what the value represents. If the metric or expression is shown in a CloudWatch dashboard widget, the label is shown. If Label is omitted, CloudWatch generates a default.
+	//
+	// You can put dynamic expressions into a label, so that it is more descriptive. For more information, see [Using Dynamic Labels](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/graph-dynamic-labels.html) .
+	Label pulumi.StringPtrInput `pulumi:"label"`
+	// The metric to be returned, along with statistics, period, and units. Use this parameter only if this object is retrieving a metric and not performing a math expression on returned data.
+	//
+	// Within one MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+	MetricStat AnomalyDetectorMetricStatPtrInput `pulumi:"metricStat"`
+	// The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` operation that includes a `StorageResolution of 1 second` .
+	Period pulumi.IntPtrInput `pulumi:"period"`
+	// When used in `GetMetricData` , this option indicates whether to return the timestamps and raw data values of this metric. If you are performing this call just to do math expressions and do not also need the raw data returned, you can specify `false` . If you omit this, the default of `true` is used.
+	//
+	// When used in `PutMetricAlarm` , specify `true` for the one expression result to use as the alarm. For all other metrics and expressions in the same `PutMetricAlarm` operation, specify `ReturnData` as False.
+	ReturnData pulumi.BoolPtrInput `pulumi:"returnData"`
+}
+
+func (AnomalyDetectorMetricDataQueryArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricDataQuery)(nil)).Elem()
+}
+
+func (i AnomalyDetectorMetricDataQueryArgs) ToAnomalyDetectorMetricDataQueryOutput() AnomalyDetectorMetricDataQueryOutput {
+	return i.ToAnomalyDetectorMetricDataQueryOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorMetricDataQueryArgs) ToAnomalyDetectorMetricDataQueryOutputWithContext(ctx context.Context) AnomalyDetectorMetricDataQueryOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricDataQueryOutput)
+}
+
+// AnomalyDetectorMetricDataQueryArrayInput is an input type that accepts AnomalyDetectorMetricDataQueryArray and AnomalyDetectorMetricDataQueryArrayOutput values.
+// You can construct a concrete instance of `AnomalyDetectorMetricDataQueryArrayInput` via:
+//
+//	AnomalyDetectorMetricDataQueryArray{ AnomalyDetectorMetricDataQueryArgs{...} }
+type AnomalyDetectorMetricDataQueryArrayInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricDataQueryArrayOutput() AnomalyDetectorMetricDataQueryArrayOutput
+	ToAnomalyDetectorMetricDataQueryArrayOutputWithContext(context.Context) AnomalyDetectorMetricDataQueryArrayOutput
+}
+
+type AnomalyDetectorMetricDataQueryArray []AnomalyDetectorMetricDataQueryInput
+
+func (AnomalyDetectorMetricDataQueryArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AnomalyDetectorMetricDataQuery)(nil)).Elem()
+}
+
+func (i AnomalyDetectorMetricDataQueryArray) ToAnomalyDetectorMetricDataQueryArrayOutput() AnomalyDetectorMetricDataQueryArrayOutput {
+	return i.ToAnomalyDetectorMetricDataQueryArrayOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorMetricDataQueryArray) ToAnomalyDetectorMetricDataQueryArrayOutputWithContext(ctx context.Context) AnomalyDetectorMetricDataQueryArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricDataQueryArrayOutput)
+}
+
+type AnomalyDetectorMetricDataQueryOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricDataQueryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricDataQuery)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricDataQueryOutput) ToAnomalyDetectorMetricDataQueryOutput() AnomalyDetectorMetricDataQueryOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricDataQueryOutput) ToAnomalyDetectorMetricDataQueryOutputWithContext(ctx context.Context) AnomalyDetectorMetricDataQueryOutput {
+	return o
+}
+
+// The ID of the account where the metrics are located.
+//
+// If you are performing a `GetMetricData` operation in a monitoring account, use this to specify which account to retrieve this metric from.
+//
+// If you are performing a `PutMetricAlarm` operation, use this to specify which account contains the metric that the alarm is watching.
+func (o AnomalyDetectorMetricDataQueryOutput) AccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricDataQuery) *string { return v.AccountId }).(pulumi.StringPtrOutput)
+}
+
+// This field can contain either a Metrics Insights query, or a metric math expression to be performed on the returned data. For more information about Metrics Insights queries, see [Metrics Insights query components and syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-metrics-insights-querylanguage) in the *Amazon CloudWatch User Guide* .
+//
+// A math expression can use the `Id` of the other metrics or queries to refer to those metrics, and can also use the `Id` of other expressions to use the result of those expressions. For more information about metric math expressions, see [Metric Math Syntax and Functions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html#metric-math-syntax) in the *Amazon CloudWatch User Guide* .
+//
+// Within each MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+func (o AnomalyDetectorMetricDataQueryOutput) Expression() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricDataQuery) *string { return v.Expression }).(pulumi.StringPtrOutput)
+}
+
+// A short name used to tie this object to the results in the response. This name must be unique within a single call to `GetMetricData` . If you are performing math expressions on this set of data, this name represents that data and can serve as a variable in the mathematical expression. The valid characters are letters, numbers, and underscore. The first character must be a lowercase letter.
+func (o AnomalyDetectorMetricDataQueryOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricDataQuery) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// A human-readable label for this metric or expression. This is especially useful if this is an expression, so that you know what the value represents. If the metric or expression is shown in a CloudWatch dashboard widget, the label is shown. If Label is omitted, CloudWatch generates a default.
+//
+// You can put dynamic expressions into a label, so that it is more descriptive. For more information, see [Using Dynamic Labels](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/graph-dynamic-labels.html) .
+func (o AnomalyDetectorMetricDataQueryOutput) Label() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricDataQuery) *string { return v.Label }).(pulumi.StringPtrOutput)
+}
+
+// The metric to be returned, along with statistics, period, and units. Use this parameter only if this object is retrieving a metric and not performing a math expression on returned data.
+//
+// Within one MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+func (o AnomalyDetectorMetricDataQueryOutput) MetricStat() AnomalyDetectorMetricStatPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricDataQuery) *AnomalyDetectorMetricStat { return v.MetricStat }).(AnomalyDetectorMetricStatPtrOutput)
+}
+
+// The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` operation that includes a `StorageResolution of 1 second` .
+func (o AnomalyDetectorMetricDataQueryOutput) Period() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricDataQuery) *int { return v.Period }).(pulumi.IntPtrOutput)
+}
+
+// When used in `GetMetricData` , this option indicates whether to return the timestamps and raw data values of this metric. If you are performing this call just to do math expressions and do not also need the raw data returned, you can specify `false` . If you omit this, the default of `true` is used.
+//
+// When used in `PutMetricAlarm` , specify `true` for the one expression result to use as the alarm. For all other metrics and expressions in the same `PutMetricAlarm` operation, specify `ReturnData` as False.
+func (o AnomalyDetectorMetricDataQueryOutput) ReturnData() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricDataQuery) *bool { return v.ReturnData }).(pulumi.BoolPtrOutput)
+}
+
+type AnomalyDetectorMetricDataQueryArrayOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricDataQueryArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AnomalyDetectorMetricDataQuery)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricDataQueryArrayOutput) ToAnomalyDetectorMetricDataQueryArrayOutput() AnomalyDetectorMetricDataQueryArrayOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricDataQueryArrayOutput) ToAnomalyDetectorMetricDataQueryArrayOutputWithContext(ctx context.Context) AnomalyDetectorMetricDataQueryArrayOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricDataQueryArrayOutput) Index(i pulumi.IntInput) AnomalyDetectorMetricDataQueryOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AnomalyDetectorMetricDataQuery {
+		return vs[0].([]AnomalyDetectorMetricDataQuery)[vs[1].(int)]
+	}).(AnomalyDetectorMetricDataQueryOutput)
+}
+
+type AnomalyDetectorMetricMathAnomalyDetector struct {
+	// An array of metric data query structures that enables you to create an anomaly detector based on the result of a metric math expression. Each item in `MetricDataQueries` gets a metric or performs a math expression. One item in `MetricDataQueries` is the expression that provides the time series that the anomaly detector uses as input. Designate the expression by setting `ReturnData` to `true` for this object in the array. For all other expressions and metrics, set `ReturnData` to `false` . The designated expression must return a single time series.
+	MetricDataQueries []AnomalyDetectorMetricDataQuery `pulumi:"metricDataQueries"`
+}
+
+// AnomalyDetectorMetricMathAnomalyDetectorInput is an input type that accepts AnomalyDetectorMetricMathAnomalyDetectorArgs and AnomalyDetectorMetricMathAnomalyDetectorOutput values.
+// You can construct a concrete instance of `AnomalyDetectorMetricMathAnomalyDetectorInput` via:
+//
+//	AnomalyDetectorMetricMathAnomalyDetectorArgs{...}
+type AnomalyDetectorMetricMathAnomalyDetectorInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricMathAnomalyDetectorOutput() AnomalyDetectorMetricMathAnomalyDetectorOutput
+	ToAnomalyDetectorMetricMathAnomalyDetectorOutputWithContext(context.Context) AnomalyDetectorMetricMathAnomalyDetectorOutput
+}
+
+type AnomalyDetectorMetricMathAnomalyDetectorArgs struct {
+	// An array of metric data query structures that enables you to create an anomaly detector based on the result of a metric math expression. Each item in `MetricDataQueries` gets a metric or performs a math expression. One item in `MetricDataQueries` is the expression that provides the time series that the anomaly detector uses as input. Designate the expression by setting `ReturnData` to `true` for this object in the array. For all other expressions and metrics, set `ReturnData` to `false` . The designated expression must return a single time series.
+	MetricDataQueries AnomalyDetectorMetricDataQueryArrayInput `pulumi:"metricDataQueries"`
+}
+
+func (AnomalyDetectorMetricMathAnomalyDetectorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricMathAnomalyDetector)(nil)).Elem()
+}
+
+func (i AnomalyDetectorMetricMathAnomalyDetectorArgs) ToAnomalyDetectorMetricMathAnomalyDetectorOutput() AnomalyDetectorMetricMathAnomalyDetectorOutput {
+	return i.ToAnomalyDetectorMetricMathAnomalyDetectorOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorMetricMathAnomalyDetectorArgs) ToAnomalyDetectorMetricMathAnomalyDetectorOutputWithContext(ctx context.Context) AnomalyDetectorMetricMathAnomalyDetectorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricMathAnomalyDetectorOutput)
+}
+
+func (i AnomalyDetectorMetricMathAnomalyDetectorArgs) ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutput() AnomalyDetectorMetricMathAnomalyDetectorPtrOutput {
+	return i.ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorMetricMathAnomalyDetectorArgs) ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricMathAnomalyDetectorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricMathAnomalyDetectorOutput).ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutputWithContext(ctx)
+}
+
+// AnomalyDetectorMetricMathAnomalyDetectorPtrInput is an input type that accepts AnomalyDetectorMetricMathAnomalyDetectorArgs, AnomalyDetectorMetricMathAnomalyDetectorPtr and AnomalyDetectorMetricMathAnomalyDetectorPtrOutput values.
+// You can construct a concrete instance of `AnomalyDetectorMetricMathAnomalyDetectorPtrInput` via:
+//
+//	        AnomalyDetectorMetricMathAnomalyDetectorArgs{...}
+//
+//	or:
+//
+//	        nil
+type AnomalyDetectorMetricMathAnomalyDetectorPtrInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutput() AnomalyDetectorMetricMathAnomalyDetectorPtrOutput
+	ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutputWithContext(context.Context) AnomalyDetectorMetricMathAnomalyDetectorPtrOutput
+}
+
+type anomalyDetectorMetricMathAnomalyDetectorPtrType AnomalyDetectorMetricMathAnomalyDetectorArgs
+
+func AnomalyDetectorMetricMathAnomalyDetectorPtr(v *AnomalyDetectorMetricMathAnomalyDetectorArgs) AnomalyDetectorMetricMathAnomalyDetectorPtrInput {
+	return (*anomalyDetectorMetricMathAnomalyDetectorPtrType)(v)
+}
+
+func (*anomalyDetectorMetricMathAnomalyDetectorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorMetricMathAnomalyDetector)(nil)).Elem()
+}
+
+func (i *anomalyDetectorMetricMathAnomalyDetectorPtrType) ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutput() AnomalyDetectorMetricMathAnomalyDetectorPtrOutput {
+	return i.ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutputWithContext(context.Background())
+}
+
+func (i *anomalyDetectorMetricMathAnomalyDetectorPtrType) ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricMathAnomalyDetectorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricMathAnomalyDetectorPtrOutput)
+}
+
+type AnomalyDetectorMetricMathAnomalyDetectorOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricMathAnomalyDetectorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricMathAnomalyDetector)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricMathAnomalyDetectorOutput) ToAnomalyDetectorMetricMathAnomalyDetectorOutput() AnomalyDetectorMetricMathAnomalyDetectorOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricMathAnomalyDetectorOutput) ToAnomalyDetectorMetricMathAnomalyDetectorOutputWithContext(ctx context.Context) AnomalyDetectorMetricMathAnomalyDetectorOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricMathAnomalyDetectorOutput) ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutput() AnomalyDetectorMetricMathAnomalyDetectorPtrOutput {
+	return o.ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricMathAnomalyDetectorOutput) ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricMathAnomalyDetectorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AnomalyDetectorMetricMathAnomalyDetector) *AnomalyDetectorMetricMathAnomalyDetector {
+		return &v
+	}).(AnomalyDetectorMetricMathAnomalyDetectorPtrOutput)
+}
+
+// An array of metric data query structures that enables you to create an anomaly detector based on the result of a metric math expression. Each item in `MetricDataQueries` gets a metric or performs a math expression. One item in `MetricDataQueries` is the expression that provides the time series that the anomaly detector uses as input. Designate the expression by setting `ReturnData` to `true` for this object in the array. For all other expressions and metrics, set `ReturnData` to `false` . The designated expression must return a single time series.
+func (o AnomalyDetectorMetricMathAnomalyDetectorOutput) MetricDataQueries() AnomalyDetectorMetricDataQueryArrayOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricMathAnomalyDetector) []AnomalyDetectorMetricDataQuery {
+		return v.MetricDataQueries
+	}).(AnomalyDetectorMetricDataQueryArrayOutput)
+}
+
+type AnomalyDetectorMetricMathAnomalyDetectorPtrOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricMathAnomalyDetectorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorMetricMathAnomalyDetector)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricMathAnomalyDetectorPtrOutput) ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutput() AnomalyDetectorMetricMathAnomalyDetectorPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricMathAnomalyDetectorPtrOutput) ToAnomalyDetectorMetricMathAnomalyDetectorPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricMathAnomalyDetectorPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricMathAnomalyDetectorPtrOutput) Elem() AnomalyDetectorMetricMathAnomalyDetectorOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricMathAnomalyDetector) AnomalyDetectorMetricMathAnomalyDetector {
+		if v != nil {
+			return *v
+		}
+		var ret AnomalyDetectorMetricMathAnomalyDetector
+		return ret
+	}).(AnomalyDetectorMetricMathAnomalyDetectorOutput)
+}
+
+// An array of metric data query structures that enables you to create an anomaly detector based on the result of a metric math expression. Each item in `MetricDataQueries` gets a metric or performs a math expression. One item in `MetricDataQueries` is the expression that provides the time series that the anomaly detector uses as input. Designate the expression by setting `ReturnData` to `true` for this object in the array. For all other expressions and metrics, set `ReturnData` to `false` . The designated expression must return a single time series.
+func (o AnomalyDetectorMetricMathAnomalyDetectorPtrOutput) MetricDataQueries() AnomalyDetectorMetricDataQueryArrayOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricMathAnomalyDetector) []AnomalyDetectorMetricDataQuery {
+		if v == nil {
+			return nil
+		}
+		return v.MetricDataQueries
+	}).(AnomalyDetectorMetricDataQueryArrayOutput)
+}
+
+type AnomalyDetectorMetricStat struct {
+	// The metric to return, including the metric name, namespace, and dimensions.
+	Metric AnomalyDetectorMetric `pulumi:"metric"`
+	// The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` call that includes a `StorageResolution` of 1 second.
+	//
+	// If the `StartTime` parameter specifies a time stamp that is greater than 3 hours ago, you must specify the period as follows or no data points in that time range is returned:
+	//
+	// - Start time between 3 hours and 15 days ago - Use a multiple of 60 seconds (1 minute).
+	// - Start time between 15 and 63 days ago - Use a multiple of 300 seconds (5 minutes).
+	// - Start time greater than 63 days ago - Use a multiple of 3600 seconds (1 hour).
+	Period int `pulumi:"period"`
+	// The statistic to return. It can include any CloudWatch statistic or extended statistic.
+	Stat string `pulumi:"stat"`
+	// When you are using a `Put` operation, this defines what unit you want to use when storing the metric.
+	//
+	// In a `Get` operation, if you omit `Unit` then all data that was collected with any unit is returned, along with the corresponding units that were specified when the data was reported to CloudWatch. If you specify a unit, the operation returns only data that was collected with that unit specified. If you specify a unit that does not match the data collected, the results of the operation are null. CloudWatch does not perform unit conversions.
+	Unit *string `pulumi:"unit"`
+}
+
+// AnomalyDetectorMetricStatInput is an input type that accepts AnomalyDetectorMetricStatArgs and AnomalyDetectorMetricStatOutput values.
+// You can construct a concrete instance of `AnomalyDetectorMetricStatInput` via:
+//
+//	AnomalyDetectorMetricStatArgs{...}
+type AnomalyDetectorMetricStatInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricStatOutput() AnomalyDetectorMetricStatOutput
+	ToAnomalyDetectorMetricStatOutputWithContext(context.Context) AnomalyDetectorMetricStatOutput
+}
+
+type AnomalyDetectorMetricStatArgs struct {
+	// The metric to return, including the metric name, namespace, and dimensions.
+	Metric AnomalyDetectorMetricInput `pulumi:"metric"`
+	// The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` call that includes a `StorageResolution` of 1 second.
+	//
+	// If the `StartTime` parameter specifies a time stamp that is greater than 3 hours ago, you must specify the period as follows or no data points in that time range is returned:
+	//
+	// - Start time between 3 hours and 15 days ago - Use a multiple of 60 seconds (1 minute).
+	// - Start time between 15 and 63 days ago - Use a multiple of 300 seconds (5 minutes).
+	// - Start time greater than 63 days ago - Use a multiple of 3600 seconds (1 hour).
+	Period pulumi.IntInput `pulumi:"period"`
+	// The statistic to return. It can include any CloudWatch statistic or extended statistic.
+	Stat pulumi.StringInput `pulumi:"stat"`
+	// When you are using a `Put` operation, this defines what unit you want to use when storing the metric.
+	//
+	// In a `Get` operation, if you omit `Unit` then all data that was collected with any unit is returned, along with the corresponding units that were specified when the data was reported to CloudWatch. If you specify a unit, the operation returns only data that was collected with that unit specified. If you specify a unit that does not match the data collected, the results of the operation are null. CloudWatch does not perform unit conversions.
+	Unit pulumi.StringPtrInput `pulumi:"unit"`
+}
+
+func (AnomalyDetectorMetricStatArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricStat)(nil)).Elem()
+}
+
+func (i AnomalyDetectorMetricStatArgs) ToAnomalyDetectorMetricStatOutput() AnomalyDetectorMetricStatOutput {
+	return i.ToAnomalyDetectorMetricStatOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorMetricStatArgs) ToAnomalyDetectorMetricStatOutputWithContext(ctx context.Context) AnomalyDetectorMetricStatOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricStatOutput)
+}
+
+func (i AnomalyDetectorMetricStatArgs) ToAnomalyDetectorMetricStatPtrOutput() AnomalyDetectorMetricStatPtrOutput {
+	return i.ToAnomalyDetectorMetricStatPtrOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorMetricStatArgs) ToAnomalyDetectorMetricStatPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricStatPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricStatOutput).ToAnomalyDetectorMetricStatPtrOutputWithContext(ctx)
+}
+
+// AnomalyDetectorMetricStatPtrInput is an input type that accepts AnomalyDetectorMetricStatArgs, AnomalyDetectorMetricStatPtr and AnomalyDetectorMetricStatPtrOutput values.
+// You can construct a concrete instance of `AnomalyDetectorMetricStatPtrInput` via:
+//
+//	        AnomalyDetectorMetricStatArgs{...}
+//
+//	or:
+//
+//	        nil
+type AnomalyDetectorMetricStatPtrInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorMetricStatPtrOutput() AnomalyDetectorMetricStatPtrOutput
+	ToAnomalyDetectorMetricStatPtrOutputWithContext(context.Context) AnomalyDetectorMetricStatPtrOutput
+}
+
+type anomalyDetectorMetricStatPtrType AnomalyDetectorMetricStatArgs
+
+func AnomalyDetectorMetricStatPtr(v *AnomalyDetectorMetricStatArgs) AnomalyDetectorMetricStatPtrInput {
+	return (*anomalyDetectorMetricStatPtrType)(v)
+}
+
+func (*anomalyDetectorMetricStatPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorMetricStat)(nil)).Elem()
+}
+
+func (i *anomalyDetectorMetricStatPtrType) ToAnomalyDetectorMetricStatPtrOutput() AnomalyDetectorMetricStatPtrOutput {
+	return i.ToAnomalyDetectorMetricStatPtrOutputWithContext(context.Background())
+}
+
+func (i *anomalyDetectorMetricStatPtrType) ToAnomalyDetectorMetricStatPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricStatPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorMetricStatPtrOutput)
+}
+
+type AnomalyDetectorMetricStatOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricStatOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorMetricStat)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricStatOutput) ToAnomalyDetectorMetricStatOutput() AnomalyDetectorMetricStatOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricStatOutput) ToAnomalyDetectorMetricStatOutputWithContext(ctx context.Context) AnomalyDetectorMetricStatOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricStatOutput) ToAnomalyDetectorMetricStatPtrOutput() AnomalyDetectorMetricStatPtrOutput {
+	return o.ToAnomalyDetectorMetricStatPtrOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorMetricStatOutput) ToAnomalyDetectorMetricStatPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricStatPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AnomalyDetectorMetricStat) *AnomalyDetectorMetricStat {
+		return &v
+	}).(AnomalyDetectorMetricStatPtrOutput)
+}
+
+// The metric to return, including the metric name, namespace, and dimensions.
+func (o AnomalyDetectorMetricStatOutput) Metric() AnomalyDetectorMetricOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricStat) AnomalyDetectorMetric { return v.Metric }).(AnomalyDetectorMetricOutput)
+}
+
+// The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` call that includes a `StorageResolution` of 1 second.
+//
+// If the `StartTime` parameter specifies a time stamp that is greater than 3 hours ago, you must specify the period as follows or no data points in that time range is returned:
+//
+// - Start time between 3 hours and 15 days ago - Use a multiple of 60 seconds (1 minute).
+// - Start time between 15 and 63 days ago - Use a multiple of 300 seconds (5 minutes).
+// - Start time greater than 63 days ago - Use a multiple of 3600 seconds (1 hour).
+func (o AnomalyDetectorMetricStatOutput) Period() pulumi.IntOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricStat) int { return v.Period }).(pulumi.IntOutput)
+}
+
+// The statistic to return. It can include any CloudWatch statistic or extended statistic.
+func (o AnomalyDetectorMetricStatOutput) Stat() pulumi.StringOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricStat) string { return v.Stat }).(pulumi.StringOutput)
+}
+
+// When you are using a `Put` operation, this defines what unit you want to use when storing the metric.
+//
+// In a `Get` operation, if you omit `Unit` then all data that was collected with any unit is returned, along with the corresponding units that were specified when the data was reported to CloudWatch. If you specify a unit, the operation returns only data that was collected with that unit specified. If you specify a unit that does not match the data collected, the results of the operation are null. CloudWatch does not perform unit conversions.
+func (o AnomalyDetectorMetricStatOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorMetricStat) *string { return v.Unit }).(pulumi.StringPtrOutput)
+}
+
+type AnomalyDetectorMetricStatPtrOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorMetricStatPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorMetricStat)(nil)).Elem()
+}
+
+func (o AnomalyDetectorMetricStatPtrOutput) ToAnomalyDetectorMetricStatPtrOutput() AnomalyDetectorMetricStatPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricStatPtrOutput) ToAnomalyDetectorMetricStatPtrOutputWithContext(ctx context.Context) AnomalyDetectorMetricStatPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorMetricStatPtrOutput) Elem() AnomalyDetectorMetricStatOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricStat) AnomalyDetectorMetricStat {
+		if v != nil {
+			return *v
+		}
+		var ret AnomalyDetectorMetricStat
+		return ret
+	}).(AnomalyDetectorMetricStatOutput)
+}
+
+// The metric to return, including the metric name, namespace, and dimensions.
+func (o AnomalyDetectorMetricStatPtrOutput) Metric() AnomalyDetectorMetricPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricStat) *AnomalyDetectorMetric {
+		if v == nil {
+			return nil
+		}
+		return &v.Metric
+	}).(AnomalyDetectorMetricPtrOutput)
+}
+
+// The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` call that includes a `StorageResolution` of 1 second.
+//
+// If the `StartTime` parameter specifies a time stamp that is greater than 3 hours ago, you must specify the period as follows or no data points in that time range is returned:
+//
+// - Start time between 3 hours and 15 days ago - Use a multiple of 60 seconds (1 minute).
+// - Start time between 15 and 63 days ago - Use a multiple of 300 seconds (5 minutes).
+// - Start time greater than 63 days ago - Use a multiple of 3600 seconds (1 hour).
+func (o AnomalyDetectorMetricStatPtrOutput) Period() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricStat) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Period
+	}).(pulumi.IntPtrOutput)
+}
+
+// The statistic to return. It can include any CloudWatch statistic or extended statistic.
+func (o AnomalyDetectorMetricStatPtrOutput) Stat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricStat) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Stat
+	}).(pulumi.StringPtrOutput)
+}
+
+// When you are using a `Put` operation, this defines what unit you want to use when storing the metric.
+//
+// In a `Get` operation, if you omit `Unit` then all data that was collected with any unit is returned, along with the corresponding units that were specified when the data was reported to CloudWatch. If you specify a unit, the operation returns only data that was collected with that unit specified. If you specify a unit that does not match the data collected, the results of the operation are null. CloudWatch does not perform unit conversions.
+func (o AnomalyDetectorMetricStatPtrOutput) Unit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorMetricStat) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Unit
+	}).(pulumi.StringPtrOutput)
+}
+
+type AnomalyDetectorRange struct {
+	// The end time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+	EndTime string `pulumi:"endTime"`
+	// The start time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+	StartTime string `pulumi:"startTime"`
+}
+
+// AnomalyDetectorRangeInput is an input type that accepts AnomalyDetectorRangeArgs and AnomalyDetectorRangeOutput values.
+// You can construct a concrete instance of `AnomalyDetectorRangeInput` via:
+//
+//	AnomalyDetectorRangeArgs{...}
+type AnomalyDetectorRangeInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorRangeOutput() AnomalyDetectorRangeOutput
+	ToAnomalyDetectorRangeOutputWithContext(context.Context) AnomalyDetectorRangeOutput
+}
+
+type AnomalyDetectorRangeArgs struct {
+	// The end time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+	EndTime pulumi.StringInput `pulumi:"endTime"`
+	// The start time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+	StartTime pulumi.StringInput `pulumi:"startTime"`
+}
+
+func (AnomalyDetectorRangeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorRange)(nil)).Elem()
+}
+
+func (i AnomalyDetectorRangeArgs) ToAnomalyDetectorRangeOutput() AnomalyDetectorRangeOutput {
+	return i.ToAnomalyDetectorRangeOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorRangeArgs) ToAnomalyDetectorRangeOutputWithContext(ctx context.Context) AnomalyDetectorRangeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorRangeOutput)
+}
+
+// AnomalyDetectorRangeArrayInput is an input type that accepts AnomalyDetectorRangeArray and AnomalyDetectorRangeArrayOutput values.
+// You can construct a concrete instance of `AnomalyDetectorRangeArrayInput` via:
+//
+//	AnomalyDetectorRangeArray{ AnomalyDetectorRangeArgs{...} }
+type AnomalyDetectorRangeArrayInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorRangeArrayOutput() AnomalyDetectorRangeArrayOutput
+	ToAnomalyDetectorRangeArrayOutputWithContext(context.Context) AnomalyDetectorRangeArrayOutput
+}
+
+type AnomalyDetectorRangeArray []AnomalyDetectorRangeInput
+
+func (AnomalyDetectorRangeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AnomalyDetectorRange)(nil)).Elem()
+}
+
+func (i AnomalyDetectorRangeArray) ToAnomalyDetectorRangeArrayOutput() AnomalyDetectorRangeArrayOutput {
+	return i.ToAnomalyDetectorRangeArrayOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorRangeArray) ToAnomalyDetectorRangeArrayOutputWithContext(ctx context.Context) AnomalyDetectorRangeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorRangeArrayOutput)
+}
+
+type AnomalyDetectorRangeOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorRangeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorRange)(nil)).Elem()
+}
+
+func (o AnomalyDetectorRangeOutput) ToAnomalyDetectorRangeOutput() AnomalyDetectorRangeOutput {
+	return o
+}
+
+func (o AnomalyDetectorRangeOutput) ToAnomalyDetectorRangeOutputWithContext(ctx context.Context) AnomalyDetectorRangeOutput {
+	return o
+}
+
+// The end time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+func (o AnomalyDetectorRangeOutput) EndTime() pulumi.StringOutput {
+	return o.ApplyT(func(v AnomalyDetectorRange) string { return v.EndTime }).(pulumi.StringOutput)
+}
+
+// The start time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+func (o AnomalyDetectorRangeOutput) StartTime() pulumi.StringOutput {
+	return o.ApplyT(func(v AnomalyDetectorRange) string { return v.StartTime }).(pulumi.StringOutput)
+}
+
+type AnomalyDetectorRangeArrayOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorRangeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AnomalyDetectorRange)(nil)).Elem()
+}
+
+func (o AnomalyDetectorRangeArrayOutput) ToAnomalyDetectorRangeArrayOutput() AnomalyDetectorRangeArrayOutput {
+	return o
+}
+
+func (o AnomalyDetectorRangeArrayOutput) ToAnomalyDetectorRangeArrayOutputWithContext(ctx context.Context) AnomalyDetectorRangeArrayOutput {
+	return o
+}
+
+func (o AnomalyDetectorRangeArrayOutput) Index(i pulumi.IntInput) AnomalyDetectorRangeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AnomalyDetectorRange {
+		return vs[0].([]AnomalyDetectorRange)[vs[1].(int)]
+	}).(AnomalyDetectorRangeOutput)
+}
+
+type AnomalyDetectorSingleMetricAnomalyDetector struct {
+	// If the CloudWatch metric that provides the time series that the anomaly detector uses as input is in another account, specify that account ID here. If you omit this parameter, the current account is used.
+	AccountId *string `pulumi:"accountId"`
+	// The metric dimensions to create the anomaly detection model for.
+	Dimensions []AnomalyDetectorDimension `pulumi:"dimensions"`
+	// The name of the metric to create the anomaly detection model for.
+	MetricName *string `pulumi:"metricName"`
+	// The namespace of the metric to create the anomaly detection model for.
+	Namespace *string `pulumi:"namespace"`
+	// The statistic to use for the metric and anomaly detection model.
+	Stat *string `pulumi:"stat"`
+}
+
+// AnomalyDetectorSingleMetricAnomalyDetectorInput is an input type that accepts AnomalyDetectorSingleMetricAnomalyDetectorArgs and AnomalyDetectorSingleMetricAnomalyDetectorOutput values.
+// You can construct a concrete instance of `AnomalyDetectorSingleMetricAnomalyDetectorInput` via:
+//
+//	AnomalyDetectorSingleMetricAnomalyDetectorArgs{...}
+type AnomalyDetectorSingleMetricAnomalyDetectorInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorSingleMetricAnomalyDetectorOutput() AnomalyDetectorSingleMetricAnomalyDetectorOutput
+	ToAnomalyDetectorSingleMetricAnomalyDetectorOutputWithContext(context.Context) AnomalyDetectorSingleMetricAnomalyDetectorOutput
+}
+
+type AnomalyDetectorSingleMetricAnomalyDetectorArgs struct {
+	// If the CloudWatch metric that provides the time series that the anomaly detector uses as input is in another account, specify that account ID here. If you omit this parameter, the current account is used.
+	AccountId pulumi.StringPtrInput `pulumi:"accountId"`
+	// The metric dimensions to create the anomaly detection model for.
+	Dimensions AnomalyDetectorDimensionArrayInput `pulumi:"dimensions"`
+	// The name of the metric to create the anomaly detection model for.
+	MetricName pulumi.StringPtrInput `pulumi:"metricName"`
+	// The namespace of the metric to create the anomaly detection model for.
+	Namespace pulumi.StringPtrInput `pulumi:"namespace"`
+	// The statistic to use for the metric and anomaly detection model.
+	Stat pulumi.StringPtrInput `pulumi:"stat"`
+}
+
+func (AnomalyDetectorSingleMetricAnomalyDetectorArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorSingleMetricAnomalyDetector)(nil)).Elem()
+}
+
+func (i AnomalyDetectorSingleMetricAnomalyDetectorArgs) ToAnomalyDetectorSingleMetricAnomalyDetectorOutput() AnomalyDetectorSingleMetricAnomalyDetectorOutput {
+	return i.ToAnomalyDetectorSingleMetricAnomalyDetectorOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorSingleMetricAnomalyDetectorArgs) ToAnomalyDetectorSingleMetricAnomalyDetectorOutputWithContext(ctx context.Context) AnomalyDetectorSingleMetricAnomalyDetectorOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorSingleMetricAnomalyDetectorOutput)
+}
+
+func (i AnomalyDetectorSingleMetricAnomalyDetectorArgs) ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutput() AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput {
+	return i.ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutputWithContext(context.Background())
+}
+
+func (i AnomalyDetectorSingleMetricAnomalyDetectorArgs) ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutputWithContext(ctx context.Context) AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorSingleMetricAnomalyDetectorOutput).ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutputWithContext(ctx)
+}
+
+// AnomalyDetectorSingleMetricAnomalyDetectorPtrInput is an input type that accepts AnomalyDetectorSingleMetricAnomalyDetectorArgs, AnomalyDetectorSingleMetricAnomalyDetectorPtr and AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput values.
+// You can construct a concrete instance of `AnomalyDetectorSingleMetricAnomalyDetectorPtrInput` via:
+//
+//	        AnomalyDetectorSingleMetricAnomalyDetectorArgs{...}
+//
+//	or:
+//
+//	        nil
+type AnomalyDetectorSingleMetricAnomalyDetectorPtrInput interface {
+	pulumi.Input
+
+	ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutput() AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput
+	ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutputWithContext(context.Context) AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput
+}
+
+type anomalyDetectorSingleMetricAnomalyDetectorPtrType AnomalyDetectorSingleMetricAnomalyDetectorArgs
+
+func AnomalyDetectorSingleMetricAnomalyDetectorPtr(v *AnomalyDetectorSingleMetricAnomalyDetectorArgs) AnomalyDetectorSingleMetricAnomalyDetectorPtrInput {
+	return (*anomalyDetectorSingleMetricAnomalyDetectorPtrType)(v)
+}
+
+func (*anomalyDetectorSingleMetricAnomalyDetectorPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorSingleMetricAnomalyDetector)(nil)).Elem()
+}
+
+func (i *anomalyDetectorSingleMetricAnomalyDetectorPtrType) ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutput() AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput {
+	return i.ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutputWithContext(context.Background())
+}
+
+func (i *anomalyDetectorSingleMetricAnomalyDetectorPtrType) ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutputWithContext(ctx context.Context) AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput)
+}
+
+type AnomalyDetectorSingleMetricAnomalyDetectorOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorSingleMetricAnomalyDetectorOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AnomalyDetectorSingleMetricAnomalyDetector)(nil)).Elem()
+}
+
+func (o AnomalyDetectorSingleMetricAnomalyDetectorOutput) ToAnomalyDetectorSingleMetricAnomalyDetectorOutput() AnomalyDetectorSingleMetricAnomalyDetectorOutput {
+	return o
+}
+
+func (o AnomalyDetectorSingleMetricAnomalyDetectorOutput) ToAnomalyDetectorSingleMetricAnomalyDetectorOutputWithContext(ctx context.Context) AnomalyDetectorSingleMetricAnomalyDetectorOutput {
+	return o
+}
+
+func (o AnomalyDetectorSingleMetricAnomalyDetectorOutput) ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutput() AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput {
+	return o.ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutputWithContext(context.Background())
+}
+
+func (o AnomalyDetectorSingleMetricAnomalyDetectorOutput) ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutputWithContext(ctx context.Context) AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v AnomalyDetectorSingleMetricAnomalyDetector) *AnomalyDetectorSingleMetricAnomalyDetector {
+		return &v
+	}).(AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput)
+}
+
+// If the CloudWatch metric that provides the time series that the anomaly detector uses as input is in another account, specify that account ID here. If you omit this parameter, the current account is used.
+func (o AnomalyDetectorSingleMetricAnomalyDetectorOutput) AccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorSingleMetricAnomalyDetector) *string { return v.AccountId }).(pulumi.StringPtrOutput)
+}
+
+// The metric dimensions to create the anomaly detection model for.
+func (o AnomalyDetectorSingleMetricAnomalyDetectorOutput) Dimensions() AnomalyDetectorDimensionArrayOutput {
+	return o.ApplyT(func(v AnomalyDetectorSingleMetricAnomalyDetector) []AnomalyDetectorDimension { return v.Dimensions }).(AnomalyDetectorDimensionArrayOutput)
+}
+
+// The name of the metric to create the anomaly detection model for.
+func (o AnomalyDetectorSingleMetricAnomalyDetectorOutput) MetricName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorSingleMetricAnomalyDetector) *string { return v.MetricName }).(pulumi.StringPtrOutput)
+}
+
+// The namespace of the metric to create the anomaly detection model for.
+func (o AnomalyDetectorSingleMetricAnomalyDetectorOutput) Namespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorSingleMetricAnomalyDetector) *string { return v.Namespace }).(pulumi.StringPtrOutput)
+}
+
+// The statistic to use for the metric and anomaly detection model.
+func (o AnomalyDetectorSingleMetricAnomalyDetectorOutput) Stat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AnomalyDetectorSingleMetricAnomalyDetector) *string { return v.Stat }).(pulumi.StringPtrOutput)
+}
+
+type AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput struct{ *pulumi.OutputState }
+
+func (AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**AnomalyDetectorSingleMetricAnomalyDetector)(nil)).Elem()
+}
+
+func (o AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput) ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutput() AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput) ToAnomalyDetectorSingleMetricAnomalyDetectorPtrOutputWithContext(ctx context.Context) AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput {
+	return o
+}
+
+func (o AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput) Elem() AnomalyDetectorSingleMetricAnomalyDetectorOutput {
+	return o.ApplyT(func(v *AnomalyDetectorSingleMetricAnomalyDetector) AnomalyDetectorSingleMetricAnomalyDetector {
+		if v != nil {
+			return *v
+		}
+		var ret AnomalyDetectorSingleMetricAnomalyDetector
+		return ret
+	}).(AnomalyDetectorSingleMetricAnomalyDetectorOutput)
+}
+
+// If the CloudWatch metric that provides the time series that the anomaly detector uses as input is in another account, specify that account ID here. If you omit this parameter, the current account is used.
+func (o AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput) AccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorSingleMetricAnomalyDetector) *string {
+		if v == nil {
+			return nil
+		}
+		return v.AccountId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The metric dimensions to create the anomaly detection model for.
+func (o AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput) Dimensions() AnomalyDetectorDimensionArrayOutput {
+	return o.ApplyT(func(v *AnomalyDetectorSingleMetricAnomalyDetector) []AnomalyDetectorDimension {
+		if v == nil {
+			return nil
+		}
+		return v.Dimensions
+	}).(AnomalyDetectorDimensionArrayOutput)
+}
+
+// The name of the metric to create the anomaly detection model for.
+func (o AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput) MetricName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorSingleMetricAnomalyDetector) *string {
+		if v == nil {
+			return nil
+		}
+		return v.MetricName
+	}).(pulumi.StringPtrOutput)
+}
+
+// The namespace of the metric to create the anomaly detection model for.
+func (o AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput) Namespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorSingleMetricAnomalyDetector) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Namespace
+	}).(pulumi.StringPtrOutput)
+}
+
+// The statistic to use for the metric and anomaly detection model.
+func (o AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput) Stat() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *AnomalyDetectorSingleMetricAnomalyDetector) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Stat
+	}).(pulumi.StringPtrOutput)
+}
+
 // Configuration that applies to the notifications this alarm sends when it performs its actions.
 type CompositeAlarmActionConfiguration struct {
 	// Whether the alarm's tags are included in its action notifications and state-change events.
@@ -8803,6 +10280,24 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertTelemetryRuleInput)(nil)).Elem(), AlertTelemetryRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertTelemetryRulePtrInput)(nil)).Elem(), AlertTelemetryRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AlertTriggerInput)(nil)).Elem(), AlertTriggerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorDimensionInput)(nil)).Elem(), AnomalyDetectorDimensionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorDimensionArrayInput)(nil)).Elem(), AnomalyDetectorDimensionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricInput)(nil)).Elem(), AnomalyDetectorMetricArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricPtrInput)(nil)).Elem(), AnomalyDetectorMetricArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricCharacteristicsInput)(nil)).Elem(), AnomalyDetectorMetricCharacteristicsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricCharacteristicsPtrInput)(nil)).Elem(), AnomalyDetectorMetricCharacteristicsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricConfigurationInput)(nil)).Elem(), AnomalyDetectorMetricConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricConfigurationPtrInput)(nil)).Elem(), AnomalyDetectorMetricConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricDataQueryInput)(nil)).Elem(), AnomalyDetectorMetricDataQueryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricDataQueryArrayInput)(nil)).Elem(), AnomalyDetectorMetricDataQueryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricMathAnomalyDetectorInput)(nil)).Elem(), AnomalyDetectorMetricMathAnomalyDetectorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricMathAnomalyDetectorPtrInput)(nil)).Elem(), AnomalyDetectorMetricMathAnomalyDetectorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricStatInput)(nil)).Elem(), AnomalyDetectorMetricStatArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorMetricStatPtrInput)(nil)).Elem(), AnomalyDetectorMetricStatArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorRangeInput)(nil)).Elem(), AnomalyDetectorRangeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorRangeArrayInput)(nil)).Elem(), AnomalyDetectorRangeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorSingleMetricAnomalyDetectorInput)(nil)).Elem(), AnomalyDetectorSingleMetricAnomalyDetectorArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AnomalyDetectorSingleMetricAnomalyDetectorPtrInput)(nil)).Elem(), AnomalyDetectorSingleMetricAnomalyDetectorArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CompositeAlarmActionConfigurationInput)(nil)).Elem(), CompositeAlarmActionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CompositeAlarmActionConfigurationPtrInput)(nil)).Elem(), CompositeAlarmActionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CompositeAlarmAlarmTagsPropagationInput)(nil)).Elem(), CompositeAlarmAlarmTagsPropagationArgs{})
@@ -8916,6 +10411,24 @@ func init() {
 	pulumi.RegisterOutputType(AlertTelemetryRuleOutput{})
 	pulumi.RegisterOutputType(AlertTelemetryRulePtrOutput{})
 	pulumi.RegisterOutputType(AlertTriggerOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorDimensionOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorDimensionArrayOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricPtrOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricCharacteristicsOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricCharacteristicsPtrOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricConfigurationOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricDataQueryOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricDataQueryArrayOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricMathAnomalyDetectorOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricMathAnomalyDetectorPtrOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricStatOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorMetricStatPtrOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorRangeOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorRangeArrayOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorSingleMetricAnomalyDetectorOutput{})
+	pulumi.RegisterOutputType(AnomalyDetectorSingleMetricAnomalyDetectorPtrOutput{})
 	pulumi.RegisterOutputType(CompositeAlarmActionConfigurationOutput{})
 	pulumi.RegisterOutputType(CompositeAlarmActionConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(CompositeAlarmAlarmTagsPropagationOutput{})

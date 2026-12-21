@@ -21,10 +21,14 @@ __all__ = [
     'LifecyclePolicyArchiveRetainRuleArgsDict',
     'LifecyclePolicyArchiveRuleArgs',
     'LifecyclePolicyArchiveRuleArgsDict',
+    'LifecyclePolicyCopyIntervalArgs',
+    'LifecyclePolicyCopyIntervalArgsDict',
     'LifecyclePolicyCreateRuleArgs',
     'LifecyclePolicyCreateRuleArgsDict',
     'LifecyclePolicyCrossRegionCopyActionArgs',
     'LifecyclePolicyCrossRegionCopyActionArgsDict',
+    'LifecyclePolicyCrossRegionCopyConfigurationArgs',
+    'LifecyclePolicyCrossRegionCopyConfigurationArgsDict',
     'LifecyclePolicyCrossRegionCopyDeprecateRuleArgs',
     'LifecyclePolicyCrossRegionCopyDeprecateRuleArgsDict',
     'LifecyclePolicyCrossRegionCopyRetainRuleArgs',
@@ -174,6 +178,58 @@ class LifecyclePolicyArchiveRuleArgs:
     @retain_rule.setter
     def retain_rule(self, value: pulumi.Input['LifecyclePolicyArchiveRetainRuleArgs']):
         pulumi.set(self, "retain_rule", value)
+
+
+class LifecyclePolicyCopyIntervalArgsDict(TypedDict):
+    """
+    **[Multi-Availability Zone policies only]** Specifies how often the policy copies snapshots to the destination Regions.
+    """
+    interval: pulumi.Input[_builtins.int]
+    """
+    The interval between cross-Region copies. The minimum is 1.
+    """
+    interval_unit: pulumi.Input[_builtins.str]
+    """
+    The unit of time in which to measure the **Interval**. For example, to copy snapshots every 4 hours, specify `Interval=4` and `IntervalUnit=HOURS`.
+    """
+
+@pulumi.input_type
+class LifecyclePolicyCopyIntervalArgs:
+    def __init__(__self__, *,
+                 interval: pulumi.Input[_builtins.int],
+                 interval_unit: pulumi.Input[_builtins.str]):
+        """
+        **[Multi-Availability Zone policies only]** Specifies how often the policy copies snapshots to the destination Regions.
+
+        :param pulumi.Input[_builtins.int] interval: The interval between cross-Region copies. The minimum is 1.
+        :param pulumi.Input[_builtins.str] interval_unit: The unit of time in which to measure the **Interval**. For example, to copy snapshots every 4 hours, specify `Interval=4` and `IntervalUnit=HOURS`.
+        """
+        pulumi.set(__self__, "interval", interval)
+        pulumi.set(__self__, "interval_unit", interval_unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def interval(self) -> pulumi.Input[_builtins.int]:
+        """
+        The interval between cross-Region copies. The minimum is 1.
+        """
+        return pulumi.get(self, "interval")
+
+    @interval.setter
+    def interval(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "interval", value)
+
+    @_builtins.property
+    @pulumi.getter(name="intervalUnit")
+    def interval_unit(self) -> pulumi.Input[_builtins.str]:
+        """
+        The unit of time in which to measure the **Interval**. For example, to copy snapshots every 4 hours, specify `Interval=4` and `IntervalUnit=HOURS`.
+        """
+        return pulumi.get(self, "interval_unit")
+
+    @interval_unit.setter
+    def interval_unit(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "interval_unit", value)
 
 
 class LifecyclePolicyCreateRuleArgsDict(TypedDict):
@@ -399,6 +455,53 @@ class LifecyclePolicyCrossRegionCopyActionArgs:
     @retain_rule.setter
     def retain_rule(self, value: pulumi.Input[Optional['LifecyclePolicyCrossRegionCopyRetainRuleArgs']]):
         pulumi.set(self, "retain_rule", value)
+
+
+class LifecyclePolicyCrossRegionCopyConfigurationArgsDict(TypedDict):
+    """
+    **[Multi-Availability Zone policies only]** Cross-Region copy configuration. Both `CopyInterval` and `Destinations` are required when set. Specify `{}` to disable cross-Region copying; omit to keep the current setting.
+    """
+    copy_interval: NotRequired[pulumi.Input[Optional['LifecyclePolicyCopyIntervalArgsDict']]]
+    destinations: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['LifecyclePolicyCrossRegionCopyTargetArgsDict']]]]]
+    """
+    The destination Regions for the snapshot copies. You can specify up to 3 destination Regions. Each Region can be specified only once.
+    """
+
+@pulumi.input_type
+class LifecyclePolicyCrossRegionCopyConfigurationArgs:
+    def __init__(__self__, *,
+                 copy_interval: pulumi.Input[Optional['LifecyclePolicyCopyIntervalArgs']] = None,
+                 destinations: pulumi.Input[Optional[Sequence[pulumi.Input['LifecyclePolicyCrossRegionCopyTargetArgs']]]] = None):
+        """
+        **[Multi-Availability Zone policies only]** Cross-Region copy configuration. Both `CopyInterval` and `Destinations` are required when set. Specify `{}` to disable cross-Region copying; omit to keep the current setting.
+
+        :param pulumi.Input[Sequence[pulumi.Input['LifecyclePolicyCrossRegionCopyTargetArgs']]] destinations: The destination Regions for the snapshot copies. You can specify up to 3 destination Regions. Each Region can be specified only once.
+        """
+        if copy_interval is not None:
+            pulumi.set(__self__, "copy_interval", copy_interval)
+        if destinations is not None:
+            pulumi.set(__self__, "destinations", destinations)
+
+    @_builtins.property
+    @pulumi.getter(name="copyInterval")
+    def copy_interval(self) -> pulumi.Input[Optional['LifecyclePolicyCopyIntervalArgs']]:
+        return pulumi.get(self, "copy_interval")
+
+    @copy_interval.setter
+    def copy_interval(self, value: pulumi.Input[Optional['LifecyclePolicyCopyIntervalArgs']]):
+        pulumi.set(self, "copy_interval", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def destinations(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['LifecyclePolicyCrossRegionCopyTargetArgs']]]]:
+        """
+        The destination Regions for the snapshot copies. You can specify up to 3 destination Regions. Each Region can be specified only once.
+        """
+        return pulumi.get(self, "destinations")
+
+    @destinations.setter
+    def destinations(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['LifecyclePolicyCrossRegionCopyTargetArgs']]]]):
+        pulumi.set(self, "destinations", value)
 
 
 class LifecyclePolicyCrossRegionCopyDeprecateRuleArgsDict(TypedDict):
@@ -1222,6 +1325,7 @@ class LifecyclePolicyPolicyDetailsArgsDict(TypedDict):
 
     Default: 1
     """
+    cross_region_copy_configuration: NotRequired[pulumi.Input[Optional['LifecyclePolicyCrossRegionCopyConfigurationArgsDict']]]
     cross_region_copy_targets: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['LifecyclePolicyCrossRegionCopyTargetArgsDict']]]]]
     """
     *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
@@ -1295,6 +1399,7 @@ class LifecyclePolicyPolicyDetailsArgs:
                  actions: pulumi.Input[Optional[Sequence[pulumi.Input['LifecyclePolicyActionArgs']]]] = None,
                  copy_tags: pulumi.Input[Optional[_builtins.bool]] = None,
                  create_interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 cross_region_copy_configuration: pulumi.Input[Optional['LifecyclePolicyCrossRegionCopyConfigurationArgs']] = None,
                  cross_region_copy_targets: pulumi.Input[Optional[Sequence[pulumi.Input['LifecyclePolicyCrossRegionCopyTargetArgs']]]] = None,
                  event_source: pulumi.Input[Optional['LifecyclePolicyEventSourceArgs']] = None,
                  exclusions: pulumi.Input[Optional['LifecyclePolicyExclusionsArgs']] = None,
@@ -1352,6 +1457,8 @@ class LifecyclePolicyPolicyDetailsArgs:
             pulumi.set(__self__, "copy_tags", copy_tags)
         if create_interval is not None:
             pulumi.set(__self__, "create_interval", create_interval)
+        if cross_region_copy_configuration is not None:
+            pulumi.set(__self__, "cross_region_copy_configuration", cross_region_copy_configuration)
         if cross_region_copy_targets is not None:
             pulumi.set(__self__, "cross_region_copy_targets", cross_region_copy_targets)
         if event_source is not None:
@@ -1418,6 +1525,15 @@ class LifecyclePolicyPolicyDetailsArgs:
     @create_interval.setter
     def create_interval(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "create_interval", value)
+
+    @_builtins.property
+    @pulumi.getter(name="crossRegionCopyConfiguration")
+    def cross_region_copy_configuration(self) -> pulumi.Input[Optional['LifecyclePolicyCrossRegionCopyConfigurationArgs']]:
+        return pulumi.get(self, "cross_region_copy_configuration")
+
+    @cross_region_copy_configuration.setter
+    def cross_region_copy_configuration(self, value: pulumi.Input[Optional['LifecyclePolicyCrossRegionCopyConfigurationArgs']]):
+        pulumi.set(self, "cross_region_copy_configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="crossRegionCopyTargets")

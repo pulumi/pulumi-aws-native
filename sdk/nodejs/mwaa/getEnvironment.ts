@@ -71,6 +71,7 @@ export interface GetEnvironmentResult {
      * The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
      */
     readonly executionRoleArn?: string;
+    readonly identityCenterConfiguration?: outputs.mwaa.EnvironmentIdentityCenterConfiguration;
     /**
      * The Apache Airflow logs being sent to CloudWatch Logs: `DagProcessingLogs` , `SchedulerLogs` , `TaskLogs` , `WebserverLogs` , `WorkerLogs` .
      */
@@ -148,6 +149,10 @@ export interface GetEnvironmentResult {
      * Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::MWAA::Environment` for more information about the expected schema for this property.
      */
     readonly tags?: any;
+    /**
+     * A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
+     */
+    readonly teams?: {[key: string]: outputs.mwaa.EnvironmentTeamConfig};
     /**
      * The Apache Airflow *Web server* access mode. To learn more, see [Apache Airflow access modes](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-networking.html) . Valid values: `PRIVATE_ONLY` or `PUBLIC_ONLY` .
      */

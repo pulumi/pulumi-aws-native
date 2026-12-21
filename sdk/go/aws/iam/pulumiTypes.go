@@ -1006,8 +1006,267 @@ type ServerCertificateTag struct {
 	Value string `pulumi:"value"`
 }
 
+// Names a service-owned template definition and carries only the values that definition leaves open. Supplying it selects the template definition mode, in which IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. There is no Tags member here: Tags is the top-level Tags property in both modes, and ReplacementValues is never a channel for tags. Not accepted with Name, WorkloadIdentityProviderArn, PathPattern, PathPrefix, Description, ResourceScope, or AttestationPolicy.
+type TemplateDefinitionProperties struct {
+	// The values the definition leaves open, keyed by the name the definition gives each one.
+	ReplacementValues map[string]TemplateDefinitionPropertiesReplacementValuesValueProperties `pulumi:"replacementValues"`
+	// The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from.
+	TemplateDefinitionArn string `pulumi:"templateDefinitionArn"`
+}
+
+// TemplateDefinitionPropertiesInput is an input type that accepts TemplateDefinitionPropertiesArgs and TemplateDefinitionPropertiesOutput values.
+// You can construct a concrete instance of `TemplateDefinitionPropertiesInput` via:
+//
+//	TemplateDefinitionPropertiesArgs{...}
+type TemplateDefinitionPropertiesInput interface {
+	pulumi.Input
+
+	ToTemplateDefinitionPropertiesOutput() TemplateDefinitionPropertiesOutput
+	ToTemplateDefinitionPropertiesOutputWithContext(context.Context) TemplateDefinitionPropertiesOutput
+}
+
+// Names a service-owned template definition and carries only the values that definition leaves open. Supplying it selects the template definition mode, in which IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. There is no Tags member here: Tags is the top-level Tags property in both modes, and ReplacementValues is never a channel for tags. Not accepted with Name, WorkloadIdentityProviderArn, PathPattern, PathPrefix, Description, ResourceScope, or AttestationPolicy.
+type TemplateDefinitionPropertiesArgs struct {
+	// The values the definition leaves open, keyed by the name the definition gives each one.
+	ReplacementValues TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapInput `pulumi:"replacementValues"`
+	// The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from.
+	TemplateDefinitionArn pulumi.StringInput `pulumi:"templateDefinitionArn"`
+}
+
+func (TemplateDefinitionPropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TemplateDefinitionProperties)(nil)).Elem()
+}
+
+func (i TemplateDefinitionPropertiesArgs) ToTemplateDefinitionPropertiesOutput() TemplateDefinitionPropertiesOutput {
+	return i.ToTemplateDefinitionPropertiesOutputWithContext(context.Background())
+}
+
+func (i TemplateDefinitionPropertiesArgs) ToTemplateDefinitionPropertiesOutputWithContext(ctx context.Context) TemplateDefinitionPropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TemplateDefinitionPropertiesOutput)
+}
+
+func (i TemplateDefinitionPropertiesArgs) ToTemplateDefinitionPropertiesPtrOutput() TemplateDefinitionPropertiesPtrOutput {
+	return i.ToTemplateDefinitionPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i TemplateDefinitionPropertiesArgs) ToTemplateDefinitionPropertiesPtrOutputWithContext(ctx context.Context) TemplateDefinitionPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TemplateDefinitionPropertiesOutput).ToTemplateDefinitionPropertiesPtrOutputWithContext(ctx)
+}
+
+// TemplateDefinitionPropertiesPtrInput is an input type that accepts TemplateDefinitionPropertiesArgs, TemplateDefinitionPropertiesPtr and TemplateDefinitionPropertiesPtrOutput values.
+// You can construct a concrete instance of `TemplateDefinitionPropertiesPtrInput` via:
+//
+//	        TemplateDefinitionPropertiesArgs{...}
+//
+//	or:
+//
+//	        nil
+type TemplateDefinitionPropertiesPtrInput interface {
+	pulumi.Input
+
+	ToTemplateDefinitionPropertiesPtrOutput() TemplateDefinitionPropertiesPtrOutput
+	ToTemplateDefinitionPropertiesPtrOutputWithContext(context.Context) TemplateDefinitionPropertiesPtrOutput
+}
+
+type templateDefinitionPropertiesPtrType TemplateDefinitionPropertiesArgs
+
+func TemplateDefinitionPropertiesPtr(v *TemplateDefinitionPropertiesArgs) TemplateDefinitionPropertiesPtrInput {
+	return (*templateDefinitionPropertiesPtrType)(v)
+}
+
+func (*templateDefinitionPropertiesPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TemplateDefinitionProperties)(nil)).Elem()
+}
+
+func (i *templateDefinitionPropertiesPtrType) ToTemplateDefinitionPropertiesPtrOutput() TemplateDefinitionPropertiesPtrOutput {
+	return i.ToTemplateDefinitionPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (i *templateDefinitionPropertiesPtrType) ToTemplateDefinitionPropertiesPtrOutputWithContext(ctx context.Context) TemplateDefinitionPropertiesPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TemplateDefinitionPropertiesPtrOutput)
+}
+
+// Names a service-owned template definition and carries only the values that definition leaves open. Supplying it selects the template definition mode, in which IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. There is no Tags member here: Tags is the top-level Tags property in both modes, and ReplacementValues is never a channel for tags. Not accepted with Name, WorkloadIdentityProviderArn, PathPattern, PathPrefix, Description, ResourceScope, or AttestationPolicy.
+type TemplateDefinitionPropertiesOutput struct{ *pulumi.OutputState }
+
+func (TemplateDefinitionPropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TemplateDefinitionProperties)(nil)).Elem()
+}
+
+func (o TemplateDefinitionPropertiesOutput) ToTemplateDefinitionPropertiesOutput() TemplateDefinitionPropertiesOutput {
+	return o
+}
+
+func (o TemplateDefinitionPropertiesOutput) ToTemplateDefinitionPropertiesOutputWithContext(ctx context.Context) TemplateDefinitionPropertiesOutput {
+	return o
+}
+
+func (o TemplateDefinitionPropertiesOutput) ToTemplateDefinitionPropertiesPtrOutput() TemplateDefinitionPropertiesPtrOutput {
+	return o.ToTemplateDefinitionPropertiesPtrOutputWithContext(context.Background())
+}
+
+func (o TemplateDefinitionPropertiesOutput) ToTemplateDefinitionPropertiesPtrOutputWithContext(ctx context.Context) TemplateDefinitionPropertiesPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TemplateDefinitionProperties) *TemplateDefinitionProperties {
+		return &v
+	}).(TemplateDefinitionPropertiesPtrOutput)
+}
+
+// The values the definition leaves open, keyed by the name the definition gives each one.
+func (o TemplateDefinitionPropertiesOutput) ReplacementValues() TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput {
+	return o.ApplyT(func(v TemplateDefinitionProperties) map[string]TemplateDefinitionPropertiesReplacementValuesValueProperties {
+		return v.ReplacementValues
+	}).(TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput)
+}
+
+// The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from.
+func (o TemplateDefinitionPropertiesOutput) TemplateDefinitionArn() pulumi.StringOutput {
+	return o.ApplyT(func(v TemplateDefinitionProperties) string { return v.TemplateDefinitionArn }).(pulumi.StringOutput)
+}
+
+type TemplateDefinitionPropertiesPtrOutput struct{ *pulumi.OutputState }
+
+func (TemplateDefinitionPropertiesPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TemplateDefinitionProperties)(nil)).Elem()
+}
+
+func (o TemplateDefinitionPropertiesPtrOutput) ToTemplateDefinitionPropertiesPtrOutput() TemplateDefinitionPropertiesPtrOutput {
+	return o
+}
+
+func (o TemplateDefinitionPropertiesPtrOutput) ToTemplateDefinitionPropertiesPtrOutputWithContext(ctx context.Context) TemplateDefinitionPropertiesPtrOutput {
+	return o
+}
+
+func (o TemplateDefinitionPropertiesPtrOutput) Elem() TemplateDefinitionPropertiesOutput {
+	return o.ApplyT(func(v *TemplateDefinitionProperties) TemplateDefinitionProperties {
+		if v != nil {
+			return *v
+		}
+		var ret TemplateDefinitionProperties
+		return ret
+	}).(TemplateDefinitionPropertiesOutput)
+}
+
+// The values the definition leaves open, keyed by the name the definition gives each one.
+func (o TemplateDefinitionPropertiesPtrOutput) ReplacementValues() TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput {
+	return o.ApplyT(func(v *TemplateDefinitionProperties) map[string]TemplateDefinitionPropertiesReplacementValuesValueProperties {
+		if v == nil {
+			return nil
+		}
+		return v.ReplacementValues
+	}).(TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput)
+}
+
+// The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from.
+func (o TemplateDefinitionPropertiesPtrOutput) TemplateDefinitionArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *TemplateDefinitionProperties) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.TemplateDefinitionArn
+	}).(pulumi.StringPtrOutput)
+}
+
+type TemplateDefinitionPropertiesReplacementValuesValueProperties struct {
+	// One to 20 values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values.
+	Values []string `pulumi:"values"`
+}
+
+// TemplateDefinitionPropertiesReplacementValuesValuePropertiesInput is an input type that accepts TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs and TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput values.
+// You can construct a concrete instance of `TemplateDefinitionPropertiesReplacementValuesValuePropertiesInput` via:
+//
+//	TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs{...}
+type TemplateDefinitionPropertiesReplacementValuesValuePropertiesInput interface {
+	pulumi.Input
+
+	ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput() TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput
+	ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesOutputWithContext(context.Context) TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput
+}
+
+type TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs struct {
+	// One to 20 values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TemplateDefinitionPropertiesReplacementValuesValueProperties)(nil)).Elem()
+}
+
+func (i TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs) ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput() TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput {
+	return i.ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesOutputWithContext(context.Background())
+}
+
+func (i TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs) ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesOutputWithContext(ctx context.Context) TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput)
+}
+
+// TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapInput is an input type that accepts TemplateDefinitionPropertiesReplacementValuesValuePropertiesMap and TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput values.
+// You can construct a concrete instance of `TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapInput` via:
+//
+//	TemplateDefinitionPropertiesReplacementValuesValuePropertiesMap{ "key": TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs{...} }
+type TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapInput interface {
+	pulumi.Input
+
+	ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput() TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput
+	ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutputWithContext(context.Context) TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput
+}
+
+type TemplateDefinitionPropertiesReplacementValuesValuePropertiesMap map[string]TemplateDefinitionPropertiesReplacementValuesValuePropertiesInput
+
+func (TemplateDefinitionPropertiesReplacementValuesValuePropertiesMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]TemplateDefinitionPropertiesReplacementValuesValueProperties)(nil)).Elem()
+}
+
+func (i TemplateDefinitionPropertiesReplacementValuesValuePropertiesMap) ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput() TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput {
+	return i.ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutputWithContext(context.Background())
+}
+
+func (i TemplateDefinitionPropertiesReplacementValuesValuePropertiesMap) ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutputWithContext(ctx context.Context) TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput)
+}
+
+type TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput struct{ *pulumi.OutputState }
+
+func (TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TemplateDefinitionPropertiesReplacementValuesValueProperties)(nil)).Elem()
+}
+
+func (o TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput) ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput() TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput {
+	return o
+}
+
+func (o TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput) ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesOutputWithContext(ctx context.Context) TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput {
+	return o
+}
+
+// One to 20 values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values.
+func (o TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TemplateDefinitionPropertiesReplacementValuesValueProperties) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput struct{ *pulumi.OutputState }
+
+func (TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]TemplateDefinitionPropertiesReplacementValuesValueProperties)(nil)).Elem()
+}
+
+func (o TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput) ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput() TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput {
+	return o
+}
+
+func (o TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput) ToTemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutputWithContext(ctx context.Context) TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput {
+	return o
+}
+
+func (o TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput) MapIndex(k pulumi.StringInput) TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) TemplateDefinitionPropertiesReplacementValuesValueProperties {
+		return vs[0].(map[string]TemplateDefinitionPropertiesReplacementValuesValueProperties)[vs[1].(string)]
+	}).(TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput)
+}
+
 // Creates a password for the specified user, giving the user the ability to access AWS services through the console. For more information about managing passwords, see [Managing Passwords](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_ManagingLogins.html) in the *User Guide*.
 type UserLoginProfile struct {
+	MaxSigninSessionDuration *int `pulumi:"maxSigninSessionDuration"`
 	// The user's password.
 	Password string `pulumi:"password"`
 	// Specifies whether the user is required to set a new password on next sign-in.
@@ -1027,6 +1286,7 @@ type UserLoginProfileInput interface {
 
 // Creates a password for the specified user, giving the user the ability to access AWS services through the console. For more information about managing passwords, see [Managing Passwords](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_ManagingLogins.html) in the *User Guide*.
 type UserLoginProfileArgs struct {
+	MaxSigninSessionDuration pulumi.IntPtrInput `pulumi:"maxSigninSessionDuration"`
 	// The user's password.
 	Password pulumi.StringInput `pulumi:"password"`
 	// Specifies whether the user is required to set a new password on next sign-in.
@@ -1111,6 +1371,10 @@ func (o UserLoginProfileOutput) ToUserLoginProfilePtrOutputWithContext(ctx conte
 	}).(UserLoginProfilePtrOutput)
 }
 
+func (o UserLoginProfileOutput) MaxSigninSessionDuration() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v UserLoginProfile) *int { return v.MaxSigninSessionDuration }).(pulumi.IntPtrOutput)
+}
+
 // The user's password.
 func (o UserLoginProfileOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v UserLoginProfile) string { return v.Password }).(pulumi.StringOutput)
@@ -1143,6 +1407,15 @@ func (o UserLoginProfilePtrOutput) Elem() UserLoginProfileOutput {
 		var ret UserLoginProfile
 		return ret
 	}).(UserLoginProfileOutput)
+}
+
+func (o UserLoginProfilePtrOutput) MaxSigninSessionDuration() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *UserLoginProfile) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxSigninSessionDuration
+	}).(pulumi.IntPtrOutput)
 }
 
 // The user's password.
@@ -1299,6 +1572,669 @@ type VirtualMfaDeviceTag struct {
 	Value string `pulumi:"value"`
 }
 
+// The read-only OpenID Connect verifier endpoints for JWT workload credentials.
+type WorkloadIdentityProviderJwtVerifier struct {
+	// The JSON Web Key Set endpoint derived from the issuer URI.
+	JwksUri string `pulumi:"jwksUri"`
+	// The OpenID Connect discovery URI derived from the issuer URI.
+	OidcDiscoveryUri string `pulumi:"oidcDiscoveryUri"`
+	// The stable issuer URI that appears in JWT iss claims.
+	OidcIssuerUri string `pulumi:"oidcIssuerUri"`
+}
+
+// The read-only OpenID Connect verifier endpoints for JWT workload credentials.
+type WorkloadIdentityProviderJwtVerifierOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderJwtVerifierOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderJwtVerifier)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderJwtVerifierOutput) ToWorkloadIdentityProviderJwtVerifierOutput() WorkloadIdentityProviderJwtVerifierOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderJwtVerifierOutput) ToWorkloadIdentityProviderJwtVerifierOutputWithContext(ctx context.Context) WorkloadIdentityProviderJwtVerifierOutput {
+	return o
+}
+
+// The JSON Web Key Set endpoint derived from the issuer URI.
+func (o WorkloadIdentityProviderJwtVerifierOutput) JwksUri() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderJwtVerifier) string { return v.JwksUri }).(pulumi.StringOutput)
+}
+
+// The OpenID Connect discovery URI derived from the issuer URI.
+func (o WorkloadIdentityProviderJwtVerifierOutput) OidcDiscoveryUri() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderJwtVerifier) string { return v.OidcDiscoveryUri }).(pulumi.StringOutput)
+}
+
+// The stable issuer URI that appears in JWT iss claims.
+func (o WorkloadIdentityProviderJwtVerifierOutput) OidcIssuerUri() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderJwtVerifier) string { return v.OidcIssuerUri }).(pulumi.StringOutput)
+}
+
+type WorkloadIdentityProviderJwtVerifierPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderJwtVerifierPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadIdentityProviderJwtVerifier)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderJwtVerifierPtrOutput) ToWorkloadIdentityProviderJwtVerifierPtrOutput() WorkloadIdentityProviderJwtVerifierPtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderJwtVerifierPtrOutput) ToWorkloadIdentityProviderJwtVerifierPtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderJwtVerifierPtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderJwtVerifierPtrOutput) Elem() WorkloadIdentityProviderJwtVerifierOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderJwtVerifier) WorkloadIdentityProviderJwtVerifier {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadIdentityProviderJwtVerifier
+		return ret
+	}).(WorkloadIdentityProviderJwtVerifierOutput)
+}
+
+// The JSON Web Key Set endpoint derived from the issuer URI.
+func (o WorkloadIdentityProviderJwtVerifierPtrOutput) JwksUri() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderJwtVerifier) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.JwksUri
+	}).(pulumi.StringPtrOutput)
+}
+
+// The OpenID Connect discovery URI derived from the issuer URI.
+func (o WorkloadIdentityProviderJwtVerifierPtrOutput) OidcDiscoveryUri() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderJwtVerifier) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.OidcDiscoveryUri
+	}).(pulumi.StringPtrOutput)
+}
+
+// The stable issuer URI that appears in JWT iss claims.
+func (o WorkloadIdentityProviderJwtVerifierPtrOutput) OidcIssuerUri() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderJwtVerifier) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.OidcIssuerUri
+	}).(pulumi.StringPtrOutput)
+}
+
+// The outbound signer types that this resource manages. X509 configures one desired AWS Private CA per exact key-algorithm slot.
+type WorkloadIdentityProviderOutboundSigners struct {
+	X509 *WorkloadIdentityProviderX509 `pulumi:"x509"`
+}
+
+// WorkloadIdentityProviderOutboundSignersInput is an input type that accepts WorkloadIdentityProviderOutboundSignersArgs and WorkloadIdentityProviderOutboundSignersOutput values.
+// You can construct a concrete instance of `WorkloadIdentityProviderOutboundSignersInput` via:
+//
+//	WorkloadIdentityProviderOutboundSignersArgs{...}
+type WorkloadIdentityProviderOutboundSignersInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityProviderOutboundSignersOutput() WorkloadIdentityProviderOutboundSignersOutput
+	ToWorkloadIdentityProviderOutboundSignersOutputWithContext(context.Context) WorkloadIdentityProviderOutboundSignersOutput
+}
+
+// The outbound signer types that this resource manages. X509 configures one desired AWS Private CA per exact key-algorithm slot.
+type WorkloadIdentityProviderOutboundSignersArgs struct {
+	X509 WorkloadIdentityProviderX509PtrInput `pulumi:"x509"`
+}
+
+func (WorkloadIdentityProviderOutboundSignersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderOutboundSigners)(nil)).Elem()
+}
+
+func (i WorkloadIdentityProviderOutboundSignersArgs) ToWorkloadIdentityProviderOutboundSignersOutput() WorkloadIdentityProviderOutboundSignersOutput {
+	return i.ToWorkloadIdentityProviderOutboundSignersOutputWithContext(context.Background())
+}
+
+func (i WorkloadIdentityProviderOutboundSignersArgs) ToWorkloadIdentityProviderOutboundSignersOutputWithContext(ctx context.Context) WorkloadIdentityProviderOutboundSignersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityProviderOutboundSignersOutput)
+}
+
+func (i WorkloadIdentityProviderOutboundSignersArgs) ToWorkloadIdentityProviderOutboundSignersPtrOutput() WorkloadIdentityProviderOutboundSignersPtrOutput {
+	return i.ToWorkloadIdentityProviderOutboundSignersPtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadIdentityProviderOutboundSignersArgs) ToWorkloadIdentityProviderOutboundSignersPtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderOutboundSignersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityProviderOutboundSignersOutput).ToWorkloadIdentityProviderOutboundSignersPtrOutputWithContext(ctx)
+}
+
+// WorkloadIdentityProviderOutboundSignersPtrInput is an input type that accepts WorkloadIdentityProviderOutboundSignersArgs, WorkloadIdentityProviderOutboundSignersPtr and WorkloadIdentityProviderOutboundSignersPtrOutput values.
+// You can construct a concrete instance of `WorkloadIdentityProviderOutboundSignersPtrInput` via:
+//
+//	        WorkloadIdentityProviderOutboundSignersArgs{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadIdentityProviderOutboundSignersPtrInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityProviderOutboundSignersPtrOutput() WorkloadIdentityProviderOutboundSignersPtrOutput
+	ToWorkloadIdentityProviderOutboundSignersPtrOutputWithContext(context.Context) WorkloadIdentityProviderOutboundSignersPtrOutput
+}
+
+type workloadIdentityProviderOutboundSignersPtrType WorkloadIdentityProviderOutboundSignersArgs
+
+func WorkloadIdentityProviderOutboundSignersPtr(v *WorkloadIdentityProviderOutboundSignersArgs) WorkloadIdentityProviderOutboundSignersPtrInput {
+	return (*workloadIdentityProviderOutboundSignersPtrType)(v)
+}
+
+func (*workloadIdentityProviderOutboundSignersPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadIdentityProviderOutboundSigners)(nil)).Elem()
+}
+
+func (i *workloadIdentityProviderOutboundSignersPtrType) ToWorkloadIdentityProviderOutboundSignersPtrOutput() WorkloadIdentityProviderOutboundSignersPtrOutput {
+	return i.ToWorkloadIdentityProviderOutboundSignersPtrOutputWithContext(context.Background())
+}
+
+func (i *workloadIdentityProviderOutboundSignersPtrType) ToWorkloadIdentityProviderOutboundSignersPtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderOutboundSignersPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityProviderOutboundSignersPtrOutput)
+}
+
+// The outbound signer types that this resource manages. X509 configures one desired AWS Private CA per exact key-algorithm slot.
+type WorkloadIdentityProviderOutboundSignersOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderOutboundSignersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderOutboundSigners)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderOutboundSignersOutput) ToWorkloadIdentityProviderOutboundSignersOutput() WorkloadIdentityProviderOutboundSignersOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderOutboundSignersOutput) ToWorkloadIdentityProviderOutboundSignersOutputWithContext(ctx context.Context) WorkloadIdentityProviderOutboundSignersOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderOutboundSignersOutput) ToWorkloadIdentityProviderOutboundSignersPtrOutput() WorkloadIdentityProviderOutboundSignersPtrOutput {
+	return o.ToWorkloadIdentityProviderOutboundSignersPtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityProviderOutboundSignersOutput) ToWorkloadIdentityProviderOutboundSignersPtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderOutboundSignersPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadIdentityProviderOutboundSigners) *WorkloadIdentityProviderOutboundSigners {
+		return &v
+	}).(WorkloadIdentityProviderOutboundSignersPtrOutput)
+}
+
+func (o WorkloadIdentityProviderOutboundSignersOutput) X509() WorkloadIdentityProviderX509PtrOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderOutboundSigners) *WorkloadIdentityProviderX509 { return v.X509 }).(WorkloadIdentityProviderX509PtrOutput)
+}
+
+type WorkloadIdentityProviderOutboundSignersPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderOutboundSignersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadIdentityProviderOutboundSigners)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderOutboundSignersPtrOutput) ToWorkloadIdentityProviderOutboundSignersPtrOutput() WorkloadIdentityProviderOutboundSignersPtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderOutboundSignersPtrOutput) ToWorkloadIdentityProviderOutboundSignersPtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderOutboundSignersPtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderOutboundSignersPtrOutput) Elem() WorkloadIdentityProviderOutboundSignersOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderOutboundSigners) WorkloadIdentityProviderOutboundSigners {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadIdentityProviderOutboundSigners
+		return ret
+	}).(WorkloadIdentityProviderOutboundSignersOutput)
+}
+
+func (o WorkloadIdentityProviderOutboundSignersPtrOutput) X509() WorkloadIdentityProviderX509PtrOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderOutboundSigners) *WorkloadIdentityProviderX509 {
+		if v == nil {
+			return nil
+		}
+		return v.X509
+	}).(WorkloadIdentityProviderX509PtrOutput)
+}
+
+// A key-value pair to associate with the workload identity provider.
+type WorkloadIdentityProviderTag struct {
+	// The key name of the tag. It must be 1 to 128 Unicode characters, must not use the reserved aws: prefix, and can contain Unicode letters, digits, whitespace, and _ . : / = + - @.
+	Key string `pulumi:"key"`
+	// The value for the tag. It can be 0 to 256 Unicode characters and can contain Unicode letters, digits, whitespace, and _ . : / = + - @.
+	Value string `pulumi:"value"`
+}
+
+// Read-only verifier endpoints for credentials issued under the provider. The resource returns endpoint URIs, not discovery documents, key sets, or certificate bundles.
+type WorkloadIdentityProviderVerifiers struct {
+	Jwt  *WorkloadIdentityProviderJwtVerifier  `pulumi:"jwt"`
+	X509 *WorkloadIdentityProviderX509Verifier `pulumi:"x509"`
+}
+
+// Read-only verifier endpoints for credentials issued under the provider. The resource returns endpoint URIs, not discovery documents, key sets, or certificate bundles.
+type WorkloadIdentityProviderVerifiersOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderVerifiersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderVerifiers)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderVerifiersOutput) ToWorkloadIdentityProviderVerifiersOutput() WorkloadIdentityProviderVerifiersOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderVerifiersOutput) ToWorkloadIdentityProviderVerifiersOutputWithContext(ctx context.Context) WorkloadIdentityProviderVerifiersOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderVerifiersOutput) Jwt() WorkloadIdentityProviderJwtVerifierPtrOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderVerifiers) *WorkloadIdentityProviderJwtVerifier { return v.Jwt }).(WorkloadIdentityProviderJwtVerifierPtrOutput)
+}
+
+func (o WorkloadIdentityProviderVerifiersOutput) X509() WorkloadIdentityProviderX509VerifierPtrOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderVerifiers) *WorkloadIdentityProviderX509Verifier { return v.X509 }).(WorkloadIdentityProviderX509VerifierPtrOutput)
+}
+
+type WorkloadIdentityProviderVerifiersPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderVerifiersPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadIdentityProviderVerifiers)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderVerifiersPtrOutput) ToWorkloadIdentityProviderVerifiersPtrOutput() WorkloadIdentityProviderVerifiersPtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderVerifiersPtrOutput) ToWorkloadIdentityProviderVerifiersPtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderVerifiersPtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderVerifiersPtrOutput) Elem() WorkloadIdentityProviderVerifiersOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderVerifiers) WorkloadIdentityProviderVerifiers {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadIdentityProviderVerifiers
+		return ret
+	}).(WorkloadIdentityProviderVerifiersOutput)
+}
+
+func (o WorkloadIdentityProviderVerifiersPtrOutput) Jwt() WorkloadIdentityProviderJwtVerifierPtrOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderVerifiers) *WorkloadIdentityProviderJwtVerifier {
+		if v == nil {
+			return nil
+		}
+		return v.Jwt
+	}).(WorkloadIdentityProviderJwtVerifierPtrOutput)
+}
+
+func (o WorkloadIdentityProviderVerifiersPtrOutput) X509() WorkloadIdentityProviderX509VerifierPtrOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderVerifiers) *WorkloadIdentityProviderX509Verifier {
+		if v == nil {
+			return nil
+		}
+		return v.X509
+	}).(WorkloadIdentityProviderX509VerifierPtrOutput)
+}
+
+// The desired X.509 outbound signer set. Enabled applies to the complete X.509 signer type. Create accepts true or omission only; Update can disable or re-enable the complete set.
+type WorkloadIdentityProviderX509 struct {
+	// Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled.
+	Enabled *bool `pulumi:"enabled"`
+	// The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive.
+	Signers []WorkloadIdentityProviderX509Signer `pulumi:"signers"`
+}
+
+// WorkloadIdentityProviderX509Input is an input type that accepts WorkloadIdentityProviderX509Args and WorkloadIdentityProviderX509Output values.
+// You can construct a concrete instance of `WorkloadIdentityProviderX509Input` via:
+//
+//	WorkloadIdentityProviderX509Args{...}
+type WorkloadIdentityProviderX509Input interface {
+	pulumi.Input
+
+	ToWorkloadIdentityProviderX509Output() WorkloadIdentityProviderX509Output
+	ToWorkloadIdentityProviderX509OutputWithContext(context.Context) WorkloadIdentityProviderX509Output
+}
+
+// The desired X.509 outbound signer set. Enabled applies to the complete X.509 signer type. Create accepts true or omission only; Update can disable or re-enable the complete set.
+type WorkloadIdentityProviderX509Args struct {
+	// Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled.
+	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	// The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive.
+	Signers WorkloadIdentityProviderX509SignerArrayInput `pulumi:"signers"`
+}
+
+func (WorkloadIdentityProviderX509Args) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderX509)(nil)).Elem()
+}
+
+func (i WorkloadIdentityProviderX509Args) ToWorkloadIdentityProviderX509Output() WorkloadIdentityProviderX509Output {
+	return i.ToWorkloadIdentityProviderX509OutputWithContext(context.Background())
+}
+
+func (i WorkloadIdentityProviderX509Args) ToWorkloadIdentityProviderX509OutputWithContext(ctx context.Context) WorkloadIdentityProviderX509Output {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityProviderX509Output)
+}
+
+func (i WorkloadIdentityProviderX509Args) ToWorkloadIdentityProviderX509PtrOutput() WorkloadIdentityProviderX509PtrOutput {
+	return i.ToWorkloadIdentityProviderX509PtrOutputWithContext(context.Background())
+}
+
+func (i WorkloadIdentityProviderX509Args) ToWorkloadIdentityProviderX509PtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderX509PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityProviderX509Output).ToWorkloadIdentityProviderX509PtrOutputWithContext(ctx)
+}
+
+// WorkloadIdentityProviderX509PtrInput is an input type that accepts WorkloadIdentityProviderX509Args, WorkloadIdentityProviderX509Ptr and WorkloadIdentityProviderX509PtrOutput values.
+// You can construct a concrete instance of `WorkloadIdentityProviderX509PtrInput` via:
+//
+//	        WorkloadIdentityProviderX509Args{...}
+//
+//	or:
+//
+//	        nil
+type WorkloadIdentityProviderX509PtrInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityProviderX509PtrOutput() WorkloadIdentityProviderX509PtrOutput
+	ToWorkloadIdentityProviderX509PtrOutputWithContext(context.Context) WorkloadIdentityProviderX509PtrOutput
+}
+
+type workloadIdentityProviderX509PtrType WorkloadIdentityProviderX509Args
+
+func WorkloadIdentityProviderX509Ptr(v *WorkloadIdentityProviderX509Args) WorkloadIdentityProviderX509PtrInput {
+	return (*workloadIdentityProviderX509PtrType)(v)
+}
+
+func (*workloadIdentityProviderX509PtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadIdentityProviderX509)(nil)).Elem()
+}
+
+func (i *workloadIdentityProviderX509PtrType) ToWorkloadIdentityProviderX509PtrOutput() WorkloadIdentityProviderX509PtrOutput {
+	return i.ToWorkloadIdentityProviderX509PtrOutputWithContext(context.Background())
+}
+
+func (i *workloadIdentityProviderX509PtrType) ToWorkloadIdentityProviderX509PtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderX509PtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityProviderX509PtrOutput)
+}
+
+// The desired X.509 outbound signer set. Enabled applies to the complete X.509 signer type. Create accepts true or omission only; Update can disable or re-enable the complete set.
+type WorkloadIdentityProviderX509Output struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderX509Output) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderX509)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderX509Output) ToWorkloadIdentityProviderX509Output() WorkloadIdentityProviderX509Output {
+	return o
+}
+
+func (o WorkloadIdentityProviderX509Output) ToWorkloadIdentityProviderX509OutputWithContext(ctx context.Context) WorkloadIdentityProviderX509Output {
+	return o
+}
+
+func (o WorkloadIdentityProviderX509Output) ToWorkloadIdentityProviderX509PtrOutput() WorkloadIdentityProviderX509PtrOutput {
+	return o.ToWorkloadIdentityProviderX509PtrOutputWithContext(context.Background())
+}
+
+func (o WorkloadIdentityProviderX509Output) ToWorkloadIdentityProviderX509PtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderX509PtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v WorkloadIdentityProviderX509) *WorkloadIdentityProviderX509 {
+		return &v
+	}).(WorkloadIdentityProviderX509PtrOutput)
+}
+
+// Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled.
+func (o WorkloadIdentityProviderX509Output) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderX509) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+}
+
+// The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive.
+func (o WorkloadIdentityProviderX509Output) Signers() WorkloadIdentityProviderX509SignerArrayOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderX509) []WorkloadIdentityProviderX509Signer { return v.Signers }).(WorkloadIdentityProviderX509SignerArrayOutput)
+}
+
+type WorkloadIdentityProviderX509PtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderX509PtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadIdentityProviderX509)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderX509PtrOutput) ToWorkloadIdentityProviderX509PtrOutput() WorkloadIdentityProviderX509PtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderX509PtrOutput) ToWorkloadIdentityProviderX509PtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderX509PtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderX509PtrOutput) Elem() WorkloadIdentityProviderX509Output {
+	return o.ApplyT(func(v *WorkloadIdentityProviderX509) WorkloadIdentityProviderX509 {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadIdentityProviderX509
+		return ret
+	}).(WorkloadIdentityProviderX509Output)
+}
+
+// Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled.
+func (o WorkloadIdentityProviderX509PtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderX509) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+// The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive.
+func (o WorkloadIdentityProviderX509PtrOutput) Signers() WorkloadIdentityProviderX509SignerArrayOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderX509) []WorkloadIdentityProviderX509Signer {
+		if v == nil {
+			return nil
+		}
+		return v.Signers
+	}).(WorkloadIdentityProviderX509SignerArrayOutput)
+}
+
+// One desired AWS Private CA signer. CertificateAuthorityId and AccountId identify the authority. KeyAlgorithm is resolved and returned by the handler; customers cannot set it.
+type WorkloadIdentityProviderX509Signer struct {
+	// The 12-digit account ID that owns the certificate authority, including for a same-account authority.
+	AccountId string `pulumi:"accountId"`
+	// The certificate authority ID, which is the final segment of its ARN. The authority must exist in IAM's signing Region for the partition, such as us-east-1 for commercial AWS, and can be owned by another account.
+	CertificateAuthorityId string `pulumi:"certificateAuthorityId"`
+	// The exact key algorithm reported by AWS Private CA, such as RSA_2048 or EC_prime256v1. Read-only and used as the signer slot key.
+	KeyAlgorithm *string `pulumi:"keyAlgorithm"`
+	// The delay before this authority begins signing when it is attached or rotated. CloudFormation defaults this value to 1 hour and sends that value for Create and rotation; this intentionally differs from IAM Update's omitted-value default. Write-only.
+	SigningDelayInHours *int `pulumi:"signingDelayInHours"`
+}
+
+// WorkloadIdentityProviderX509SignerInput is an input type that accepts WorkloadIdentityProviderX509SignerArgs and WorkloadIdentityProviderX509SignerOutput values.
+// You can construct a concrete instance of `WorkloadIdentityProviderX509SignerInput` via:
+//
+//	WorkloadIdentityProviderX509SignerArgs{...}
+type WorkloadIdentityProviderX509SignerInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityProviderX509SignerOutput() WorkloadIdentityProviderX509SignerOutput
+	ToWorkloadIdentityProviderX509SignerOutputWithContext(context.Context) WorkloadIdentityProviderX509SignerOutput
+}
+
+// One desired AWS Private CA signer. CertificateAuthorityId and AccountId identify the authority. KeyAlgorithm is resolved and returned by the handler; customers cannot set it.
+type WorkloadIdentityProviderX509SignerArgs struct {
+	// The 12-digit account ID that owns the certificate authority, including for a same-account authority.
+	AccountId pulumi.StringInput `pulumi:"accountId"`
+	// The certificate authority ID, which is the final segment of its ARN. The authority must exist in IAM's signing Region for the partition, such as us-east-1 for commercial AWS, and can be owned by another account.
+	CertificateAuthorityId pulumi.StringInput `pulumi:"certificateAuthorityId"`
+	// The exact key algorithm reported by AWS Private CA, such as RSA_2048 or EC_prime256v1. Read-only and used as the signer slot key.
+	KeyAlgorithm pulumi.StringPtrInput `pulumi:"keyAlgorithm"`
+	// The delay before this authority begins signing when it is attached or rotated. CloudFormation defaults this value to 1 hour and sends that value for Create and rotation; this intentionally differs from IAM Update's omitted-value default. Write-only.
+	SigningDelayInHours pulumi.IntPtrInput `pulumi:"signingDelayInHours"`
+}
+
+func (WorkloadIdentityProviderX509SignerArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderX509Signer)(nil)).Elem()
+}
+
+func (i WorkloadIdentityProviderX509SignerArgs) ToWorkloadIdentityProviderX509SignerOutput() WorkloadIdentityProviderX509SignerOutput {
+	return i.ToWorkloadIdentityProviderX509SignerOutputWithContext(context.Background())
+}
+
+func (i WorkloadIdentityProviderX509SignerArgs) ToWorkloadIdentityProviderX509SignerOutputWithContext(ctx context.Context) WorkloadIdentityProviderX509SignerOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityProviderX509SignerOutput)
+}
+
+// WorkloadIdentityProviderX509SignerArrayInput is an input type that accepts WorkloadIdentityProviderX509SignerArray and WorkloadIdentityProviderX509SignerArrayOutput values.
+// You can construct a concrete instance of `WorkloadIdentityProviderX509SignerArrayInput` via:
+//
+//	WorkloadIdentityProviderX509SignerArray{ WorkloadIdentityProviderX509SignerArgs{...} }
+type WorkloadIdentityProviderX509SignerArrayInput interface {
+	pulumi.Input
+
+	ToWorkloadIdentityProviderX509SignerArrayOutput() WorkloadIdentityProviderX509SignerArrayOutput
+	ToWorkloadIdentityProviderX509SignerArrayOutputWithContext(context.Context) WorkloadIdentityProviderX509SignerArrayOutput
+}
+
+type WorkloadIdentityProviderX509SignerArray []WorkloadIdentityProviderX509SignerInput
+
+func (WorkloadIdentityProviderX509SignerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadIdentityProviderX509Signer)(nil)).Elem()
+}
+
+func (i WorkloadIdentityProviderX509SignerArray) ToWorkloadIdentityProviderX509SignerArrayOutput() WorkloadIdentityProviderX509SignerArrayOutput {
+	return i.ToWorkloadIdentityProviderX509SignerArrayOutputWithContext(context.Background())
+}
+
+func (i WorkloadIdentityProviderX509SignerArray) ToWorkloadIdentityProviderX509SignerArrayOutputWithContext(ctx context.Context) WorkloadIdentityProviderX509SignerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(WorkloadIdentityProviderX509SignerArrayOutput)
+}
+
+// One desired AWS Private CA signer. CertificateAuthorityId and AccountId identify the authority. KeyAlgorithm is resolved and returned by the handler; customers cannot set it.
+type WorkloadIdentityProviderX509SignerOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderX509SignerOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderX509Signer)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderX509SignerOutput) ToWorkloadIdentityProviderX509SignerOutput() WorkloadIdentityProviderX509SignerOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderX509SignerOutput) ToWorkloadIdentityProviderX509SignerOutputWithContext(ctx context.Context) WorkloadIdentityProviderX509SignerOutput {
+	return o
+}
+
+// The 12-digit account ID that owns the certificate authority, including for a same-account authority.
+func (o WorkloadIdentityProviderX509SignerOutput) AccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderX509Signer) string { return v.AccountId }).(pulumi.StringOutput)
+}
+
+// The certificate authority ID, which is the final segment of its ARN. The authority must exist in IAM's signing Region for the partition, such as us-east-1 for commercial AWS, and can be owned by another account.
+func (o WorkloadIdentityProviderX509SignerOutput) CertificateAuthorityId() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderX509Signer) string { return v.CertificateAuthorityId }).(pulumi.StringOutput)
+}
+
+// The exact key algorithm reported by AWS Private CA, such as RSA_2048 or EC_prime256v1. Read-only and used as the signer slot key.
+func (o WorkloadIdentityProviderX509SignerOutput) KeyAlgorithm() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderX509Signer) *string { return v.KeyAlgorithm }).(pulumi.StringPtrOutput)
+}
+
+// The delay before this authority begins signing when it is attached or rotated. CloudFormation defaults this value to 1 hour and sends that value for Create and rotation; this intentionally differs from IAM Update's omitted-value default. Write-only.
+func (o WorkloadIdentityProviderX509SignerOutput) SigningDelayInHours() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderX509Signer) *int { return v.SigningDelayInHours }).(pulumi.IntPtrOutput)
+}
+
+type WorkloadIdentityProviderX509SignerArrayOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderX509SignerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]WorkloadIdentityProviderX509Signer)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderX509SignerArrayOutput) ToWorkloadIdentityProviderX509SignerArrayOutput() WorkloadIdentityProviderX509SignerArrayOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderX509SignerArrayOutput) ToWorkloadIdentityProviderX509SignerArrayOutputWithContext(ctx context.Context) WorkloadIdentityProviderX509SignerArrayOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderX509SignerArrayOutput) Index(i pulumi.IntInput) WorkloadIdentityProviderX509SignerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) WorkloadIdentityProviderX509Signer {
+		return vs[0].([]WorkloadIdentityProviderX509Signer)[vs[1].(int)]
+	}).(WorkloadIdentityProviderX509SignerOutput)
+}
+
+// The read-only trust bundle endpoint for X.509 workload credentials.
+type WorkloadIdentityProviderX509Verifier struct {
+	// The stable SPIFFE trust bundle endpoint returned by IAM.
+	BundleEndpointUrl string `pulumi:"bundleEndpointUrl"`
+}
+
+// The read-only trust bundle endpoint for X.509 workload credentials.
+type WorkloadIdentityProviderX509VerifierOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderX509VerifierOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*WorkloadIdentityProviderX509Verifier)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderX509VerifierOutput) ToWorkloadIdentityProviderX509VerifierOutput() WorkloadIdentityProviderX509VerifierOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderX509VerifierOutput) ToWorkloadIdentityProviderX509VerifierOutputWithContext(ctx context.Context) WorkloadIdentityProviderX509VerifierOutput {
+	return o
+}
+
+// The stable SPIFFE trust bundle endpoint returned by IAM.
+func (o WorkloadIdentityProviderX509VerifierOutput) BundleEndpointUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v WorkloadIdentityProviderX509Verifier) string { return v.BundleEndpointUrl }).(pulumi.StringOutput)
+}
+
+type WorkloadIdentityProviderX509VerifierPtrOutput struct{ *pulumi.OutputState }
+
+func (WorkloadIdentityProviderX509VerifierPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**WorkloadIdentityProviderX509Verifier)(nil)).Elem()
+}
+
+func (o WorkloadIdentityProviderX509VerifierPtrOutput) ToWorkloadIdentityProviderX509VerifierPtrOutput() WorkloadIdentityProviderX509VerifierPtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderX509VerifierPtrOutput) ToWorkloadIdentityProviderX509VerifierPtrOutputWithContext(ctx context.Context) WorkloadIdentityProviderX509VerifierPtrOutput {
+	return o
+}
+
+func (o WorkloadIdentityProviderX509VerifierPtrOutput) Elem() WorkloadIdentityProviderX509VerifierOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderX509Verifier) WorkloadIdentityProviderX509Verifier {
+		if v != nil {
+			return *v
+		}
+		var ret WorkloadIdentityProviderX509Verifier
+		return ret
+	}).(WorkloadIdentityProviderX509VerifierOutput)
+}
+
+// The stable SPIFFE trust bundle endpoint returned by IAM.
+func (o WorkloadIdentityProviderX509VerifierPtrOutput) BundleEndpointUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *WorkloadIdentityProviderX509Verifier) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.BundleEndpointUrl
+	}).(pulumi.StringPtrOutput)
+}
+
+// A key-value pair to associate with the workload identity template.
+type WorkloadIdentityTemplateTag struct {
+	// The key name of the tag. It must be 1 to 128 Unicode characters, must not use the reserved aws: prefix, and can contain Unicode letters, digits, whitespace, and _ . : / = + - @.
+	Key string `pulumi:"key"`
+	// The value for the tag. It can be 0 to 256 Unicode characters and can contain Unicode letters, digits, whitespace, and _ . : / = + - @.
+	Value string `pulumi:"value"`
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupPolicyTypeInput)(nil)).Elem(), GroupPolicyTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GroupPolicyTypeArrayInput)(nil)).Elem(), GroupPolicyTypeArray{})
@@ -1314,10 +2250,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*SamlProviderContextProviderKeyDefinitionArrayInput)(nil)).Elem(), SamlProviderContextProviderKeyDefinitionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SamlProviderSamlPrivateKeyInput)(nil)).Elem(), SamlProviderSamlPrivateKeyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SamlProviderSamlPrivateKeyArrayInput)(nil)).Elem(), SamlProviderSamlPrivateKeyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDefinitionPropertiesInput)(nil)).Elem(), TemplateDefinitionPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDefinitionPropertiesPtrInput)(nil)).Elem(), TemplateDefinitionPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDefinitionPropertiesReplacementValuesValuePropertiesInput)(nil)).Elem(), TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapInput)(nil)).Elem(), TemplateDefinitionPropertiesReplacementValuesValuePropertiesMap{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserLoginProfileInput)(nil)).Elem(), UserLoginProfileArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserLoginProfilePtrInput)(nil)).Elem(), UserLoginProfileArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPolicyTypeInput)(nil)).Elem(), UserPolicyTypeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*UserPolicyTypeArrayInput)(nil)).Elem(), UserPolicyTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityProviderOutboundSignersInput)(nil)).Elem(), WorkloadIdentityProviderOutboundSignersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityProviderOutboundSignersPtrInput)(nil)).Elem(), WorkloadIdentityProviderOutboundSignersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityProviderX509Input)(nil)).Elem(), WorkloadIdentityProviderX509Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityProviderX509PtrInput)(nil)).Elem(), WorkloadIdentityProviderX509Args{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityProviderX509SignerInput)(nil)).Elem(), WorkloadIdentityProviderX509SignerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*WorkloadIdentityProviderX509SignerArrayInput)(nil)).Elem(), WorkloadIdentityProviderX509SignerArray{})
 	pulumi.RegisterOutputType(GroupPolicyTypeOutput{})
 	pulumi.RegisterOutputType(GroupPolicyTypeArrayOutput{})
 	pulumi.RegisterOutputType(OidcProviderContextProviderOutput{})
@@ -1332,8 +2278,24 @@ func init() {
 	pulumi.RegisterOutputType(SamlProviderContextProviderKeyDefinitionArrayOutput{})
 	pulumi.RegisterOutputType(SamlProviderSamlPrivateKeyOutput{})
 	pulumi.RegisterOutputType(SamlProviderSamlPrivateKeyArrayOutput{})
+	pulumi.RegisterOutputType(TemplateDefinitionPropertiesOutput{})
+	pulumi.RegisterOutputType(TemplateDefinitionPropertiesPtrOutput{})
+	pulumi.RegisterOutputType(TemplateDefinitionPropertiesReplacementValuesValuePropertiesOutput{})
+	pulumi.RegisterOutputType(TemplateDefinitionPropertiesReplacementValuesValuePropertiesMapOutput{})
 	pulumi.RegisterOutputType(UserLoginProfileOutput{})
 	pulumi.RegisterOutputType(UserLoginProfilePtrOutput{})
 	pulumi.RegisterOutputType(UserPolicyTypeOutput{})
 	pulumi.RegisterOutputType(UserPolicyTypeArrayOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderJwtVerifierOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderJwtVerifierPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderOutboundSignersOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderOutboundSignersPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderVerifiersOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderVerifiersPtrOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderX509Output{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderX509PtrOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderX509SignerOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderX509SignerArrayOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderX509VerifierOutput{})
+	pulumi.RegisterOutputType(WorkloadIdentityProviderX509VerifierPtrOutput{})
 }

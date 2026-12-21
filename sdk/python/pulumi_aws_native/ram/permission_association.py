@@ -13,7 +13,9 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 from ._enums import *
+from ._inputs import *
 
 __all__ = ['PermissionAssociationArgs', 'PermissionAssociation']
 
@@ -22,16 +24,20 @@ class PermissionAssociationArgs:
     def __init__(__self__, *,
                  permission_arn: pulumi.Input[_builtins.str],
                  resource_share_arn: pulumi.Input[_builtins.str],
+                 permission_template_parameters: pulumi.Input[Optional[Sequence[pulumi.Input['PermissionAssociationPermissionTemplateParameterArgs']]]] = None,
                  replace: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a PermissionAssociation resource.
 
         :param pulumi.Input[_builtins.str] permission_arn: Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share.
         :param pulumi.Input[_builtins.str] resource_share_arn: Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the resource share.
+        :param pulumi.Input[Sequence[pulumi.Input['PermissionAssociationPermissionTemplateParameterArgs']]] permission_template_parameters: Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
         :param pulumi.Input[_builtins.bool] replace: Specifies whether to replace the existing permission on the resource share. Use `true` to replace the current permission. Use `false` to add the permission when no permission is currently associated. The default value is `false`. Updating an existing association also requires `true`, because AWS RAM applies the change by re-associating the permission.
         """
         pulumi.set(__self__, "permission_arn", permission_arn)
         pulumi.set(__self__, "resource_share_arn", resource_share_arn)
+        if permission_template_parameters is not None:
+            pulumi.set(__self__, "permission_template_parameters", permission_template_parameters)
         if replace is not None:
             pulumi.set(__self__, "replace", replace)
 
@@ -60,6 +66,18 @@ class PermissionAssociationArgs:
         pulumi.set(self, "resource_share_arn", value)
 
     @_builtins.property
+    @pulumi.getter(name="permissionTemplateParameters")
+    def permission_template_parameters(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['PermissionAssociationPermissionTemplateParameterArgs']]]]:
+        """
+        Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
+        """
+        return pulumi.get(self, "permission_template_parameters")
+
+    @permission_template_parameters.setter
+    def permission_template_parameters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['PermissionAssociationPermissionTemplateParameterArgs']]]]):
+        pulumi.set(self, "permission_template_parameters", value)
+
+    @_builtins.property
     @pulumi.getter
     def replace(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -79,6 +97,7 @@ class PermissionAssociation(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  permission_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 permission_template_parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PermissionAssociationPermissionTemplateParameterArgs', 'PermissionAssociationPermissionTemplateParameterArgsDict', 'outputs.PermissionAssociationPermissionTemplateParameter']]]]] = None,
                  replace: pulumi.Input[Optional[_builtins.bool]] = None,
                  resource_share_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -88,6 +107,7 @@ class PermissionAssociation(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] permission_arn: Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['PermissionAssociationPermissionTemplateParameterArgs', 'PermissionAssociationPermissionTemplateParameterArgsDict', 'outputs.PermissionAssociationPermissionTemplateParameter']]]] permission_template_parameters: Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
         :param pulumi.Input[_builtins.bool] replace: Specifies whether to replace the existing permission on the resource share. Use `true` to replace the current permission. Use `false` to add the permission when no permission is currently associated. The default value is `false`. Updating an existing association also requires `true`, because AWS RAM applies the change by re-associating the permission.
         :param pulumi.Input[_builtins.str] resource_share_arn: Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the resource share.
         """
@@ -116,6 +136,7 @@ class PermissionAssociation(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  permission_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 permission_template_parameters: pulumi.Input[Optional[Sequence[pulumi.Input[Union['PermissionAssociationPermissionTemplateParameterArgs', 'PermissionAssociationPermissionTemplateParameterArgsDict', 'outputs.PermissionAssociationPermissionTemplateParameter']]]]] = None,
                  replace: pulumi.Input[Optional[_builtins.bool]] = None,
                  resource_share_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -130,6 +151,7 @@ class PermissionAssociation(pulumi.CustomResource):
             if permission_arn is None and not opts.urn:
                 raise TypeError("Missing required property 'permission_arn'")
             __props__.__dict__["permission_arn"] = permission_arn
+            __props__.__dict__["permission_template_parameters"] = permission_template_parameters
             __props__.__dict__["replace"] = replace
             if resource_share_arn is None and not opts.urn:
                 raise TypeError("Missing required property 'resource_share_arn'")
@@ -169,6 +191,7 @@ class PermissionAssociation(pulumi.CustomResource):
         __props__.__dict__["is_default"] = None
         __props__.__dict__["last_updated_time"] = None
         __props__.__dict__["permission_arn"] = None
+        __props__.__dict__["permission_template_parameters"] = None
         __props__.__dict__["permission_version"] = None
         __props__.__dict__["replace"] = None
         __props__.__dict__["resource_share_arn"] = None
@@ -220,6 +243,14 @@ class PermissionAssociation(pulumi.CustomResource):
         Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share.
         """
         return pulumi.get(self, "permission_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="permissionTemplateParameters")
+    def permission_template_parameters(self) -> pulumi.Output[Optional[Sequence['outputs.PermissionAssociationPermissionTemplateParameter']]]:
+        """
+        Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
+        """
+        return pulumi.get(self, "permission_template_parameters")
 
     @_builtins.property
     @pulumi.getter(name="permissionVersion")

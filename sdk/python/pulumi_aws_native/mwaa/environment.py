@@ -22,12 +22,15 @@ __all__ = ['EnvironmentArgs', 'Environment']
 @pulumi.input_type
 class EnvironmentArgs:
     def __init__(__self__, *,
+                 dag_s3_path: pulumi.Input[_builtins.str],
+                 execution_role_arn: pulumi.Input[_builtins.str],
+                 network_configuration: pulumi.Input['EnvironmentNetworkConfigurationArgs'],
+                 source_bucket_arn: pulumi.Input[_builtins.str],
                  airflow_configuration_options: Optional[Any] = None,
                  airflow_version: pulumi.Input[Optional[_builtins.str]] = None,
-                 dag_s3_path: pulumi.Input[Optional[_builtins.str]] = None,
                  endpoint_management: pulumi.Input[Optional['EnvironmentEndpointManagement']] = None,
                  environment_class: pulumi.Input[Optional[_builtins.str]] = None,
-                 execution_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 identity_center_configuration: pulumi.Input[Optional['EnvironmentIdentityCenterConfigurationArgs']] = None,
                  kms_key: pulumi.Input[Optional[_builtins.str]] = None,
                  logging_configuration: pulumi.Input[Optional['EnvironmentLoggingConfigurationArgs']] = None,
                  max_webservers: pulumi.Input[Optional[_builtins.int]] = None,
@@ -35,22 +38,25 @@ class EnvironmentArgs:
                  min_webservers: pulumi.Input[Optional[_builtins.int]] = None,
                  min_workers: pulumi.Input[Optional[_builtins.int]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 network_configuration: pulumi.Input[Optional['EnvironmentNetworkConfigurationArgs']] = None,
                  plugins_s3_object_version: pulumi.Input[Optional[_builtins.str]] = None,
                  plugins_s3_path: pulumi.Input[Optional[_builtins.str]] = None,
                  requirements_s3_object_version: pulumi.Input[Optional[_builtins.str]] = None,
                  requirements_s3_path: pulumi.Input[Optional[_builtins.str]] = None,
                  schedulers: pulumi.Input[Optional[_builtins.int]] = None,
-                 source_bucket_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  startup_script_s3_object_version: pulumi.Input[Optional[_builtins.str]] = None,
                  startup_script_s3_path: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: Optional[Any] = None,
+                 teams: pulumi.Input[Optional[Mapping[str, pulumi.Input['EnvironmentTeamConfigArgs']]]] = None,
                  webserver_access_mode: pulumi.Input[Optional['EnvironmentWebserverAccessMode']] = None,
                  weekly_maintenance_window_start: pulumi.Input[Optional[_builtins.str]] = None,
                  worker_replacement_strategy: pulumi.Input[Optional['EnvironmentWorkerReplacementStrategy']] = None):
         """
         The set of arguments for constructing a Environment resource.
 
+        :param pulumi.Input[_builtins.str] dag_s3_path: The relative path to the DAGs folder on your Amazon S3 bucket. For example, `dags` . To learn more, see [Adding or updating DAGs](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-folder.html) .
+        :param pulumi.Input[_builtins.str] execution_role_arn: The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
+        :param pulumi.Input['EnvironmentNetworkConfigurationArgs'] network_configuration: The VPC networking components used to secure and enable network traffic between the AWS resources for your environment. To learn more, see [About networking on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/networking-about.html) .
+        :param pulumi.Input[_builtins.str] source_bucket_arn: The Amazon Resource Name (ARN) of the Amazon S3 bucket where your DAG code and supporting files are stored. For example, `arn:aws:s3:::my-airflow-bucket-unique-name` . To learn more, see [Create an Amazon S3 bucket for Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-s3-bucket.html) .
         :param Any airflow_configuration_options: Key/value pairs representing Airflow configuration variables.
                    Keys are prefixed by their section:
                
@@ -67,10 +73,8 @@ class EnvironmentArgs:
                If you specify a newer version number for an existing environment, the version update requires some service interruption before taking effect.
                
                *Allowed Values* : `2.7.2` | `2.8.1` | `2.9.2` | `2.10.1` | `2.10.3` | `3.0.6` (latest)
-        :param pulumi.Input[_builtins.str] dag_s3_path: The relative path to the DAGs folder on your Amazon S3 bucket. For example, `dags` . To learn more, see [Adding or updating DAGs](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-folder.html) .
         :param pulumi.Input['EnvironmentEndpointManagement'] endpoint_management: Defines whether the VPC endpoints configured for the environment are created, and managed, by the customer or by Amazon MWAA. If set to `SERVICE` , Amazon MWAA will create and manage the required VPC endpoints in your VPC. If set to `CUSTOMER` , you must create, and manage, the VPC endpoints in your VPC.
         :param pulumi.Input[_builtins.str] environment_class: The environment class type. Valid values: `mw1.micro` , `mw1.small` , `mw1.medium` , `mw1.large` , `mw1.1large` , and `mw1.2large` . To learn more, see [Amazon MWAA environment class](https://docs.aws.amazon.com/mwaa/latest/userguide/environment-class.html) .
-        :param pulumi.Input[_builtins.str] execution_role_arn: The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
         :param pulumi.Input[_builtins.str] kms_key: The AWS Key Management Service (KMS) key to encrypt and decrypt the data in your environment. You can use an AWS KMS key managed by MWAA, or a customer-managed KMS key (advanced).
         :param pulumi.Input['EnvironmentLoggingConfigurationArgs'] logging_configuration: The Apache Airflow logs being sent to CloudWatch Logs: `DagProcessingLogs` , `SchedulerLogs` , `TaskLogs` , `WebserverLogs` , `WorkerLogs` .
         :param pulumi.Input[_builtins.int] max_webservers: The maximum number of web servers that you want to run in your environment. Amazon MWAA scales the number of Apache Airflow web servers up to the number you specify for `MaxWebservers` when you interact with your Apache Airflow environment using Apache Airflow REST API, or the Apache Airflow CLI. For example, in scenarios where your workload requires network calls to the Apache Airflow REST API with a high transaction-per-second (TPS) rate, Amazon MWAA will increase the number of web servers up to the number set in `MaxWebserers` . As TPS rates decrease Amazon MWAA disposes of the additional web servers, and scales down to the number set in `MinxWebserers` .
@@ -82,7 +86,6 @@ class EnvironmentArgs:
                Valid values: For environments larger than mw1.micro, accepts values from `2` to `5` . Defaults to `2` for all environment sizes except mw1.micro, which defaults to `1` .
         :param pulumi.Input[_builtins.int] min_workers: The minimum number of workers that you want to run in your environment. MWAA scales the number of Apache Airflow workers up to the number you specify in the `MaxWorkers` field. When there are no more tasks running, and no more in the queue, MWAA disposes of the extra workers leaving the worker count you specify in the `MinWorkers` field. For example, `2` .
         :param pulumi.Input[_builtins.str] name: The name of your Amazon MWAA environment.
-        :param pulumi.Input['EnvironmentNetworkConfigurationArgs'] network_configuration: The VPC networking components used to secure and enable network traffic between the AWS resources for your environment. To learn more, see [About networking on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/networking-about.html) .
         :param pulumi.Input[_builtins.str] plugins_s3_object_version: The version of the plugins.zip file on your Amazon S3 bucket. To learn more, see [Installing custom plugins](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import-plugins.html) .
         :param pulumi.Input[_builtins.str] plugins_s3_path: The relative path to the `plugins.zip` file on your Amazon S3 bucket. For example, `plugins.zip` . To learn more, see [Installing custom plugins](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import-plugins.html) .
         :param pulumi.Input[_builtins.str] requirements_s3_object_version: The version of the requirements.txt file on your Amazon S3 bucket. To learn more, see [Installing Python dependencies](https://docs.aws.amazon.com/mwaa/latest/userguide/working-dags-dependencies.html) .
@@ -91,7 +94,6 @@ class EnvironmentArgs:
                
                - *v2* - For environments larger than mw1.micro, accepts values from 2 to 5. Defaults to 2 for all environment sizes except mw1.micro, which defaults to 1.
                - *v1* - Accepts 1.
-        :param pulumi.Input[_builtins.str] source_bucket_arn: The Amazon Resource Name (ARN) of the Amazon S3 bucket where your DAG code and supporting files are stored. For example, `arn:aws:s3:::my-airflow-bucket-unique-name` . To learn more, see [Create an Amazon S3 bucket for Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-s3-bucket.html) .
         :param pulumi.Input[_builtins.str] startup_script_s3_object_version: The version of the startup shell script in your Amazon S3 bucket. You must specify the [version ID](https://docs.aws.amazon.com/AmazonS3/latest/userguide/versioning-workflows.html) that Amazon S3 assigns to the file every time you update the script.
                
                Version IDs are Unicode, UTF-8 encoded, URL-ready, opaque strings that are no more than 1,024 bytes long. The following is an example:
@@ -105,23 +107,26 @@ class EnvironmentArgs:
         :param Any tags: A map of tags for the environment.
                
                Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::MWAA::Environment` for more information about the expected schema for this property.
+        :param pulumi.Input[Mapping[str, pulumi.Input['EnvironmentTeamConfigArgs']]] teams: A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
         :param pulumi.Input['EnvironmentWebserverAccessMode'] webserver_access_mode: The Apache Airflow *Web server* access mode. To learn more, see [Apache Airflow access modes](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-networking.html) . Valid values: `PRIVATE_ONLY` or `PUBLIC_ONLY` .
         :param pulumi.Input[_builtins.str] weekly_maintenance_window_start: The day and time of the week to start weekly maintenance updates of your environment in the following format: `DAY:HH:MM` . For example: `TUE:03:30` . You can specify a start time in 30 minute increments only. Supported input includes the following:
                
                - MON|TUE|WED|THU|FRI|SAT|SUN:([01]\\\\d|2[0-3]):(00|30)
         """
+        pulumi.set(__self__, "dag_s3_path", dag_s3_path)
+        pulumi.set(__self__, "execution_role_arn", execution_role_arn)
+        pulumi.set(__self__, "network_configuration", network_configuration)
+        pulumi.set(__self__, "source_bucket_arn", source_bucket_arn)
         if airflow_configuration_options is not None:
             pulumi.set(__self__, "airflow_configuration_options", airflow_configuration_options)
         if airflow_version is not None:
             pulumi.set(__self__, "airflow_version", airflow_version)
-        if dag_s3_path is not None:
-            pulumi.set(__self__, "dag_s3_path", dag_s3_path)
         if endpoint_management is not None:
             pulumi.set(__self__, "endpoint_management", endpoint_management)
         if environment_class is not None:
             pulumi.set(__self__, "environment_class", environment_class)
-        if execution_role_arn is not None:
-            pulumi.set(__self__, "execution_role_arn", execution_role_arn)
+        if identity_center_configuration is not None:
+            pulumi.set(__self__, "identity_center_configuration", identity_center_configuration)
         if kms_key is not None:
             pulumi.set(__self__, "kms_key", kms_key)
         if logging_configuration is not None:
@@ -136,8 +141,6 @@ class EnvironmentArgs:
             pulumi.set(__self__, "min_workers", min_workers)
         if name is not None:
             pulumi.set(__self__, "name", name)
-        if network_configuration is not None:
-            pulumi.set(__self__, "network_configuration", network_configuration)
         if plugins_s3_object_version is not None:
             pulumi.set(__self__, "plugins_s3_object_version", plugins_s3_object_version)
         if plugins_s3_path is not None:
@@ -148,20 +151,68 @@ class EnvironmentArgs:
             pulumi.set(__self__, "requirements_s3_path", requirements_s3_path)
         if schedulers is not None:
             pulumi.set(__self__, "schedulers", schedulers)
-        if source_bucket_arn is not None:
-            pulumi.set(__self__, "source_bucket_arn", source_bucket_arn)
         if startup_script_s3_object_version is not None:
             pulumi.set(__self__, "startup_script_s3_object_version", startup_script_s3_object_version)
         if startup_script_s3_path is not None:
             pulumi.set(__self__, "startup_script_s3_path", startup_script_s3_path)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
+        if teams is not None:
+            pulumi.set(__self__, "teams", teams)
         if webserver_access_mode is not None:
             pulumi.set(__self__, "webserver_access_mode", webserver_access_mode)
         if weekly_maintenance_window_start is not None:
             pulumi.set(__self__, "weekly_maintenance_window_start", weekly_maintenance_window_start)
         if worker_replacement_strategy is not None:
             pulumi.set(__self__, "worker_replacement_strategy", worker_replacement_strategy)
+
+    @_builtins.property
+    @pulumi.getter(name="dagS3Path")
+    def dag_s3_path(self) -> pulumi.Input[_builtins.str]:
+        """
+        The relative path to the DAGs folder on your Amazon S3 bucket. For example, `dags` . To learn more, see [Adding or updating DAGs](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-folder.html) .
+        """
+        return pulumi.get(self, "dag_s3_path")
+
+    @dag_s3_path.setter
+    def dag_s3_path(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "dag_s3_path", value)
+
+    @_builtins.property
+    @pulumi.getter(name="executionRoleArn")
+    def execution_role_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
+        """
+        return pulumi.get(self, "execution_role_arn")
+
+    @execution_role_arn.setter
+    def execution_role_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "execution_role_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="networkConfiguration")
+    def network_configuration(self) -> pulumi.Input['EnvironmentNetworkConfigurationArgs']:
+        """
+        The VPC networking components used to secure and enable network traffic between the AWS resources for your environment. To learn more, see [About networking on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/networking-about.html) .
+        """
+        return pulumi.get(self, "network_configuration")
+
+    @network_configuration.setter
+    def network_configuration(self, value: pulumi.Input['EnvironmentNetworkConfigurationArgs']):
+        pulumi.set(self, "network_configuration", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceBucketArn")
+    def source_bucket_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Amazon Resource Name (ARN) of the Amazon S3 bucket where your DAG code and supporting files are stored. For example, `arn:aws:s3:::my-airflow-bucket-unique-name` . To learn more, see [Create an Amazon S3 bucket for Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-s3-bucket.html) .
+        """
+        return pulumi.get(self, "source_bucket_arn")
+
+    @source_bucket_arn.setter
+    def source_bucket_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "source_bucket_arn", value)
 
     @_builtins.property
     @pulumi.getter(name="airflowConfigurationOptions")
@@ -202,18 +253,6 @@ class EnvironmentArgs:
         pulumi.set(self, "airflow_version", value)
 
     @_builtins.property
-    @pulumi.getter(name="dagS3Path")
-    def dag_s3_path(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The relative path to the DAGs folder on your Amazon S3 bucket. For example, `dags` . To learn more, see [Adding or updating DAGs](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-folder.html) .
-        """
-        return pulumi.get(self, "dag_s3_path")
-
-    @dag_s3_path.setter
-    def dag_s3_path(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "dag_s3_path", value)
-
-    @_builtins.property
     @pulumi.getter(name="endpointManagement")
     def endpoint_management(self) -> pulumi.Input[Optional['EnvironmentEndpointManagement']]:
         """
@@ -238,16 +277,13 @@ class EnvironmentArgs:
         pulumi.set(self, "environment_class", value)
 
     @_builtins.property
-    @pulumi.getter(name="executionRoleArn")
-    def execution_role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
-        """
-        return pulumi.get(self, "execution_role_arn")
+    @pulumi.getter(name="identityCenterConfiguration")
+    def identity_center_configuration(self) -> pulumi.Input[Optional['EnvironmentIdentityCenterConfigurationArgs']]:
+        return pulumi.get(self, "identity_center_configuration")
 
-    @execution_role_arn.setter
-    def execution_role_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "execution_role_arn", value)
+    @identity_center_configuration.setter
+    def identity_center_configuration(self, value: pulumi.Input[Optional['EnvironmentIdentityCenterConfigurationArgs']]):
+        pulumi.set(self, "identity_center_configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="kmsKey")
@@ -338,18 +374,6 @@ class EnvironmentArgs:
         pulumi.set(self, "name", value)
 
     @_builtins.property
-    @pulumi.getter(name="networkConfiguration")
-    def network_configuration(self) -> pulumi.Input[Optional['EnvironmentNetworkConfigurationArgs']]:
-        """
-        The VPC networking components used to secure and enable network traffic between the AWS resources for your environment. To learn more, see [About networking on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/networking-about.html) .
-        """
-        return pulumi.get(self, "network_configuration")
-
-    @network_configuration.setter
-    def network_configuration(self, value: pulumi.Input[Optional['EnvironmentNetworkConfigurationArgs']]):
-        pulumi.set(self, "network_configuration", value)
-
-    @_builtins.property
     @pulumi.getter(name="pluginsS3ObjectVersion")
     def plugins_s3_object_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -413,18 +437,6 @@ class EnvironmentArgs:
         pulumi.set(self, "schedulers", value)
 
     @_builtins.property
-    @pulumi.getter(name="sourceBucketArn")
-    def source_bucket_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        The Amazon Resource Name (ARN) of the Amazon S3 bucket where your DAG code and supporting files are stored. For example, `arn:aws:s3:::my-airflow-bucket-unique-name` . To learn more, see [Create an Amazon S3 bucket for Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-s3-bucket.html) .
-        """
-        return pulumi.get(self, "source_bucket_arn")
-
-    @source_bucket_arn.setter
-    def source_bucket_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
-        pulumi.set(self, "source_bucket_arn", value)
-
-    @_builtins.property
     @pulumi.getter(name="startupScriptS3ObjectVersion")
     def startup_script_s3_object_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -469,6 +481,18 @@ class EnvironmentArgs:
     @tags.setter
     def tags(self, value: Optional[Any]):
         pulumi.set(self, "tags", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def teams(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input['EnvironmentTeamConfigArgs']]]]:
+        """
+        A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
+        """
+        return pulumi.get(self, "teams")
+
+    @teams.setter
+    def teams(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input['EnvironmentTeamConfigArgs']]]]):
+        pulumi.set(self, "teams", value)
 
     @_builtins.property
     @pulumi.getter(name="webserverAccessMode")
@@ -518,6 +542,7 @@ class Environment(pulumi.CustomResource):
                  endpoint_management: pulumi.Input[Optional['EnvironmentEndpointManagement']] = None,
                  environment_class: pulumi.Input[Optional[_builtins.str]] = None,
                  execution_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 identity_center_configuration: pulumi.Input[Optional[Union['EnvironmentIdentityCenterConfigurationArgs', 'EnvironmentIdentityCenterConfigurationArgsDict', 'outputs.EnvironmentIdentityCenterConfiguration']]] = None,
                  kms_key: pulumi.Input[Optional[_builtins.str]] = None,
                  logging_configuration: pulumi.Input[Optional[Union['EnvironmentLoggingConfigurationArgs', 'EnvironmentLoggingConfigurationArgsDict', 'outputs.EnvironmentLoggingConfiguration']]] = None,
                  max_webservers: pulumi.Input[Optional[_builtins.int]] = None,
@@ -535,6 +560,7 @@ class Environment(pulumi.CustomResource):
                  startup_script_s3_object_version: pulumi.Input[Optional[_builtins.str]] = None,
                  startup_script_s3_path: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: Optional[Any] = None,
+                 teams: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EnvironmentTeamConfigArgs', 'EnvironmentTeamConfigArgsDict', 'outputs.EnvironmentTeamConfig']]]]] = None,
                  webserver_access_mode: pulumi.Input[Optional['EnvironmentWebserverAccessMode']] = None,
                  weekly_maintenance_window_start: pulumi.Input[Optional[_builtins.str]] = None,
                  worker_replacement_strategy: pulumi.Input[Optional['EnvironmentWorkerReplacementStrategy']] = None,
@@ -598,6 +624,7 @@ class Environment(pulumi.CustomResource):
         :param Any tags: A map of tags for the environment.
                
                Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::MWAA::Environment` for more information about the expected schema for this property.
+        :param pulumi.Input[Mapping[str, pulumi.Input[Union['EnvironmentTeamConfigArgs', 'EnvironmentTeamConfigArgsDict', 'outputs.EnvironmentTeamConfig']]]] teams: A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
         :param pulumi.Input['EnvironmentWebserverAccessMode'] webserver_access_mode: The Apache Airflow *Web server* access mode. To learn more, see [Apache Airflow access modes](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-networking.html) . Valid values: `PRIVATE_ONLY` or `PUBLIC_ONLY` .
         :param pulumi.Input[_builtins.str] weekly_maintenance_window_start: The day and time of the week to start weekly maintenance updates of your environment in the following format: `DAY:HH:MM` . For example: `TUE:03:30` . You can specify a start time in 30 minute increments only. Supported input includes the following:
                
@@ -607,7 +634,7 @@ class Environment(pulumi.CustomResource):
     @overload
     def __init__(__self__,
                  resource_name: str,
-                 args: Optional[EnvironmentArgs] = None,
+                 args: EnvironmentArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Resource schema for AWS::MWAA::Environment
@@ -633,6 +660,7 @@ class Environment(pulumi.CustomResource):
                  endpoint_management: pulumi.Input[Optional['EnvironmentEndpointManagement']] = None,
                  environment_class: pulumi.Input[Optional[_builtins.str]] = None,
                  execution_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 identity_center_configuration: pulumi.Input[Optional[Union['EnvironmentIdentityCenterConfigurationArgs', 'EnvironmentIdentityCenterConfigurationArgsDict', 'outputs.EnvironmentIdentityCenterConfiguration']]] = None,
                  kms_key: pulumi.Input[Optional[_builtins.str]] = None,
                  logging_configuration: pulumi.Input[Optional[Union['EnvironmentLoggingConfigurationArgs', 'EnvironmentLoggingConfigurationArgsDict', 'outputs.EnvironmentLoggingConfiguration']]] = None,
                  max_webservers: pulumi.Input[Optional[_builtins.int]] = None,
@@ -650,6 +678,7 @@ class Environment(pulumi.CustomResource):
                  startup_script_s3_object_version: pulumi.Input[Optional[_builtins.str]] = None,
                  startup_script_s3_path: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: Optional[Any] = None,
+                 teams: pulumi.Input[Optional[Mapping[str, pulumi.Input[Union['EnvironmentTeamConfigArgs', 'EnvironmentTeamConfigArgsDict', 'outputs.EnvironmentTeamConfig']]]]] = None,
                  webserver_access_mode: pulumi.Input[Optional['EnvironmentWebserverAccessMode']] = None,
                  weekly_maintenance_window_start: pulumi.Input[Optional[_builtins.str]] = None,
                  worker_replacement_strategy: pulumi.Input[Optional['EnvironmentWorkerReplacementStrategy']] = None,
@@ -664,10 +693,15 @@ class Environment(pulumi.CustomResource):
 
             __props__.__dict__["airflow_configuration_options"] = airflow_configuration_options
             __props__.__dict__["airflow_version"] = airflow_version
+            if dag_s3_path is None and not opts.urn:
+                raise TypeError("Missing required property 'dag_s3_path'")
             __props__.__dict__["dag_s3_path"] = dag_s3_path
             __props__.__dict__["endpoint_management"] = endpoint_management
             __props__.__dict__["environment_class"] = environment_class
+            if execution_role_arn is None and not opts.urn:
+                raise TypeError("Missing required property 'execution_role_arn'")
             __props__.__dict__["execution_role_arn"] = execution_role_arn
+            __props__.__dict__["identity_center_configuration"] = identity_center_configuration
             __props__.__dict__["kms_key"] = kms_key
             __props__.__dict__["logging_configuration"] = logging_configuration
             __props__.__dict__["max_webservers"] = max_webservers
@@ -675,16 +709,21 @@ class Environment(pulumi.CustomResource):
             __props__.__dict__["min_webservers"] = min_webservers
             __props__.__dict__["min_workers"] = min_workers
             __props__.__dict__["name"] = name
+            if network_configuration is None and not opts.urn:
+                raise TypeError("Missing required property 'network_configuration'")
             __props__.__dict__["network_configuration"] = network_configuration
             __props__.__dict__["plugins_s3_object_version"] = plugins_s3_object_version
             __props__.__dict__["plugins_s3_path"] = plugins_s3_path
             __props__.__dict__["requirements_s3_object_version"] = requirements_s3_object_version
             __props__.__dict__["requirements_s3_path"] = requirements_s3_path
             __props__.__dict__["schedulers"] = schedulers
+            if source_bucket_arn is None and not opts.urn:
+                raise TypeError("Missing required property 'source_bucket_arn'")
             __props__.__dict__["source_bucket_arn"] = source_bucket_arn
             __props__.__dict__["startup_script_s3_object_version"] = startup_script_s3_object_version
             __props__.__dict__["startup_script_s3_path"] = startup_script_s3_path
             __props__.__dict__["tags"] = tags
+            __props__.__dict__["teams"] = teams
             __props__.__dict__["webserver_access_mode"] = webserver_access_mode
             __props__.__dict__["weekly_maintenance_window_start"] = weekly_maintenance_window_start
             __props__.__dict__["worker_replacement_strategy"] = worker_replacement_strategy
@@ -726,6 +765,7 @@ class Environment(pulumi.CustomResource):
         __props__.__dict__["endpoint_management"] = None
         __props__.__dict__["environment_class"] = None
         __props__.__dict__["execution_role_arn"] = None
+        __props__.__dict__["identity_center_configuration"] = None
         __props__.__dict__["kms_key"] = None
         __props__.__dict__["logging_configuration"] = None
         __props__.__dict__["max_webservers"] = None
@@ -743,6 +783,7 @@ class Environment(pulumi.CustomResource):
         __props__.__dict__["startup_script_s3_object_version"] = None
         __props__.__dict__["startup_script_s3_path"] = None
         __props__.__dict__["tags"] = None
+        __props__.__dict__["teams"] = None
         __props__.__dict__["webserver_access_mode"] = None
         __props__.__dict__["webserver_url"] = None
         __props__.__dict__["webserver_vpc_endpoint_service"] = None
@@ -804,7 +845,7 @@ class Environment(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="dagS3Path")
-    def dag_s3_path(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def dag_s3_path(self) -> pulumi.Output[_builtins.str]:
         """
         The relative path to the DAGs folder on your Amazon S3 bucket. For example, `dags` . To learn more, see [Adding or updating DAGs](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-folder.html) .
         """
@@ -836,11 +877,16 @@ class Environment(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="executionRoleArn")
-    def execution_role_arn(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def execution_role_arn(self) -> pulumi.Output[_builtins.str]:
         """
         The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
         """
         return pulumi.get(self, "execution_role_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="identityCenterConfiguration")
+    def identity_center_configuration(self) -> pulumi.Output[Optional['outputs.EnvironmentIdentityCenterConfiguration']]:
+        return pulumi.get(self, "identity_center_configuration")
 
     @_builtins.property
     @pulumi.getter(name="kmsKey")
@@ -904,7 +950,7 @@ class Environment(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="networkConfiguration")
-    def network_configuration(self) -> pulumi.Output[Optional['outputs.EnvironmentNetworkConfiguration']]:
+    def network_configuration(self) -> pulumi.Output['outputs.EnvironmentNetworkConfiguration']:
         """
         The VPC networking components used to secure and enable network traffic between the AWS resources for your environment. To learn more, see [About networking on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/networking-about.html) .
         """
@@ -955,7 +1001,7 @@ class Environment(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="sourceBucketArn")
-    def source_bucket_arn(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def source_bucket_arn(self) -> pulumi.Output[_builtins.str]:
         """
         The Amazon Resource Name (ARN) of the Amazon S3 bucket where your DAG code and supporting files are stored. For example, `arn:aws:s3:::my-airflow-bucket-unique-name` . To learn more, see [Create an Amazon S3 bucket for Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-s3-bucket.html) .
         """
@@ -994,6 +1040,14 @@ class Environment(pulumi.CustomResource):
         Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::MWAA::Environment` for more information about the expected schema for this property.
         """
         return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter
+    def teams(self) -> pulumi.Output[Optional[Mapping[str, 'outputs.EnvironmentTeamConfig']]]:
+        """
+        A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
+        """
+        return pulumi.get(self, "teams")
 
     @_builtins.property
     @pulumi.getter(name="webserverAccessMode")

@@ -2026,6 +2026,8 @@ func (o TableBucketReplicationConfigurationPtrOutput) Rules() TableBucketReplica
 type TableBucketReplicationDestination struct {
 	// The ARN of the destination table bucket
 	DestinationTableBucketArn string `pulumi:"destinationTableBucketArn"`
+	// The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.
+	Metrics *TableBucketReplicationMetrics `pulumi:"metrics"`
 }
 
 // TableBucketReplicationDestinationInput is an input type that accepts TableBucketReplicationDestinationArgs and TableBucketReplicationDestinationOutput values.
@@ -2043,6 +2045,8 @@ type TableBucketReplicationDestinationInput interface {
 type TableBucketReplicationDestinationArgs struct {
 	// The ARN of the destination table bucket
 	DestinationTableBucketArn pulumi.StringInput `pulumi:"destinationTableBucketArn"`
+	// The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.
+	Metrics TableBucketReplicationMetricsPtrInput `pulumi:"metrics"`
 }
 
 func (TableBucketReplicationDestinationArgs) ElementType() reflect.Type {
@@ -2102,6 +2106,11 @@ func (o TableBucketReplicationDestinationOutput) DestinationTableBucketArn() pul
 	return o.ApplyT(func(v TableBucketReplicationDestination) string { return v.DestinationTableBucketArn }).(pulumi.StringOutput)
 }
 
+// The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.
+func (o TableBucketReplicationDestinationOutput) Metrics() TableBucketReplicationMetricsPtrOutput {
+	return o.ApplyT(func(v TableBucketReplicationDestination) *TableBucketReplicationMetrics { return v.Metrics }).(TableBucketReplicationMetricsPtrOutput)
+}
+
 type TableBucketReplicationDestinationArrayOutput struct{ *pulumi.OutputState }
 
 func (TableBucketReplicationDestinationArrayOutput) ElementType() reflect.Type {
@@ -2120,6 +2129,146 @@ func (o TableBucketReplicationDestinationArrayOutput) Index(i pulumi.IntInput) T
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TableBucketReplicationDestination {
 		return vs[0].([]TableBucketReplicationDestination)[vs[1].(int)]
 	}).(TableBucketReplicationDestinationOutput)
+}
+
+// Specifies the replication metrics configuration for a destination.
+type TableBucketReplicationMetrics struct {
+	// The status of the replication metrics configuration.
+	Status TableBucketReplicationMetricsStatus `pulumi:"status"`
+}
+
+// TableBucketReplicationMetricsInput is an input type that accepts TableBucketReplicationMetricsArgs and TableBucketReplicationMetricsOutput values.
+// You can construct a concrete instance of `TableBucketReplicationMetricsInput` via:
+//
+//	TableBucketReplicationMetricsArgs{...}
+type TableBucketReplicationMetricsInput interface {
+	pulumi.Input
+
+	ToTableBucketReplicationMetricsOutput() TableBucketReplicationMetricsOutput
+	ToTableBucketReplicationMetricsOutputWithContext(context.Context) TableBucketReplicationMetricsOutput
+}
+
+// Specifies the replication metrics configuration for a destination.
+type TableBucketReplicationMetricsArgs struct {
+	// The status of the replication metrics configuration.
+	Status TableBucketReplicationMetricsStatusInput `pulumi:"status"`
+}
+
+func (TableBucketReplicationMetricsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TableBucketReplicationMetrics)(nil)).Elem()
+}
+
+func (i TableBucketReplicationMetricsArgs) ToTableBucketReplicationMetricsOutput() TableBucketReplicationMetricsOutput {
+	return i.ToTableBucketReplicationMetricsOutputWithContext(context.Background())
+}
+
+func (i TableBucketReplicationMetricsArgs) ToTableBucketReplicationMetricsOutputWithContext(ctx context.Context) TableBucketReplicationMetricsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableBucketReplicationMetricsOutput)
+}
+
+func (i TableBucketReplicationMetricsArgs) ToTableBucketReplicationMetricsPtrOutput() TableBucketReplicationMetricsPtrOutput {
+	return i.ToTableBucketReplicationMetricsPtrOutputWithContext(context.Background())
+}
+
+func (i TableBucketReplicationMetricsArgs) ToTableBucketReplicationMetricsPtrOutputWithContext(ctx context.Context) TableBucketReplicationMetricsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableBucketReplicationMetricsOutput).ToTableBucketReplicationMetricsPtrOutputWithContext(ctx)
+}
+
+// TableBucketReplicationMetricsPtrInput is an input type that accepts TableBucketReplicationMetricsArgs, TableBucketReplicationMetricsPtr and TableBucketReplicationMetricsPtrOutput values.
+// You can construct a concrete instance of `TableBucketReplicationMetricsPtrInput` via:
+//
+//	        TableBucketReplicationMetricsArgs{...}
+//
+//	or:
+//
+//	        nil
+type TableBucketReplicationMetricsPtrInput interface {
+	pulumi.Input
+
+	ToTableBucketReplicationMetricsPtrOutput() TableBucketReplicationMetricsPtrOutput
+	ToTableBucketReplicationMetricsPtrOutputWithContext(context.Context) TableBucketReplicationMetricsPtrOutput
+}
+
+type tableBucketReplicationMetricsPtrType TableBucketReplicationMetricsArgs
+
+func TableBucketReplicationMetricsPtr(v *TableBucketReplicationMetricsArgs) TableBucketReplicationMetricsPtrInput {
+	return (*tableBucketReplicationMetricsPtrType)(v)
+}
+
+func (*tableBucketReplicationMetricsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**TableBucketReplicationMetrics)(nil)).Elem()
+}
+
+func (i *tableBucketReplicationMetricsPtrType) ToTableBucketReplicationMetricsPtrOutput() TableBucketReplicationMetricsPtrOutput {
+	return i.ToTableBucketReplicationMetricsPtrOutputWithContext(context.Background())
+}
+
+func (i *tableBucketReplicationMetricsPtrType) ToTableBucketReplicationMetricsPtrOutputWithContext(ctx context.Context) TableBucketReplicationMetricsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TableBucketReplicationMetricsPtrOutput)
+}
+
+// Specifies the replication metrics configuration for a destination.
+type TableBucketReplicationMetricsOutput struct{ *pulumi.OutputState }
+
+func (TableBucketReplicationMetricsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TableBucketReplicationMetrics)(nil)).Elem()
+}
+
+func (o TableBucketReplicationMetricsOutput) ToTableBucketReplicationMetricsOutput() TableBucketReplicationMetricsOutput {
+	return o
+}
+
+func (o TableBucketReplicationMetricsOutput) ToTableBucketReplicationMetricsOutputWithContext(ctx context.Context) TableBucketReplicationMetricsOutput {
+	return o
+}
+
+func (o TableBucketReplicationMetricsOutput) ToTableBucketReplicationMetricsPtrOutput() TableBucketReplicationMetricsPtrOutput {
+	return o.ToTableBucketReplicationMetricsPtrOutputWithContext(context.Background())
+}
+
+func (o TableBucketReplicationMetricsOutput) ToTableBucketReplicationMetricsPtrOutputWithContext(ctx context.Context) TableBucketReplicationMetricsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TableBucketReplicationMetrics) *TableBucketReplicationMetrics {
+		return &v
+	}).(TableBucketReplicationMetricsPtrOutput)
+}
+
+// The status of the replication metrics configuration.
+func (o TableBucketReplicationMetricsOutput) Status() TableBucketReplicationMetricsStatusOutput {
+	return o.ApplyT(func(v TableBucketReplicationMetrics) TableBucketReplicationMetricsStatus { return v.Status }).(TableBucketReplicationMetricsStatusOutput)
+}
+
+type TableBucketReplicationMetricsPtrOutput struct{ *pulumi.OutputState }
+
+func (TableBucketReplicationMetricsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TableBucketReplicationMetrics)(nil)).Elem()
+}
+
+func (o TableBucketReplicationMetricsPtrOutput) ToTableBucketReplicationMetricsPtrOutput() TableBucketReplicationMetricsPtrOutput {
+	return o
+}
+
+func (o TableBucketReplicationMetricsPtrOutput) ToTableBucketReplicationMetricsPtrOutputWithContext(ctx context.Context) TableBucketReplicationMetricsPtrOutput {
+	return o
+}
+
+func (o TableBucketReplicationMetricsPtrOutput) Elem() TableBucketReplicationMetricsOutput {
+	return o.ApplyT(func(v *TableBucketReplicationMetrics) TableBucketReplicationMetrics {
+		if v != nil {
+			return *v
+		}
+		var ret TableBucketReplicationMetrics
+		return ret
+	}).(TableBucketReplicationMetricsOutput)
+}
+
+// The status of the replication metrics configuration.
+func (o TableBucketReplicationMetricsPtrOutput) Status() TableBucketReplicationMetricsStatusPtrOutput {
+	return o.ApplyT(func(v *TableBucketReplicationMetrics) *TableBucketReplicationMetricsStatus {
+		if v == nil {
+			return nil
+		}
+		return &v.Status
+	}).(TableBucketReplicationMetricsStatusPtrOutput)
 }
 
 // A replication rule for the table bucket
@@ -4645,6 +4794,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketReplicationConfigurationPtrInput)(nil)).Elem(), TableBucketReplicationConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketReplicationDestinationInput)(nil)).Elem(), TableBucketReplicationDestinationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketReplicationDestinationArrayInput)(nil)).Elem(), TableBucketReplicationDestinationArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketReplicationMetricsInput)(nil)).Elem(), TableBucketReplicationMetricsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketReplicationMetricsPtrInput)(nil)).Elem(), TableBucketReplicationMetricsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketReplicationRuleInput)(nil)).Elem(), TableBucketReplicationRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketReplicationRuleArrayInput)(nil)).Elem(), TableBucketReplicationRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TableBucketStorageClassConfigurationInput)(nil)).Elem(), TableBucketStorageClassConfigurationArgs{})
@@ -4706,6 +4857,8 @@ func init() {
 	pulumi.RegisterOutputType(TableBucketReplicationConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(TableBucketReplicationDestinationOutput{})
 	pulumi.RegisterOutputType(TableBucketReplicationDestinationArrayOutput{})
+	pulumi.RegisterOutputType(TableBucketReplicationMetricsOutput{})
+	pulumi.RegisterOutputType(TableBucketReplicationMetricsPtrOutput{})
 	pulumi.RegisterOutputType(TableBucketReplicationRuleOutput{})
 	pulumi.RegisterOutputType(TableBucketReplicationRuleArrayOutput{})
 	pulumi.RegisterOutputType(TableBucketStorageClassConfigurationOutput{})

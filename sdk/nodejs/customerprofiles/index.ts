@@ -60,6 +60,11 @@ export const getIntegration: typeof import("./getIntegration").getIntegration = 
 export const getIntegrationOutput: typeof import("./getIntegration").getIntegrationOutput = null as any;
 utilities.lazyLoad(exports, ["getIntegration","getIntegrationOutput"], () => require("./getIntegration"));
 
+export { GetIntentDefinitionArgs, GetIntentDefinitionResult, GetIntentDefinitionOutputArgs } from "./getIntentDefinition";
+export const getIntentDefinition: typeof import("./getIntentDefinition").getIntentDefinition = null as any;
+export const getIntentDefinitionOutput: typeof import("./getIntentDefinition").getIntentDefinitionOutput = null as any;
+utilities.lazyLoad(exports, ["getIntentDefinition","getIntentDefinitionOutput"], () => require("./getIntentDefinition"));
+
 export { GetObjectTypeArgs, GetObjectTypeResult, GetObjectTypeOutputArgs } from "./getObjectType";
 export const getObjectType: typeof import("./getObjectType").getObjectType = null as any;
 export const getObjectTypeOutput: typeof import("./getObjectType").getObjectTypeOutput = null as any;
@@ -89,6 +94,11 @@ export { IntegrationArgs } from "./integration";
 export type Integration = import("./integration").Integration;
 export const Integration: typeof import("./integration").Integration = null as any;
 utilities.lazyLoad(exports, ["Integration"], () => require("./integration"));
+
+export { IntentDefinitionArgs } from "./intentDefinition";
+export type IntentDefinition = import("./intentDefinition").IntentDefinition;
+export const IntentDefinition: typeof import("./intentDefinition").IntentDefinition = null as any;
+utilities.lazyLoad(exports, ["IntentDefinition"], () => require("./intentDefinition"));
 
 export { ObjectTypeArgs } from "./objectType";
 export type ObjectType = import("./objectType").ObjectType;
@@ -135,6 +145,8 @@ const _module = {
                 return new EventTrigger(name, <any>undefined, { urn })
             case "aws-native:customerprofiles:Integration":
                 return new Integration(name, <any>undefined, { urn })
+            case "aws-native:customerprofiles:IntentDefinition":
+                return new IntentDefinition(name, <any>undefined, { urn })
             case "aws-native:customerprofiles:ObjectType":
                 return new ObjectType(name, <any>undefined, { urn })
             case "aws-native:customerprofiles:Recommender":

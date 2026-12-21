@@ -1352,6 +1352,9 @@
   "readOnlyProperties" : [ "/properties/JobDefinitionArn" ],
   "writeOnlyProperties" : [ "/properties/ResourceRetentionPolicy", "/properties/ResourceRetentionPolicy/SkipDeregisterOnUpdate" ],
   "primaryIdentifier" : [ "/properties/JobDefinitionName" ],
+  "propertyTransform" : {
+    "/properties/RetryStrategy/EvaluateOnExit/*/Action" : "Action $OR $lowercase($string(Action)) $OR $uppercase($string(Action))"
+  },
   "handlers" : {
     "create" : {
       "permissions" : [ "Batch:RegisterJobDefinition", "Batch:TagResource", "Batch:DescribeJobDefinitions", "Iam:PassRole" ]

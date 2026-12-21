@@ -23,6 +23,8 @@ type Permission struct {
 	IsResourceTypeDefault pulumi.BoolOutput `pulumi:"isResourceTypeDefault"`
 	// The name of the permission.
 	Name pulumi.StringOutput `pulumi:"name"`
+	// The template parameters declared by the permission's policy template, each with a name, type, and description.
+	PermissionTemplateParameters PermissionTemplateParameterDeclarationArrayOutput `pulumi:"permissionTemplateParameters"`
 	// The type of managed permission. This can be one of the following values:
 	//
 	// - *AWS_MANAGED_PERMISSION* – AWS created and manages this managed permission. You can associate it with your resource shares, but you can't modify it.
@@ -34,6 +36,8 @@ type Permission struct {
 	PolicyTemplate pulumi.AnyOutput `pulumi:"policyTemplate"`
 	// The resource type this permission can be used with.
 	ResourceType pulumi.StringOutput `pulumi:"resourceType"`
+	// The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+	Status pulumi.StringPtrOutput `pulumi:"status"`
 	// Specifies a list of one or more tag key and value pairs to attach to the permission.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
 	// Version of the permission.
@@ -55,6 +59,7 @@ func NewPermission(ctx *pulumi.Context,
 	}
 	replaceOnChanges := pulumi.ReplaceOnChanges([]string{
 		"name",
+		"permissionTemplateParameters[*]",
 		"policyTemplate",
 		"resourceType",
 	})
@@ -100,12 +105,16 @@ func PermissionExists(ctx *pulumi.Context,
 type permissionArgs struct {
 	// The name of the permission.
 	Name *string `pulumi:"name"`
+	// The template parameters declared by the permission's policy template, each with a name, type, and description.
+	PermissionTemplateParameters []PermissionTemplateParameterDeclaration `pulumi:"permissionTemplateParameters"`
 	// Policy template for the permission.
 	//
 	// Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::RAM::Permission` for more information about the expected schema for this property.
 	PolicyTemplate interface{} `pulumi:"policyTemplate"`
 	// The resource type this permission can be used with.
 	ResourceType string `pulumi:"resourceType"`
+	// The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+	Status *string `pulumi:"status"`
 	// Specifies a list of one or more tag key and value pairs to attach to the permission.
 	Tags []aws.Tag `pulumi:"tags"`
 }
@@ -114,12 +123,16 @@ type permissionArgs struct {
 type PermissionArgs struct {
 	// The name of the permission.
 	Name pulumi.StringPtrInput
+	// The template parameters declared by the permission's policy template, each with a name, type, and description.
+	PermissionTemplateParameters PermissionTemplateParameterDeclarationArrayInput
 	// Policy template for the permission.
 	//
 	// Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::RAM::Permission` for more information about the expected schema for this property.
 	PolicyTemplate pulumi.Input
 	// The resource type this permission can be used with.
 	ResourceType pulumi.StringInput
+	// The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+	Status pulumi.StringPtrInput
 	// Specifies a list of one or more tag key and value pairs to attach to the permission.
 	Tags aws.TagArrayInput
 }
@@ -176,6 +189,13 @@ func (o PermissionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Permission) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
+// The template parameters declared by the permission's policy template, each with a name, type, and description.
+func (o PermissionOutput) PermissionTemplateParameters() PermissionTemplateParameterDeclarationArrayOutput {
+	return o.ApplyT(func(v *Permission) PermissionTemplateParameterDeclarationArrayOutput {
+		return v.PermissionTemplateParameters
+	}).(PermissionTemplateParameterDeclarationArrayOutput)
+}
+
 // The type of managed permission. This can be one of the following values:
 //
 // - *AWS_MANAGED_PERMISSION* – AWS created and manages this managed permission. You can associate it with your resource shares, but you can't modify it.
@@ -194,6 +214,11 @@ func (o PermissionOutput) PolicyTemplate() pulumi.AnyOutput {
 // The resource type this permission can be used with.
 func (o PermissionOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Permission) pulumi.StringOutput { return v.ResourceType }).(pulumi.StringOutput)
+}
+
+// The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+func (o PermissionOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Permission) pulumi.StringPtrOutput { return v.Status }).(pulumi.StringPtrOutput)
 }
 
 // Specifies a list of one or more tag key and value pairs to attach to the permission.

@@ -7522,6 +7522,274 @@ func (o IntegrationZendeskSourcePropertiesPtrOutput) Object() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
+// Configuration for a single intent type within an intent domain. Exactly one member must be set.
+type IntentDefinitionIntentConfig struct {
+	LastSearchIntentConfig        *IntentDefinitionIntentTypeConfig `pulumi:"lastSearchIntentConfig"`
+	PriceSensitivityConfig        *IntentDefinitionIntentTypeConfig `pulumi:"priceSensitivityConfig"`
+	UpgradeUpsellPropensityConfig *IntentDefinitionIntentTypeConfig `pulumi:"upgradeUpsellPropensityConfig"`
+	WebSessionSummaryConfig       *IntentDefinitionIntentTypeConfig `pulumi:"webSessionSummaryConfig"`
+}
+
+// IntentDefinitionIntentConfigInput is an input type that accepts IntentDefinitionIntentConfigArgs and IntentDefinitionIntentConfigOutput values.
+// You can construct a concrete instance of `IntentDefinitionIntentConfigInput` via:
+//
+//	IntentDefinitionIntentConfigArgs{...}
+type IntentDefinitionIntentConfigInput interface {
+	pulumi.Input
+
+	ToIntentDefinitionIntentConfigOutput() IntentDefinitionIntentConfigOutput
+	ToIntentDefinitionIntentConfigOutputWithContext(context.Context) IntentDefinitionIntentConfigOutput
+}
+
+// Configuration for a single intent type within an intent domain. Exactly one member must be set.
+type IntentDefinitionIntentConfigArgs struct {
+	LastSearchIntentConfig        IntentDefinitionIntentTypeConfigPtrInput `pulumi:"lastSearchIntentConfig"`
+	PriceSensitivityConfig        IntentDefinitionIntentTypeConfigPtrInput `pulumi:"priceSensitivityConfig"`
+	UpgradeUpsellPropensityConfig IntentDefinitionIntentTypeConfigPtrInput `pulumi:"upgradeUpsellPropensityConfig"`
+	WebSessionSummaryConfig       IntentDefinitionIntentTypeConfigPtrInput `pulumi:"webSessionSummaryConfig"`
+}
+
+func (IntentDefinitionIntentConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntentDefinitionIntentConfig)(nil)).Elem()
+}
+
+func (i IntentDefinitionIntentConfigArgs) ToIntentDefinitionIntentConfigOutput() IntentDefinitionIntentConfigOutput {
+	return i.ToIntentDefinitionIntentConfigOutputWithContext(context.Background())
+}
+
+func (i IntentDefinitionIntentConfigArgs) ToIntentDefinitionIntentConfigOutputWithContext(ctx context.Context) IntentDefinitionIntentConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntentDefinitionIntentConfigOutput)
+}
+
+// IntentDefinitionIntentConfigArrayInput is an input type that accepts IntentDefinitionIntentConfigArray and IntentDefinitionIntentConfigArrayOutput values.
+// You can construct a concrete instance of `IntentDefinitionIntentConfigArrayInput` via:
+//
+//	IntentDefinitionIntentConfigArray{ IntentDefinitionIntentConfigArgs{...} }
+type IntentDefinitionIntentConfigArrayInput interface {
+	pulumi.Input
+
+	ToIntentDefinitionIntentConfigArrayOutput() IntentDefinitionIntentConfigArrayOutput
+	ToIntentDefinitionIntentConfigArrayOutputWithContext(context.Context) IntentDefinitionIntentConfigArrayOutput
+}
+
+type IntentDefinitionIntentConfigArray []IntentDefinitionIntentConfigInput
+
+func (IntentDefinitionIntentConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IntentDefinitionIntentConfig)(nil)).Elem()
+}
+
+func (i IntentDefinitionIntentConfigArray) ToIntentDefinitionIntentConfigArrayOutput() IntentDefinitionIntentConfigArrayOutput {
+	return i.ToIntentDefinitionIntentConfigArrayOutputWithContext(context.Background())
+}
+
+func (i IntentDefinitionIntentConfigArray) ToIntentDefinitionIntentConfigArrayOutputWithContext(ctx context.Context) IntentDefinitionIntentConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntentDefinitionIntentConfigArrayOutput)
+}
+
+// Configuration for a single intent type within an intent domain. Exactly one member must be set.
+type IntentDefinitionIntentConfigOutput struct{ *pulumi.OutputState }
+
+func (IntentDefinitionIntentConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntentDefinitionIntentConfig)(nil)).Elem()
+}
+
+func (o IntentDefinitionIntentConfigOutput) ToIntentDefinitionIntentConfigOutput() IntentDefinitionIntentConfigOutput {
+	return o
+}
+
+func (o IntentDefinitionIntentConfigOutput) ToIntentDefinitionIntentConfigOutputWithContext(ctx context.Context) IntentDefinitionIntentConfigOutput {
+	return o
+}
+
+func (o IntentDefinitionIntentConfigOutput) LastSearchIntentConfig() IntentDefinitionIntentTypeConfigPtrOutput {
+	return o.ApplyT(func(v IntentDefinitionIntentConfig) *IntentDefinitionIntentTypeConfig {
+		return v.LastSearchIntentConfig
+	}).(IntentDefinitionIntentTypeConfigPtrOutput)
+}
+
+func (o IntentDefinitionIntentConfigOutput) PriceSensitivityConfig() IntentDefinitionIntentTypeConfigPtrOutput {
+	return o.ApplyT(func(v IntentDefinitionIntentConfig) *IntentDefinitionIntentTypeConfig {
+		return v.PriceSensitivityConfig
+	}).(IntentDefinitionIntentTypeConfigPtrOutput)
+}
+
+func (o IntentDefinitionIntentConfigOutput) UpgradeUpsellPropensityConfig() IntentDefinitionIntentTypeConfigPtrOutput {
+	return o.ApplyT(func(v IntentDefinitionIntentConfig) *IntentDefinitionIntentTypeConfig {
+		return v.UpgradeUpsellPropensityConfig
+	}).(IntentDefinitionIntentTypeConfigPtrOutput)
+}
+
+func (o IntentDefinitionIntentConfigOutput) WebSessionSummaryConfig() IntentDefinitionIntentTypeConfigPtrOutput {
+	return o.ApplyT(func(v IntentDefinitionIntentConfig) *IntentDefinitionIntentTypeConfig {
+		return v.WebSessionSummaryConfig
+	}).(IntentDefinitionIntentTypeConfigPtrOutput)
+}
+
+type IntentDefinitionIntentConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (IntentDefinitionIntentConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]IntentDefinitionIntentConfig)(nil)).Elem()
+}
+
+func (o IntentDefinitionIntentConfigArrayOutput) ToIntentDefinitionIntentConfigArrayOutput() IntentDefinitionIntentConfigArrayOutput {
+	return o
+}
+
+func (o IntentDefinitionIntentConfigArrayOutput) ToIntentDefinitionIntentConfigArrayOutputWithContext(ctx context.Context) IntentDefinitionIntentConfigArrayOutput {
+	return o
+}
+
+func (o IntentDefinitionIntentConfigArrayOutput) Index(i pulumi.IntInput) IntentDefinitionIntentConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) IntentDefinitionIntentConfig {
+		return vs[0].([]IntentDefinitionIntentConfig)[vs[1].(int)]
+	}).(IntentDefinitionIntentConfigOutput)
+}
+
+// Configuration for a single intent type.
+type IntentDefinitionIntentTypeConfig struct {
+	// Whether this intent type is enabled.
+	Enabled bool `pulumi:"enabled"`
+}
+
+// IntentDefinitionIntentTypeConfigInput is an input type that accepts IntentDefinitionIntentTypeConfigArgs and IntentDefinitionIntentTypeConfigOutput values.
+// You can construct a concrete instance of `IntentDefinitionIntentTypeConfigInput` via:
+//
+//	IntentDefinitionIntentTypeConfigArgs{...}
+type IntentDefinitionIntentTypeConfigInput interface {
+	pulumi.Input
+
+	ToIntentDefinitionIntentTypeConfigOutput() IntentDefinitionIntentTypeConfigOutput
+	ToIntentDefinitionIntentTypeConfigOutputWithContext(context.Context) IntentDefinitionIntentTypeConfigOutput
+}
+
+// Configuration for a single intent type.
+type IntentDefinitionIntentTypeConfigArgs struct {
+	// Whether this intent type is enabled.
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
+}
+
+func (IntentDefinitionIntentTypeConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntentDefinitionIntentTypeConfig)(nil)).Elem()
+}
+
+func (i IntentDefinitionIntentTypeConfigArgs) ToIntentDefinitionIntentTypeConfigOutput() IntentDefinitionIntentTypeConfigOutput {
+	return i.ToIntentDefinitionIntentTypeConfigOutputWithContext(context.Background())
+}
+
+func (i IntentDefinitionIntentTypeConfigArgs) ToIntentDefinitionIntentTypeConfigOutputWithContext(ctx context.Context) IntentDefinitionIntentTypeConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntentDefinitionIntentTypeConfigOutput)
+}
+
+func (i IntentDefinitionIntentTypeConfigArgs) ToIntentDefinitionIntentTypeConfigPtrOutput() IntentDefinitionIntentTypeConfigPtrOutput {
+	return i.ToIntentDefinitionIntentTypeConfigPtrOutputWithContext(context.Background())
+}
+
+func (i IntentDefinitionIntentTypeConfigArgs) ToIntentDefinitionIntentTypeConfigPtrOutputWithContext(ctx context.Context) IntentDefinitionIntentTypeConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntentDefinitionIntentTypeConfigOutput).ToIntentDefinitionIntentTypeConfigPtrOutputWithContext(ctx)
+}
+
+// IntentDefinitionIntentTypeConfigPtrInput is an input type that accepts IntentDefinitionIntentTypeConfigArgs, IntentDefinitionIntentTypeConfigPtr and IntentDefinitionIntentTypeConfigPtrOutput values.
+// You can construct a concrete instance of `IntentDefinitionIntentTypeConfigPtrInput` via:
+//
+//	        IntentDefinitionIntentTypeConfigArgs{...}
+//
+//	or:
+//
+//	        nil
+type IntentDefinitionIntentTypeConfigPtrInput interface {
+	pulumi.Input
+
+	ToIntentDefinitionIntentTypeConfigPtrOutput() IntentDefinitionIntentTypeConfigPtrOutput
+	ToIntentDefinitionIntentTypeConfigPtrOutputWithContext(context.Context) IntentDefinitionIntentTypeConfigPtrOutput
+}
+
+type intentDefinitionIntentTypeConfigPtrType IntentDefinitionIntentTypeConfigArgs
+
+func IntentDefinitionIntentTypeConfigPtr(v *IntentDefinitionIntentTypeConfigArgs) IntentDefinitionIntentTypeConfigPtrInput {
+	return (*intentDefinitionIntentTypeConfigPtrType)(v)
+}
+
+func (*intentDefinitionIntentTypeConfigPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntentDefinitionIntentTypeConfig)(nil)).Elem()
+}
+
+func (i *intentDefinitionIntentTypeConfigPtrType) ToIntentDefinitionIntentTypeConfigPtrOutput() IntentDefinitionIntentTypeConfigPtrOutput {
+	return i.ToIntentDefinitionIntentTypeConfigPtrOutputWithContext(context.Background())
+}
+
+func (i *intentDefinitionIntentTypeConfigPtrType) ToIntentDefinitionIntentTypeConfigPtrOutputWithContext(ctx context.Context) IntentDefinitionIntentTypeConfigPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntentDefinitionIntentTypeConfigPtrOutput)
+}
+
+// Configuration for a single intent type.
+type IntentDefinitionIntentTypeConfigOutput struct{ *pulumi.OutputState }
+
+func (IntentDefinitionIntentTypeConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntentDefinitionIntentTypeConfig)(nil)).Elem()
+}
+
+func (o IntentDefinitionIntentTypeConfigOutput) ToIntentDefinitionIntentTypeConfigOutput() IntentDefinitionIntentTypeConfigOutput {
+	return o
+}
+
+func (o IntentDefinitionIntentTypeConfigOutput) ToIntentDefinitionIntentTypeConfigOutputWithContext(ctx context.Context) IntentDefinitionIntentTypeConfigOutput {
+	return o
+}
+
+func (o IntentDefinitionIntentTypeConfigOutput) ToIntentDefinitionIntentTypeConfigPtrOutput() IntentDefinitionIntentTypeConfigPtrOutput {
+	return o.ToIntentDefinitionIntentTypeConfigPtrOutputWithContext(context.Background())
+}
+
+func (o IntentDefinitionIntentTypeConfigOutput) ToIntentDefinitionIntentTypeConfigPtrOutputWithContext(ctx context.Context) IntentDefinitionIntentTypeConfigPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntentDefinitionIntentTypeConfig) *IntentDefinitionIntentTypeConfig {
+		return &v
+	}).(IntentDefinitionIntentTypeConfigPtrOutput)
+}
+
+// Whether this intent type is enabled.
+func (o IntentDefinitionIntentTypeConfigOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v IntentDefinitionIntentTypeConfig) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+type IntentDefinitionIntentTypeConfigPtrOutput struct{ *pulumi.OutputState }
+
+func (IntentDefinitionIntentTypeConfigPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IntentDefinitionIntentTypeConfig)(nil)).Elem()
+}
+
+func (o IntentDefinitionIntentTypeConfigPtrOutput) ToIntentDefinitionIntentTypeConfigPtrOutput() IntentDefinitionIntentTypeConfigPtrOutput {
+	return o
+}
+
+func (o IntentDefinitionIntentTypeConfigPtrOutput) ToIntentDefinitionIntentTypeConfigPtrOutputWithContext(ctx context.Context) IntentDefinitionIntentTypeConfigPtrOutput {
+	return o
+}
+
+func (o IntentDefinitionIntentTypeConfigPtrOutput) Elem() IntentDefinitionIntentTypeConfigOutput {
+	return o.ApplyT(func(v *IntentDefinitionIntentTypeConfig) IntentDefinitionIntentTypeConfig {
+		if v != nil {
+			return *v
+		}
+		var ret IntentDefinitionIntentTypeConfig
+		return ret
+	}).(IntentDefinitionIntentTypeConfigOutput)
+}
+
+// Whether this intent type is enabled.
+func (o IntentDefinitionIntentTypeConfigPtrOutput) Enabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *IntentDefinitionIntentTypeConfig) *bool {
+		if v == nil {
+			return nil
+		}
+		return &v.Enabled
+	}).(pulumi.BoolPtrOutput)
+}
+
+type IntentDefinitionTag struct {
+	Key   string `pulumi:"key"`
+	Value string `pulumi:"value"`
+}
+
 // Represents a field in a ProfileObjectType.
 type ObjectTypeField struct {
 	// The content type of the field. Used for determining equality when searching.
@@ -11275,6 +11543,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationTriggerPropertiesPtrInput)(nil)).Elem(), IntegrationTriggerPropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationZendeskSourcePropertiesInput)(nil)).Elem(), IntegrationZendeskSourcePropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntegrationZendeskSourcePropertiesPtrInput)(nil)).Elem(), IntegrationZendeskSourcePropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntentDefinitionIntentConfigInput)(nil)).Elem(), IntentDefinitionIntentConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntentDefinitionIntentConfigArrayInput)(nil)).Elem(), IntentDefinitionIntentConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntentDefinitionIntentTypeConfigInput)(nil)).Elem(), IntentDefinitionIntentTypeConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntentDefinitionIntentTypeConfigPtrInput)(nil)).Elem(), IntentDefinitionIntentTypeConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObjectTypeFieldInput)(nil)).Elem(), ObjectTypeFieldArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObjectTypeFieldPtrInput)(nil)).Elem(), ObjectTypeFieldArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ObjectTypeFieldMapInput)(nil)).Elem(), ObjectTypeFieldMapArgs{})
@@ -11423,6 +11695,10 @@ func init() {
 	pulumi.RegisterOutputType(IntegrationTriggerPropertiesPtrOutput{})
 	pulumi.RegisterOutputType(IntegrationZendeskSourcePropertiesOutput{})
 	pulumi.RegisterOutputType(IntegrationZendeskSourcePropertiesPtrOutput{})
+	pulumi.RegisterOutputType(IntentDefinitionIntentConfigOutput{})
+	pulumi.RegisterOutputType(IntentDefinitionIntentConfigArrayOutput{})
+	pulumi.RegisterOutputType(IntentDefinitionIntentTypeConfigOutput{})
+	pulumi.RegisterOutputType(IntentDefinitionIntentTypeConfigPtrOutput{})
 	pulumi.RegisterOutputType(ObjectTypeFieldOutput{})
 	pulumi.RegisterOutputType(ObjectTypeFieldPtrOutput{})
 	pulumi.RegisterOutputType(ObjectTypeFieldMapOutput{})

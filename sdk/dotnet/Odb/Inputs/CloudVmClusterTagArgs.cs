@@ -24,8 +24,8 @@ namespace Pulumi.AwsNative.Odb.Inputs
         /// <summary>
         /// The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
         /// </summary>
-        [Input("value")]
-        public Input<string>? Value { get; set; }
+        [Input("value", required: true)]
+        public Input<string> Value { get; set; } = null!;
 
         public CloudVmClusterTagArgs()
         {

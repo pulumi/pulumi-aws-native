@@ -5037,6 +5037,7 @@ type EventSourceMappingTag struct {
 	Value *string `pulumi:"value"`
 }
 
+// The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (“CapacityProviderConfig“) for Lambda Managed Instances.
 type FunctionAcceleratorConfig struct {
 	// The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.
 	AcceleratorMemorySize int `pulumi:"acceleratorMemorySize"`
@@ -5053,6 +5054,7 @@ type FunctionAcceleratorConfigInput interface {
 	ToFunctionAcceleratorConfigOutputWithContext(context.Context) FunctionAcceleratorConfigOutput
 }
 
+// The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (“CapacityProviderConfig“) for Lambda Managed Instances.
 type FunctionAcceleratorConfigArgs struct {
 	// The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.
 	AcceleratorMemorySize pulumi.IntInput `pulumi:"acceleratorMemorySize"`
@@ -5111,6 +5113,7 @@ func (i *functionAcceleratorConfigPtrType) ToFunctionAcceleratorConfigPtrOutputW
 	return pulumi.ToOutputWithContext(ctx, i).(FunctionAcceleratorConfigPtrOutput)
 }
 
+// The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (“CapacityProviderConfig“) for Lambda Managed Instances.
 type FunctionAcceleratorConfigOutput struct{ *pulumi.OutputState }
 
 func (FunctionAcceleratorConfigOutput) ElementType() reflect.Type {
@@ -6010,7 +6013,7 @@ func (o FunctionEnvironmentPtrOutput) Variables() pulumi.StringMapOutput {
 	}).(pulumi.StringMapOutput)
 }
 
-// The size of the function's “/tmp“ directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB.
+// The size of the function's “/tmp“ directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB. For functions that use “AcceleratorConfig“, the maximum is 32,768 MB.
 type FunctionEphemeralStorage struct {
 	// The size of the function's ``/tmp`` directory.
 	Size int `pulumi:"size"`
@@ -6027,7 +6030,7 @@ type FunctionEphemeralStorageInput interface {
 	ToFunctionEphemeralStorageOutputWithContext(context.Context) FunctionEphemeralStorageOutput
 }
 
-// The size of the function's “/tmp“ directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB.
+// The size of the function's “/tmp“ directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB. For functions that use “AcceleratorConfig“, the maximum is 32,768 MB.
 type FunctionEphemeralStorageArgs struct {
 	// The size of the function's ``/tmp`` directory.
 	Size pulumi.IntInput `pulumi:"size"`
@@ -6086,7 +6089,7 @@ func (i *functionEphemeralStoragePtrType) ToFunctionEphemeralStoragePtrOutputWit
 	return pulumi.ToOutputWithContext(ctx, i).(FunctionEphemeralStoragePtrOutput)
 }
 
-// The size of the function's “/tmp“ directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB.
+// The size of the function's “/tmp“ directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB. For functions that use “AcceleratorConfig“, the maximum is 32,768 MB.
 type FunctionEphemeralStorageOutput struct{ *pulumi.OutputState }
 
 func (FunctionEphemeralStorageOutput) ElementType() reflect.Type {
@@ -6826,10 +6829,8 @@ func (o FunctionLoggingConfigPtrOutput) SystemLogLevel() FunctionLoggingConfigSy
 }
 
 type FunctionRuntimeConfig struct {
-	// The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
 	RuntimeAlias string `pulumi:"runtimeAlias"`
-	// The Amazon Resource Name (ARN) of the runtime that the function uses.
-	RuntimeArn string `pulumi:"runtimeArn"`
+	RuntimeArn   string `pulumi:"runtimeArn"`
 }
 
 // FunctionRuntimeConfigInput is an input type that accepts FunctionRuntimeConfigArgs and FunctionRuntimeConfigOutput values.
@@ -6844,10 +6845,8 @@ type FunctionRuntimeConfigInput interface {
 }
 
 type FunctionRuntimeConfigArgs struct {
-	// The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
 	RuntimeAlias pulumi.StringInput `pulumi:"runtimeAlias"`
-	// The Amazon Resource Name (ARN) of the runtime that the function uses.
-	RuntimeArn pulumi.StringInput `pulumi:"runtimeArn"`
+	RuntimeArn   pulumi.StringInput `pulumi:"runtimeArn"`
 }
 
 func (FunctionRuntimeConfigArgs) ElementType() reflect.Type {
@@ -6927,12 +6926,10 @@ func (o FunctionRuntimeConfigOutput) ToFunctionRuntimeConfigPtrOutputWithContext
 	}).(FunctionRuntimeConfigPtrOutput)
 }
 
-// The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
 func (o FunctionRuntimeConfigOutput) RuntimeAlias() pulumi.StringOutput {
 	return o.ApplyT(func(v FunctionRuntimeConfig) string { return v.RuntimeAlias }).(pulumi.StringOutput)
 }
 
-// The Amazon Resource Name (ARN) of the runtime that the function uses.
 func (o FunctionRuntimeConfigOutput) RuntimeArn() pulumi.StringOutput {
 	return o.ApplyT(func(v FunctionRuntimeConfig) string { return v.RuntimeArn }).(pulumi.StringOutput)
 }
@@ -6961,7 +6958,6 @@ func (o FunctionRuntimeConfigPtrOutput) Elem() FunctionRuntimeConfigOutput {
 	}).(FunctionRuntimeConfigOutput)
 }
 
-// The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
 func (o FunctionRuntimeConfigPtrOutput) RuntimeAlias() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FunctionRuntimeConfig) *string {
 		if v == nil {
@@ -6971,7 +6967,6 @@ func (o FunctionRuntimeConfigPtrOutput) RuntimeAlias() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The Amazon Resource Name (ARN) of the runtime that the function uses.
 func (o FunctionRuntimeConfigPtrOutput) RuntimeArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FunctionRuntimeConfig) *string {
 		if v == nil {

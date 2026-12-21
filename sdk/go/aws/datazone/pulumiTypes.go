@@ -12669,12 +12669,14 @@ func (o PolicyGrantUserPolicyGrantPrincipal1PropertiesOutput) AllUsersGrantFilte
 }
 
 type ProjectEnvironmentConfigurationUserParameter struct {
+	EnvironmentBlueprintId *string `pulumi:"environmentBlueprintId"`
 	// The environment configuration name.
 	EnvironmentConfigurationName *string `pulumi:"environmentConfigurationName"`
 	// The ID of the environment.
 	EnvironmentId *string `pulumi:"environmentId"`
 	// The environment parameters.
-	EnvironmentParameters []ProjectEnvironmentParameter `pulumi:"environmentParameters"`
+	EnvironmentParameters      []ProjectEnvironmentParameter      `pulumi:"environmentParameters"`
+	EnvironmentResolvedAccount *ProjectEnvironmentResolvedAccount `pulumi:"environmentResolvedAccount"`
 }
 
 // ProjectEnvironmentConfigurationUserParameterInput is an input type that accepts ProjectEnvironmentConfigurationUserParameterArgs and ProjectEnvironmentConfigurationUserParameterOutput values.
@@ -12689,12 +12691,14 @@ type ProjectEnvironmentConfigurationUserParameterInput interface {
 }
 
 type ProjectEnvironmentConfigurationUserParameterArgs struct {
+	EnvironmentBlueprintId pulumi.StringPtrInput `pulumi:"environmentBlueprintId"`
 	// The environment configuration name.
 	EnvironmentConfigurationName pulumi.StringPtrInput `pulumi:"environmentConfigurationName"`
 	// The ID of the environment.
 	EnvironmentId pulumi.StringPtrInput `pulumi:"environmentId"`
 	// The environment parameters.
-	EnvironmentParameters ProjectEnvironmentParameterArrayInput `pulumi:"environmentParameters"`
+	EnvironmentParameters      ProjectEnvironmentParameterArrayInput     `pulumi:"environmentParameters"`
+	EnvironmentResolvedAccount ProjectEnvironmentResolvedAccountPtrInput `pulumi:"environmentResolvedAccount"`
 }
 
 func (ProjectEnvironmentConfigurationUserParameterArgs) ElementType() reflect.Type {
@@ -12748,6 +12752,10 @@ func (o ProjectEnvironmentConfigurationUserParameterOutput) ToProjectEnvironment
 	return o
 }
 
+func (o ProjectEnvironmentConfigurationUserParameterOutput) EnvironmentBlueprintId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProjectEnvironmentConfigurationUserParameter) *string { return v.EnvironmentBlueprintId }).(pulumi.StringPtrOutput)
+}
+
 // The environment configuration name.
 func (o ProjectEnvironmentConfigurationUserParameterOutput) EnvironmentConfigurationName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProjectEnvironmentConfigurationUserParameter) *string { return v.EnvironmentConfigurationName }).(pulumi.StringPtrOutput)
@@ -12763,6 +12771,12 @@ func (o ProjectEnvironmentConfigurationUserParameterOutput) EnvironmentParameter
 	return o.ApplyT(func(v ProjectEnvironmentConfigurationUserParameter) []ProjectEnvironmentParameter {
 		return v.EnvironmentParameters
 	}).(ProjectEnvironmentParameterArrayOutput)
+}
+
+func (o ProjectEnvironmentConfigurationUserParameterOutput) EnvironmentResolvedAccount() ProjectEnvironmentResolvedAccountPtrOutput {
+	return o.ApplyT(func(v ProjectEnvironmentConfigurationUserParameter) *ProjectEnvironmentResolvedAccount {
+		return v.EnvironmentResolvedAccount
+	}).(ProjectEnvironmentResolvedAccountPtrOutput)
 }
 
 type ProjectEnvironmentConfigurationUserParameterArrayOutput struct{ *pulumi.OutputState }
@@ -12889,6 +12903,169 @@ func (o ProjectEnvironmentParameterArrayOutput) Index(i pulumi.IntInput) Project
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ProjectEnvironmentParameter {
 		return vs[0].([]ProjectEnvironmentParameter)[vs[1].(int)]
 	}).(ProjectEnvironmentParameterOutput)
+}
+
+type ProjectEnvironmentResolvedAccount struct {
+	AwsAccountId        string  `pulumi:"awsAccountId"`
+	RegionName          string  `pulumi:"regionName"`
+	SourceAccountPoolId *string `pulumi:"sourceAccountPoolId"`
+}
+
+// ProjectEnvironmentResolvedAccountInput is an input type that accepts ProjectEnvironmentResolvedAccountArgs and ProjectEnvironmentResolvedAccountOutput values.
+// You can construct a concrete instance of `ProjectEnvironmentResolvedAccountInput` via:
+//
+//	ProjectEnvironmentResolvedAccountArgs{...}
+type ProjectEnvironmentResolvedAccountInput interface {
+	pulumi.Input
+
+	ToProjectEnvironmentResolvedAccountOutput() ProjectEnvironmentResolvedAccountOutput
+	ToProjectEnvironmentResolvedAccountOutputWithContext(context.Context) ProjectEnvironmentResolvedAccountOutput
+}
+
+type ProjectEnvironmentResolvedAccountArgs struct {
+	AwsAccountId        pulumi.StringInput    `pulumi:"awsAccountId"`
+	RegionName          pulumi.StringInput    `pulumi:"regionName"`
+	SourceAccountPoolId pulumi.StringPtrInput `pulumi:"sourceAccountPoolId"`
+}
+
+func (ProjectEnvironmentResolvedAccountArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProjectEnvironmentResolvedAccount)(nil)).Elem()
+}
+
+func (i ProjectEnvironmentResolvedAccountArgs) ToProjectEnvironmentResolvedAccountOutput() ProjectEnvironmentResolvedAccountOutput {
+	return i.ToProjectEnvironmentResolvedAccountOutputWithContext(context.Background())
+}
+
+func (i ProjectEnvironmentResolvedAccountArgs) ToProjectEnvironmentResolvedAccountOutputWithContext(ctx context.Context) ProjectEnvironmentResolvedAccountOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProjectEnvironmentResolvedAccountOutput)
+}
+
+func (i ProjectEnvironmentResolvedAccountArgs) ToProjectEnvironmentResolvedAccountPtrOutput() ProjectEnvironmentResolvedAccountPtrOutput {
+	return i.ToProjectEnvironmentResolvedAccountPtrOutputWithContext(context.Background())
+}
+
+func (i ProjectEnvironmentResolvedAccountArgs) ToProjectEnvironmentResolvedAccountPtrOutputWithContext(ctx context.Context) ProjectEnvironmentResolvedAccountPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProjectEnvironmentResolvedAccountOutput).ToProjectEnvironmentResolvedAccountPtrOutputWithContext(ctx)
+}
+
+// ProjectEnvironmentResolvedAccountPtrInput is an input type that accepts ProjectEnvironmentResolvedAccountArgs, ProjectEnvironmentResolvedAccountPtr and ProjectEnvironmentResolvedAccountPtrOutput values.
+// You can construct a concrete instance of `ProjectEnvironmentResolvedAccountPtrInput` via:
+//
+//	        ProjectEnvironmentResolvedAccountArgs{...}
+//
+//	or:
+//
+//	        nil
+type ProjectEnvironmentResolvedAccountPtrInput interface {
+	pulumi.Input
+
+	ToProjectEnvironmentResolvedAccountPtrOutput() ProjectEnvironmentResolvedAccountPtrOutput
+	ToProjectEnvironmentResolvedAccountPtrOutputWithContext(context.Context) ProjectEnvironmentResolvedAccountPtrOutput
+}
+
+type projectEnvironmentResolvedAccountPtrType ProjectEnvironmentResolvedAccountArgs
+
+func ProjectEnvironmentResolvedAccountPtr(v *ProjectEnvironmentResolvedAccountArgs) ProjectEnvironmentResolvedAccountPtrInput {
+	return (*projectEnvironmentResolvedAccountPtrType)(v)
+}
+
+func (*projectEnvironmentResolvedAccountPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProjectEnvironmentResolvedAccount)(nil)).Elem()
+}
+
+func (i *projectEnvironmentResolvedAccountPtrType) ToProjectEnvironmentResolvedAccountPtrOutput() ProjectEnvironmentResolvedAccountPtrOutput {
+	return i.ToProjectEnvironmentResolvedAccountPtrOutputWithContext(context.Background())
+}
+
+func (i *projectEnvironmentResolvedAccountPtrType) ToProjectEnvironmentResolvedAccountPtrOutputWithContext(ctx context.Context) ProjectEnvironmentResolvedAccountPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ProjectEnvironmentResolvedAccountPtrOutput)
+}
+
+type ProjectEnvironmentResolvedAccountOutput struct{ *pulumi.OutputState }
+
+func (ProjectEnvironmentResolvedAccountOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ProjectEnvironmentResolvedAccount)(nil)).Elem()
+}
+
+func (o ProjectEnvironmentResolvedAccountOutput) ToProjectEnvironmentResolvedAccountOutput() ProjectEnvironmentResolvedAccountOutput {
+	return o
+}
+
+func (o ProjectEnvironmentResolvedAccountOutput) ToProjectEnvironmentResolvedAccountOutputWithContext(ctx context.Context) ProjectEnvironmentResolvedAccountOutput {
+	return o
+}
+
+func (o ProjectEnvironmentResolvedAccountOutput) ToProjectEnvironmentResolvedAccountPtrOutput() ProjectEnvironmentResolvedAccountPtrOutput {
+	return o.ToProjectEnvironmentResolvedAccountPtrOutputWithContext(context.Background())
+}
+
+func (o ProjectEnvironmentResolvedAccountOutput) ToProjectEnvironmentResolvedAccountPtrOutputWithContext(ctx context.Context) ProjectEnvironmentResolvedAccountPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ProjectEnvironmentResolvedAccount) *ProjectEnvironmentResolvedAccount {
+		return &v
+	}).(ProjectEnvironmentResolvedAccountPtrOutput)
+}
+
+func (o ProjectEnvironmentResolvedAccountOutput) AwsAccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v ProjectEnvironmentResolvedAccount) string { return v.AwsAccountId }).(pulumi.StringOutput)
+}
+
+func (o ProjectEnvironmentResolvedAccountOutput) RegionName() pulumi.StringOutput {
+	return o.ApplyT(func(v ProjectEnvironmentResolvedAccount) string { return v.RegionName }).(pulumi.StringOutput)
+}
+
+func (o ProjectEnvironmentResolvedAccountOutput) SourceAccountPoolId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ProjectEnvironmentResolvedAccount) *string { return v.SourceAccountPoolId }).(pulumi.StringPtrOutput)
+}
+
+type ProjectEnvironmentResolvedAccountPtrOutput struct{ *pulumi.OutputState }
+
+func (ProjectEnvironmentResolvedAccountPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ProjectEnvironmentResolvedAccount)(nil)).Elem()
+}
+
+func (o ProjectEnvironmentResolvedAccountPtrOutput) ToProjectEnvironmentResolvedAccountPtrOutput() ProjectEnvironmentResolvedAccountPtrOutput {
+	return o
+}
+
+func (o ProjectEnvironmentResolvedAccountPtrOutput) ToProjectEnvironmentResolvedAccountPtrOutputWithContext(ctx context.Context) ProjectEnvironmentResolvedAccountPtrOutput {
+	return o
+}
+
+func (o ProjectEnvironmentResolvedAccountPtrOutput) Elem() ProjectEnvironmentResolvedAccountOutput {
+	return o.ApplyT(func(v *ProjectEnvironmentResolvedAccount) ProjectEnvironmentResolvedAccount {
+		if v != nil {
+			return *v
+		}
+		var ret ProjectEnvironmentResolvedAccount
+		return ret
+	}).(ProjectEnvironmentResolvedAccountOutput)
+}
+
+func (o ProjectEnvironmentResolvedAccountPtrOutput) AwsAccountId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProjectEnvironmentResolvedAccount) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.AwsAccountId
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o ProjectEnvironmentResolvedAccountPtrOutput) RegionName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProjectEnvironmentResolvedAccount) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.RegionName
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o ProjectEnvironmentResolvedAccountPtrOutput) SourceAccountPoolId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ProjectEnvironmentResolvedAccount) *string {
+		if v == nil {
+			return nil
+		}
+		return v.SourceAccountPoolId
+	}).(pulumi.StringPtrOutput)
 }
 
 // The member of the project.
@@ -14606,6 +14783,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectEnvironmentConfigurationUserParameterArrayInput)(nil)).Elem(), ProjectEnvironmentConfigurationUserParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectEnvironmentParameterInput)(nil)).Elem(), ProjectEnvironmentParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectEnvironmentParameterArrayInput)(nil)).Elem(), ProjectEnvironmentParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProjectEnvironmentResolvedAccountInput)(nil)).Elem(), ProjectEnvironmentResolvedAccountArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ProjectEnvironmentResolvedAccountPtrInput)(nil)).Elem(), ProjectEnvironmentResolvedAccountArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectMemberInput)(nil)).Elem(), ProjectMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectMembershipAssignmentInput)(nil)).Elem(), ProjectMembershipAssignmentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ProjectMembershipAssignmentArrayInput)(nil)).Elem(), ProjectMembershipAssignmentArray{})
@@ -14812,6 +14991,8 @@ func init() {
 	pulumi.RegisterOutputType(ProjectEnvironmentConfigurationUserParameterArrayOutput{})
 	pulumi.RegisterOutputType(ProjectEnvironmentParameterOutput{})
 	pulumi.RegisterOutputType(ProjectEnvironmentParameterArrayOutput{})
+	pulumi.RegisterOutputType(ProjectEnvironmentResolvedAccountOutput{})
+	pulumi.RegisterOutputType(ProjectEnvironmentResolvedAccountPtrOutput{})
 	pulumi.RegisterOutputType(ProjectMemberOutput{})
 	pulumi.RegisterOutputType(ProjectMembershipAssignmentOutput{})
 	pulumi.RegisterOutputType(ProjectMembershipAssignmentArrayOutput{})

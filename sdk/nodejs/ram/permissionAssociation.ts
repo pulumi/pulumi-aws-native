@@ -68,6 +68,10 @@ export class PermissionAssociation extends pulumi.CustomResource {
      */
     declare public readonly permissionArn: pulumi.Output<string>;
     /**
+     * Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
+     */
+    declare public readonly permissionTemplateParameters: pulumi.Output<outputs.ram.PermissionAssociationPermissionTemplateParameter[] | undefined>;
+    /**
      * The version of the permission currently associated with the resource share.
      */
     declare public /*out*/ readonly permissionVersion: pulumi.Output<string>;
@@ -102,6 +106,7 @@ export class PermissionAssociation extends pulumi.CustomResource {
                 throw new Error("Missing required property 'resourceShareArn'");
             }
             resourceInputs["permissionArn"] = args?.permissionArn;
+            resourceInputs["permissionTemplateParameters"] = args?.permissionTemplateParameters;
             resourceInputs["replace"] = args?.replace;
             resourceInputs["resourceShareArn"] = args?.resourceShareArn;
             resourceInputs["associationStatus"] = undefined /*out*/;
@@ -116,6 +121,7 @@ export class PermissionAssociation extends pulumi.CustomResource {
             resourceInputs["isDefault"] = undefined /*out*/;
             resourceInputs["lastUpdatedTime"] = undefined /*out*/;
             resourceInputs["permissionArn"] = undefined /*out*/;
+            resourceInputs["permissionTemplateParameters"] = undefined /*out*/;
             resourceInputs["permissionVersion"] = undefined /*out*/;
             resourceInputs["replace"] = undefined /*out*/;
             resourceInputs["resourceShareArn"] = undefined /*out*/;
@@ -136,6 +142,10 @@ export interface PermissionAssociationArgs {
      * Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share.
      */
     permissionArn: pulumi.Input<string>;
+    /**
+     * Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
+     */
+    permissionTemplateParameters?: pulumi.Input<pulumi.Input<inputs.ram.PermissionAssociationPermissionTemplateParameterArgs>[] | undefined>;
     /**
      * Specifies whether to replace the existing permission on the resource share. Use `true` to replace the current permission. Use `false` to add the permission when no permission is currently associated. The default value is `false`. Updating an existing association also requires `true`, because AWS RAM applies the change by re-associating the permission.
      */

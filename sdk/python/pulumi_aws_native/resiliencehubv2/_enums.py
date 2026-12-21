@@ -13,6 +13,8 @@ __all__ = [
     'ServiceEksLabelSelectorRequirementOperator',
     'ServiceFunctionCriticality',
     'ServiceFunctionSource',
+    'TestTemplateEvaluationCriteria',
+    'TestTemplateTestBoundary',
 ]
 
 
@@ -77,3 +79,22 @@ class ServiceFunctionSource(_builtins.str, Enum):
     """
     AI_GENERATED = "AI_GENERATED"
     USER = "USER"
+
+
+@pulumi.type_token("aws-native:resiliencehubv2:TestTemplateEvaluationCriteria")
+class TestTemplateEvaluationCriteria(_builtins.str, Enum):
+    """
+    How a test run created from the template is evaluated.
+    """
+    RTO = "RTO"
+    SUSTAINED_HEALTH = "SUSTAINED_HEALTH"
+
+
+@pulumi.type_token("aws-native:resiliencehubv2:TestTemplateTestBoundary")
+class TestTemplateTestBoundary(_builtins.str, Enum):
+    """
+    The boundary of the tests created from the template.
+    """
+    AVAILABILITY_ZONE = "AVAILABILITY_ZONE"
+    REGION = "REGION"
+    MULTI_REGION = "MULTI_REGION"

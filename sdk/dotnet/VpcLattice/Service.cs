@@ -70,6 +70,12 @@ namespace Pulumi.AwsNative.VpcLattice
         public Output<string> LastUpdatedAt { get; private set; } = null!;
 
         /// <summary>
+        /// The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+        /// </summary>
+        [Output("maxRequestDurationSeconds")]
+        public Output<int?> MaxRequestDurationSeconds { get; private set; } = null!;
+
+        /// <summary>
         /// The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
         /// 
         /// If you don't specify a name, CloudFormation generates one. However, if you specify a name, and later want to replace the resource, you must specify a new name.
@@ -168,6 +174,12 @@ namespace Pulumi.AwsNative.VpcLattice
 
         [Input("idleTimeoutSeconds")]
         public Input<int>? IdleTimeoutSeconds { get; set; }
+
+        /// <summary>
+        /// The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+        /// </summary>
+        [Input("maxRequestDurationSeconds")]
+        public Input<int>? MaxRequestDurationSeconds { get; set; }
 
         /// <summary>
         /// The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.

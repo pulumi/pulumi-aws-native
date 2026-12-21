@@ -453,7 +453,7 @@ func (in *organizationFeatureSetPtr) ToOrganizationFeatureSetPtrOutputWithContex
 	return pulumi.ToOutputWithContext(ctx, in).(OrganizationFeatureSetPtrOutput)
 }
 
-// The type of policy to create. You can specify one of the following values: AISERVICES_OPT_OUT_POLICY, BACKUP_POLICY, BEDROCK_POLICY, CHATBOT_POLICY, DECLARATIVE_POLICY_EC2, GUARDDUTY_POLICY, INSPECTOR_POLICY, NETWORK_SECURITY_DIRECTOR_POLICY, RESOURCE_CONTROL_POLICY, S3_POLICY, SECURITYHUB_POLICY, SERVICE_CONTROL_POLICY, TAG_POLICY, UPGRADE_ROLLOUT_POLICY
+// The type of policy to create. You can specify one of the following values: AISERVICES_OPT_OUT_POLICY, BACKUP_POLICY, BEDROCK_POLICY, CHATBOT_POLICY, DECLARATIVE_POLICY_EC2, GUARDDUTY_POLICY, INSPECTOR_POLICY, NETWORK_SECURITY_DIRECTOR_POLICY, RESOURCE_CONTROL_POLICY, S3_POLICY, SECURITYHUB_CSPM_POLICY, SECURITYHUB_POLICY, SERVICE_CONTROL_POLICY, TAG_POLICY, UPGRADE_ROLLOUT_POLICY
 type PolicyType string
 
 const (
@@ -467,6 +467,7 @@ const (
 	PolicyTypeNetworkSecurityDirectorPolicy = PolicyType("NETWORK_SECURITY_DIRECTOR_POLICY")
 	PolicyTypeResourceControlPolicy         = PolicyType("RESOURCE_CONTROL_POLICY")
 	PolicyTypeS3Policy                      = PolicyType("S3_POLICY")
+	PolicyTypeSecurityhubCspmPolicy         = PolicyType("SECURITYHUB_CSPM_POLICY")
 	PolicyTypeSecurityhubPolicy             = PolicyType("SECURITYHUB_POLICY")
 	PolicyTypeServiceControlPolicy          = PolicyType("SERVICE_CONTROL_POLICY")
 	PolicyTypeTagPolicy                     = PolicyType("TAG_POLICY")
@@ -605,6 +606,7 @@ func (o PolicyTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) p
 //	PolicyTypeNetworkSecurityDirectorPolicy
 //	PolicyTypeResourceControlPolicy
 //	PolicyTypeS3Policy
+//	PolicyTypeSecurityhubCspmPolicy
 //	PolicyTypeSecurityhubPolicy
 //	PolicyTypeServiceControlPolicy
 //	PolicyTypeTagPolicy

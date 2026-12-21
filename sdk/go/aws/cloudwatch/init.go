@@ -31,6 +31,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &AlarmMuteRule{}
 	case "aws-native:cloudwatch:Alert":
 		r = &Alert{}
+	case "aws-native:cloudwatch:AnomalyDetector":
+		r = &AnomalyDetector{}
 	case "aws-native:cloudwatch:CompositeAlarm":
 		r = &CompositeAlarm{}
 	case "aws-native:cloudwatch:Dashboard":

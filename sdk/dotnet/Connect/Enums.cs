@@ -257,6 +257,8 @@ namespace Pulumi.AwsNative.Connect
         public static EvaluationFormAiMetricsField AiSessionCompletenessScore { get; } = new EvaluationFormAiMetricsField("AI_SESSION_COMPLETENESS_SCORE");
         public static EvaluationFormAiMetricsField AiSessionFaithfulnessScore { get; } = new EvaluationFormAiMetricsField("AI_SESSION_FAITHFULNESS_SCORE");
         public static EvaluationFormAiMetricsField AiAgentMaxPromptLatency { get; } = new EvaluationFormAiMetricsField("AI_AGENT_MAX_PROMPT_LATENCY");
+        public static EvaluationFormAiMetricsField AiAgentInvocationSuccess { get; } = new EvaluationFormAiMetricsField("AI_AGENT_INVOCATION_SUCCESS");
+        public static EvaluationFormAiMetricsField AiAgentGoalSuccess { get; } = new EvaluationFormAiMetricsField("AI_AGENT_GOAL_SUCCESS");
         public static EvaluationFormAiMetricsField AiToolMaxLatency { get; } = new EvaluationFormAiMetricsField("AI_TOOL_MAX_LATENCY");
         public static EvaluationFormAiMetricsField AiToolSelectionAccuracy { get; } = new EvaluationFormAiMetricsField("AI_TOOL_SELECTION_ACCURACY");
         public static EvaluationFormAiMetricsField AiToolParameterAccuracy { get; } = new EvaluationFormAiMetricsField("AI_TOOL_PARAMETER_ACCURACY");
@@ -847,6 +849,9 @@ namespace Pulumi.AwsNative.Connect
         public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiToolSelectionAccuracy { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_SELECTION_ACCURACY");
         public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiToolParameterAccuracy { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_PARAMETER_ACCURACY");
         public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiToolUtilizationAccuracy { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_UTILIZATION_ACCURACY");
+        public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiAgentConversationTurns { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_AGENT_CONVERSATION_TURNS");
+        public static EvaluationFormNumericQuestionPropertyValueAutomationLabel AiAgentContextFidelityScore { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_AGENT_CONTEXT_FIDELITY_SCORE");
+        public static EvaluationFormNumericQuestionPropertyValueAutomationLabel LexBotIntentsSuccessRate { get; } = new EvaluationFormNumericQuestionPropertyValueAutomationLabel("LEX_BOT_INTENTS_SUCCESS_RATE");
 
         public static bool operator ==(EvaluationFormNumericQuestionPropertyValueAutomationLabel left, EvaluationFormNumericQuestionPropertyValueAutomationLabel right) => left.Equals(right);
         public static bool operator !=(EvaluationFormNumericQuestionPropertyValueAutomationLabel left, EvaluationFormNumericQuestionPropertyValueAutomationLabel right) => !left.Equals(right);
@@ -878,6 +883,7 @@ namespace Pulumi.AwsNative.Connect
 
         public static EvaluationFormQuestionAutomationAnswerSourceSourceType ContactLensData { get; } = new EvaluationFormQuestionAutomationAnswerSourceSourceType("CONTACT_LENS_DATA");
         public static EvaluationFormQuestionAutomationAnswerSourceSourceType GenAi { get; } = new EvaluationFormQuestionAutomationAnswerSourceSourceType("GEN_AI");
+        public static EvaluationFormQuestionAutomationAnswerSourceSourceType Condition { get; } = new EvaluationFormQuestionAutomationAnswerSourceSourceType("CONDITION");
 
         public static bool operator ==(EvaluationFormQuestionAutomationAnswerSourceSourceType left, EvaluationFormQuestionAutomationAnswerSourceSourceType right) => left.Equals(right);
         public static bool operator !=(EvaluationFormQuestionAutomationAnswerSourceSourceType left, EvaluationFormQuestionAutomationAnswerSourceSourceType right) => !left.Equals(right);
@@ -1115,6 +1121,35 @@ namespace Pulumi.AwsNative.Connect
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override bool Equals(object? obj) => obj is EvaluationFormStatus other && Equals(other);
         public bool Equals(EvaluationFormStatus other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    [EnumType]
+    public readonly struct EvaluationFormTargetConfigurationAutomatedParticipantRole : IEquatable<EvaluationFormTargetConfigurationAutomatedParticipantRole>
+    {
+        private readonly string _value;
+
+        private EvaluationFormTargetConfigurationAutomatedParticipantRole(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static EvaluationFormTargetConfigurationAutomatedParticipantRole LexBot { get; } = new EvaluationFormTargetConfigurationAutomatedParticipantRole("LEX_BOT");
+        public static EvaluationFormTargetConfigurationAutomatedParticipantRole AiAgent { get; } = new EvaluationFormTargetConfigurationAutomatedParticipantRole("AI_AGENT");
+        public static EvaluationFormTargetConfigurationAutomatedParticipantRole System { get; } = new EvaluationFormTargetConfigurationAutomatedParticipantRole("SYSTEM");
+
+        public static bool operator ==(EvaluationFormTargetConfigurationAutomatedParticipantRole left, EvaluationFormTargetConfigurationAutomatedParticipantRole right) => left.Equals(right);
+        public static bool operator !=(EvaluationFormTargetConfigurationAutomatedParticipantRole left, EvaluationFormTargetConfigurationAutomatedParticipantRole right) => !left.Equals(right);
+
+        public static explicit operator string(EvaluationFormTargetConfigurationAutomatedParticipantRole value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is EvaluationFormTargetConfigurationAutomatedParticipantRole other && Equals(other);
+        public bool Equals(EvaluationFormTargetConfigurationAutomatedParticipantRole other) => string.Equals(_value, other._value, StringComparison.Ordinal);
 
         [EditorBrowsable(EditorBrowsableState.Never)]
         public override int GetHashCode() => _value?.GetHashCode() ?? 0;
@@ -2082,6 +2117,68 @@ namespace Pulumi.AwsNative.Connect
         public override string ToString() => _value;
     }
 
+    /// <summary>
+    /// The type of automated participant to evaluate.
+    /// </summary>
+    [EnumType]
+    public readonly struct RuleAutoEvaluationParticipantSelectionParticipantType : IEquatable<RuleAutoEvaluationParticipantSelectionParticipantType>
+    {
+        private readonly string _value;
+
+        private RuleAutoEvaluationParticipantSelectionParticipantType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static RuleAutoEvaluationParticipantSelectionParticipantType AiAgent { get; } = new RuleAutoEvaluationParticipantSelectionParticipantType("AI_AGENT");
+        public static RuleAutoEvaluationParticipantSelectionParticipantType LexBot { get; } = new RuleAutoEvaluationParticipantSelectionParticipantType("LEX_BOT");
+
+        public static bool operator ==(RuleAutoEvaluationParticipantSelectionParticipantType left, RuleAutoEvaluationParticipantSelectionParticipantType right) => left.Equals(right);
+        public static bool operator !=(RuleAutoEvaluationParticipantSelectionParticipantType left, RuleAutoEvaluationParticipantSelectionParticipantType right) => !left.Equals(right);
+
+        public static explicit operator string(RuleAutoEvaluationParticipantSelectionParticipantType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is RuleAutoEvaluationParticipantSelectionParticipantType other && Equals(other);
+        public bool Equals(RuleAutoEvaluationParticipantSelectionParticipantType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+    /// </summary>
+    [EnumType]
+    public readonly struct RuleAutoEvaluationParticipantSelectionSelectionMode : IEquatable<RuleAutoEvaluationParticipantSelectionSelectionMode>
+    {
+        private readonly string _value;
+
+        private RuleAutoEvaluationParticipantSelectionSelectionMode(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static RuleAutoEvaluationParticipantSelectionSelectionMode All { get; } = new RuleAutoEvaluationParticipantSelectionSelectionMode("ALL");
+        public static RuleAutoEvaluationParticipantSelectionSelectionMode Specific { get; } = new RuleAutoEvaluationParticipantSelectionSelectionMode("SPECIFIC");
+
+        public static bool operator ==(RuleAutoEvaluationParticipantSelectionSelectionMode left, RuleAutoEvaluationParticipantSelectionSelectionMode right) => left.Equals(right);
+        public static bool operator !=(RuleAutoEvaluationParticipantSelectionSelectionMode left, RuleAutoEvaluationParticipantSelectionSelectionMode right) => !left.Equals(right);
+
+        public static explicit operator string(RuleAutoEvaluationParticipantSelectionSelectionMode value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is RuleAutoEvaluationParticipantSelectionSelectionMode other && Equals(other);
+        public bool Equals(RuleAutoEvaluationParticipantSelectionSelectionMode other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
     [EnumType]
     public readonly struct RuleCapabilityTiersItem : IEquatable<RuleCapabilityTiersItem>
     {
@@ -2389,6 +2486,7 @@ namespace Pulumi.AwsNative.Connect
         public static RuleTriggerEventSourceEventSourceName OnSchedulePublish { get; } = new RuleTriggerEventSourceEventSourceName("OnSchedulePublish");
         public static RuleTriggerEventSourceEventSourceName OnScheduleUpdate { get; } = new RuleTriggerEventSourceEventSourceName("OnScheduleUpdate");
         public static RuleTriggerEventSourceEventSourceName OnScheduleTimeOffRequestActivity { get; } = new RuleTriggerEventSourceEventSourceName("OnScheduleTimeOffRequestActivity");
+        public static RuleTriggerEventSourceEventSourceName OnAiAgentLogAvailable { get; } = new RuleTriggerEventSourceEventSourceName("OnAIAgentLogAvailable");
 
         public static bool operator ==(RuleTriggerEventSourceEventSourceName left, RuleTriggerEventSourceEventSourceName right) => left.Equals(right);
         public static bool operator !=(RuleTriggerEventSourceEventSourceName left, RuleTriggerEventSourceEventSourceName right) => !left.Equals(right);

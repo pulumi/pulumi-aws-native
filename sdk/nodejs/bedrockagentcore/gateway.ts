@@ -90,10 +90,8 @@ export class Gateway extends pulumi.CustomResource {
     declare public readonly protocolConfiguration: pulumi.Output<outputs.bedrockagentcore.GatewayProtocolConfigurationProperties | undefined>;
     /**
      * The protocol type for the gateway target.
-     *
-     * Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::BedrockAgentCore::Gateway` for more information about the expected schema for this property.
      */
-    declare public readonly protocolType: pulumi.Output<any | undefined>;
+    declare public readonly protocolType: pulumi.Output<enums.bedrockagentcore.GatewayProtocolType | undefined>;
     declare public readonly roleArn: pulumi.Output<string>;
     /**
      * The status for the gateway.
@@ -219,10 +217,8 @@ export interface GatewayArgs {
     protocolConfiguration?: pulumi.Input<inputs.bedrockagentcore.GatewayProtocolConfigurationPropertiesArgs | undefined>;
     /**
      * The protocol type for the gateway target.
-     *
-     * Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::BedrockAgentCore::Gateway` for more information about the expected schema for this property.
      */
-    protocolType?: any | undefined;
+    protocolType?: pulumi.Input<enums.bedrockagentcore.GatewayProtocolType | undefined>;
     roleArn: pulumi.Input<string>;
     /**
      * The tags for the gateway.

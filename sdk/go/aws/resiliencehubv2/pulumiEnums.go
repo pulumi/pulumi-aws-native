@@ -949,6 +949,340 @@ func (o ServiceFunctionSourcePtrOutput) ToStringPtrOutputWithContext(ctx context
 	}).(pulumi.StringPtrOutput)
 }
 
+// How a test run created from the template is evaluated.
+type TestTemplateEvaluationCriteria string
+
+const (
+	TestTemplateEvaluationCriteriaRto             = TestTemplateEvaluationCriteria("RTO")
+	TestTemplateEvaluationCriteriaSustainedHealth = TestTemplateEvaluationCriteria("SUSTAINED_HEALTH")
+)
+
+func (TestTemplateEvaluationCriteria) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestTemplateEvaluationCriteria)(nil)).Elem()
+}
+
+func (e TestTemplateEvaluationCriteria) ToTestTemplateEvaluationCriteriaOutput() TestTemplateEvaluationCriteriaOutput {
+	return pulumi.ToOutput(e).(TestTemplateEvaluationCriteriaOutput)
+}
+
+func (e TestTemplateEvaluationCriteria) ToTestTemplateEvaluationCriteriaOutputWithContext(ctx context.Context) TestTemplateEvaluationCriteriaOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(TestTemplateEvaluationCriteriaOutput)
+}
+
+func (e TestTemplateEvaluationCriteria) ToTestTemplateEvaluationCriteriaPtrOutput() TestTemplateEvaluationCriteriaPtrOutput {
+	return e.ToTestTemplateEvaluationCriteriaPtrOutputWithContext(context.Background())
+}
+
+func (e TestTemplateEvaluationCriteria) ToTestTemplateEvaluationCriteriaPtrOutputWithContext(ctx context.Context) TestTemplateEvaluationCriteriaPtrOutput {
+	return TestTemplateEvaluationCriteria(e).ToTestTemplateEvaluationCriteriaOutputWithContext(ctx).ToTestTemplateEvaluationCriteriaPtrOutputWithContext(ctx)
+}
+
+func (e TestTemplateEvaluationCriteria) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e TestTemplateEvaluationCriteria) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e TestTemplateEvaluationCriteria) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e TestTemplateEvaluationCriteria) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type TestTemplateEvaluationCriteriaOutput struct{ *pulumi.OutputState }
+
+func (TestTemplateEvaluationCriteriaOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestTemplateEvaluationCriteria)(nil)).Elem()
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToTestTemplateEvaluationCriteriaOutput() TestTemplateEvaluationCriteriaOutput {
+	return o
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToTestTemplateEvaluationCriteriaOutputWithContext(ctx context.Context) TestTemplateEvaluationCriteriaOutput {
+	return o
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToTestTemplateEvaluationCriteriaPtrOutput() TestTemplateEvaluationCriteriaPtrOutput {
+	return o.ToTestTemplateEvaluationCriteriaPtrOutputWithContext(context.Background())
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToTestTemplateEvaluationCriteriaPtrOutputWithContext(ctx context.Context) TestTemplateEvaluationCriteriaPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TestTemplateEvaluationCriteria) *TestTemplateEvaluationCriteria {
+		return &v
+	}).(TestTemplateEvaluationCriteriaPtrOutput)
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e TestTemplateEvaluationCriteria) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o TestTemplateEvaluationCriteriaOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e TestTemplateEvaluationCriteria) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type TestTemplateEvaluationCriteriaPtrOutput struct{ *pulumi.OutputState }
+
+func (TestTemplateEvaluationCriteriaPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TestTemplateEvaluationCriteria)(nil)).Elem()
+}
+
+func (o TestTemplateEvaluationCriteriaPtrOutput) ToTestTemplateEvaluationCriteriaPtrOutput() TestTemplateEvaluationCriteriaPtrOutput {
+	return o
+}
+
+func (o TestTemplateEvaluationCriteriaPtrOutput) ToTestTemplateEvaluationCriteriaPtrOutputWithContext(ctx context.Context) TestTemplateEvaluationCriteriaPtrOutput {
+	return o
+}
+
+func (o TestTemplateEvaluationCriteriaPtrOutput) Elem() TestTemplateEvaluationCriteriaOutput {
+	return o.ApplyT(func(v *TestTemplateEvaluationCriteria) TestTemplateEvaluationCriteria {
+		if v != nil {
+			return *v
+		}
+		var ret TestTemplateEvaluationCriteria
+		return ret
+	}).(TestTemplateEvaluationCriteriaOutput)
+}
+
+func (o TestTemplateEvaluationCriteriaPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o TestTemplateEvaluationCriteriaPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *TestTemplateEvaluationCriteria) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// TestTemplateEvaluationCriteriaInput is an input type that accepts values of the TestTemplateEvaluationCriteria enum
+// A concrete instance of `TestTemplateEvaluationCriteriaInput` can be one of the following:
+//
+//	TestTemplateEvaluationCriteriaRto
+//	TestTemplateEvaluationCriteriaSustainedHealth
+type TestTemplateEvaluationCriteriaInput interface {
+	pulumi.Input
+
+	ToTestTemplateEvaluationCriteriaOutput() TestTemplateEvaluationCriteriaOutput
+	ToTestTemplateEvaluationCriteriaOutputWithContext(context.Context) TestTemplateEvaluationCriteriaOutput
+}
+
+var testTemplateEvaluationCriteriaPtrType = reflect.TypeOf((**TestTemplateEvaluationCriteria)(nil)).Elem()
+
+type TestTemplateEvaluationCriteriaPtrInput interface {
+	pulumi.Input
+
+	ToTestTemplateEvaluationCriteriaPtrOutput() TestTemplateEvaluationCriteriaPtrOutput
+	ToTestTemplateEvaluationCriteriaPtrOutputWithContext(context.Context) TestTemplateEvaluationCriteriaPtrOutput
+}
+
+type testTemplateEvaluationCriteriaPtr string
+
+func TestTemplateEvaluationCriteriaPtr(v string) TestTemplateEvaluationCriteriaPtrInput {
+	return (*testTemplateEvaluationCriteriaPtr)(&v)
+}
+
+func (*testTemplateEvaluationCriteriaPtr) ElementType() reflect.Type {
+	return testTemplateEvaluationCriteriaPtrType
+}
+
+func (in *testTemplateEvaluationCriteriaPtr) ToTestTemplateEvaluationCriteriaPtrOutput() TestTemplateEvaluationCriteriaPtrOutput {
+	return pulumi.ToOutput(in).(TestTemplateEvaluationCriteriaPtrOutput)
+}
+
+func (in *testTemplateEvaluationCriteriaPtr) ToTestTemplateEvaluationCriteriaPtrOutputWithContext(ctx context.Context) TestTemplateEvaluationCriteriaPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(TestTemplateEvaluationCriteriaPtrOutput)
+}
+
+// The boundary of the tests created from the template.
+type TestTemplateTestBoundary string
+
+const (
+	TestTemplateTestBoundaryAvailabilityZone = TestTemplateTestBoundary("AVAILABILITY_ZONE")
+	TestTemplateTestBoundaryRegion           = TestTemplateTestBoundary("REGION")
+	TestTemplateTestBoundaryMultiRegion      = TestTemplateTestBoundary("MULTI_REGION")
+)
+
+func (TestTemplateTestBoundary) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestTemplateTestBoundary)(nil)).Elem()
+}
+
+func (e TestTemplateTestBoundary) ToTestTemplateTestBoundaryOutput() TestTemplateTestBoundaryOutput {
+	return pulumi.ToOutput(e).(TestTemplateTestBoundaryOutput)
+}
+
+func (e TestTemplateTestBoundary) ToTestTemplateTestBoundaryOutputWithContext(ctx context.Context) TestTemplateTestBoundaryOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(TestTemplateTestBoundaryOutput)
+}
+
+func (e TestTemplateTestBoundary) ToTestTemplateTestBoundaryPtrOutput() TestTemplateTestBoundaryPtrOutput {
+	return e.ToTestTemplateTestBoundaryPtrOutputWithContext(context.Background())
+}
+
+func (e TestTemplateTestBoundary) ToTestTemplateTestBoundaryPtrOutputWithContext(ctx context.Context) TestTemplateTestBoundaryPtrOutput {
+	return TestTemplateTestBoundary(e).ToTestTemplateTestBoundaryOutputWithContext(ctx).ToTestTemplateTestBoundaryPtrOutputWithContext(ctx)
+}
+
+func (e TestTemplateTestBoundary) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e TestTemplateTestBoundary) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e TestTemplateTestBoundary) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e TestTemplateTestBoundary) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type TestTemplateTestBoundaryOutput struct{ *pulumi.OutputState }
+
+func (TestTemplateTestBoundaryOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestTemplateTestBoundary)(nil)).Elem()
+}
+
+func (o TestTemplateTestBoundaryOutput) ToTestTemplateTestBoundaryOutput() TestTemplateTestBoundaryOutput {
+	return o
+}
+
+func (o TestTemplateTestBoundaryOutput) ToTestTemplateTestBoundaryOutputWithContext(ctx context.Context) TestTemplateTestBoundaryOutput {
+	return o
+}
+
+func (o TestTemplateTestBoundaryOutput) ToTestTemplateTestBoundaryPtrOutput() TestTemplateTestBoundaryPtrOutput {
+	return o.ToTestTemplateTestBoundaryPtrOutputWithContext(context.Background())
+}
+
+func (o TestTemplateTestBoundaryOutput) ToTestTemplateTestBoundaryPtrOutputWithContext(ctx context.Context) TestTemplateTestBoundaryPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v TestTemplateTestBoundary) *TestTemplateTestBoundary {
+		return &v
+	}).(TestTemplateTestBoundaryPtrOutput)
+}
+
+func (o TestTemplateTestBoundaryOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o TestTemplateTestBoundaryOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e TestTemplateTestBoundary) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o TestTemplateTestBoundaryOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o TestTemplateTestBoundaryOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e TestTemplateTestBoundary) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type TestTemplateTestBoundaryPtrOutput struct{ *pulumi.OutputState }
+
+func (TestTemplateTestBoundaryPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**TestTemplateTestBoundary)(nil)).Elem()
+}
+
+func (o TestTemplateTestBoundaryPtrOutput) ToTestTemplateTestBoundaryPtrOutput() TestTemplateTestBoundaryPtrOutput {
+	return o
+}
+
+func (o TestTemplateTestBoundaryPtrOutput) ToTestTemplateTestBoundaryPtrOutputWithContext(ctx context.Context) TestTemplateTestBoundaryPtrOutput {
+	return o
+}
+
+func (o TestTemplateTestBoundaryPtrOutput) Elem() TestTemplateTestBoundaryOutput {
+	return o.ApplyT(func(v *TestTemplateTestBoundary) TestTemplateTestBoundary {
+		if v != nil {
+			return *v
+		}
+		var ret TestTemplateTestBoundary
+		return ret
+	}).(TestTemplateTestBoundaryOutput)
+}
+
+func (o TestTemplateTestBoundaryPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o TestTemplateTestBoundaryPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *TestTemplateTestBoundary) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// TestTemplateTestBoundaryInput is an input type that accepts values of the TestTemplateTestBoundary enum
+// A concrete instance of `TestTemplateTestBoundaryInput` can be one of the following:
+//
+//	TestTemplateTestBoundaryAvailabilityZone
+//	TestTemplateTestBoundaryRegion
+//	TestTemplateTestBoundaryMultiRegion
+type TestTemplateTestBoundaryInput interface {
+	pulumi.Input
+
+	ToTestTemplateTestBoundaryOutput() TestTemplateTestBoundaryOutput
+	ToTestTemplateTestBoundaryOutputWithContext(context.Context) TestTemplateTestBoundaryOutput
+}
+
+var testTemplateTestBoundaryPtrType = reflect.TypeOf((**TestTemplateTestBoundary)(nil)).Elem()
+
+type TestTemplateTestBoundaryPtrInput interface {
+	pulumi.Input
+
+	ToTestTemplateTestBoundaryPtrOutput() TestTemplateTestBoundaryPtrOutput
+	ToTestTemplateTestBoundaryPtrOutputWithContext(context.Context) TestTemplateTestBoundaryPtrOutput
+}
+
+type testTemplateTestBoundaryPtr string
+
+func TestTemplateTestBoundaryPtr(v string) TestTemplateTestBoundaryPtrInput {
+	return (*testTemplateTestBoundaryPtr)(&v)
+}
+
+func (*testTemplateTestBoundaryPtr) ElementType() reflect.Type {
+	return testTemplateTestBoundaryPtrType
+}
+
+func (in *testTemplateTestBoundaryPtr) ToTestTemplateTestBoundaryPtrOutput() TestTemplateTestBoundaryPtrOutput {
+	return pulumi.ToOutput(in).(TestTemplateTestBoundaryPtrOutput)
+}
+
+func (in *testTemplateTestBoundaryPtr) ToTestTemplateTestBoundaryPtrOutputWithContext(ctx context.Context) TestTemplateTestBoundaryPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(TestTemplateTestBoundaryPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyMultiAzTargetsDisasterRecoveryApproachInput)(nil)).Elem(), PolicyMultiAzTargetsDisasterRecoveryApproach("ACTIVE_ACTIVE"))
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyMultiAzTargetsDisasterRecoveryApproachPtrInput)(nil)).Elem(), PolicyMultiAzTargetsDisasterRecoveryApproach("ACTIVE_ACTIVE"))
@@ -960,6 +1294,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceEksLabelSelectorRequirementOperatorPtrInput)(nil)).Elem(), ServiceEksLabelSelectorRequirementOperator("IN"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceFunctionCriticalityInput)(nil)).Elem(), ServiceFunctionCriticality("PRIMARY"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceFunctionCriticalityPtrInput)(nil)).Elem(), ServiceFunctionCriticality("PRIMARY"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TestTemplateEvaluationCriteriaInput)(nil)).Elem(), TestTemplateEvaluationCriteria("RTO"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TestTemplateEvaluationCriteriaPtrInput)(nil)).Elem(), TestTemplateEvaluationCriteria("RTO"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TestTemplateTestBoundaryInput)(nil)).Elem(), TestTemplateTestBoundary("AVAILABILITY_ZONE"))
+	pulumi.RegisterInputType(reflect.TypeOf((*TestTemplateTestBoundaryPtrInput)(nil)).Elem(), TestTemplateTestBoundary("AVAILABILITY_ZONE"))
 	pulumi.RegisterOutputType(PolicyMultiAzTargetsDisasterRecoveryApproachOutput{})
 	pulumi.RegisterOutputType(PolicyMultiAzTargetsDisasterRecoveryApproachPtrOutput{})
 	pulumi.RegisterOutputType(PolicyMultiRegionTargetsDisasterRecoveryApproachOutput{})
@@ -972,4 +1310,8 @@ func init() {
 	pulumi.RegisterOutputType(ServiceFunctionCriticalityPtrOutput{})
 	pulumi.RegisterOutputType(ServiceFunctionSourceOutput{})
 	pulumi.RegisterOutputType(ServiceFunctionSourcePtrOutput{})
+	pulumi.RegisterOutputType(TestTemplateEvaluationCriteriaOutput{})
+	pulumi.RegisterOutputType(TestTemplateEvaluationCriteriaPtrOutput{})
+	pulumi.RegisterOutputType(TestTemplateTestBoundaryOutput{})
+	pulumi.RegisterOutputType(TestTemplateTestBoundaryPtrOutput{})
 }

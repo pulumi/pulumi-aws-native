@@ -3536,6 +3536,46 @@
       }
     }
   },
+  "aws-native:cloudwatch:AnomalyDetector": {
+    "cfTypeName": "AWS::CloudWatch::AnomalyDetector",
+    "properties": {
+      "configuration": {
+        "$ref": "#/types/aws-native:cloudwatch:AnomalyDetectorMetricConfiguration",
+        "description": "Specifies details about how the anomaly detection model is to be trained, including time ranges to exclude when training and updating the model. The configuration can also include the time zone to use for the metric."
+      },
+      "dimensions": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:cloudwatch:AnomalyDetectorDimension"
+        },
+        "description": "The dimensions of the metric associated with the anomaly detection band."
+      },
+      "metricCharacteristics": {
+        "$ref": "#/types/aws-native:cloudwatch:AnomalyDetectorMetricCharacteristics",
+        "description": "Use this object to include parameters to provide information about your metric to CloudWatch to help it build more accurate anomaly detection models. Currently, it includes the `PeriodicSpikes` parameter."
+      },
+      "metricMathAnomalyDetector": {
+        "$ref": "#/types/aws-native:cloudwatch:AnomalyDetectorMetricMathAnomalyDetector",
+        "description": "The CloudWatch metric math expression for this anomaly detector."
+      },
+      "metricName": {
+        "type": "string",
+        "description": "The name of the metric associated with the anomaly detection band."
+      },
+      "namespace": {
+        "type": "string",
+        "description": "The namespace of the metric associated with the anomaly detection band."
+      },
+      "singleMetricAnomalyDetector": {
+        "$ref": "#/types/aws-native:cloudwatch:AnomalyDetectorSingleMetricAnomalyDetector",
+        "description": "The CloudWatch metric and statistic for this anomaly detector."
+      },
+      "stat": {
+        "type": "string",
+        "description": "The statistic of the metric associated with the anomaly detection band."
+      }
+    }
+  },
   "aws-native:cloudwatch:MetricDataQueryDefinition": {
     "cfTypeName": "AWS::CloudWatch::MetricDataQueryDefinition",
     "properties": {
@@ -4714,6 +4754,31 @@
       "uri": {
         "type": "string",
         "description": "The URI of the S3 bucket or any other type of data source."
+      }
+    }
+  },
+  "aws-native:customerprofiles:IntentDefinition": {
+    "cfTypeName": "AWS::CustomerProfiles::IntentDefinition",
+    "properties": {
+      "domainName": {
+        "type": "string"
+      },
+      "intentDomain": {
+        "$ref": "#/types/aws-native:customerprofiles:IntentDefinitionIntentDomain"
+      },
+      "intents": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:customerprofiles:IntentDefinitionIntentConfig"
+        },
+        "description": "The list of intent type configurations for this intent domain."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:index:Tag"
+        },
+        "description": "The tags used to organize, track, or control access for this resource."
       }
     }
   },
@@ -6036,6 +6101,9 @@
         "type": "integer",
         "description": "**[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days."
       },
+      "crossRegionCopyConfiguration": {
+        "$ref": "#/types/aws-native:dlm:LifecyclePolicyCrossRegionCopyConfiguration"
+      },
       "crossRegionCopyTargets": {
         "type": "array",
         "items": {
@@ -6062,6 +6130,10 @@
       "extendDeletion": {
         "type": "boolean",
         "description": "**[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state."
+      },
+      "policyClass": {
+        "type": "string",
+        "description": "The policy classification. Currently supported values:\n\n* `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`."
       },
       "policyDetails": {
         "$ref": "#/types/aws-native:dlm:LifecyclePolicyPolicyDetails",
@@ -6444,6 +6516,143 @@
       "taskData": {
         "type": "string",
         "description": "Supplemental information that the task requires to migrate the data for certain source and target endpoints."
+      }
+    }
+  },
+  "aws-native:docdb:DbCluster": {
+    "cfTypeName": "AWS::DocDB::DBCluster",
+    "properties": {
+      "availabilityZones": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "A list of Amazon EC2 Availability Zones that instances in the cluster can be created in."
+      },
+      "backupRetentionPeriod": {
+        "type": "integer",
+        "description": "The number of days for which automated backups are retained. You must specify a minimum value of 1."
+      },
+      "copyTagsToSnapshot": {
+        "type": "boolean",
+        "description": "Set to true to copy all tags from the source cluster snapshot to the target cluster snapshot, and otherwise false. The default is false."
+      },
+      "dbClusterIdentifier": {
+        "type": "string",
+        "description": "The cluster identifier. This parameter is stored as a lowercase string."
+      },
+      "dbClusterParameterGroupName": {
+        "type": "string",
+        "description": "The name of the cluster parameter group to associate with this cluster."
+      },
+      "dbSubnetGroupName": {
+        "type": "string",
+        "description": "A subnet group to associate with this cluster."
+      },
+      "deletionProtection": {
+        "type": "boolean",
+        "description": "Protects clusters from being accidentally deleted. If enabled, the cluster cannot be deleted unless it is modified and DeletionProtection is disabled."
+      },
+      "enableCloudwatchLogsExports": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "The list of log types that need to be enabled for exporting to Amazon CloudWatch Logs. You can enable audit logs or profiler logs."
+      },
+      "engineVersion": {
+        "type": "string",
+        "description": "The version number of the database engine to use."
+      },
+      "globalClusterIdentifier": {
+        "type": "string",
+        "description": "The cluster identifier of the new global cluster."
+      },
+      "kmsKeyId": {
+        "type": "string",
+        "description": "The AWS KMS key identifier for an encrypted cluster."
+      },
+      "manageMasterUserPassword": {
+        "type": "boolean",
+        "description": "Specifies whether to manage the master user password with Amazon Web Services Secrets Manager."
+      },
+      "masterUserPassword": {
+        "type": "string",
+        "description": "The password for the master database user."
+      },
+      "masterUserSecretKmsKeyId": {
+        "type": "string",
+        "description": "The Amazon Web Services KMS key identifier to encrypt a secret that is automatically generated and managed in Amazon Web Services Secrets Manager."
+      },
+      "masterUsername": {
+        "type": "string",
+        "description": "The name of the master user for the cluster."
+      },
+      "networkType": {
+        "type": "string",
+        "description": "The network type of the cluster.\n\nThe network type is determined by the `DBSubnetGroup` specified for the cluster. A `DBSubnetGroup` can support only the IPv4 protocol or the IPv4 and the IPv6 protocols ( `DUAL` ).\n\nFor more information, see [DocumentDB clusters in a VPC](https://docs.aws.amazon.com/documentdb/latest/developerguide/vpc-clusters.html) in the Amazon DocumentDB Developer Guide.\n\nValid Values: `IPV4` | `DUAL`"
+      },
+      "port": {
+        "type": "integer",
+        "description": "Specifies the port that the database engine is listening on."
+      },
+      "preferredBackupWindow": {
+        "type": "string",
+        "description": "The daily time range during which automated backups are created if automated backups are enabled using the BackupRetentionPeriod parameter."
+      },
+      "preferredMaintenanceWindow": {
+        "type": "string",
+        "description": "The weekly time range during which system maintenance can occur, in Universal Coordinated Time (UTC)."
+      },
+      "restoreToTime": {
+        "type": "string",
+        "description": "The date and time to restore the cluster to."
+      },
+      "restoreType": {
+        "type": "string",
+        "description": "The type of restore to be performed."
+      },
+      "rotateMasterUserPassword": {
+        "type": "boolean",
+        "description": "Specifies whether to rotate the secret managed by Amazon Web Services Secrets Manager for the master user password. The value of this property is applied whenever CFN updates the resource, whether this property is changed or another property is changed. Setting this `false` then `true` can be used to trigger a rotation (and `false` if you do not intend other updates to rotate)."
+      },
+      "serverlessV2ScalingConfiguration": {
+        "$ref": "#/types/aws-native:docdb:DbClusterServerlessV2ScalingConfiguration",
+        "description": "Property description not available."
+      },
+      "snapshotIdentifier": {
+        "type": "string",
+        "description": "The identifier for the snapshot or cluster snapshot to restore from."
+      },
+      "sourceDbClusterIdentifier": {
+        "type": "string",
+        "description": "The identifier of the source cluster from which to restore."
+      },
+      "storageEncrypted": {
+        "type": "boolean",
+        "description": "Specifies whether the cluster is encrypted."
+      },
+      "storageType": {
+        "type": "string",
+        "description": "The storage type to associate with the DB cluster."
+      },
+      "tags": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:index:Tag"
+        },
+        "description": "The tags to be assigned to the cluster."
+      },
+      "useLatestRestorableTime": {
+        "type": "boolean",
+        "description": "A value that is set to true to restore the cluster to the latest restorable backup time, and false otherwise."
+      },
+      "vpcSecurityGroupIds": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "A list of EC2 VPC security groups to associate with this cluster."
       }
     }
   },
@@ -14424,6 +14633,38 @@
       }
     }
   },
+  "aws-native:lakeformation:Permissions": {
+    "cfTypeName": "AWS::LakeFormation::Permissions",
+    "properties": {
+      "dataLakePrincipal": {
+        "$ref": "#/types/aws-native:lakeformation:PermissionsDataLakePrincipal",
+        "description": "The AWS Lake Formation principal."
+      },
+      "permissions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "The permissions granted or revoked.",
+        "language": {
+          "csharp": {
+            "name": "PermissionsValue"
+          }
+        }
+      },
+      "permissionsWithGrantOption": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Indicates the ability to grant permissions (as a subset of permissions granted)."
+      },
+      "resource": {
+        "$ref": "#/types/aws-native:lakeformation:PermissionsResource",
+        "description": "A structure for the resource."
+      }
+    }
+  },
   "aws-native:lakeformation:PrincipalPermissions": {
     "cfTypeName": "AWS::LakeFormation::PrincipalPermissions",
     "properties": {
@@ -14802,7 +15043,8 @@
         "description": "The policy document you want to add to your LAM resource. This is formatted as a JSON string.\n For more information, see [Working with resource-based policies in](https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html) in the *Developer Guide*.\n\nSearch the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::Lambda::ResourcePolicy` for more information about the expected schema for this property."
       },
       "resourceArn": {
-        "type": "string"
+        "type": "string",
+        "description": "The Amazon Resource Name (ARN) of the LAM resource you want to add the policy to. You can specify one of the following resource types:\n  +  *event function* – A qualified or unqualified event function ARN.\n Pattern: ``^(arn:(aws[a-zA-Z-]*)?:lambda:)?([a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:)?(\\d{12}:)?(function:)?([a-zA-Z0-9-_]+)(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_]+))?$``\n  +  *web function* – A web function ARN. Web function ARNs don't have a qualified form.\n Pattern: ``^(?:arn:(?:aws[a-zA-Z-]*)?:lambda:)?(?:[a-z]{2}(?:(?:-gov)|(?:-iso(?:[a-z]?)))?-[a-z]+-\\d{1}:)?(?:\\d{12}:)?web-function/[a-zA-Z0-9-_]+$``\n  \n The value must be a complete ARN, and the operation does not accept wildcard characters."
       }
     }
   },
@@ -18108,6 +18350,13 @@
       "permissionArn": {
         "type": "string",
         "description": "Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share."
+      },
+      "permissionTemplateParameters": {
+        "type": "array",
+        "items": {
+          "$ref": "#/types/aws-native:ram:PermissionAssociationPermissionTemplateParameter"
+        },
+        "description": "Specifies the template parameter name and value inputs for a managed permission associated with the resource share."
       },
       "replace": {
         "type": "boolean",

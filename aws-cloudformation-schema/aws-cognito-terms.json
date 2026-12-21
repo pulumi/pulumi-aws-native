@@ -33,10 +33,16 @@
           "pattern" : "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$",
           "minLength" : 1,
           "maxLength" : 1024
+        },
+        "^cognito:dutch$" : {
+          "type" : "string",
+          "pattern" : "^[\\p{L}\\p{M}\\p{S}\\p{N}\\p{P}]+$",
+          "minLength" : 1,
+          "maxLength" : 1024
         }
       },
       "minProperties" : 1,
-      "maxProperties" : 12,
+      "maxProperties" : 13,
       "additionalProperties" : false
     }
   },

@@ -25,6 +25,11 @@ export const getSystem: typeof import("./getSystem").getSystem = null as any;
 export const getSystemOutput: typeof import("./getSystem").getSystemOutput = null as any;
 utilities.lazyLoad(exports, ["getSystem","getSystemOutput"], () => require("./getSystem"));
 
+export { GetTestTemplateArgs, GetTestTemplateResult, GetTestTemplateOutputArgs } from "./getTestTemplate";
+export const getTestTemplate: typeof import("./getTestTemplate").getTestTemplate = null as any;
+export const getTestTemplateOutput: typeof import("./getTestTemplate").getTestTemplateOutput = null as any;
+utilities.lazyLoad(exports, ["getTestTemplate","getTestTemplateOutput"], () => require("./getTestTemplate"));
+
 export { GetUserJourneyArgs, GetUserJourneyResult, GetUserJourneyOutputArgs } from "./getUserJourney";
 export const getUserJourney: typeof import("./getUserJourney").getUserJourney = null as any;
 export const getUserJourneyOutput: typeof import("./getUserJourney").getUserJourneyOutput = null as any;
@@ -50,6 +55,11 @@ export type System = import("./system").System;
 export const System: typeof import("./system").System = null as any;
 utilities.lazyLoad(exports, ["System"], () => require("./system"));
 
+export { TestTemplateArgs } from "./testTemplate";
+export type TestTemplate = import("./testTemplate").TestTemplate;
+export const TestTemplate: typeof import("./testTemplate").TestTemplate = null as any;
+utilities.lazyLoad(exports, ["TestTemplate"], () => require("./testTemplate"));
+
 export { UserJourneyArgs } from "./userJourney";
 export type UserJourney = import("./userJourney").UserJourney;
 export const UserJourney: typeof import("./userJourney").UserJourney = null as any;
@@ -71,6 +81,8 @@ const _module = {
                 return new ServiceFunction(name, <any>undefined, { urn })
             case "aws-native:resiliencehubv2:System":
                 return new System(name, <any>undefined, { urn })
+            case "aws-native:resiliencehubv2:TestTemplate":
+                return new TestTemplate(name, <any>undefined, { urn })
             case "aws-native:resiliencehubv2:UserJourney":
                 return new UserJourney(name, <any>undefined, { urn })
             default:

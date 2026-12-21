@@ -76,6 +76,24 @@ __all__ = [
     'AlertTelemetryRuleArgsDict',
     'AlertTriggerArgs',
     'AlertTriggerArgsDict',
+    'AnomalyDetectorDimensionArgs',
+    'AnomalyDetectorDimensionArgsDict',
+    'AnomalyDetectorMetricArgs',
+    'AnomalyDetectorMetricArgsDict',
+    'AnomalyDetectorMetricCharacteristicsArgs',
+    'AnomalyDetectorMetricCharacteristicsArgsDict',
+    'AnomalyDetectorMetricConfigurationArgs',
+    'AnomalyDetectorMetricConfigurationArgsDict',
+    'AnomalyDetectorMetricDataQueryArgs',
+    'AnomalyDetectorMetricDataQueryArgsDict',
+    'AnomalyDetectorMetricMathAnomalyDetectorArgs',
+    'AnomalyDetectorMetricMathAnomalyDetectorArgsDict',
+    'AnomalyDetectorMetricStatArgs',
+    'AnomalyDetectorMetricStatArgsDict',
+    'AnomalyDetectorRangeArgs',
+    'AnomalyDetectorRangeArgsDict',
+    'AnomalyDetectorSingleMetricAnomalyDetectorArgs',
+    'AnomalyDetectorSingleMetricAnomalyDetectorArgsDict',
     'CompositeAlarmActionConfigurationArgs',
     'CompositeAlarmActionConfigurationArgsDict',
     'CompositeAlarmAlarmTagsPropagationArgs',
@@ -2153,6 +2171,693 @@ class AlertTriggerArgs:
     @state_values.setter
     def state_values(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AlertTriggerStateValuesItem']]]]):
         pulumi.set(self, "state_values", value)
+
+
+class AnomalyDetectorDimensionArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the dimension.
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    The value of the dimension. Dimension values must contain only ASCII characters and must include at least one non-whitespace character. ASCII control characters are not supported as part of dimension values.
+    """
+
+@pulumi.input_type
+class AnomalyDetectorDimensionArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] name: The name of the dimension.
+        :param pulumi.Input[_builtins.str] value: The value of the dimension. Dimension values must contain only ASCII characters and must include at least one non-whitespace character. ASCII control characters are not supported as part of dimension values.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the dimension.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The value of the dimension. Dimension values must contain only ASCII characters and must include at least one non-whitespace character. ASCII control characters are not supported as part of dimension values.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+
+class AnomalyDetectorMetricArgsDict(TypedDict):
+    metric_name: pulumi.Input[_builtins.str]
+    """
+    The name of the metric. This is a required field.
+    """
+    namespace: pulumi.Input[_builtins.str]
+    """
+    The namespace of the metric.
+    """
+    dimensions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorDimensionArgsDict']]]]]
+    """
+    The dimensions for the metric.
+    """
+
+@pulumi.input_type
+class AnomalyDetectorMetricArgs:
+    def __init__(__self__, *,
+                 metric_name: pulumi.Input[_builtins.str],
+                 namespace: pulumi.Input[_builtins.str],
+                 dimensions: pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorDimensionArgs']]]] = None):
+        """
+        :param pulumi.Input[_builtins.str] metric_name: The name of the metric. This is a required field.
+        :param pulumi.Input[_builtins.str] namespace: The namespace of the metric.
+        :param pulumi.Input[Sequence[pulumi.Input['AnomalyDetectorDimensionArgs']]] dimensions: The dimensions for the metric.
+        """
+        pulumi.set(__self__, "metric_name", metric_name)
+        pulumi.set(__self__, "namespace", namespace)
+        if dimensions is not None:
+            pulumi.set(__self__, "dimensions", dimensions)
+
+    @_builtins.property
+    @pulumi.getter(name="metricName")
+    def metric_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the metric. This is a required field.
+        """
+        return pulumi.get(self, "metric_name")
+
+    @metric_name.setter
+    def metric_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "metric_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def namespace(self) -> pulumi.Input[_builtins.str]:
+        """
+        The namespace of the metric.
+        """
+        return pulumi.get(self, "namespace")
+
+    @namespace.setter
+    def namespace(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "namespace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def dimensions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorDimensionArgs']]]]:
+        """
+        The dimensions for the metric.
+        """
+        return pulumi.get(self, "dimensions")
+
+    @dimensions.setter
+    def dimensions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorDimensionArgs']]]]):
+        pulumi.set(self, "dimensions", value)
+
+
+class AnomalyDetectorMetricCharacteristicsArgsDict(TypedDict):
+    periodic_spikes: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Set this parameter to true if values for this metric consistently include spikes that should not be considered to be anomalies. With this set to true, CloudWatch will expect to see spikes that occurred consistently during the model training period, and won't flag future similar spikes as anomalies.
+    """
+
+@pulumi.input_type
+class AnomalyDetectorMetricCharacteristicsArgs:
+    def __init__(__self__, *,
+                 periodic_spikes: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.bool] periodic_spikes: Set this parameter to true if values for this metric consistently include spikes that should not be considered to be anomalies. With this set to true, CloudWatch will expect to see spikes that occurred consistently during the model training period, and won't flag future similar spikes as anomalies.
+        """
+        if periodic_spikes is not None:
+            pulumi.set(__self__, "periodic_spikes", periodic_spikes)
+
+    @_builtins.property
+    @pulumi.getter(name="periodicSpikes")
+    def periodic_spikes(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Set this parameter to true if values for this metric consistently include spikes that should not be considered to be anomalies. With this set to true, CloudWatch will expect to see spikes that occurred consistently during the model training period, and won't flag future similar spikes as anomalies.
+        """
+        return pulumi.get(self, "periodic_spikes")
+
+    @periodic_spikes.setter
+    def periodic_spikes(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "periodic_spikes", value)
+
+
+class AnomalyDetectorMetricConfigurationArgsDict(TypedDict):
+    adaptation_speed: NotRequired[pulumi.Input[Optional['AnomalyDetectorMetricConfigurationAdaptationSpeed']]]
+    excluded_time_ranges: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorRangeArgsDict']]]]]
+    metric_time_zone: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    outlier_filtering_strength: NotRequired[pulumi.Input[Optional['AnomalyDetectorMetricConfigurationOutlierFilteringStrength']]]
+
+@pulumi.input_type
+class AnomalyDetectorMetricConfigurationArgs:
+    def __init__(__self__, *,
+                 adaptation_speed: pulumi.Input[Optional['AnomalyDetectorMetricConfigurationAdaptationSpeed']] = None,
+                 excluded_time_ranges: pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorRangeArgs']]]] = None,
+                 metric_time_zone: pulumi.Input[Optional[_builtins.str]] = None,
+                 outlier_filtering_strength: pulumi.Input[Optional['AnomalyDetectorMetricConfigurationOutlierFilteringStrength']] = None):
+        if adaptation_speed is not None:
+            pulumi.set(__self__, "adaptation_speed", adaptation_speed)
+        if excluded_time_ranges is not None:
+            pulumi.set(__self__, "excluded_time_ranges", excluded_time_ranges)
+        if metric_time_zone is not None:
+            pulumi.set(__self__, "metric_time_zone", metric_time_zone)
+        if outlier_filtering_strength is not None:
+            pulumi.set(__self__, "outlier_filtering_strength", outlier_filtering_strength)
+
+    @_builtins.property
+    @pulumi.getter(name="adaptationSpeed")
+    def adaptation_speed(self) -> pulumi.Input[Optional['AnomalyDetectorMetricConfigurationAdaptationSpeed']]:
+        return pulumi.get(self, "adaptation_speed")
+
+    @adaptation_speed.setter
+    def adaptation_speed(self, value: pulumi.Input[Optional['AnomalyDetectorMetricConfigurationAdaptationSpeed']]):
+        pulumi.set(self, "adaptation_speed", value)
+
+    @_builtins.property
+    @pulumi.getter(name="excludedTimeRanges")
+    def excluded_time_ranges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorRangeArgs']]]]:
+        return pulumi.get(self, "excluded_time_ranges")
+
+    @excluded_time_ranges.setter
+    def excluded_time_ranges(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorRangeArgs']]]]):
+        pulumi.set(self, "excluded_time_ranges", value)
+
+    @_builtins.property
+    @pulumi.getter(name="metricTimeZone")
+    def metric_time_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "metric_time_zone")
+
+    @metric_time_zone.setter
+    def metric_time_zone(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "metric_time_zone", value)
+
+    @_builtins.property
+    @pulumi.getter(name="outlierFilteringStrength")
+    def outlier_filtering_strength(self) -> pulumi.Input[Optional['AnomalyDetectorMetricConfigurationOutlierFilteringStrength']]:
+        return pulumi.get(self, "outlier_filtering_strength")
+
+    @outlier_filtering_strength.setter
+    def outlier_filtering_strength(self, value: pulumi.Input[Optional['AnomalyDetectorMetricConfigurationOutlierFilteringStrength']]):
+        pulumi.set(self, "outlier_filtering_strength", value)
+
+
+class AnomalyDetectorMetricDataQueryArgsDict(TypedDict):
+    id: pulumi.Input[_builtins.str]
+    """
+    A short name used to tie this object to the results in the response. This name must be unique within a single call to `GetMetricData` . If you are performing math expressions on this set of data, this name represents that data and can serve as a variable in the mathematical expression. The valid characters are letters, numbers, and underscore. The first character must be a lowercase letter.
+    """
+    account_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the account where the metrics are located.
+
+    If you are performing a `GetMetricData` operation in a monitoring account, use this to specify which account to retrieve this metric from.
+
+    If you are performing a `PutMetricAlarm` operation, use this to specify which account contains the metric that the alarm is watching.
+    """
+    expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    This field can contain either a Metrics Insights query, or a metric math expression to be performed on the returned data. For more information about Metrics Insights queries, see [Metrics Insights query components and syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-metrics-insights-querylanguage) in the *Amazon CloudWatch User Guide* .
+
+    A math expression can use the `Id` of the other metrics or queries to refer to those metrics, and can also use the `Id` of other expressions to use the result of those expressions. For more information about metric math expressions, see [Metric Math Syntax and Functions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html#metric-math-syntax) in the *Amazon CloudWatch User Guide* .
+
+    Within each MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+    """
+    label: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A human-readable label for this metric or expression. This is especially useful if this is an expression, so that you know what the value represents. If the metric or expression is shown in a CloudWatch dashboard widget, the label is shown. If Label is omitted, CloudWatch generates a default.
+
+    You can put dynamic expressions into a label, so that it is more descriptive. For more information, see [Using Dynamic Labels](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/graph-dynamic-labels.html) .
+    """
+    metric_stat: NotRequired[pulumi.Input[Optional['AnomalyDetectorMetricStatArgsDict']]]
+    """
+    The metric to be returned, along with statistics, period, and units. Use this parameter only if this object is retrieving a metric and not performing a math expression on returned data.
+
+    Within one MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+    """
+    period: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` operation that includes a `StorageResolution of 1 second` .
+    """
+    return_data: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    When used in `GetMetricData` , this option indicates whether to return the timestamps and raw data values of this metric. If you are performing this call just to do math expressions and do not also need the raw data returned, you can specify `false` . If you omit this, the default of `true` is used.
+
+    When used in `PutMetricAlarm` , specify `true` for the one expression result to use as the alarm. For all other metrics and expressions in the same `PutMetricAlarm` operation, specify `ReturnData` as False.
+    """
+
+@pulumi.input_type
+class AnomalyDetectorMetricDataQueryArgs:
+    def __init__(__self__, *,
+                 id: pulumi.Input[_builtins.str],
+                 account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 expression: pulumi.Input[Optional[_builtins.str]] = None,
+                 label: pulumi.Input[Optional[_builtins.str]] = None,
+                 metric_stat: pulumi.Input[Optional['AnomalyDetectorMetricStatArgs']] = None,
+                 period: pulumi.Input[Optional[_builtins.int]] = None,
+                 return_data: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        :param pulumi.Input[_builtins.str] id: A short name used to tie this object to the results in the response. This name must be unique within a single call to `GetMetricData` . If you are performing math expressions on this set of data, this name represents that data and can serve as a variable in the mathematical expression. The valid characters are letters, numbers, and underscore. The first character must be a lowercase letter.
+        :param pulumi.Input[_builtins.str] account_id: The ID of the account where the metrics are located.
+               
+               If you are performing a `GetMetricData` operation in a monitoring account, use this to specify which account to retrieve this metric from.
+               
+               If you are performing a `PutMetricAlarm` operation, use this to specify which account contains the metric that the alarm is watching.
+        :param pulumi.Input[_builtins.str] expression: This field can contain either a Metrics Insights query, or a metric math expression to be performed on the returned data. For more information about Metrics Insights queries, see [Metrics Insights query components and syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-metrics-insights-querylanguage) in the *Amazon CloudWatch User Guide* .
+               
+               A math expression can use the `Id` of the other metrics or queries to refer to those metrics, and can also use the `Id` of other expressions to use the result of those expressions. For more information about metric math expressions, see [Metric Math Syntax and Functions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html#metric-math-syntax) in the *Amazon CloudWatch User Guide* .
+               
+               Within each MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+        :param pulumi.Input[_builtins.str] label: A human-readable label for this metric or expression. This is especially useful if this is an expression, so that you know what the value represents. If the metric or expression is shown in a CloudWatch dashboard widget, the label is shown. If Label is omitted, CloudWatch generates a default.
+               
+               You can put dynamic expressions into a label, so that it is more descriptive. For more information, see [Using Dynamic Labels](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/graph-dynamic-labels.html) .
+        :param pulumi.Input['AnomalyDetectorMetricStatArgs'] metric_stat: The metric to be returned, along with statistics, period, and units. Use this parameter only if this object is retrieving a metric and not performing a math expression on returned data.
+               
+               Within one MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+        :param pulumi.Input[_builtins.int] period: The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` operation that includes a `StorageResolution of 1 second` .
+        :param pulumi.Input[_builtins.bool] return_data: When used in `GetMetricData` , this option indicates whether to return the timestamps and raw data values of this metric. If you are performing this call just to do math expressions and do not also need the raw data returned, you can specify `false` . If you omit this, the default of `true` is used.
+               
+               When used in `PutMetricAlarm` , specify `true` for the one expression result to use as the alarm. For all other metrics and expressions in the same `PutMetricAlarm` operation, specify `ReturnData` as False.
+        """
+        pulumi.set(__self__, "id", id)
+        if account_id is not None:
+            pulumi.set(__self__, "account_id", account_id)
+        if expression is not None:
+            pulumi.set(__self__, "expression", expression)
+        if label is not None:
+            pulumi.set(__self__, "label", label)
+        if metric_stat is not None:
+            pulumi.set(__self__, "metric_stat", metric_stat)
+        if period is not None:
+            pulumi.set(__self__, "period", period)
+        if return_data is not None:
+            pulumi.set(__self__, "return_data", return_data)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> pulumi.Input[_builtins.str]:
+        """
+        A short name used to tie this object to the results in the response. This name must be unique within a single call to `GetMetricData` . If you are performing math expressions on this set of data, this name represents that data and can serve as a variable in the mathematical expression. The valid characters are letters, numbers, and underscore. The first character must be a lowercase letter.
+        """
+        return pulumi.get(self, "id")
+
+    @id.setter
+    def id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the account where the metrics are located.
+
+        If you are performing a `GetMetricData` operation in a monitoring account, use this to specify which account to retrieve this metric from.
+
+        If you are performing a `PutMetricAlarm` operation, use this to specify which account contains the metric that the alarm is watching.
+        """
+        return pulumi.get(self, "account_id")
+
+    @account_id.setter
+    def account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        This field can contain either a Metrics Insights query, or a metric math expression to be performed on the returned data. For more information about Metrics Insights queries, see [Metrics Insights query components and syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-metrics-insights-querylanguage) in the *Amazon CloudWatch User Guide* .
+
+        A math expression can use the `Id` of the other metrics or queries to refer to those metrics, and can also use the `Id` of other expressions to use the result of those expressions. For more information about metric math expressions, see [Metric Math Syntax and Functions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html#metric-math-syntax) in the *Amazon CloudWatch User Guide* .
+
+        Within each MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+        """
+        return pulumi.get(self, "expression")
+
+    @expression.setter
+    def expression(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "expression", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def label(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A human-readable label for this metric or expression. This is especially useful if this is an expression, so that you know what the value represents. If the metric or expression is shown in a CloudWatch dashboard widget, the label is shown. If Label is omitted, CloudWatch generates a default.
+
+        You can put dynamic expressions into a label, so that it is more descriptive. For more information, see [Using Dynamic Labels](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/graph-dynamic-labels.html) .
+        """
+        return pulumi.get(self, "label")
+
+    @label.setter
+    def label(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "label", value)
+
+    @_builtins.property
+    @pulumi.getter(name="metricStat")
+    def metric_stat(self) -> pulumi.Input[Optional['AnomalyDetectorMetricStatArgs']]:
+        """
+        The metric to be returned, along with statistics, period, and units. Use this parameter only if this object is retrieving a metric and not performing a math expression on returned data.
+
+        Within one MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+        """
+        return pulumi.get(self, "metric_stat")
+
+    @metric_stat.setter
+    def metric_stat(self, value: pulumi.Input[Optional['AnomalyDetectorMetricStatArgs']]):
+        pulumi.set(self, "metric_stat", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def period(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` operation that includes a `StorageResolution of 1 second` .
+        """
+        return pulumi.get(self, "period")
+
+    @period.setter
+    def period(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "period", value)
+
+    @_builtins.property
+    @pulumi.getter(name="returnData")
+    def return_data(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        When used in `GetMetricData` , this option indicates whether to return the timestamps and raw data values of this metric. If you are performing this call just to do math expressions and do not also need the raw data returned, you can specify `false` . If you omit this, the default of `true` is used.
+
+        When used in `PutMetricAlarm` , specify `true` for the one expression result to use as the alarm. For all other metrics and expressions in the same `PutMetricAlarm` operation, specify `ReturnData` as False.
+        """
+        return pulumi.get(self, "return_data")
+
+    @return_data.setter
+    def return_data(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "return_data", value)
+
+
+class AnomalyDetectorMetricMathAnomalyDetectorArgsDict(TypedDict):
+    metric_data_queries: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorMetricDataQueryArgsDict']]]]]
+    """
+    An array of metric data query structures that enables you to create an anomaly detector based on the result of a metric math expression. Each item in `MetricDataQueries` gets a metric or performs a math expression. One item in `MetricDataQueries` is the expression that provides the time series that the anomaly detector uses as input. Designate the expression by setting `ReturnData` to `true` for this object in the array. For all other expressions and metrics, set `ReturnData` to `false` . The designated expression must return a single time series.
+    """
+
+@pulumi.input_type
+class AnomalyDetectorMetricMathAnomalyDetectorArgs:
+    def __init__(__self__, *,
+                 metric_data_queries: pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorMetricDataQueryArgs']]]] = None):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['AnomalyDetectorMetricDataQueryArgs']]] metric_data_queries: An array of metric data query structures that enables you to create an anomaly detector based on the result of a metric math expression. Each item in `MetricDataQueries` gets a metric or performs a math expression. One item in `MetricDataQueries` is the expression that provides the time series that the anomaly detector uses as input. Designate the expression by setting `ReturnData` to `true` for this object in the array. For all other expressions and metrics, set `ReturnData` to `false` . The designated expression must return a single time series.
+        """
+        if metric_data_queries is not None:
+            pulumi.set(__self__, "metric_data_queries", metric_data_queries)
+
+    @_builtins.property
+    @pulumi.getter(name="metricDataQueries")
+    def metric_data_queries(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorMetricDataQueryArgs']]]]:
+        """
+        An array of metric data query structures that enables you to create an anomaly detector based on the result of a metric math expression. Each item in `MetricDataQueries` gets a metric or performs a math expression. One item in `MetricDataQueries` is the expression that provides the time series that the anomaly detector uses as input. Designate the expression by setting `ReturnData` to `true` for this object in the array. For all other expressions and metrics, set `ReturnData` to `false` . The designated expression must return a single time series.
+        """
+        return pulumi.get(self, "metric_data_queries")
+
+    @metric_data_queries.setter
+    def metric_data_queries(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorMetricDataQueryArgs']]]]):
+        pulumi.set(self, "metric_data_queries", value)
+
+
+class AnomalyDetectorMetricStatArgsDict(TypedDict):
+    metric: pulumi.Input['AnomalyDetectorMetricArgsDict']
+    """
+    The metric to return, including the metric name, namespace, and dimensions.
+    """
+    period: pulumi.Input[_builtins.int]
+    """
+    The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` call that includes a `StorageResolution` of 1 second.
+
+    If the `StartTime` parameter specifies a time stamp that is greater than 3 hours ago, you must specify the period as follows or no data points in that time range is returned:
+
+    - Start time between 3 hours and 15 days ago - Use a multiple of 60 seconds (1 minute).
+    - Start time between 15 and 63 days ago - Use a multiple of 300 seconds (5 minutes).
+    - Start time greater than 63 days ago - Use a multiple of 3600 seconds (1 hour).
+    """
+    stat: pulumi.Input[_builtins.str]
+    """
+    The statistic to return. It can include any CloudWatch statistic or extended statistic.
+    """
+    unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    When you are using a `Put` operation, this defines what unit you want to use when storing the metric.
+
+    In a `Get` operation, if you omit `Unit` then all data that was collected with any unit is returned, along with the corresponding units that were specified when the data was reported to CloudWatch. If you specify a unit, the operation returns only data that was collected with that unit specified. If you specify a unit that does not match the data collected, the results of the operation are null. CloudWatch does not perform unit conversions.
+    """
+
+@pulumi.input_type
+class AnomalyDetectorMetricStatArgs:
+    def __init__(__self__, *,
+                 metric: pulumi.Input['AnomalyDetectorMetricArgs'],
+                 period: pulumi.Input[_builtins.int],
+                 stat: pulumi.Input[_builtins.str],
+                 unit: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input['AnomalyDetectorMetricArgs'] metric: The metric to return, including the metric name, namespace, and dimensions.
+        :param pulumi.Input[_builtins.int] period: The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` call that includes a `StorageResolution` of 1 second.
+               
+               If the `StartTime` parameter specifies a time stamp that is greater than 3 hours ago, you must specify the period as follows or no data points in that time range is returned:
+               
+               - Start time between 3 hours and 15 days ago - Use a multiple of 60 seconds (1 minute).
+               - Start time between 15 and 63 days ago - Use a multiple of 300 seconds (5 minutes).
+               - Start time greater than 63 days ago - Use a multiple of 3600 seconds (1 hour).
+        :param pulumi.Input[_builtins.str] stat: The statistic to return. It can include any CloudWatch statistic or extended statistic.
+        :param pulumi.Input[_builtins.str] unit: When you are using a `Put` operation, this defines what unit you want to use when storing the metric.
+               
+               In a `Get` operation, if you omit `Unit` then all data that was collected with any unit is returned, along with the corresponding units that were specified when the data was reported to CloudWatch. If you specify a unit, the operation returns only data that was collected with that unit specified. If you specify a unit that does not match the data collected, the results of the operation are null. CloudWatch does not perform unit conversions.
+        """
+        pulumi.set(__self__, "metric", metric)
+        pulumi.set(__self__, "period", period)
+        pulumi.set(__self__, "stat", stat)
+        if unit is not None:
+            pulumi.set(__self__, "unit", unit)
+
+    @_builtins.property
+    @pulumi.getter
+    def metric(self) -> pulumi.Input['AnomalyDetectorMetricArgs']:
+        """
+        The metric to return, including the metric name, namespace, and dimensions.
+        """
+        return pulumi.get(self, "metric")
+
+    @metric.setter
+    def metric(self, value: pulumi.Input['AnomalyDetectorMetricArgs']):
+        pulumi.set(self, "metric", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def period(self) -> pulumi.Input[_builtins.int]:
+        """
+        The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` call that includes a `StorageResolution` of 1 second.
+
+        If the `StartTime` parameter specifies a time stamp that is greater than 3 hours ago, you must specify the period as follows or no data points in that time range is returned:
+
+        - Start time between 3 hours and 15 days ago - Use a multiple of 60 seconds (1 minute).
+        - Start time between 15 and 63 days ago - Use a multiple of 300 seconds (5 minutes).
+        - Start time greater than 63 days ago - Use a multiple of 3600 seconds (1 hour).
+        """
+        return pulumi.get(self, "period")
+
+    @period.setter
+    def period(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "period", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def stat(self) -> pulumi.Input[_builtins.str]:
+        """
+        The statistic to return. It can include any CloudWatch statistic or extended statistic.
+        """
+        return pulumi.get(self, "stat")
+
+    @stat.setter
+    def stat(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "stat", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def unit(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        When you are using a `Put` operation, this defines what unit you want to use when storing the metric.
+
+        In a `Get` operation, if you omit `Unit` then all data that was collected with any unit is returned, along with the corresponding units that were specified when the data was reported to CloudWatch. If you specify a unit, the operation returns only data that was collected with that unit specified. If you specify a unit that does not match the data collected, the results of the operation are null. CloudWatch does not perform unit conversions.
+        """
+        return pulumi.get(self, "unit")
+
+    @unit.setter
+    def unit(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "unit", value)
+
+
+class AnomalyDetectorRangeArgsDict(TypedDict):
+    end_time: pulumi.Input[_builtins.str]
+    """
+    The end time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+    """
+    start_time: pulumi.Input[_builtins.str]
+    """
+    The start time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+    """
+
+@pulumi.input_type
+class AnomalyDetectorRangeArgs:
+    def __init__(__self__, *,
+                 end_time: pulumi.Input[_builtins.str],
+                 start_time: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] end_time: The end time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+        :param pulumi.Input[_builtins.str] start_time: The start time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+        """
+        pulumi.set(__self__, "end_time", end_time)
+        pulumi.set(__self__, "start_time", start_time)
+
+    @_builtins.property
+    @pulumi.getter(name="endTime")
+    def end_time(self) -> pulumi.Input[_builtins.str]:
+        """
+        The end time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+        """
+        return pulumi.get(self, "end_time")
+
+    @end_time.setter
+    def end_time(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "end_time", value)
+
+    @_builtins.property
+    @pulumi.getter(name="startTime")
+    def start_time(self) -> pulumi.Input[_builtins.str]:
+        """
+        The start time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+        """
+        return pulumi.get(self, "start_time")
+
+    @start_time.setter
+    def start_time(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "start_time", value)
+
+
+class AnomalyDetectorSingleMetricAnomalyDetectorArgsDict(TypedDict):
+    account_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    If the CloudWatch metric that provides the time series that the anomaly detector uses as input is in another account, specify that account ID here. If you omit this parameter, the current account is used.
+    """
+    dimensions: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorDimensionArgsDict']]]]]
+    """
+    The metric dimensions to create the anomaly detection model for.
+    """
+    metric_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the metric to create the anomaly detection model for.
+    """
+    namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The namespace of the metric to create the anomaly detection model for.
+    """
+    stat: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The statistic to use for the metric and anomaly detection model.
+    """
+
+@pulumi.input_type
+class AnomalyDetectorSingleMetricAnomalyDetectorArgs:
+    def __init__(__self__, *,
+                 account_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 dimensions: pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorDimensionArgs']]]] = None,
+                 metric_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 namespace: pulumi.Input[Optional[_builtins.str]] = None,
+                 stat: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] account_id: If the CloudWatch metric that provides the time series that the anomaly detector uses as input is in another account, specify that account ID here. If you omit this parameter, the current account is used.
+        :param pulumi.Input[Sequence[pulumi.Input['AnomalyDetectorDimensionArgs']]] dimensions: The metric dimensions to create the anomaly detection model for.
+        :param pulumi.Input[_builtins.str] metric_name: The name of the metric to create the anomaly detection model for.
+        :param pulumi.Input[_builtins.str] namespace: The namespace of the metric to create the anomaly detection model for.
+        :param pulumi.Input[_builtins.str] stat: The statistic to use for the metric and anomaly detection model.
+        """
+        if account_id is not None:
+            pulumi.set(__self__, "account_id", account_id)
+        if dimensions is not None:
+            pulumi.set(__self__, "dimensions", dimensions)
+        if metric_name is not None:
+            pulumi.set(__self__, "metric_name", metric_name)
+        if namespace is not None:
+            pulumi.set(__self__, "namespace", namespace)
+        if stat is not None:
+            pulumi.set(__self__, "stat", stat)
+
+    @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        If the CloudWatch metric that provides the time series that the anomaly detector uses as input is in another account, specify that account ID here. If you omit this parameter, the current account is used.
+        """
+        return pulumi.get(self, "account_id")
+
+    @account_id.setter
+    def account_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_id", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def dimensions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorDimensionArgs']]]]:
+        """
+        The metric dimensions to create the anomaly detection model for.
+        """
+        return pulumi.get(self, "dimensions")
+
+    @dimensions.setter
+    def dimensions(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['AnomalyDetectorDimensionArgs']]]]):
+        pulumi.set(self, "dimensions", value)
+
+    @_builtins.property
+    @pulumi.getter(name="metricName")
+    def metric_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the metric to create the anomaly detection model for.
+        """
+        return pulumi.get(self, "metric_name")
+
+    @metric_name.setter
+    def metric_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "metric_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The namespace of the metric to create the anomaly detection model for.
+        """
+        return pulumi.get(self, "namespace")
+
+    @namespace.setter
+    def namespace(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "namespace", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def stat(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The statistic to use for the metric and anomaly detection model.
+        """
+        return pulumi.get(self, "stat")
+
+    @stat.setter
+    def stat(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "stat", value)
 
 
 class CompositeAlarmActionConfigurationArgsDict(TypedDict):

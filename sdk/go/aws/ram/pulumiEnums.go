@@ -199,6 +199,172 @@ func (o PermissionAssociationFeatureSetPtrOutput) ToStringPtrOutputWithContext(c
 	}).(pulumi.StringPtrOutput)
 }
 
+// The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+type PermissionTemplateParameterDeclarationType string
+
+const (
+	PermissionTemplateParameterDeclarationTypeString     = PermissionTemplateParameterDeclarationType("STRING")
+	PermissionTemplateParameterDeclarationTypeStringList = PermissionTemplateParameterDeclarationType("STRING_LIST")
+)
+
+func (PermissionTemplateParameterDeclarationType) ElementType() reflect.Type {
+	return reflect.TypeOf((*PermissionTemplateParameterDeclarationType)(nil)).Elem()
+}
+
+func (e PermissionTemplateParameterDeclarationType) ToPermissionTemplateParameterDeclarationTypeOutput() PermissionTemplateParameterDeclarationTypeOutput {
+	return pulumi.ToOutput(e).(PermissionTemplateParameterDeclarationTypeOutput)
+}
+
+func (e PermissionTemplateParameterDeclarationType) ToPermissionTemplateParameterDeclarationTypeOutputWithContext(ctx context.Context) PermissionTemplateParameterDeclarationTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(PermissionTemplateParameterDeclarationTypeOutput)
+}
+
+func (e PermissionTemplateParameterDeclarationType) ToPermissionTemplateParameterDeclarationTypePtrOutput() PermissionTemplateParameterDeclarationTypePtrOutput {
+	return e.ToPermissionTemplateParameterDeclarationTypePtrOutputWithContext(context.Background())
+}
+
+func (e PermissionTemplateParameterDeclarationType) ToPermissionTemplateParameterDeclarationTypePtrOutputWithContext(ctx context.Context) PermissionTemplateParameterDeclarationTypePtrOutput {
+	return PermissionTemplateParameterDeclarationType(e).ToPermissionTemplateParameterDeclarationTypeOutputWithContext(ctx).ToPermissionTemplateParameterDeclarationTypePtrOutputWithContext(ctx)
+}
+
+func (e PermissionTemplateParameterDeclarationType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e PermissionTemplateParameterDeclarationType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e PermissionTemplateParameterDeclarationType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e PermissionTemplateParameterDeclarationType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type PermissionTemplateParameterDeclarationTypeOutput struct{ *pulumi.OutputState }
+
+func (PermissionTemplateParameterDeclarationTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PermissionTemplateParameterDeclarationType)(nil)).Elem()
+}
+
+func (o PermissionTemplateParameterDeclarationTypeOutput) ToPermissionTemplateParameterDeclarationTypeOutput() PermissionTemplateParameterDeclarationTypeOutput {
+	return o
+}
+
+func (o PermissionTemplateParameterDeclarationTypeOutput) ToPermissionTemplateParameterDeclarationTypeOutputWithContext(ctx context.Context) PermissionTemplateParameterDeclarationTypeOutput {
+	return o
+}
+
+func (o PermissionTemplateParameterDeclarationTypeOutput) ToPermissionTemplateParameterDeclarationTypePtrOutput() PermissionTemplateParameterDeclarationTypePtrOutput {
+	return o.ToPermissionTemplateParameterDeclarationTypePtrOutputWithContext(context.Background())
+}
+
+func (o PermissionTemplateParameterDeclarationTypeOutput) ToPermissionTemplateParameterDeclarationTypePtrOutputWithContext(ctx context.Context) PermissionTemplateParameterDeclarationTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PermissionTemplateParameterDeclarationType) *PermissionTemplateParameterDeclarationType {
+		return &v
+	}).(PermissionTemplateParameterDeclarationTypePtrOutput)
+}
+
+func (o PermissionTemplateParameterDeclarationTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o PermissionTemplateParameterDeclarationTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PermissionTemplateParameterDeclarationType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o PermissionTemplateParameterDeclarationTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PermissionTemplateParameterDeclarationTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e PermissionTemplateParameterDeclarationType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type PermissionTemplateParameterDeclarationTypePtrOutput struct{ *pulumi.OutputState }
+
+func (PermissionTemplateParameterDeclarationTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PermissionTemplateParameterDeclarationType)(nil)).Elem()
+}
+
+func (o PermissionTemplateParameterDeclarationTypePtrOutput) ToPermissionTemplateParameterDeclarationTypePtrOutput() PermissionTemplateParameterDeclarationTypePtrOutput {
+	return o
+}
+
+func (o PermissionTemplateParameterDeclarationTypePtrOutput) ToPermissionTemplateParameterDeclarationTypePtrOutputWithContext(ctx context.Context) PermissionTemplateParameterDeclarationTypePtrOutput {
+	return o
+}
+
+func (o PermissionTemplateParameterDeclarationTypePtrOutput) Elem() PermissionTemplateParameterDeclarationTypeOutput {
+	return o.ApplyT(func(v *PermissionTemplateParameterDeclarationType) PermissionTemplateParameterDeclarationType {
+		if v != nil {
+			return *v
+		}
+		var ret PermissionTemplateParameterDeclarationType
+		return ret
+	}).(PermissionTemplateParameterDeclarationTypeOutput)
+}
+
+func (o PermissionTemplateParameterDeclarationTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o PermissionTemplateParameterDeclarationTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *PermissionTemplateParameterDeclarationType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// PermissionTemplateParameterDeclarationTypeInput is an input type that accepts values of the PermissionTemplateParameterDeclarationType enum
+// A concrete instance of `PermissionTemplateParameterDeclarationTypeInput` can be one of the following:
+//
+//	PermissionTemplateParameterDeclarationTypeString
+//	PermissionTemplateParameterDeclarationTypeStringList
+type PermissionTemplateParameterDeclarationTypeInput interface {
+	pulumi.Input
+
+	ToPermissionTemplateParameterDeclarationTypeOutput() PermissionTemplateParameterDeclarationTypeOutput
+	ToPermissionTemplateParameterDeclarationTypeOutputWithContext(context.Context) PermissionTemplateParameterDeclarationTypeOutput
+}
+
+var permissionTemplateParameterDeclarationTypePtrType = reflect.TypeOf((**PermissionTemplateParameterDeclarationType)(nil)).Elem()
+
+type PermissionTemplateParameterDeclarationTypePtrInput interface {
+	pulumi.Input
+
+	ToPermissionTemplateParameterDeclarationTypePtrOutput() PermissionTemplateParameterDeclarationTypePtrOutput
+	ToPermissionTemplateParameterDeclarationTypePtrOutputWithContext(context.Context) PermissionTemplateParameterDeclarationTypePtrOutput
+}
+
+type permissionTemplateParameterDeclarationTypePtr string
+
+func PermissionTemplateParameterDeclarationTypePtr(v string) PermissionTemplateParameterDeclarationTypePtrInput {
+	return (*permissionTemplateParameterDeclarationTypePtr)(&v)
+}
+
+func (*permissionTemplateParameterDeclarationTypePtr) ElementType() reflect.Type {
+	return permissionTemplateParameterDeclarationTypePtrType
+}
+
+func (in *permissionTemplateParameterDeclarationTypePtr) ToPermissionTemplateParameterDeclarationTypePtrOutput() PermissionTemplateParameterDeclarationTypePtrOutput {
+	return pulumi.ToOutput(in).(PermissionTemplateParameterDeclarationTypePtrOutput)
+}
+
+func (in *permissionTemplateParameterDeclarationTypePtr) ToPermissionTemplateParameterDeclarationTypePtrOutputWithContext(ctx context.Context) PermissionTemplateParameterDeclarationTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(PermissionTemplateParameterDeclarationTypePtrOutput)
+}
+
 // The current status of the association.
 type PrincipalAssociationStatus string
 
@@ -677,10 +843,14 @@ func (o SourceAssociationStatusPtrOutput) ToStringPtrOutputWithContext(ctx conte
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*PermissionTemplateParameterDeclarationTypeInput)(nil)).Elem(), PermissionTemplateParameterDeclarationType("STRING"))
+	pulumi.RegisterInputType(reflect.TypeOf((*PermissionTemplateParameterDeclarationTypePtrInput)(nil)).Elem(), PermissionTemplateParameterDeclarationType("STRING"))
 	pulumi.RegisterOutputType(PermissionAssociationAssociationStatusOutput{})
 	pulumi.RegisterOutputType(PermissionAssociationAssociationStatusPtrOutput{})
 	pulumi.RegisterOutputType(PermissionAssociationFeatureSetOutput{})
 	pulumi.RegisterOutputType(PermissionAssociationFeatureSetPtrOutput{})
+	pulumi.RegisterOutputType(PermissionTemplateParameterDeclarationTypeOutput{})
+	pulumi.RegisterOutputType(PermissionTemplateParameterDeclarationTypePtrOutput{})
 	pulumi.RegisterOutputType(PrincipalAssociationStatusOutput{})
 	pulumi.RegisterOutputType(PrincipalAssociationStatusPtrOutput{})
 	pulumi.RegisterOutputType(ResourceAssociationStatusOutput{})

@@ -34,6 +34,12 @@ namespace Pulumi.AwsNative.Ram
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
+        /// The template parameters declared by the permission's policy template, each with a name, type, and description.
+        /// </summary>
+        [Output("permissionTemplateParameters")]
+        public Output<ImmutableArray<Outputs.PermissionTemplateParameterDeclaration>> PermissionTemplateParameters { get; private set; } = null!;
+
+        /// <summary>
         /// The type of managed permission. This can be one of the following values:
         /// 
         /// - *AWS_MANAGED_PERMISSION* – AWS created and manages this managed permission. You can associate it with your resource shares, but you can't modify it.
@@ -55,6 +61,12 @@ namespace Pulumi.AwsNative.Ram
         /// </summary>
         [Output("resourceType")]
         public Output<string> ResourceType { get; private set; } = null!;
+
+        /// <summary>
+        /// The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+        /// </summary>
+        [Output("status")]
+        public Output<string?> Status { get; private set; } = null!;
 
         /// <summary>
         /// Specifies a list of one or more tag key and value pairs to attach to the permission.
@@ -94,6 +106,7 @@ namespace Pulumi.AwsNative.Ram
                 ReplaceOnChanges =
                 {
                     "name",
+                    "permissionTemplateParameters[*]",
                     "policyTemplate",
                     "resourceType",
                 },
@@ -125,6 +138,18 @@ namespace Pulumi.AwsNative.Ram
         [Input("name")]
         public Input<string>? Name { get; set; }
 
+        [Input("permissionTemplateParameters")]
+        private InputList<Inputs.PermissionTemplateParameterDeclarationArgs>? _permissionTemplateParameters;
+
+        /// <summary>
+        /// The template parameters declared by the permission's policy template, each with a name, type, and description.
+        /// </summary>
+        public InputList<Inputs.PermissionTemplateParameterDeclarationArgs> PermissionTemplateParameters
+        {
+            get => _permissionTemplateParameters ?? (_permissionTemplateParameters = new InputList<Inputs.PermissionTemplateParameterDeclarationArgs>());
+            set => _permissionTemplateParameters = value;
+        }
+
         /// <summary>
         /// Policy template for the permission.
         /// 
@@ -138,6 +163,12 @@ namespace Pulumi.AwsNative.Ram
         /// </summary>
         [Input("resourceType", required: true)]
         public Input<string> ResourceType { get; set; } = null!;
+
+        /// <summary>
+        /// The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+        /// </summary>
+        [Input("status")]
+        public Input<string>? Status { get; set; }
 
         [Input("tags")]
         private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;

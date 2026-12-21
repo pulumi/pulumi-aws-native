@@ -38,6 +38,52 @@
       },
       "additionalProperties" : false
     },
+    "LoggingConfiguration" : {
+      "type" : "object",
+      "description" : "Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a vector bucket.",
+      "properties" : {
+        "TargetBucket" : {
+          "type" : "string",
+          "description" : "The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple vector buckets to the same target bucket. In this case, choose a different TargetPrefix for each vector bucket so that you can tell their log objects apart.",
+          "minLength" : 3,
+          "maxLength" : 63
+        },
+        "TargetPrefix" : {
+          "type" : "string",
+          "description" : "The prefix for the keys of the log objects that are delivered to the target bucket.",
+          "maxLength" : 1024
+        },
+        "TargetObjectKeyFormat" : {
+          "$ref" : "#/definitions/TargetObjectKeyFormat"
+        }
+      },
+      "required" : [ "TargetBucket", "TargetPrefix", "TargetObjectKeyFormat" ],
+      "additionalProperties" : false
+    },
+    "TargetObjectKeyFormat" : {
+      "type" : "object",
+      "description" : "The key format of the log objects. Only PartitionedPrefix is supported.",
+      "properties" : {
+        "PartitionedPrefix" : {
+          "$ref" : "#/definitions/PartitionedPrefix"
+        }
+      },
+      "required" : [ "PartitionedPrefix" ],
+      "additionalProperties" : false
+    },
+    "PartitionedPrefix" : {
+      "type" : "object",
+      "description" : "Amazon S3 keys for log objects are partitioned in the following format: [TargetPrefix][SourceAccountId]/[SourceRegion]/[SourceVectorBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]",
+      "properties" : {
+        "PartitionDateSource" : {
+          "type" : "string",
+          "description" : "The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.",
+          "enum" : [ "EventTime", "DeliveryTime" ]
+        }
+      },
+      "required" : [ "PartitionDateSource" ],
+      "additionalProperties" : false
+    },
     "Tag" : {
       "type" : "object",
       "additionalProperties" : false,
@@ -70,6 +116,9 @@
     "EncryptionConfiguration" : {
       "$ref" : "#/definitions/EncryptionConfiguration"
     },
+    "LoggingConfiguration" : {
+      "$ref" : "#/definitions/LoggingConfiguration"
+    },
     "Tags" : {
       "description" : "User tags (key-value pairs) to associate with the vector bucket.",
       "type" : "array",
@@ -95,16 +144,16 @@
   },
   "handlers" : {
     "create" : {
-      "permissions" : [ "s3vectors:GetVectorBucket", "s3vectors:CreateVectorBucket", "s3vectors:TagResource", "kms:GenerateDataKey" ]
+      "permissions" : [ "s3vectors:GetVectorBucket", "s3vectors:CreateVectorBucket", "s3vectors:TagResource", "s3vectors:PutVectorBucketLogging", "kms:GenerateDataKey", "s3:ListBucket", "s3:GetBucketLocation", "s3:GetEncryptionConfiguration", "s3:GetBucketObjectLockConfiguration" ]
     },
     "read" : {
-      "permissions" : [ "s3vectors:GetVectorBucket", "s3vectors:ListTagsForResource" ]
+      "permissions" : [ "s3vectors:GetVectorBucket", "s3vectors:GetVectorBucketLogging", "s3vectors:ListTagsForResource" ]
     },
     "delete" : {
       "permissions" : [ "s3vectors:GetVectorBucket", "s3vectors:DeleteVectorBucket" ]
     },
     "update" : {
-      "permissions" : [ "s3vectors:GetVectorBucket", "s3vectors:TagResource", "s3vectors:UntagResource", "s3vectors:ListTagsForResource" ]
+      "permissions" : [ "s3vectors:GetVectorBucket", "s3vectors:TagResource", "s3vectors:UntagResource", "s3vectors:ListTagsForResource", "s3vectors:PutVectorBucketLogging", "s3vectors:GetVectorBucketLogging", "s3:ListBucket", "s3:GetBucketLocation", "s3:GetEncryptionConfiguration", "s3:GetBucketObjectLockConfiguration" ]
     },
     "list" : {
       "permissions" : [ "s3vectors:ListVectorBuckets" ]

@@ -20,6 +20,11 @@ export const getSipMediaApplication: typeof import("./getSipMediaApplication").g
 export const getSipMediaApplicationOutput: typeof import("./getSipMediaApplication").getSipMediaApplicationOutput = null as any;
 utilities.lazyLoad(exports, ["getSipMediaApplication","getSipMediaApplicationOutput"], () => require("./getSipMediaApplication"));
 
+export { GetVoiceConnectorArgs, GetVoiceConnectorResult, GetVoiceConnectorOutputArgs } from "./getVoiceConnector";
+export const getVoiceConnector: typeof import("./getVoiceConnector").getVoiceConnector = null as any;
+export const getVoiceConnectorOutput: typeof import("./getVoiceConnector").getVoiceConnectorOutput = null as any;
+utilities.lazyLoad(exports, ["getVoiceConnector","getVoiceConnectorOutput"], () => require("./getVoiceConnector"));
+
 export { MediaInsightsPipelineConfigurationArgs } from "./mediaInsightsPipelineConfiguration";
 export type MediaInsightsPipelineConfiguration = import("./mediaInsightsPipelineConfiguration").MediaInsightsPipelineConfiguration;
 export const MediaInsightsPipelineConfiguration: typeof import("./mediaInsightsPipelineConfiguration").MediaInsightsPipelineConfiguration = null as any;
@@ -35,6 +40,11 @@ export type SipMediaApplication = import("./sipMediaApplication").SipMediaApplic
 export const SipMediaApplication: typeof import("./sipMediaApplication").SipMediaApplication = null as any;
 utilities.lazyLoad(exports, ["SipMediaApplication"], () => require("./sipMediaApplication"));
 
+export { VoiceConnectorArgs } from "./voiceConnector";
+export type VoiceConnector = import("./voiceConnector").VoiceConnector;
+export const VoiceConnector: typeof import("./voiceConnector").VoiceConnector = null as any;
+utilities.lazyLoad(exports, ["VoiceConnector"], () => require("./voiceConnector"));
+
 
 // Export enums:
 export * from "../types/enums/chime";
@@ -49,6 +59,8 @@ const _module = {
                 return new MediaPipelineKinesisVideoStreamPool(name, <any>undefined, { urn })
             case "aws-native:chime:SipMediaApplication":
                 return new SipMediaApplication(name, <any>undefined, { urn })
+            case "aws-native:chime:VoiceConnector":
+                return new VoiceConnector(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }

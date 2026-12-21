@@ -11,13 +11,17 @@ namespace Pulumi.AwsNative.NetworkFirewall.Outputs
 {
 
     /// <summary>
-    /// Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and optional attribute filters to narrow which containers are tracked.
+    /// Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and either optional attribute filters or optional attribute filter groups to narrow which containers are tracked.
     /// </summary>
     [OutputType]
     public sealed class ContainerAssociationContainerMonitoringConfiguration
     {
         /// <summary>
-        /// Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+        /// Groups of key-value filters that select which containers are tracked. A container is tracked if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+        /// </summary>
+        public readonly ImmutableArray<Outputs.ContainerAssociationContainerAttributeFilterGroup> AttributeFilterGroups;
+        /// <summary>
+        /// Key-value pairs that filter which containers are tracked. A container is tracked only if it matches every filter in the list. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
         /// </summary>
         public readonly ImmutableArray<Outputs.ContainerAssociationContainerAttribute> AttributeFilters;
         /// <summary>
@@ -27,10 +31,13 @@ namespace Pulumi.AwsNative.NetworkFirewall.Outputs
 
         [OutputConstructor]
         private ContainerAssociationContainerMonitoringConfiguration(
+            ImmutableArray<Outputs.ContainerAssociationContainerAttributeFilterGroup> attributeFilterGroups,
+
             ImmutableArray<Outputs.ContainerAssociationContainerAttribute> attributeFilters,
 
             string clusterArn)
         {
+            AttributeFilterGroups = attributeFilterGroups;
             AttributeFilters = attributeFilters;
             ClusterArn = clusterArn;
         }

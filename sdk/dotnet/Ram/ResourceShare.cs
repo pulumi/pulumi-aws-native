@@ -144,6 +144,12 @@ namespace Pulumi.AwsNative.Ram
         public Output<ImmutableArray<string>> PermissionArns { get; private set; } = null!;
 
         /// <summary>
+        /// Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
+        /// </summary>
+        [Output("permissionTemplateParameters")]
+        public Output<ImmutableArray<Outputs.ResourceSharePermissionArnTemplateParameters>> PermissionTemplateParameters { get; private set; } = null!;
+
+        /// <summary>
         /// Specifies the principals to associate with the resource share. The possible values are:
         /// 
         /// - An AWS account ID
@@ -260,6 +266,18 @@ namespace Pulumi.AwsNative.Ram
         {
             get => _permissionArns ?? (_permissionArns = new InputList<string>());
             set => _permissionArns = value;
+        }
+
+        [Input("permissionTemplateParameters")]
+        private InputList<Inputs.ResourceSharePermissionArnTemplateParametersArgs>? _permissionTemplateParameters;
+
+        /// <summary>
+        /// Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
+        /// </summary>
+        public InputList<Inputs.ResourceSharePermissionArnTemplateParametersArgs> PermissionTemplateParameters
+        {
+            get => _permissionTemplateParameters ?? (_permissionTemplateParameters = new InputList<Inputs.ResourceSharePermissionArnTemplateParametersArgs>());
+            set => _permissionTemplateParameters = value;
         }
 
         [Input("principals")]

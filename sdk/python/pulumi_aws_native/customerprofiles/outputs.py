@@ -68,6 +68,8 @@ __all__ = [
     'IntegrationTriggerConfig',
     'IntegrationTriggerProperties',
     'IntegrationZendeskSourceProperties',
+    'IntentDefinitionIntentConfig',
+    'IntentDefinitionIntentTypeConfig',
     'ObjectTypeField',
     'ObjectTypeFieldMap',
     'ObjectTypeKey',
@@ -2834,6 +2836,95 @@ class IntegrationZendeskSourceProperties(dict):
         The object specified in the Zendesk flow source.
         """
         return pulumi.get(self, "object")
+
+
+@pulumi.output_type
+class IntentDefinitionIntentConfig(dict):
+    """
+    Configuration for a single intent type within an intent domain. Exactly one member must be set.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lastSearchIntentConfig":
+            suggest = "last_search_intent_config"
+        elif key == "priceSensitivityConfig":
+            suggest = "price_sensitivity_config"
+        elif key == "upgradeUpsellPropensityConfig":
+            suggest = "upgrade_upsell_propensity_config"
+        elif key == "webSessionSummaryConfig":
+            suggest = "web_session_summary_config"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntentDefinitionIntentConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntentDefinitionIntentConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntentDefinitionIntentConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 last_search_intent_config: Optional['outputs.IntentDefinitionIntentTypeConfig'] = None,
+                 price_sensitivity_config: Optional['outputs.IntentDefinitionIntentTypeConfig'] = None,
+                 upgrade_upsell_propensity_config: Optional['outputs.IntentDefinitionIntentTypeConfig'] = None,
+                 web_session_summary_config: Optional['outputs.IntentDefinitionIntentTypeConfig'] = None):
+        """
+        Configuration for a single intent type within an intent domain. Exactly one member must be set.
+        """
+        if last_search_intent_config is not None:
+            pulumi.set(__self__, "last_search_intent_config", last_search_intent_config)
+        if price_sensitivity_config is not None:
+            pulumi.set(__self__, "price_sensitivity_config", price_sensitivity_config)
+        if upgrade_upsell_propensity_config is not None:
+            pulumi.set(__self__, "upgrade_upsell_propensity_config", upgrade_upsell_propensity_config)
+        if web_session_summary_config is not None:
+            pulumi.set(__self__, "web_session_summary_config", web_session_summary_config)
+
+    @_builtins.property
+    @pulumi.getter(name="lastSearchIntentConfig")
+    def last_search_intent_config(self) -> Optional['outputs.IntentDefinitionIntentTypeConfig']:
+        return pulumi.get(self, "last_search_intent_config")
+
+    @_builtins.property
+    @pulumi.getter(name="priceSensitivityConfig")
+    def price_sensitivity_config(self) -> Optional['outputs.IntentDefinitionIntentTypeConfig']:
+        return pulumi.get(self, "price_sensitivity_config")
+
+    @_builtins.property
+    @pulumi.getter(name="upgradeUpsellPropensityConfig")
+    def upgrade_upsell_propensity_config(self) -> Optional['outputs.IntentDefinitionIntentTypeConfig']:
+        return pulumi.get(self, "upgrade_upsell_propensity_config")
+
+    @_builtins.property
+    @pulumi.getter(name="webSessionSummaryConfig")
+    def web_session_summary_config(self) -> Optional['outputs.IntentDefinitionIntentTypeConfig']:
+        return pulumi.get(self, "web_session_summary_config")
+
+
+@pulumi.output_type
+class IntentDefinitionIntentTypeConfig(dict):
+    """
+    Configuration for a single intent type.
+    """
+    def __init__(__self__, *,
+                 enabled: _builtins.bool):
+        """
+        Configuration for a single intent type.
+
+        :param _builtins.bool enabled: Whether this intent type is enabled.
+        """
+        pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Whether this intent type is enabled.
+        """
+        return pulumi.get(self, "enabled")
 
 
 @pulumi.output_type

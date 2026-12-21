@@ -15,6 +15,9 @@ namespace Pulumi.AwsNative.Connect.Inputs
     /// </summary>
     public sealed class EvaluationFormTargetConfigurationArgs : global::Pulumi.ResourceArgs
     {
+        [Input("automatedParticipantRole")]
+        public Input<Pulumi.AwsNative.Connect.EvaluationFormTargetConfigurationAutomatedParticipantRole>? AutomatedParticipantRole { get; set; }
+
         /// <summary>
         /// The contact interaction type for this evaluation form.
         /// </summary>

@@ -43,6 +43,8 @@ type LookupDeploymentGroupResult struct {
 	Deployment *DeploymentGroupDeployment `pulumi:"deployment"`
 	// A deployment configuration name or a predefined configuration name. With predefined configurations, you can deploy application revisions to one instance at a time (CodeDeployDefault.OneAtATime), half of the instances at a time (CodeDeployDefault.HalfAtATime), or all the instances at once (CodeDeployDefault.AllAtOnce).
 	DeploymentConfigName *string `pulumi:"deploymentConfigName"`
+	// Information about deployment queuing for the deployment group.
+	DeploymentQueue *DeploymentGroupDeploymentQueue `pulumi:"deploymentQueue"`
 	// Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.
 	DeploymentStyle *DeploymentGroupDeploymentStyle `pulumi:"deploymentStyle"`
 	// Options that control how CodeDeploy manages Amazon EC2 Auto Scaling groups during deployments to the deployment group. Applies only to in-place deployment groups on the EC2/On-premises compute platform that include at least one Auto Scaling group.
@@ -133,6 +135,11 @@ func (o LookupDeploymentGroupResultOutput) Deployment() DeploymentGroupDeploymen
 // A deployment configuration name or a predefined configuration name. With predefined configurations, you can deploy application revisions to one instance at a time (CodeDeployDefault.OneAtATime), half of the instances at a time (CodeDeployDefault.HalfAtATime), or all the instances at once (CodeDeployDefault.AllAtOnce).
 func (o LookupDeploymentGroupResultOutput) DeploymentConfigName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupDeploymentGroupResult) *string { return v.DeploymentConfigName }).(pulumi.StringPtrOutput)
+}
+
+// Information about deployment queuing for the deployment group.
+func (o LookupDeploymentGroupResultOutput) DeploymentQueue() DeploymentGroupDeploymentQueuePtrOutput {
+	return o.ApplyT(func(v LookupDeploymentGroupResult) *DeploymentGroupDeploymentQueue { return v.DeploymentQueue }).(DeploymentGroupDeploymentQueuePtrOutput)
 }
 
 // Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.

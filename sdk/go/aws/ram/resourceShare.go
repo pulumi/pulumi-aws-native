@@ -118,6 +118,8 @@ type ResourceShare struct {
 	OwningAccountId pulumi.StringOutput `pulumi:"owningAccountId"`
 	// Specifies the [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share. If you do not specify an ARN for the permission, AWS RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share.
 	PermissionArns pulumi.StringArrayOutput `pulumi:"permissionArns"`
+	// Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
+	PermissionTemplateParameters ResourceSharePermissionArnTemplateParametersArrayOutput `pulumi:"permissionTemplateParameters"`
 	// Specifies the principals to associate with the resource share. The possible values are:
 	//
 	// - An AWS account ID
@@ -198,6 +200,8 @@ type resourceShareArgs struct {
 	Name *string `pulumi:"name"`
 	// Specifies the [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share. If you do not specify an ARN for the permission, AWS RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share.
 	PermissionArns []string `pulumi:"permissionArns"`
+	// Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
+	PermissionTemplateParameters []ResourceSharePermissionArnTemplateParameters `pulumi:"permissionTemplateParameters"`
 	// Specifies the principals to associate with the resource share. The possible values are:
 	//
 	// - An AWS account ID
@@ -228,6 +232,8 @@ type ResourceShareArgs struct {
 	Name pulumi.StringPtrInput
 	// Specifies the [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share. If you do not specify an ARN for the permission, AWS RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share.
 	PermissionArns pulumi.StringArrayInput
+	// Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
+	PermissionTemplateParameters ResourceSharePermissionArnTemplateParametersArrayInput
 	// Specifies the principals to associate with the resource share. The possible values are:
 	//
 	// - An AWS account ID
@@ -325,6 +331,13 @@ func (o ResourceShareOutput) OwningAccountId() pulumi.StringOutput {
 // Specifies the [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share. If you do not specify an ARN for the permission, AWS RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share.
 func (o ResourceShareOutput) PermissionArns() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ResourceShare) pulumi.StringArrayOutput { return v.PermissionArns }).(pulumi.StringArrayOutput)
+}
+
+// Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.
+func (o ResourceShareOutput) PermissionTemplateParameters() ResourceSharePermissionArnTemplateParametersArrayOutput {
+	return o.ApplyT(func(v *ResourceShare) ResourceSharePermissionArnTemplateParametersArrayOutput {
+		return v.PermissionTemplateParameters
+	}).(ResourceSharePermissionArnTemplateParametersArrayOutput)
 }
 
 // Specifies the principals to associate with the resource share. The possible values are:

@@ -595,6 +595,324 @@ func (o VectorBucketEncryptionConfigurationPtrOutput) SseType() VectorBucketEncr
 	}).(VectorBucketEncryptionConfigurationSseTypePtrOutput)
 }
 
+// Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a vector bucket.
+type VectorBucketLoggingConfiguration struct {
+	// The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple vector buckets to the same target bucket. In this case, choose a different TargetPrefix for each vector bucket so that you can tell their log objects apart.
+	TargetBucket          string                            `pulumi:"targetBucket"`
+	TargetObjectKeyFormat VectorBucketTargetObjectKeyFormat `pulumi:"targetObjectKeyFormat"`
+	// The prefix for the keys of the log objects that are delivered to the target bucket.
+	TargetPrefix string `pulumi:"targetPrefix"`
+}
+
+// VectorBucketLoggingConfigurationInput is an input type that accepts VectorBucketLoggingConfigurationArgs and VectorBucketLoggingConfigurationOutput values.
+// You can construct a concrete instance of `VectorBucketLoggingConfigurationInput` via:
+//
+//	VectorBucketLoggingConfigurationArgs{...}
+type VectorBucketLoggingConfigurationInput interface {
+	pulumi.Input
+
+	ToVectorBucketLoggingConfigurationOutput() VectorBucketLoggingConfigurationOutput
+	ToVectorBucketLoggingConfigurationOutputWithContext(context.Context) VectorBucketLoggingConfigurationOutput
+}
+
+// Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a vector bucket.
+type VectorBucketLoggingConfigurationArgs struct {
+	// The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple vector buckets to the same target bucket. In this case, choose a different TargetPrefix for each vector bucket so that you can tell their log objects apart.
+	TargetBucket          pulumi.StringInput                     `pulumi:"targetBucket"`
+	TargetObjectKeyFormat VectorBucketTargetObjectKeyFormatInput `pulumi:"targetObjectKeyFormat"`
+	// The prefix for the keys of the log objects that are delivered to the target bucket.
+	TargetPrefix pulumi.StringInput `pulumi:"targetPrefix"`
+}
+
+func (VectorBucketLoggingConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VectorBucketLoggingConfiguration)(nil)).Elem()
+}
+
+func (i VectorBucketLoggingConfigurationArgs) ToVectorBucketLoggingConfigurationOutput() VectorBucketLoggingConfigurationOutput {
+	return i.ToVectorBucketLoggingConfigurationOutputWithContext(context.Background())
+}
+
+func (i VectorBucketLoggingConfigurationArgs) ToVectorBucketLoggingConfigurationOutputWithContext(ctx context.Context) VectorBucketLoggingConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorBucketLoggingConfigurationOutput)
+}
+
+func (i VectorBucketLoggingConfigurationArgs) ToVectorBucketLoggingConfigurationPtrOutput() VectorBucketLoggingConfigurationPtrOutput {
+	return i.ToVectorBucketLoggingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i VectorBucketLoggingConfigurationArgs) ToVectorBucketLoggingConfigurationPtrOutputWithContext(ctx context.Context) VectorBucketLoggingConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorBucketLoggingConfigurationOutput).ToVectorBucketLoggingConfigurationPtrOutputWithContext(ctx)
+}
+
+// VectorBucketLoggingConfigurationPtrInput is an input type that accepts VectorBucketLoggingConfigurationArgs, VectorBucketLoggingConfigurationPtr and VectorBucketLoggingConfigurationPtrOutput values.
+// You can construct a concrete instance of `VectorBucketLoggingConfigurationPtrInput` via:
+//
+//	        VectorBucketLoggingConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type VectorBucketLoggingConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToVectorBucketLoggingConfigurationPtrOutput() VectorBucketLoggingConfigurationPtrOutput
+	ToVectorBucketLoggingConfigurationPtrOutputWithContext(context.Context) VectorBucketLoggingConfigurationPtrOutput
+}
+
+type vectorBucketLoggingConfigurationPtrType VectorBucketLoggingConfigurationArgs
+
+func VectorBucketLoggingConfigurationPtr(v *VectorBucketLoggingConfigurationArgs) VectorBucketLoggingConfigurationPtrInput {
+	return (*vectorBucketLoggingConfigurationPtrType)(v)
+}
+
+func (*vectorBucketLoggingConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VectorBucketLoggingConfiguration)(nil)).Elem()
+}
+
+func (i *vectorBucketLoggingConfigurationPtrType) ToVectorBucketLoggingConfigurationPtrOutput() VectorBucketLoggingConfigurationPtrOutput {
+	return i.ToVectorBucketLoggingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *vectorBucketLoggingConfigurationPtrType) ToVectorBucketLoggingConfigurationPtrOutputWithContext(ctx context.Context) VectorBucketLoggingConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorBucketLoggingConfigurationPtrOutput)
+}
+
+// Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a vector bucket.
+type VectorBucketLoggingConfigurationOutput struct{ *pulumi.OutputState }
+
+func (VectorBucketLoggingConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VectorBucketLoggingConfiguration)(nil)).Elem()
+}
+
+func (o VectorBucketLoggingConfigurationOutput) ToVectorBucketLoggingConfigurationOutput() VectorBucketLoggingConfigurationOutput {
+	return o
+}
+
+func (o VectorBucketLoggingConfigurationOutput) ToVectorBucketLoggingConfigurationOutputWithContext(ctx context.Context) VectorBucketLoggingConfigurationOutput {
+	return o
+}
+
+func (o VectorBucketLoggingConfigurationOutput) ToVectorBucketLoggingConfigurationPtrOutput() VectorBucketLoggingConfigurationPtrOutput {
+	return o.ToVectorBucketLoggingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o VectorBucketLoggingConfigurationOutput) ToVectorBucketLoggingConfigurationPtrOutputWithContext(ctx context.Context) VectorBucketLoggingConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VectorBucketLoggingConfiguration) *VectorBucketLoggingConfiguration {
+		return &v
+	}).(VectorBucketLoggingConfigurationPtrOutput)
+}
+
+// The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple vector buckets to the same target bucket. In this case, choose a different TargetPrefix for each vector bucket so that you can tell their log objects apart.
+func (o VectorBucketLoggingConfigurationOutput) TargetBucket() pulumi.StringOutput {
+	return o.ApplyT(func(v VectorBucketLoggingConfiguration) string { return v.TargetBucket }).(pulumi.StringOutput)
+}
+
+func (o VectorBucketLoggingConfigurationOutput) TargetObjectKeyFormat() VectorBucketTargetObjectKeyFormatOutput {
+	return o.ApplyT(func(v VectorBucketLoggingConfiguration) VectorBucketTargetObjectKeyFormat {
+		return v.TargetObjectKeyFormat
+	}).(VectorBucketTargetObjectKeyFormatOutput)
+}
+
+// The prefix for the keys of the log objects that are delivered to the target bucket.
+func (o VectorBucketLoggingConfigurationOutput) TargetPrefix() pulumi.StringOutput {
+	return o.ApplyT(func(v VectorBucketLoggingConfiguration) string { return v.TargetPrefix }).(pulumi.StringOutput)
+}
+
+type VectorBucketLoggingConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (VectorBucketLoggingConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VectorBucketLoggingConfiguration)(nil)).Elem()
+}
+
+func (o VectorBucketLoggingConfigurationPtrOutput) ToVectorBucketLoggingConfigurationPtrOutput() VectorBucketLoggingConfigurationPtrOutput {
+	return o
+}
+
+func (o VectorBucketLoggingConfigurationPtrOutput) ToVectorBucketLoggingConfigurationPtrOutputWithContext(ctx context.Context) VectorBucketLoggingConfigurationPtrOutput {
+	return o
+}
+
+func (o VectorBucketLoggingConfigurationPtrOutput) Elem() VectorBucketLoggingConfigurationOutput {
+	return o.ApplyT(func(v *VectorBucketLoggingConfiguration) VectorBucketLoggingConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret VectorBucketLoggingConfiguration
+		return ret
+	}).(VectorBucketLoggingConfigurationOutput)
+}
+
+// The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple vector buckets to the same target bucket. In this case, choose a different TargetPrefix for each vector bucket so that you can tell their log objects apart.
+func (o VectorBucketLoggingConfigurationPtrOutput) TargetBucket() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VectorBucketLoggingConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.TargetBucket
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o VectorBucketLoggingConfigurationPtrOutput) TargetObjectKeyFormat() VectorBucketTargetObjectKeyFormatPtrOutput {
+	return o.ApplyT(func(v *VectorBucketLoggingConfiguration) *VectorBucketTargetObjectKeyFormat {
+		if v == nil {
+			return nil
+		}
+		return &v.TargetObjectKeyFormat
+	}).(VectorBucketTargetObjectKeyFormatPtrOutput)
+}
+
+// The prefix for the keys of the log objects that are delivered to the target bucket.
+func (o VectorBucketLoggingConfigurationPtrOutput) TargetPrefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VectorBucketLoggingConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.TargetPrefix
+	}).(pulumi.StringPtrOutput)
+}
+
+// Amazon S3 keys for log objects are partitioned in the following format: [TargetPrefix][SourceAccountId]/[SourceRegion]/[SourceVectorBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+type VectorBucketPartitionedPrefix struct {
+	// The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+	PartitionDateSource VectorBucketPartitionedPrefixPartitionDateSource `pulumi:"partitionDateSource"`
+}
+
+// VectorBucketPartitionedPrefixInput is an input type that accepts VectorBucketPartitionedPrefixArgs and VectorBucketPartitionedPrefixOutput values.
+// You can construct a concrete instance of `VectorBucketPartitionedPrefixInput` via:
+//
+//	VectorBucketPartitionedPrefixArgs{...}
+type VectorBucketPartitionedPrefixInput interface {
+	pulumi.Input
+
+	ToVectorBucketPartitionedPrefixOutput() VectorBucketPartitionedPrefixOutput
+	ToVectorBucketPartitionedPrefixOutputWithContext(context.Context) VectorBucketPartitionedPrefixOutput
+}
+
+// Amazon S3 keys for log objects are partitioned in the following format: [TargetPrefix][SourceAccountId]/[SourceRegion]/[SourceVectorBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+type VectorBucketPartitionedPrefixArgs struct {
+	// The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+	PartitionDateSource VectorBucketPartitionedPrefixPartitionDateSourceInput `pulumi:"partitionDateSource"`
+}
+
+func (VectorBucketPartitionedPrefixArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VectorBucketPartitionedPrefix)(nil)).Elem()
+}
+
+func (i VectorBucketPartitionedPrefixArgs) ToVectorBucketPartitionedPrefixOutput() VectorBucketPartitionedPrefixOutput {
+	return i.ToVectorBucketPartitionedPrefixOutputWithContext(context.Background())
+}
+
+func (i VectorBucketPartitionedPrefixArgs) ToVectorBucketPartitionedPrefixOutputWithContext(ctx context.Context) VectorBucketPartitionedPrefixOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorBucketPartitionedPrefixOutput)
+}
+
+func (i VectorBucketPartitionedPrefixArgs) ToVectorBucketPartitionedPrefixPtrOutput() VectorBucketPartitionedPrefixPtrOutput {
+	return i.ToVectorBucketPartitionedPrefixPtrOutputWithContext(context.Background())
+}
+
+func (i VectorBucketPartitionedPrefixArgs) ToVectorBucketPartitionedPrefixPtrOutputWithContext(ctx context.Context) VectorBucketPartitionedPrefixPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorBucketPartitionedPrefixOutput).ToVectorBucketPartitionedPrefixPtrOutputWithContext(ctx)
+}
+
+// VectorBucketPartitionedPrefixPtrInput is an input type that accepts VectorBucketPartitionedPrefixArgs, VectorBucketPartitionedPrefixPtr and VectorBucketPartitionedPrefixPtrOutput values.
+// You can construct a concrete instance of `VectorBucketPartitionedPrefixPtrInput` via:
+//
+//	        VectorBucketPartitionedPrefixArgs{...}
+//
+//	or:
+//
+//	        nil
+type VectorBucketPartitionedPrefixPtrInput interface {
+	pulumi.Input
+
+	ToVectorBucketPartitionedPrefixPtrOutput() VectorBucketPartitionedPrefixPtrOutput
+	ToVectorBucketPartitionedPrefixPtrOutputWithContext(context.Context) VectorBucketPartitionedPrefixPtrOutput
+}
+
+type vectorBucketPartitionedPrefixPtrType VectorBucketPartitionedPrefixArgs
+
+func VectorBucketPartitionedPrefixPtr(v *VectorBucketPartitionedPrefixArgs) VectorBucketPartitionedPrefixPtrInput {
+	return (*vectorBucketPartitionedPrefixPtrType)(v)
+}
+
+func (*vectorBucketPartitionedPrefixPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VectorBucketPartitionedPrefix)(nil)).Elem()
+}
+
+func (i *vectorBucketPartitionedPrefixPtrType) ToVectorBucketPartitionedPrefixPtrOutput() VectorBucketPartitionedPrefixPtrOutput {
+	return i.ToVectorBucketPartitionedPrefixPtrOutputWithContext(context.Background())
+}
+
+func (i *vectorBucketPartitionedPrefixPtrType) ToVectorBucketPartitionedPrefixPtrOutputWithContext(ctx context.Context) VectorBucketPartitionedPrefixPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorBucketPartitionedPrefixPtrOutput)
+}
+
+// Amazon S3 keys for log objects are partitioned in the following format: [TargetPrefix][SourceAccountId]/[SourceRegion]/[SourceVectorBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+type VectorBucketPartitionedPrefixOutput struct{ *pulumi.OutputState }
+
+func (VectorBucketPartitionedPrefixOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VectorBucketPartitionedPrefix)(nil)).Elem()
+}
+
+func (o VectorBucketPartitionedPrefixOutput) ToVectorBucketPartitionedPrefixOutput() VectorBucketPartitionedPrefixOutput {
+	return o
+}
+
+func (o VectorBucketPartitionedPrefixOutput) ToVectorBucketPartitionedPrefixOutputWithContext(ctx context.Context) VectorBucketPartitionedPrefixOutput {
+	return o
+}
+
+func (o VectorBucketPartitionedPrefixOutput) ToVectorBucketPartitionedPrefixPtrOutput() VectorBucketPartitionedPrefixPtrOutput {
+	return o.ToVectorBucketPartitionedPrefixPtrOutputWithContext(context.Background())
+}
+
+func (o VectorBucketPartitionedPrefixOutput) ToVectorBucketPartitionedPrefixPtrOutputWithContext(ctx context.Context) VectorBucketPartitionedPrefixPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VectorBucketPartitionedPrefix) *VectorBucketPartitionedPrefix {
+		return &v
+	}).(VectorBucketPartitionedPrefixPtrOutput)
+}
+
+// The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+func (o VectorBucketPartitionedPrefixOutput) PartitionDateSource() VectorBucketPartitionedPrefixPartitionDateSourceOutput {
+	return o.ApplyT(func(v VectorBucketPartitionedPrefix) VectorBucketPartitionedPrefixPartitionDateSource {
+		return v.PartitionDateSource
+	}).(VectorBucketPartitionedPrefixPartitionDateSourceOutput)
+}
+
+type VectorBucketPartitionedPrefixPtrOutput struct{ *pulumi.OutputState }
+
+func (VectorBucketPartitionedPrefixPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VectorBucketPartitionedPrefix)(nil)).Elem()
+}
+
+func (o VectorBucketPartitionedPrefixPtrOutput) ToVectorBucketPartitionedPrefixPtrOutput() VectorBucketPartitionedPrefixPtrOutput {
+	return o
+}
+
+func (o VectorBucketPartitionedPrefixPtrOutput) ToVectorBucketPartitionedPrefixPtrOutputWithContext(ctx context.Context) VectorBucketPartitionedPrefixPtrOutput {
+	return o
+}
+
+func (o VectorBucketPartitionedPrefixPtrOutput) Elem() VectorBucketPartitionedPrefixOutput {
+	return o.ApplyT(func(v *VectorBucketPartitionedPrefix) VectorBucketPartitionedPrefix {
+		if v != nil {
+			return *v
+		}
+		var ret VectorBucketPartitionedPrefix
+		return ret
+	}).(VectorBucketPartitionedPrefixOutput)
+}
+
+// The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+func (o VectorBucketPartitionedPrefixPtrOutput) PartitionDateSource() VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput {
+	return o.ApplyT(func(v *VectorBucketPartitionedPrefix) *VectorBucketPartitionedPrefixPartitionDateSource {
+		if v == nil {
+			return nil
+		}
+		return &v.PartitionDateSource
+	}).(VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput)
+}
+
 // A policy document containing permissions to add to the specified vector bucket. In IAM, you must provide policy documents in JSON format. However, in CloudFormation you can provide the policy in JSON or YAML format because CloudFormation converts YAML to JSON before submitting it to IAM.
 type VectorBucketPolicyPolicy struct {
 }
@@ -672,6 +990,142 @@ type VectorBucketTag struct {
 	Value string `pulumi:"value"`
 }
 
+// The key format of the log objects. Only PartitionedPrefix is supported.
+type VectorBucketTargetObjectKeyFormat struct {
+	PartitionedPrefix VectorBucketPartitionedPrefix `pulumi:"partitionedPrefix"`
+}
+
+// VectorBucketTargetObjectKeyFormatInput is an input type that accepts VectorBucketTargetObjectKeyFormatArgs and VectorBucketTargetObjectKeyFormatOutput values.
+// You can construct a concrete instance of `VectorBucketTargetObjectKeyFormatInput` via:
+//
+//	VectorBucketTargetObjectKeyFormatArgs{...}
+type VectorBucketTargetObjectKeyFormatInput interface {
+	pulumi.Input
+
+	ToVectorBucketTargetObjectKeyFormatOutput() VectorBucketTargetObjectKeyFormatOutput
+	ToVectorBucketTargetObjectKeyFormatOutputWithContext(context.Context) VectorBucketTargetObjectKeyFormatOutput
+}
+
+// The key format of the log objects. Only PartitionedPrefix is supported.
+type VectorBucketTargetObjectKeyFormatArgs struct {
+	PartitionedPrefix VectorBucketPartitionedPrefixInput `pulumi:"partitionedPrefix"`
+}
+
+func (VectorBucketTargetObjectKeyFormatArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VectorBucketTargetObjectKeyFormat)(nil)).Elem()
+}
+
+func (i VectorBucketTargetObjectKeyFormatArgs) ToVectorBucketTargetObjectKeyFormatOutput() VectorBucketTargetObjectKeyFormatOutput {
+	return i.ToVectorBucketTargetObjectKeyFormatOutputWithContext(context.Background())
+}
+
+func (i VectorBucketTargetObjectKeyFormatArgs) ToVectorBucketTargetObjectKeyFormatOutputWithContext(ctx context.Context) VectorBucketTargetObjectKeyFormatOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorBucketTargetObjectKeyFormatOutput)
+}
+
+func (i VectorBucketTargetObjectKeyFormatArgs) ToVectorBucketTargetObjectKeyFormatPtrOutput() VectorBucketTargetObjectKeyFormatPtrOutput {
+	return i.ToVectorBucketTargetObjectKeyFormatPtrOutputWithContext(context.Background())
+}
+
+func (i VectorBucketTargetObjectKeyFormatArgs) ToVectorBucketTargetObjectKeyFormatPtrOutputWithContext(ctx context.Context) VectorBucketTargetObjectKeyFormatPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorBucketTargetObjectKeyFormatOutput).ToVectorBucketTargetObjectKeyFormatPtrOutputWithContext(ctx)
+}
+
+// VectorBucketTargetObjectKeyFormatPtrInput is an input type that accepts VectorBucketTargetObjectKeyFormatArgs, VectorBucketTargetObjectKeyFormatPtr and VectorBucketTargetObjectKeyFormatPtrOutput values.
+// You can construct a concrete instance of `VectorBucketTargetObjectKeyFormatPtrInput` via:
+//
+//	        VectorBucketTargetObjectKeyFormatArgs{...}
+//
+//	or:
+//
+//	        nil
+type VectorBucketTargetObjectKeyFormatPtrInput interface {
+	pulumi.Input
+
+	ToVectorBucketTargetObjectKeyFormatPtrOutput() VectorBucketTargetObjectKeyFormatPtrOutput
+	ToVectorBucketTargetObjectKeyFormatPtrOutputWithContext(context.Context) VectorBucketTargetObjectKeyFormatPtrOutput
+}
+
+type vectorBucketTargetObjectKeyFormatPtrType VectorBucketTargetObjectKeyFormatArgs
+
+func VectorBucketTargetObjectKeyFormatPtr(v *VectorBucketTargetObjectKeyFormatArgs) VectorBucketTargetObjectKeyFormatPtrInput {
+	return (*vectorBucketTargetObjectKeyFormatPtrType)(v)
+}
+
+func (*vectorBucketTargetObjectKeyFormatPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VectorBucketTargetObjectKeyFormat)(nil)).Elem()
+}
+
+func (i *vectorBucketTargetObjectKeyFormatPtrType) ToVectorBucketTargetObjectKeyFormatPtrOutput() VectorBucketTargetObjectKeyFormatPtrOutput {
+	return i.ToVectorBucketTargetObjectKeyFormatPtrOutputWithContext(context.Background())
+}
+
+func (i *vectorBucketTargetObjectKeyFormatPtrType) ToVectorBucketTargetObjectKeyFormatPtrOutputWithContext(ctx context.Context) VectorBucketTargetObjectKeyFormatPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VectorBucketTargetObjectKeyFormatPtrOutput)
+}
+
+// The key format of the log objects. Only PartitionedPrefix is supported.
+type VectorBucketTargetObjectKeyFormatOutput struct{ *pulumi.OutputState }
+
+func (VectorBucketTargetObjectKeyFormatOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VectorBucketTargetObjectKeyFormat)(nil)).Elem()
+}
+
+func (o VectorBucketTargetObjectKeyFormatOutput) ToVectorBucketTargetObjectKeyFormatOutput() VectorBucketTargetObjectKeyFormatOutput {
+	return o
+}
+
+func (o VectorBucketTargetObjectKeyFormatOutput) ToVectorBucketTargetObjectKeyFormatOutputWithContext(ctx context.Context) VectorBucketTargetObjectKeyFormatOutput {
+	return o
+}
+
+func (o VectorBucketTargetObjectKeyFormatOutput) ToVectorBucketTargetObjectKeyFormatPtrOutput() VectorBucketTargetObjectKeyFormatPtrOutput {
+	return o.ToVectorBucketTargetObjectKeyFormatPtrOutputWithContext(context.Background())
+}
+
+func (o VectorBucketTargetObjectKeyFormatOutput) ToVectorBucketTargetObjectKeyFormatPtrOutputWithContext(ctx context.Context) VectorBucketTargetObjectKeyFormatPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VectorBucketTargetObjectKeyFormat) *VectorBucketTargetObjectKeyFormat {
+		return &v
+	}).(VectorBucketTargetObjectKeyFormatPtrOutput)
+}
+
+func (o VectorBucketTargetObjectKeyFormatOutput) PartitionedPrefix() VectorBucketPartitionedPrefixOutput {
+	return o.ApplyT(func(v VectorBucketTargetObjectKeyFormat) VectorBucketPartitionedPrefix { return v.PartitionedPrefix }).(VectorBucketPartitionedPrefixOutput)
+}
+
+type VectorBucketTargetObjectKeyFormatPtrOutput struct{ *pulumi.OutputState }
+
+func (VectorBucketTargetObjectKeyFormatPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VectorBucketTargetObjectKeyFormat)(nil)).Elem()
+}
+
+func (o VectorBucketTargetObjectKeyFormatPtrOutput) ToVectorBucketTargetObjectKeyFormatPtrOutput() VectorBucketTargetObjectKeyFormatPtrOutput {
+	return o
+}
+
+func (o VectorBucketTargetObjectKeyFormatPtrOutput) ToVectorBucketTargetObjectKeyFormatPtrOutputWithContext(ctx context.Context) VectorBucketTargetObjectKeyFormatPtrOutput {
+	return o
+}
+
+func (o VectorBucketTargetObjectKeyFormatPtrOutput) Elem() VectorBucketTargetObjectKeyFormatOutput {
+	return o.ApplyT(func(v *VectorBucketTargetObjectKeyFormat) VectorBucketTargetObjectKeyFormat {
+		if v != nil {
+			return *v
+		}
+		var ret VectorBucketTargetObjectKeyFormat
+		return ret
+	}).(VectorBucketTargetObjectKeyFormatOutput)
+}
+
+func (o VectorBucketTargetObjectKeyFormatPtrOutput) PartitionedPrefix() VectorBucketPartitionedPrefixPtrOutput {
+	return o.ApplyT(func(v *VectorBucketTargetObjectKeyFormat) *VectorBucketPartitionedPrefix {
+		if v == nil {
+			return nil
+		}
+		return &v.PartitionedPrefix
+	}).(VectorBucketPartitionedPrefixPtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IndexEncryptionConfigurationInput)(nil)).Elem(), IndexEncryptionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IndexEncryptionConfigurationPtrInput)(nil)).Elem(), IndexEncryptionConfigurationArgs{})
@@ -681,7 +1135,13 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IndexTextSearchConfigurationArrayInput)(nil)).Elem(), IndexTextSearchConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketEncryptionConfigurationInput)(nil)).Elem(), VectorBucketEncryptionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketEncryptionConfigurationPtrInput)(nil)).Elem(), VectorBucketEncryptionConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketLoggingConfigurationInput)(nil)).Elem(), VectorBucketLoggingConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketLoggingConfigurationPtrInput)(nil)).Elem(), VectorBucketLoggingConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketPartitionedPrefixInput)(nil)).Elem(), VectorBucketPartitionedPrefixArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketPartitionedPrefixPtrInput)(nil)).Elem(), VectorBucketPartitionedPrefixArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketPolicyPolicyInput)(nil)).Elem(), VectorBucketPolicyPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketTargetObjectKeyFormatInput)(nil)).Elem(), VectorBucketTargetObjectKeyFormatArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketTargetObjectKeyFormatPtrInput)(nil)).Elem(), VectorBucketTargetObjectKeyFormatArgs{})
 	pulumi.RegisterOutputType(IndexEncryptionConfigurationOutput{})
 	pulumi.RegisterOutputType(IndexEncryptionConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(IndexMetadataConfigurationOutput{})
@@ -690,6 +1150,12 @@ func init() {
 	pulumi.RegisterOutputType(IndexTextSearchConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(VectorBucketEncryptionConfigurationOutput{})
 	pulumi.RegisterOutputType(VectorBucketEncryptionConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(VectorBucketLoggingConfigurationOutput{})
+	pulumi.RegisterOutputType(VectorBucketLoggingConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(VectorBucketPartitionedPrefixOutput{})
+	pulumi.RegisterOutputType(VectorBucketPartitionedPrefixPtrOutput{})
 	pulumi.RegisterOutputType(VectorBucketPolicyPolicyOutput{})
 	pulumi.RegisterOutputType(VectorBucketPolicyPolicyPtrOutput{})
+	pulumi.RegisterOutputType(VectorBucketTargetObjectKeyFormatOutput{})
+	pulumi.RegisterOutputType(VectorBucketTargetObjectKeyFormatPtrOutput{})
 }

@@ -1139,6 +1139,172 @@ func (in *organizationCentralizationRuleLogsEncryptionConfigurationEncryptionStr
 	return pulumi.ToOutputWithContext(ctx, in).(OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrategyPtrOutput)
 }
 
+// Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+type OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection string
+
+const (
+	OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionEnabled  = OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection("ENABLED")
+	OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionDisabled = OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection("DISABLED")
+)
+
+func (OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection)(nil)).Elem()
+}
+
+func (e OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput() OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput {
+	return pulumi.ToOutput(e).(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput)
+}
+
+func (e OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutputWithContext(ctx context.Context) OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput)
+}
+
+func (e OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput() OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput {
+	return e.ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutputWithContext(context.Background())
+}
+
+func (e OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput {
+	return OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection(e).ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutputWithContext(ctx).ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutputWithContext(ctx)
+}
+
+func (e OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput struct{ *pulumi.OutputState }
+
+func (OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection)(nil)).Elem()
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput) ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput() OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput) ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutputWithContext(ctx context.Context) OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput) ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput() OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput {
+	return o.ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutputWithContext(context.Background())
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput) ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) *OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection {
+		return &v
+	}).(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput)
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput struct{ *pulumi.OutputState }
+
+func (OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection)(nil)).Elem()
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput) ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput() OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput) ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput) Elem() OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput {
+	return o.ApplyT(func(v *OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection {
+		if v != nil {
+			return *v
+		}
+		var ret OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection
+		return ret
+	}).(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput)
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionInput is an input type that accepts values of the OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection enum
+// A concrete instance of `OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionInput` can be one of the following:
+//
+//	OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionEnabled
+//	OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionDisabled
+type OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionInput interface {
+	pulumi.Input
+
+	ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput() OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput
+	ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutputWithContext(context.Context) OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput
+}
+
+var organizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrType = reflect.TypeOf((**OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection)(nil)).Elem()
+
+type OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrInput interface {
+	pulumi.Input
+
+	ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput() OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput
+	ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutputWithContext(context.Context) OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput
+}
+
+type organizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtr string
+
+func OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtr(v string) OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrInput {
+	return (*organizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtr)(&v)
+}
+
+func (*organizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtr) ElementType() reflect.Type {
+	return organizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrType
+}
+
+func (in *organizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtr) ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput() OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput {
+	return pulumi.ToOutput(in).(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput)
+}
+
+func (in *organizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtr) ToOrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput)
+}
+
 // A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.
 type OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy string
 
@@ -2496,6 +2662,7 @@ const (
 	OrganizationTelemetryRuleResourceTypeAwsCloudFrontDistribution             = OrganizationTelemetryRuleResourceType("AWS::CloudFront::Distribution")
 	OrganizationTelemetryRuleResourceTypeAwsCloudWatchOTelEnrichment           = OrganizationTelemetryRuleResourceType("AWS::CloudWatch::OTelEnrichment")
 	OrganizationTelemetryRuleResourceTypeAwsxRayTransactionSearchConfig        = OrganizationTelemetryRuleResourceType("AWS::XRay::TransactionSearchConfig")
+	OrganizationTelemetryRuleResourceTypeAwsCloudWatchOmni                     = OrganizationTelemetryRuleResourceType("AWS::CloudWatchOmni")
 )
 
 func (OrganizationTelemetryRuleResourceType) ElementType() reflect.Type {
@@ -2633,6 +2800,7 @@ func (o OrganizationTelemetryRuleResourceTypePtrOutput) ToStringPtrOutputWithCon
 //	OrganizationTelemetryRuleResourceTypeAwsCloudFrontDistribution
 //	OrganizationTelemetryRuleResourceTypeAwsCloudWatchOTelEnrichment
 //	OrganizationTelemetryRuleResourceTypeAwsxRayTransactionSearchConfig
+//	OrganizationTelemetryRuleResourceTypeAwsCloudWatchOmni
 type OrganizationTelemetryRuleResourceTypeInput interface {
 	pulumi.Input
 
@@ -4989,6 +5157,7 @@ const (
 	TelemetryRuleResourceTypeAwsBedrockAgentCoreWorkloadIdentity   = TelemetryRuleResourceType("AWS::BedrockAgentCore::WorkloadIdentity")
 	TelemetryRuleResourceTypeAwsBedrockAgentCorePaymentManager     = TelemetryRuleResourceType("AWS::BedrockAgentCore::PaymentManager")
 	TelemetryRuleResourceTypeAwsxRayTransactionSearchConfig        = TelemetryRuleResourceType("AWS::XRay::TransactionSearchConfig")
+	TelemetryRuleResourceTypeAwsCloudWatchOmni                     = TelemetryRuleResourceType("AWS::CloudWatchOmni")
 )
 
 func (TelemetryRuleResourceType) ElementType() reflect.Type {
@@ -5134,6 +5303,7 @@ func (o TelemetryRuleResourceTypePtrOutput) ToStringPtrOutputWithContext(ctx con
 //	TelemetryRuleResourceTypeAwsBedrockAgentCoreWorkloadIdentity
 //	TelemetryRuleResourceTypeAwsBedrockAgentCorePaymentManager
 //	TelemetryRuleResourceTypeAwsxRayTransactionSearchConfig
+//	TelemetryRuleResourceTypeAwsCloudWatchOmni
 type TelemetryRuleResourceTypeInput interface {
 	pulumi.Input
 
@@ -5961,6 +6131,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionScopePtrInput)(nil)).Elem(), OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionScope("ENCRYPTED_SOURCE_ONLY"))
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrategyInput)(nil)).Elem(), OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrategy("CUSTOMER_MANAGED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrategyPtrInput)(nil)).Elem(), OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrategy("CUSTOMER_MANAGED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionInput)(nil)).Elem(), OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection("ENABLED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrInput)(nil)).Elem(), OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategyInput)(nil)).Elem(), OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy("ALLOW"))
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategyPtrInput)(nil)).Elem(), OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy("ALLOW"))
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleTagPropagationConfigurationTagConflictResolutionStrategyInput)(nil)).Elem(), OrganizationCentralizationRuleTagPropagationConfigurationTagConflictResolutionStrategy("IN_SYNC"))
@@ -6032,6 +6204,8 @@ func init() {
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionScopePtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrategyOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrategyPtrOutput{})
+	pulumi.RegisterOutputType(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionOutput{})
+	pulumi.RegisterOutputType(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategyOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategyPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleTagPropagationConfigurationTagConflictResolutionStrategyOutput{})

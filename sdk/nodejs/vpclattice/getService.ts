@@ -58,6 +58,10 @@ export interface GetServiceResult {
      */
     readonly lastUpdatedAt?: string;
     /**
+     * The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.
+     */
+    readonly maxRequestDurationSeconds?: number;
+    /**
      * The status of the service.
      */
     readonly status?: enums.vpclattice.ServiceStatus;

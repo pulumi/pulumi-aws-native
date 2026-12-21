@@ -2188,8 +2188,9 @@ type OrganizationCentralizationRuleCentralizationRuleDestination struct {
 	// The destination account (within the organization) to which the telemetry data should be centralized.
 	Account *string `pulumi:"account"`
 	// Log specific configuration for centralization destination log groups.
-	DestinationLogsConfiguration    *OrganizationCentralizationRuleDestinationLogsConfiguration    `pulumi:"destinationLogsConfiguration"`
-	DestinationMetricsConfiguration *OrganizationCentralizationRuleDestinationMetricsConfiguration `pulumi:"destinationMetricsConfiguration"`
+	DestinationLogsConfiguration     *OrganizationCentralizationRuleDestinationLogsConfiguration     `pulumi:"destinationLogsConfiguration"`
+	DestinationMetricsConfiguration  *OrganizationCentralizationRuleDestinationMetricsConfiguration  `pulumi:"destinationMetricsConfiguration"`
+	DestinationProfilesConfiguration *OrganizationCentralizationRuleDestinationProfilesConfiguration `pulumi:"destinationProfilesConfiguration"`
 	// The primary destination region to which telemetry data should be centralized.
 	Region string `pulumi:"region"`
 }
@@ -2209,8 +2210,9 @@ type OrganizationCentralizationRuleCentralizationRuleDestinationArgs struct {
 	// The destination account (within the organization) to which the telemetry data should be centralized.
 	Account pulumi.StringPtrInput `pulumi:"account"`
 	// Log specific configuration for centralization destination log groups.
-	DestinationLogsConfiguration    OrganizationCentralizationRuleDestinationLogsConfigurationPtrInput    `pulumi:"destinationLogsConfiguration"`
-	DestinationMetricsConfiguration OrganizationCentralizationRuleDestinationMetricsConfigurationPtrInput `pulumi:"destinationMetricsConfiguration"`
+	DestinationLogsConfiguration     OrganizationCentralizationRuleDestinationLogsConfigurationPtrInput     `pulumi:"destinationLogsConfiguration"`
+	DestinationMetricsConfiguration  OrganizationCentralizationRuleDestinationMetricsConfigurationPtrInput  `pulumi:"destinationMetricsConfiguration"`
+	DestinationProfilesConfiguration OrganizationCentralizationRuleDestinationProfilesConfigurationPtrInput `pulumi:"destinationProfilesConfiguration"`
 	// The primary destination region to which telemetry data should be centralized.
 	Region pulumi.StringInput `pulumi:"region"`
 }
@@ -2257,6 +2259,12 @@ func (o OrganizationCentralizationRuleCentralizationRuleDestinationOutput) Desti
 	return o.ApplyT(func(v OrganizationCentralizationRuleCentralizationRuleDestination) *OrganizationCentralizationRuleDestinationMetricsConfiguration {
 		return v.DestinationMetricsConfiguration
 	}).(OrganizationCentralizationRuleDestinationMetricsConfigurationPtrOutput)
+}
+
+func (o OrganizationCentralizationRuleCentralizationRuleDestinationOutput) DestinationProfilesConfiguration() OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput {
+	return o.ApplyT(func(v OrganizationCentralizationRuleCentralizationRuleDestination) *OrganizationCentralizationRuleDestinationProfilesConfiguration {
+		return v.DestinationProfilesConfiguration
+	}).(OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput)
 }
 
 // The primary destination region to which telemetry data should be centralized.
@@ -2317,6 +2325,15 @@ func (o OrganizationCentralizationRuleCentralizationRuleDestinationPtrOutput) De
 	}).(OrganizationCentralizationRuleDestinationMetricsConfigurationPtrOutput)
 }
 
+func (o OrganizationCentralizationRuleCentralizationRuleDestinationPtrOutput) DestinationProfilesConfiguration() OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput {
+	return o.ApplyT(func(v *OrganizationCentralizationRuleCentralizationRuleDestination) *OrganizationCentralizationRuleDestinationProfilesConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.DestinationProfilesConfiguration
+	}).(OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput)
+}
+
 // The primary destination region to which telemetry data should be centralized.
 func (o OrganizationCentralizationRuleCentralizationRuleDestinationPtrOutput) Region() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OrganizationCentralizationRuleCentralizationRuleDestination) *string {
@@ -2333,8 +2350,9 @@ type OrganizationCentralizationRuleCentralizationRuleSource struct {
 	// The organizational scope from which telemetry data should be centralized, specified using organization id, accounts or organizational unit ids.
 	Scope *string `pulumi:"scope"`
 	// Log specific configuration for centralization source log groups.
-	SourceLogsConfiguration    *OrganizationCentralizationRuleSourceLogsConfiguration    `pulumi:"sourceLogsConfiguration"`
-	SourceMetricsConfiguration *OrganizationCentralizationRuleSourceMetricsConfiguration `pulumi:"sourceMetricsConfiguration"`
+	SourceLogsConfiguration     *OrganizationCentralizationRuleSourceLogsConfiguration     `pulumi:"sourceLogsConfiguration"`
+	SourceMetricsConfiguration  *OrganizationCentralizationRuleSourceMetricsConfiguration  `pulumi:"sourceMetricsConfiguration"`
+	SourceProfilesConfiguration *OrganizationCentralizationRuleSourceProfilesConfiguration `pulumi:"sourceProfilesConfiguration"`
 }
 
 // OrganizationCentralizationRuleCentralizationRuleSourceInput is an input type that accepts OrganizationCentralizationRuleCentralizationRuleSourceArgs and OrganizationCentralizationRuleCentralizationRuleSourceOutput values.
@@ -2354,8 +2372,9 @@ type OrganizationCentralizationRuleCentralizationRuleSourceArgs struct {
 	// The organizational scope from which telemetry data should be centralized, specified using organization id, accounts or organizational unit ids.
 	Scope pulumi.StringPtrInput `pulumi:"scope"`
 	// Log specific configuration for centralization source log groups.
-	SourceLogsConfiguration    OrganizationCentralizationRuleSourceLogsConfigurationPtrInput    `pulumi:"sourceLogsConfiguration"`
-	SourceMetricsConfiguration OrganizationCentralizationRuleSourceMetricsConfigurationPtrInput `pulumi:"sourceMetricsConfiguration"`
+	SourceLogsConfiguration     OrganizationCentralizationRuleSourceLogsConfigurationPtrInput     `pulumi:"sourceLogsConfiguration"`
+	SourceMetricsConfiguration  OrganizationCentralizationRuleSourceMetricsConfigurationPtrInput  `pulumi:"sourceMetricsConfiguration"`
+	SourceProfilesConfiguration OrganizationCentralizationRuleSourceProfilesConfigurationPtrInput `pulumi:"sourceProfilesConfiguration"`
 }
 
 func (OrganizationCentralizationRuleCentralizationRuleSourceArgs) ElementType() reflect.Type {
@@ -2405,6 +2424,12 @@ func (o OrganizationCentralizationRuleCentralizationRuleSourceOutput) SourceMetr
 	return o.ApplyT(func(v OrganizationCentralizationRuleCentralizationRuleSource) *OrganizationCentralizationRuleSourceMetricsConfiguration {
 		return v.SourceMetricsConfiguration
 	}).(OrganizationCentralizationRuleSourceMetricsConfigurationPtrOutput)
+}
+
+func (o OrganizationCentralizationRuleCentralizationRuleSourceOutput) SourceProfilesConfiguration() OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput {
+	return o.ApplyT(func(v OrganizationCentralizationRuleCentralizationRuleSource) *OrganizationCentralizationRuleSourceProfilesConfiguration {
+		return v.SourceProfilesConfiguration
+	}).(OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput)
 }
 
 type OrganizationCentralizationRuleCentralizationRuleSourcePtrOutput struct{ *pulumi.OutputState }
@@ -2468,6 +2493,15 @@ func (o OrganizationCentralizationRuleCentralizationRuleSourcePtrOutput) SourceM
 		}
 		return v.SourceMetricsConfiguration
 	}).(OrganizationCentralizationRuleSourceMetricsConfigurationPtrOutput)
+}
+
+func (o OrganizationCentralizationRuleCentralizationRuleSourcePtrOutput) SourceProfilesConfiguration() OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput {
+	return o.ApplyT(func(v *OrganizationCentralizationRuleCentralizationRuleSource) *OrganizationCentralizationRuleSourceProfilesConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.SourceProfilesConfiguration
+	}).(OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput)
 }
 
 type OrganizationCentralizationRuleDestinationLogsConfiguration struct {
@@ -2818,6 +2852,141 @@ func (o OrganizationCentralizationRuleDestinationMetricsConfigurationPtrOutput) 
 		}
 		return v.BackupConfiguration
 	}).(OrganizationCentralizationRuleMetricsBackupConfigurationPtrOutput)
+}
+
+type OrganizationCentralizationRuleDestinationProfilesConfiguration struct {
+	BackupConfiguration *OrganizationCentralizationRuleProfilesBackupConfiguration `pulumi:"backupConfiguration"`
+}
+
+// OrganizationCentralizationRuleDestinationProfilesConfigurationInput is an input type that accepts OrganizationCentralizationRuleDestinationProfilesConfigurationArgs and OrganizationCentralizationRuleDestinationProfilesConfigurationOutput values.
+// You can construct a concrete instance of `OrganizationCentralizationRuleDestinationProfilesConfigurationInput` via:
+//
+//	OrganizationCentralizationRuleDestinationProfilesConfigurationArgs{...}
+type OrganizationCentralizationRuleDestinationProfilesConfigurationInput interface {
+	pulumi.Input
+
+	ToOrganizationCentralizationRuleDestinationProfilesConfigurationOutput() OrganizationCentralizationRuleDestinationProfilesConfigurationOutput
+	ToOrganizationCentralizationRuleDestinationProfilesConfigurationOutputWithContext(context.Context) OrganizationCentralizationRuleDestinationProfilesConfigurationOutput
+}
+
+type OrganizationCentralizationRuleDestinationProfilesConfigurationArgs struct {
+	BackupConfiguration OrganizationCentralizationRuleProfilesBackupConfigurationPtrInput `pulumi:"backupConfiguration"`
+}
+
+func (OrganizationCentralizationRuleDestinationProfilesConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationCentralizationRuleDestinationProfilesConfiguration)(nil)).Elem()
+}
+
+func (i OrganizationCentralizationRuleDestinationProfilesConfigurationArgs) ToOrganizationCentralizationRuleDestinationProfilesConfigurationOutput() OrganizationCentralizationRuleDestinationProfilesConfigurationOutput {
+	return i.ToOrganizationCentralizationRuleDestinationProfilesConfigurationOutputWithContext(context.Background())
+}
+
+func (i OrganizationCentralizationRuleDestinationProfilesConfigurationArgs) ToOrganizationCentralizationRuleDestinationProfilesConfigurationOutputWithContext(ctx context.Context) OrganizationCentralizationRuleDestinationProfilesConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationCentralizationRuleDestinationProfilesConfigurationOutput)
+}
+
+func (i OrganizationCentralizationRuleDestinationProfilesConfigurationArgs) ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput() OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput {
+	return i.ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i OrganizationCentralizationRuleDestinationProfilesConfigurationArgs) ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationCentralizationRuleDestinationProfilesConfigurationOutput).ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutputWithContext(ctx)
+}
+
+// OrganizationCentralizationRuleDestinationProfilesConfigurationPtrInput is an input type that accepts OrganizationCentralizationRuleDestinationProfilesConfigurationArgs, OrganizationCentralizationRuleDestinationProfilesConfigurationPtr and OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput values.
+// You can construct a concrete instance of `OrganizationCentralizationRuleDestinationProfilesConfigurationPtrInput` via:
+//
+//	        OrganizationCentralizationRuleDestinationProfilesConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type OrganizationCentralizationRuleDestinationProfilesConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput() OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput
+	ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutputWithContext(context.Context) OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput
+}
+
+type organizationCentralizationRuleDestinationProfilesConfigurationPtrType OrganizationCentralizationRuleDestinationProfilesConfigurationArgs
+
+func OrganizationCentralizationRuleDestinationProfilesConfigurationPtr(v *OrganizationCentralizationRuleDestinationProfilesConfigurationArgs) OrganizationCentralizationRuleDestinationProfilesConfigurationPtrInput {
+	return (*organizationCentralizationRuleDestinationProfilesConfigurationPtrType)(v)
+}
+
+func (*organizationCentralizationRuleDestinationProfilesConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OrganizationCentralizationRuleDestinationProfilesConfiguration)(nil)).Elem()
+}
+
+func (i *organizationCentralizationRuleDestinationProfilesConfigurationPtrType) ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput() OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput {
+	return i.ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *organizationCentralizationRuleDestinationProfilesConfigurationPtrType) ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput)
+}
+
+type OrganizationCentralizationRuleDestinationProfilesConfigurationOutput struct{ *pulumi.OutputState }
+
+func (OrganizationCentralizationRuleDestinationProfilesConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationCentralizationRuleDestinationProfilesConfiguration)(nil)).Elem()
+}
+
+func (o OrganizationCentralizationRuleDestinationProfilesConfigurationOutput) ToOrganizationCentralizationRuleDestinationProfilesConfigurationOutput() OrganizationCentralizationRuleDestinationProfilesConfigurationOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleDestinationProfilesConfigurationOutput) ToOrganizationCentralizationRuleDestinationProfilesConfigurationOutputWithContext(ctx context.Context) OrganizationCentralizationRuleDestinationProfilesConfigurationOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleDestinationProfilesConfigurationOutput) ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput() OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput {
+	return o.ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o OrganizationCentralizationRuleDestinationProfilesConfigurationOutput) ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OrganizationCentralizationRuleDestinationProfilesConfiguration) *OrganizationCentralizationRuleDestinationProfilesConfiguration {
+		return &v
+	}).(OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput)
+}
+
+func (o OrganizationCentralizationRuleDestinationProfilesConfigurationOutput) BackupConfiguration() OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput {
+	return o.ApplyT(func(v OrganizationCentralizationRuleDestinationProfilesConfiguration) *OrganizationCentralizationRuleProfilesBackupConfiguration {
+		return v.BackupConfiguration
+	}).(OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput)
+}
+
+type OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OrganizationCentralizationRuleDestinationProfilesConfiguration)(nil)).Elem()
+}
+
+func (o OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput) ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput() OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput) ToOrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput) Elem() OrganizationCentralizationRuleDestinationProfilesConfigurationOutput {
+	return o.ApplyT(func(v *OrganizationCentralizationRuleDestinationProfilesConfiguration) OrganizationCentralizationRuleDestinationProfilesConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret OrganizationCentralizationRuleDestinationProfilesConfiguration
+		return ret
+	}).(OrganizationCentralizationRuleDestinationProfilesConfigurationOutput)
+}
+
+func (o OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput) BackupConfiguration() OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput {
+	return o.ApplyT(func(v *OrganizationCentralizationRuleDestinationProfilesConfiguration) *OrganizationCentralizationRuleProfilesBackupConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.BackupConfiguration
+	}).(OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput)
 }
 
 type OrganizationCentralizationRuleLogGroupNameConfiguration struct {
@@ -3438,8 +3607,143 @@ func (o OrganizationCentralizationRuleMetricsBackupConfigurationPtrOutput) Regio
 	}).(pulumi.StringPtrOutput)
 }
 
+type OrganizationCentralizationRuleProfilesBackupConfiguration struct {
+	Region string `pulumi:"region"`
+}
+
+// OrganizationCentralizationRuleProfilesBackupConfigurationInput is an input type that accepts OrganizationCentralizationRuleProfilesBackupConfigurationArgs and OrganizationCentralizationRuleProfilesBackupConfigurationOutput values.
+// You can construct a concrete instance of `OrganizationCentralizationRuleProfilesBackupConfigurationInput` via:
+//
+//	OrganizationCentralizationRuleProfilesBackupConfigurationArgs{...}
+type OrganizationCentralizationRuleProfilesBackupConfigurationInput interface {
+	pulumi.Input
+
+	ToOrganizationCentralizationRuleProfilesBackupConfigurationOutput() OrganizationCentralizationRuleProfilesBackupConfigurationOutput
+	ToOrganizationCentralizationRuleProfilesBackupConfigurationOutputWithContext(context.Context) OrganizationCentralizationRuleProfilesBackupConfigurationOutput
+}
+
+type OrganizationCentralizationRuleProfilesBackupConfigurationArgs struct {
+	Region pulumi.StringInput `pulumi:"region"`
+}
+
+func (OrganizationCentralizationRuleProfilesBackupConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationCentralizationRuleProfilesBackupConfiguration)(nil)).Elem()
+}
+
+func (i OrganizationCentralizationRuleProfilesBackupConfigurationArgs) ToOrganizationCentralizationRuleProfilesBackupConfigurationOutput() OrganizationCentralizationRuleProfilesBackupConfigurationOutput {
+	return i.ToOrganizationCentralizationRuleProfilesBackupConfigurationOutputWithContext(context.Background())
+}
+
+func (i OrganizationCentralizationRuleProfilesBackupConfigurationArgs) ToOrganizationCentralizationRuleProfilesBackupConfigurationOutputWithContext(ctx context.Context) OrganizationCentralizationRuleProfilesBackupConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationCentralizationRuleProfilesBackupConfigurationOutput)
+}
+
+func (i OrganizationCentralizationRuleProfilesBackupConfigurationArgs) ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput() OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput {
+	return i.ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i OrganizationCentralizationRuleProfilesBackupConfigurationArgs) ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationCentralizationRuleProfilesBackupConfigurationOutput).ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutputWithContext(ctx)
+}
+
+// OrganizationCentralizationRuleProfilesBackupConfigurationPtrInput is an input type that accepts OrganizationCentralizationRuleProfilesBackupConfigurationArgs, OrganizationCentralizationRuleProfilesBackupConfigurationPtr and OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput values.
+// You can construct a concrete instance of `OrganizationCentralizationRuleProfilesBackupConfigurationPtrInput` via:
+//
+//	        OrganizationCentralizationRuleProfilesBackupConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type OrganizationCentralizationRuleProfilesBackupConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput() OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput
+	ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutputWithContext(context.Context) OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput
+}
+
+type organizationCentralizationRuleProfilesBackupConfigurationPtrType OrganizationCentralizationRuleProfilesBackupConfigurationArgs
+
+func OrganizationCentralizationRuleProfilesBackupConfigurationPtr(v *OrganizationCentralizationRuleProfilesBackupConfigurationArgs) OrganizationCentralizationRuleProfilesBackupConfigurationPtrInput {
+	return (*organizationCentralizationRuleProfilesBackupConfigurationPtrType)(v)
+}
+
+func (*organizationCentralizationRuleProfilesBackupConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OrganizationCentralizationRuleProfilesBackupConfiguration)(nil)).Elem()
+}
+
+func (i *organizationCentralizationRuleProfilesBackupConfigurationPtrType) ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput() OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput {
+	return i.ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *organizationCentralizationRuleProfilesBackupConfigurationPtrType) ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput)
+}
+
+type OrganizationCentralizationRuleProfilesBackupConfigurationOutput struct{ *pulumi.OutputState }
+
+func (OrganizationCentralizationRuleProfilesBackupConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationCentralizationRuleProfilesBackupConfiguration)(nil)).Elem()
+}
+
+func (o OrganizationCentralizationRuleProfilesBackupConfigurationOutput) ToOrganizationCentralizationRuleProfilesBackupConfigurationOutput() OrganizationCentralizationRuleProfilesBackupConfigurationOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleProfilesBackupConfigurationOutput) ToOrganizationCentralizationRuleProfilesBackupConfigurationOutputWithContext(ctx context.Context) OrganizationCentralizationRuleProfilesBackupConfigurationOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleProfilesBackupConfigurationOutput) ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput() OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput {
+	return o.ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o OrganizationCentralizationRuleProfilesBackupConfigurationOutput) ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OrganizationCentralizationRuleProfilesBackupConfiguration) *OrganizationCentralizationRuleProfilesBackupConfiguration {
+		return &v
+	}).(OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput)
+}
+
+func (o OrganizationCentralizationRuleProfilesBackupConfigurationOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v OrganizationCentralizationRuleProfilesBackupConfiguration) string { return v.Region }).(pulumi.StringOutput)
+}
+
+type OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OrganizationCentralizationRuleProfilesBackupConfiguration)(nil)).Elem()
+}
+
+func (o OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput) ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput() OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput) ToOrganizationCentralizationRuleProfilesBackupConfigurationPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput) Elem() OrganizationCentralizationRuleProfilesBackupConfigurationOutput {
+	return o.ApplyT(func(v *OrganizationCentralizationRuleProfilesBackupConfiguration) OrganizationCentralizationRuleProfilesBackupConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret OrganizationCentralizationRuleProfilesBackupConfiguration
+		return ret
+	}).(OrganizationCentralizationRuleProfilesBackupConfigurationOutput)
+}
+
+func (o OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput) Region() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OrganizationCentralizationRuleProfilesBackupConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Region
+	}).(pulumi.StringPtrOutput)
+}
+
 type OrganizationCentralizationRuleSourceLogsConfiguration struct {
-	DataSourceSelectionCriteria *string `pulumi:"dataSourceSelectionCriteria"`
+	// Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+	CentralizeWithDataProtection *OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection `pulumi:"centralizeWithDataProtection"`
+	DataSourceSelectionCriteria  *string                                                                            `pulumi:"dataSourceSelectionCriteria"`
 	// A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.
 	EncryptedLogGroupStrategy OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy `pulumi:"encryptedLogGroupStrategy"`
 	// The selection criteria that specifies which source log groups to centralize. The selection criteria uses the same format as OAM link filters.
@@ -3458,7 +3762,9 @@ type OrganizationCentralizationRuleSourceLogsConfigurationInput interface {
 }
 
 type OrganizationCentralizationRuleSourceLogsConfigurationArgs struct {
-	DataSourceSelectionCriteria pulumi.StringPtrInput `pulumi:"dataSourceSelectionCriteria"`
+	// Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+	CentralizeWithDataProtection OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrInput `pulumi:"centralizeWithDataProtection"`
+	DataSourceSelectionCriteria  pulumi.StringPtrInput                                                                     `pulumi:"dataSourceSelectionCriteria"`
 	// A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.
 	EncryptedLogGroupStrategy OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategyInput `pulumi:"encryptedLogGroupStrategy"`
 	// The selection criteria that specifies which source log groups to centralize. The selection criteria uses the same format as OAM link filters.
@@ -3542,6 +3848,13 @@ func (o OrganizationCentralizationRuleSourceLogsConfigurationOutput) ToOrganizat
 	}).(OrganizationCentralizationRuleSourceLogsConfigurationPtrOutput)
 }
 
+// Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+func (o OrganizationCentralizationRuleSourceLogsConfigurationOutput) CentralizeWithDataProtection() OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput {
+	return o.ApplyT(func(v OrganizationCentralizationRuleSourceLogsConfiguration) *OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection {
+		return v.CentralizeWithDataProtection
+	}).(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput)
+}
+
 func (o OrganizationCentralizationRuleSourceLogsConfigurationOutput) DataSourceSelectionCriteria() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OrganizationCentralizationRuleSourceLogsConfiguration) *string {
 		return v.DataSourceSelectionCriteria
@@ -3584,6 +3897,16 @@ func (o OrganizationCentralizationRuleSourceLogsConfigurationPtrOutput) Elem() O
 		var ret OrganizationCentralizationRuleSourceLogsConfiguration
 		return ret
 	}).(OrganizationCentralizationRuleSourceLogsConfigurationOutput)
+}
+
+// Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+func (o OrganizationCentralizationRuleSourceLogsConfigurationPtrOutput) CentralizeWithDataProtection() OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput {
+	return o.ApplyT(func(v *OrganizationCentralizationRuleSourceLogsConfiguration) *OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection {
+		if v == nil {
+			return nil
+		}
+		return v.CentralizeWithDataProtection
+	}).(OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtectionPtrOutput)
 }
 
 func (o OrganizationCentralizationRuleSourceLogsConfigurationPtrOutput) DataSourceSelectionCriteria() pulumi.StringPtrOutput {
@@ -3747,6 +4070,141 @@ func (o OrganizationCentralizationRuleSourceMetricsConfigurationPtrOutput) Metri
 			return nil
 		}
 		return v.MetricsSelectionCriteria
+	}).(pulumi.StringPtrOutput)
+}
+
+type OrganizationCentralizationRuleSourceProfilesConfiguration struct {
+	ProfilesSelectionCriteria *string `pulumi:"profilesSelectionCriteria"`
+}
+
+// OrganizationCentralizationRuleSourceProfilesConfigurationInput is an input type that accepts OrganizationCentralizationRuleSourceProfilesConfigurationArgs and OrganizationCentralizationRuleSourceProfilesConfigurationOutput values.
+// You can construct a concrete instance of `OrganizationCentralizationRuleSourceProfilesConfigurationInput` via:
+//
+//	OrganizationCentralizationRuleSourceProfilesConfigurationArgs{...}
+type OrganizationCentralizationRuleSourceProfilesConfigurationInput interface {
+	pulumi.Input
+
+	ToOrganizationCentralizationRuleSourceProfilesConfigurationOutput() OrganizationCentralizationRuleSourceProfilesConfigurationOutput
+	ToOrganizationCentralizationRuleSourceProfilesConfigurationOutputWithContext(context.Context) OrganizationCentralizationRuleSourceProfilesConfigurationOutput
+}
+
+type OrganizationCentralizationRuleSourceProfilesConfigurationArgs struct {
+	ProfilesSelectionCriteria pulumi.StringPtrInput `pulumi:"profilesSelectionCriteria"`
+}
+
+func (OrganizationCentralizationRuleSourceProfilesConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationCentralizationRuleSourceProfilesConfiguration)(nil)).Elem()
+}
+
+func (i OrganizationCentralizationRuleSourceProfilesConfigurationArgs) ToOrganizationCentralizationRuleSourceProfilesConfigurationOutput() OrganizationCentralizationRuleSourceProfilesConfigurationOutput {
+	return i.ToOrganizationCentralizationRuleSourceProfilesConfigurationOutputWithContext(context.Background())
+}
+
+func (i OrganizationCentralizationRuleSourceProfilesConfigurationArgs) ToOrganizationCentralizationRuleSourceProfilesConfigurationOutputWithContext(ctx context.Context) OrganizationCentralizationRuleSourceProfilesConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationCentralizationRuleSourceProfilesConfigurationOutput)
+}
+
+func (i OrganizationCentralizationRuleSourceProfilesConfigurationArgs) ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput() OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput {
+	return i.ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i OrganizationCentralizationRuleSourceProfilesConfigurationArgs) ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationCentralizationRuleSourceProfilesConfigurationOutput).ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutputWithContext(ctx)
+}
+
+// OrganizationCentralizationRuleSourceProfilesConfigurationPtrInput is an input type that accepts OrganizationCentralizationRuleSourceProfilesConfigurationArgs, OrganizationCentralizationRuleSourceProfilesConfigurationPtr and OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput values.
+// You can construct a concrete instance of `OrganizationCentralizationRuleSourceProfilesConfigurationPtrInput` via:
+//
+//	        OrganizationCentralizationRuleSourceProfilesConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type OrganizationCentralizationRuleSourceProfilesConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput() OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput
+	ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutputWithContext(context.Context) OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput
+}
+
+type organizationCentralizationRuleSourceProfilesConfigurationPtrType OrganizationCentralizationRuleSourceProfilesConfigurationArgs
+
+func OrganizationCentralizationRuleSourceProfilesConfigurationPtr(v *OrganizationCentralizationRuleSourceProfilesConfigurationArgs) OrganizationCentralizationRuleSourceProfilesConfigurationPtrInput {
+	return (*organizationCentralizationRuleSourceProfilesConfigurationPtrType)(v)
+}
+
+func (*organizationCentralizationRuleSourceProfilesConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**OrganizationCentralizationRuleSourceProfilesConfiguration)(nil)).Elem()
+}
+
+func (i *organizationCentralizationRuleSourceProfilesConfigurationPtrType) ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput() OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput {
+	return i.ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *organizationCentralizationRuleSourceProfilesConfigurationPtrType) ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput)
+}
+
+type OrganizationCentralizationRuleSourceProfilesConfigurationOutput struct{ *pulumi.OutputState }
+
+func (OrganizationCentralizationRuleSourceProfilesConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*OrganizationCentralizationRuleSourceProfilesConfiguration)(nil)).Elem()
+}
+
+func (o OrganizationCentralizationRuleSourceProfilesConfigurationOutput) ToOrganizationCentralizationRuleSourceProfilesConfigurationOutput() OrganizationCentralizationRuleSourceProfilesConfigurationOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleSourceProfilesConfigurationOutput) ToOrganizationCentralizationRuleSourceProfilesConfigurationOutputWithContext(ctx context.Context) OrganizationCentralizationRuleSourceProfilesConfigurationOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleSourceProfilesConfigurationOutput) ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput() OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput {
+	return o.ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o OrganizationCentralizationRuleSourceProfilesConfigurationOutput) ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v OrganizationCentralizationRuleSourceProfilesConfiguration) *OrganizationCentralizationRuleSourceProfilesConfiguration {
+		return &v
+	}).(OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput)
+}
+
+func (o OrganizationCentralizationRuleSourceProfilesConfigurationOutput) ProfilesSelectionCriteria() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v OrganizationCentralizationRuleSourceProfilesConfiguration) *string {
+		return v.ProfilesSelectionCriteria
+	}).(pulumi.StringPtrOutput)
+}
+
+type OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**OrganizationCentralizationRuleSourceProfilesConfiguration)(nil)).Elem()
+}
+
+func (o OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput) ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput() OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput) ToOrganizationCentralizationRuleSourceProfilesConfigurationPtrOutputWithContext(ctx context.Context) OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput {
+	return o
+}
+
+func (o OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput) Elem() OrganizationCentralizationRuleSourceProfilesConfigurationOutput {
+	return o.ApplyT(func(v *OrganizationCentralizationRuleSourceProfilesConfiguration) OrganizationCentralizationRuleSourceProfilesConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret OrganizationCentralizationRuleSourceProfilesConfiguration
+		return ret
+	}).(OrganizationCentralizationRuleSourceProfilesConfigurationOutput)
+}
+
+func (o OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput) ProfilesSelectionCriteria() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *OrganizationCentralizationRuleSourceProfilesConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ProfilesSelectionCriteria
 	}).(pulumi.StringPtrOutput)
 }
 
@@ -10017,6 +10475,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleDestinationLogsConfigurationPtrInput)(nil)).Elem(), OrganizationCentralizationRuleDestinationLogsConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleDestinationMetricsConfigurationInput)(nil)).Elem(), OrganizationCentralizationRuleDestinationMetricsConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleDestinationMetricsConfigurationPtrInput)(nil)).Elem(), OrganizationCentralizationRuleDestinationMetricsConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleDestinationProfilesConfigurationInput)(nil)).Elem(), OrganizationCentralizationRuleDestinationProfilesConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleDestinationProfilesConfigurationPtrInput)(nil)).Elem(), OrganizationCentralizationRuleDestinationProfilesConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleLogGroupNameConfigurationInput)(nil)).Elem(), OrganizationCentralizationRuleLogGroupNameConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleLogGroupNameConfigurationPtrInput)(nil)).Elem(), OrganizationCentralizationRuleLogGroupNameConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleLogsBackupConfigurationInput)(nil)).Elem(), OrganizationCentralizationRuleLogsBackupConfigurationArgs{})
@@ -10025,10 +10485,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleLogsEncryptionConfigurationPtrInput)(nil)).Elem(), OrganizationCentralizationRuleLogsEncryptionConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleMetricsBackupConfigurationInput)(nil)).Elem(), OrganizationCentralizationRuleMetricsBackupConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleMetricsBackupConfigurationPtrInput)(nil)).Elem(), OrganizationCentralizationRuleMetricsBackupConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleProfilesBackupConfigurationInput)(nil)).Elem(), OrganizationCentralizationRuleProfilesBackupConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleProfilesBackupConfigurationPtrInput)(nil)).Elem(), OrganizationCentralizationRuleProfilesBackupConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleSourceLogsConfigurationInput)(nil)).Elem(), OrganizationCentralizationRuleSourceLogsConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleSourceLogsConfigurationPtrInput)(nil)).Elem(), OrganizationCentralizationRuleSourceLogsConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleSourceMetricsConfigurationInput)(nil)).Elem(), OrganizationCentralizationRuleSourceMetricsConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleSourceMetricsConfigurationPtrInput)(nil)).Elem(), OrganizationCentralizationRuleSourceMetricsConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleSourceProfilesConfigurationInput)(nil)).Elem(), OrganizationCentralizationRuleSourceProfilesConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleSourceProfilesConfigurationPtrInput)(nil)).Elem(), OrganizationCentralizationRuleSourceProfilesConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleTagPropagationConfigurationInput)(nil)).Elem(), OrganizationCentralizationRuleTagPropagationConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationCentralizationRuleTagPropagationConfigurationPtrInput)(nil)).Elem(), OrganizationCentralizationRuleTagPropagationConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OrganizationTelemetryRuleActionConditionInput)(nil)).Elem(), OrganizationTelemetryRuleActionConditionArgs{})
@@ -10141,6 +10605,8 @@ func init() {
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleDestinationLogsConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleDestinationMetricsConfigurationOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleDestinationMetricsConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(OrganizationCentralizationRuleDestinationProfilesConfigurationOutput{})
+	pulumi.RegisterOutputType(OrganizationCentralizationRuleDestinationProfilesConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleLogGroupNameConfigurationOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleLogGroupNameConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleLogsBackupConfigurationOutput{})
@@ -10149,10 +10615,14 @@ func init() {
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleLogsEncryptionConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleMetricsBackupConfigurationOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleMetricsBackupConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(OrganizationCentralizationRuleProfilesBackupConfigurationOutput{})
+	pulumi.RegisterOutputType(OrganizationCentralizationRuleProfilesBackupConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleSourceLogsConfigurationOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleSourceLogsConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleSourceMetricsConfigurationOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleSourceMetricsConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(OrganizationCentralizationRuleSourceProfilesConfigurationOutput{})
+	pulumi.RegisterOutputType(OrganizationCentralizationRuleSourceProfilesConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleTagPropagationConfigurationOutput{})
 	pulumi.RegisterOutputType(OrganizationCentralizationRuleTagPropagationConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(OrganizationTelemetryRuleActionConditionOutput{})

@@ -187,10 +187,50 @@
           "description" : "",
           "type" : "string",
           "pattern" : "^$|arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/evaluation-form/[-a-zA-Z0-9]*$"
+        },
+        "ParticipantSelection" : {
+          "$ref" : "#/definitions/AutoEvaluationParticipantSelection",
+          "description" : ""
         }
       },
       "required" : [ "EvaluationFormArn" ],
       "additionalProperties" : false
+    },
+    "AutoEvaluationParticipantSelection" : {
+      "description" : "",
+      "type" : "object",
+      "properties" : {
+        "ParticipantType" : {
+          "description" : "The type of automated participant to evaluate.",
+          "type" : "string",
+          "enum" : [ "AI_AGENT", "LEX_BOT" ]
+        },
+        "SelectionMode" : {
+          "description" : "Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).",
+          "type" : "string",
+          "enum" : [ "ALL", "SPECIFIC" ]
+        },
+        "ParticipantIdentifiers" : {
+          "description" : "The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.",
+          "type" : "array",
+          "insertionOrder" : false,
+          "uniqueItems" : true,
+          "minItems" : 1,
+          "maxItems" : 100,
+          "items" : {
+            "$ref" : "#/definitions/AutoEvaluationParticipantIdentifier"
+          }
+        }
+      },
+      "required" : [ "ParticipantType", "SelectionMode" ],
+      "additionalProperties" : false
+    },
+    "AutoEvaluationParticipantIdentifier" : {
+      "description" : "The bare identifier of an AI agent or Lex bot alias. ARNs and version qualifiers are not accepted, because Amazon Connect stores and returns the bare identifier.",
+      "type" : "string",
+      "minLength" : 1,
+      "maxLength" : 500,
+      "pattern" : "^[^:/]+$"
     },
     "EventBridgeAction" : {
       "description" : "The EV action definition.",
@@ -392,7 +432,7 @@
         "EventSourceName" : {
           "description" : "The name of the event source.",
           "type" : "string",
-          "enum" : [ "OnEmailAnalysisAvailable", "OnContactEvaluationSubmit", "OnPostCallAnalysisAvailable", "OnRealTimeCallAnalysisAvailable", "OnRealTimeChatAnalysisAvailable", "OnPostChatAnalysisAvailable", "OnZendeskTicketCreate", "OnZendeskTicketStatusUpdate", "OnSalesforceCaseCreate", "OnMetricDataUpdate", "OnCaseCreate", "OnCaseUpdate", "OnSlaBreach", "OnSchedulePublish", "OnScheduleUpdate", "OnScheduleTimeOffRequestActivity" ]
+          "enum" : [ "OnEmailAnalysisAvailable", "OnContactEvaluationSubmit", "OnPostCallAnalysisAvailable", "OnRealTimeCallAnalysisAvailable", "OnRealTimeChatAnalysisAvailable", "OnPostChatAnalysisAvailable", "OnZendeskTicketCreate", "OnZendeskTicketStatusUpdate", "OnSalesforceCaseCreate", "OnMetricDataUpdate", "OnCaseCreate", "OnCaseUpdate", "OnSlaBreach", "OnSchedulePublish", "OnScheduleUpdate", "OnScheduleTimeOffRequestActivity", "OnAIAgentLogAvailable" ]
         },
         "IntegrationAssociationArn" : {
           "description" : "The Amazon Resource Name (ARN) of the integration association. ``IntegrationAssociationArn`` is required if ``TriggerEventSource`` is one of the following values: ``OnZendeskTicketCreate`` | ``OnZendeskTicketStatusUpdate`` | ``OnSalesforceCaseCreate``",

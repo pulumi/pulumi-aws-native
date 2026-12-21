@@ -70,3 +70,24 @@ export const ServiceFunctionSource = {
  * The source of the service function.
  */
 export type ServiceFunctionSource = (typeof ServiceFunctionSource)[keyof typeof ServiceFunctionSource];
+
+export const TestTemplateEvaluationCriteria = {
+    Rto: "RTO",
+    SustainedHealth: "SUSTAINED_HEALTH",
+} as const;
+
+/**
+ * How a test run created from the template is evaluated.
+ */
+export type TestTemplateEvaluationCriteria = (typeof TestTemplateEvaluationCriteria)[keyof typeof TestTemplateEvaluationCriteria];
+
+export const TestTemplateTestBoundary = {
+    AvailabilityZone: "AVAILABILITY_ZONE",
+    Region: "REGION",
+    MultiRegion: "MULTI_REGION",
+} as const;
+
+/**
+ * The boundary of the tests created from the template.
+ */
+export type TestTemplateTestBoundary = (typeof TestTemplateTestBoundary)[keyof typeof TestTemplateTestBoundary];

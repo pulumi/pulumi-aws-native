@@ -38,12 +38,15 @@ __all__ = [
     'OrganizationCentralizationRuleCentralizationRuleSource',
     'OrganizationCentralizationRuleDestinationLogsConfiguration',
     'OrganizationCentralizationRuleDestinationMetricsConfiguration',
+    'OrganizationCentralizationRuleDestinationProfilesConfiguration',
     'OrganizationCentralizationRuleLogGroupNameConfiguration',
     'OrganizationCentralizationRuleLogsBackupConfiguration',
     'OrganizationCentralizationRuleLogsEncryptionConfiguration',
     'OrganizationCentralizationRuleMetricsBackupConfiguration',
+    'OrganizationCentralizationRuleProfilesBackupConfiguration',
     'OrganizationCentralizationRuleSourceLogsConfiguration',
     'OrganizationCentralizationRuleSourceMetricsConfiguration',
+    'OrganizationCentralizationRuleSourceProfilesConfiguration',
     'OrganizationCentralizationRuleTagPropagationConfiguration',
     'OrganizationTelemetryRuleActionCondition',
     'OrganizationTelemetryRuleAdvancedEventSelector',
@@ -825,6 +828,8 @@ class OrganizationCentralizationRuleCentralizationRuleDestination(dict):
             suggest = "destination_logs_configuration"
         elif key == "destinationMetricsConfiguration":
             suggest = "destination_metrics_configuration"
+        elif key == "destinationProfilesConfiguration":
+            suggest = "destination_profiles_configuration"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in OrganizationCentralizationRuleCentralizationRuleDestination. Access the value via the '{suggest}' property getter instead.")
@@ -841,7 +846,8 @@ class OrganizationCentralizationRuleCentralizationRuleDestination(dict):
                  region: _builtins.str,
                  account: Optional[_builtins.str] = None,
                  destination_logs_configuration: Optional['outputs.OrganizationCentralizationRuleDestinationLogsConfiguration'] = None,
-                 destination_metrics_configuration: Optional['outputs.OrganizationCentralizationRuleDestinationMetricsConfiguration'] = None):
+                 destination_metrics_configuration: Optional['outputs.OrganizationCentralizationRuleDestinationMetricsConfiguration'] = None,
+                 destination_profiles_configuration: Optional['outputs.OrganizationCentralizationRuleDestinationProfilesConfiguration'] = None):
         """
         :param _builtins.str region: The primary destination region to which telemetry data should be centralized.
         :param _builtins.str account: The destination account (within the organization) to which the telemetry data should be centralized.
@@ -854,6 +860,8 @@ class OrganizationCentralizationRuleCentralizationRuleDestination(dict):
             pulumi.set(__self__, "destination_logs_configuration", destination_logs_configuration)
         if destination_metrics_configuration is not None:
             pulumi.set(__self__, "destination_metrics_configuration", destination_metrics_configuration)
+        if destination_profiles_configuration is not None:
+            pulumi.set(__self__, "destination_profiles_configuration", destination_profiles_configuration)
 
     @_builtins.property
     @pulumi.getter
@@ -884,6 +892,11 @@ class OrganizationCentralizationRuleCentralizationRuleDestination(dict):
     def destination_metrics_configuration(self) -> Optional['outputs.OrganizationCentralizationRuleDestinationMetricsConfiguration']:
         return pulumi.get(self, "destination_metrics_configuration")
 
+    @_builtins.property
+    @pulumi.getter(name="destinationProfilesConfiguration")
+    def destination_profiles_configuration(self) -> Optional['outputs.OrganizationCentralizationRuleDestinationProfilesConfiguration']:
+        return pulumi.get(self, "destination_profiles_configuration")
+
 
 @pulumi.output_type
 class OrganizationCentralizationRuleCentralizationRuleSource(dict):
@@ -894,6 +907,8 @@ class OrganizationCentralizationRuleCentralizationRuleSource(dict):
             suggest = "source_logs_configuration"
         elif key == "sourceMetricsConfiguration":
             suggest = "source_metrics_configuration"
+        elif key == "sourceProfilesConfiguration":
+            suggest = "source_profiles_configuration"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in OrganizationCentralizationRuleCentralizationRuleSource. Access the value via the '{suggest}' property getter instead.")
@@ -910,7 +925,8 @@ class OrganizationCentralizationRuleCentralizationRuleSource(dict):
                  regions: Sequence[_builtins.str],
                  scope: Optional[_builtins.str] = None,
                  source_logs_configuration: Optional['outputs.OrganizationCentralizationRuleSourceLogsConfiguration'] = None,
-                 source_metrics_configuration: Optional['outputs.OrganizationCentralizationRuleSourceMetricsConfiguration'] = None):
+                 source_metrics_configuration: Optional['outputs.OrganizationCentralizationRuleSourceMetricsConfiguration'] = None,
+                 source_profiles_configuration: Optional['outputs.OrganizationCentralizationRuleSourceProfilesConfiguration'] = None):
         """
         :param Sequence[_builtins.str] regions: The list of source regions from which telemetry data should be centralized.
         :param _builtins.str scope: The organizational scope from which telemetry data should be centralized, specified using organization id, accounts or organizational unit ids.
@@ -923,6 +939,8 @@ class OrganizationCentralizationRuleCentralizationRuleSource(dict):
             pulumi.set(__self__, "source_logs_configuration", source_logs_configuration)
         if source_metrics_configuration is not None:
             pulumi.set(__self__, "source_metrics_configuration", source_metrics_configuration)
+        if source_profiles_configuration is not None:
+            pulumi.set(__self__, "source_profiles_configuration", source_profiles_configuration)
 
     @_builtins.property
     @pulumi.getter
@@ -952,6 +970,11 @@ class OrganizationCentralizationRuleCentralizationRuleSource(dict):
     @pulumi.getter(name="sourceMetricsConfiguration")
     def source_metrics_configuration(self) -> Optional['outputs.OrganizationCentralizationRuleSourceMetricsConfiguration']:
         return pulumi.get(self, "source_metrics_configuration")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceProfilesConfiguration")
+    def source_profiles_configuration(self) -> Optional['outputs.OrganizationCentralizationRuleSourceProfilesConfiguration']:
+        return pulumi.get(self, "source_profiles_configuration")
 
 
 @pulumi.output_type
@@ -1065,6 +1088,36 @@ class OrganizationCentralizationRuleDestinationMetricsConfiguration(dict):
     @_builtins.property
     @pulumi.getter(name="backupConfiguration")
     def backup_configuration(self) -> Optional['outputs.OrganizationCentralizationRuleMetricsBackupConfiguration']:
+        return pulumi.get(self, "backup_configuration")
+
+
+@pulumi.output_type
+class OrganizationCentralizationRuleDestinationProfilesConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "backupConfiguration":
+            suggest = "backup_configuration"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OrganizationCentralizationRuleDestinationProfilesConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OrganizationCentralizationRuleDestinationProfilesConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OrganizationCentralizationRuleDestinationProfilesConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 backup_configuration: Optional['outputs.OrganizationCentralizationRuleProfilesBackupConfiguration'] = None):
+        if backup_configuration is not None:
+            pulumi.set(__self__, "backup_configuration", backup_configuration)
+
+    @_builtins.property
+    @pulumi.getter(name="backupConfiguration")
+    def backup_configuration(self) -> Optional['outputs.OrganizationCentralizationRuleProfilesBackupConfiguration']:
         return pulumi.get(self, "backup_configuration")
 
 
@@ -1230,12 +1283,26 @@ class OrganizationCentralizationRuleMetricsBackupConfiguration(dict):
 
 
 @pulumi.output_type
+class OrganizationCentralizationRuleProfilesBackupConfiguration(dict):
+    def __init__(__self__, *,
+                 region: _builtins.str):
+        pulumi.set(__self__, "region", region)
+
+    @_builtins.property
+    @pulumi.getter
+    def region(self) -> _builtins.str:
+        return pulumi.get(self, "region")
+
+
+@pulumi.output_type
 class OrganizationCentralizationRuleSourceLogsConfiguration(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
         if key == "encryptedLogGroupStrategy":
             suggest = "encrypted_log_group_strategy"
+        elif key == "centralizeWithDataProtection":
+            suggest = "centralize_with_data_protection"
         elif key == "dataSourceSelectionCriteria":
             suggest = "data_source_selection_criteria"
         elif key == "logGroupSelectionCriteria":
@@ -1254,13 +1321,17 @@ class OrganizationCentralizationRuleSourceLogsConfiguration(dict):
 
     def __init__(__self__, *,
                  encrypted_log_group_strategy: 'OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy',
+                 centralize_with_data_protection: Optional['OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection'] = None,
                  data_source_selection_criteria: Optional[_builtins.str] = None,
                  log_group_selection_criteria: Optional[_builtins.str] = None):
         """
         :param 'OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy' encrypted_log_group_strategy: A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.
+        :param 'OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection' centralize_with_data_protection: Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
         :param _builtins.str log_group_selection_criteria: The selection criteria that specifies which source log groups to centralize. The selection criteria uses the same format as OAM link filters.
         """
         pulumi.set(__self__, "encrypted_log_group_strategy", encrypted_log_group_strategy)
+        if centralize_with_data_protection is not None:
+            pulumi.set(__self__, "centralize_with_data_protection", centralize_with_data_protection)
         if data_source_selection_criteria is not None:
             pulumi.set(__self__, "data_source_selection_criteria", data_source_selection_criteria)
         if log_group_selection_criteria is not None:
@@ -1273,6 +1344,14 @@ class OrganizationCentralizationRuleSourceLogsConfiguration(dict):
         A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.
         """
         return pulumi.get(self, "encrypted_log_group_strategy")
+
+    @_builtins.property
+    @pulumi.getter(name="centralizeWithDataProtection")
+    def centralize_with_data_protection(self) -> Optional['OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection']:
+        """
+        Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+        """
+        return pulumi.get(self, "centralize_with_data_protection")
 
     @_builtins.property
     @pulumi.getter(name="dataSourceSelectionCriteria")
@@ -1316,6 +1395,36 @@ class OrganizationCentralizationRuleSourceMetricsConfiguration(dict):
     @pulumi.getter(name="metricsSelectionCriteria")
     def metrics_selection_criteria(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "metrics_selection_criteria")
+
+
+@pulumi.output_type
+class OrganizationCentralizationRuleSourceProfilesConfiguration(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "profilesSelectionCriteria":
+            suggest = "profiles_selection_criteria"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in OrganizationCentralizationRuleSourceProfilesConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        OrganizationCentralizationRuleSourceProfilesConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        OrganizationCentralizationRuleSourceProfilesConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 profiles_selection_criteria: Optional[_builtins.str] = None):
+        if profiles_selection_criteria is not None:
+            pulumi.set(__self__, "profiles_selection_criteria", profiles_selection_criteria)
+
+    @_builtins.property
+    @pulumi.getter(name="profilesSelectionCriteria")
+    def profiles_selection_criteria(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "profiles_selection_criteria")
 
 
 @pulumi.output_type

@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { ChannelArgs } from "./channel";
+export type Channel = import("./channel").Channel;
+export const Channel: typeof import("./channel").Channel = null as any;
+utilities.lazyLoad(exports, ["Channel"], () => require("./channel"));
+
 export { ChannelPlacementGroupArgs } from "./channelPlacementGroup";
 export type ChannelPlacementGroup = import("./channelPlacementGroup").ChannelPlacementGroup;
 export const ChannelPlacementGroup: typeof import("./channelPlacementGroup").ChannelPlacementGroup = null as any;
@@ -34,6 +39,11 @@ export { EventBridgeRuleTemplateGroupArgs } from "./eventBridgeRuleTemplateGroup
 export type EventBridgeRuleTemplateGroup = import("./eventBridgeRuleTemplateGroup").EventBridgeRuleTemplateGroup;
 export const EventBridgeRuleTemplateGroup: typeof import("./eventBridgeRuleTemplateGroup").EventBridgeRuleTemplateGroup = null as any;
 utilities.lazyLoad(exports, ["EventBridgeRuleTemplateGroup"], () => require("./eventBridgeRuleTemplateGroup"));
+
+export { GetChannelArgs, GetChannelResult, GetChannelOutputArgs } from "./getChannel";
+export const getChannel: typeof import("./getChannel").getChannel = null as any;
+export const getChannelOutput: typeof import("./getChannel").getChannelOutput = null as any;
+utilities.lazyLoad(exports, ["getChannel","getChannelOutput"], () => require("./getChannel"));
 
 export { GetChannelPlacementGroupArgs, GetChannelPlacementGroupResult, GetChannelPlacementGroupOutputArgs } from "./getChannelPlacementGroup";
 export const getChannelPlacementGroup: typeof import("./getChannelPlacementGroup").getChannelPlacementGroup = null as any;
@@ -153,6 +163,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "aws-native:medialive:Channel":
+                return new Channel(name, <any>undefined, { urn })
             case "aws-native:medialive:ChannelPlacementGroup":
                 return new ChannelPlacementGroup(name, <any>undefined, { urn })
             case "aws-native:medialive:CloudWatchAlarmTemplate":

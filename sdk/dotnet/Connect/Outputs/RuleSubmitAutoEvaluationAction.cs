@@ -14,11 +14,16 @@ namespace Pulumi.AwsNative.Connect.Outputs
     public sealed class RuleSubmitAutoEvaluationAction
     {
         public readonly string EvaluationFormArn;
+        public readonly Outputs.RuleAutoEvaluationParticipantSelection? ParticipantSelection;
 
         [OutputConstructor]
-        private RuleSubmitAutoEvaluationAction(string evaluationFormArn)
+        private RuleSubmitAutoEvaluationAction(
+            string evaluationFormArn,
+
+            Outputs.RuleAutoEvaluationParticipantSelection? participantSelection)
         {
             EvaluationFormArn = evaluationFormArn;
+            ParticipantSelection = participantSelection;
         }
     }
 }

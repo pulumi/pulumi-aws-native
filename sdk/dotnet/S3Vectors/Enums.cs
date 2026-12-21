@@ -165,4 +165,35 @@ namespace Pulumi.AwsNative.S3Vectors
 
         public override string ToString() => _value;
     }
+
+    /// <summary>
+    /// The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+    /// </summary>
+    [EnumType]
+    public readonly struct VectorBucketPartitionedPrefixPartitionDateSource : IEquatable<VectorBucketPartitionedPrefixPartitionDateSource>
+    {
+        private readonly string _value;
+
+        private VectorBucketPartitionedPrefixPartitionDateSource(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static VectorBucketPartitionedPrefixPartitionDateSource EventTime { get; } = new VectorBucketPartitionedPrefixPartitionDateSource("EventTime");
+        public static VectorBucketPartitionedPrefixPartitionDateSource DeliveryTime { get; } = new VectorBucketPartitionedPrefixPartitionDateSource("DeliveryTime");
+
+        public static bool operator ==(VectorBucketPartitionedPrefixPartitionDateSource left, VectorBucketPartitionedPrefixPartitionDateSource right) => left.Equals(right);
+        public static bool operator !=(VectorBucketPartitionedPrefixPartitionDateSource left, VectorBucketPartitionedPrefixPartitionDateSource right) => !left.Equals(right);
+
+        public static explicit operator string(VectorBucketPartitionedPrefixPartitionDateSource value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is VectorBucketPartitionedPrefixPartitionDateSource other && Equals(other);
+        public bool Equals(VectorBucketPartitionedPrefixPartitionDateSource other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
 }

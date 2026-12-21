@@ -2026,6 +2026,146 @@ func (o DeploymentGroupDeploymentPtrOutput) Revision() DeploymentGroupRevisionLo
 	}).(DeploymentGroupRevisionLocationPtrOutput)
 }
 
+// Information about deployment queuing for the deployment group.
+type DeploymentGroupDeploymentQueue struct {
+	// Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.
+	Status DeploymentGroupDeploymentQueueStatus `pulumi:"status"`
+}
+
+// DeploymentGroupDeploymentQueueInput is an input type that accepts DeploymentGroupDeploymentQueueArgs and DeploymentGroupDeploymentQueueOutput values.
+// You can construct a concrete instance of `DeploymentGroupDeploymentQueueInput` via:
+//
+//	DeploymentGroupDeploymentQueueArgs{...}
+type DeploymentGroupDeploymentQueueInput interface {
+	pulumi.Input
+
+	ToDeploymentGroupDeploymentQueueOutput() DeploymentGroupDeploymentQueueOutput
+	ToDeploymentGroupDeploymentQueueOutputWithContext(context.Context) DeploymentGroupDeploymentQueueOutput
+}
+
+// Information about deployment queuing for the deployment group.
+type DeploymentGroupDeploymentQueueArgs struct {
+	// Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.
+	Status DeploymentGroupDeploymentQueueStatusInput `pulumi:"status"`
+}
+
+func (DeploymentGroupDeploymentQueueArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeploymentGroupDeploymentQueue)(nil)).Elem()
+}
+
+func (i DeploymentGroupDeploymentQueueArgs) ToDeploymentGroupDeploymentQueueOutput() DeploymentGroupDeploymentQueueOutput {
+	return i.ToDeploymentGroupDeploymentQueueOutputWithContext(context.Background())
+}
+
+func (i DeploymentGroupDeploymentQueueArgs) ToDeploymentGroupDeploymentQueueOutputWithContext(ctx context.Context) DeploymentGroupDeploymentQueueOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeploymentGroupDeploymentQueueOutput)
+}
+
+func (i DeploymentGroupDeploymentQueueArgs) ToDeploymentGroupDeploymentQueuePtrOutput() DeploymentGroupDeploymentQueuePtrOutput {
+	return i.ToDeploymentGroupDeploymentQueuePtrOutputWithContext(context.Background())
+}
+
+func (i DeploymentGroupDeploymentQueueArgs) ToDeploymentGroupDeploymentQueuePtrOutputWithContext(ctx context.Context) DeploymentGroupDeploymentQueuePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeploymentGroupDeploymentQueueOutput).ToDeploymentGroupDeploymentQueuePtrOutputWithContext(ctx)
+}
+
+// DeploymentGroupDeploymentQueuePtrInput is an input type that accepts DeploymentGroupDeploymentQueueArgs, DeploymentGroupDeploymentQueuePtr and DeploymentGroupDeploymentQueuePtrOutput values.
+// You can construct a concrete instance of `DeploymentGroupDeploymentQueuePtrInput` via:
+//
+//	        DeploymentGroupDeploymentQueueArgs{...}
+//
+//	or:
+//
+//	        nil
+type DeploymentGroupDeploymentQueuePtrInput interface {
+	pulumi.Input
+
+	ToDeploymentGroupDeploymentQueuePtrOutput() DeploymentGroupDeploymentQueuePtrOutput
+	ToDeploymentGroupDeploymentQueuePtrOutputWithContext(context.Context) DeploymentGroupDeploymentQueuePtrOutput
+}
+
+type deploymentGroupDeploymentQueuePtrType DeploymentGroupDeploymentQueueArgs
+
+func DeploymentGroupDeploymentQueuePtr(v *DeploymentGroupDeploymentQueueArgs) DeploymentGroupDeploymentQueuePtrInput {
+	return (*deploymentGroupDeploymentQueuePtrType)(v)
+}
+
+func (*deploymentGroupDeploymentQueuePtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeploymentGroupDeploymentQueue)(nil)).Elem()
+}
+
+func (i *deploymentGroupDeploymentQueuePtrType) ToDeploymentGroupDeploymentQueuePtrOutput() DeploymentGroupDeploymentQueuePtrOutput {
+	return i.ToDeploymentGroupDeploymentQueuePtrOutputWithContext(context.Background())
+}
+
+func (i *deploymentGroupDeploymentQueuePtrType) ToDeploymentGroupDeploymentQueuePtrOutputWithContext(ctx context.Context) DeploymentGroupDeploymentQueuePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DeploymentGroupDeploymentQueuePtrOutput)
+}
+
+// Information about deployment queuing for the deployment group.
+type DeploymentGroupDeploymentQueueOutput struct{ *pulumi.OutputState }
+
+func (DeploymentGroupDeploymentQueueOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DeploymentGroupDeploymentQueue)(nil)).Elem()
+}
+
+func (o DeploymentGroupDeploymentQueueOutput) ToDeploymentGroupDeploymentQueueOutput() DeploymentGroupDeploymentQueueOutput {
+	return o
+}
+
+func (o DeploymentGroupDeploymentQueueOutput) ToDeploymentGroupDeploymentQueueOutputWithContext(ctx context.Context) DeploymentGroupDeploymentQueueOutput {
+	return o
+}
+
+func (o DeploymentGroupDeploymentQueueOutput) ToDeploymentGroupDeploymentQueuePtrOutput() DeploymentGroupDeploymentQueuePtrOutput {
+	return o.ToDeploymentGroupDeploymentQueuePtrOutputWithContext(context.Background())
+}
+
+func (o DeploymentGroupDeploymentQueueOutput) ToDeploymentGroupDeploymentQueuePtrOutputWithContext(ctx context.Context) DeploymentGroupDeploymentQueuePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DeploymentGroupDeploymentQueue) *DeploymentGroupDeploymentQueue {
+		return &v
+	}).(DeploymentGroupDeploymentQueuePtrOutput)
+}
+
+// Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.
+func (o DeploymentGroupDeploymentQueueOutput) Status() DeploymentGroupDeploymentQueueStatusOutput {
+	return o.ApplyT(func(v DeploymentGroupDeploymentQueue) DeploymentGroupDeploymentQueueStatus { return v.Status }).(DeploymentGroupDeploymentQueueStatusOutput)
+}
+
+type DeploymentGroupDeploymentQueuePtrOutput struct{ *pulumi.OutputState }
+
+func (DeploymentGroupDeploymentQueuePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DeploymentGroupDeploymentQueue)(nil)).Elem()
+}
+
+func (o DeploymentGroupDeploymentQueuePtrOutput) ToDeploymentGroupDeploymentQueuePtrOutput() DeploymentGroupDeploymentQueuePtrOutput {
+	return o
+}
+
+func (o DeploymentGroupDeploymentQueuePtrOutput) ToDeploymentGroupDeploymentQueuePtrOutputWithContext(ctx context.Context) DeploymentGroupDeploymentQueuePtrOutput {
+	return o
+}
+
+func (o DeploymentGroupDeploymentQueuePtrOutput) Elem() DeploymentGroupDeploymentQueueOutput {
+	return o.ApplyT(func(v *DeploymentGroupDeploymentQueue) DeploymentGroupDeploymentQueue {
+		if v != nil {
+			return *v
+		}
+		var ret DeploymentGroupDeploymentQueue
+		return ret
+	}).(DeploymentGroupDeploymentQueueOutput)
+}
+
+// Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.
+func (o DeploymentGroupDeploymentQueuePtrOutput) Status() DeploymentGroupDeploymentQueueStatusPtrOutput {
+	return o.ApplyT(func(v *DeploymentGroupDeploymentQueue) *DeploymentGroupDeploymentQueueStatus {
+		if v == nil {
+			return nil
+		}
+		return &v.Status
+	}).(DeploymentGroupDeploymentQueueStatusPtrOutput)
+}
+
 // Information about when to reroute traffic from an original environment to a replacement environment in a blue/green deployment.
 type DeploymentGroupDeploymentReadyOption struct {
 	// Information about when to reroute traffic from an original environment to a replacement environment in a blue/green deployment. CONTINUE_DEPLOYMENT: Register new instances with the load balancer immediately after the new application revision is installed on the instances in the replacement environment. STOP_DEPLOYMENT: Do not register new instances with a load balancer unless traffic rerouting is started using ContinueDeployment . If traffic rerouting is not started before the end of the specified wait period, the deployment status is changed to Stopped.
@@ -4795,6 +4935,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentGroupBlueInstanceTerminationOptionPtrInput)(nil)).Elem(), DeploymentGroupBlueInstanceTerminationOptionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentGroupDeploymentInput)(nil)).Elem(), DeploymentGroupDeploymentArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentGroupDeploymentPtrInput)(nil)).Elem(), DeploymentGroupDeploymentArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentGroupDeploymentQueueInput)(nil)).Elem(), DeploymentGroupDeploymentQueueArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentGroupDeploymentQueuePtrInput)(nil)).Elem(), DeploymentGroupDeploymentQueueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentGroupDeploymentReadyOptionInput)(nil)).Elem(), DeploymentGroupDeploymentReadyOptionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentGroupDeploymentReadyOptionPtrInput)(nil)).Elem(), DeploymentGroupDeploymentReadyOptionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentGroupDeploymentStyleInput)(nil)).Elem(), DeploymentGroupDeploymentStyleArgs{})
@@ -4859,6 +5001,8 @@ func init() {
 	pulumi.RegisterOutputType(DeploymentGroupBlueInstanceTerminationOptionPtrOutput{})
 	pulumi.RegisterOutputType(DeploymentGroupDeploymentOutput{})
 	pulumi.RegisterOutputType(DeploymentGroupDeploymentPtrOutput{})
+	pulumi.RegisterOutputType(DeploymentGroupDeploymentQueueOutput{})
+	pulumi.RegisterOutputType(DeploymentGroupDeploymentQueuePtrOutput{})
 	pulumi.RegisterOutputType(DeploymentGroupDeploymentReadyOptionOutput{})
 	pulumi.RegisterOutputType(DeploymentGroupDeploymentReadyOptionPtrOutput{})
 	pulumi.RegisterOutputType(DeploymentGroupDeploymentStyleOutput{})

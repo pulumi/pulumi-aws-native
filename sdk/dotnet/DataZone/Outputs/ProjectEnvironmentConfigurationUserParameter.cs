@@ -13,6 +13,7 @@ namespace Pulumi.AwsNative.DataZone.Outputs
     [OutputType]
     public sealed class ProjectEnvironmentConfigurationUserParameter
     {
+        public readonly string? EnvironmentBlueprintId;
         /// <summary>
         /// The environment configuration name.
         /// </summary>
@@ -25,18 +26,25 @@ namespace Pulumi.AwsNative.DataZone.Outputs
         /// The environment parameters.
         /// </summary>
         public readonly ImmutableArray<Outputs.ProjectEnvironmentParameter> EnvironmentParameters;
+        public readonly Outputs.ProjectEnvironmentResolvedAccount? EnvironmentResolvedAccount;
 
         [OutputConstructor]
         private ProjectEnvironmentConfigurationUserParameter(
+            string? environmentBlueprintId,
+
             string? environmentConfigurationName,
 
             string? environmentId,
 
-            ImmutableArray<Outputs.ProjectEnvironmentParameter> environmentParameters)
+            ImmutableArray<Outputs.ProjectEnvironmentParameter> environmentParameters,
+
+            Outputs.ProjectEnvironmentResolvedAccount? environmentResolvedAccount)
         {
+            EnvironmentBlueprintId = environmentBlueprintId;
             EnvironmentConfigurationName = environmentConfigurationName;
             EnvironmentId = environmentId;
             EnvironmentParameters = environmentParameters;
+            EnvironmentResolvedAccount = environmentResolvedAccount;
         }
     }
 }

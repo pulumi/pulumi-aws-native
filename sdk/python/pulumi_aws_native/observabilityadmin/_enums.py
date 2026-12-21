@@ -14,6 +14,7 @@ __all__ = [
     'OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionConflictResolutionStrategy',
     'OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionScope',
     'OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrategy',
+    'OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection',
     'OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy',
     'OrganizationCentralizationRuleTagPropagationConfigurationTagConflictResolutionStrategy',
     'OrganizationTelemetryRuleAction',
@@ -99,6 +100,15 @@ class OrganizationCentralizationRuleLogsEncryptionConfigurationEncryptionStrateg
     """
     CUSTOMER_MANAGED = "CUSTOMER_MANAGED"
     AWS_OWNED = "AWS_OWNED"
+
+
+@pulumi.type_token("aws-native:observabilityadmin:OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection")
+class OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection(_builtins.str, Enum):
+    """
+    Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+    """
+    ENABLED = "ENABLED"
+    DISABLED = "DISABLED"
 
 
 @pulumi.type_token("aws-native:observabilityadmin:OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy")
@@ -197,6 +207,7 @@ class OrganizationTelemetryRuleResourceType(_builtins.str, Enum):
     AWS_CLOUD_FRONT_DISTRIBUTION = "AWS::CloudFront::Distribution"
     AWS_CLOUD_WATCH_O_TEL_ENRICHMENT = "AWS::CloudWatch::OTelEnrichment"
     AWSX_RAY_TRANSACTION_SEARCH_CONFIG = "AWS::XRay::TransactionSearchConfig"
+    AWS_CLOUD_WATCH_OMNI = "AWS::CloudWatchOmni"
 
 
 @pulumi.type_token("aws-native:observabilityadmin:OrganizationTelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem")
@@ -365,6 +376,7 @@ class TelemetryRuleResourceType(_builtins.str, Enum):
     AWS_BEDROCK_AGENT_CORE_WORKLOAD_IDENTITY = "AWS::BedrockAgentCore::WorkloadIdentity"
     AWS_BEDROCK_AGENT_CORE_PAYMENT_MANAGER = "AWS::BedrockAgentCore::PaymentManager"
     AWSX_RAY_TRANSACTION_SEARCH_CONFIG = "AWS::XRay::TransactionSearchConfig"
+    AWS_CLOUD_WATCH_OMNI = "AWS::CloudWatchOmni"
 
 
 @pulumi.type_token("aws-native:observabilityadmin:TelemetryRuleTelemetryDestinationConfigurationLogDeliveryParametersPropertiesLogTypesItem")

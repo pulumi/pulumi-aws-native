@@ -31,7 +31,7 @@
       "permissions" : [ "ram:DeleteResourceShare", "ram:GetResourceShares" ]
     }
   },
-  "writeOnlyProperties" : [ "/properties/PermissionArns", "/properties/Principals", "/properties/ResourceArns", "/properties/Sources" ],
+  "writeOnlyProperties" : [ "/properties/PermissionArns", "/properties/PermissionTemplateParameters", "/properties/Principals", "/properties/ResourceArns", "/properties/Sources" ],
   "additionalProperties" : false,
   "definitions" : {
     "PermissionTemplateParameter" : {
@@ -136,6 +136,14 @@
       "format" : "date-time",
       "description" : "The date and time when the resource share was last updated.",
       "type" : "string"
+    },
+    "PermissionTemplateParameters" : {
+      "description" : "Specifies the permission template parameters for managed permissions associated with the resource share. Each entry maps a permission ARN to its template parameter inputs.",
+      "insertionOrder" : false,
+      "type" : "array",
+      "items" : {
+        "$ref" : "#/definitions/PermissionArnTemplateParameters"
+      }
     },
     "Sources" : {
       "description" : "Specifies from which source accounts the service principal has access to the resources in this resource share.",

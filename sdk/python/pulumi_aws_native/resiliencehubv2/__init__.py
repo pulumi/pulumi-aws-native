@@ -11,11 +11,13 @@ from .get_policy import *
 from .get_service import *
 from .get_service_function import *
 from .get_system import *
+from .get_test_template import *
 from .get_user_journey import *
 from .policy import *
 from .service import *
 from .service_function import *
 from .system import *
+from .test_template import *
 from .user_journey import *
 from ._inputs import *
 from . import outputs

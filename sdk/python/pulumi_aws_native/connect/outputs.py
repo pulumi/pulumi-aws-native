@@ -108,6 +108,7 @@ __all__ = [
     'RuleAssignContactCategoryAction',
     'RuleAssignSlaAction',
     'RuleAssignSlaActionCaseSlaConfigurationProperties',
+    'RuleAutoEvaluationParticipantSelection',
     'RuleCreateCaseAction',
     'RuleEndAssociatedTasksAction',
     'RuleEventBridgeAction',
@@ -2876,6 +2877,8 @@ class EvaluationFormTargetConfiguration(dict):
         suggest = None
         if key == "contactInteractionType":
             suggest = "contact_interaction_type"
+        elif key == "automatedParticipantRole":
+            suggest = "automated_participant_role"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in EvaluationFormTargetConfiguration. Access the value via the '{suggest}' property getter instead.")
@@ -2889,13 +2892,16 @@ class EvaluationFormTargetConfiguration(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 contact_interaction_type: 'EvaluationFormTargetConfigurationContactInteractionType'):
+                 contact_interaction_type: 'EvaluationFormTargetConfigurationContactInteractionType',
+                 automated_participant_role: Optional['EvaluationFormTargetConfigurationAutomatedParticipantRole'] = None):
         """
         Configuration that specifies the target for an evaluation form.
 
         :param 'EvaluationFormTargetConfigurationContactInteractionType' contact_interaction_type: The contact interaction type for this evaluation form.
         """
         pulumi.set(__self__, "contact_interaction_type", contact_interaction_type)
+        if automated_participant_role is not None:
+            pulumi.set(__self__, "automated_participant_role", automated_participant_role)
 
     @_builtins.property
     @pulumi.getter(name="contactInteractionType")
@@ -2904,6 +2910,11 @@ class EvaluationFormTargetConfiguration(dict):
         The contact interaction type for this evaluation form.
         """
         return pulumi.get(self, "contact_interaction_type")
+
+    @_builtins.property
+    @pulumi.getter(name="automatedParticipantRole")
+    def automated_participant_role(self) -> Optional['EvaluationFormTargetConfigurationAutomatedParticipantRole']:
+        return pulumi.get(self, "automated_participant_role")
 
 
 @pulumi.output_type
@@ -5365,6 +5376,68 @@ class RuleAssignSlaActionCaseSlaConfigurationProperties(dict):
 
 
 @pulumi.output_type
+class RuleAutoEvaluationParticipantSelection(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "participantType":
+            suggest = "participant_type"
+        elif key == "selectionMode":
+            suggest = "selection_mode"
+        elif key == "participantIdentifiers":
+            suggest = "participant_identifiers"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in RuleAutoEvaluationParticipantSelection. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        RuleAutoEvaluationParticipantSelection.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        RuleAutoEvaluationParticipantSelection.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 participant_type: 'RuleAutoEvaluationParticipantSelectionParticipantType',
+                 selection_mode: 'RuleAutoEvaluationParticipantSelectionSelectionMode',
+                 participant_identifiers: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param 'RuleAutoEvaluationParticipantSelectionParticipantType' participant_type: The type of automated participant to evaluate.
+        :param 'RuleAutoEvaluationParticipantSelectionSelectionMode' selection_mode: Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+        :param Sequence[_builtins.str] participant_identifiers: The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+        """
+        pulumi.set(__self__, "participant_type", participant_type)
+        pulumi.set(__self__, "selection_mode", selection_mode)
+        if participant_identifiers is not None:
+            pulumi.set(__self__, "participant_identifiers", participant_identifiers)
+
+    @_builtins.property
+    @pulumi.getter(name="participantType")
+    def participant_type(self) -> 'RuleAutoEvaluationParticipantSelectionParticipantType':
+        """
+        The type of automated participant to evaluate.
+        """
+        return pulumi.get(self, "participant_type")
+
+    @_builtins.property
+    @pulumi.getter(name="selectionMode")
+    def selection_mode(self) -> 'RuleAutoEvaluationParticipantSelectionSelectionMode':
+        """
+        Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+        """
+        return pulumi.get(self, "selection_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="participantIdentifiers")
+    def participant_identifiers(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+        """
+        return pulumi.get(self, "participant_identifiers")
+
+
+@pulumi.output_type
 class RuleCreateCaseAction(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -6093,6 +6166,8 @@ class RuleSubmitAutoEvaluationAction(dict):
         suggest = None
         if key == "evaluationFormArn":
             suggest = "evaluation_form_arn"
+        elif key == "participantSelection":
+            suggest = "participant_selection"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in RuleSubmitAutoEvaluationAction. Access the value via the '{suggest}' property getter instead.")
@@ -6106,13 +6181,21 @@ class RuleSubmitAutoEvaluationAction(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 evaluation_form_arn: _builtins.str):
+                 evaluation_form_arn: _builtins.str,
+                 participant_selection: Optional['outputs.RuleAutoEvaluationParticipantSelection'] = None):
         pulumi.set(__self__, "evaluation_form_arn", evaluation_form_arn)
+        if participant_selection is not None:
+            pulumi.set(__self__, "participant_selection", participant_selection)
 
     @_builtins.property
     @pulumi.getter(name="evaluationFormArn")
     def evaluation_form_arn(self) -> _builtins.str:
         return pulumi.get(self, "evaluation_form_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="participantSelection")
+    def participant_selection(self) -> Optional['outputs.RuleAutoEvaluationParticipantSelection']:
+        return pulumi.get(self, "participant_selection")
 
 
 @pulumi.output_type

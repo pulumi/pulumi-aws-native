@@ -46,7 +46,7 @@ namespace Pulumi.AwsNative.CleanRooms
         public Output<string> Name { get; private set; } = null!;
 
         [Output("populationAnalysisConfiguration")]
-        public Output<Outputs.IntermediateTablePopulationAnalysisConfiguration> PopulationAnalysisConfiguration { get; private set; } = null!;
+        public Output<Union<Outputs.IntermediateTablePopulationAnalysisConfiguration0Properties, Outputs.IntermediateTablePopulationAnalysisConfiguration1Properties>> PopulationAnalysisConfiguration { get; private set; } = null!;
 
         [Output("status")]
         public Output<Pulumi.AwsNative.CleanRooms.IntermediateTableStatus> Status { get; private set; } = null!;
@@ -126,7 +126,7 @@ namespace Pulumi.AwsNative.CleanRooms
         public Input<string>? Name { get; set; }
 
         [Input("populationAnalysisConfiguration", required: true)]
-        public Input<Inputs.IntermediateTablePopulationAnalysisConfigurationArgs> PopulationAnalysisConfiguration { get; set; } = null!;
+        public InputUnion<Inputs.IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs, Inputs.IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs> PopulationAnalysisConfiguration { get; set; } = null!;
 
         [Input("tags")]
         private InputList<Pulumi.AwsNative.Inputs.TagArgs>? _tags;

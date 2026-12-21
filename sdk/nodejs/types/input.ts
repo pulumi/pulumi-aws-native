@@ -24012,8 +24012,16 @@ export namespace cleanrooms {
         outputColumnName: pulumi.Input<string>;
     }
 
-    export interface IntermediateTablePopulationAnalysisConfigurationArgs {
-        sqlParameters?: pulumi.Input<inputs.cleanrooms.IntermediateTablePopulationAnalysisSqlParametersArgs | undefined>;
+    export interface IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs {
+        sqlParameters: pulumi.Input<inputs.cleanrooms.IntermediateTablePopulationAnalysisSqlParametersArgs>;
+    }
+
+    export interface IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs {
+        jobParameters: pulumi.Input<inputs.cleanrooms.IntermediateTablePopulationAnalysisJobParametersArgs>;
+    }
+
+    export interface IntermediateTablePopulationAnalysisJobParametersArgs {
+        analysisTemplateArn: pulumi.Input<string>;
     }
 
     export interface IntermediateTablePopulationAnalysisSqlParametersArgs {
@@ -27848,6 +27856,159 @@ export namespace cloudwatch {
         stateValues?: pulumi.Input<pulumi.Input<enums.cloudwatch.AlertTriggerStateValuesItem>[] | undefined>;
     }
 
+    export interface AnomalyDetectorDimensionArgs {
+        /**
+         * The name of the dimension.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * The value of the dimension. Dimension values must contain only ASCII characters and must include at least one non-whitespace character. ASCII control characters are not supported as part of dimension values.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface AnomalyDetectorMetricArgs {
+        /**
+         * The dimensions for the metric.
+         */
+        dimensions?: pulumi.Input<pulumi.Input<inputs.cloudwatch.AnomalyDetectorDimensionArgs>[] | undefined>;
+        /**
+         * The name of the metric. This is a required field.
+         */
+        metricName: pulumi.Input<string>;
+        /**
+         * The namespace of the metric.
+         */
+        namespace: pulumi.Input<string>;
+    }
+
+    export interface AnomalyDetectorMetricCharacteristicsArgs {
+        /**
+         * Set this parameter to true if values for this metric consistently include spikes that should not be considered to be anomalies. With this set to true, CloudWatch will expect to see spikes that occurred consistently during the model training period, and won't flag future similar spikes as anomalies.
+         */
+        periodicSpikes?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface AnomalyDetectorMetricConfigurationArgs {
+        adaptationSpeed?: pulumi.Input<enums.cloudwatch.AnomalyDetectorMetricConfigurationAdaptationSpeed | undefined>;
+        excludedTimeRanges?: pulumi.Input<pulumi.Input<inputs.cloudwatch.AnomalyDetectorRangeArgs>[] | undefined>;
+        metricTimeZone?: pulumi.Input<string | undefined>;
+        outlierFilteringStrength?: pulumi.Input<enums.cloudwatch.AnomalyDetectorMetricConfigurationOutlierFilteringStrength | undefined>;
+    }
+
+    export interface AnomalyDetectorMetricDataQueryArgs {
+        /**
+         * The ID of the account where the metrics are located.
+         *
+         * If you are performing a `GetMetricData` operation in a monitoring account, use this to specify which account to retrieve this metric from.
+         *
+         * If you are performing a `PutMetricAlarm` operation, use this to specify which account contains the metric that the alarm is watching.
+         */
+        accountId?: pulumi.Input<string | undefined>;
+        /**
+         * This field can contain either a Metrics Insights query, or a metric math expression to be performed on the returned data. For more information about Metrics Insights queries, see [Metrics Insights query components and syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-metrics-insights-querylanguage) in the *Amazon CloudWatch User Guide* .
+         *
+         * A math expression can use the `Id` of the other metrics or queries to refer to those metrics, and can also use the `Id` of other expressions to use the result of those expressions. For more information about metric math expressions, see [Metric Math Syntax and Functions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html#metric-math-syntax) in the *Amazon CloudWatch User Guide* .
+         *
+         * Within each MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+         */
+        expression?: pulumi.Input<string | undefined>;
+        /**
+         * A short name used to tie this object to the results in the response. This name must be unique within a single call to `GetMetricData` . If you are performing math expressions on this set of data, this name represents that data and can serve as a variable in the mathematical expression. The valid characters are letters, numbers, and underscore. The first character must be a lowercase letter.
+         */
+        id: pulumi.Input<string>;
+        /**
+         * A human-readable label for this metric or expression. This is especially useful if this is an expression, so that you know what the value represents. If the metric or expression is shown in a CloudWatch dashboard widget, the label is shown. If Label is omitted, CloudWatch generates a default.
+         *
+         * You can put dynamic expressions into a label, so that it is more descriptive. For more information, see [Using Dynamic Labels](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/graph-dynamic-labels.html) .
+         */
+        label?: pulumi.Input<string | undefined>;
+        /**
+         * The metric to be returned, along with statistics, period, and units. Use this parameter only if this object is retrieving a metric and not performing a math expression on returned data.
+         *
+         * Within one MetricDataQuery object, you must specify either `Expression` or `MetricStat` but not both.
+         */
+        metricStat?: pulumi.Input<inputs.cloudwatch.AnomalyDetectorMetricStatArgs | undefined>;
+        /**
+         * The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` operation that includes a `StorageResolution of 1 second` .
+         */
+        period?: pulumi.Input<number | undefined>;
+        /**
+         * When used in `GetMetricData` , this option indicates whether to return the timestamps and raw data values of this metric. If you are performing this call just to do math expressions and do not also need the raw data returned, you can specify `false` . If you omit this, the default of `true` is used.
+         *
+         * When used in `PutMetricAlarm` , specify `true` for the one expression result to use as the alarm. For all other metrics and expressions in the same `PutMetricAlarm` operation, specify `ReturnData` as False.
+         */
+        returnData?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface AnomalyDetectorMetricMathAnomalyDetectorArgs {
+        /**
+         * An array of metric data query structures that enables you to create an anomaly detector based on the result of a metric math expression. Each item in `MetricDataQueries` gets a metric or performs a math expression. One item in `MetricDataQueries` is the expression that provides the time series that the anomaly detector uses as input. Designate the expression by setting `ReturnData` to `true` for this object in the array. For all other expressions and metrics, set `ReturnData` to `false` . The designated expression must return a single time series.
+         */
+        metricDataQueries?: pulumi.Input<pulumi.Input<inputs.cloudwatch.AnomalyDetectorMetricDataQueryArgs>[] | undefined>;
+    }
+
+    export interface AnomalyDetectorMetricStatArgs {
+        /**
+         * The metric to return, including the metric name, namespace, and dimensions.
+         */
+        metric: pulumi.Input<inputs.cloudwatch.AnomalyDetectorMetricArgs>;
+        /**
+         * The granularity, in seconds, of the returned data points. For metrics with regular resolution, a period can be as short as one minute (60 seconds) and must be a multiple of 60. For high-resolution metrics that are collected at intervals of less than one minute, the period can be 1, 5, 10, 20, 30, 60, or any multiple of 60. High-resolution metrics are those metrics stored by a `PutMetricData` call that includes a `StorageResolution` of 1 second.
+         *
+         * If the `StartTime` parameter specifies a time stamp that is greater than 3 hours ago, you must specify the period as follows or no data points in that time range is returned:
+         *
+         * - Start time between 3 hours and 15 days ago - Use a multiple of 60 seconds (1 minute).
+         * - Start time between 15 and 63 days ago - Use a multiple of 300 seconds (5 minutes).
+         * - Start time greater than 63 days ago - Use a multiple of 3600 seconds (1 hour).
+         */
+        period: pulumi.Input<number>;
+        /**
+         * The statistic to return. It can include any CloudWatch statistic or extended statistic.
+         */
+        stat: pulumi.Input<string>;
+        /**
+         * When you are using a `Put` operation, this defines what unit you want to use when storing the metric.
+         *
+         * In a `Get` operation, if you omit `Unit` then all data that was collected with any unit is returned, along with the corresponding units that were specified when the data was reported to CloudWatch. If you specify a unit, the operation returns only data that was collected with that unit specified. If you specify a unit that does not match the data collected, the results of the operation are null. CloudWatch does not perform unit conversions.
+         */
+        unit?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AnomalyDetectorRangeArgs {
+        /**
+         * The end time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+         */
+        endTime: pulumi.Input<string>;
+        /**
+         * The start time of the range to exclude. The format is `yyyy-MM-dd'T'HH:mm:ss` . For example, `2019-07-01T23:59:59` .
+         */
+        startTime: pulumi.Input<string>;
+    }
+
+    export interface AnomalyDetectorSingleMetricAnomalyDetectorArgs {
+        /**
+         * If the CloudWatch metric that provides the time series that the anomaly detector uses as input is in another account, specify that account ID here. If you omit this parameter, the current account is used.
+         */
+        accountId?: pulumi.Input<string | undefined>;
+        /**
+         * The metric dimensions to create the anomaly detection model for.
+         */
+        dimensions?: pulumi.Input<pulumi.Input<inputs.cloudwatch.AnomalyDetectorDimensionArgs>[] | undefined>;
+        /**
+         * The name of the metric to create the anomaly detection model for.
+         */
+        metricName?: pulumi.Input<string | undefined>;
+        /**
+         * The namespace of the metric to create the anomaly detection model for.
+         */
+        namespace?: pulumi.Input<string | undefined>;
+        /**
+         * The statistic to use for the metric and anomaly detection model.
+         */
+        stat?: pulumi.Input<string | undefined>;
+    }
+
     /**
      * Configuration that applies to the notifications this alarm sends when it performs its actions.
      */
@@ -29272,6 +29433,16 @@ export namespace codedeploy {
     }
 
     /**
+     * Information about deployment queuing for the deployment group.
+     */
+    export interface DeploymentGroupDeploymentQueueArgs {
+        /**
+         * Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress in the deployment group can wait with status Queued and start when the deployment group is free, instead of failing with DeploymentLimitExceededException. If this option is set to DISABLED, such a deployment fails with DeploymentLimitExceededException. Removing the DeploymentQueue property from a template sets it to DISABLED.
+         */
+        status: pulumi.Input<enums.codedeploy.DeploymentGroupDeploymentQueueStatus>;
+    }
+
+    /**
      * Information about when to reroute traffic from an original environment to a replacement environment in a blue/green deployment.
      */
     export interface DeploymentGroupDeploymentReadyOptionArgs {
@@ -30269,6 +30440,9 @@ export namespace cognito {
         colorMode: pulumi.Input<enums.cognito.ManagedLoginBrandingColorModeType>;
         extension: pulumi.Input<enums.cognito.ManagedLoginBrandingExtensionType>;
         resourceId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface TermsLinksTypeArgs {
     }
 
     export interface UserPoolAccountRecoverySettingArgs {
@@ -32691,6 +32865,7 @@ export namespace connect {
      * Configuration that specifies the target for an evaluation form.
      */
     export interface EvaluationFormTargetConfigurationArgs {
+        automatedParticipantRole?: pulumi.Input<enums.connect.EvaluationFormTargetConfigurationAutomatedParticipantRole | undefined>;
         /**
          * The contact interaction type for this evaluation form.
          */
@@ -33250,6 +33425,21 @@ export namespace connect {
         type: pulumi.Input<enums.connect.RuleAssignSlaActionCaseSlaConfigurationPropertiesType>;
     }
 
+    export interface RuleAutoEvaluationParticipantSelectionArgs {
+        /**
+         * The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+         */
+        participantIdentifiers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The type of automated participant to evaluate.
+         */
+        participantType: pulumi.Input<enums.connect.RuleAutoEvaluationParticipantSelectionParticipantType>;
+        /**
+         * Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+         */
+        selectionMode: pulumi.Input<enums.connect.RuleAutoEvaluationParticipantSelectionSelectionMode>;
+    }
+
     export interface RuleCreateCaseActionArgs {
         fields: pulumi.Input<pulumi.Input<inputs.connect.RuleFieldArgs>[]>;
         templateId: pulumi.Input<string>;
@@ -33417,6 +33607,7 @@ export namespace connect {
 
     export interface RuleSubmitAutoEvaluationActionArgs {
         evaluationFormArn: pulumi.Input<string>;
+        participantSelection?: pulumi.Input<inputs.connect.RuleAutoEvaluationParticipantSelectionArgs | undefined>;
     }
 
     /**
@@ -35663,6 +35854,26 @@ export namespace customerprofiles {
          * The object specified in the Zendesk flow source.
          */
         object: pulumi.Input<string>;
+    }
+
+    /**
+     * Configuration for a single intent type within an intent domain. Exactly one member must be set.
+     */
+    export interface IntentDefinitionIntentConfigArgs {
+        lastSearchIntentConfig?: pulumi.Input<inputs.customerprofiles.IntentDefinitionIntentTypeConfigArgs | undefined>;
+        priceSensitivityConfig?: pulumi.Input<inputs.customerprofiles.IntentDefinitionIntentTypeConfigArgs | undefined>;
+        upgradeUpsellPropensityConfig?: pulumi.Input<inputs.customerprofiles.IntentDefinitionIntentTypeConfigArgs | undefined>;
+        webSessionSummaryConfig?: pulumi.Input<inputs.customerprofiles.IntentDefinitionIntentTypeConfigArgs | undefined>;
+    }
+
+    /**
+     * Configuration for a single intent type.
+     */
+    export interface IntentDefinitionIntentTypeConfigArgs {
+        /**
+         * Whether this intent type is enabled.
+         */
+        enabled: pulumi.Input<boolean>;
     }
 
     /**
@@ -38433,6 +38644,7 @@ export namespace datazone {
     }
 
     export interface ProjectEnvironmentConfigurationUserParameterArgs {
+        environmentBlueprintId?: pulumi.Input<string | undefined>;
         /**
          * The environment configuration name.
          */
@@ -38445,6 +38657,7 @@ export namespace datazone {
          * The environment parameters.
          */
         environmentParameters?: pulumi.Input<pulumi.Input<inputs.datazone.ProjectEnvironmentParameterArgs>[] | undefined>;
+        environmentResolvedAccount?: pulumi.Input<inputs.datazone.ProjectEnvironmentResolvedAccountArgs | undefined>;
     }
 
     export interface ProjectEnvironmentParameterArgs {
@@ -38456,6 +38669,12 @@ export namespace datazone {
          * The value of an environment profile parameter.
          */
         value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ProjectEnvironmentResolvedAccountArgs {
+        awsAccountId: pulumi.Input<string>;
+        regionName: pulumi.Input<string>;
+        sourceAccountPoolId?: pulumi.Input<string | undefined>;
     }
 
     /**
@@ -40336,6 +40555,20 @@ export namespace dlm {
     }
 
     /**
+     * **[Multi-Availability Zone policies only]** Specifies how often the policy copies snapshots to the destination Regions.
+     */
+    export interface LifecyclePolicyCopyIntervalArgs {
+        /**
+         * The interval between cross-Region copies. The minimum is 1.
+         */
+        interval: pulumi.Input<number>;
+        /**
+         * The unit of time in which to measure the **Interval**. For example, to copy snapshots every 4 hours, specify `Interval=4` and `IntervalUnit=HOURS`.
+         */
+        intervalUnit: pulumi.Input<string>;
+    }
+
+    /**
      * The creation rule.
      */
     export interface LifecyclePolicyCreateRuleArgs {
@@ -40386,6 +40619,17 @@ export namespace dlm {
          * The target Region.
          */
         target: pulumi.Input<string>;
+    }
+
+    /**
+     * **[Multi-Availability Zone policies only]** Cross-Region copy configuration. Both `CopyInterval` and `Destinations` are required when set. Specify `{}` to disable cross-Region copying; omit to keep the current setting.
+     */
+    export interface LifecyclePolicyCrossRegionCopyConfigurationArgs {
+        copyInterval?: pulumi.Input<inputs.dlm.LifecyclePolicyCopyIntervalArgs | undefined>;
+        /**
+         * The destination Regions for the snapshot copies. You can specify up to 3 destination Regions. Each Region can be specified only once.
+         */
+        destinations?: pulumi.Input<pulumi.Input<inputs.dlm.LifecyclePolicyCrossRegionCopyTargetArgs>[] | undefined>;
     }
 
     /**
@@ -40602,6 +40846,7 @@ export namespace dlm {
          * Default: 1
          */
         createInterval?: pulumi.Input<number | undefined>;
+        crossRegionCopyConfiguration?: pulumi.Input<inputs.dlm.LifecyclePolicyCrossRegionCopyConfigurationArgs | undefined>;
         /**
          * *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
          */
@@ -42184,6 +42429,17 @@ export namespace dms {
 }
 
 export namespace docdb {
+    export interface DbClusterServerlessV2ScalingConfigurationArgs {
+        /**
+         * The maximum number of Amazon DocumentDB capacity units (DCUs) for an instance in an Amazon DocumentDB Serverless cluster. You can specify DCU values in half-step increments, such as 32, 32.5, 33, and so on.
+         */
+        maxCapacity: pulumi.Input<number>;
+        /**
+         * The minimum number of Amazon DocumentDB capacity units (DCUs) for an instance in an Amazon DocumentDB Serverless cluster. You can specify DCU values in half-step increments, such as 8, 8.5, 9, and so on.
+         */
+        minCapacity: pulumi.Input<number>;
+    }
+
 }
 
 export namespace docdbelastic {
@@ -42280,6 +42536,10 @@ export namespace dsql {
          * The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Region.
          */
         clusters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Set to true to create a multi-Region cluster.
+         */
+        multiRegionEnabled?: pulumi.Input<boolean | undefined>;
         /**
          * The witness region in a multi-region cluster.
          */
@@ -54600,6 +54860,17 @@ export namespace elasticloadbalancingv2 {
         httpCode?: pulumi.Input<string | undefined>;
     }
 
+    export interface TargetGroupQuicCidEncryptionArgs {
+        /**
+         * The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key.
+         */
+        secretArn?: pulumi.Input<string | undefined>;
+        /**
+         * The status of the ELB-managed secret. The possible values are active and impaired.
+         */
+        secretStatus?: pulumi.Input<string | undefined>;
+    }
+
     export interface TargetGroupTargetDescriptionArgs {
         /**
          * An Availability Zone or all. This determines whether the target receives traffic from the load balancer nodes in the specified Availability Zone or from all enabled Availability Zones for the load balancer.
@@ -65194,9 +65465,31 @@ export namespace iam {
     }
 
     /**
+     * Names a service-owned template definition and carries only the values that definition leaves open. Supplying it selects the template definition mode, in which IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. There is no Tags member here: Tags is the top-level Tags property in both modes, and ReplacementValues is never a channel for tags. Not accepted with Name, WorkloadIdentityProviderArn, PathPattern, PathPrefix, Description, ResourceScope, or AttestationPolicy.
+     */
+    export interface TemplateDefinitionPropertiesArgs {
+        /**
+         * The values the definition leaves open, keyed by the name the definition gives each one.
+         */
+        replacementValues: pulumi.Input<{[key: string]: pulumi.Input<inputs.iam.TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs>}>;
+        /**
+         * The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from.
+         */
+        templateDefinitionArn: pulumi.Input<string>;
+    }
+
+    export interface TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs {
+        /**
+         * One to 20 values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values.
+         */
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    /**
      * Creates a password for the specified user, giving the user the ability to access AWS services through the console. For more information about managing passwords, see [Managing Passwords](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_ManagingLogins.html) in the *User Guide*.
      */
     export interface UserLoginProfileArgs {
+        maxSigninSessionDuration?: pulumi.Input<number | undefined>;
         /**
          * The user's password.
          */
@@ -65221,6 +65514,49 @@ export namespace iam {
          * The friendly name (not ARN) identifying the policy.
          */
         policyName: pulumi.Input<string>;
+    }
+
+    /**
+     * The outbound signer types that this resource manages. X509 configures one desired AWS Private CA per exact key-algorithm slot.
+     */
+    export interface WorkloadIdentityProviderOutboundSignersArgs {
+        x509?: pulumi.Input<inputs.iam.WorkloadIdentityProviderX509Args | undefined>;
+    }
+
+    /**
+     * The desired X.509 outbound signer set. Enabled applies to the complete X.509 signer type. Create accepts true or omission only; Update can disable or re-enable the complete set.
+     */
+    export interface WorkloadIdentityProviderX509Args {
+        /**
+         * Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive.
+         */
+        signers: pulumi.Input<pulumi.Input<inputs.iam.WorkloadIdentityProviderX509SignerArgs>[]>;
+    }
+
+    /**
+     * One desired AWS Private CA signer. CertificateAuthorityId and AccountId identify the authority. KeyAlgorithm is resolved and returned by the handler; customers cannot set it.
+     */
+    export interface WorkloadIdentityProviderX509SignerArgs {
+        /**
+         * The 12-digit account ID that owns the certificate authority, including for a same-account authority.
+         */
+        accountId: pulumi.Input<string>;
+        /**
+         * The certificate authority ID, which is the final segment of its ARN. The authority must exist in IAM's signing Region for the partition, such as us-east-1 for commercial AWS, and can be owned by another account.
+         */
+        certificateAuthorityId: pulumi.Input<string>;
+        /**
+         * The exact key algorithm reported by AWS Private CA, such as RSA_2048 or EC_prime256v1. Read-only and used as the signer slot key.
+         */
+        keyAlgorithm?: pulumi.Input<string | undefined>;
+        /**
+         * The delay before this authority begins signing when it is attached or rotated. CloudFormation defaults this value to 1 hour and sends that value for Create and rotation; this intentionally differs from IAM Update's omitted-value default. Write-only.
+         */
+        signingDelayInHours?: pulumi.Input<number | undefined>;
     }
 
 }
@@ -75722,6 +76058,106 @@ export namespace lakeformation {
         principal: pulumi.Input<inputs.lakeformation.DataLakeSettingsDataLakePrincipalArgs>;
     }
 
+    export interface PermissionsColumnWildcardArgs {
+        /**
+         * Excludes column names. Any column with this name will be excluded.
+         */
+        excludedColumnNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface PermissionsDataLakePrincipalArgs {
+        /**
+         * An identifier for the Lake Formation principal.
+         */
+        dataLakePrincipalIdentifier?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PermissionsDataLocationResourceArgs {
+        /**
+         * The identifier for the Data Catalog . By default, it is the account ID of the caller.
+         */
+        catalogId?: pulumi.Input<string | undefined>;
+        /**
+         * The Amazon Resource Name (ARN) that uniquely identifies the data location resource.
+         */
+        s3Resource?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PermissionsDatabaseResourceArgs {
+        /**
+         * The identifier for the Data Catalog . By default, it is the account ID of the caller.
+         */
+        catalogId?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the database resource. Unique to the Data Catalog.
+         */
+        name?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PermissionsResourceArgs {
+        /**
+         * A structure for a data location object where permissions are granted or revoked.
+         */
+        dataLocationResource?: pulumi.Input<inputs.lakeformation.PermissionsDataLocationResourceArgs | undefined>;
+        /**
+         * A structure for the database object.
+         */
+        databaseResource?: pulumi.Input<inputs.lakeformation.PermissionsDatabaseResourceArgs | undefined>;
+        /**
+         * A structure for the table object. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal.
+         */
+        tableResource?: pulumi.Input<inputs.lakeformation.PermissionsTableResourceArgs | undefined>;
+        /**
+         * A structure for a table with columns object. This object is only used when granting a SELECT permission.
+         */
+        tableWithColumnsResource?: pulumi.Input<inputs.lakeformation.PermissionsTableWithColumnsResourceArgs | undefined>;
+    }
+
+    export interface PermissionsTableResourceArgs {
+        /**
+         * The identifier for the Data Catalog . By default, it is the account ID of the caller.
+         */
+        catalogId?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the database for the table. Unique to a Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database privileges to a principal.
+         */
+        databaseName?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the table.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * An empty object representing all tables under a database. If this field is specified instead of the `Name` field, all tables under `DatabaseName` will have permission changes applied.
+         */
+        tableWildcard?: pulumi.Input<inputs.lakeformation.PermissionsTableWildcardArgs | undefined>;
+    }
+
+    export interface PermissionsTableWildcardArgs {
+    }
+
+    export interface PermissionsTableWithColumnsResourceArgs {
+        /**
+         * The identifier for the Data Catalog . By default, it is the account ID of the caller.
+         */
+        catalogId?: pulumi.Input<string | undefined>;
+        /**
+         * The list of column names for the table. At least one of `ColumnNames` or `ColumnWildcard` is required.
+         */
+        columnNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * A wildcard specified by a `ColumnWildcard` object. At least one of `ColumnNames` or `ColumnWildcard` is required.
+         */
+        columnWildcard?: pulumi.Input<inputs.lakeformation.PermissionsColumnWildcardArgs | undefined>;
+        /**
+         * The name of the database for the table with columns resource. Unique to the Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database privileges to a principal.
+         */
+        databaseName?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the table resource. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal.
+         */
+        name?: pulumi.Input<string | undefined>;
+    }
+
     /**
      * A structure for the catalog object.
      *   This is an object with no properties that effectively behaves as a true or false. A valid input for this property type in both yaml or json is null or ``{}``.
@@ -76541,6 +76977,9 @@ export namespace lambda {
         uri?: pulumi.Input<string | undefined>;
     }
 
+    /**
+     * The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an accelerator, the function must also have a capacity provider configuration (``CapacityProviderConfig``) for Lambda Managed Instances.
+     */
     export interface FunctionAcceleratorConfigArgs {
         /**
          * The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.
@@ -76638,7 +77077,7 @@ export namespace lambda {
     }
 
     /**
-     * The size of the function's ``/tmp`` directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB.
+     * The size of the function's ``/tmp`` directory in MB. The default value is 512, but it can be any whole number between 512 and 10,240 MB. For functions that use ``AcceleratorConfig``, the maximum is 32,768 MB.
      */
     export interface FunctionEphemeralStorageArgs {
         /**
@@ -76724,13 +77163,7 @@ export namespace lambda {
     }
 
     export interface FunctionRuntimeConfigArgs {
-        /**
-         * The name of the runtime alias that controls the function's runtime update cadence (for example, stable or latest).
-         */
         runtimeAlias: pulumi.Input<string>;
-        /**
-         * The Amazon Resource Name (ARN) of the runtime that the function uses.
-         */
         runtimeArn: pulumi.Input<string>;
     }
 
@@ -82775,6 +83208,5421 @@ export namespace mediaconvert {
 
 export namespace medialive {
     /**
+     * Aac Settings
+     */
+    export interface ChannelAacSettingsArgs {
+        /**
+         * Average bitrate in bits/second. Valid values depend on rate control mode and profile.
+         */
+        bitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Mono, Stereo, or 5.1 channel layout. Valid values depend on rate control mode and profile. The adReceiverMix setting receives a stereo description plus control track and emits a mono AAC encode of the description track, with control data emitted in the PES header as per ETSI TS 101 154 Annex E.
+         */
+        codingMode?: pulumi.Input<string | undefined>;
+        /**
+         * Set to "broadcasterMixedAd" when input contains pre-mixed main audio + AD (narration) as a stereo pair.  The Audio Type field (audioType) will be set to 3, which signals to downstream systems that this stream contains "broadcaster mixed AD". Note that the input received by the encoder must contain pre-mixed audio; the encoder does not perform the mixing. The values in audioTypeControl and audioType (in AudioDescription) are ignored when set to broadcasterMixedAd.
+         *
+         * Leave set to "normal" when input does not contain pre-mixed audio + AD.
+         */
+        inputType?: pulumi.Input<string | undefined>;
+        /**
+         * AAC Profile.
+         */
+        profile?: pulumi.Input<string | undefined>;
+        /**
+         * Rate Control Mode.
+         */
+        rateControlMode?: pulumi.Input<string | undefined>;
+        /**
+         * Sets LATM / LOAS AAC output for raw containers.
+         */
+        rawFormat?: pulumi.Input<string | undefined>;
+        /**
+         * Sample rate in Hz. Valid values depend on rate control mode and profile.
+         */
+        sampleRate?: pulumi.Input<number | undefined>;
+        /**
+         * Use MPEG-2 AAC audio instead of MPEG-4 AAC audio for raw or MPEG-2 Transport Stream containers.
+         */
+        spec?: pulumi.Input<string | undefined>;
+        /**
+         * VBR Quality Level - Only used if rateControlMode is VBR.
+         */
+        vbrQuality?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * The vendor-specified custom profile options
+     */
+    export interface ChannelAbWatermarkingCustomProfileArgs {
+        /**
+         * The frequency at which watermarks are embedded. When FrequencyMode is MILLISECONDS, it is in milliseconds. When FrequencyMode is FRAMES or PERIODICAL, it is a frame count. When FrequencyMode is NONE, watermarking is disabled and this property has no effect. See FrequencyMode for how the value is used. Choose a value that gives at least one watermarked frame per GOP.
+         */
+        embeddingFrequency?: pulumi.Input<number | undefined>;
+        /**
+         * The frequency mode to use with the EmbeddingFrequency and InitialOffset properties. The default is MILLISECONDS. NONE: periodic watermarking is disabled. PERIODICAL: EmbeddingFrequency is a regular distance, in frames, between embedded watermarks, so every Nth frame is watermarked. FRAMES: EmbeddingFrequency is the maximum interval between embedded watermarks, in frames; at least one frame is watermarked in each interval. MILLISECONDS: EmbeddingFrequency is the maximum interval between embedded watermarks, in milliseconds; at least one frame is watermarked in each interval.
+         */
+        frequencyMode?: pulumi.Input<string | undefined>;
+        /**
+         * The initial offset for the first embedded watermark, in frames. It is used for periodic watermarking only when FrequencyMode is PERIODICAL or FRAMES. It cannot exceed EmbeddingFrequency. Set it to -1 if you have no preference.
+         */
+        initialOffset?: pulumi.Input<number | undefined>;
+        /**
+         * The number of frames after scene-cut to embed the watermark
+         */
+        sceneCut?: pulumi.Input<number | undefined>;
+        /**
+         * The target PSNR of the watermarked frame
+         */
+        targetPsnr?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Choose this profile when preserving video fidelity is your top priority. Offers content-aware watermark placement with fine-grained control over visibility.
+     */
+    export interface ChannelAbWatermarkingVmaskProfileArgs {
+        /**
+         * The frequency at which watermarks are embedded. When FrequencyMode is MILLISECONDS, it is in milliseconds. When FrequencyMode is FRAMES or PERIODICAL, it is a frame count. When FrequencyMode is NONE, watermarking is disabled and this property has no effect. See FrequencyMode for how the value is used. Choose a value that gives at least one watermarked frame per GOP.
+         */
+        embeddingFrequency?: pulumi.Input<number | undefined>;
+        /**
+         * The frequency mode to use with the EmbeddingFrequency and InitialOffset properties. The default is MILLISECONDS. NONE: periodic watermarking is disabled. PERIODICAL: EmbeddingFrequency is a regular distance, in frames, between embedded watermarks, so every Nth frame is watermarked. FRAMES: EmbeddingFrequency is the maximum interval between embedded watermarks, in frames; at least one frame is watermarked in each interval. MILLISECONDS: EmbeddingFrequency is the maximum interval between embedded watermarks, in milliseconds; at least one frame is watermarked in each interval.
+         */
+        frequencyMode?: pulumi.Input<string | undefined>;
+        /**
+         * The initial offset for the first embedded watermark, in frames. It is used for periodic watermarking only when FrequencyMode is PERIODICAL or FRAMES. It cannot exceed EmbeddingFrequency. Set it to -1 if you have no preference.
+         */
+        initialOffset?: pulumi.Input<number | undefined>;
+        /**
+         * The visibility mask preset. When set to CUSTOM, the PsnrLf, PsnrHf and Strength values are used directly. Other presets use predefined PSNR and strength values.
+         */
+        preset?: pulumi.Input<string | undefined>;
+        /**
+         * The base PSNR value for high-frequency embedding. Controls watermark strength in textured or detailed areas of the frame. Required when Preset is CUSTOM.
+         */
+        psnrHf?: pulumi.Input<number | undefined>;
+        /**
+         * The base PSNR value for low-frequency embedding. Controls watermark strength in smooth or flat areas of the frame. Required when Preset is CUSTOM.
+         */
+        psnrLf?: pulumi.Input<number | undefined>;
+        /**
+         * The number of frames after a scene cut to embed the watermark. Set to -1 to disable watermarking by scene-cut detection.
+         */
+        sceneCut?: pulumi.Input<number | undefined>;
+        /**
+         * The visibility mask strength. Higher values mask the watermark more strongly in visually sensitive regions. Required when Preset is CUSTOM.
+         */
+        strength?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Ac3 Settings
+     */
+    export interface ChannelAc3SettingsArgs {
+        attenuationControl?: pulumi.Input<string | undefined>;
+        /**
+         * Average bitrate in bits/second. Valid bitrates depend on the coding mode.
+         */
+        bitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Specifies the bitstream mode (bsmod) for the emitted AC-3 stream. See ATSC A/52-2012 for background on these values.
+         */
+        bitstreamMode?: pulumi.Input<string | undefined>;
+        /**
+         * Dolby Digital coding mode. Determines number of channels.
+         */
+        codingMode?: pulumi.Input<string | undefined>;
+        /**
+         * Sets the dialnorm for the output. If excluded and input audio is Dolby Digital, dialnorm will be passed through.
+         */
+        dialnorm?: pulumi.Input<number | undefined>;
+        /**
+         * If set to filmStandard, adds dynamic range compression signaling to the output bitstream as defined in the Dolby Digital specification.
+         */
+        drcProfile?: pulumi.Input<string | undefined>;
+        /**
+         * When set to enabled, applies a 120Hz lowpass filter to the LFE channel prior to encoding. Only valid in codingMode32Lfe mode.
+         */
+        lfeFilter?: pulumi.Input<string | undefined>;
+        /**
+         * When set to "followInput", encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio was not supplied from one of these streams, then the static metadata settings will be used.
+         */
+        metadataControl?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Additional output destinations for a CMAF Ingest output group
+     */
+    export interface ChannelAdditionalDestinationsArgs {
+        /**
+         * The destination location
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+    }
+
+    /**
+     * Ancillary Source Settings
+     */
+    export interface ChannelAncillarySourceSettingsArgs {
+        /**
+         * Specifies the number (1 to 4) of the captions channel you want to extract from the ancillary captions. If you plan to convert the ancillary captions to another format, complete this field. If you plan to choose Embedded as the captions destination in the output (to pass through all the channels in the ancillary captions), leave this field blank because MediaLive ignores the field.
+         */
+        sourceAncillaryChannelNumber?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Elemental anywhere settings
+     */
+    export interface ChannelAnywhereSettingsArgs {
+        channelPlacementGroupId?: pulumi.Input<string | undefined>;
+        /**
+         * The ID of the cluster for the channel.
+         */
+        clusterId?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Archive Cdn Settings
+     */
+    export interface ChannelArchiveCdnSettingsArgs {
+        /**
+         * Archive S3 Settings
+         */
+        archiveS3Settings?: pulumi.Input<inputs.medialive.ChannelArchiveS3SettingsArgs | undefined>;
+    }
+
+    /**
+     * Archive Container Settings
+     */
+    export interface ChannelArchiveContainerSettingsArgs {
+        /**
+         * M2ts Settings
+         */
+        m2tsSettings?: pulumi.Input<inputs.medialive.ChannelM2tsSettingsArgs | undefined>;
+        /**
+         * Raw Settings
+         */
+        rawSettings?: pulumi.Input<inputs.medialive.ChannelRawSettingsArgs | undefined>;
+    }
+
+    /**
+     * Archive Group Settings
+     */
+    export interface ChannelArchiveGroupSettingsArgs {
+        /**
+         * Parameters that control interactions with the CDN.
+         */
+        archiveCdnSettings?: pulumi.Input<inputs.medialive.ChannelArchiveCdnSettingsArgs | undefined>;
+        /**
+         * A directory and base filename where archive files should be written.
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+        /**
+         * Number of seconds to write to archive file before closing and starting a new one.
+         */
+        rolloverInterval?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Archive Output Settings
+     */
+    export interface ChannelArchiveOutputSettingsArgs {
+        /**
+         * Settings specific to the container type of the file.
+         */
+        containerSettings?: pulumi.Input<inputs.medialive.ChannelArchiveContainerSettingsArgs | undefined>;
+        /**
+         * Output file extension. If excluded, this will be auto-selected from the container type.
+         */
+        extension?: pulumi.Input<string | undefined>;
+        /**
+         * String concatenated to the end of the destination filename.  Required for multiple outputs of the same type.
+         */
+        nameModifier?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Archive S3 Settings
+     */
+    export interface ChannelArchiveS3SettingsArgs {
+        /**
+         * Specify the canned ACL to apply to each S3 request. Defaults to none.
+         */
+        cannedAcl?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Arib Destination Settings
+     */
+    export interface ChannelAribDestinationSettingsArgs {
+    }
+
+    /**
+     * Arib Source Settings
+     */
+    export interface ChannelAribSourceSettingsArgs {
+    }
+
+    /**
+     * Audio Channel Mapping
+     */
+    export interface ChannelAudioChannelMappingArgs {
+        /**
+         * Indices and gain values for each input channel that should be remixed into this output channel.
+         */
+        inputChannelLevels?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelInputChannelLevelArgs>[] | undefined>;
+        /**
+         * The index of the output channel being produced.
+         */
+        outputChannel?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Audio Codec Settings
+     */
+    export interface ChannelAudioCodecSettingsArgs {
+        /**
+         * Aac Settings
+         */
+        aacSettings?: pulumi.Input<inputs.medialive.ChannelAacSettingsArgs | undefined>;
+        /**
+         * Ac3 Settings
+         */
+        ac3Settings?: pulumi.Input<inputs.medialive.ChannelAc3SettingsArgs | undefined>;
+        /**
+         * Eac3 Atmos Settings
+         */
+        eac3AtmosSettings?: pulumi.Input<inputs.medialive.ChannelEac3AtmosSettingsArgs | undefined>;
+        /**
+         * Eac3 Settings
+         */
+        eac3Settings?: pulumi.Input<inputs.medialive.ChannelEac3SettingsArgs | undefined>;
+        /**
+         * Mp2 Settings
+         */
+        mp2Settings?: pulumi.Input<inputs.medialive.ChannelMp2SettingsArgs | undefined>;
+        /**
+         * Pass Through Settings
+         */
+        passThroughSettings?: pulumi.Input<inputs.medialive.ChannelPassThroughSettingsArgs | undefined>;
+        /**
+         * Wav Settings
+         */
+        wavSettings?: pulumi.Input<inputs.medialive.ChannelWavSettingsArgs | undefined>;
+    }
+
+    /**
+     * Audio Description
+     */
+    export interface ChannelAudioDescriptionArgs {
+        /**
+         * Identifies the DASH roles to assign to this audio output. Applies only when the audio output is configured for DVB DASH accessibility signaling.
+         */
+        audioDashRoles?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Advanced audio normalization settings.
+         */
+        audioNormalizationSettings?: pulumi.Input<inputs.medialive.ChannelAudioNormalizationSettingsArgs | undefined>;
+        /**
+         * The name of the AudioSelector used as the source for this AudioDescription.
+         */
+        audioSelectorName?: pulumi.Input<string | undefined>;
+        /**
+         * Applies only if audioTypeControl is useConfigured. The values for audioType are defined in ISO-IEC 13818-1.
+         */
+        audioType?: pulumi.Input<string | undefined>;
+        /**
+         * Determines how audio type is determined.
+         *   followInput: If the input contains an ISO 639 audioType, then that value is passed through to the output. If the input contains no ISO 639 audioType, the value in Audio Type is included in the output.
+         *   useConfigured: The value in Audio Type is included in the output.
+         * Note that this field and audioType are both ignored if inputType is broadcasterMixedAd.
+         */
+        audioTypeControl?: pulumi.Input<string | undefined>;
+        /**
+         * Settings to configure one or more solutions that insert audio watermarks in the audio encode
+         */
+        audioWatermarkingSettings?: pulumi.Input<inputs.medialive.ChannelAudioWatermarkSettingsArgs | undefined>;
+        /**
+         * Audio codec settings.
+         */
+        codecSettings?: pulumi.Input<inputs.medialive.ChannelAudioCodecSettingsArgs | undefined>;
+        /**
+         * Identifies DVB DASH accessibility signaling in this audio output. Used in Microsoft Smooth Streaming outputs to signal accessibility information to packagers.
+         */
+        dvbDashAccessibility?: pulumi.Input<string | undefined>;
+        /**
+         * RFC 5646 language code representing the language of the audio output track. Only used if languageControlMode is useConfigured, or there is no ISO 639 language code specified in the input.
+         */
+        languageCode?: pulumi.Input<string | undefined>;
+        /**
+         * Choosing followInput will cause the ISO 639 language code of the output to follow the ISO 639 language code of the input. The languageCode will be used when useConfigured is set, or when followInput is selected but there is no ISO 639 language code specified by the input.
+         */
+        languageCodeControl?: pulumi.Input<string | undefined>;
+        /**
+         * The name of this AudioDescription. Outputs will use this name to uniquely identify this AudioDescription.  Description names should be unique within this Live Event.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Settings that control how input audio channels are remixed into the output audio channels.
+         */
+        remixSettings?: pulumi.Input<inputs.medialive.ChannelRemixSettingsArgs | undefined>;
+        /**
+         * Used for MS Smooth and Apple HLS outputs. Indicates the name displayed by the player (eg. English, or Director Commentary).
+         */
+        streamName?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Audio Dolby EDecode
+     */
+    export interface ChannelAudioDolbyEDecodeArgs {
+        /**
+         * Applies only to Dolby E. Enter the program ID (according to the metadata in the audio) of the Dolby E program to extract from the specified track. One program extracted per audio selector. To select multiple programs, create multiple selectors with the same Track and different Program numbers. "All channels" means to ignore the program IDs and include all the channels in this selector; useful if metadata is known to be incorrect.
+         */
+        programSelection?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Maps an audio selector in the channel to a feed input on the associated Elemental Inference feed.
+     */
+    export interface ChannelAudioFeedInputArgs {
+        /**
+         * The name of the audio selector in the channel that will be sent to the Elemental Inference feed input.
+         */
+        audioSelectorName?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the feed input on the Elemental Inference feed that will receive the audio from the specified audio selector.
+         */
+        feedInput?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Audio Hls Rendition Selection
+     */
+    export interface ChannelAudioHlsRenditionSelectionArgs {
+        /**
+         * Specifies the GROUP-ID in the #EXT-X-MEDIA tag of the target HLS audio rendition.
+         */
+        groupId?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the NAME in the #EXT-X-MEDIA tag of the target HLS audio rendition.
+         */
+        name?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Audio Language Selection
+     */
+    export interface ChannelAudioLanguageSelectionArgs {
+        /**
+         * Selects a specific three-letter language code from within an audio source.
+         */
+        languageCode?: pulumi.Input<string | undefined>;
+        /**
+         * When set to "strict", the transport stream demux strictly identifies audio streams by their language descriptor. If a PMT update occurs such that an audio stream matching the initially selected language is no longer present then mute will be encoded until the language returns. If "loose", then on a PMT update the demux will choose another audio stream in the program with the same stream type if it can't find one with the same language.
+         */
+        languageSelectionPolicy?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Audio Normalization Settings
+     */
+    export interface ChannelAudioNormalizationSettingsArgs {
+        /**
+         * Audio normalization algorithm to use. itu17701 conforms to the CALM Act specification, itu17702 conforms to the EBU R-128 specification.
+         */
+        algorithm?: pulumi.Input<string | undefined>;
+        /**
+         * When set to correctAudio the output audio is corrected using the chosen algorithm. If set to measureOnly, the audio will be measured but not adjusted.
+         */
+        algorithmControl?: pulumi.Input<string | undefined>;
+        /**
+         * If set to TRUE_PEAK, calculate the TruePeak for each output's audio track loudness.
+         */
+        peakCalculation?: pulumi.Input<string | undefined>;
+        /**
+         * Peak limiter threshold in decibels relative to true peak (dBTP) if TRUE_PEAK is enabled.
+         * If TRUE_PEAK is not enabled a full scale (dbFS) value is used.
+         * The peak inter-audio sample loudness in your output will be limited to the value that you specify,
+         * without affecting the overall target LKFS. Leave blank to use the default value 0.
+         */
+        peakLimiterThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Target LKFS(loudness) to adjust volume to. If no value is entered, a default value will be used according to the chosen algorithm.  The CALM Act (1770-1) recommends a target of -24 LKFS. The EBU R-128 specification (1770-2) recommends a target of -23 LKFS.
+         */
+        targetLkfs?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Audio Only Hls Settings
+     */
+    export interface ChannelAudioOnlyHlsSettingsArgs {
+        /**
+         * Specifies the group to which the audio Rendition belongs.
+         */
+        audioGroupId?: pulumi.Input<string | undefined>;
+        /**
+         * Optional. Specifies the .jpg or .png image to use as the cover art for an audio-only output. We recommend a low bit-size file because the image increases the output audio bandwidth.
+         *
+         * The image is attached to the audio as an ID3 tag, frame type APIC, picture type 0x10, as per the "ID3 tag version 2.4.0 - Native Frames" standard.
+         */
+        audioOnlyImage?: pulumi.Input<inputs.medialive.ChannelInputLocationArgs | undefined>;
+        /**
+         * Four types of audio-only tracks are supported:
+         *
+         * Audio-Only Variant Stream
+         * The client can play back this audio-only stream instead of video in low-bandwidth scenarios. Represented as an EXT-X-STREAM-INF in the HLS manifest.
+         *
+         * Alternate Audio, Auto Select, Default
+         * Alternate rendition that the client should try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=YES, AUTOSELECT=YES
+         *
+         * Alternate Audio, Auto Select, Not Default
+         * Alternate rendition that the client may try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO, AUTOSELECT=YES
+         *
+         * Alternate Audio, not Auto Select
+         * Alternate rendition that the client will not try to play back by default. Represented as an EXT-X-MEDIA in the HLS manifest with DEFAULT=NO, AUTOSELECT=NO
+         */
+        audioTrackType?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the segment type.
+         */
+        segmentType?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Represents a single PID value for audio selection with optional pre-mixer settings
+     */
+    export interface ChannelAudioPidArgs {
+        /**
+         * Configure decoding options for Dolby E streams - these should be Dolby E frames carried in PCM streams tagged with SMPTE-337.
+         * When using the 'pids' array, if this field is not specified and Dolby E content is present,
+         * the decoder will extract the specified program. To maintain legacy behavior (allPrograms),
+         * explicitly set programSelection to "allChannels".
+         */
+        dolbyEDecode?: pulumi.Input<inputs.medialive.ChannelAudioDolbyEDecodeArgs | undefined>;
+        /**
+         * PID value from within a source.
+         */
+        pid?: pulumi.Input<number | undefined>;
+        /**
+         * Optional audio pre-mixer settings for this PID.
+         * When specified, allows per-PID audio processing including channel remixing,
+         * gain adjustment, and loudness normalization before interleaving.
+         */
+        premixSettings?: pulumi.Input<inputs.medialive.ChannelAudioPreMixerSettingsArgs | undefined>;
+    }
+
+    /**
+     * Audio Pid Selection
+     */
+    export interface ChannelAudioPidSelectionArgs {
+        /**
+         * Selects a specific PID from within a source.
+         */
+        pid?: pulumi.Input<number | undefined>;
+        /**
+         * Selects one or more unique PIDs from within a source.
+         * When using 'pids', you can specify per-PID audio pre-mixer settings.
+         */
+        pids?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelAudioPidArgs>[] | undefined>;
+    }
+
+    /**
+     * Audio pre-mixer settings for normalizing audio before interleaving.
+     * These settings can be applied to individual PIDs or tracks before they are combined.
+     */
+    export interface ChannelAudioPreMixerSettingsArgs {
+        /**
+         * Audio normalization settings for loudness control.
+         * When specified, audio loudness will be normalized according to the chosen algorithm.
+         */
+        audioNormalizationSettings?: pulumi.Input<inputs.medialive.ChannelAudioNormalizationSettingsArgs | undefined>;
+        /**
+         * Number of audio channels.
+         * If specified, the audio will be remixed to match this channel count.
+         * Ignored if remixSettings is specified.
+         */
+        channels?: pulumi.Input<number | undefined>;
+        /**
+         * Gain adjustment in dB to apply.
+         * Range: -60 to +60 dB
+         */
+        gainDb?: pulumi.Input<number | undefined>;
+        /**
+         * Settings that control how input audio channels are remixed.
+         * When specified, allows fine-grained control over channel mapping and gain levels.
+         * Takes precedence over the 'channels' setting.
+         */
+        remixSettings?: pulumi.Input<inputs.medialive.ChannelRemixSettingsArgs | undefined>;
+    }
+
+    /**
+     * Audio Selector
+     */
+    export interface ChannelAudioSelectorArgs {
+        /**
+         * The name of this AudioSelector. AudioDescriptions will use this name to uniquely identify this Selector.  Selector names should be unique per input.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * The audio selector settings.
+         */
+        selectorSettings?: pulumi.Input<inputs.medialive.ChannelAudioSelectorSettingsArgs | undefined>;
+    }
+
+    /**
+     * Audio Selector Settings
+     */
+    export interface ChannelAudioSelectorSettingsArgs {
+        /**
+         * Audio Hls Rendition Selection
+         */
+        audioHlsRenditionSelection?: pulumi.Input<inputs.medialive.ChannelAudioHlsRenditionSelectionArgs | undefined>;
+        /**
+         * Audio Language Selection
+         */
+        audioLanguageSelection?: pulumi.Input<inputs.medialive.ChannelAudioLanguageSelectionArgs | undefined>;
+        /**
+         * Audio Pid Selection
+         */
+        audioPidSelection?: pulumi.Input<inputs.medialive.ChannelAudioPidSelectionArgs | undefined>;
+        /**
+         * Audio Track Selection
+         */
+        audioTrackSelection?: pulumi.Input<inputs.medialive.ChannelAudioTrackSelectionArgs | undefined>;
+    }
+
+    /**
+     * Placeholder documentation for AudioSilenceFailoverSettings
+     */
+    export interface ChannelAudioSilenceFailoverSettingsArgs {
+        /**
+         * The name of the audio selector in the input that MediaLive should monitor to detect silence. Select your most important rendition. If you didn't create an audio selector in this input, leave blank.
+         */
+        audioSelectorName?: pulumi.Input<string | undefined>;
+        /**
+         * The amount of time (in milliseconds) that the active input must be silent before automatic input failover occurs. Silence is defined as audio loss or audio quieter than -50 dBFS.
+         */
+        audioSilenceThresholdMsec?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Audio Track
+     */
+    export interface ChannelAudioTrackArgs {
+        /**
+         * Optional audio pre-mixer settings for this track.
+         * When specified, allows per-track audio processing including channel remixing,
+         * gain adjustment, and loudness normalization before interleaving.
+         */
+        premixSettings?: pulumi.Input<inputs.medialive.ChannelAudioPreMixerSettingsArgs | undefined>;
+        /**
+         * 1-based integer value that maps to a specific audio track
+         */
+        track?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Audio Track Selection
+     */
+    export interface ChannelAudioTrackSelectionArgs {
+        /**
+         * Configure decoding options for Dolby E streams - these should be Dolby E frames carried in PCM streams tagged with SMPTE-337
+         */
+        dolbyEDecode?: pulumi.Input<inputs.medialive.ChannelAudioDolbyEDecodeArgs | undefined>;
+        /**
+         * Selects one or more unique audio tracks from within a source.
+         */
+        tracks?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelAudioTrackArgs>[] | undefined>;
+    }
+
+    /**
+     * Audio Watermark Settings
+     */
+    export interface ChannelAudioWatermarkSettingsArgs {
+        /**
+         * Settings to configure Nielsen Watermarks in the audio encode
+         */
+        nielsenWatermarksSettings?: pulumi.Input<inputs.medialive.ChannelNielsenWatermarksSettingsArgs | undefined>;
+    }
+
+    /**
+     * MediaLive selects the filter automatically. It applies the perceptual filter at strength 1 for AV1 and H.265, and for H.264 with enhanced quality. It applies no filter for standard-quality H.264. This setting has no configurable properties.
+     */
+    export interface ChannelAutoFilterSettingsArgs {
+    }
+
+    /**
+     * The settings for Automatic Input Failover.
+     */
+    export interface ChannelAutomaticInputFailoverSettingsArgs {
+        /**
+         * This clear time defines the requirement a recovered input must meet to be considered healthy. The input must have no failover conditions for this length of time. Enter a time in milliseconds. This value is particularly important if the input_preference for the failover pair is set to PRIMARY_INPUT_PREFERRED, because after this time, MediaLive will switch back to the primary input.
+         */
+        errorClearTimeMsec?: pulumi.Input<number | undefined>;
+        /**
+         * A list of failover conditions. If any of these conditions occur, MediaLive will perform a failover to the other input.
+         */
+        failoverConditions?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelFailoverConditionArgs>[] | undefined>;
+        /**
+         * Input preference when deciding which input to make active when a previously failed input has recovered.
+         */
+        inputPreference?: pulumi.Input<string | undefined>;
+        /**
+         * The input ID of the secondary input in the automatic input failover pair.
+         */
+        secondaryInputId?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Av1 Color Space Settings
+     */
+    export interface ChannelAv1ColorSpaceSettingsArgs {
+        /**
+         * Passthrough applies no color space conversion to the output
+         */
+        colorSpacePassthroughSettings?: pulumi.Input<inputs.medialive.ChannelColorSpacePassthroughSettingsArgs | undefined>;
+        /**
+         * Hdr10 Settings
+         */
+        hdr10Settings?: pulumi.Input<inputs.medialive.ChannelHdr10SettingsArgs | undefined>;
+        /**
+         * Hlg2020 Settings
+         */
+        hlg2020Settings?: pulumi.Input<inputs.medialive.ChannelHlg2020SettingsArgs | undefined>;
+        /**
+         * Rec601 Settings
+         */
+        rec601Settings?: pulumi.Input<inputs.medialive.ChannelRec601SettingsArgs | undefined>;
+        /**
+         * Rec709 Settings
+         */
+        rec709Settings?: pulumi.Input<inputs.medialive.ChannelRec709SettingsArgs | undefined>;
+    }
+
+    /**
+     * Av1 Filter Settings
+     */
+    export interface ChannelAv1FilterSettingsArgs {
+        /**
+         * MediaLive selects the filter automatically. It applies the perceptual filter at strength 1 for AV1 and H.265, and for H.264 with enhanced quality. It applies no filter for standard-quality H.264. This setting has no configurable properties.
+         */
+        autoFilterSettings?: pulumi.Input<inputs.medialive.ChannelAutoFilterSettingsArgs | undefined>;
+        /**
+         * Explicitly disables the video filter. MediaLive never overrides this setting with an automatic filter. This setting has no configurable properties.
+         */
+        noneFilterSettings?: pulumi.Input<inputs.medialive.ChannelNoneFilterSettingsArgs | undefined>;
+        /**
+         * Perceptual Filter Settings
+         */
+        perceptualFilterSettings?: pulumi.Input<inputs.medialive.ChannelPerceptualFilterSettingsArgs | undefined>;
+    }
+
+    /**
+     * Av1 Settings
+     */
+    export interface ChannelAv1SettingsArgs {
+        /**
+         * Configures whether MediaLive will write AFD values into the video.
+         * AUTO: MediaLive will try to preserve the input AFD value (in cases where multiple AFD values are valid).
+         * FIXED: the AFD value will be the value configured in the fixedAfd parameter.
+         * NONE: MediaLive won't write AFD into the video
+         */
+        afdSignaling?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the bit depth for the output encode. Choose a value. Or leave the field empty to use the default, which is 8 bit.
+         */
+        bitDepth?: pulumi.Input<string | undefined>;
+        /**
+         * Average bitrate in bits/second. Required when the rate control mode is CBR. Not used for QVBR.
+         */
+        bitrate?: pulumi.Input<number | undefined>;
+        /**
+         * The size of the buffer (HRD buffer model) in bits.
+         */
+        bufSize?: pulumi.Input<number | undefined>;
+        /**
+         * Color Space settings
+         */
+        colorSpaceSettings?: pulumi.Input<inputs.medialive.ChannelAv1ColorSpaceSettingsArgs | undefined>;
+        /**
+         * Optional filters that you can apply to an encode.
+         */
+        filterSettings?: pulumi.Input<inputs.medialive.ChannelAv1FilterSettingsArgs | undefined>;
+        /**
+         * Complete this property only if you set the afdSignaling property to FIXED. Choose the AFD value (4 bits) to write on all frames of the video encode.
+         */
+        fixedAfd?: pulumi.Input<string | undefined>;
+        /**
+         * The denominator for the framerate. Framerate is a fraction, for example, 24000 / 1001.
+         */
+        framerateDenominator?: pulumi.Input<number | undefined>;
+        /**
+         * The numerator for the framerate. Framerate is a fraction, for example, 24000 / 1001.
+         */
+        framerateNumerator?: pulumi.Input<number | undefined>;
+        /**
+         * The GOP size (keyframe interval).
+         * If GopSizeUnits is frames, GopSize must be a whole number and must be greater than or equal to 1.
+         * If GopSizeUnits is seconds, GopSize must be greater than 0, but it can be a decimal.
+         */
+        gopSize?: pulumi.Input<number | undefined>;
+        /**
+         * Choose the units for the GOP size: FRAMES or SECONDS. For SECONDS, MediaLive converts the size into a frame count at run time.
+         */
+        gopSizeUnits?: pulumi.Input<string | undefined>;
+        /**
+         * Sets the level. This parameter is one of the properties of the encoding scheme for AV1.
+         */
+        level?: pulumi.Input<string | undefined>;
+        /**
+         * Sets the amount of lookahead. A value of LOW can decrease latency and memory usage. A value of HIGH can produce better quality for certain content.
+         */
+        lookAheadRateControl?: pulumi.Input<string | undefined>;
+        /**
+         * The maximum bitrate to assign.
+         * For recommendations, see the description for qvbrQualityLevel.
+         */
+        maxBitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Used for QVBR rate control mode only.
+         * Optional.
+         * Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+         */
+        minBitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Applies only if you enable SceneChangeDetect. Sets the interval between frames. This property ensures a minimum separation between repeated (cadence) I-frames and any I-frames inserted by scene change detection (SCD frames).
+         * Enter a number for the interval, measured in number of frames.
+         * If an SCD frame and a cadence frame are closer than the specified number of frames, MediaLive shrinks or stretches the GOP to include the SCD frame. Then normal cadence resumes in the next GOP. For GOP stretch to succeed, you must enable LookAheadRateControl.
+         * Note that the maximum GOP stretch = (GOP size) + (Minimum I-interval) - 1
+         */
+        minIInterval?: pulumi.Input<number | undefined>;
+        /**
+         * The denominator for the output pixel aspect ratio (PAR).
+         */
+        parDenominator?: pulumi.Input<number | undefined>;
+        /**
+         * The numerator for the output pixel aspect ratio (PAR).
+         */
+        parNumerator?: pulumi.Input<number | undefined>;
+        /**
+         * Controls the target quality for the video encode. With QVBR rate control mode, the final quality is the target quality, constrained by the maxBitrate.
+         * Set values for the qvbrQualityLevel property and maxBitrate property that suit your most important viewing devices.
+         * To let MediaLive set the quality level (AUTO mode), leave the qvbrQualityLevel field empty. In this case, MediaLive uses the maximum bitrate, and the quality follows from that: more complex content might have a lower quality.
+         * Or set a target quality level and a maximum bitrate. With more complex content, MediaLive will try to achieve the target quality, but it won't exceed the maximum bitrate. With less complex content, This option will use only the bitrate needed to reach the target quality.
+         * Recommended values are:
+         * Primary screen: qvbrQualityLevel: Leave empty. maxBitrate: 4,000,000
+         * PC or tablet: qvbrQualityLevel: Leave empty. maxBitrate: 1,500,000 to 3,000,000
+         * Smartphone: qvbrQualityLevel: Leave empty. maxBitrate: 1,000,000 to 1,500,000
+         */
+        qvbrQualityLevel?: pulumi.Input<number | undefined>;
+        /**
+         * Rate control mode.
+         *
+         * QVBR: Quality will match the specified quality level except when it is constrained by the
+         * maximum bitrate.  Recommended if you or your viewers pay for bandwidth.
+         *
+         * CBR: Quality varies, depending on the video complexity. Recommended only if you distribute
+         * your assets to devices that cannot handle variable bitrates.
+         */
+        rateControlMode?: pulumi.Input<string | undefined>;
+        /**
+         * Controls whether MediaLive inserts I-frames when it detects a scene change. ENABLED or DISABLED.
+         */
+        sceneChangeDetect?: pulumi.Input<string | undefined>;
+        /**
+         * Spatial AQ makes adjustments within each frame based on spatial variation of content complexity. Enabled: MediaLive will determine the appropriate level of spatial AQ to apply. Disabled: No spatial AQ. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+         */
+        spatialAq?: pulumi.Input<string | undefined>;
+        /**
+         * Temporal AQ makes adjustments within each frame based on variations in content complexity over time. Enabled: MediaLive will determine the appropriate level of temporal AQ to apply. Disabled: No temporal AQ. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+         */
+        temporalAq?: pulumi.Input<string | undefined>;
+        /**
+         * Configures the timecode burn-in feature. If you enable this feature, the timecode will become part of the video.
+         */
+        timecodeBurninSettings?: pulumi.Input<inputs.medialive.ChannelTimecodeBurninSettingsArgs | undefined>;
+        /**
+         * Controls how MediaLive inserts timecodes into the video output encode.
+         * DISABLED: Do not insert timecodes.
+         * METADATA_OBU: Include timecodes. MediaLive inserts timecode metadata based on the timecode from the source specified in the Timecode Config property. The timecode metadata is a metadata OBU (Open Bitstream Unit) of type METADATA_TYPE_TIMECODE, in accordance with https://aomediacodec.github.io/av1-spec/#metadata-timecode-syntax.
+         */
+        timecodeInsertion?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Avail Blanking
+     */
+    export interface ChannelAvailBlankingArgs {
+        /**
+         * Blanking image to be used. Leave empty for solid black. Only bmp and png images are supported.
+         */
+        availBlankingImage?: pulumi.Input<inputs.medialive.ChannelInputLocationArgs | undefined>;
+        /**
+         * When set to enabled, causes video, audio and captions to be blanked when insertion metadata is added.
+         */
+        state?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Avail Configuration
+     */
+    export interface ChannelAvailConfigurationArgs {
+        /**
+         * Controls how SCTE-35 messages create cues. Splice Insert mode treats all segmentation signals traditionally. With Time Signal APOS mode only Time Signal Placement Opportunity and Break messages create segment breaks. With ESAM mode, signals are forwarded to an ESAM server for possible update.
+         */
+        availSettings?: pulumi.Input<inputs.medialive.ChannelAvailSettingsArgs | undefined>;
+        /**
+         * Configures whether SCTE 35 passthrough triggers segment breaks in all output groups that use segmented outputs. Insertion of a SCTE 35 message typically results in a segment break, in addition to the regular cadence of breaks. The segment breaks appear in video outputs, audio outputs, and captions outputs (if any).
+         *
+         * ALL_OUTPUT_GROUPS: Default. Insert the segment break in in all output groups that have segmented outputs. This is the legacy behavior.
+         * SCTE35_ENABLED_OUTPUT_GROUPS: Insert the segment break only in output groups that have SCTE 35 passthrough enabled. This is the recommended value, because it reduces unnecessary segment breaks.
+         */
+        scte35SegmentationScope?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Avail Settings
+     */
+    export interface ChannelAvailSettingsArgs {
+        /**
+         * Esam
+         */
+        esam?: pulumi.Input<inputs.medialive.ChannelEsamArgs | undefined>;
+        /**
+         * Typical configuration that applies breaks on splice inserts in addition to time signal placement opportunities, breaks, and advertisements.
+         */
+        scte35SpliceInsert?: pulumi.Input<inputs.medialive.ChannelScte35SpliceInsertArgs | undefined>;
+        /**
+         * Atypical configuration that applies segment breaks only on SCTE-35 time signal placement opportunities and breaks.
+         */
+        scte35TimeSignalApos?: pulumi.Input<inputs.medialive.ChannelScte35TimeSignalAposArgs | undefined>;
+    }
+
+    /**
+     * Bandwidth Reduction Filter Settings
+     */
+    export interface ChannelBandwidthReductionFilterSettingsArgs {
+        /**
+         * Configures the sharpening control, which is available when the bandwidth reduction filter is enabled. This
+         * control sharpens edges and contours, which produces a specific artistic effect that you might want.
+         *
+         * We recommend that you test each of the values (including DISABLED) to observe the sharpening effect on the
+         * content.
+         */
+        postFilterSharpening?: pulumi.Input<string | undefined>;
+        /**
+         * Enables the bandwidth reduction filter. The filter strengths range from 1 to 4. We recommend that you always
+         * enable this filter and use AUTO, to let MediaLive apply the optimum filtering for the context.
+         */
+        strength?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Blackout Slate
+     */
+    export interface ChannelBlackoutSlateArgs {
+        /**
+         * Blackout slate image to be used. Leave empty for solid black. Only bmp and png images are supported.
+         */
+        blackoutSlateImage?: pulumi.Input<inputs.medialive.ChannelInputLocationArgs | undefined>;
+        /**
+         * Setting to enabled causes the encoder to blackout the video, audio, and captions, and raise the "Network Blackout Image" slate when an SCTE104/35 Network End Segmentation Descriptor is encountered. The blackout will be lifted when the Network Start Segmentation Descriptor is encountered. The Network End and Network Start descriptors must contain a network ID that matches the value entered in "Network ID".
+         */
+        networkEndBlackout?: pulumi.Input<string | undefined>;
+        /**
+         * Path to local file to use as Network End Blackout image. Image will be scaled to fill the entire output raster.
+         */
+        networkEndBlackoutImage?: pulumi.Input<inputs.medialive.ChannelInputLocationArgs | undefined>;
+        /**
+         * Provides Network ID that matches EIDR ID format (e.g., "10.XXXX/XXXX-XXXX-XXXX-XXXX-XXXX-C").
+         */
+        networkId?: pulumi.Input<string | undefined>;
+        /**
+         * When set to enabled, causes video, audio and captions to be blanked when indicated by program metadata.
+         */
+        state?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Burn In Destination Settings
+     */
+    export interface ChannelBurnInDestinationSettingsArgs {
+        /**
+         * If no explicit xPosition or yPosition is provided, setting alignment to centered will place the captions at the bottom center of the output. Similarly, setting a left alignment will align captions to the bottom left of the output. If x and y positions are given in conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates. Selecting "smart" justification will left-justify live subtitles and center-justify pre-recorded subtitles.  All burn-in and DVB-Sub font settings must match.
+         */
+        alignment?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the color of the rectangle behind the captions.  All burn-in and DVB-Sub font settings must match.
+         */
+        backgroundColor?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the opacity of the background rectangle. 255 is opaque; 0 is transparent. Leaving this parameter out is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+         */
+        backgroundOpacity?: pulumi.Input<number | undefined>;
+        /**
+         * External font file used for caption burn-in. File extension must be 'ttf' or 'tte'.  Although the user can select output fonts for many different types of input captions,  embedded, STL and teletext sources use a strict grid system. Using external fonts with these caption sources could cause unexpected display of proportional fonts.  All burn-in and DVB-Sub font settings must match.
+         */
+        font?: pulumi.Input<inputs.medialive.ChannelInputLocationArgs | undefined>;
+        /**
+         * Specifies the color of the burned-in captions.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+         */
+        fontColor?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the opacity of the burned-in captions. 255 is opaque; 0 is transparent.  All burn-in and DVB-Sub font settings must match.
+         */
+        fontOpacity?: pulumi.Input<number | undefined>;
+        /**
+         * Font resolution in DPI (dots per inch); default is 96 dpi.  All burn-in and DVB-Sub font settings must match.
+         */
+        fontResolution?: pulumi.Input<number | undefined>;
+        /**
+         * When set to 'auto' fontSize will scale depending on the size of the output.  Giving a positive integer will specify the exact font size in points.  All burn-in and DVB-Sub font settings must match.
+         */
+        fontSize?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies font outline color. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+         */
+        outlineColor?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies font outline size in pixels. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+         */
+        outlineSize?: pulumi.Input<number | undefined>;
+        /**
+         * Specifies the color of the shadow cast by the captions.  All burn-in and DVB-Sub font settings must match.
+         */
+        shadowColor?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the opacity of the shadow. 255 is opaque; 0 is transparent. Leaving this parameter out is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+         */
+        shadowOpacity?: pulumi.Input<number | undefined>;
+        /**
+         * Specifies the horizontal offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels to the left.  All burn-in and DVB-Sub font settings must match.
+         */
+        shadowXOffset?: pulumi.Input<number | undefined>;
+        /**
+         * Specifies the vertical offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels above the text.  All burn-in and DVB-Sub font settings must match.
+         */
+        shadowYOffset?: pulumi.Input<number | undefined>;
+        /**
+         * Applies only when the input captions are Teletext and the output captions are DVB-Sub or Burn-In. Choose the number of lines for the captions bitmap. The captions bitmap is 700 wide × 576 high and will be laid over the video. For example, a value of 16 divides the bitmap into 16 lines, with each line 36 pixels high (16 × 36 = 576). The default is 24 (24 pixels high). Enter the same number in every encode in every output that converts the same Teletext source to DVB-Sub or Burn-in.
+         */
+        subtitleRows?: pulumi.Input<string | undefined>;
+        /**
+         * Controls whether a fixed grid size will be used to generate the output subtitles bitmap. Only applicable for Teletext inputs and DVB-Sub/Burn-in outputs.
+         */
+        teletextGridControl?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the horizontal position of the caption relative to the left side of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the left of the output. If no explicit xPosition is provided, the horizontal caption position will be determined by the alignment parameter.  All burn-in and DVB-Sub font settings must match.
+         */
+        xPosition?: pulumi.Input<number | undefined>;
+        /**
+         * Specifies the vertical position of the caption relative to the top of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the top of the output. If no explicit yPosition is provided, the caption will be positioned towards the bottom of the output.  All burn-in and DVB-Sub font settings must match.
+         */
+        yPosition?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Caption Description
+     */
+    export interface ChannelCaptionDescriptionArgs {
+        /**
+         * Indicates whether the caption track implements accessibility features such as written descriptions of spoken dialog, music, and sounds. This signaling is added to HLS output group and MediaPackage output group.
+         */
+        accessibility?: pulumi.Input<string | undefined>;
+        /**
+         * Identifies the DASH roles to assign to this captions output. Applies only when the captions output is configured for DVB DASH accessibility signaling.
+         */
+        captionDashRoles?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Specifies which input caption selector to use as a caption source when generating output captions. This field should match a captionSelector name.
+         */
+        captionSelectorName?: pulumi.Input<string | undefined>;
+        /**
+         * Additional settings for captions destination that depend on the destination type.
+         */
+        destinationSettings?: pulumi.Input<inputs.medialive.ChannelCaptionDestinationSettingsArgs | undefined>;
+        /**
+         * Identifies DVB DASH accessibility signaling in this captions output. Used in Microsoft Smooth Streaming outputs to signal accessibility information to packagers.
+         */
+        dvbDashAccessibility?: pulumi.Input<string | undefined>;
+        /**
+         * ISO 639-2 three-digit code: http://www.loc.gov/standards/iso639-2/
+         */
+        languageCode?: pulumi.Input<string | undefined>;
+        /**
+         * Human readable information to indicate captions available for players (eg. English, or Spanish).
+         */
+        languageDescription?: pulumi.Input<string | undefined>;
+        /**
+         * Name of the caption description.  Used to associate a caption description with an output.  Names must be unique within an event.
+         */
+        name?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Caption Destination Settings
+     */
+    export interface ChannelCaptionDestinationSettingsArgs {
+        /**
+         * Arib Destination Settings
+         */
+        aribDestinationSettings?: pulumi.Input<inputs.medialive.ChannelAribDestinationSettingsArgs | undefined>;
+        /**
+         * Burn In Destination Settings
+         */
+        burnInDestinationSettings?: pulumi.Input<inputs.medialive.ChannelBurnInDestinationSettingsArgs | undefined>;
+        /**
+         * Dvb Sub Destination Settings
+         */
+        dvbSubDestinationSettings?: pulumi.Input<inputs.medialive.ChannelDvbSubDestinationSettingsArgs | undefined>;
+        /**
+         * Ebu Tt DDestination Settings
+         */
+        ebuTtDDestinationSettings?: pulumi.Input<inputs.medialive.ChannelEbuTtDDestinationSettingsArgs | undefined>;
+        /**
+         * Embedded Destination Settings
+         */
+        embeddedDestinationSettings?: pulumi.Input<inputs.medialive.ChannelEmbeddedDestinationSettingsArgs | undefined>;
+        /**
+         * Embedded Plus Scte20 Destination Settings
+         */
+        embeddedPlusScte20DestinationSettings?: pulumi.Input<inputs.medialive.ChannelEmbeddedPlusScte20DestinationSettingsArgs | undefined>;
+        /**
+         * Rtmp Caption Info Destination Settings
+         */
+        rtmpCaptionInfoDestinationSettings?: pulumi.Input<inputs.medialive.ChannelRtmpCaptionInfoDestinationSettingsArgs | undefined>;
+        /**
+         * Scte20 Plus Embedded Destination Settings
+         */
+        scte20PlusEmbeddedDestinationSettings?: pulumi.Input<inputs.medialive.ChannelScte20PlusEmbeddedDestinationSettingsArgs | undefined>;
+        /**
+         * Scte27 Destination Settings
+         */
+        scte27DestinationSettings?: pulumi.Input<inputs.medialive.ChannelScte27DestinationSettingsArgs | undefined>;
+        /**
+         * Smpte Tt Destination Settings
+         */
+        smpteTtDestinationSettings?: pulumi.Input<inputs.medialive.ChannelSmpteTtDestinationSettingsArgs | undefined>;
+        /**
+         * Teletext Destination Settings
+         */
+        teletextDestinationSettings?: pulumi.Input<inputs.medialive.ChannelTeletextDestinationSettingsArgs | undefined>;
+        /**
+         * Ttml Destination Settings
+         */
+        ttmlDestinationSettings?: pulumi.Input<inputs.medialive.ChannelTtmlDestinationSettingsArgs | undefined>;
+        /**
+         * Webvtt Destination Settings
+         */
+        webvttDestinationSettings?: pulumi.Input<inputs.medialive.ChannelWebvttDestinationSettingsArgs | undefined>;
+    }
+
+    /**
+     * Maps a caption channel to an ISO 693-2 language code (http://www.loc.gov/standards/iso639-2), with an optional description.
+     */
+    export interface ChannelCaptionLanguageMappingArgs {
+        /**
+         * The closed caption channel being described by this CaptionLanguageMapping.  Each channel mapping must have a unique channel number (maximum of 4)
+         */
+        captionChannel?: pulumi.Input<number | undefined>;
+        /**
+         * Three character ISO 639-2 language code (see http://www.loc.gov/standards/iso639-2)
+         */
+        languageCode?: pulumi.Input<string | undefined>;
+        /**
+         * Textual description of language
+         */
+        languageDescription?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Caption Rectangle
+     */
+    export interface ChannelCaptionRectangleArgs {
+        /**
+         * See the description in leftOffset.
+         * For height, specify the entire height of the rectangle as a percentage of the underlying frame height. For example, \"80\" means the rectangle height is 80% of the underlying frame height. The topOffset and rectangleHeight must add up to 100% or less.
+         * This field corresponds to tts:extent - Y in the TTML standard.
+         */
+        height?: pulumi.Input<number | undefined>;
+        /**
+         * Applies only if you plan to convert these source captions to EBU-TT-D or TTML in an output. (Make sure to leave the default if you don't have either of these formats in the output.) You can define a display rectangle for the captions that is smaller than the underlying video frame. You define the rectangle by specifying the position of the left edge, top edge, bottom edge, and right edge of the rectangle, all within the underlying video frame. The units for the measurements are percentages.
+         * If you specify a value for one of these fields, you must specify a value for all of them.
+         * For leftOffset, specify the position of the left edge of the rectangle, as a percentage of the underlying frame width, and relative to the left edge of the frame. For example, \"10\" means the measurement is 10% of the underlying frame width. The rectangle left edge starts at that position from the left edge of the frame.
+         * This field corresponds to tts:origin - X in the TTML standard.
+         */
+        leftOffset?: pulumi.Input<number | undefined>;
+        /**
+         * See the description in leftOffset.
+         * For topOffset, specify the position of the top edge of the rectangle, as a percentage of the underlying frame height, and relative to the top edge of the frame. For example, \"10\" means the measurement is 10% of the underlying frame height. The rectangle top edge starts at that position from the top edge of the frame.
+         * This field corresponds to tts:origin - Y in the TTML standard.
+         */
+        topOffset?: pulumi.Input<number | undefined>;
+        /**
+         * See the description in leftOffset.
+         * For width, specify the entire width of the rectangle as a percentage of the underlying frame width. For example, \"80\" means the rectangle width is 80% of the underlying frame width. The leftOffset and rectangleWidth must add up to 100% or less.
+         * This field corresponds to tts:extent - X in the TTML standard.
+         */
+        width?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Caption Selector
+     */
+    export interface ChannelCaptionSelectorArgs {
+        /**
+         * When specified this field indicates the three letter language code of the caption track to extract from the source.
+         */
+        languageCode?: pulumi.Input<string | undefined>;
+        /**
+         * Name identifier for a caption selector.  This name is used to associate this caption selector with one or more caption descriptions.  Names must be unique within an event.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Caption selector settings.
+         */
+        selectorSettings?: pulumi.Input<inputs.medialive.ChannelCaptionSelectorSettingsArgs | undefined>;
+    }
+
+    /**
+     * Caption Selector Settings
+     */
+    export interface ChannelCaptionSelectorSettingsArgs {
+        /**
+         * Ancillary Source Settings
+         */
+        ancillarySourceSettings?: pulumi.Input<inputs.medialive.ChannelAncillarySourceSettingsArgs | undefined>;
+        /**
+         * Arib Source Settings
+         */
+        aribSourceSettings?: pulumi.Input<inputs.medialive.ChannelAribSourceSettingsArgs | undefined>;
+        /**
+         * Dvb Sub Source Settings
+         */
+        dvbSubSourceSettings?: pulumi.Input<inputs.medialive.ChannelDvbSubSourceSettingsArgs | undefined>;
+        /**
+         * Embedded Source Settings
+         */
+        embeddedSourceSettings?: pulumi.Input<inputs.medialive.ChannelEmbeddedSourceSettingsArgs | undefined>;
+        /**
+         * Scte20 Source Settings
+         */
+        scte20SourceSettings?: pulumi.Input<inputs.medialive.ChannelScte20SourceSettingsArgs | undefined>;
+        /**
+         * Scte27 Source Settings
+         */
+        scte27SourceSettings?: pulumi.Input<inputs.medialive.ChannelScte27SourceSettingsArgs | undefined>;
+        /**
+         * Smart Subtitle Source Settings
+         */
+        smartSubtitleSourceSettings?: pulumi.Input<inputs.medialive.ChannelSmartSubtitleSourceSettingsArgs | undefined>;
+        /**
+         * Teletext Source Settings
+         */
+        teletextSourceSettings?: pulumi.Input<inputs.medialive.ChannelTeletextSourceSettingsArgs | undefined>;
+        /**
+         * Webvtt Source Settings
+         */
+        webvttSourceSettings?: pulumi.Input<inputs.medialive.ChannelWebvttSourceSettingsArgs | undefined>;
+    }
+
+    /**
+     * Placeholder documentation for CdiInputSpecification
+     */
+    export interface ChannelCdiInputSpecificationArgs {
+        /**
+         * Maximum CDI input resolution
+         */
+        resolution?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * A/B Watermarker settings for CMAF Ingest output groups.
+     */
+    export interface ChannelCmafIngestAbWatermarkerIrdetoSettingsArgs {
+        /**
+         * The "B" pipeline renditions for the additional destinations.
+         */
+        additionalDestinationsAlternateDestinations?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs>[] | undefined>;
+        /**
+         * The "B" pipeline renditions for the main destination.
+         */
+        alternateDestination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+        /**
+         * The vendor-provided custom profile values.
+         */
+        customProfile?: pulumi.Input<inputs.medialive.ChannelAbWatermarkingCustomProfileArgs | undefined>;
+        /**
+         * The name of the Secrets Manager secret containing the license file.
+         */
+        license?: pulumi.Input<string | undefined>;
+        /**
+         * The vendor-provided Operator ID.
+         */
+        operatorId?: pulumi.Input<number | undefined>;
+        /**
+         * The number of segments per watermarking bit. The total duration of the watermarking bit
+         * should be the LCM (least common multiple) of all segments sizes emitted by the downstream packager.
+         */
+        polyPeriod?: pulumi.Input<number | undefined>;
+        /**
+         * The vendor-provided profile choice.
+         */
+        profile?: pulumi.Input<string | undefined>;
+        /**
+         * The vendor-provided visibility mask profile values. Used when Profile is VMASK. Vmask provides content-adaptive embedding that masks out frame areas where the watermark may become visible.
+         */
+        vmaskProfile?: pulumi.Input<inputs.medialive.ChannelAbWatermarkingVmaskProfileArgs | undefined>;
+        /**
+         * The number of bits that compose the watermarking identifier to be embedded.
+         */
+        watermarkIdLength?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Add an array item for each language. Follow the order of the caption descriptions. For example, if the first caption description is for German, then the first array item must be for German, and its caption channel must be set to 1. The second array item must be 2, and so on.
+     */
+    export interface ChannelCmafIngestCaptionLanguageMappingArgs {
+        /**
+         * A number for the channel for this caption, 1 to 4.
+         */
+        captionChannel?: pulumi.Input<number | undefined>;
+        /**
+         * Language code for the language of the caption in this channel.  For example, ger/deu. See http://www.loc.gov/standards/iso639-2
+         */
+        languageCode?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Cmaf Ingest Group Settings
+     */
+    export interface ChannelCmafIngestGroupSettingsArgs {
+        /**
+         * Optional an array of additional destinational HTTP destinations for the OutputGroup outputs
+         */
+        additionalDestinations?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelAdditionalDestinationsArgs>[] | undefined>;
+        /**
+         * An array that identifies the languages in the four caption channels in the embedded captions.
+         */
+        captionLanguageMappings?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelCmafIngestCaptionLanguageMappingArgs>[] | undefined>;
+        /**
+         * A HTTP destination for the tracks
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+        /**
+         * Set to ENABLED to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group, or you add an ID3 action to the channel schedule.
+         */
+        id3Behavior?: pulumi.Input<string | undefined>;
+        /**
+         * Change the modifier that MediaLive automatically adds to the Streams() name that identifies an ID3 track. The default is "id3", which means the default name will be Streams(id3.cmfm). Any string you enter here will replace the "id3" string.\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+         */
+        id3NameModifier?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough, passes any KLV data from the input source to this output.
+         */
+        klvBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * Change the modifier that MediaLive automatically adds to the Streams() name that identifies a KLV track. The default is "klv", which means the default name will be Streams(klv.cmfm). Any string you enter here will replace the "klv" string.\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+         */
+        klvNameModifier?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+         */
+        nielsenId3Behavior?: pulumi.Input<string | undefined>;
+        /**
+         * Change the modifier that MediaLive automatically adds to the Streams() name that identifies a Nielsen ID3 track. The default is "nid3", which means the default name will be Streams(nid3.cmfm). Any string you enter here will replace the "nid3" string.\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+         */
+        nielsenId3NameModifier?: pulumi.Input<string | undefined>;
+        /**
+         * Change the modifier that MediaLive automatically adds to the Streams() name for a SCTE 35 track. The default is "scte", which means the default name will be Streams(scte.cmfm). Any string you enter here will replace the "scte" string.\nThe modifier can only contain: numbers, letters, plus (+), minus (-), underscore (_) and period (.) and has a maximum length of 100 characters.
+         */
+        scte35NameModifier?: pulumi.Input<string | undefined>;
+        /**
+         * Type of scte35 track to add. none or scte35WithoutSegmentation
+         */
+        scte35Type?: pulumi.Input<string | undefined>;
+        /**
+         * The nominal duration of segments. The units are specified in SegmentLengthUnits. The segments will end on the next keyframe after the specified duration, so the actual segment length might be longer, and it might be a fraction of the units.
+         */
+        segmentLength?: pulumi.Input<number | undefined>;
+        /**
+         * Time unit for segment length parameter.
+         */
+        segmentLengthUnits?: pulumi.Input<string | undefined>;
+        /**
+         * Number of milliseconds to delay the output from the second pipeline.
+         */
+        sendDelayMs?: pulumi.Input<number | undefined>;
+        /**
+         * Set to none if you don't want to insert a timecode in the output. Otherwise choose the frame type for the timecode.
+         */
+        timedMetadataId3Frame?: pulumi.Input<string | undefined>;
+        /**
+         * If you set up to insert a timecode in the output, specify the frequency for the frame, in seconds.
+         */
+        timedMetadataId3Period?: pulumi.Input<number | undefined>;
+        /**
+         * Set to enabled to pass through ID3 metadata from the input sources.
+         */
+        timedMetadataPassthrough?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the type of watermarking technology to use.
+         */
+        watermarkingSettings?: pulumi.Input<inputs.medialive.ChannelCmafIngestWatermarkingSettingsArgs | undefined>;
+    }
+
+    /**
+     * Cmaf Ingest Output Settings
+     */
+    export interface ChannelCmafIngestOutputSettingsArgs {
+        /**
+         * String concatenated to the end of the destination filename.  Required for multiple outputs of the same type.
+         */
+        nameModifier?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * A/B Watermarker settings for CMAF Ingest output groups.
+     */
+    export interface ChannelCmafIngestWatermarkingSettingsArgs {
+        /**
+         * A/B Watermarker settings for CMAF Ingest output groups.
+         */
+        cmafIngestAbWatermarkerIrdetoSettings?: pulumi.Input<inputs.medialive.ChannelCmafIngestAbWatermarkerIrdetoSettingsArgs | undefined>;
+    }
+
+    /**
+     * Property of ColorCorrectionSettings. Used for custom color space conversion. The object identifies one 3D LUT file and specifies the input/output color space combination that the file will be used for.
+     */
+    export interface ChannelColorCorrectionArgs {
+        /**
+         * The color space of the input.
+         */
+        inputColorSpace?: pulumi.Input<string | undefined>;
+        /**
+         * The color space of the output.
+         */
+        outputColorSpace?: pulumi.Input<string | undefined>;
+        /**
+         * The URI of the 3D LUT file. The protocol must be 's3:' or 's3ssl:':.
+         */
+        uri?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Property of encoderSettings. Controls color conversion when you are using 3D LUT files to perform color conversion on video.
+     */
+    export interface ChannelColorCorrectionSettingsArgs {
+        /**
+         * An array of colorCorrections that applies when you are using 3D LUT files to perform color conversion on video. Each colorCorrection contains one 3D LUT file (that defines the color mapping for converting an input color space to an output color space), and the input/output combination that this 3D LUT file applies to. MediaLive reads the color space in the input metadata, determines the color space that you have specified for the output, and finds and uses the LUT file that applies to this combination.
+         */
+        globalColorCorrections?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelColorCorrectionArgs>[] | undefined>;
+    }
+
+    /**
+     * Passthrough applies no color space conversion to the output
+     */
+    export interface ChannelColorSpacePassthroughSettingsArgs {
+    }
+
+    /**
+     * Disabled Locking Settings
+     */
+    export interface ChannelDisabledLockingSettingsArgs {
+        /**
+         * Optional. Only applies to CMAF Ingest Output Group and MediaPackage V2 Output Group. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
+         */
+        customEpoch?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Dolby Vision81 Settings
+     */
+    export interface ChannelDolbyVision81SettingsArgs {
+    }
+
+    /**
+     * Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8. Two signaling forms exist, depending on whether to support SDR backward compatibility, selected by AlternativeTransferFunction in H265Settings.
+     */
+    export interface ChannelDolbyVision84SettingsArgs {
+    }
+
+    /**
+     * DVB Network Information Table (NIT)
+     */
+    export interface ChannelDvbNitSettingsArgs {
+        /**
+         * The numeric value placed in the Network Information Table (NIT).
+         */
+        networkId?: pulumi.Input<number | undefined>;
+        /**
+         * The network name text placed in the networkNameDescriptor inside the Network Information Table. Maximum length is 256 characters.
+         */
+        networkName?: pulumi.Input<string | undefined>;
+        /**
+         * The number of milliseconds between instances of this table in the output transport stream.
+         */
+        repInterval?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * DVB Service Description Table (SDT)
+     */
+    export interface ChannelDvbSdtSettingsArgs {
+        /**
+         * Selects method of inserting SDT information into output stream. The sdtFollow setting copies SDT information from input stream to output stream. The sdtFollowIfPresent setting copies SDT information from input stream to output stream if SDT information is present in the input, otherwise it will fall back on the user-defined values. The sdtManual setting means user will enter the SDT information. The sdtNone setting means output stream will not contain SDT information.
+         */
+        outputSdt?: pulumi.Input<string | undefined>;
+        /**
+         * The number of milliseconds between instances of this table in the output transport stream.
+         */
+        repInterval?: pulumi.Input<number | undefined>;
+        /**
+         * The service name placed in the serviceDescriptor in the Service Description Table. Maximum length is 256 characters.
+         */
+        serviceName?: pulumi.Input<string | undefined>;
+        /**
+         * The service provider name placed in the serviceDescriptor in the Service Description Table. Maximum length is 256 characters.
+         */
+        serviceProviderName?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Dvb Sub Destination Settings
+     */
+    export interface ChannelDvbSubDestinationSettingsArgs {
+        /**
+         * If no explicit xPosition or yPosition is provided, setting alignment to centered will place the captions at the bottom center of the output. Similarly, setting a left alignment will align captions to the bottom left of the output. If x and y positions are given in conjunction with the alignment parameter, the font will be justified (either left or centered) relative to those coordinates. Selecting "smart" justification will left-justify live subtitles and center-justify pre-recorded subtitles.  This option is not valid for source captions that are STL or 608/embedded.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+         */
+        alignment?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the color of the rectangle behind the captions.  All burn-in and DVB-Sub font settings must match.
+         */
+        backgroundColor?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the opacity of the background rectangle. 255 is opaque; 0 is transparent. Leaving this parameter blank is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+         */
+        backgroundOpacity?: pulumi.Input<number | undefined>;
+        /**
+         * External font file used for caption burn-in. File extension must be 'ttf' or 'tte'.  Although the user can select output fonts for many different types of input captions, embedded, STL and teletext sources use a strict grid system. Using external fonts with these caption sources could cause unexpected display of proportional fonts.  All burn-in and DVB-Sub font settings must match.
+         */
+        font?: pulumi.Input<inputs.medialive.ChannelInputLocationArgs | undefined>;
+        /**
+         * Specifies the color of the burned-in captions.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+         */
+        fontColor?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the opacity of the burned-in captions. 255 is opaque; 0 is transparent.  All burn-in and DVB-Sub font settings must match.
+         */
+        fontOpacity?: pulumi.Input<number | undefined>;
+        /**
+         * Font resolution in DPI (dots per inch); default is 96 dpi.  All burn-in and DVB-Sub font settings must match.
+         */
+        fontResolution?: pulumi.Input<number | undefined>;
+        /**
+         * When set to auto fontSize will scale depending on the size of the output.  Giving a positive integer will specify the exact font size in points.  All burn-in and DVB-Sub font settings must match.
+         */
+        fontSize?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies font outline color. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+         */
+        outlineColor?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies font outline size in pixels. This option is not valid for source captions that are either 608/embedded or teletext. These source settings are already pre-defined by the caption stream. All burn-in and DVB-Sub font settings must match.
+         */
+        outlineSize?: pulumi.Input<number | undefined>;
+        /**
+         * Specifies the color of the shadow cast by the captions.  All burn-in and DVB-Sub font settings must match.
+         */
+        shadowColor?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the opacity of the shadow. 255 is opaque; 0 is transparent. Leaving this parameter blank is equivalent to setting it to 0 (transparent).  All burn-in and DVB-Sub font settings must match.
+         */
+        shadowOpacity?: pulumi.Input<number | undefined>;
+        /**
+         * Specifies the horizontal offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels to the left.  All burn-in and DVB-Sub font settings must match.
+         */
+        shadowXOffset?: pulumi.Input<number | undefined>;
+        /**
+         * Specifies the vertical offset of the shadow relative to the captions in pixels. A value of -2 would result in a shadow offset 2 pixels above the text.  All burn-in and DVB-Sub font settings must match.
+         */
+        shadowYOffset?: pulumi.Input<number | undefined>;
+        /**
+         * Applies only when the input captions are Teletext and the output captions are DVB-Sub or Burn-In. Choose the number of lines for the captions bitmap. The captions bitmap is 700 wide × 576 high and will be laid over the video. For example, a value of 16 divides the bitmap into 16 lines, with each line 36 pixels high (16 × 36 = 576). The default is 24 (24 pixels high). Enter the same number in every encode in every output that converts the same Teletext source to DVB-Sub or Burn-in.
+         */
+        subtitleRows?: pulumi.Input<string | undefined>;
+        /**
+         * Controls whether a fixed grid size will be used to generate the output subtitles bitmap. Only applicable for Teletext inputs and DVB-Sub/Burn-in outputs.
+         */
+        teletextGridControl?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the horizontal position of the caption relative to the left side of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the left of the output. If no explicit xPosition is provided, the horizontal caption position will be determined by the alignment parameter.  This option is not valid for source captions that are STL, 608/embedded or teletext. These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+         */
+        xPosition?: pulumi.Input<number | undefined>;
+        /**
+         * Specifies the vertical position of the caption relative to the top of the output in pixels. A value of 10 would result in the captions starting 10 pixels from the top of the output. If no explicit yPosition is provided, the caption will be positioned towards the bottom of the output.  This option is not valid for source captions that are STL, 608/embedded or teletext.  These source settings are already pre-defined by the caption stream.  All burn-in and DVB-Sub font settings must match.
+         */
+        yPosition?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Dvb Sub Source Settings
+     */
+    export interface ChannelDvbSubSourceSettingsArgs {
+        /**
+         * If you will configure a WebVTT caption description that references this caption selector, use this field to
+         * provide the language to consider when translating the image-based source to text.
+         */
+        ocrLanguage?: pulumi.Input<string | undefined>;
+        /**
+         * When using DVB-Sub with Burn-In or SMPTE-TT, use this PID for the source content. Unused for DVB-Sub passthrough. All DVB-Sub content is passed through, regardless of selectors.
+         */
+        pid?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * DVB Time and Date Table (SDT)
+     */
+    export interface ChannelDvbTdtSettingsArgs {
+        /**
+         * The number of milliseconds between instances of this table in the output transport stream.
+         */
+        repInterval?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Eac3 Atmos Settings
+     */
+    export interface ChannelEac3AtmosSettingsArgs {
+        /**
+         * Average bitrate in bits/second. Valid bitrates depend on the coding mode.
+         */
+        bitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Dolby Digital Plus with Dolby Atmos coding mode. Determines number of channels.
+         */
+        codingMode?: pulumi.Input<string | undefined>;
+        /**
+         * Sets the dialnorm for the output. Default 23.
+         */
+        dialnorm?: pulumi.Input<number | undefined>;
+        /**
+         * Sets the Dolby dynamic range compression profile.
+         */
+        drcLine?: pulumi.Input<string | undefined>;
+        /**
+         * Sets the profile for heavy Dolby dynamic range compression, ensures that the instantaneous signal peaks do not exceed specified levels.
+         */
+        drcRf?: pulumi.Input<string | undefined>;
+        /**
+         * Height dimensional trim. Sets the maximum amount to attenuate the height channels when the downstream player isn??t configured to handle Dolby Digital Plus with Dolby Atmos and must remix the channels.
+         */
+        heightTrim?: pulumi.Input<number | undefined>;
+        /**
+         * Surround dimensional trim. Sets the maximum amount to attenuate the surround channels when the downstream player isn't configured to handle Dolby Digital Plus with Dolby Atmos and must remix the channels.
+         */
+        surroundTrim?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Eac3 Settings
+     */
+    export interface ChannelEac3SettingsArgs {
+        /**
+         * When set to attenuate3Db, applies a 3 dB attenuation to the surround channels. Only used for 3/2 coding mode.
+         */
+        attenuationControl?: pulumi.Input<string | undefined>;
+        /**
+         * Average bitrate in bits/second. Valid bitrates depend on the coding mode.
+         */
+        bitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Specifies the bitstream mode (bsmod) for the emitted E-AC-3 stream. See ATSC A/52-2012 (Annex E) for background on these values.
+         */
+        bitstreamMode?: pulumi.Input<string | undefined>;
+        /**
+         * Dolby Digital Plus coding mode. Determines number of channels.
+         */
+        codingMode?: pulumi.Input<string | undefined>;
+        /**
+         * When set to enabled, activates a DC highpass filter for all input channels.
+         */
+        dcFilter?: pulumi.Input<string | undefined>;
+        /**
+         * Sets the dialnorm for the output. If blank and input audio is Dolby Digital Plus, dialnorm will be passed through.
+         */
+        dialnorm?: pulumi.Input<number | undefined>;
+        /**
+         * Sets the Dolby dynamic range compression profile.
+         */
+        drcLine?: pulumi.Input<string | undefined>;
+        /**
+         * Sets the profile for heavy Dolby dynamic range compression, ensures that the instantaneous signal peaks do not exceed specified levels.
+         */
+        drcRf?: pulumi.Input<string | undefined>;
+        /**
+         * When encoding 3/2 audio, setting to lfe enables the LFE channel
+         */
+        lfeControl?: pulumi.Input<string | undefined>;
+        /**
+         * When set to enabled, applies a 120Hz lowpass filter to the LFE channel prior to encoding. Only valid with codingMode32 coding mode.
+         */
+        lfeFilter?: pulumi.Input<string | undefined>;
+        /**
+         * Left only/Right only center mix level. Only used for 3/2 coding mode.
+         */
+        loRoCenterMixLevel?: pulumi.Input<number | undefined>;
+        /**
+         * Left only/Right only surround mix level. Only used for 3/2 coding mode.
+         */
+        loRoSurroundMixLevel?: pulumi.Input<number | undefined>;
+        /**
+         * Left total/Right total center mix level. Only used for 3/2 coding mode.
+         */
+        ltRtCenterMixLevel?: pulumi.Input<number | undefined>;
+        /**
+         * Left total/Right total surround mix level. Only used for 3/2 coding mode.
+         */
+        ltRtSurroundMixLevel?: pulumi.Input<number | undefined>;
+        /**
+         * When set to followInput, encoder metadata will be sourced from the DD, DD+, or DolbyE decoder that supplied this audio data. If audio was not supplied from one of these streams, then the static metadata settings will be used.
+         */
+        metadataControl?: pulumi.Input<string | undefined>;
+        /**
+         * When set to whenPossible, input DD+ audio will be passed through if it is present on the input. This detection is dynamic over the life of the transcode. Inputs that alternate between DD+ and non-DD+ content will have a consistent DD+ output as the system alternates between passthrough and encoding.
+         */
+        passthroughControl?: pulumi.Input<string | undefined>;
+        /**
+         * When set to shift90Degrees, applies a 90-degree phase shift to the surround channels. Only used for 3/2 coding mode.
+         */
+        phaseControl?: pulumi.Input<string | undefined>;
+        /**
+         * Stereo downmix preference. Only used for 3/2 coding mode.
+         */
+        stereoDownmix?: pulumi.Input<string | undefined>;
+        /**
+         * When encoding 3/2 audio, sets whether an extra center back surround channel is matrix encoded into the left and right surround channels.
+         */
+        surroundExMode?: pulumi.Input<string | undefined>;
+        /**
+         * When encoding 2/0 audio, sets whether Dolby Surround is matrix encoded into the two channels.
+         */
+        surroundMode?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Ebu Tt DDestination Settings
+     */
+    export interface ChannelEbuTtDDestinationSettingsArgs {
+        /**
+         * Complete this field if you want to include the name of the copyright holder in the copyright tag in the captions metadata.
+         */
+        copyrightHolder?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the default font size as a percentage of the computed cell size. Valid only if the defaultLineHeight is also set. If you leave this field empty, the default font size is 80% of the cell size.
+         */
+        defaultFontSize?: pulumi.Input<number | undefined>;
+        /**
+         * Documentation update needed
+         */
+        defaultLineHeight?: pulumi.Input<number | undefined>;
+        /**
+         * Specifies how to handle the gap between the lines (in multi-line captions). ENABLED: Fill with the captions background color (as specified in the input captions). DISABLED: Leave the gap unfilled
+         */
+        fillLineGap?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the font family to include in the font data attached to the EBU-TT captions. Valid only if style_control is set to include. (If style_control is set to exclude, the font family is always set to monospaced.) Enter a list of font families, as a comma-separated list of font names, in order of preference. The name can be a font family (such as Arial), or a generic font family (such as serif), or default (to let the downstream player choose the font). Or leave blank to set the family to monospace. Note that you can specify only the font family. All other style information (color, bold, position and so on) is copied from the input captions. The size is always set to 100% to allow the downstream player to choose the size.
+         */
+        fontFamily?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the style information to include in the font data that is attached to the EBU-TT captions. INCLUDE: Take the style information from the source captions and include that information in the font data attached to the EBU-TT captions. This option is valid only if the source captions are Embedded or Teletext. EXCLUDE: Set the font family to monospaced. Do not include any other style information.
+         */
+        styleControl?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Embedded Caption Position Settings
+     */
+    export interface ChannelEmbeddedCaptionPositionSettingsArgs {
+        /**
+         * Specifies the vertical position of the caption as a row counted from the top of the output. Row 1 is the topmost row. Acceptable values are 1 through 15.
+         */
+        yPositionLine?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Embedded Destination Settings
+     */
+    export interface ChannelEmbeddedDestinationSettingsArgs {
+        /**
+         * The caption service channel that the embedded encoder writes to. Set it together with EmbeddedMode, and only when the caption source is Teletext, Smart Subtitles or WebVTT. With EMBEDDED_608_ONLY use 1-4. With EMBEDDED_708_ONLY use 1-63. With EMBEDDED_608_AND_708, 1-4 writes both 608 and 708, and 5-63 writes 708 only.
+         */
+        captionServiceChannel?: pulumi.Input<number | undefined>;
+        /**
+         * Which embedded captions the embedded encoder generates: EMBEDDED_608_ONLY, EMBEDDED_708_ONLY or EMBEDDED_608_AND_708. Set it together with CaptionServiceChannel.
+         */
+        embeddedMode?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the position of the output captions. Applies only when styleControl is set to manual.
+         */
+        position?: pulumi.Input<inputs.medialive.ChannelEmbeddedCaptionPositionSettingsArgs | undefined>;
+        /**
+         * Controls the source of position and style information for the output captions.
+         *
+         * - "passthrough": Carry the caption position and style from the source captions. When the source captions are embedded, SCTE-20, or ancillary, the position and style are preserved exactly. When the source captions are another format, the position and any supported style are carried over.
+         * - "manual": Applies the specified styling and positioning. All other styling and positioning is given default values.
+         */
+        styleControl?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Embedded Plus Scte20 Destination Settings
+     */
+    export interface ChannelEmbeddedPlusScte20DestinationSettingsArgs {
+    }
+
+    /**
+     * Embedded Source Settings
+     */
+    export interface ChannelEmbeddedSourceSettingsArgs {
+        /**
+         * If upconvert, 608 data is both passed through via the "608 compatibility bytes" fields of the 708 wrapper as well as translated into 708. 708 data present in the source content will be discarded.
+         */
+        convert608To708?: pulumi.Input<string | undefined>;
+        /**
+         * Set to "auto" to handle streams with intermittent and/or non-aligned SCTE-20 and Embedded captions.
+         */
+        scte20Detection?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the 608/708 channel number within the video track from which to extract captions. Unused for passthrough.
+         */
+        source608ChannelNumber?: pulumi.Input<number | undefined>;
+        /**
+         * This field is unused and deprecated.
+         */
+        source608TrackNumber?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Encoder Settings
+     */
+    export interface ChannelEncoderSettingsArgs {
+        /**
+         * Placeholder documentation for __listOfAudioDescription
+         */
+        audioDescriptions?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelAudioDescriptionArgs>[] | undefined>;
+        /**
+         * Settings for ad avail blanking.
+         */
+        availBlanking?: pulumi.Input<inputs.medialive.ChannelAvailBlankingArgs | undefined>;
+        /**
+         * Event-wide configuration settings for ad avail insertion.
+         */
+        availConfiguration?: pulumi.Input<inputs.medialive.ChannelAvailConfigurationArgs | undefined>;
+        /**
+         * Settings for blackout slate.
+         */
+        blackoutSlate?: pulumi.Input<inputs.medialive.ChannelBlackoutSlateArgs | undefined>;
+        /**
+         * Settings for caption decriptions
+         */
+        captionDescriptions?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelCaptionDescriptionArgs>[] | undefined>;
+        /**
+         * Color Correction Settings
+         */
+        colorCorrectionSettings?: pulumi.Input<inputs.medialive.ChannelColorCorrectionSettingsArgs | undefined>;
+        /**
+         * Feature Activations
+         */
+        featureActivations?: pulumi.Input<inputs.medialive.ChannelFeatureActivationsArgs | undefined>;
+        /**
+         * Configuration settings that apply to the event as a whole.
+         */
+        globalConfiguration?: pulumi.Input<inputs.medialive.ChannelGlobalConfigurationArgs | undefined>;
+        /**
+         * Settings for motion graphics.
+         */
+        motionGraphicsConfiguration?: pulumi.Input<inputs.medialive.ChannelMotionGraphicsConfigurationArgs | undefined>;
+        /**
+         * Nielsen configuration settings.
+         */
+        nielsenConfiguration?: pulumi.Input<inputs.medialive.ChannelNielsenConfigurationArgs | undefined>;
+        /**
+         * Placeholder documentation for __listOfOutputGroup
+         */
+        outputGroups?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelOutputGroupArgs>[] | undefined>;
+        /**
+         * Thumbnail configuration settings.
+         */
+        thumbnailConfiguration?: pulumi.Input<inputs.medialive.ChannelThumbnailConfigurationArgs | undefined>;
+        /**
+         * Contains settings used to acquire and adjust timecode information from inputs.
+         */
+        timecodeConfig?: pulumi.Input<inputs.medialive.ChannelTimecodeConfigArgs | undefined>;
+        /**
+         * Placeholder documentation for __listOfVideoDescription
+         */
+        videoDescriptions?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelVideoDescriptionArgs>[] | undefined>;
+    }
+
+    /**
+     * The engine version to use for the channel. MediaLive accepts only Version here; the expiration date is read-only, and is reported in PipelineDetails while the channel is running.
+     */
+    export interface ChannelEngineVersionRequestArgs {
+        /**
+         * The build identifier of the engine version to use for this channel. Specify 'DEFAULT' to reset to the default version.
+         */
+        version?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Epoch Locking Settings
+     */
+    export interface ChannelEpochLockingSettingsArgs {
+        /**
+         * Optional. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
+         */
+        customEpoch?: pulumi.Input<string | undefined>;
+        /**
+         * Optional. Enter a time for the jam sync. The default is midnight UTC. When epoch locking is enabled, MediaLive performs a daily jam sync on every output encode to ensure timecodes don’t diverge from the wall clock. The jam sync applies only to encodes with frame rate of 29.97 or 59.94 FPS. To override, enter a time in HH:MM:SS in UTC. Always set the MM:SS portion to 00:00.
+         */
+        jamSyncTime?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Esam
+     */
+    export interface ChannelEsamArgs {
+        /**
+         * Sent as acquisitionPointIdentity to identify the MediaLive channel to the POIS.
+         */
+        acquisitionPointId?: pulumi.Input<string | undefined>;
+        /**
+         * When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35 messages and does not apply to OOB messages.
+         */
+        adAvailOffset?: pulumi.Input<number | undefined>;
+        /**
+         * Documentation update needed
+         */
+        passwordParam?: pulumi.Input<string | undefined>;
+        /**
+         * The URL of the signal conditioner endpoint on the Placement Opportunity Information System (POIS). MediaLive sends SignalProcessingEvents here when SCTE-35 messages are read.
+         */
+        poisEndpoint?: pulumi.Input<string | undefined>;
+        /**
+         * Documentation update needed
+         */
+        username?: pulumi.Input<string | undefined>;
+        /**
+         * Optional data sent as zoneIdentity to identify the MediaLive channel to the POIS.
+         */
+        zoneIdentity?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Failover Condition settings. There can be multiple failover conditions inside AutomaticInputFailoverSettings.
+     */
+    export interface ChannelFailoverConditionArgs {
+        /**
+         * Failover condition type-specific settings.
+         */
+        failoverConditionSettings?: pulumi.Input<inputs.medialive.ChannelFailoverConditionSettingsArgs | undefined>;
+    }
+
+    /**
+     * Settings for one failover condition.
+     */
+    export interface ChannelFailoverConditionSettingsArgs {
+        /**
+         * MediaLive will perform a failover if the specified audio selector is silent for the specified period.
+         */
+        audioSilenceSettings?: pulumi.Input<inputs.medialive.ChannelAudioSilenceFailoverSettingsArgs | undefined>;
+        /**
+         * MediaLive will perform a failover if content is not detected in this input for the specified period.
+         */
+        inputLossSettings?: pulumi.Input<inputs.medialive.ChannelInputLossFailoverSettingsArgs | undefined>;
+        /**
+         * MediaLive will perform a failover if content is considered black for the specified period.
+         */
+        videoBlackSettings?: pulumi.Input<inputs.medialive.ChannelVideoBlackFailoverSettingsArgs | undefined>;
+    }
+
+    /**
+     * Feature Activations
+     */
+    export interface ChannelFeatureActivationsArgs {
+        /**
+         * Enables the Input Prepare feature. You can create Input Prepare actions in the schedule only if this feature is enabled.
+         * If you disable the feature on an existing schedule, make sure that you first delete all input prepare actions from the schedule.
+         */
+        inputPrepareScheduleActions?: pulumi.Input<string | undefined>;
+        /**
+         * Enables the output static image overlay feature. Enabling this feature allows you to send channel schedule updates
+         * to display/clear/modify image overlays on an output-by-output bases.
+         */
+        outputStaticImageOverlayScheduleActions?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Fec Output Settings
+     */
+    export interface ChannelFecOutputSettingsArgs {
+        /**
+         * Parameter D from SMPTE 2022-1. The height of the FEC protection matrix.  The number of transport stream packets per column error correction packet. Must be between 4 and 20, inclusive.
+         */
+        columnDepth?: pulumi.Input<number | undefined>;
+        /**
+         * Enables column only or column and row based FEC
+         */
+        includeFec?: pulumi.Input<string | undefined>;
+        /**
+         * Parameter L from SMPTE 2022-1. The width of the FEC protection matrix.  Must be between 1 and 20, inclusive. If only Column FEC is used, then larger values increase robustness.  If Row FEC is used, then this is the number of transport stream packets per row error correction packet, and the value must be between 4 and 20, inclusive, if includeFec is columnAndRow. If includeFec is column, this value must be 1 to 20, inclusive.
+         */
+        rowLength?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Fmp4 Hls Settings
+     */
+    export interface ChannelFmp4HlsSettingsArgs {
+        /**
+         * List all the audio groups that are used with the video output stream. Input all the audio GROUP-IDs that are associated to the video, separate by ','.
+         */
+        audioRenditionSets?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+         */
+        nielsenId3Behavior?: pulumi.Input<string | undefined>;
+        /**
+         * Set to PASSTHROUGH to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group or individual outputs, or you add an ID3 action to the channel schedule.
+         */
+        timedMetadataBehavior?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Settings for a follower channel in a linked pair
+     */
+    export interface ChannelFollowerChannelSettingsArgs {
+        /**
+         * Specifies this as a follower channel
+         */
+        linkedChannelType?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the primary channel to follow
+         */
+        primaryChannelArn?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Frame Capture Cdn Settings
+     */
+    export interface ChannelFrameCaptureCdnSettingsArgs {
+        /**
+         * Frame Capture S3 Settings
+         */
+        frameCaptureS3Settings?: pulumi.Input<inputs.medialive.ChannelFrameCaptureS3SettingsArgs | undefined>;
+    }
+
+    /**
+     * Frame Capture Group Settings
+     */
+    export interface ChannelFrameCaptureGroupSettingsArgs {
+        /**
+         * The destination for the frame capture files. Either the URI for an Amazon S3 bucket and object, plus a file name prefix (for example, s3ssl://sportsDelivery/highlights/20180820/curling-) or the URI for a MediaStore container, plus a file name prefix (for example, mediastoressl://sportsDelivery/20180820/curling-). The final file names consist of the prefix from the destination field (for example, "curling-") + name modifier + the counter (5 digits, starting from 00001) + extension (which is always .jpg).  For example, curling-low.00001.jpg
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+        /**
+         * Parameters that control interactions with the CDN.
+         */
+        frameCaptureCdnSettings?: pulumi.Input<inputs.medialive.ChannelFrameCaptureCdnSettingsArgs | undefined>;
+    }
+
+    /**
+     * Frame Capture Hls Settings
+     */
+    export interface ChannelFrameCaptureHlsSettingsArgs {
+    }
+
+    /**
+     * Frame Capture Output Settings
+     */
+    export interface ChannelFrameCaptureOutputSettingsArgs {
+        /**
+         * Required if the output group contains more than one output. This modifier forms part of the output file name.
+         */
+        nameModifier?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Frame Capture S3 Settings
+     */
+    export interface ChannelFrameCaptureS3SettingsArgs {
+        /**
+         * Specify the canned ACL to apply to each S3 request. Defaults to none.
+         */
+        cannedAcl?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Frame Capture Settings
+     */
+    export interface ChannelFrameCaptureSettingsArgs {
+        /**
+         * The frequency at which to capture frames for inclusion in the output. May be specified in either seconds or milliseconds, as specified by captureIntervalUnits.
+         */
+        captureInterval?: pulumi.Input<number | undefined>;
+        /**
+         * Unit for the frame capture interval.
+         */
+        captureIntervalUnits?: pulumi.Input<string | undefined>;
+        /**
+         * Timecode burn-in settings
+         */
+        timecodeBurninSettings?: pulumi.Input<inputs.medialive.ChannelTimecodeBurninSettingsArgs | undefined>;
+    }
+
+    /**
+     * Global Configuration
+     */
+    export interface ChannelGlobalConfigurationArgs {
+        /**
+         * Value to set the initial audio gain for the Live Event.
+         */
+        initialAudioGain?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates the action to take when the current input completes (e.g. end-of-file). When switchAndLoopInputs is configured the encoder will restart at the beginning of the first input.  When "none" is configured the encoder will transcode either black, a solid color, or a user specified slate images per the "Input Loss Behavior" configuration until the next input switch occurs (which is controlled through the Channel Schedule API).
+         */
+        inputEndAction?: pulumi.Input<string | undefined>;
+        /**
+         * Settings for system actions when input is lost.
+         */
+        inputLossBehavior?: pulumi.Input<inputs.medialive.ChannelInputLossBehaviorArgs | undefined>;
+        /**
+         * Indicates how MediaLive pipelines are synchronized.
+         *
+         * PIPELINE_LOCKING - MediaLive will attempt to synchronize the output of each pipeline to the other.
+         * EPOCH_LOCKING - MediaLive will attempt to synchronize the output of each pipeline to the Unix epoch.
+         * DISABLED - MediaLive will not attempt to synchronize the output of pipelines. We advise against disabling output locking because it has negative side effects in most workflows. For more information, see the section about output locking (pipeline locking) in the Medialive user guide.
+         */
+        outputLockingMode?: pulumi.Input<string | undefined>;
+        /**
+         * Advanced output locking settings
+         */
+        outputLockingSettings?: pulumi.Input<inputs.medialive.ChannelOutputLockingSettingsArgs | undefined>;
+        /**
+         * Indicates whether the rate of frames emitted by the Live encoder should be paced by its system clock (which optionally may be locked to another source via NTP) or should be locked to the clock of the source that is providing the input stream.
+         */
+        outputTimingSource?: pulumi.Input<string | undefined>;
+        /**
+         * Adjusts video input buffer for streams with very low video framerates. This is commonly set to enabled for music channels with less than one video frame per second.
+         */
+        supportLowFramerateInputs?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * H264 Color Space Settings
+     */
+    export interface ChannelH264ColorSpaceSettingsArgs {
+        /**
+         * Passthrough applies no color space conversion to the output
+         */
+        colorSpacePassthroughSettings?: pulumi.Input<inputs.medialive.ChannelColorSpacePassthroughSettingsArgs | undefined>;
+        /**
+         * Rec601 Settings
+         */
+        rec601Settings?: pulumi.Input<inputs.medialive.ChannelRec601SettingsArgs | undefined>;
+        /**
+         * Rec709 Settings
+         */
+        rec709Settings?: pulumi.Input<inputs.medialive.ChannelRec709SettingsArgs | undefined>;
+    }
+
+    /**
+     * H264 Filter Settings
+     */
+    export interface ChannelH264FilterSettingsArgs {
+        /**
+         * MediaLive selects the filter automatically. It applies the perceptual filter at strength 1 for AV1 and H.265, and for H.264 with enhanced quality. It applies no filter for standard-quality H.264. This setting has no configurable properties.
+         */
+        autoFilterSettings?: pulumi.Input<inputs.medialive.ChannelAutoFilterSettingsArgs | undefined>;
+        /**
+         * Bandwidth Reduction Filter Settings
+         */
+        bandwidthReductionFilterSettings?: pulumi.Input<inputs.medialive.ChannelBandwidthReductionFilterSettingsArgs | undefined>;
+        /**
+         * Explicitly disables the video filter. MediaLive never overrides this setting with an automatic filter. This setting has no configurable properties.
+         */
+        noneFilterSettings?: pulumi.Input<inputs.medialive.ChannelNoneFilterSettingsArgs | undefined>;
+        /**
+         * Perceptual Filter Settings
+         */
+        perceptualFilterSettings?: pulumi.Input<inputs.medialive.ChannelPerceptualFilterSettingsArgs | undefined>;
+        /**
+         * Temporal Filter Settings
+         */
+        temporalFilterSettings?: pulumi.Input<inputs.medialive.ChannelTemporalFilterSettingsArgs | undefined>;
+    }
+
+    /**
+     * H264 Settings
+     */
+    export interface ChannelH264SettingsArgs {
+        /**
+         * Enables or disables adaptive quantization (AQ), which is a technique MediaLive can apply to video on a frame-by-frame basis to produce more compression without losing quality. There are three types of adaptive quantization: spatial, temporal, and flicker. We recommend that you set the field to Auto. For more information about all the options, see the topic about video adaptive quantization in the MediaLive user guide.
+         */
+        adaptiveQuantization?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
+         */
+        afdSignaling?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether the encoder may apply explicit weighted prediction (EWP), an H.264 coding tool that can improve compression. EWP applies a scaling factor and offset to reference frames, which helps when brightness changes between frames, such as during a fade. When this setting is enabled, the encoder decides whether to apply EWP based on the output's other codec settings, such as profile and quality level. We recommend that you keep the default, enabled. When disabled, the encoder never applies EWP.
+         */
+        allowExplicitWeightedPrediction?: pulumi.Input<string | undefined>;
+        /**
+         * Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
+         */
+        bitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Percentage of the buffer that should initially be filled (HRD buffer model).
+         */
+        bufFillPct?: pulumi.Input<number | undefined>;
+        /**
+         * Size of buffer (HRD buffer model) in bits.
+         */
+        bufSize?: pulumi.Input<number | undefined>;
+        /**
+         * Includes colorspace metadata in the output.
+         */
+        colorMetadata?: pulumi.Input<string | undefined>;
+        /**
+         * Color Space settings
+         */
+        colorSpaceSettings?: pulumi.Input<inputs.medialive.ChannelH264ColorSpaceSettingsArgs | undefined>;
+        /**
+         * Entropy encoding mode.  Use cabac (must be in Main or High profile) or cavlc.
+         */
+        entropyEncoding?: pulumi.Input<string | undefined>;
+        /**
+         * Optional. Both filters reduce bandwidth by removing imperceptible details. You can enable one of the filters. We
+         * recommend that you try both filters and observe the results to decide which one to use.
+         *
+         * The Temporal Filter reduces bandwidth by removing imperceptible details in the content. It combines perceptual
+         * filtering and motion compensated temporal filtering (MCTF). It operates independently of the compression level.
+         *
+         * The Bandwidth Reduction filter is a perceptual filter located within the encoding loop. It adapts to the current
+         * compression level to filter imperceptible signals. This filter works only when the resolution is 1080p or lower.
+         */
+        filterSettings?: pulumi.Input<inputs.medialive.ChannelH264FilterSettingsArgs | undefined>;
+        /**
+         * Four bit AFD value to write on all frames of video in the output stream. Only valid when afdSignaling is set to 'Fixed'.
+         */
+        fixedAfd?: pulumi.Input<string | undefined>;
+        /**
+         * Flicker AQ makes adjustments within each frame to reduce flicker or 'pop' on I-frames. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+         */
+        flickerAq?: pulumi.Input<string | undefined>;
+        /**
+         * This setting applies only when scan type is "interlaced." It controls whether coding is performed on a field basis or on a frame basis. (When the video is progressive, the coding is always performed on a frame basis.)
+         * enabled: Force MediaLive to code on a field basis, so that odd and even sets of fields are coded separately.
+         * disabled: Code the two sets of fields separately (on a field basis) or together (on a frame basis using PAFF), depending on what is most appropriate for the content.
+         */
+        forceFieldPictures?: pulumi.Input<string | undefined>;
+        /**
+         * This field indicates how the output video frame rate is specified.  If "specified" is selected then the output video frame rate is determined by framerateNumerator and framerateDenominator, else if "initializeFromSource" is selected then the output video frame rate will be set equal to the input video frame rate of the first input.
+         */
+        framerateControl?: pulumi.Input<string | undefined>;
+        /**
+         * Framerate denominator.
+         */
+        framerateDenominator?: pulumi.Input<number | undefined>;
+        /**
+         * Framerate numerator - framerate is a fraction, e.g. 24000 / 1001 = 23.976 fps.
+         */
+        framerateNumerator?: pulumi.Input<number | undefined>;
+        /**
+         * Documentation update needed
+         */
+        gopBReference?: pulumi.Input<string | undefined>;
+        /**
+         * Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.
+         */
+        gopClosedCadence?: pulumi.Input<number | undefined>;
+        /**
+         * Number of B-frames between reference frames.
+         */
+        gopNumBFrames?: pulumi.Input<number | undefined>;
+        /**
+         * GOP size (keyframe interval) in units of either frames or seconds per gopSizeUnits.
+         * If gopSizeUnits is frames, gopSize must be an integer and must be greater than or equal to 1.
+         * If gopSizeUnits is seconds, gopSize must be greater than 0, but need not be an integer.
+         */
+        gopSize?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates if the gopSize is specified in frames or seconds. If seconds the system will convert the gopSize into a frame count at run time.
+         */
+        gopSizeUnits?: pulumi.Input<string | undefined>;
+        /**
+         * H.264 Level.
+         */
+        level?: pulumi.Input<string | undefined>;
+        /**
+         * Amount of lookahead. A value of low can decrease latency and memory usage, while high can produce better quality for certain content.
+         */
+        lookAheadRateControl?: pulumi.Input<string | undefined>;
+        /**
+         * For QVBR: See the tooltip for Quality level
+         *
+         * For VBR: Set the maximum bitrate in order to accommodate expected spikes in the complexity of the video.
+         */
+        maxBitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Used for QVBR rate control mode only.
+         * Optional.
+         * Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+         */
+        minBitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Only meaningful if sceneChangeDetect is set to enabled.  Defaults to 5 if multiplex rate control is used.  Enforces separation between repeated (cadence) I-frames and I-frames inserted by Scene Change Detection. If a scene change I-frame is within I-interval frames of a cadence I-frame, the GOP is shrunk and/or stretched to the scene change I-frame. GOP stretch requires enabling lookahead as well as setting I-interval. The normal cadence resumes for the next GOP. Note: Maximum GOP stretch = GOP size + Min-I-interval - 1
+         */
+        minIInterval?: pulumi.Input<number | undefined>;
+        /**
+         * Sets the minimum QP. If you aren't familiar with quantization adjustment, leave the field empty. MediaLive will
+         * apply an appropriate value.
+         */
+        minQp?: pulumi.Input<number | undefined>;
+        /**
+         * Number of reference frames to use. The encoder may use more than requested if using B-frames and/or interlaced encoding.
+         */
+        numRefFrames?: pulumi.Input<number | undefined>;
+        /**
+         * This field indicates how the output pixel aspect ratio is specified.  If "specified" is selected then the output video pixel aspect ratio is determined by parNumerator and parDenominator, else if "initializeFromSource" is selected then the output pixsel aspect ratio will be set equal to the input video pixel aspect ratio of the first input.
+         */
+        parControl?: pulumi.Input<string | undefined>;
+        /**
+         * Pixel Aspect Ratio denominator.
+         */
+        parDenominator?: pulumi.Input<number | undefined>;
+        /**
+         * Pixel Aspect Ratio numerator.
+         */
+        parNumerator?: pulumi.Input<number | undefined>;
+        /**
+         * H.264 Profile.
+         */
+        profile?: pulumi.Input<string | undefined>;
+        /**
+         * Leave as STANDARD_QUALITY or choose a different value (which might result in additional costs to run the channel).
+         * - ENHANCED_QUALITY: Produces a slightly better video quality without an increase in the bitrate. Has an effect only when the Rate control mode is QVBR or CBR. If this channel is in a MediaLive multiplex, the value must be ENHANCED_QUALITY.
+         * - STANDARD_QUALITY: Valid for any Rate control mode.
+         */
+        qualityLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Controls the target quality for the video encode. Applies only when the rate control mode is QVBR. You can set a target quality or you can let MediaLive determine the best quality. To set a target quality, enter values in the QVBR quality level field and the Max bitrate field. Enter values that suit your most important viewing devices. Recommended values are:
+         * - Primary screen: Quality level: 8 to 10. Max bitrate: 4M
+         * - PC or tablet: Quality level: 7. Max bitrate: 1.5M to 3M
+         * - Smartphone: Quality level: 6. Max bitrate: 1M to 1.5M
+         *   To let MediaLive decide, leave the QVBR quality level field empty, and in Max bitrate enter the maximum rate you want in the video. For more information, see the section called "Video - rate control mode" in the MediaLive user guide
+         */
+        qvbrQualityLevel?: pulumi.Input<number | undefined>;
+        /**
+         * Rate control mode.
+         *
+         * QVBR: Quality will match the specified quality level except when it is constrained by the
+         * maximum bitrate.  Recommended if you or your viewers pay for bandwidth.
+         *
+         * VBR: Quality and bitrate vary, depending on the video complexity. Recommended instead of QVBR
+         * if you want to maintain a specific average bitrate over the duration of the channel.
+         *
+         * CBR: Quality varies, depending on the video complexity. Recommended only if you distribute
+         * your assets to devices that cannot handle variable bitrates.
+         *
+         * Multiplex: This rate control mode is only supported (and is required) when the video is being
+         * delivered to a MediaLive Multiplex in which case the rate control configuration is controlled
+         * by the properties within the Multiplex Program.
+         */
+        rateControlMode?: pulumi.Input<string | undefined>;
+        /**
+         * Sets the scan type of the output to progressive or top-field-first interlaced.
+         */
+        scanType?: pulumi.Input<string | undefined>;
+        /**
+         * Scene change detection.
+         *
+         * - On: inserts I-frames when scene change is detected.
+         * - Off: does not force an I-frame when scene change is detected.
+         */
+        sceneChangeDetect?: pulumi.Input<string | undefined>;
+        /**
+         * Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.
+         * This field is optional; when no value is specified the encoder will choose the number of slices based on encode resolution.
+         */
+        slices?: pulumi.Input<number | undefined>;
+        /**
+         * Softness. Selects quantizer matrix, larger values reduce high-frequency content in the encoded image.  If not set to zero, must be greater than 15.
+         */
+        softness?: pulumi.Input<number | undefined>;
+        /**
+         * Spatial AQ makes adjustments within each frame based on spatial variation of content complexity. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+         */
+        spatialAq?: pulumi.Input<string | undefined>;
+        /**
+         * If set to fixed, use gopNumBFrames B-frames per sub-GOP. If set to dynamic, optimize the number of B-frames used for each sub-GOP to improve visual quality.
+         */
+        subgopLength?: pulumi.Input<string | undefined>;
+        /**
+         * Produces a bitstream compliant with SMPTE RP-2027.
+         */
+        syntax?: pulumi.Input<string | undefined>;
+        /**
+         * Temporal makes adjustments within each frame based on variations in content complexity over time. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+         */
+        temporalAq?: pulumi.Input<string | undefined>;
+        /**
+         * Timecode burn-in settings
+         */
+        timecodeBurninSettings?: pulumi.Input<inputs.medialive.ChannelTimecodeBurninSettingsArgs | undefined>;
+        /**
+         * Determines how timecodes should be inserted into the video elementary stream.
+         * - 'disabled': Do not include timecodes
+         * - 'picTimingSei': Pass through picture timing SEI messages from the source specified in Timecode Config
+         */
+        timecodeInsertion?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * H265 Color Space Settings
+     */
+    export interface ChannelH265ColorSpaceSettingsArgs {
+        /**
+         * Passthrough applies no color space conversion to the output
+         */
+        colorSpacePassthroughSettings?: pulumi.Input<inputs.medialive.ChannelColorSpacePassthroughSettingsArgs | undefined>;
+        /**
+         * Dolby Vision81 Settings
+         */
+        dolbyVision81Settings?: pulumi.Input<inputs.medialive.ChannelDolbyVision81SettingsArgs | undefined>;
+        /**
+         * Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8. Two signaling forms exist, depending on whether to support SDR backward compatibility, selected by AlternativeTransferFunction in H265Settings.
+         */
+        dolbyVision84Settings?: pulumi.Input<inputs.medialive.ChannelDolbyVision84SettingsArgs | undefined>;
+        /**
+         * Hdr10 Settings
+         */
+        hdr10Settings?: pulumi.Input<inputs.medialive.ChannelHdr10SettingsArgs | undefined>;
+        /**
+         * Hlg2020 Settings
+         */
+        hlg2020Settings?: pulumi.Input<inputs.medialive.ChannelHlg2020SettingsArgs | undefined>;
+        /**
+         * Rec601 Settings
+         */
+        rec601Settings?: pulumi.Input<inputs.medialive.ChannelRec601SettingsArgs | undefined>;
+        /**
+         * Rec709 Settings
+         */
+        rec709Settings?: pulumi.Input<inputs.medialive.ChannelRec709SettingsArgs | undefined>;
+    }
+
+    /**
+     * H265 Filter Settings
+     */
+    export interface ChannelH265FilterSettingsArgs {
+        /**
+         * MediaLive selects the filter automatically. It applies the perceptual filter at strength 1 for AV1 and H.265, and for H.264 with enhanced quality. It applies no filter for standard-quality H.264. This setting has no configurable properties.
+         */
+        autoFilterSettings?: pulumi.Input<inputs.medialive.ChannelAutoFilterSettingsArgs | undefined>;
+        /**
+         * Bandwidth Reduction Filter Settings
+         */
+        bandwidthReductionFilterSettings?: pulumi.Input<inputs.medialive.ChannelBandwidthReductionFilterSettingsArgs | undefined>;
+        /**
+         * Explicitly disables the video filter. MediaLive never overrides this setting with an automatic filter. This setting has no configurable properties.
+         */
+        noneFilterSettings?: pulumi.Input<inputs.medialive.ChannelNoneFilterSettingsArgs | undefined>;
+        /**
+         * Perceptual Filter Settings
+         */
+        perceptualFilterSettings?: pulumi.Input<inputs.medialive.ChannelPerceptualFilterSettingsArgs | undefined>;
+        /**
+         * Temporal Filter Settings
+         */
+        temporalFilterSettings?: pulumi.Input<inputs.medialive.ChannelTemporalFilterSettingsArgs | undefined>;
+    }
+
+    /**
+     * H265 Settings
+     */
+    export interface ChannelH265SettingsArgs {
+        /**
+         * Enables or disables adaptive quantization (AQ), which is a technique MediaLive can apply to video on a frame-by-frame basis to produce more compression without losing quality. There are three types of adaptive quantization: spatial, temporal, and flicker. Flicker is the only type that you can customize. We recommend that you set the field to Auto. For more information about all the options, see the topic about video adaptive quantization in the MediaLive user guide.
+         */
+        adaptiveQuantization?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
+         */
+        afdSignaling?: pulumi.Input<string | undefined>;
+        /**
+         * Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays.
+         */
+        alternativeTransferFunction?: pulumi.Input<string | undefined>;
+        /**
+         * Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
+         */
+        bitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Size of buffer (HRD buffer model) in bits.
+         */
+        bufSize?: pulumi.Input<number | undefined>;
+        /**
+         * Includes colorspace metadata in the output.
+         */
+        colorMetadata?: pulumi.Input<string | undefined>;
+        /**
+         * Color Space settings
+         */
+        colorSpaceSettings?: pulumi.Input<inputs.medialive.ChannelH265ColorSpaceSettingsArgs | undefined>;
+        /**
+         * Enable or disable the deblocking filter for this codec. The filter reduces blocking artifacts at block boundaries,
+         * which improves overall video quality. If the filter is disabled, visible block edges might appear in the output,
+         * especially at lower bitrates.
+         */
+        deblocking?: pulumi.Input<string | undefined>;
+        /**
+         * Optional. Both filters reduce bandwidth by removing imperceptible details. You can enable one of the filters. We
+         * recommend that you try both filters and observe the results to decide which one to use.
+         *
+         * The Temporal Filter reduces bandwidth by removing imperceptible details in the content. It combines perceptual
+         * filtering and motion compensated temporal filtering (MCTF). It operates independently of the compression level.
+         *
+         * The Bandwidth Reduction filter is a perceptual filter located within the encoding loop. It adapts to the current
+         * compression level to filter imperceptible signals. This filter works only when the resolution is 1080p or lower.
+         */
+        filterSettings?: pulumi.Input<inputs.medialive.ChannelH265FilterSettingsArgs | undefined>;
+        /**
+         * Four bit AFD value to write on all frames of video in the output stream. Only valid when afdSignaling is set to 'Fixed'.
+         */
+        fixedAfd?: pulumi.Input<string | undefined>;
+        /**
+         * Flicker AQ makes adjustments within each frame to reduce flicker or 'pop' on I-frames. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+         */
+        flickerAq?: pulumi.Input<string | undefined>;
+        /**
+         * Framerate denominator.
+         */
+        framerateDenominator?: pulumi.Input<number | undefined>;
+        /**
+         * Framerate numerator - framerate is a fraction, e.g. 24000 / 1001 = 23.976 fps.
+         */
+        framerateNumerator?: pulumi.Input<number | undefined>;
+        /**
+         * Allows the encoder to use a B-Frame as a reference frame as well.
+         * ENABLED: B-frames will also serve as reference frames.
+         * DISABLED: B-frames won't be reference frames.
+         * Must be DISABLED if resolution is greater than 1080p or when using tiled hevc encoding.
+         */
+        gopBReference?: pulumi.Input<string | undefined>;
+        /**
+         * Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.
+         */
+        gopClosedCadence?: pulumi.Input<number | undefined>;
+        /**
+         * Sets the number of B-frames between reference frames.
+         * Set to 2 if resolution is greater than 1080p or when using tiled hevc encoding.
+         */
+        gopNumBFrames?: pulumi.Input<number | undefined>;
+        /**
+         * GOP size (keyframe interval) in units of either frames or seconds per gopSizeUnits.
+         * If gopSizeUnits is frames, gopSize must be an integer and must be greater than or equal to 1.
+         * If gopSizeUnits is seconds, gopSize must be greater than 0, but need not be an integer.
+         */
+        gopSize?: pulumi.Input<number | undefined>;
+        /**
+         * Indicates if the gopSize is specified in frames or seconds. If seconds the system will convert the gopSize into a frame count at run time.
+         */
+        gopSizeUnits?: pulumi.Input<string | undefined>;
+        /**
+         * H.265 Level.
+         */
+        level?: pulumi.Input<string | undefined>;
+        /**
+         * Amount of lookahead. A value of low can decrease latency and memory usage, while high can produce better quality for certain content.
+         */
+        lookAheadRateControl?: pulumi.Input<string | undefined>;
+        /**
+         * For QVBR: See the tooltip for Quality level
+         */
+        maxBitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Used for QVBR rate control mode only.
+         * Optional.
+         * Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+         */
+        minBitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Only meaningful if sceneChangeDetect is set to enabled.  Defaults to 5 if multiplex rate control is used.  Enforces separation between repeated (cadence) I-frames and I-frames inserted by Scene Change Detection. If a scene change I-frame is within I-interval frames of a cadence I-frame, the GOP is shrunk and/or stretched to the scene change I-frame. GOP stretch requires enabling lookahead as well as setting I-interval. The normal cadence resumes for the next GOP. Note: Maximum GOP stretch = GOP size + Min-I-interval - 1
+         */
+        minIInterval?: pulumi.Input<number | undefined>;
+        /**
+         * Sets the minimum QP. If you aren't familiar with quantization adjustment, leave the field empty. MediaLive will
+         * apply an appropriate value.
+         */
+        minQp?: pulumi.Input<number | undefined>;
+        /**
+         * If you are setting up the picture as a tile, you must set this to "disabled". In all other configurations, you typically enter "enabled".
+         */
+        mvOverPictureBoundaries?: pulumi.Input<string | undefined>;
+        /**
+         * If you are setting up the picture as a tile, you must set this to "disabled". In other configurations, you typically enter "enabled".
+         */
+        mvTemporalPredictor?: pulumi.Input<string | undefined>;
+        /**
+         * Pixel Aspect Ratio denominator.
+         */
+        parDenominator?: pulumi.Input<number | undefined>;
+        /**
+         * Pixel Aspect Ratio numerator.
+         */
+        parNumerator?: pulumi.Input<number | undefined>;
+        /**
+         * H.265 Profile.
+         */
+        profile?: pulumi.Input<string | undefined>;
+        /**
+         * Controls the target quality for the video encode. Applies only when the rate control mode is QVBR. Set values for the QVBR quality level field and Max bitrate field that suit your most important viewing devices. Recommended values are:
+         * - Primary screen: Quality level: 8 to 10. Max bitrate: 4M
+         * - PC or tablet: Quality level: 7. Max bitrate: 1.5M to 3M
+         * - Smartphone: Quality level: 6. Max bitrate: 1M to 1.5M
+         */
+        qvbrQualityLevel?: pulumi.Input<number | undefined>;
+        /**
+         * Rate control mode.
+         *
+         * QVBR: Quality will match the specified quality level except when it is constrained by the
+         * maximum bitrate.  Recommended if you or your viewers pay for bandwidth.
+         *
+         * CBR: Quality varies, depending on the video complexity. Recommended only if you distribute
+         * your assets to devices that cannot handle variable bitrates.
+         *
+         * Multiplex: This rate control mode is only supported (and is required) when the video is being
+         * delivered to a MediaLive Multiplex in which case the rate control configuration is controlled
+         * by the properties within the Multiplex Program.
+         */
+        rateControlMode?: pulumi.Input<string | undefined>;
+        /**
+         * Sets the scan type of the output to progressive or top-field-first interlaced.
+         */
+        scanType?: pulumi.Input<string | undefined>;
+        /**
+         * Scene change detection.
+         */
+        sceneChangeDetect?: pulumi.Input<string | undefined>;
+        /**
+         * Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.
+         * This field is optional; when no value is specified the encoder will choose the number of slices based on encode resolution.
+         */
+        slices?: pulumi.Input<number | undefined>;
+        /**
+         * Sets the number of B-frames in each sub-GOP.
+         * FIXED: Use the value in Num B-frames.
+         * DYNAMIC: Optimizes the number of B-frames in each sub-GOP to improve visual quality.
+         * Must be FIXED if resolution is greater than 1080p or when using tiled hevc encoding.
+         */
+        subgopLength?: pulumi.Input<string | undefined>;
+        /**
+         * H.265 Tier.
+         */
+        tier?: pulumi.Input<string | undefined>;
+        /**
+         * Set this field to set up the picture as a tile. You must also set tileWidth.
+         * The tile height must result in 22 or fewer rows in the frame. The tile width
+         * must result in 20 or fewer columns in the frame. And finally, the product of the
+         * column count and row count must be 64 of less.
+         * If the tile width and height are specified, MediaLive will override the video
+         * codec slices field with a value that MediaLive calculates
+         */
+        tileHeight?: pulumi.Input<number | undefined>;
+        /**
+         * Set to "padded" to force MediaLive to add padding to the frame, to obtain a frame that is a whole multiple of the tile size.
+         * If you are setting up the picture as a tile, you must enter "padded".
+         * In all other configurations, you typically enter "none".
+         */
+        tilePadding?: pulumi.Input<string | undefined>;
+        /**
+         * Set this field to set up the picture as a tile. See tileHeight for more information.
+         */
+        tileWidth?: pulumi.Input<number | undefined>;
+        /**
+         * Timecode burn-in settings
+         */
+        timecodeBurninSettings?: pulumi.Input<inputs.medialive.ChannelTimecodeBurninSettingsArgs | undefined>;
+        /**
+         * Determines how timecodes should be inserted into the video elementary stream.
+         * - 'disabled': Do not include timecodes
+         * - 'picTimingSei': Pass through picture timing SEI messages from the source specified in Timecode Config
+         */
+        timecodeInsertion?: pulumi.Input<string | undefined>;
+        /**
+         * Select the tree block size used for encoding. If you enter "auto", the encoder will pick the best size. If you are setting up the picture as a tile, you must set this to 32x32. In all other configurations, you typically enter "auto".
+         */
+        treeblockSize?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Hdr10 Settings
+     */
+    export interface ChannelHdr10SettingsArgs {
+        /**
+         * Maximum Content Light Level
+         * An integer metadata value defining the maximum light level, in nits,
+         * of any single pixel within an encoded HDR video stream or file.
+         */
+        maxCll?: pulumi.Input<number | undefined>;
+        /**
+         * Maximum Frame Average Light Level
+         * An integer metadata value defining the maximum average light level, in nits,
+         * for any single frame within an encoded HDR video stream or file.
+         */
+        maxFall?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Hlg2020 Settings
+     */
+    export interface ChannelHlg2020SettingsArgs {
+    }
+
+    /**
+     * Hls Akamai Settings
+     */
+    export interface ChannelHlsAkamaiSettingsArgs {
+        /**
+         * Number of seconds to wait before retrying connection to the CDN if the connection is lost.
+         */
+        connectionRetryInterval?: pulumi.Input<number | undefined>;
+        /**
+         * Size in seconds of file cache for streaming outputs.
+         */
+        filecacheDuration?: pulumi.Input<number | undefined>;
+        /**
+         * Specify whether or not to use chunked transfer encoding to Akamai. User should contact Akamai to enable this feature.
+         */
+        httpTransferMode?: pulumi.Input<string | undefined>;
+        /**
+         * Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+         */
+        numRetries?: pulumi.Input<number | undefined>;
+        /**
+         * If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+         */
+        restartDelay?: pulumi.Input<number | undefined>;
+        /**
+         * Salt for authenticated Akamai.
+         */
+        salt?: pulumi.Input<string | undefined>;
+        /**
+         * Token parameter for authenticated akamai. If not specified, _gda_ is used.
+         */
+        token?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Hls Basic Put Settings
+     */
+    export interface ChannelHlsBasicPutSettingsArgs {
+        /**
+         * Number of seconds to wait before retrying connection to the CDN if the connection is lost.
+         */
+        connectionRetryInterval?: pulumi.Input<number | undefined>;
+        /**
+         * Size in seconds of file cache for streaming outputs.
+         */
+        filecacheDuration?: pulumi.Input<number | undefined>;
+        /**
+         * Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+         */
+        numRetries?: pulumi.Input<number | undefined>;
+        /**
+         * If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+         */
+        restartDelay?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Hls Cdn Settings
+     */
+    export interface ChannelHlsCdnSettingsArgs {
+        /**
+         * Hls Akamai Settings
+         */
+        hlsAkamaiSettings?: pulumi.Input<inputs.medialive.ChannelHlsAkamaiSettingsArgs | undefined>;
+        /**
+         * Hls Basic Put Settings
+         */
+        hlsBasicPutSettings?: pulumi.Input<inputs.medialive.ChannelHlsBasicPutSettingsArgs | undefined>;
+        /**
+         * Hls Media Store Settings
+         */
+        hlsMediaStoreSettings?: pulumi.Input<inputs.medialive.ChannelHlsMediaStoreSettingsArgs | undefined>;
+        /**
+         * Hls S3 Settings
+         */
+        hlsS3Settings?: pulumi.Input<inputs.medialive.ChannelHlsS3SettingsArgs | undefined>;
+        /**
+         * Hls Webdav Settings
+         */
+        hlsWebdavSettings?: pulumi.Input<inputs.medialive.ChannelHlsWebdavSettingsArgs | undefined>;
+    }
+
+    /**
+     * Hls Group Settings
+     */
+    export interface ChannelHlsGroupSettingsArgs {
+        /**
+         * Choose one or more ad marker types to pass SCTE35 signals through to this group of Apple HLS outputs.
+         */
+        adMarkers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * A partial URI prefix that will be prepended to each output in the media .m3u8 file. Can be used if base manifest is delivered from a different URL than the main .m3u8 file.
+         */
+        baseUrlContent?: pulumi.Input<string | undefined>;
+        /**
+         * Optional. One value per output group.
+         *
+         * This field is required only if you are completing Base URL content A, and the downstream system has notified you that the media files for pipeline 1 of all outputs are in a location different from the media files for pipeline 0.
+         */
+        baseUrlContent1?: pulumi.Input<string | undefined>;
+        /**
+         * A partial URI prefix that will be prepended to each output in the media .m3u8 file. Can be used if base manifest is delivered from a different URL than the main .m3u8 file.
+         */
+        baseUrlManifest?: pulumi.Input<string | undefined>;
+        /**
+         * Optional. One value per output group.
+         *
+         * Complete this field only if you are completing Base URL manifest A, and the downstream system has notified you that the child manifest files for pipeline 1 of all outputs are in a location different from the child manifest files for pipeline 0.
+         */
+        baseUrlManifest1?: pulumi.Input<string | undefined>;
+        /**
+         * Mapping of up to 4 caption channels to caption languages.  Is only meaningful if captionLanguageSetting is set to "insert".
+         */
+        captionLanguageMappings?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelCaptionLanguageMappingArgs>[] | undefined>;
+        /**
+         * Applies only to 608 Embedded output captions.
+         * insert: Include CLOSED-CAPTIONS lines in the manifest. Specify at least one language in the CC1 Language Code field. One CLOSED-CAPTION line is added for each Language Code you specify. Make sure to specify the languages in the order in which they appear in the original source (if the source is embedded format) or the order of the caption selectors (if the source is other than embedded). Otherwise, languages in the manifest will not match up properly with the output captions.
+         * none: Include CLOSED-CAPTIONS=NONE line in the manifest.
+         * omit: Omit any CLOSED-CAPTIONS line from the manifest.
+         */
+        captionLanguageSetting?: pulumi.Input<string | undefined>;
+        /**
+         * When set to "disabled", sets the #EXT-X-ALLOW-CACHE:no tag in the manifest, which prevents clients from saving media segments for later replay.
+         */
+        clientCache?: pulumi.Input<string | undefined>;
+        /**
+         * Specification to use (RFC-6381 or the default RFC-4281) during m3u8 playlist generation.
+         */
+        codecSpecification?: pulumi.Input<string | undefined>;
+        /**
+         * For use with encryptionType. This is a 128-bit, 16-byte hex value represented by a 32-character text string. If ivSource is set to "explicit" then this parameter is required and is used as the IV for encryption.
+         */
+        constantIv?: pulumi.Input<string | undefined>;
+        /**
+         * A directory or HTTP destination for the HLS segments, manifest files, and encryption keys (if enabled).
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+        /**
+         * Place segments in subdirectories.
+         */
+        directoryStructure?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether to insert EXT-X-DISCONTINUITY tags in the HLS child manifests for this output group.
+         * Typically, choose Insert because these tags are required in the manifest (according to the HLS specification) and serve an important purpose.
+         * Choose Never Insert only if the downstream system is doing real-time failover (without using the MediaLive automatic failover feature) and only if that downstream system has advised you to exclude the tags.
+         */
+        discontinuityTags?: pulumi.Input<string | undefined>;
+        /**
+         * Encrypts the segments with the given encryption scheme.  Exclude this parameter if no encryption is desired.
+         */
+        encryptionType?: pulumi.Input<string | undefined>;
+        /**
+         * Parameters that control interactions with the CDN.
+         */
+        hlsCdnSettings?: pulumi.Input<inputs.medialive.ChannelHlsCdnSettingsArgs | undefined>;
+        /**
+         * State of HLS ID3 Segment Tagging
+         */
+        hlsId3SegmentTagging?: pulumi.Input<string | undefined>;
+        /**
+         * DISABLED: Do not create an I-frame-only manifest, but do create the master and media manifests (according to the Output Selection field).
+         *
+         * STANDARD: Create an I-frame-only manifest for each output that contains video, as well as the other manifests (according to the Output Selection field). The I-frame manifest contains a #EXT-X-I-FRAMES-ONLY tag to indicate it is I-frame only, and one or more #EXT-X-BYTERANGE entries identifying the I-frame position. For example, #EXT-X-BYTERANGE:160364@1461888"
+         */
+        iFrameOnlyPlaylists?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether to include the final (incomplete) segment in the media output when the pipeline stops producing output because of a channel stop, a channel pause or a loss of input to the pipeline.
+         * Auto means that MediaLive decides whether to include the final segment, depending on the channel class and the types of output groups.
+         * Suppress means to never include the incomplete segment. We recommend you choose Auto and let MediaLive control the behavior.
+         */
+        incompleteSegmentBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * Applies only if Mode field is LIVE.
+         *
+         * Specifies the maximum number of segments in the media manifest file. After this maximum, older segments are removed from the media manifest. This number must be smaller than the number in the Keep Segments field.
+         */
+        indexNSegments?: pulumi.Input<number | undefined>;
+        /**
+         * Parameter that control output group behavior on input loss.
+         */
+        inputLossAction?: pulumi.Input<string | undefined>;
+        /**
+         * For use with encryptionType. The IV (Initialization Vector) is a 128-bit number used in conjunction with the key for encrypting blocks. If set to "include", IV is listed in the manifest, otherwise the IV is not in the manifest.
+         */
+        ivInManifest?: pulumi.Input<string | undefined>;
+        /**
+         * For use with encryptionType. The IV (Initialization Vector) is a 128-bit number used in conjunction with the key for encrypting blocks. If this setting is "followsSegmentNumber", it will cause the IV to change every segment (to match the segment number). If this is set to "explicit", you must enter a constantIv value.
+         */
+        ivSource?: pulumi.Input<string | undefined>;
+        /**
+         * Applies only if Mode field is LIVE.
+         *
+         * Specifies the number of media segments to retain in the destination directory. This number should be bigger than indexNSegments (Num segments). We recommend (value = (2 x indexNsegments) + 1).
+         *
+         * If this "keep segments" number is too low, the following might happen: the player is still reading a media manifest file that lists this segment, but that segment has been removed from the destination directory (as directed by indexNSegments). This situation would result in a 404 HTTP error on the player.
+         */
+        keepSegments?: pulumi.Input<number | undefined>;
+        /**
+         * The value specifies how the key is represented in the resource identified by the URI.  If parameter is absent, an implicit value of "identity" is used.  A reverse DNS string can also be given.
+         */
+        keyFormat?: pulumi.Input<string | undefined>;
+        /**
+         * Either a single positive integer version value or a slash delimited list of version values (1/2/3).
+         */
+        keyFormatVersions?: pulumi.Input<string | undefined>;
+        /**
+         * The key provider settings.
+         */
+        keyProviderSettings?: pulumi.Input<inputs.medialive.ChannelKeyProviderSettingsArgs | undefined>;
+        /**
+         * When set to gzip, compresses HLS playlist.
+         */
+        manifestCompression?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates whether the output manifest should use floating point or integer values for segment duration.
+         */
+        manifestDurationFormat?: pulumi.Input<string | undefined>;
+        /**
+         * Minimum length of MPEG-2 Transport Stream segments in seconds. When set, minimum segment length is enforced by looking ahead and back within the specified range for a nearby avail and extending the segment size if needed.
+         */
+        minSegmentLength?: pulumi.Input<number | undefined>;
+        /**
+         * If "vod", all segments are indexed and kept permanently in the destination and manifest. If "live", only the number segments specified in keepSegments and indexNSegments are kept; newer segments replace older segments, which may prevent players from rewinding all the way to the beginning of the event.
+         *
+         * VOD mode uses HLS EXT-X-PLAYLIST-TYPE of EVENT while the channel is running, converting it to a "VOD" type manifest on completion of the stream.
+         */
+        mode?: pulumi.Input<string | undefined>;
+        /**
+         * MANIFESTS_AND_SEGMENTS: Generates manifests (master manifest, if applicable, and media manifests) for this output group.
+         *
+         * VARIANT_MANIFESTS_AND_SEGMENTS: Generates media manifests for this output group, but not a master manifest.
+         *
+         * SEGMENTS_ONLY: Does not generate any manifests for this output group.
+         */
+        outputSelection?: pulumi.Input<string | undefined>;
+        /**
+         * Includes or excludes EXT-X-PROGRAM-DATE-TIME tag in .m3u8 manifest files. The value is calculated using the program date time clock.
+         */
+        programDateTime?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the algorithm used to drive the HLS EXT-X-PROGRAM-DATE-TIME clock. Options include:
+         *
+         * INITIALIZE_FROM_OUTPUT_TIMECODE: The PDT clock is initialized as a function of the first output timecode, then incremented by the EXTINF duration of each encoded segment.
+         *
+         * SYSTEM_CLOCK: The PDT clock is initialized as a function of the UTC wall clock, then incremented by the EXTINF duration of each encoded segment. If the PDT clock diverges from the wall clock by more than 500ms, it is resynchronized to the wall clock.
+         */
+        programDateTimeClock?: pulumi.Input<string | undefined>;
+        /**
+         * Period of insertion of EXT-X-PROGRAM-DATE-TIME entry, in seconds.
+         */
+        programDateTimePeriod?: pulumi.Input<number | undefined>;
+        /**
+         * ENABLED: The master manifest (.m3u8 file) for each pipeline includes information about both pipelines: first its own media files, then the media files of the other pipeline. This feature allows playout device that support stale manifest detection to switch from one manifest to the other, when the current manifest seems to be stale. There are still two destinations and two master manifests, but both master manifests reference the media files from both pipelines.
+         *
+         * DISABLED: The master manifest (.m3u8 file) for each pipeline includes information about its own pipeline only.
+         *
+         * For an HLS output group with MediaPackage as the destination, the DISABLED behavior is always followed. MediaPackage regenerates the manifests it serves to players so a redundant manifest from MediaLive is irrelevant.
+         */
+        redundantManifest?: pulumi.Input<string | undefined>;
+        /**
+         * Length of MPEG-2 Transport Stream segments to create in seconds. Note that segments will end on the next keyframe after this duration, so actual segment length may be longer.
+         */
+        segmentLength?: pulumi.Input<number | undefined>;
+        /**
+         * useInputSegmentation has been deprecated. The configured segment size is always used.
+         */
+        segmentationMode?: pulumi.Input<string | undefined>;
+        /**
+         * Number of segments to write to a subdirectory before starting a new one. directoryStructure must be subdirectoryPerStream for this setting to have an effect.
+         */
+        segmentsPerSubdirectory?: pulumi.Input<number | undefined>;
+        /**
+         * Include or exclude RESOLUTION attribute for video in EXT-X-STREAM-INF tag of variant manifest.
+         */
+        streamInfResolution?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates ID3 frame that has the timecode.
+         */
+        timedMetadataId3Frame?: pulumi.Input<string | undefined>;
+        /**
+         * Timed Metadata interval in seconds.
+         */
+        timedMetadataId3Period?: pulumi.Input<number | undefined>;
+        /**
+         * Provides an extra millisecond delta offset to fine tune the timestamps.
+         */
+        timestampDeltaMilliseconds?: pulumi.Input<number | undefined>;
+        /**
+         * SEGMENTED_FILES: Emit the program as segments - multiple .ts media files.
+         *
+         * SINGLE_FILE: Applies only if Mode field is VOD. Emit the program as a single .ts media file. The media manifest includes #EXT-X-BYTERANGE tags to index segments for playback. A typical use for this value is when sending the output to AWS Elemental MediaConvert, which can accept only a single media file. Playback while the channel is running is not guaranteed due to HTTP server caching.
+         */
+        tsFileMode?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Hls Input Settings
+     */
+    export interface ChannelHlsInputSettingsArgs {
+        /**
+         * When specified the HLS stream with the m3u8 BANDWIDTH that most closely matches this value will be chosen, otherwise the highest bandwidth stream in the m3u8 will be chosen.  The bitrate is specified in bits per second, as in an HLS manifest.
+         */
+        bandwidth?: pulumi.Input<number | undefined>;
+        /**
+         * When specified, reading of the HLS input will begin this many buffer segments from the end (most recently written segment).  When not specified, the HLS input will begin with the first segment specified in the m3u8.
+         */
+        bufferSegments?: pulumi.Input<number | undefined>;
+        /**
+         * The number of consecutive times that attempts to read a manifest or segment must fail before the input is considered unavailable.
+         */
+        retries?: pulumi.Input<number | undefined>;
+        /**
+         * The number of seconds between retries when an attempt to read a manifest or segment fails.
+         */
+        retryInterval?: pulumi.Input<number | undefined>;
+        /**
+         * Identifies the source for the SCTE-35 messages that MediaLive will ingest. Messages can be ingested from the content segments (in the stream) or from tags in the playlist (the HLS manifest). MediaLive ignores SCTE-35 information in the source that is not selected.
+         */
+        scte35Source?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Hls Media Store Settings
+     */
+    export interface ChannelHlsMediaStoreSettingsArgs {
+        /**
+         * Number of seconds to wait before retrying connection to the CDN if the connection is lost.
+         */
+        connectionRetryInterval?: pulumi.Input<number | undefined>;
+        /**
+         * Size in seconds of file cache for streaming outputs.
+         */
+        filecacheDuration?: pulumi.Input<number | undefined>;
+        /**
+         * When set to temporal, output files are stored in non-persistent memory for faster reading and writing.
+         */
+        mediaStoreStorageClass?: pulumi.Input<string | undefined>;
+        /**
+         * Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+         */
+        numRetries?: pulumi.Input<number | undefined>;
+        /**
+         * If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+         */
+        restartDelay?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Hls Output Settings
+     */
+    export interface ChannelHlsOutputSettingsArgs {
+        /**
+         * Only applicable when this output is referencing an H.265 video description.
+         * Specifies whether MP4 segments should be packaged as HEV1 or HVC1.
+         */
+        h265PackagingType?: pulumi.Input<string | undefined>;
+        /**
+         * Settings regarding the underlying stream. These settings are different for audio-only outputs.
+         */
+        hlsSettings?: pulumi.Input<inputs.medialive.ChannelHlsSettingsArgs | undefined>;
+        /**
+         * String concatenated to the end of the destination filename. Accepts \"Format Identifiers\":#formatIdentifierParameters.
+         */
+        nameModifier?: pulumi.Input<string | undefined>;
+        /**
+         * String concatenated to end of segment filenames.
+         */
+        segmentModifier?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Hls S3 Settings
+     */
+    export interface ChannelHlsS3SettingsArgs {
+        /**
+         * Specify the canned ACL to apply to each S3 request. Defaults to none.
+         */
+        cannedAcl?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Hls Settings
+     */
+    export interface ChannelHlsSettingsArgs {
+        /**
+         * Audio Only Hls Settings
+         */
+        audioOnlyHlsSettings?: pulumi.Input<inputs.medialive.ChannelAudioOnlyHlsSettingsArgs | undefined>;
+        /**
+         * Fmp4 Hls Settings
+         */
+        fmp4HlsSettings?: pulumi.Input<inputs.medialive.ChannelFmp4HlsSettingsArgs | undefined>;
+        /**
+         * Frame Capture Hls Settings
+         */
+        frameCaptureHlsSettings?: pulumi.Input<inputs.medialive.ChannelFrameCaptureHlsSettingsArgs | undefined>;
+        /**
+         * Standard Hls Settings
+         */
+        standardHlsSettings?: pulumi.Input<inputs.medialive.ChannelStandardHlsSettingsArgs | undefined>;
+    }
+
+    /**
+     * Hls Webdav Settings
+     */
+    export interface ChannelHlsWebdavSettingsArgs {
+        /**
+         * Number of seconds to wait before retrying connection to the CDN if the connection is lost.
+         */
+        connectionRetryInterval?: pulumi.Input<number | undefined>;
+        /**
+         * Size in seconds of file cache for streaming outputs.
+         */
+        filecacheDuration?: pulumi.Input<number | undefined>;
+        /**
+         * Specify whether or not to use chunked transfer encoding to WebDAV.
+         */
+        httpTransferMode?: pulumi.Input<string | undefined>;
+        /**
+         * Number of retry attempts that will be made before the Live Event is put into an error state. Applies only if the CDN destination URI begins with "s3" or "mediastore". For other URIs, the value is always 3.
+         */
+        numRetries?: pulumi.Input<number | undefined>;
+        /**
+         * If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+         */
+        restartDelay?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Html Motion Graphics Settings
+     */
+    export interface ChannelHtmlMotionGraphicsSettingsArgs {
+    }
+
+    /**
+     * Configures Elemental Inference features in a channel.
+     */
+    export interface ChannelInferenceSettingsArgs {
+        /**
+         * A list of audio feed inputs that map audio selectors in the channel to feed inputs on the associated Elemental Inference feed.
+         */
+        audioFeedInputs?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelAudioFeedInputArgs>[] | undefined>;
+        /**
+         * The set of Contextual Metadata Enrichment methods enabled for this channel. Each method represents a specific way the channel will use the inference feed to augment its output with contextual metadata. An empty array (or omitting the field) disables enrichment. Order is not significant; duplicate values are not permitted.
+         */
+        enrichmentMethods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The ARN of the feed resource that is associated with this channel. The feed is a resource in the Elemental Inference service.
+         */
+        feedArn?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Placeholder documentation for InputAttachment
+     */
+    export interface ChannelInputAttachmentArgs {
+        /**
+         * User-specified settings for defining what the conditions are for declaring the input unhealthy and failing over to a different input.
+         */
+        automaticInputFailoverSettings?: pulumi.Input<inputs.medialive.ChannelAutomaticInputFailoverSettingsArgs | undefined>;
+        /**
+         * User-specified name for the attachment. This is required if the user wants to use this input in an input switch action.
+         */
+        inputAttachmentName?: pulumi.Input<string | undefined>;
+        /**
+         * The ID of the input
+         */
+        inputId?: pulumi.Input<string | undefined>;
+        /**
+         * Settings of an input (caption selector, etc.)
+         */
+        inputSettings?: pulumi.Input<inputs.medialive.ChannelInputSettingsArgs | undefined>;
+        /**
+         * Optional assignment of an input to a logical interface on the Node. Only applies to on premises channels.
+         */
+        logicalInterfaceNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * Input Channel Level
+     */
+    export interface ChannelInputChannelLevelArgs {
+        /**
+         * Remixing value. Units are in dB and acceptable values are within the range from -60 (mute) and 6 dB.
+         */
+        gain?: pulumi.Input<number | undefined>;
+        /**
+         * The index of the input channel used as a source.
+         */
+        inputChannel?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Input Location
+     */
+    export interface ChannelInputLocationArgs {
+        /**
+         * key used to extract the password from EC2 Parameter store
+         */
+        passwordParam?: pulumi.Input<string | undefined>;
+        /**
+         * Uniform Resource Identifier - This should be a path to a file accessible to the Live system (eg. a http:// URI) depending on the output type. For example, a RTMP destination should have a uri simliar to: "rtmp://fmsserver/live".
+         */
+        uri?: pulumi.Input<string | undefined>;
+        /**
+         * Documentation update needed
+         */
+        username?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Input Loss Behavior
+     */
+    export interface ChannelInputLossBehaviorArgs {
+        /**
+         * Documentation update needed
+         */
+        blackFrameMsec?: pulumi.Input<number | undefined>;
+        /**
+         * When input loss image type is "color" this field specifies the color to use. Value: 6 hex characters representing the values of RGB.
+         */
+        inputLossImageColor?: pulumi.Input<string | undefined>;
+        /**
+         * When input loss image type is "slate" these fields specify the parameters for accessing the slate.
+         */
+        inputLossImageSlate?: pulumi.Input<inputs.medialive.ChannelInputLocationArgs | undefined>;
+        /**
+         * Indicates whether to substitute a solid color or a slate into the output after input loss exceeds blackFrameMsec.
+         */
+        inputLossImageType?: pulumi.Input<string | undefined>;
+        /**
+         * Documentation update needed
+         */
+        repeatFrameMsec?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * MediaLive will perform a failover if content is not detected in this input for the specified period.
+     */
+    export interface ChannelInputLossFailoverSettingsArgs {
+        /**
+         * The amount of time (in milliseconds) that no input is detected. After that time, an input failover will occur.
+         */
+        inputLossThresholdMsec?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Live Event input parameters. There can be multiple inputs in a single Live Event.
+     */
+    export interface ChannelInputSettingsArgs {
+        /**
+         * Used to select the audio stream to decode for inputs that have multiple available.
+         */
+        audioSelectors?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelAudioSelectorArgs>[] | undefined>;
+        /**
+         * Used to select the caption input to use for inputs that have multiple available.
+         */
+        captionSelectors?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelCaptionSelectorArgs>[] | undefined>;
+        /**
+         * Enable or disable the deblock filter when filtering.
+         */
+        deblockFilter?: pulumi.Input<string | undefined>;
+        /**
+         * Enable or disable the denoise filter when filtering.
+         */
+        denoiseFilter?: pulumi.Input<string | undefined>;
+        /**
+         * Adjusts the magnitude of filtering from 1 (minimal) to 5 (strongest).
+         */
+        filterStrength?: pulumi.Input<number | undefined>;
+        /**
+         * Turns on the filter for this input. MPEG-2 inputs have the deblocking filter enabled by default.
+         * 1) auto - filtering will be applied depending on input type/quality
+         * 2) disabled - no filtering will be applied to the input
+         * 3) forced - filtering will be applied regardless of input type
+         */
+        inputFilter?: pulumi.Input<string | undefined>;
+        /**
+         * Input settings.
+         */
+        networkInputSettings?: pulumi.Input<inputs.medialive.ChannelNetworkInputSettingsArgs | undefined>;
+        /**
+         * PID from which to read SCTE-35 messages. If left undefined, EML will select the first SCTE-35 PID found in the input.
+         */
+        scte35Pid?: pulumi.Input<number | undefined>;
+        /**
+         * Specifies whether to extract applicable ancillary data from a SMPTE-2038 source in this input. Applicable data types are captions, timecode, AFD, and SCTE-104 messages.
+         * - PREFER: Extract from SMPTE-2038 if present in this input, otherwise extract from another source (if any).
+         * - IGNORE: Never extract any ancillary data from SMPTE-2038.
+         */
+        smpte2038DataPreference?: pulumi.Input<string | undefined>;
+        /**
+         * Loop input if it is a file. This allows a file input to be streamed indefinitely.
+         */
+        sourceEndBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * Informs which video elementary stream to decode for input types that have multiple available.
+         */
+        videoSelector?: pulumi.Input<inputs.medialive.ChannelVideoSelectorArgs | undefined>;
+    }
+
+    /**
+     * Placeholder documentation for InputSpecification
+     */
+    export interface ChannelInputSpecificationArgs {
+        /**
+         * Input codec
+         */
+        codec?: pulumi.Input<string | undefined>;
+        /**
+         * Maximum input bitrate, categorized coarsely
+         */
+        maximumBitrate?: pulumi.Input<string | undefined>;
+        /**
+         * Input resolution, categorized coarsely
+         */
+        resolution?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Specification of the JPEG XS input for this channel. Use instead of InputSpecification when the input codec is JPEG XS.
+     */
+    export interface ChannelJpegXsInputSpecificationArgs {
+        /**
+         * Input codec. Must be JPEGXS.
+         */
+        codec?: pulumi.Input<string | undefined>;
+        /**
+         * Maximum JPEG XS input bitrate
+         */
+        maximumBitrate?: pulumi.Input<string | undefined>;
+        /**
+         * Maximum JPEG XS input resolution
+         */
+        resolution?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Key Provider Settings
+     */
+    export interface ChannelKeyProviderSettingsArgs {
+        /**
+         * Static Key Settings
+         */
+        staticKeySettings?: pulumi.Input<inputs.medialive.ChannelStaticKeySettingsArgs | undefined>;
+    }
+
+    /**
+     * Configuration for linked channel relationships
+     */
+    export interface ChannelLinkedChannelSettingsArgs {
+        /**
+         * Settings for a follower channel in a linked pair
+         */
+        followerChannelSettings?: pulumi.Input<inputs.medialive.ChannelFollowerChannelSettingsArgs | undefined>;
+        /**
+         * Settings for a primary (leader) channel in a linked pair
+         */
+        primaryChannelSettings?: pulumi.Input<inputs.medialive.ChannelPrimaryChannelSettingsArgs | undefined>;
+    }
+
+    /**
+     * M2ts Settings
+     */
+    export interface ChannelM2tsSettingsArgs {
+        /**
+         * When set to drop, output audio streams will be removed from the program if the selected input audio stream is removed from the input. This allows the output audio configuration to dynamically change based on input configuration. If this is set to encodeSilence, all output audio streams will output encoded silence when not connected to an active input stream.
+         */
+        absentInputAudioBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * When set to enabled, uses ARIB-compliant field muxing and removes video descriptor.
+         */
+        arib?: pulumi.Input<string | undefined>;
+        /**
+         * Packet Identifier (PID) for ARIB Captions in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        aribCaptionsPid?: pulumi.Input<string | undefined>;
+        /**
+         * If set to auto, pid number used for ARIB Captions will be auto-selected from unused pids.  If set to useConfigured, ARIB Captions will be on the configured pid number.
+         */
+        aribCaptionsPidControl?: pulumi.Input<string | undefined>;
+        /**
+         * When set to dvb, uses DVB buffer model for Dolby Digital audio.  When set to atsc, the ATSC model is used.
+         */
+        audioBufferModel?: pulumi.Input<string | undefined>;
+        /**
+         * The number of audio frames to insert for each PES packet.
+         */
+        audioFramesPerPes?: pulumi.Input<number | undefined>;
+        /**
+         * Packet Identifier (PID) of the elementary audio stream(s) in the transport stream. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values. Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        audioPids?: pulumi.Input<string | undefined>;
+        /**
+         * When set to atsc, uses stream type = 0x81 for AC3 and stream type = 0x87 for EAC3. When set to dvb, uses stream type = 0x06.
+         */
+        audioStreamType?: pulumi.Input<string | undefined>;
+        /**
+         * The output bitrate of the transport stream in bits per second. Setting to 0 lets the muxer automatically determine the appropriate bitrate.
+         */
+        bitrate?: pulumi.Input<number | undefined>;
+        /**
+         * Controls the timing accuracy for output network traffic. Leave as MULTIPLEX to ensure accurate network packet timing. Or set to NONE, which might result in lower latency but will result in more variability in output network packet timing. This variability might cause interruptions, jitter, or bursty behavior in your playback or receiving devices.
+         */
+        bufferModel?: pulumi.Input<string | undefined>;
+        /**
+         * When set to enabled, generates captionServiceDescriptor in PMT.
+         */
+        ccDescriptor?: pulumi.Input<string | undefined>;
+        /**
+         * Inserts DVB Network Information Table (NIT) at the specified table repetition interval.
+         */
+        dvbNitSettings?: pulumi.Input<inputs.medialive.ChannelDvbNitSettingsArgs | undefined>;
+        /**
+         * Inserts DVB Service Description Table (SDT) at the specified table repetition interval.
+         */
+        dvbSdtSettings?: pulumi.Input<inputs.medialive.ChannelDvbSdtSettingsArgs | undefined>;
+        /**
+         * Packet Identifier (PID) for input source DVB Subtitle data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        dvbSubPids?: pulumi.Input<string | undefined>;
+        /**
+         * Inserts DVB Time and Date Table (TDT) at the specified table repetition interval.
+         */
+        dvbTdtSettings?: pulumi.Input<inputs.medialive.ChannelDvbTdtSettingsArgs | undefined>;
+        /**
+         * Packet Identifier (PID) for input source DVB Teletext data to this output. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        dvbTeletextPid?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough, passes any EBIF data from the input source to this output.
+         */
+        ebif?: pulumi.Input<string | undefined>;
+        /**
+         * When videoAndFixedIntervals is selected, audio EBP markers will be added to partitions 3 and 4. The interval between these additional markers will be fixed, and will be slightly shorter than the video EBP marker interval. Only available when EBP Cablelabs segmentation markers are selected.  Partitions 1 and 2 will always follow the video interval.
+         */
+        ebpAudioInterval?: pulumi.Input<string | undefined>;
+        /**
+         * When set, enforces that Encoder Boundary Points do not come within the specified time interval of each other by looking ahead at input video. If another EBP is going to come in within the specified time interval, the current EBP is not emitted, and the segment is "stretched" to the next marker.  The lookahead value does not add latency to the system. The Live Event must be configured elsewhere to create sufficient latency to make the lookahead accurate.
+         */
+        ebpLookaheadMs?: pulumi.Input<number | undefined>;
+        /**
+         * Controls placement of EBP on Audio PIDs. If set to videoAndAudioPids, EBP markers will be placed on the video PID and all audio PIDs.  If set to videoPid, EBP markers will be placed on only the video PID.
+         */
+        ebpPlacement?: pulumi.Input<string | undefined>;
+        /**
+         * This field is unused and deprecated.
+         */
+        ecmPid?: pulumi.Input<string | undefined>;
+        /**
+         * Include or exclude the ES Rate field in the PES header.
+         */
+        esRateInPes?: pulumi.Input<string | undefined>;
+        /**
+         * Packet Identifier (PID) for input source ETV Platform data to this output. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        etvPlatformPid?: pulumi.Input<string | undefined>;
+        /**
+         * Packet Identifier (PID) for input source ETV Signal data to this output. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        etvSignalPid?: pulumi.Input<string | undefined>;
+        /**
+         * The length in seconds of each fragment. Only used with EBP markers.
+         */
+        fragmentTime?: pulumi.Input<number | undefined>;
+        /**
+         * If set to passthrough, passes any KLV data from the input source to this output.
+         */
+        klv?: pulumi.Input<string | undefined>;
+        /**
+         * Packet Identifier (PID) for input source KLV data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        klvDataPids?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+         */
+        nielsenId3Behavior?: pulumi.Input<string | undefined>;
+        /**
+         * Value in bits per second of extra null packets to insert into the transport stream. This can be used if a downstream encryption system requires periodic null packets.
+         */
+        nullPacketBitrate?: pulumi.Input<number | undefined>;
+        /**
+         * The number of milliseconds between instances of this table in the output transport stream.  Valid values are 0, 10..1000.
+         */
+        patInterval?: pulumi.Input<number | undefined>;
+        /**
+         * When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
+         */
+        pcrControl?: pulumi.Input<string | undefined>;
+        /**
+         * Maximum time in milliseconds between Program Clock Reference (PCRs) inserted into the transport stream.
+         */
+        pcrPeriod?: pulumi.Input<number | undefined>;
+        /**
+         * Packet Identifier (PID) of the Program Clock Reference (PCR) in the transport stream. When no value is given, the encoder will assign the same value as the Video PID. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        pcrPid?: pulumi.Input<string | undefined>;
+        /**
+         * The number of milliseconds between instances of this table in the output transport stream. Valid values are 0, 10..1000.
+         */
+        pmtInterval?: pulumi.Input<number | undefined>;
+        /**
+         * Packet Identifier (PID) for the Program Map Table (PMT) in the transport stream. Can be entered as a decimal or hexadecimal value. Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        pmtPid?: pulumi.Input<string | undefined>;
+        /**
+         * The value of the program number field in the Program Map Table.
+         */
+        programNum?: pulumi.Input<number | undefined>;
+        /**
+         * When vbr, does not insert null packets into transport stream to fill specified bitrate. The bitrate setting acts as the maximum bitrate when vbr is set.
+         */
+        rateMode?: pulumi.Input<string | undefined>;
+        /**
+         * Packet Identifier (PID) for input source SCTE-27 data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        scte27Pids?: pulumi.Input<string | undefined>;
+        /**
+         * Optionally pass SCTE-35 signals from the input source to this output.
+         */
+        scte35Control?: pulumi.Input<string | undefined>;
+        /**
+         * Packet Identifier (PID) of the SCTE-35 stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        scte35Pid?: pulumi.Input<string | undefined>;
+        /**
+         * Defines the amount SCTE-35 preroll will be increased (in milliseconds) on the output. Preroll is the amount of time between the presence of a SCTE-35 indication in a transport stream and the PTS of the video frame it references. Zero means don't add pullup (it doesn't mean set the preroll to zero). Negative pullup is not supported, which means that you can't make the preroll shorter. Be aware that latency in the output will increase by the pullup amount.
+         */
+        scte35PrerollPullupMilliseconds?: pulumi.Input<number | undefined>;
+        /**
+         * Inserts segmentation markers at each segmentationTime period. raiSegstart sets the Random Access Indicator bit in the adaptation field. raiAdapt sets the RAI bit and adds the current timecode in the private data bytes. psiSegstart inserts PAT and PMT tables at the start of segments. ebp adds Encoder Boundary Point information to the adaptation field as per OpenCable specification OC-SP-EBP-I01-130118. ebpLegacy adds Encoder Boundary Point information to the adaptation field using a legacy proprietary format.
+         */
+        segmentationMarkers?: pulumi.Input<string | undefined>;
+        /**
+         * The segmentation style parameter controls how segmentation markers are inserted into the transport stream. With avails, it is possible that segments may be truncated, which can influence where future segmentation markers are inserted.
+         *
+         * When a segmentation style of "resetCadence" is selected and a segment is truncated due to an avail, we will reset the segmentation cadence. This means the subsequent segment will have a duration of $segmentationTime seconds.
+         *
+         * When a segmentation style of "maintainCadence" is selected and a segment is truncated due to an avail, we will not reset the segmentation cadence. This means the subsequent segment will likely be truncated as well. However, all segments after that will have a duration of $segmentationTime seconds. Note that EBP lookahead is a slight exception to this rule.
+         */
+        segmentationStyle?: pulumi.Input<string | undefined>;
+        /**
+         * The length in seconds of each segment. Required unless markers is set to _none_.
+         */
+        segmentationTime?: pulumi.Input<number | undefined>;
+        /**
+         * When set to passthrough, timed metadata will be passed through from input to output.
+         */
+        timedMetadataBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * Packet Identifier (PID) of the timed metadata stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        timedMetadataPid?: pulumi.Input<string | undefined>;
+        /**
+         * The value of the transport stream ID field in the Program Map Table.
+         */
+        transportStreamId?: pulumi.Input<number | undefined>;
+        /**
+         * Packet Identifier (PID) of the elementary video stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        videoPid?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Settings information for the .m3u8 container
+     */
+    export interface ChannelM3u8SettingsArgs {
+        /**
+         * The number of audio frames to insert for each PES packet.
+         */
+        audioFramesPerPes?: pulumi.Input<number | undefined>;
+        /**
+         * Packet Identifier (PID) of the elementary audio stream(s) in the transport stream. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.
+         */
+        audioPids?: pulumi.Input<string | undefined>;
+        /**
+         * This parameter is unused and deprecated.
+         */
+        ecmPid?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough, passes any KLV data from the input source to this output.
+         */
+        klvBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * Packet Identifier (PID) for input source KLV data to this output. Multiple values are accepted, and can be entered in ranges and/or by comma separation. Can be entered as decimal or hexadecimal values.  Each PID specified must be in the range of 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        klvDataPids?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+         */
+        nielsenId3Behavior?: pulumi.Input<string | undefined>;
+        /**
+         * The number of milliseconds between instances of this table in the output transport stream. A value of \"0\" writes out the PMT once per segment file.
+         */
+        patInterval?: pulumi.Input<number | undefined>;
+        /**
+         * When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
+         */
+        pcrControl?: pulumi.Input<string | undefined>;
+        /**
+         * Maximum time in milliseconds between Program Clock References (PCRs) inserted into the transport stream.
+         */
+        pcrPeriod?: pulumi.Input<number | undefined>;
+        /**
+         * Packet Identifier (PID) of the Program Clock Reference (PCR) in the transport stream. When no value is given, the encoder will assign the same value as the Video PID. Can be entered as a decimal or hexadecimal value.
+         */
+        pcrPid?: pulumi.Input<string | undefined>;
+        /**
+         * The number of milliseconds between instances of this table in the output transport stream. A value of \"0\" writes out the PMT once per segment file.
+         */
+        pmtInterval?: pulumi.Input<number | undefined>;
+        /**
+         * Packet Identifier (PID) for the Program Map Table (PMT) in the transport stream. Can be entered as a decimal or hexadecimal value.
+         */
+        pmtPid?: pulumi.Input<string | undefined>;
+        /**
+         * The value of the program number field in the Program Map Table.
+         */
+        programNum?: pulumi.Input<number | undefined>;
+        /**
+         * If set to passthrough, passes any SCTE-35 signals from the input source to this output.
+         */
+        scte35Behavior?: pulumi.Input<string | undefined>;
+        /**
+         * Packet Identifier (PID) of the SCTE-35 stream in the transport stream. Can be entered as a decimal or hexadecimal value.
+         */
+        scte35Pid?: pulumi.Input<string | undefined>;
+        /**
+         * Set to PASSTHROUGH to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group or individual outputs, or you add an ID3 action to the channel schedule.
+         */
+        timedMetadataBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * Packet Identifier (PID) of the timed metadata stream in the transport stream. Can be entered as a decimal or hexadecimal value.  Valid values are 32 (or 0x20)..8182 (or 0x1ff6).
+         */
+        timedMetadataPid?: pulumi.Input<string | undefined>;
+        /**
+         * The value of the transport stream ID field in the Program Map Table.
+         */
+        transportStreamId?: pulumi.Input<number | undefined>;
+        /**
+         * Packet Identifier (PID) of the elementary video stream in the transport stream. Can be entered as a decimal or hexadecimal value.
+         */
+        videoPid?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Placeholder documentation for MaintenanceCreateSettings
+     */
+    export interface ChannelMaintenanceCreateSettingsArgs {
+        /**
+         * The currently selected maintenance day.
+         */
+        maintenanceDay?: pulumi.Input<string | undefined>;
+        /**
+         * Maintenance is required by the displayed date and time. Date and time is in ISO.
+         */
+        maintenanceDeadline?: pulumi.Input<string | undefined>;
+        /**
+         * The currently scheduled maintenance date and time. Date and time is in ISO.
+         */
+        maintenanceScheduledDate?: pulumi.Input<string | undefined>;
+        /**
+         * The currently selected maintenance start time. Time is in UTC.
+         */
+        maintenanceStartTime?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Media Connect Router Container Settings
+     */
+    export interface ChannelMediaConnectRouterContainerSettingsArgs {
+        /**
+         * M2ts Settings
+         */
+        m2tsSettings?: pulumi.Input<inputs.medialive.ChannelM2tsSettingsArgs | undefined>;
+    }
+
+    /**
+     * Media Connect Router Group Settings
+     */
+    export interface ChannelMediaConnectRouterGroupSettingsArgs {
+        /**
+         * The names of the Availability Zones in which to write output to MediaConnect Router.
+         */
+        availabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * Map of MediaLive pipeline IDs to the ARNs of the MediaConnect Router Inputs to which this Output is connected.
+     */
+    export interface ChannelMediaConnectRouterOutputConnectionMapArgs {
+        /**
+         * The ARN of the MediaConnect Router Input connected to pipeline 0.
+         */
+        pipeline0?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of the MediaConnect Router Input connected to pipeline 1.
+         */
+        pipeline1?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * MediaConnect Router Output Destination Settings
+     */
+    export interface ChannelMediaConnectRouterOutputDestinationSettingsArgs {
+        /**
+         * Encryption configuration for MediaConnect router. When using SECRETS_MANAGER encryption, you must provide the ARN of the secret used to encrypt data in transit. When using AUTOMATIC encryption, a service-managed secret will be used instead.
+         */
+        encryptionType?: pulumi.Input<string | undefined>;
+        /**
+         * ARN of the secret used to encrypt this input. Used only with the SECRETS_MANAGER encryption type.
+         */
+        secretArn?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Media Connect Router Output Settings
+     */
+    export interface ChannelMediaConnectRouterOutputSettingsArgs {
+        /**
+         * This parameter is deprecated and unused.
+         */
+        connectedRouterInputs?: pulumi.Input<inputs.medialive.ChannelMediaConnectRouterOutputConnectionMapArgs | undefined>;
+        /**
+         * Media Connect Router Container Settings
+         */
+        containerSettings?: pulumi.Input<inputs.medialive.ChannelMediaConnectRouterContainerSettingsArgs | undefined>;
+        /**
+         * Destination for this MediaConnect Router Output. The referenced OutputDestination must have MediaConnect Router settings configured.
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+    }
+
+    /**
+     * Additional output destinations for a CMAF Ingest output group
+     */
+    export interface ChannelMediaPackageAdditionalDestinationsArgs {
+        /**
+         * The destination location
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+    }
+
+    /**
+     * Media Package Group Settings
+     */
+    export interface ChannelMediaPackageGroupSettingsArgs {
+        /**
+         * MediaPackage channel destination.
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+        /**
+         * Parameters that apply only if the destination parameter (for the output group) specifies a channelGroup and channelName. Use of these two paramters indicates that the output group is for MediaPackage V2 (CMAF Ingest).
+         */
+        mediapackageV2GroupSettings?: pulumi.Input<inputs.medialive.ChannelMediaPackageV2GroupSettingsArgs | undefined>;
+    }
+
+    /**
+     * MediaPackage Output Destination Settings
+     */
+    export interface ChannelMediaPackageOutputDestinationSettingsArgs {
+        /**
+         * Endpoint 1 or 2 of the channel in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+         */
+        channelEndpointId?: pulumi.Input<string | undefined>;
+        /**
+         * Name of the channel group in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+         */
+        channelGroup?: pulumi.Input<string | undefined>;
+        /**
+         * ID of the channel in MediaPackage that is the destination for this output group. You do not need to specify the individual inputs in MediaPackage; MediaLive will handle the connection of the two MediaLive pipelines to the two MediaPackage inputs. The MediaPackage channel and MediaLive channel must be in the same region.
+         */
+        channelId?: pulumi.Input<string | undefined>;
+        /**
+         * Name of the channel in MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+         */
+        channelName?: pulumi.Input<string | undefined>;
+        /**
+         * Region the channel group and channel are located in for MediaPackageV2. Only use if you are sending CMAF Ingest output to a CMAF ingest endpoint on a MediaPackage channel that uses MediaPackage v2.
+         */
+        mediaPackageRegionName?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Media Package Output Settings
+     */
+    export interface ChannelMediaPackageOutputSettingsArgs {
+        /**
+         * Optional settings for MediaPackage V2 destinations
+         */
+        mediaPackageV2DestinationSettings?: pulumi.Input<inputs.medialive.ChannelMediaPackageV2DestinationSettingsArgs | undefined>;
+    }
+
+    /**
+     * A/B Watermarker settings for MediaPackage V2 output groups.
+     */
+    export interface ChannelMediaPackageV2AbWatermarkerIrdetoSettingsArgs {
+        /**
+         * The "B" pipeline renditions for the additional destinations.
+         */
+        additionalDestinationsAlternateDestinations?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs>[] | undefined>;
+        /**
+         * The "B" pipeline renditions for the main destination.
+         */
+        alternateDestination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+        /**
+         * The vendor-provided custom profile values.
+         */
+        customProfile?: pulumi.Input<inputs.medialive.ChannelAbWatermarkingCustomProfileArgs | undefined>;
+        /**
+         * The name of the Secrets Manager secret containing the license file.
+         */
+        license?: pulumi.Input<string | undefined>;
+        /**
+         * The vendor-provided Operator ID.
+         */
+        operatorId?: pulumi.Input<number | undefined>;
+        /**
+         * The number of segments per watermarking bit. The total duration of the watermarking bit
+         * should be the LCM (least common multiple) of all segments sizes emitted by the downstream packager.
+         */
+        polyPeriod?: pulumi.Input<number | undefined>;
+        /**
+         * The vendor-provided profile choice.
+         */
+        profile?: pulumi.Input<string | undefined>;
+        /**
+         * The vendor-provided visibility mask profile values. Used when Profile is VMASK. Vmask provides content-adaptive embedding that masks out frame areas where the watermark may become visible.
+         */
+        vmaskProfile?: pulumi.Input<inputs.medialive.ChannelAbWatermarkingVmaskProfileArgs | undefined>;
+        /**
+         * The number of bits that compose the watermarking identifier to be embedded.
+         */
+        watermarkIdLength?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Media Package V2 Destination Settings
+     */
+    export interface ChannelMediaPackageV2DestinationSettingsArgs {
+        /**
+         * Applies only to an output that contains audio. If you want to put several audio encodes into one audio rendition group, decide on a name (ID) for the group. Then in every audio output that you want to belong to that group, enter that ID in this field. Note that this information is part of the HLS specification (not the CMAF specification), but if you include it then MediaPackage will include it in the manifest it creates for the video player.
+         */
+        audioGroupId?: pulumi.Input<string | undefined>;
+        /**
+         * Applies only to an output that contains video, and only if you want to associate one or more audio groups to this video. In this field you assign the groups that you create (in the Group ID fields in the various audio outputs). Enter one group ID, or enter a comma-separated list of group IDs. Note that this information is part of the HLS specification (not the CMAF specification), but if you include it then MediaPackage will include it in the manifest it creates for the video player.
+         */
+        audioRenditionSets?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether MediaPackage should set this output as the auto-select rendition in the HLS manifest. YES means this must be the auto-select. NO means this should never be the auto-select. OMIT means MediaPackage decides what to set on this rendition.
+         * When you consider all the renditions, follow these guidelines. You can set zero or one renditions to YES. You can set zero or more renditions to NO, but you can't set all renditions to NO. You can set zero, some, or all to OMIT.
+         */
+        hlsAutoSelect?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether MediaPackage should set this output as the default rendition in the HLS manifest. YES means this must be the default. NO means this should never be the default. OMIT means MediaPackage decides what to set on this rendition.
+         * When you consider all the renditions, follow these guidelines. You can set zero or one renditions to YES. You can set zero or more renditions to NO, but you can't set all renditions to NO. You can set zero, some, or all to OMIT.
+         */
+        hlsDefault?: pulumi.Input<string | undefined>;
+        /**
+         * List of usage tags declaring how this MediaPackage V2 output is used. Currently these are all multiview-related (multiviewPrimaryView, multiviewSecondaryView, multiviewEqualSizeView) and enable multiview validations and augmentations to help ensure proper multiview configuration and compatibility with MediaPackage. Leave empty (the default) if this output has no multiview role. If any video-carrying MediaPackage V2 output in an output group specifies a multiview value, every video-carrying MediaPackage V2 output in the group must also specify a multiview value; place standalone video outputs in a separate output group.
+         */
+        outputUsage?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * Media Package V2 Group Settings
+     */
+    export interface ChannelMediaPackageV2GroupSettingsArgs {
+        /**
+         * Optional an array of additional destinational HTTP destinations for the OutputGroup outputs
+         */
+        additionalDestinations?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelMediaPackageAdditionalDestinationsArgs>[] | undefined>;
+        /**
+         * Mapping of up to 4 caption channels to caption languages.
+         */
+        captionLanguageMappings?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelCaptionLanguageMappingArgs>[] | undefined>;
+        /**
+         * Applies only to 608 Embedded output captions. Controls the CLOSED-CAPTIONS signaling that MediaPackage v2 writes into the HLS manifest it delivers.
+         * AUTO: The default. If CaptionLanguageMappings is non-empty, the HLS manifest includes a CLOSED-CAPTIONS line for each mapped caption channel. If CaptionLanguageMappings is empty, the HLS manifest omits any CLOSED-CAPTIONS line.
+         * NONE: The HLS manifest carries CLOSED-CAPTIONS=NONE on each EXT-X-STREAM-INF tag, which signals to players that the stream has no closed captions. MediaLive rejects NONE combined with a non-empty CaptionLanguageMappings.
+         */
+        captionLanguageSetting?: pulumi.Input<string | undefined>;
+        /**
+         * Set to ENABLED to enable ID3 metadata insertion. To include metadata, you configure other parameters in the output group, or you add an ID3 action to the channel schedule.
+         */
+        id3Behavior?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough, passes any KLV data from the input source to this output.
+         */
+        klvBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+         */
+        nielsenId3Behavior?: pulumi.Input<string | undefined>;
+        /**
+         * SCTE-35 insertion type. Option "none" indicates that a SCTE-35 marker will not be inserted, nor will an IDR be inserted at the SCTE-35 cue point, nor will the segment be segmented. Option "scte35WithoutIdr" indicates that a SCTE-35 marker will be inserted to indicate the cue point, but MediaLive will not insert an IDR on that frame nor will it introduce a new segment boundary there if it wasn't already going to be one (this option is required for use with downstream multiview bitstream stitching workflows). Option "scte35WithoutSegmentation" indicates that a SCTE-35 marker will be inserted to indicate the cue point, and an IDR will be inserted on that frame so that a downstream re-packager might split the segment there, but MediaLive itself will not introduce a new segment boundary there.
+         */
+        scte35Type?: pulumi.Input<string | undefined>;
+        /**
+         * The nominal duration of segments. The units are specified in SegmentLengthUnits. The segments will end on the next keyframe after the specified duration, so the actual segment length might be longer, and it might be a fraction of the units.
+         */
+        segmentLength?: pulumi.Input<number | undefined>;
+        /**
+         * Time unit for segment length parameter.
+         */
+        segmentLengthUnits?: pulumi.Input<string | undefined>;
+        /**
+         * Set to none if you don't want to insert a timecode in the output. Otherwise choose the frame type for the timecode.
+         */
+        timedMetadataId3Frame?: pulumi.Input<string | undefined>;
+        /**
+         * If you set up to insert a timecode in the output, specify the frequency for the frame, in seconds.
+         */
+        timedMetadataId3Period?: pulumi.Input<number | undefined>;
+        /**
+         * Set to enabled to pass through ID3 metadata from the input sources.
+         */
+        timedMetadataPassthrough?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the type of watermarking technology to use.
+         */
+        watermarkingSettings?: pulumi.Input<inputs.medialive.ChannelMediaPackageV2WatermarkingSettingsArgs | undefined>;
+    }
+
+    /**
+     * A/B Watermarker settings for MediaPackage V2 output groups.
+     */
+    export interface ChannelMediaPackageV2WatermarkingSettingsArgs {
+        /**
+         * A/B Watermarker settings for MediaPackage V2 output groups.
+         */
+        mediaPackageV2AbWatermarkerIrdetoSettings?: pulumi.Input<inputs.medialive.ChannelMediaPackageV2AbWatermarkerIrdetoSettingsArgs | undefined>;
+    }
+
+    /**
+     * Motion Graphics Configuration
+     */
+    export interface ChannelMotionGraphicsConfigurationArgs {
+        /**
+         * Motion Graphics Insertion
+         */
+        motionGraphicsInsertion?: pulumi.Input<string | undefined>;
+        /**
+         * Named overlays composited onto specific video descriptions (for example smart-crop renditions). Each overlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame overlay.
+         */
+        motionGraphicsOverlays?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelMotionGraphicsOverlayArgs>[] | undefined>;
+        /**
+         * Motion Graphics Settings
+         */
+        motionGraphicsSettings?: pulumi.Input<inputs.medialive.ChannelMotionGraphicsSettingsArgs | undefined>;
+    }
+
+    /**
+     * A named motion graphics overlay composited onto one or more named video descriptions (for example a smart-crop rendition). An activate action references an overlay by name to give it its own HTML content; a deactivate action clears every overlay.
+     */
+    export interface ChannelMotionGraphicsOverlayArgs {
+        /**
+         * A name for this overlay, unique within MotionGraphicsOverlays. Schedule action overlays reference it by name.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * The names of the video descriptions this overlay is composited onto.
+         */
+        videoDescriptionNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * Motion Graphics Settings
+     */
+    export interface ChannelMotionGraphicsSettingsArgs {
+        /**
+         * Html Motion Graphics Settings
+         */
+        htmlMotionGraphicsSettings?: pulumi.Input<inputs.medialive.ChannelHtmlMotionGraphicsSettingsArgs | undefined>;
+    }
+
+    /**
+     * Mp2 Settings
+     */
+    export interface ChannelMp2SettingsArgs {
+        /**
+         * Average bitrate in bits/second.
+         */
+        bitrate?: pulumi.Input<number | undefined>;
+        /**
+         * The MPEG2 Audio coding mode.  Valid values are codingMode10 (for mono) or codingMode20 (for stereo).
+         */
+        codingMode?: pulumi.Input<string | undefined>;
+        /**
+         * Sample rate in Hz.
+         */
+        sampleRate?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Mpeg2 Filter Settings
+     */
+    export interface ChannelMpeg2FilterSettingsArgs {
+        /**
+         * Temporal Filter Settings
+         */
+        temporalFilterSettings?: pulumi.Input<inputs.medialive.ChannelTemporalFilterSettingsArgs | undefined>;
+    }
+
+    /**
+     * Mpeg2 Settings
+     */
+    export interface ChannelMpeg2SettingsArgs {
+        /**
+         * Choose Off to disable adaptive quantization. Or choose another value to enable the quantizer and set its strength. The strengths are: Auto, Off, Low, Medium, High. When you enable this field, MediaLive allows intra-frame quantizers to vary, which might improve visual quality.
+         */
+        adaptiveQuantization?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates the AFD values that MediaLive will write into the video encode. If you do not know what AFD signaling is, or if your downstream system has not given you guidance, choose AUTO.
+         * AUTO: MediaLive will try to preserve the input AFD value (in cases where multiple AFD values are valid).
+         * FIXED: MediaLive will use the value you specify in fixedAFD.
+         */
+        afdSignaling?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether to include the color space metadata. The metadata describes the color space that applies to the video (the colorSpace field). We recommend that you insert the metadata.
+         */
+        colorMetadata?: pulumi.Input<string | undefined>;
+        /**
+         * Choose the type of color space conversion to apply to the output. For detailed information on setting up both the input and the output to obtain the desired color space in the output, see the section on \"MediaLive Features - Video - color space\" in the MediaLive User Guide.
+         * PASSTHROUGH: Keep the color space of the input content - do not convert it.
+         * AUTO:Convert all content that is SD to rec 601, and convert all content that is HD to rec 709.
+         */
+        colorSpace?: pulumi.Input<string | undefined>;
+        /**
+         * Sets the pixel aspect ratio for the encode.
+         */
+        displayAspectRatio?: pulumi.Input<string | undefined>;
+        /**
+         * Optionally specify a noise reduction filter, which can improve quality of compressed content. If you do not choose a filter, no filter will be applied.
+         * TEMPORAL: This filter is useful for both source content that is noisy (when it has excessive digital artifacts) and source content that is clean.
+         * When the content is noisy, the filter cleans up the source content before the encoding phase, with these two effects: First, it improves the output video quality because the content has been cleaned up. Secondly, it decreases the bandwidth because MediaLive does not waste bits on encoding noise.
+         * When the content is reasonably clean, the filter tends to decrease the bitrate.
+         */
+        filterSettings?: pulumi.Input<inputs.medialive.ChannelMpeg2FilterSettingsArgs | undefined>;
+        /**
+         * Complete this field only when afdSignaling is set to FIXED. Enter the AFD value (4 bits) to write on all frames of the video encode.
+         */
+        fixedAfd?: pulumi.Input<string | undefined>;
+        /**
+         * description": "The framerate denominator. For example, 1001. The framerate is the numerator divided by the denominator. For example, 24000 / 1001 = 23.976 FPS.
+         */
+        framerateDenominator?: pulumi.Input<number | undefined>;
+        /**
+         * The framerate numerator. For example, 24000. The framerate is the numerator divided by the denominator. For example, 24000 / 1001 = 23.976 FPS.
+         */
+        framerateNumerator?: pulumi.Input<number | undefined>;
+        /**
+         * MPEG2: default is open GOP.
+         */
+        gopClosedCadence?: pulumi.Input<number | undefined>;
+        /**
+         * Relates to the GOP structure. The number of B-frames between reference frames. If you do not know what a B-frame is, use the default.
+         */
+        gopNumBFrames?: pulumi.Input<number | undefined>;
+        /**
+         * Relates to the GOP structure. The GOP size (keyframe interval) in the units specified in gopSizeUnits. If you do not know what GOP is, use the default.
+         * If gopSizeUnits is frames, then the gopSize must be an integer and must be greater than or equal to 1.
+         * If gopSizeUnits is seconds, the gopSize must be greater than 0, but does not need to be an integer.
+         */
+        gopSize?: pulumi.Input<number | undefined>;
+        /**
+         * Relates to the GOP structure. Specifies whether the gopSize is specified in frames or seconds. If you do not plan to change the default gopSize, leave the default. If you specify SECONDS, MediaLive will internally convert the gop size to a frame count.
+         */
+        gopSizeUnits?: pulumi.Input<string | undefined>;
+        /**
+         * Set the scan type of the output to PROGRESSIVE or INTERLACED (top field first).
+         */
+        scanType?: pulumi.Input<string | undefined>;
+        /**
+         * Relates to the GOP structure. If you do not know what GOP is, use the default.
+         * FIXED: Set the number of B-frames in each sub-GOP to the value in gopNumBFrames.
+         * DYNAMIC: Let MediaLive optimize the number of B-frames in each sub-GOP, to improve visual quality.
+         */
+        subgopLength?: pulumi.Input<string | undefined>;
+        /**
+         * Timecode burn-in settings
+         */
+        timecodeBurninSettings?: pulumi.Input<inputs.medialive.ChannelTimecodeBurninSettingsArgs | undefined>;
+        /**
+         * Determines how MediaLive inserts timecodes in the output video. For detailed information about setting up the input and the output for a timecode, see the section on \"MediaLive Features - Timecode configuration\" in the MediaLive User Guide.
+         * DISABLED: do not include timecodes.
+         * GOP_TIMECODE: Include timecode metadata in the GOP header.
+         */
+        timecodeInsertion?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Ms Smooth Group Settings
+     */
+    export interface ChannelMsSmoothGroupSettingsArgs {
+        /**
+         * The ID to include in each message in the sparse track. Ignored if sparseTrackType is NONE.
+         */
+        acquisitionPointId?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough for an audio-only MS Smooth output, the fragment absolute time will be set to the current timecode. This option does not write timecodes to the audio elementary stream.
+         */
+        audioOnlyTimecodeControl?: pulumi.Input<string | undefined>;
+        /**
+         * If set to verifyAuthenticity, verify the https certificate chain to a trusted Certificate Authority (CA).  This will cause https outputs to self-signed certificates to fail.
+         */
+        certificateMode?: pulumi.Input<string | undefined>;
+        /**
+         * Number of seconds to wait before retrying connection to the IIS server if the connection is lost. Content will be cached during this time and the cache will be be delivered to the IIS server once the connection is re-established.
+         */
+        connectionRetryInterval?: pulumi.Input<number | undefined>;
+        /**
+         * Smooth Streaming publish point on an IIS server. Elemental Live acts as a "Push" encoder to IIS.
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+        /**
+         * MS Smooth event ID to be sent to the IIS server.
+         *
+         * Should only be specified if eventIdMode is set to useConfigured.
+         */
+        eventId?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether or not to send an event ID to the IIS server. If no event ID is sent and the same Live Event is used without changing the publishing point, clients might see cached video from the previous run.
+         *
+         * Options:
+         * - "useConfigured" - use the value provided in eventId
+         * - "useTimestamp" - generate and send an event ID based on the current timestamp
+         * - "noEventId" - do not send an event ID to the IIS server.
+         */
+        eventIdMode?: pulumi.Input<string | undefined>;
+        /**
+         * When set to sendEos, send EOS signal to IIS server when stopping the event
+         */
+        eventStopBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * Size in seconds of file cache for streaming outputs.
+         */
+        filecacheDuration?: pulumi.Input<number | undefined>;
+        /**
+         * Length of mp4 fragments to generate (in seconds). Fragment length must be compatible with GOP size and framerate.
+         */
+        fragmentLength?: pulumi.Input<number | undefined>;
+        /**
+         * Parameter that control output group behavior on input loss.
+         */
+        inputLossAction?: pulumi.Input<string | undefined>;
+        /**
+         * Number of retry attempts.
+         */
+        numRetries?: pulumi.Input<number | undefined>;
+        /**
+         * Number of seconds before initiating a restart due to output failure, due to exhausting the numRetries on one segment, or exceeding filecacheDuration.
+         */
+        restartDelay?: pulumi.Input<number | undefined>;
+        /**
+         * useInputSegmentation has been deprecated. The configured segment size is always used.
+         */
+        segmentationMode?: pulumi.Input<string | undefined>;
+        /**
+         * Number of milliseconds to delay the output from the second pipeline.
+         */
+        sendDelayMs?: pulumi.Input<number | undefined>;
+        /**
+         * Identifies the type of data to place in the sparse track:
+         * - SCTE35: Insert SCTE-35 messages from the source content. With each message, insert an IDR frame to start a new segment.
+         * - SCTE35_WITHOUT_SEGMENTATION: Insert SCTE-35 messages from the source content. With each message, insert an IDR frame but don't start a new segment.
+         * - NONE: Don't generate a sparse track for any outputs in this output group.
+         */
+        sparseTrackType?: pulumi.Input<string | undefined>;
+        /**
+         * When set to send, send stream manifest so publishing point doesn't start until all streams start.
+         */
+        streamManifestBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * Timestamp offset for the event.  Only used if timestampOffsetMode is set to useConfiguredOffset.
+         */
+        timestampOffset?: pulumi.Input<string | undefined>;
+        /**
+         * Type of timestamp date offset to use.
+         * - useEventStartDate: Use the date the event was started as the offset
+         * - useConfiguredOffset: Use an explicitly configured date as the offset
+         */
+        timestampOffsetMode?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Ms Smooth Output Settings
+     */
+    export interface ChannelMsSmoothOutputSettingsArgs {
+        /**
+         * Only applicable when this output is referencing an H.265 video description.
+         * Specifies whether MP4 segments should be packaged as HEV1 or HVC1.
+         */
+        h265PackagingType?: pulumi.Input<string | undefined>;
+        /**
+         * String concatenated to the end of the destination filename.  Required for multiple outputs of the same type.
+         */
+        nameModifier?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Multicast-specific input settings.
+     */
+    export interface ChannelMulticastInputSettingsArgs {
+        /**
+         * Optionally, a source ip address to filter by for Source-specific Multicast (SSM)
+         */
+        sourceIpAddress?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Multiplex Container Settings
+     */
+    export interface ChannelMultiplexContainerSettingsArgs {
+        /**
+         * Multiplex M2ts Settings
+         */
+        multiplexM2tsSettings?: pulumi.Input<inputs.medialive.ChannelMultiplexM2tsSettingsArgs | undefined>;
+    }
+
+    /**
+     * Multiplex Group Settings
+     */
+    export interface ChannelMultiplexGroupSettingsArgs {
+    }
+
+    /**
+     * Multiplex M2ts Settings
+     */
+    export interface ChannelMultiplexM2tsSettingsArgs {
+        /**
+         * When set to drop, output audio streams will be removed from the program if the selected input audio stream is removed from the input. This allows the output audio configuration to dynamically change based on input configuration. If this is set to encodeSilence, all output audio streams will output encoded silence when not connected to an active input stream.
+         */
+        absentInputAudioBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * When set to enabled, uses ARIB-compliant field muxing and removes video descriptor.
+         */
+        arib?: pulumi.Input<string | undefined>;
+        /**
+         * When set to dvb, uses DVB buffer model for Dolby Digital audio.  When set to atsc, the ATSC model is used.
+         */
+        audioBufferModel?: pulumi.Input<string | undefined>;
+        /**
+         * The number of audio frames to insert for each PES packet.
+         */
+        audioFramesPerPes?: pulumi.Input<number | undefined>;
+        /**
+         * When set to atsc, uses stream type = 0x81 for AC3 and stream type = 0x87 for EAC3. When set to dvb, uses stream type = 0x06.
+         */
+        audioStreamType?: pulumi.Input<string | undefined>;
+        /**
+         * When set to enabled, generates captionServiceDescriptor in PMT.
+         */
+        ccDescriptor?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough, passes any EBIF data from the input source to this output.
+         */
+        ebif?: pulumi.Input<string | undefined>;
+        /**
+         * Include or exclude the ES Rate field in the PES header.
+         */
+        esRateInPes?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough, passes any KLV data from the input source to this output.
+         */
+        klv?: pulumi.Input<string | undefined>;
+        /**
+         * If set to passthrough, Nielsen inaudible tones for media tracking will be detected in the input audio and an equivalent ID3 tag will be inserted in the output.
+         */
+        nielsenId3Behavior?: pulumi.Input<string | undefined>;
+        /**
+         * When set to pcrEveryPesPacket, a Program Clock Reference value is inserted for every Packetized Elementary Stream (PES) header. This parameter is effective only when the PCR PID is the same as the video or audio elementary stream.
+         */
+        pcrControl?: pulumi.Input<string | undefined>;
+        /**
+         * Maximum time in milliseconds between Program Clock Reference (PCRs) inserted into the transport stream.
+         */
+        pcrPeriod?: pulumi.Input<number | undefined>;
+        /**
+         * Optionally pass SCTE-35 signals from the input source to this output.
+         */
+        scte35Control?: pulumi.Input<string | undefined>;
+        /**
+         * Defines the amount SCTE-35 preroll will be increased (in milliseconds) on the output. Preroll is the amount of time between the presence of a SCTE-35 indication in a transport stream and the PTS of the video frame it references. Zero means don't add pullup (it doesn't mean set the preroll to zero). Negative pullup is not supported, which means that you can't make the preroll shorter. Be aware that latency in the output will increase by the pullup amount.
+         */
+        scte35PrerollPullupMilliseconds?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Multiplex Output Settings
+     */
+    export interface ChannelMultiplexOutputSettingsArgs {
+        /**
+         * Multiplex Container Settings
+         */
+        containerSettings?: pulumi.Input<inputs.medialive.ChannelMultiplexContainerSettingsArgs | undefined>;
+        /**
+         * Destination is a Multiplex.
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+    }
+
+    /**
+     * Multiplex Program Input Destination Settings for outputting a Channel to a Multiplex
+     */
+    export interface ChannelMultiplexProgramChannelDestinationSettingsArgs {
+        /**
+         * The ID of the Multiplex that the encoder is providing output to. You do not need to specify the individual inputs to the Multiplex; MediaLive will handle the connection of the two MediaLive pipelines to the two Multiplex instances.
+         * The Multiplex must be in the same region as the Channel.
+         */
+        multiplexId?: pulumi.Input<string | undefined>;
+        /**
+         * The program name of the Multiplex program that the encoder is providing output to.
+         */
+        programName?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Network source to transcode. Must be accessible to the Elemental Live node that is running the live event through a network connection.
+     */
+    export interface ChannelNetworkInputSettingsArgs {
+        /**
+         * Specifies HLS input settings when the uri is for a HLS manifest.
+         */
+        hlsInputSettings?: pulumi.Input<inputs.medialive.ChannelHlsInputSettingsArgs | undefined>;
+        /**
+         * Specifies multicast input settings when the uri is for a multicast event.
+         */
+        multicastInputSettings?: pulumi.Input<inputs.medialive.ChannelMulticastInputSettingsArgs | undefined>;
+        /**
+         * Check HTTPS server certificates. When set to checkCryptographyOnly, cryptography in the certificate will be checked, but not the server's name. Certain subdomains (notably S3 buckets that use dots in the bucket name) do not strictly match the corresponding certificate's wildcard pattern and would otherwise cause the event to error. This setting is ignored for protocols that do not use https.
+         */
+        serverValidation?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Nielsen CBET
+     */
+    export interface ChannelNielsenCbetArgs {
+        /**
+         * Enter the CBET check digits to use in the watermark.
+         */
+        cbetCheckDigitString?: pulumi.Input<string | undefined>;
+        /**
+         * Determines the method of CBET insertion mode when prior encoding is detected on the same layer.
+         */
+        cbetStepaside?: pulumi.Input<string | undefined>;
+        /**
+         * Enter the CBET Source ID (CSID) to use in the watermark
+         */
+        csid?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Nielsen Configuration
+     */
+    export interface ChannelNielsenConfigurationArgs {
+        /**
+         * Enter the Distributor ID assigned to your organization by Nielsen.
+         */
+        distributorId?: pulumi.Input<string | undefined>;
+        /**
+         * Enables Nielsen PCM to ID3 tagging
+         */
+        nielsenPcmToId3Tagging?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Nielsen Naes Ii Nw
+     */
+    export interface ChannelNielsenNaesIiNwArgs {
+        /**
+         * Enter the check digit string for the watermark
+         */
+        checkDigitString?: pulumi.Input<string | undefined>;
+        /**
+         * Enter the Nielsen Source ID (SID) to include in the watermark
+         */
+        sid?: pulumi.Input<number | undefined>;
+        /**
+         * Choose the timezone for the time stamps in the watermark. If not provided,
+         * the timestamps will be in Coordinated Universal Time (UTC)
+         */
+        timezone?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Nielsen Nw Only
+     */
+    export interface ChannelNielsenNwOnlyArgs {
+        /**
+         * Enter the check digit string for the watermark
+         */
+        checkDigitString?: pulumi.Input<string | undefined>;
+        /**
+         * Enter the Nielsen Source ID (SID) to include in the watermark
+         */
+        sid?: pulumi.Input<number | undefined>;
+        /**
+         * Choose the timezone for the time stamps in the watermark. If not provided,
+         * the timestamps will be in Coordinated Universal Time (UTC)
+         */
+        timezone?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Nielsen Watermarks Settings
+     */
+    export interface ChannelNielsenWatermarksSettingsArgs {
+        /**
+         * Complete these fields only if you want to insert watermarks of type Nielsen CBET
+         */
+        nielsenCbetSettings?: pulumi.Input<inputs.medialive.ChannelNielsenCbetArgs | undefined>;
+        /**
+         * Choose the distribution types that you want to assign to the watermarks:
+         * - PROGRAM_CONTENT
+         * - FINAL_DISTRIBUTOR
+         */
+        nielsenDistributionType?: pulumi.Input<string | undefined>;
+        /**
+         * Complete these fields only if you want to insert watermarks of type Nielsen NAES II (N2) and Nielsen NAES VI (NW).
+         */
+        nielsenNaesIiNwSettings?: pulumi.Input<inputs.medialive.ChannelNielsenNaesIiNwArgs | undefined>;
+        /**
+         * Complete these fields only if you want to insert watermarks of type Nielsen NAES VI (NW) only,
+         * without inserting NAES II (N2) watermarks.
+         */
+        nielsenNwOnlySettings?: pulumi.Input<inputs.medialive.ChannelNielsenNwOnlyArgs | undefined>;
+    }
+
+    /**
+     * Explicitly disables the video filter. MediaLive never overrides this setting with an automatic filter. This setting has no configurable properties.
+     */
+    export interface ChannelNoneFilterSettingsArgs {
+    }
+
+    /**
+     * Output settings. There can be multiple outputs within a group.
+     */
+    export interface ChannelOutputArgs {
+        /**
+         * The names of the AudioDescriptions used as audio sources for this output.
+         */
+        audioDescriptionNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The names of the CaptionDescriptions used as caption sources for this output.
+         */
+        captionDescriptionNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The name used to identify an output.
+         */
+        outputName?: pulumi.Input<string | undefined>;
+        /**
+         * Output type-specific settings.
+         */
+        outputSettings?: pulumi.Input<inputs.medialive.ChannelOutputSettingsArgs | undefined>;
+        /**
+         * The name of the VideoDescription used as the source for this output.
+         */
+        videoDescriptionName?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Placeholder documentation for OutputDestination
+     */
+    export interface ChannelOutputDestinationArgs {
+        /**
+         * User-specified id. This is used in an output group or an output.
+         */
+        id?: pulumi.Input<string | undefined>;
+        /**
+         * Optional assignment of an output to a logical interface on the Node. Only applies to on premises channels.
+         */
+        logicalInterfaceNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Destination settings for a MediaConnect Router output; one destination for each redundant encoder.
+         */
+        mediaConnectRouterSettings?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelMediaConnectRouterOutputDestinationSettingsArgs>[] | undefined>;
+        /**
+         * Destination settings for a MediaPackage output; one destination for both encoders.
+         */
+        mediaPackageSettings?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelMediaPackageOutputDestinationSettingsArgs>[] | undefined>;
+        /**
+         * Destination settings for a Multiplex output; one destination for both encoders.
+         */
+        multiplexSettings?: pulumi.Input<inputs.medialive.ChannelMultiplexProgramChannelDestinationSettingsArgs | undefined>;
+        /**
+         * Destination settings for a standard output; one destination for each redundant encoder.
+         */
+        settings?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelOutputDestinationSettingsArgs>[] | undefined>;
+        /**
+         * SRT settings for an SRT output; one destination for each redundant encoder.
+         */
+        srtSettings?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelSrtOutputDestinationSettingsArgs>[] | undefined>;
+    }
+
+    /**
+     * Placeholder documentation for OutputDestinationSettings
+     */
+    export interface ChannelOutputDestinationSettingsArgs {
+        /**
+         * key used to extract the password from EC2 Parameter store
+         */
+        passwordParam?: pulumi.Input<string | undefined>;
+        /**
+         * Stream name for RTMP destinations (URLs of type rtmp://)
+         */
+        streamName?: pulumi.Input<string | undefined>;
+        /**
+         * A URL specifying a destination
+         */
+        url?: pulumi.Input<string | undefined>;
+        /**
+         * username for destination
+         */
+        username?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the source IP address for outbound multicast packets.
+         */
+        virtualSourceAddress?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Output groups for this Live Event. Output groups contain information about where streams should be distributed.
+     */
+    export interface ChannelOutputGroupArgs {
+        /**
+         * Custom output group name optionally defined by the user.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Settings associated with the output group.
+         */
+        outputGroupSettings?: pulumi.Input<inputs.medialive.ChannelOutputGroupSettingsArgs | undefined>;
+        /**
+         * Placeholder documentation for __listOfOutput
+         */
+        outputs?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelOutputArgs>[] | undefined>;
+    }
+
+    /**
+     * Output Group Settings
+     */
+    export interface ChannelOutputGroupSettingsArgs {
+        /**
+         * Archive Group Settings
+         */
+        archiveGroupSettings?: pulumi.Input<inputs.medialive.ChannelArchiveGroupSettingsArgs | undefined>;
+        /**
+         * Cmaf Ingest Group Settings
+         */
+        cmafIngestGroupSettings?: pulumi.Input<inputs.medialive.ChannelCmafIngestGroupSettingsArgs | undefined>;
+        /**
+         * Frame Capture Group Settings
+         */
+        frameCaptureGroupSettings?: pulumi.Input<inputs.medialive.ChannelFrameCaptureGroupSettingsArgs | undefined>;
+        /**
+         * Hls Group Settings
+         */
+        hlsGroupSettings?: pulumi.Input<inputs.medialive.ChannelHlsGroupSettingsArgs | undefined>;
+        /**
+         * Media Connect Router Group Settings
+         */
+        mediaConnectRouterGroupSettings?: pulumi.Input<inputs.medialive.ChannelMediaConnectRouterGroupSettingsArgs | undefined>;
+        /**
+         * Media Package Group Settings
+         */
+        mediaPackageGroupSettings?: pulumi.Input<inputs.medialive.ChannelMediaPackageGroupSettingsArgs | undefined>;
+        /**
+         * Ms Smooth Group Settings
+         */
+        msSmoothGroupSettings?: pulumi.Input<inputs.medialive.ChannelMsSmoothGroupSettingsArgs | undefined>;
+        /**
+         * Multiplex Group Settings
+         */
+        multiplexGroupSettings?: pulumi.Input<inputs.medialive.ChannelMultiplexGroupSettingsArgs | undefined>;
+        /**
+         * Rtmp Group Settings
+         */
+        rtmpGroupSettings?: pulumi.Input<inputs.medialive.ChannelRtmpGroupSettingsArgs | undefined>;
+        /**
+         * Srt Group Settings
+         */
+        srtGroupSettings?: pulumi.Input<inputs.medialive.ChannelSrtGroupSettingsArgs | undefined>;
+        /**
+         * Udp Group Settings
+         */
+        udpGroupSettings?: pulumi.Input<inputs.medialive.ChannelUdpGroupSettingsArgs | undefined>;
+    }
+
+    /**
+     * Reference to an OutputDestination ID defined in the channel
+     */
+    export interface ChannelOutputLocationRefArgs {
+        /**
+         * Placeholder documentation for __string
+         */
+        destinationRefId?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Output Locking Settings
+     */
+    export interface ChannelOutputLockingSettingsArgs {
+        /**
+         * Disabled Locking Settings
+         */
+        disabledLockingSettings?: pulumi.Input<inputs.medialive.ChannelDisabledLockingSettingsArgs | undefined>;
+        /**
+         * Epoch Locking Settings
+         */
+        epochLockingSettings?: pulumi.Input<inputs.medialive.ChannelEpochLockingSettingsArgs | undefined>;
+        /**
+         * Pipeline Locking Settings
+         */
+        pipelineLockingSettings?: pulumi.Input<inputs.medialive.ChannelPipelineLockingSettingsArgs | undefined>;
+    }
+
+    /**
+     * Output Settings
+     */
+    export interface ChannelOutputSettingsArgs {
+        /**
+         * Archive Output Settings
+         */
+        archiveOutputSettings?: pulumi.Input<inputs.medialive.ChannelArchiveOutputSettingsArgs | undefined>;
+        /**
+         * Cmaf Ingest Output Settings
+         */
+        cmafIngestOutputSettings?: pulumi.Input<inputs.medialive.ChannelCmafIngestOutputSettingsArgs | undefined>;
+        /**
+         * Frame Capture Output Settings
+         */
+        frameCaptureOutputSettings?: pulumi.Input<inputs.medialive.ChannelFrameCaptureOutputSettingsArgs | undefined>;
+        /**
+         * Hls Output Settings
+         */
+        hlsOutputSettings?: pulumi.Input<inputs.medialive.ChannelHlsOutputSettingsArgs | undefined>;
+        /**
+         * Media Connect Router Output Settings
+         */
+        mediaConnectRouterOutputSettings?: pulumi.Input<inputs.medialive.ChannelMediaConnectRouterOutputSettingsArgs | undefined>;
+        /**
+         * Media Package Output Settings
+         */
+        mediaPackageOutputSettings?: pulumi.Input<inputs.medialive.ChannelMediaPackageOutputSettingsArgs | undefined>;
+        /**
+         * Ms Smooth Output Settings
+         */
+        msSmoothOutputSettings?: pulumi.Input<inputs.medialive.ChannelMsSmoothOutputSettingsArgs | undefined>;
+        /**
+         * Multiplex Output Settings
+         */
+        multiplexOutputSettings?: pulumi.Input<inputs.medialive.ChannelMultiplexOutputSettingsArgs | undefined>;
+        /**
+         * Rtmp Output Settings
+         */
+        rtmpOutputSettings?: pulumi.Input<inputs.medialive.ChannelRtmpOutputSettingsArgs | undefined>;
+        /**
+         * Srt Output Settings
+         */
+        srtOutputSettings?: pulumi.Input<inputs.medialive.ChannelSrtOutputSettingsArgs | undefined>;
+        /**
+         * Udp Output Settings
+         */
+        udpOutputSettings?: pulumi.Input<inputs.medialive.ChannelUdpOutputSettingsArgs | undefined>;
+    }
+
+    /**
+     * Pass Through Settings
+     */
+    export interface ChannelPassThroughSettingsArgs {
+    }
+
+    /**
+     * Perceptual Filter Settings
+     */
+    export interface ChannelPerceptualFilterSettingsArgs {
+        /**
+         * Selects the perceptual noise filter strength. Strength 1 (perceptual lite) is the recommended default and adds
+         * approximately 30% of an AVC encode of compute on the highest rendition. Strength 2 adds approximately 60% of an
+         * AVC encode of compute and can introduce slight softening on noisy content.
+         */
+        strength?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Pipeline Locking Settings
+     */
+    export interface ChannelPipelineLockingSettingsArgs {
+        /**
+         * Optional. Only applies to CMAF Ingest Output Group and MediaPackage V2 Output Group Only. Enter a value here to use a custom epoch, instead of the standard epoch (which started at 1970-01-01T00:00:00 UTC). Specify the start time of the custom epoch, in YYYY-MM-DDTHH:MM:SS in UTC. The time must be 2000-01-01T00:00:00 or later. Always set the MM:SS portion to 00:00.
+         */
+        customEpoch?: pulumi.Input<string | undefined>;
+        /**
+         * The method to use to lock the video frames in the pipelines. sourceTimecode (default): Use the timecode in the source. videoAlignment: Lock frames that the encoder identifies as having matching content. If videoAlignment is selected, existing timecodes will not be used for any locking decisions.
+         */
+        pipelineLockingMethod?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Settings for a primary (leader) channel in a linked pair
+     */
+    export interface ChannelPrimaryChannelSettingsArgs {
+        /**
+         * The ARNs of the following channels for this primary channel
+         */
+        followingChannelArns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Specifies this as a primary channel
+         */
+        linkedChannelType?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Raw Settings
+     */
+    export interface ChannelRawSettingsArgs {
+    }
+
+    /**
+     * Rec601 Settings
+     */
+    export interface ChannelRec601SettingsArgs {
+    }
+
+    /**
+     * Rec709 Settings
+     */
+    export interface ChannelRec709SettingsArgs {
+    }
+
+    /**
+     * Remix Settings
+     */
+    export interface ChannelRemixSettingsArgs {
+        /**
+         * Mapping of input channels to output channels, with appropriate gain adjustments.
+         */
+        channelMappings?: pulumi.Input<pulumi.Input<inputs.medialive.ChannelAudioChannelMappingArgs>[] | undefined>;
+        /**
+         * Number of input channels to be used.
+         */
+        channelsIn?: pulumi.Input<number | undefined>;
+        /**
+         * Number of output channels to be produced.
+         * Valid values: 1, 2, 4, 6, 8
+         */
+        channelsOut?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Rtmp Caption Info Destination Settings
+     */
+    export interface ChannelRtmpCaptionInfoDestinationSettingsArgs {
+    }
+
+    /**
+     * Rtmp Group Settings
+     */
+    export interface ChannelRtmpGroupSettingsArgs {
+        /**
+         * Choose the ad marker type for this output group. MediaLive will create a message based on the content of each SCTE-35 message, format it for that marker type, and insert it in the datastream.
+         */
+        adMarkers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Authentication scheme to use when connecting with CDN
+         */
+        authenticationScheme?: pulumi.Input<string | undefined>;
+        /**
+         * Controls behavior when content cache fills up. If remote origin server stalls the RTMP connection and does not accept content fast enough the 'Media Cache' will fill up. When the cache reaches the duration specified by cacheLength the cache will stop accepting new content. If set to disconnectImmediately, the RTMP output will force a disconnect. Clear the media cache, and reconnect after restartDelay seconds. If set to waitForServer, the RTMP output will wait up to 5 minutes to allow the origin server to begin accepting data again.
+         */
+        cacheFullBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * Cache length, in seconds, is used to calculate buffer size.
+         */
+        cacheLength?: pulumi.Input<number | undefined>;
+        /**
+         * Controls the types of data that passes to onCaptionInfo outputs.  If set to 'all' then 608 and 708 carried DTVCC data will be passed.  If set to 'field1AndField2608' then DTVCC data will be stripped out, but 608 data from both fields will be passed. If set to 'field1608' then only the data carried in 608 from field 1 video will be passed.
+         */
+        captionData?: pulumi.Input<string | undefined>;
+        /**
+         * Applies only when the rate control mode (in the codec settings) is CBR (constant bit rate). Controls whether the RTMP output stream is padded (with FILL NAL units) in order to achieve a constant bit rate that is truly constant. When there is no padding, the bandwidth varies (up to the bitrate value in the codec settings). We recommend that you choose Auto.
+         */
+        includeFillerNalUnits?: pulumi.Input<string | undefined>;
+        /**
+         * Controls the behavior of this RTMP group if input becomes unavailable.
+         *
+         * - emitOutput: Emit a slate until input returns.
+         * - pauseOutput: Stop transmitting data until input returns. This does not close the underlying RTMP connection.
+         */
+        inputLossAction?: pulumi.Input<string | undefined>;
+        /**
+         * If a streaming output fails, number of seconds to wait until a restart is initiated. A value of 0 means never restart.
+         */
+        restartDelay?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Rtmp Output Settings
+     */
+    export interface ChannelRtmpOutputSettingsArgs {
+        /**
+         * If set to verifyAuthenticity, verify the tls certificate chain to a trusted Certificate Authority (CA).  This will cause rtmps outputs with self-signed certificates to fail.
+         */
+        certificateMode?: pulumi.Input<string | undefined>;
+        /**
+         * Number of seconds to wait before retrying a connection to the Flash Media server if the connection is lost.
+         */
+        connectionRetryInterval?: pulumi.Input<number | undefined>;
+        /**
+         * The RTMP endpoint excluding the stream name (eg. rtmp://host/appname). For connection to Akamai, a username and password must be supplied. URI fields accept format identifiers.
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+        /**
+         * Number of retry attempts.
+         */
+        numRetries?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Scte20 Plus Embedded Destination Settings
+     */
+    export interface ChannelScte20PlusEmbeddedDestinationSettingsArgs {
+    }
+
+    /**
+     * Scte20 Source Settings
+     */
+    export interface ChannelScte20SourceSettingsArgs {
+        /**
+         * If upconvert, 608 data is both passed through via the "608 compatibility bytes" fields of the 708 wrapper as well as translated into 708. 708 data present in the source content will be discarded.
+         */
+        convert608To708?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the 608/708 channel number within the video track from which to extract captions. Unused for passthrough.
+         */
+        source608ChannelNumber?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Scte27 Destination Settings
+     */
+    export interface ChannelScte27DestinationSettingsArgs {
+    }
+
+    /**
+     * Scte27 Source Settings
+     */
+    export interface ChannelScte27SourceSettingsArgs {
+        /**
+         * If you will configure a WebVTT caption description that references this caption selector, use this field to
+         * provide the language to consider when translating the image-based source to text.
+         */
+        ocrLanguage?: pulumi.Input<string | undefined>;
+        /**
+         * The pid field is used in conjunction with the caption selector languageCode field as follows:
+         *   - Specify PID and Language: Extracts captions from that PID; the language is "informational".
+         *   - Specify PID and omit Language: Extracts the specified PID.
+         *   - Omit PID and specify Language: Extracts the specified language, whichever PID that happens to be.
+         *   - Omit PID and omit Language: Valid only if source is DVB-Sub that is being passed through; all languages will be passed through.
+         */
+        pid?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Typical configuration that applies breaks on splice inserts in addition to time signal placement opportunities, breaks, and advertisements.
+     */
+    export interface ChannelScte35SpliceInsertArgs {
+        /**
+         * When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35 messages and does not apply to OOB messages.
+         */
+        adAvailOffset?: pulumi.Input<number | undefined>;
+        /**
+         * When set to ignore, Segment Descriptors with noRegionalBlackoutFlag set to 0 will no longer trigger blackouts or Ad Avail slates
+         */
+        noRegionalBlackoutFlag?: pulumi.Input<string | undefined>;
+        /**
+         * When set to ignore, Segment Descriptors with webDeliveryAllowedFlag set to 0 will no longer trigger blackouts or Ad Avail slates
+         */
+        webDeliveryAllowedFlag?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Atypical configuration that applies segment breaks only on SCTE-35 time signal placement opportunities and breaks.
+     */
+    export interface ChannelScte35TimeSignalAposArgs {
+        /**
+         * When specified, this offset (in milliseconds) is added to the input Ad Avail PTS time. This only applies to embedded SCTE 104/35 messages and does not apply to OOB messages.
+         */
+        adAvailOffset?: pulumi.Input<number | undefined>;
+        /**
+         * When set to ignore, Segment Descriptors with noRegionalBlackoutFlag set to 0 will no longer trigger blackouts or Ad Avail slates
+         */
+        noRegionalBlackoutFlag?: pulumi.Input<string | undefined>;
+        /**
+         * When set to ignore, Segment Descriptors with webDeliveryAllowedFlag set to 0 will no longer trigger blackouts or Ad Avail slates
+         */
+        webDeliveryAllowedFlag?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Smart Subtitle Source Settings
+     */
+    export interface ChannelSmartSubtitleSourceSettingsArgs {
+        /**
+         * Controls whether MediaLive delays video to synchronize captions with audio and video output.
+         */
+        captionSynchronizationMode?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the Elemental Inference feed output that supplies subtitle input into this caption selector.
+         */
+        inferenceFeedOutput?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Smpte Tt Destination Settings
+     */
+    export interface ChannelSmpteTtDestinationSettingsArgs {
+    }
+
+    /**
+     * Srt Group Settings
+     */
+    export interface ChannelSrtGroupSettingsArgs {
+        /**
+         * Specifies behavior of last resort when input video is lost, and no more backup inputs are available. When dropTs is selected the entire transport stream will stop being emitted.  When dropProgram is selected the program can be dropped from the transport stream (and replaced with null packets to meet the TS bitrate requirement).  Or, when emitProgram is chosen the transport stream will continue to be produced normally with repeat frames, black frames, or slate frames substituted for the absent input video.
+         */
+        inputLossAction?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Placeholder documentation for SrtOutputDestinationSettings
+     */
+    export interface ChannelSrtOutputDestinationSettingsArgs {
+        /**
+         * Specifies the mode the output should use for connection establishment. CALLER mode requires URL, LISTENER mode requires port.
+         */
+        connectionMode?: pulumi.Input<string | undefined>;
+        /**
+         * Arn used to extract the password from Secrets Manager
+         */
+        encryptionPassphraseSecretArn?: pulumi.Input<string | undefined>;
+        /**
+         * Port number for listener mode connections (required when connectionMode is LISTENER, must not be provided when connectionMode is CALLER).
+         */
+        listenerPort?: pulumi.Input<number | undefined>;
+        /**
+         * Stream id for SRT destinations (URLs of type srt://)
+         */
+        streamId?: pulumi.Input<string | undefined>;
+        /**
+         * A URL specifying a destination
+         */
+        url?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Srt Output Settings
+     */
+    export interface ChannelSrtOutputSettingsArgs {
+        /**
+         * SRT output buffering in milliseconds. A higher value increases latency through the encoder. But the benefits are that it helps to maintain a constant, low-jitter SRT output, and it accommodates clock recovery, input switching, input disruptions, picture reordering, and so on. Range: 0-10000 milliseconds.
+         */
+        bufferMsec?: pulumi.Input<number | undefined>;
+        /**
+         * Udp Container Settings
+         */
+        containerSettings?: pulumi.Input<inputs.medialive.ChannelUdpContainerSettingsArgs | undefined>;
+        /**
+         * Reference to an OutputDestination ID defined in the channel
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+        /**
+         * The encryption level for the content. Valid values are AES128, AES192, AES256. You and the downstream system should plan how to set this field because the values must not conflict with each other.
+         */
+        encryptionType?: pulumi.Input<string | undefined>;
+        /**
+         * The latency value, in milliseconds, that is proposed during the SRT connection handshake. SRT will choose the maximum of the values proposed by the sender and receiver. On the sender side, latency is the amount of time a packet is held to give it a chance to be delivered successfully. On the receiver side, latency is the amount of time the packet is held before delivering to the application, aiding in packet recovery and matching as closely as possible the packet timing of the sender. Range: 40-16000 milliseconds.
+         */
+        latency?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Standard Hls Settings
+     */
+    export interface ChannelStandardHlsSettingsArgs {
+        /**
+         * List all the audio groups that are used with the video output stream. Input all the audio GROUP-IDs that are associated to the video, separate by ','.
+         */
+        audioRenditionSets?: pulumi.Input<string | undefined>;
+        /**
+         * Settings information for the .m3u8 container
+         */
+        m3u8Settings?: pulumi.Input<inputs.medialive.ChannelM3u8SettingsArgs | undefined>;
+    }
+
+    /**
+     * Static Key Settings
+     */
+    export interface ChannelStaticKeySettingsArgs {
+        /**
+         * The URL of the license server used for protecting content.
+         */
+        keyProviderServer?: pulumi.Input<inputs.medialive.ChannelInputLocationArgs | undefined>;
+        /**
+         * Static key value as a 32 character hexadecimal string.
+         */
+        staticKeyValue?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Teletext Destination Settings
+     */
+    export interface ChannelTeletextDestinationSettingsArgs {
+    }
+
+    /**
+     * Teletext Source Settings
+     */
+    export interface ChannelTeletextSourceSettingsArgs {
+        /**
+         * Optionally defines a region where TTML style captions will be displayed
+         */
+        outputRectangle?: pulumi.Input<inputs.medialive.ChannelCaptionRectangleArgs | undefined>;
+        /**
+         * Specifies the teletext page number within the data stream from which to extract captions. Range of 0x100 (256) to 0x8FF (2303). Unused for passthrough. Should be specified as a hexadecimal string with no "0x" prefix.
+         */
+        pageNumber?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Temporal Filter Settings
+     */
+    export interface ChannelTemporalFilterSettingsArgs {
+        /**
+         * If you enable this filter, the results are the following:
+         * - If the source content is noisy (it contains excessive digital artifacts), the filter cleans up the source.
+         * - If the source content is already clean, the filter tends to decrease the bitrate, especially when the rate control mode is QVBR.
+         */
+        postFilterSharpening?: pulumi.Input<string | undefined>;
+        /**
+         * Choose a filter strength. We recommend a strength of 1 or 2. A higher strength might take out good information, resulting in an image that is overly soft.
+         */
+        strength?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Text Caption Position Settings
+     */
+    export interface ChannelTextCaptionPositionSettingsArgs {
+        /**
+         * Specifies the vertical position of the top edge of the caption relative to the top of the output as a percentage. A value of 0 places the caption at the top of the output and 100 at the bottom.
+         */
+        yPositionPercentage?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Thumbnail Configuration
+     */
+    export interface ChannelThumbnailConfigurationArgs {
+        /**
+         * Enables the thumbnail feature. The feature generates thumbnails of the incoming video in each pipeline in the channel. AUTO turns the feature on, DISABLE turns the feature off.
+         */
+        state?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Timecode Burnin Settings
+     */
+    export interface ChannelTimecodeBurninSettingsArgs {
+        /**
+         * Choose a timecode burn-in font size
+         */
+        fontSize?: pulumi.Input<string | undefined>;
+        /**
+         * Choose a timecode burn-in output position
+         */
+        position?: pulumi.Input<string | undefined>;
+        /**
+         * Create a timecode burn-in prefix (optional)
+         */
+        prefix?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Timecode Config
+     */
+    export interface ChannelTimecodeConfigArgs {
+        /**
+         * Identifies the source for the timecode that will be associated with the events outputs.
+         * -Embedded (embedded): Initialize the output timecode with timecode from the the source.  If no embedded timecode is detected in the source, the system falls back to using "Start at 0" (zerobased).
+         * -System Clock (systemclock): Use the UTC time.
+         * -Start at 0 (zerobased): The time of the first frame of the event will be 00:00:00:00.
+         */
+        source?: pulumi.Input<string | undefined>;
+        /**
+         * Threshold in frames beyond which output timecode is resynchronized to the input timecode. Discrepancies below this threshold are permitted to avoid unnecessary discontinuities in the output timecode. No timecode sync when this is not specified.
+         */
+        syncThreshold?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Ttml Destination Settings
+     */
+    export interface ChannelTtmlDestinationSettingsArgs {
+        /**
+         * Specifies the position of the output captions. Applies only when styleControl is set to manual.
+         */
+        position?: pulumi.Input<inputs.medialive.ChannelTextCaptionPositionSettingsArgs | undefined>;
+        /**
+         * This field is not currently supported and will not affect the output styling. Leave the default value.
+         */
+        styleControl?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Udp Container Settings
+     */
+    export interface ChannelUdpContainerSettingsArgs {
+        /**
+         * M2ts Settings
+         */
+        m2tsSettings?: pulumi.Input<inputs.medialive.ChannelM2tsSettingsArgs | undefined>;
+    }
+
+    /**
+     * Udp Group Settings
+     */
+    export interface ChannelUdpGroupSettingsArgs {
+        /**
+         * Specifies behavior of last resort when input video is lost, and no more backup inputs are available. When dropTs is selected the entire transport stream will stop being emitted.  When dropProgram is selected the program can be dropped from the transport stream (and replaced with null packets to meet the TS bitrate requirement).  Or, when emitProgram is chosen the transport stream will continue to be produced normally with repeat frames, black frames, or slate frames substituted for the absent input video.
+         */
+        inputLossAction?: pulumi.Input<string | undefined>;
+        /**
+         * Indicates ID3 frame that has the timecode.
+         */
+        timedMetadataId3Frame?: pulumi.Input<string | undefined>;
+        /**
+         * Timed Metadata interval in seconds.
+         */
+        timedMetadataId3Period?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Udp Output Settings
+     */
+    export interface ChannelUdpOutputSettingsArgs {
+        /**
+         * UDP output buffering in milliseconds. Larger values increase latency through the transcoder but simultaneously assist the transcoder in maintaining a constant, low-jitter UDP/RTP output while accommodating clock recovery, input switching, input disruptions, picture reordering, etc.
+         */
+        bufferMsec?: pulumi.Input<number | undefined>;
+        /**
+         * Udp Container Settings
+         */
+        containerSettings?: pulumi.Input<inputs.medialive.ChannelUdpContainerSettingsArgs | undefined>;
+        /**
+         * Destination address and port number for RTP or UDP packets. Can be unicast or multicast RTP or UDP (eg. rtp://239.10.10.10:5001 or udp://10.100.100.100:5002).
+         */
+        destination?: pulumi.Input<inputs.medialive.ChannelOutputLocationRefArgs | undefined>;
+        /**
+         * Settings for enabling and adjusting Forward Error Correction on UDP outputs.
+         */
+        fecOutputSettings?: pulumi.Input<inputs.medialive.ChannelFecOutputSettingsArgs | undefined>;
+    }
+
+    /**
+     * Placeholder documentation for VideoBlackFailoverSettings
+     */
+    export interface ChannelVideoBlackFailoverSettingsArgs {
+        /**
+         * A value used in calculating the threshold below which MediaLive considers a pixel to be 'black'. For the input to be considered black, every pixel in a frame must be below this threshold. The threshold is calculated as a percentage (expressed as a decimal) of white. Therefore .1 means 10% white (or 90% black). Note how the formula works for any color depth. For example, if you set this field to 0.1 in 10-bit color depth: (1023*0.1=102.3), which means a pixel value of 102 or less is 'black'. If you set this field to .1 in an 8-bit color depth: (255*0.1=25.5), which means a pixel value of 25 or less is 'black'. The range is 0.0 to 1.0, with any number of decimal places.
+         */
+        blackDetectThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * The amount of time (in milliseconds) that the active input must be black before automatic input failover occurs.
+         */
+        videoBlackThresholdMsec?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Video Codec Settings
+     */
+    export interface ChannelVideoCodecSettingsArgs {
+        /**
+         * Av1 Settings
+         */
+        av1Settings?: pulumi.Input<inputs.medialive.ChannelAv1SettingsArgs | undefined>;
+        /**
+         * Frame Capture Settings
+         */
+        frameCaptureSettings?: pulumi.Input<inputs.medialive.ChannelFrameCaptureSettingsArgs | undefined>;
+        /**
+         * H264 Settings
+         */
+        h264Settings?: pulumi.Input<inputs.medialive.ChannelH264SettingsArgs | undefined>;
+        /**
+         * H265 Settings
+         */
+        h265Settings?: pulumi.Input<inputs.medialive.ChannelH265SettingsArgs | undefined>;
+        /**
+         * Mpeg2 Settings
+         */
+        mpeg2Settings?: pulumi.Input<inputs.medialive.ChannelMpeg2SettingsArgs | undefined>;
+    }
+
+    /**
+     * Video settings for this stream.
+     */
+    export interface ChannelVideoDescriptionArgs {
+        /**
+         * Specifies the number of pixels of black border that will be inserted around the edge
+         * of the encoded picture. Must be an even integer from 0 (no border, the default) up
+         * to 100. The width and height of the VideoDescription must each be greater than twice
+         * this value. Cannot be used together with {@link outputPositionRectangle} -- both
+         * govern the position of the encoded content within the output frame.
+         */
+        border?: pulumi.Input<number | undefined>;
+        /**
+         * Video codec settings.
+         */
+        codecSettings?: pulumi.Input<inputs.medialive.ChannelVideoCodecSettingsArgs | undefined>;
+        /**
+         * Region of the input video to crop before scaling. If not specified, the entire input
+         * frame is used.
+         *
+         * Note: Unlike {@link outputPositionRectangle}, the bounds of cropRectangle are validated
+         * at ingest time by the encoder/scaler rather than at the API level, because the input
+         * resolution is not known until the source is probed. Field-level constraints on (x, y,
+         * width, height) defined on {@link VideoPositionRectangle} still apply.
+         */
+        cropRectangle?: pulumi.Input<inputs.medialive.ChannelVideoPositionRectangleArgs | undefined>;
+        /**
+         * Output video height, in pixels. Must be an even number. For most codecs, you can leave this field and width blank in order to use the height and width (resolution) from the source. Note, however, that leaving blank is not recommended. For the Frame Capture codec, height and width are required.
+         */
+        height?: pulumi.Input<number | undefined>;
+        /**
+         * The name of this VideoDescription. Outputs will use this name to uniquely identify this Description.  Description names should be unique within this Live Event.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Position of the encoded video within the output frame. The area outside the rectangle
+         * is filled with black. If not specified, the video fills the entire output frame.
+         * When used, both {@link width} and {@link height} of the VideoDescription must be
+         * explicitly specified so that the rectangle can be validated against the output frame.
+         */
+        outputPositionRectangle?: pulumi.Input<inputs.medialive.ChannelVideoPositionRectangleArgs | undefined>;
+        /**
+         * Indicates how MediaLive will respond to the AFD values that might be in the input video. If you do not know what AFD signaling is, or if your downstream system has not given you guidance, choose PASSTHROUGH.
+         * RESPOND: MediaLive clips the input video using a formula that uses the AFD values (configured in afdSignaling ), the input display aspect ratio, and the output display aspect ratio. MediaLive also includes the AFD values in the output, unless the codec for this encode is FRAME_CAPTURE.
+         * PASSTHROUGH: MediaLive ignores the AFD values and does not clip the video. But MediaLive does include the values in the output.
+         * NONE: MediaLive does not clip the input video and does not include the AFD values in the output
+         */
+        respondToAfd?: pulumi.Input<string | undefined>;
+        /**
+         * STRETCH_TO_OUTPUT configures the output position to stretch the video to the specified output resolution (height and width). This option will override any position value. DEFAULT may insert black boxes (pillar boxes or letter boxes) around the video to provide the specified output resolution.
+         */
+        scalingBehavior?: pulumi.Input<string | undefined>;
+        /**
+         * Changes the strength of the anti-alias filter used for scaling. 0 is the softest setting, 100 is the sharpest. A setting of 50 is recommended for most content.
+         */
+        sharpness?: pulumi.Input<number | undefined>;
+        /**
+         * Output video width, in pixels. Must be an even number. For most codecs, you can leave this field and height blank in order to use the height and width (resolution) from the source. Note, however, that leaving blank is not recommended. For the Frame Capture codec, height and width are required.
+         */
+        width?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * A rectangle defined by position (x, y) and dimensions (width, height) in pixels.
+     * Used for output positioning and input cropping.
+     */
+    export interface ChannelVideoPositionRectangleArgs {
+        /**
+         * Height in pixels. Must be an even number.
+         */
+        height?: pulumi.Input<number | undefined>;
+        /**
+         * Width in pixels. Must be an even number.
+         */
+        width?: pulumi.Input<number | undefined>;
+        /**
+         * Left offset in pixels. Must be an even number.
+         */
+        x?: pulumi.Input<number | undefined>;
+        /**
+         * Top offset in pixels. Must be an even number.
+         */
+        y?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Specifies a particular video stream within an input source. An input may have only a single video selector.
+     */
+    export interface ChannelVideoSelectorArgs {
+        /**
+         * Specifies the color space of an input. This setting works in tandem with colorSpaceUsage and a video description's colorSpaceSettingsChoice to determine if any conversion will be performed.
+         */
+        colorSpace?: pulumi.Input<string | undefined>;
+        /**
+         * Color space settings
+         */
+        colorSpaceSettings?: pulumi.Input<inputs.medialive.ChannelVideoSelectorColorSpaceSettingsArgs | undefined>;
+        /**
+         * Applies only if colorSpace is a value other than follow. This field controls how the value in the colorSpace field will be used. fallback means that when the input does include color space data, that data will be used, but when the input has no color space data, the value in colorSpace will be used. Choose fallback if your input is sometimes missing color space data, but when it does have color space data, that data is correct. force means to always use the value in colorSpace. Choose force if your input usually has no color space data or might have unreliable color space data.
+         */
+        colorSpaceUsage?: pulumi.Input<string | undefined>;
+        /**
+         * The video selector settings.
+         */
+        selectorSettings?: pulumi.Input<inputs.medialive.ChannelVideoSelectorSettingsArgs | undefined>;
+    }
+
+    /**
+     * Video Selector Color Space Settings
+     */
+    export interface ChannelVideoSelectorColorSpaceSettingsArgs {
+        /**
+         * Hdr10 Settings
+         */
+        hdr10Settings?: pulumi.Input<inputs.medialive.ChannelHdr10SettingsArgs | undefined>;
+    }
+
+    /**
+     * Video Selector Pid
+     */
+    export interface ChannelVideoSelectorPidArgs {
+        /**
+         * Selects a specific PID from within a video source.
+         */
+        pid?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Video Selector Program Id
+     */
+    export interface ChannelVideoSelectorProgramIdArgs {
+        /**
+         * Selects a specific program from within a multi-program transport stream. If the program doesn't exist, the first program within the transport stream will be selected by default.
+         */
+        programId?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Video Selector Settings
+     */
+    export interface ChannelVideoSelectorSettingsArgs {
+        /**
+         * Video Selector Pid
+         */
+        videoSelectorPid?: pulumi.Input<inputs.medialive.ChannelVideoSelectorPidArgs | undefined>;
+        /**
+         * Video Selector Program Id
+         */
+        videoSelectorProgramId?: pulumi.Input<inputs.medialive.ChannelVideoSelectorProgramIdArgs | undefined>;
+    }
+
+    /**
+     * The properties for a private VPC Output
+     */
+    export interface ChannelVpcOutputSettingsDescriptionArgs {
+        /**
+         * The Availability Zones where the vpc subnets are located.
+         * The first Availability Zone applies to the first subnet in the list of subnets.
+         * The second Availability Zone applies to the second subnet.
+         */
+        availabilityZones?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * A list of Elastic Network Interfaces created by MediaLive in the customer's VPC
+         */
+        networkInterfaceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        publicAddressAllocationIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * A list of up EC2 VPC security group IDs attached to the Output VPC network interfaces.
+         */
+        securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * A list of VPC subnet IDs from the same VPC.
+         * If STANDARD channel, subnet IDs must be mapped to two unique availability zones (AZ).
+         */
+        subnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * Wav Settings
+     */
+    export interface ChannelWavSettingsArgs {
+        /**
+         * Bits per sample.
+         */
+        bitDepth?: pulumi.Input<number | undefined>;
+        /**
+         * The audio coding mode for the WAV audio. The mode determines the number of channels in the audio.
+         */
+        codingMode?: pulumi.Input<string | undefined>;
+        /**
+         * Sample rate in Hz.
+         */
+        sampleRate?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Webvtt Destination Settings
+     */
+    export interface ChannelWebvttDestinationSettingsArgs {
+        /**
+         * Specifies the position of the output captions. Applies only when styleControl is set to manual.
+         */
+        position?: pulumi.Input<inputs.medialive.ChannelTextCaptionPositionSettingsArgs | undefined>;
+        /**
+         * Controls whether the color and position of the source captions is passed through to the WebVTT output captions.  PASSTHROUGH - Valid only if the source captions are EMBEDDED or TELETEXT.  NO_STYLE_DATA - Don't pass through the style. The output captions will not contain any font styling information.
+         */
+        styleControl?: pulumi.Input<string | undefined>;
+    }
+
+    /**
+     * Webvtt Source Settings
+     */
+    export interface ChannelWebvttSourceSettingsArgs {
+        /**
+         * Optional. The "GROUP-ID" attribute of the #EXT-X-MEDIA subtitle rendition to use from the HLS source. Specify it together with Name; the pair must exactly match one rendition, otherwise this caption selector produces no captions. If neither GroupId nor Name is specified, MediaLive selects the rendition whose LANGUAGE matches the caption selector's language code (case-insensitive), then the DEFAULT=YES rendition, then the first subtitle rendition listed in the multivariant playlist.
+         */
+        groupId?: pulumi.Input<string | undefined>;
+        /**
+         * Optional. The "NAME" attribute of the #EXT-X-MEDIA subtitle rendition to use from the HLS source. Specify it together with GroupId; the pair must exactly match one rendition, otherwise this caption selector produces no captions. If neither GroupId nor Name is specified, MediaLive selects the rendition whose LANGUAGE matches the caption selector's language code (case-insensitive), then the DEFAULT=YES rendition, then the first subtitle rendition listed in the multivariant playlist.
+         */
+        name?: pulumi.Input<string | undefined>;
+    }
+
+    /**
      * Network mappings for the cluster
      */
     export interface ClusterInterfaceMappingArgs {
@@ -87036,6 +92884,14 @@ export namespace msk {
 
 export namespace mwaa {
     /**
+     * The AWS IAM Identity Center (IdC) configuration for the environment.
+     */
+    export interface EnvironmentIdentityCenterConfigurationArgs {
+        identityStoreId: pulumi.Input<string>;
+        startUrl: pulumi.Input<string>;
+    }
+
+    /**
      * Logging configuration for the environment.
      */
     export interface EnvironmentLoggingConfigurationArgs {
@@ -87074,11 +92930,11 @@ export namespace mwaa {
         /**
          * Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
          */
-        enabled?: pulumi.Input<boolean | undefined>;
+        enabled: pulumi.Input<boolean>;
         /**
          * Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
          */
-        logLevel?: pulumi.Input<enums.mwaa.EnvironmentLoggingLevel | undefined>;
+        logLevel: pulumi.Input<enums.mwaa.EnvironmentLoggingLevel>;
     }
 
     /**
@@ -87093,6 +92949,14 @@ export namespace mwaa {
          * A list of subnets to use for the environment. These must be private subnets, in the same VPC, in two different availability zones.
          */
         subnetIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    /**
+     * The configuration of a single team in a multi-team environment.
+     */
+    export interface EnvironmentTeamConfigArgs {
+        dagS3Path: pulumi.Input<string>;
+        sourceBucketArn: pulumi.Input<string>;
     }
 }
 
@@ -87258,25 +93122,57 @@ export namespace neptunegraph {
 
 export namespace networkfirewall {
     /**
-     * A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked.
+     * A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern.
      */
     export interface ContainerAssociationContainerAttributeArgs {
         /**
-         * The attribute key to filter on.
+         * The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
          */
         key: pulumi.Input<string>;
         /**
-         * The attribute value to match.
+         * The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \*. To match a literal backslash, use \\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
          */
         value: pulumi.Input<string>;
     }
 
     /**
-     * Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and optional attribute filters to narrow which containers are tracked.
+     * A group of key-value filters used to narrow which containers are tracked. A container matches the group only if it matches every filter in the group.
+     */
+    export interface ContainerAssociationContainerAttributeFilterGroupArgs {
+        /**
+         * The filters in this group. A container matches the group only if it matches every filter in the list. You can specify 1 to 10 filters.
+         */
+        attributeFilters?: pulumi.Input<pulumi.Input<inputs.networkfirewall.ContainerAssociationContainerAttributePredicateArgs>[] | undefined>;
+    }
+
+    /**
+     * A key-value filter pair used in attribute filter groups to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key namespace isn't case sensitive. The value can be an exact value or a wildcard pattern. To exclude containers that match the value, set Negated to true.
+     */
+    export interface ContainerAssociationContainerAttributePredicateArgs {
+        /**
+         * The attribute key to filter on. For Amazon EKS, specify namespace to filter by namespace, or specify a Kubernetes label key. The key namespace isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards. The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), and forward slashes (/).
+         */
+        key: pulumi.Input<string>;
+        /**
+         * Specifies whether to exclude containers that match the filter. If true, a container matches when it has the attribute key and its value doesn't match Value. The default is false. A container that doesn't have the attribute key never matches the filter, whether or not it is negated.
+         */
+        negated?: pulumi.Input<boolean | undefined>;
+        /**
+         * The attribute value to match. You can specify an exact value, such as payments-api, or a wildcard pattern, such as payments-*. The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (-), underscores (_), periods (.), forward slashes (/), colons (:), asterisks (*), and backslashes (\). An asterisk matches zero or more characters, and the pattern must match the entire value. Matching is case sensitive. To match a literal asterisk, use \*. To match a literal backslash, use \\. A value can contain at most 10 unescaped asterisks and can't end with a single unescaped backslash.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    /**
+     * Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and either optional attribute filters or optional attribute filter groups to narrow which containers are tracked.
      */
     export interface ContainerAssociationContainerMonitoringConfigurationArgs {
         /**
-         * Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+         * Groups of key-value filters that select which containers are tracked. A container is tracked if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+         */
+        attributeFilterGroups?: pulumi.Input<pulumi.Input<inputs.networkfirewall.ContainerAssociationContainerAttributeFilterGroupArgs>[] | undefined>;
+        /**
+         * Key-value pairs that filter which containers are tracked. A container is tracked only if it matches every filter in the list. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
          */
         attributeFilters?: pulumi.Input<pulumi.Input<inputs.networkfirewall.ContainerAssociationContainerAttributeArgs>[] | undefined>;
         /**
@@ -88788,6 +94684,7 @@ export namespace observabilityadmin {
          */
         destinationLogsConfiguration?: pulumi.Input<inputs.observabilityadmin.OrganizationCentralizationRuleDestinationLogsConfigurationArgs | undefined>;
         destinationMetricsConfiguration?: pulumi.Input<inputs.observabilityadmin.OrganizationCentralizationRuleDestinationMetricsConfigurationArgs | undefined>;
+        destinationProfilesConfiguration?: pulumi.Input<inputs.observabilityadmin.OrganizationCentralizationRuleDestinationProfilesConfigurationArgs | undefined>;
         /**
          * The primary destination region to which telemetry data should be centralized.
          */
@@ -88808,6 +94705,7 @@ export namespace observabilityadmin {
          */
         sourceLogsConfiguration?: pulumi.Input<inputs.observabilityadmin.OrganizationCentralizationRuleSourceLogsConfigurationArgs | undefined>;
         sourceMetricsConfiguration?: pulumi.Input<inputs.observabilityadmin.OrganizationCentralizationRuleSourceMetricsConfigurationArgs | undefined>;
+        sourceProfilesConfiguration?: pulumi.Input<inputs.observabilityadmin.OrganizationCentralizationRuleSourceProfilesConfigurationArgs | undefined>;
     }
 
     export interface OrganizationCentralizationRuleDestinationLogsConfigurationArgs {
@@ -88829,6 +94727,10 @@ export namespace observabilityadmin {
 
     export interface OrganizationCentralizationRuleDestinationMetricsConfigurationArgs {
         backupConfiguration?: pulumi.Input<inputs.observabilityadmin.OrganizationCentralizationRuleMetricsBackupConfigurationArgs | undefined>;
+    }
+
+    export interface OrganizationCentralizationRuleDestinationProfilesConfigurationArgs {
+        backupConfiguration?: pulumi.Input<inputs.observabilityadmin.OrganizationCentralizationRuleProfilesBackupConfigurationArgs | undefined>;
     }
 
     export interface OrganizationCentralizationRuleLogGroupNameConfigurationArgs {
@@ -88866,7 +94768,15 @@ export namespace observabilityadmin {
         region: pulumi.Input<string>;
     }
 
+    export interface OrganizationCentralizationRuleProfilesBackupConfigurationArgs {
+        region: pulumi.Input<string>;
+    }
+
     export interface OrganizationCentralizationRuleSourceLogsConfigurationArgs {
+        /**
+         * Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+         */
+        centralizeWithDataProtection?: pulumi.Input<enums.observabilityadmin.OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection | undefined>;
         dataSourceSelectionCriteria?: pulumi.Input<string | undefined>;
         /**
          * A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.
@@ -88880,6 +94790,10 @@ export namespace observabilityadmin {
 
     export interface OrganizationCentralizationRuleSourceMetricsConfigurationArgs {
         metricsSelectionCriteria?: pulumi.Input<string | undefined>;
+    }
+
+    export interface OrganizationCentralizationRuleSourceProfilesConfigurationArgs {
+        profilesSelectionCriteria?: pulumi.Input<string | undefined>;
     }
 
     export interface OrganizationCentralizationRuleTagPropagationConfigurationArgs {
@@ -89994,7 +95908,7 @@ export namespace odb {
         /**
          * The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
          */
-        value?: pulumi.Input<string | undefined>;
+        value: pulumi.Input<string>;
     }
 
 }
@@ -126211,6 +132125,38 @@ export namespace quicksight {
 
 export namespace ram {
     /**
+     * Specifies a template parameter name and its associated values for a managed permission.
+     */
+    export interface PermissionAssociationPermissionTemplateParameterArgs {
+        /**
+         * The name of the template parameter.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * The values for the template parameter.
+         */
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    /**
+     * A template parameter declared by a customer managed permission's policy template. The name is used as the placeholder in the policy template using the syntax @{parameterName}.
+     */
+    export interface PermissionTemplateParameterDeclarationArgs {
+        /**
+         * A description of the template parameter that helps consumers understand what value to provide.
+         */
+        description: pulumi.Input<string>;
+        /**
+         * The name of the template parameter.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+         */
+        type: pulumi.Input<enums.ram.PermissionTemplateParameterDeclarationType>;
+    }
+
+    /**
      * The configuration for a resource share.
      */
     export interface ResourceShareConfigurationArgs {
@@ -126222,6 +132168,34 @@ export namespace ram {
          * Specifies whether the consumer account retains access to the resource share after leaving the organization.
          */
         retainSharingOnAccountLeaveOrganization?: pulumi.Input<boolean | undefined>;
+    }
+
+    /**
+     * Specifies a permission ARN and its template parameters for a resource share.
+     */
+    export interface ResourceSharePermissionArnTemplateParametersArgs {
+        /**
+         * The Amazon Resource Name (ARN) of the permission.
+         */
+        permissionArn: pulumi.Input<string>;
+        /**
+         * The template parameters for the permission.
+         */
+        permissionTemplateParameters?: pulumi.Input<pulumi.Input<inputs.ram.ResourceSharePermissionTemplateParameterArgs>[] | undefined>;
+    }
+
+    /**
+     * A single template parameter name and its values for a managed permission.
+     */
+    export interface ResourceSharePermissionTemplateParameterArgs {
+        /**
+         * The name of the template parameter.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * The values for the template parameter.
+         */
+        values: pulumi.Input<pulumi.Input<string>[]>;
     }
 
 }
@@ -127383,6 +133357,25 @@ export namespace resiliencehubv2 {
         bucketPath: pulumi.Input<string>;
     }
 
+    export interface TestTemplateActionArgs {
+        /**
+         * The AWS FIS action ID, for example aws:ec2:stop-instances.
+         */
+        actionId: pulumi.Input<string>;
+        /**
+         * A name for the action, unique within the template.
+         */
+        actionName: pulumi.Input<string>;
+        /**
+         * The AWS FIS action parameters.
+         */
+        parameters?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * The names of the actions that must finish before this action starts.
+         */
+        startAfter?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
 }
 
 export namespace resourceexplorer2 {
@@ -128179,7 +134172,7 @@ export namespace route53resolver {
          */
         autoAllowlistFirewallDomainListId?: pulumi.Input<string | undefined>;
         /**
-         * Optional ID of a domain list in this account whose domains DNS Firewall copies onto the rule's domain list after it creates the rule. It must be a standard, regional list that you own. When the stack creates the rule, it waits while the source is importing or updating, and fails if the source is in a terminal state other than COMPLETE. If the stack operation that creates the rule group also creates the source list with Domains, add a DependsOn on the list: with a Ref alone, CloudFormation can start the rule group before the list's domains are added, and the stack can then fail or the rule can copy none of them. DNS Firewall uses it only for that copy: changing or removing it later does not modify the rule, which keeps reporting the ID it was created with. Drift detection reports a changed or added ID until the template matches the rule again; it does not report a removed ID. When the stack creates the rule, it also waits for the copy: the operation stays in progress until GetFirewallDomainList on AutoAllowlistFirewallDomainListId reports COMPLETE, and fails, rolling the change back, if the copy ends in COMPLETE_IMPORT_FAILED; this needs the route53resolver:GetFirewallDomainList permission. While the copy runs, the rule allows only the domains copied so far, so when you replace a rule that allows the source list, keep that rule in the same update and remove it in a later stack update. If the rule group already has an AutoAllowlist rule, for example one created with the console, the stack takes that rule over instead: it changes at most its Priority, reads no source, copies nothing and does not wait, and the rule keeps its own domain list; a template whose ImportFromFirewallDomainListId differs from the one that rule was created with is rejected. Before you remove a rule that allows the source list, add those domains to the AutoAllowlistFirewallDomainListId list with UpdateFirewallDomains.
+         * Optional ID of a domain list in this account whose domains DNS Firewall copies onto the rule's domain list after it creates the rule. It must be a standard, regional list that you own. When the stack creates the rule, it waits while the source is importing or updating, and fails if the source is in a terminal state other than COMPLETE. If the stack operation that creates the rule group also creates the source list with Domains, add a DependsOn on the list: with a Ref alone, CloudFormation can start the rule group before the list's domains are added, and the stack can then fail or the rule can copy none of them. DNS Firewall uses it only for that copy: changing or removing it later does not modify the rule, which keeps reporting the ID it was created with. Drift detection reports a changed or added ID until the template matches the rule again; it does not report a removed ID. When the stack creates the rule, it also waits for the copy, which needs the route53resolver:GetFirewallDomainList permission. In CloudFormation's standard mode, an update that adds the rule, and a create of a rule group that has a DependsOn on every resource in the same stack that it references, stay in progress until GetFirewallDomainList on AutoAllowlistFirewallDomainListId reports COMPLETE, for up to 6 hours counted from the start of that create or update, and fail if the copy ends in COMPLETE_IMPORT_FAILED or does not finish in time; the stack then rolls the change back unless rollback is turned off. Without those DependsOn entries, CloudFormation can start the create before the resources the rule group references finish, and the create can then complete even if the copy fails. In CloudFormation express mode, the stack can complete while the copy continues. In both cases the stack does not report how the copy ends: check that GetFirewallDomainList on AutoAllowlistFirewallDomainListId reports a Status of COMPLETE. While the copy runs, the rule allows only the domains copied so far, so when you replace a rule that allows the source list, keep that rule in the same update and remove it in a later stack update. If the rule group already has an AutoAllowlist rule, for example one created with the console, the stack takes that rule over instead: it changes at most its Priority, reads no source, copies nothing and does not wait, and the rule keeps its own domain list; a template whose ImportFromFirewallDomainListId differs from the one that rule was created with is rejected. Before you remove a rule that allows the source list, add those domains to the AutoAllowlistFirewallDomainListId list with UpdateFirewallDomains.
          */
         importFromFirewallDomainListId?: pulumi.Input<string | undefined>;
         /**
@@ -131301,6 +137294,20 @@ export namespace s3tables {
          * The ARN of the destination table bucket
          */
         destinationTableBucketArn: pulumi.Input<string>;
+        /**
+         * The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.
+         */
+        metrics?: pulumi.Input<inputs.s3tables.TableBucketReplicationMetricsArgs | undefined>;
+    }
+
+    /**
+     * Specifies the replication metrics configuration for a destination.
+     */
+    export interface TableBucketReplicationMetricsArgs {
+        /**
+         * The status of the replication metrics configuration.
+         */
+        status: pulumi.Input<enums.s3tables.TableBucketReplicationMetricsStatus>;
     }
 
     /**
@@ -131613,11 +137620,42 @@ export namespace s3vectors {
     }
 
     /**
+     * Describes where logs are stored and the prefix that Amazon S3 assigns to all log object keys for a vector bucket.
+     */
+    export interface VectorBucketLoggingConfigurationArgs {
+        /**
+         * The name of the general purpose bucket that logs are delivered to. The bucket must be in the same AWS Region and owned by the same AWS account as the vector bucket. The bucket can't use SSE-KMS or DSSE-KMS default encryption, can't have S3 Object Lock enabled, and can't have Requester Pays enabled. You can deliver logs from multiple vector buckets to the same target bucket. In this case, choose a different TargetPrefix for each vector bucket so that you can tell their log objects apart.
+         */
+        targetBucket: pulumi.Input<string>;
+        targetObjectKeyFormat: pulumi.Input<inputs.s3vectors.VectorBucketTargetObjectKeyFormatArgs>;
+        /**
+         * The prefix for the keys of the log objects that are delivered to the target bucket.
+         */
+        targetPrefix: pulumi.Input<string>;
+    }
+
+    /**
+     * Amazon S3 keys for log objects are partitioned in the following format: [TargetPrefix][SourceAccountId]/[SourceRegion]/[SourceVectorBucket]/[YYYY]/[MM]/[DD]/[YYYY]-[MM]-[DD]-[hh]-[mm]-[ss]-[UniqueString]
+     */
+    export interface VectorBucketPartitionedPrefixArgs {
+        /**
+         * The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+         */
+        partitionDateSource: pulumi.Input<enums.s3vectors.VectorBucketPartitionedPrefixPartitionDateSource>;
+    }
+
+    /**
      * A policy document containing permissions to add to the specified vector bucket. In IAM, you must provide policy documents in JSON format. However, in CloudFormation you can provide the policy in JSON or YAML format because CloudFormation converts YAML to JSON before submitting it to IAM.
      */
     export interface VectorBucketPolicyPolicyArgs {
     }
 
+    /**
+     * The key format of the log objects. Only PartitionedPrefix is supported.
+     */
+    export interface VectorBucketTargetObjectKeyFormatArgs {
+        partitionedPrefix: pulumi.Input<inputs.s3vectors.VectorBucketPartitionedPrefixArgs>;
+    }
 }
 
 export namespace sagemaker {
@@ -131992,9 +138030,14 @@ export namespace sagemaker {
      */
     export interface ClusterAutoPatchConfigArgs {
         deploymentConfig?: pulumi.Input<inputs.sagemaker.ClusterDeploymentConfigArgs | undefined>;
+        drainPolicy?: pulumi.Input<inputs.sagemaker.ClusterDrainPolicyArgs | undefined>;
+        /**
+         * The maximum time, in seconds, that automatic patching waits for instances to become idle after a scheduled patch starts. Applies only to the WhenIdle and WhenAllIdle strategies. The default is 86400 (24 hours).
+         */
+        idleWaitWindowInSeconds?: pulumi.Input<number | undefined>;
         patchSchedule?: pulumi.Input<inputs.sagemaker.ClusterPatchScheduleArgs | undefined>;
         /**
-         * The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+         * The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
          */
         patchingStrategy: pulumi.Input<enums.sagemaker.ClusterAutoPatchConfigPatchingStrategy>;
     }
@@ -132045,6 +138088,20 @@ export namespace sagemaker {
          * The duration in seconds that SageMaker waits before updating more instances in the cluster.
          */
         waitIntervalInSeconds?: pulumi.Input<number | undefined>;
+    }
+
+    /**
+     * Specifies how pods are evicted from an instance before it is patched with the DrainFirst strategy. Valid only when PatchingStrategy is DrainFirst.
+     */
+    export interface ClusterDrainPolicyArgs {
+        /**
+         * The maximum time, in seconds, to wait for the pods on an instance to drain. The default is 3600 (1 hour).
+         */
+        drainTimeoutInSeconds?: pulumi.Input<number | undefined>;
+        /**
+         * The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.
+         */
+        onDrainTimeout?: pulumi.Input<enums.sagemaker.ClusterDrainPolicyOnDrainTimeout | undefined>;
     }
 
     /**
@@ -132104,6 +138161,10 @@ export namespace sagemaker {
          * The number of instances that are currently in the instance group of a SageMaker HyperPod cluster.
          */
         currentCount?: pulumi.Input<number | undefined>;
+        /**
+         * The deployment configuration that SageMaker uses to update the instance group when its ImageId or ImageReleaseVersion changes in a stack update. It is passed to the UpdateClusterSoftware call, which then updates instances in batches and can roll back on CloudWatch alarms. Without it, all instances in the group are updated at once. Instance groups whose AMI changes in the same stack update must use the same DeploymentConfig. Not applied when the cluster or instance group is created.
+         */
+        deploymentConfig?: pulumi.Input<inputs.sagemaker.ClusterDeploymentConfigArgs | undefined>;
         executionRole: pulumi.Input<string>;
         imageId?: pulumi.Input<string | undefined>;
         /**
@@ -133184,7 +139245,7 @@ export namespace sagemaker {
          */
         sageMakerImageArn?: pulumi.Input<string | undefined>;
         /**
-         * The Amazon Resource Name (ARN) of the image version created on the instance.
+         * The Amazon Resource Name (ARN) of the image version created on the instance. To clear the value set for <code>SageMakerImageVersionArn</code>, pass <code>None</code> as the value.
          */
         sageMakerImageVersionArn?: pulumi.Input<string | undefined>;
         /**
@@ -141917,6 +147978,28 @@ export namespace ses {
     }
 
     /**
+     * An object that defines the message threading options for emails that you send using the configuration set. When message threading is enabled, replies from your recipients go to the Mail Manager rule set that you specify.
+     */
+    export interface ConfigurationSetMessageThreadingArgs {
+        /**
+         * The ARN of the Mail Manager rule set that processes the replies. This value is required when Status is ENABLED.
+         */
+        replyRuleSetArn?: pulumi.Input<string | undefined>;
+        /**
+         * The display name of the Reply-To address.
+         */
+        replyToDisplayName?: pulumi.Input<string | undefined>;
+        /**
+         * The prefix of the local part of the Reply-To address. It must start and end with a letter or digit.
+         */
+        replyToLocalPartPrefix?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether message threading is enabled for the configuration set.
+         */
+        status: pulumi.Input<enums.ses.ConfigurationSetMessageThreadingStatus>;
+    }
+
+    /**
      * An object that defines whether or not Amazon SES collects reputation metrics for the emails that you send that use the configuration set.
      */
     export interface ConfigurationSetReputationOptionsArgs {
@@ -141996,6 +148079,7 @@ export namespace ses {
          * The https policy to use for tracking open and click events.
          */
         httpsPolicy?: pulumi.Input<string | undefined>;
+        messageThreading?: pulumi.Input<inputs.ses.ConfigurationSetMessageThreadingArgs | undefined>;
     }
 
     /**
@@ -142151,6 +148235,16 @@ export namespace ses {
         headerValue: pulumi.Input<string>;
     }
 
+    export interface MailManagerRuleSetAgentCoreHarnessReplyEngineArgs {
+        agentHarnessArn: pulumi.Input<string>;
+        harnessQualifier?: pulumi.Input<string | undefined>;
+    }
+
+    export interface MailManagerRuleSetAgentCoreRuntimeReplyEngineArgs {
+        agentRuntimeArn: pulumi.Input<string>;
+        runtimeQualifier?: pulumi.Input<string | undefined>;
+    }
+
     export interface MailManagerRuleSetAnalysisArgs {
         analyzer: pulumi.Input<string>;
         resultField: pulumi.Input<string>;
@@ -142195,6 +148289,10 @@ export namespace ses {
         roleArn: pulumi.Input<string>;
     }
 
+    export interface MailManagerRuleSetLambdaReplyEngineArgs {
+        functionArn: pulumi.Input<string>;
+    }
+
     export interface MailManagerRuleSetRelayActionArgs {
         actionFailurePolicy?: pulumi.Input<enums.ses.MailManagerRuleSetActionFailurePolicy | undefined>;
         mailFrom?: pulumi.Input<enums.ses.MailManagerRuleSetMailFrom | undefined>;
@@ -142205,11 +148303,32 @@ export namespace ses {
         replaceWith?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
+    export interface MailManagerRuleSetReplyActionArgs {
+        actionFailurePolicy?: pulumi.Input<enums.ses.MailManagerRuleSetActionFailurePolicy | undefined>;
+        configurationSetName?: pulumi.Input<string | undefined>;
+        engine: pulumi.Input<inputs.ses.MailManagerRuleSetReplyEngine0PropertiesArgs | inputs.ses.MailManagerRuleSetReplyEngine1PropertiesArgs | inputs.ses.MailManagerRuleSetReplyEngine2PropertiesArgs>;
+        fromEmailAddress: pulumi.Input<string>;
+        retryTimeMinutes?: pulumi.Input<number | undefined>;
+        roleArn: pulumi.Input<string>;
+    }
+
+    export interface MailManagerRuleSetReplyEngine0PropertiesArgs {
+        lambda: pulumi.Input<inputs.ses.MailManagerRuleSetLambdaReplyEngineArgs>;
+    }
+
+    export interface MailManagerRuleSetReplyEngine1PropertiesArgs {
+        agentCoreRuntime: pulumi.Input<inputs.ses.MailManagerRuleSetAgentCoreRuntimeReplyEngineArgs>;
+    }
+
+    export interface MailManagerRuleSetReplyEngine2PropertiesArgs {
+        agentCoreHarness: pulumi.Input<inputs.ses.MailManagerRuleSetAgentCoreHarnessReplyEngineArgs>;
+    }
+
     export interface MailManagerRuleSetRuleArgs {
         /**
          * The list of actions to execute when the conditions match the incoming email, and none of the "unless conditions" match.
          */
-        actions: pulumi.Input<pulumi.Input<inputs.ses.MailManagerRuleSetRuleAction0PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction1PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction2PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction3PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction4PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction5PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction6PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction7PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction8PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction9PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction10PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction11PropertiesArgs>[]>;
+        actions: pulumi.Input<pulumi.Input<inputs.ses.MailManagerRuleSetRuleAction0PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction1PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction2PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction3PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction4PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction5PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction6PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction7PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction8PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction9PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction10PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction11PropertiesArgs | inputs.ses.MailManagerRuleSetRuleAction12PropertiesArgs>[]>;
         /**
          * The conditions of this rule. All conditions must match the email for the actions to be executed. An empty list of conditions means that all emails match, but are still subject to any "unless conditions"
          */
@@ -142234,6 +148353,10 @@ export namespace ses {
 
     export interface MailManagerRuleSetRuleAction11PropertiesArgs {
         invokeLambda: pulumi.Input<inputs.ses.MailManagerRuleSetInvokeLambdaActionArgs>;
+    }
+
+    export interface MailManagerRuleSetRuleAction12PropertiesArgs {
+        reply: pulumi.Input<inputs.ses.MailManagerRuleSetReplyActionArgs>;
     }
 
     export interface MailManagerRuleSetRuleAction1PropertiesArgs {

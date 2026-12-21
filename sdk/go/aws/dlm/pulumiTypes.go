@@ -401,6 +401,165 @@ func (o LifecyclePolicyArchiveRulePtrOutput) RetainRule() LifecyclePolicyArchive
 	}).(LifecyclePolicyArchiveRetainRulePtrOutput)
 }
 
+// **[Multi-Availability Zone policies only]** Specifies how often the policy copies snapshots to the destination Regions.
+type LifecyclePolicyCopyInterval struct {
+	// The interval between cross-Region copies. The minimum is 1.
+	Interval int `pulumi:"interval"`
+	// The unit of time in which to measure the **Interval**. For example, to copy snapshots every 4 hours, specify `Interval=4` and `IntervalUnit=HOURS`.
+	IntervalUnit string `pulumi:"intervalUnit"`
+}
+
+// LifecyclePolicyCopyIntervalInput is an input type that accepts LifecyclePolicyCopyIntervalArgs and LifecyclePolicyCopyIntervalOutput values.
+// You can construct a concrete instance of `LifecyclePolicyCopyIntervalInput` via:
+//
+//	LifecyclePolicyCopyIntervalArgs{...}
+type LifecyclePolicyCopyIntervalInput interface {
+	pulumi.Input
+
+	ToLifecyclePolicyCopyIntervalOutput() LifecyclePolicyCopyIntervalOutput
+	ToLifecyclePolicyCopyIntervalOutputWithContext(context.Context) LifecyclePolicyCopyIntervalOutput
+}
+
+// **[Multi-Availability Zone policies only]** Specifies how often the policy copies snapshots to the destination Regions.
+type LifecyclePolicyCopyIntervalArgs struct {
+	// The interval between cross-Region copies. The minimum is 1.
+	Interval pulumi.IntInput `pulumi:"interval"`
+	// The unit of time in which to measure the **Interval**. For example, to copy snapshots every 4 hours, specify `Interval=4` and `IntervalUnit=HOURS`.
+	IntervalUnit pulumi.StringInput `pulumi:"intervalUnit"`
+}
+
+func (LifecyclePolicyCopyIntervalArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LifecyclePolicyCopyInterval)(nil)).Elem()
+}
+
+func (i LifecyclePolicyCopyIntervalArgs) ToLifecyclePolicyCopyIntervalOutput() LifecyclePolicyCopyIntervalOutput {
+	return i.ToLifecyclePolicyCopyIntervalOutputWithContext(context.Background())
+}
+
+func (i LifecyclePolicyCopyIntervalArgs) ToLifecyclePolicyCopyIntervalOutputWithContext(ctx context.Context) LifecyclePolicyCopyIntervalOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LifecyclePolicyCopyIntervalOutput)
+}
+
+func (i LifecyclePolicyCopyIntervalArgs) ToLifecyclePolicyCopyIntervalPtrOutput() LifecyclePolicyCopyIntervalPtrOutput {
+	return i.ToLifecyclePolicyCopyIntervalPtrOutputWithContext(context.Background())
+}
+
+func (i LifecyclePolicyCopyIntervalArgs) ToLifecyclePolicyCopyIntervalPtrOutputWithContext(ctx context.Context) LifecyclePolicyCopyIntervalPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LifecyclePolicyCopyIntervalOutput).ToLifecyclePolicyCopyIntervalPtrOutputWithContext(ctx)
+}
+
+// LifecyclePolicyCopyIntervalPtrInput is an input type that accepts LifecyclePolicyCopyIntervalArgs, LifecyclePolicyCopyIntervalPtr and LifecyclePolicyCopyIntervalPtrOutput values.
+// You can construct a concrete instance of `LifecyclePolicyCopyIntervalPtrInput` via:
+//
+//	        LifecyclePolicyCopyIntervalArgs{...}
+//
+//	or:
+//
+//	        nil
+type LifecyclePolicyCopyIntervalPtrInput interface {
+	pulumi.Input
+
+	ToLifecyclePolicyCopyIntervalPtrOutput() LifecyclePolicyCopyIntervalPtrOutput
+	ToLifecyclePolicyCopyIntervalPtrOutputWithContext(context.Context) LifecyclePolicyCopyIntervalPtrOutput
+}
+
+type lifecyclePolicyCopyIntervalPtrType LifecyclePolicyCopyIntervalArgs
+
+func LifecyclePolicyCopyIntervalPtr(v *LifecyclePolicyCopyIntervalArgs) LifecyclePolicyCopyIntervalPtrInput {
+	return (*lifecyclePolicyCopyIntervalPtrType)(v)
+}
+
+func (*lifecyclePolicyCopyIntervalPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LifecyclePolicyCopyInterval)(nil)).Elem()
+}
+
+func (i *lifecyclePolicyCopyIntervalPtrType) ToLifecyclePolicyCopyIntervalPtrOutput() LifecyclePolicyCopyIntervalPtrOutput {
+	return i.ToLifecyclePolicyCopyIntervalPtrOutputWithContext(context.Background())
+}
+
+func (i *lifecyclePolicyCopyIntervalPtrType) ToLifecyclePolicyCopyIntervalPtrOutputWithContext(ctx context.Context) LifecyclePolicyCopyIntervalPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LifecyclePolicyCopyIntervalPtrOutput)
+}
+
+// **[Multi-Availability Zone policies only]** Specifies how often the policy copies snapshots to the destination Regions.
+type LifecyclePolicyCopyIntervalOutput struct{ *pulumi.OutputState }
+
+func (LifecyclePolicyCopyIntervalOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LifecyclePolicyCopyInterval)(nil)).Elem()
+}
+
+func (o LifecyclePolicyCopyIntervalOutput) ToLifecyclePolicyCopyIntervalOutput() LifecyclePolicyCopyIntervalOutput {
+	return o
+}
+
+func (o LifecyclePolicyCopyIntervalOutput) ToLifecyclePolicyCopyIntervalOutputWithContext(ctx context.Context) LifecyclePolicyCopyIntervalOutput {
+	return o
+}
+
+func (o LifecyclePolicyCopyIntervalOutput) ToLifecyclePolicyCopyIntervalPtrOutput() LifecyclePolicyCopyIntervalPtrOutput {
+	return o.ToLifecyclePolicyCopyIntervalPtrOutputWithContext(context.Background())
+}
+
+func (o LifecyclePolicyCopyIntervalOutput) ToLifecyclePolicyCopyIntervalPtrOutputWithContext(ctx context.Context) LifecyclePolicyCopyIntervalPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LifecyclePolicyCopyInterval) *LifecyclePolicyCopyInterval {
+		return &v
+	}).(LifecyclePolicyCopyIntervalPtrOutput)
+}
+
+// The interval between cross-Region copies. The minimum is 1.
+func (o LifecyclePolicyCopyIntervalOutput) Interval() pulumi.IntOutput {
+	return o.ApplyT(func(v LifecyclePolicyCopyInterval) int { return v.Interval }).(pulumi.IntOutput)
+}
+
+// The unit of time in which to measure the **Interval**. For example, to copy snapshots every 4 hours, specify `Interval=4` and `IntervalUnit=HOURS`.
+func (o LifecyclePolicyCopyIntervalOutput) IntervalUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v LifecyclePolicyCopyInterval) string { return v.IntervalUnit }).(pulumi.StringOutput)
+}
+
+type LifecyclePolicyCopyIntervalPtrOutput struct{ *pulumi.OutputState }
+
+func (LifecyclePolicyCopyIntervalPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LifecyclePolicyCopyInterval)(nil)).Elem()
+}
+
+func (o LifecyclePolicyCopyIntervalPtrOutput) ToLifecyclePolicyCopyIntervalPtrOutput() LifecyclePolicyCopyIntervalPtrOutput {
+	return o
+}
+
+func (o LifecyclePolicyCopyIntervalPtrOutput) ToLifecyclePolicyCopyIntervalPtrOutputWithContext(ctx context.Context) LifecyclePolicyCopyIntervalPtrOutput {
+	return o
+}
+
+func (o LifecyclePolicyCopyIntervalPtrOutput) Elem() LifecyclePolicyCopyIntervalOutput {
+	return o.ApplyT(func(v *LifecyclePolicyCopyInterval) LifecyclePolicyCopyInterval {
+		if v != nil {
+			return *v
+		}
+		var ret LifecyclePolicyCopyInterval
+		return ret
+	}).(LifecyclePolicyCopyIntervalOutput)
+}
+
+// The interval between cross-Region copies. The minimum is 1.
+func (o LifecyclePolicyCopyIntervalPtrOutput) Interval() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *LifecyclePolicyCopyInterval) *int {
+		if v == nil {
+			return nil
+		}
+		return &v.Interval
+	}).(pulumi.IntPtrOutput)
+}
+
+// The unit of time in which to measure the **Interval**. For example, to copy snapshots every 4 hours, specify `Interval=4` and `IntervalUnit=HOURS`.
+func (o LifecyclePolicyCopyIntervalPtrOutput) IntervalUnit() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *LifecyclePolicyCopyInterval) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.IntervalUnit
+	}).(pulumi.StringPtrOutput)
+}
+
 // The creation rule.
 type LifecyclePolicyCreateRule struct {
 	// The schedule, as a Cron expression. The schedule interval must be between 1 hour and 1 year.
@@ -785,6 +944,165 @@ func (o LifecyclePolicyCrossRegionCopyActionArrayOutput) Index(i pulumi.IntInput
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) LifecyclePolicyCrossRegionCopyAction {
 		return vs[0].([]LifecyclePolicyCrossRegionCopyAction)[vs[1].(int)]
 	}).(LifecyclePolicyCrossRegionCopyActionOutput)
+}
+
+// **[Multi-Availability Zone policies only]** Cross-Region copy configuration. Both `CopyInterval` and `Destinations` are required when set. Specify `{}` to disable cross-Region copying; omit to keep the current setting.
+type LifecyclePolicyCrossRegionCopyConfiguration struct {
+	CopyInterval *LifecyclePolicyCopyInterval `pulumi:"copyInterval"`
+	// The destination Regions for the snapshot copies. You can specify up to 3 destination Regions. Each Region can be specified only once.
+	Destinations []LifecyclePolicyCrossRegionCopyTarget `pulumi:"destinations"`
+}
+
+// LifecyclePolicyCrossRegionCopyConfigurationInput is an input type that accepts LifecyclePolicyCrossRegionCopyConfigurationArgs and LifecyclePolicyCrossRegionCopyConfigurationOutput values.
+// You can construct a concrete instance of `LifecyclePolicyCrossRegionCopyConfigurationInput` via:
+//
+//	LifecyclePolicyCrossRegionCopyConfigurationArgs{...}
+type LifecyclePolicyCrossRegionCopyConfigurationInput interface {
+	pulumi.Input
+
+	ToLifecyclePolicyCrossRegionCopyConfigurationOutput() LifecyclePolicyCrossRegionCopyConfigurationOutput
+	ToLifecyclePolicyCrossRegionCopyConfigurationOutputWithContext(context.Context) LifecyclePolicyCrossRegionCopyConfigurationOutput
+}
+
+// **[Multi-Availability Zone policies only]** Cross-Region copy configuration. Both `CopyInterval` and `Destinations` are required when set. Specify `{}` to disable cross-Region copying; omit to keep the current setting.
+type LifecyclePolicyCrossRegionCopyConfigurationArgs struct {
+	CopyInterval LifecyclePolicyCopyIntervalPtrInput `pulumi:"copyInterval"`
+	// The destination Regions for the snapshot copies. You can specify up to 3 destination Regions. Each Region can be specified only once.
+	Destinations LifecyclePolicyCrossRegionCopyTargetArrayInput `pulumi:"destinations"`
+}
+
+func (LifecyclePolicyCrossRegionCopyConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LifecyclePolicyCrossRegionCopyConfiguration)(nil)).Elem()
+}
+
+func (i LifecyclePolicyCrossRegionCopyConfigurationArgs) ToLifecyclePolicyCrossRegionCopyConfigurationOutput() LifecyclePolicyCrossRegionCopyConfigurationOutput {
+	return i.ToLifecyclePolicyCrossRegionCopyConfigurationOutputWithContext(context.Background())
+}
+
+func (i LifecyclePolicyCrossRegionCopyConfigurationArgs) ToLifecyclePolicyCrossRegionCopyConfigurationOutputWithContext(ctx context.Context) LifecyclePolicyCrossRegionCopyConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LifecyclePolicyCrossRegionCopyConfigurationOutput)
+}
+
+func (i LifecyclePolicyCrossRegionCopyConfigurationArgs) ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutput() LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+	return i.ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i LifecyclePolicyCrossRegionCopyConfigurationArgs) ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutputWithContext(ctx context.Context) LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LifecyclePolicyCrossRegionCopyConfigurationOutput).ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutputWithContext(ctx)
+}
+
+// LifecyclePolicyCrossRegionCopyConfigurationPtrInput is an input type that accepts LifecyclePolicyCrossRegionCopyConfigurationArgs, LifecyclePolicyCrossRegionCopyConfigurationPtr and LifecyclePolicyCrossRegionCopyConfigurationPtrOutput values.
+// You can construct a concrete instance of `LifecyclePolicyCrossRegionCopyConfigurationPtrInput` via:
+//
+//	        LifecyclePolicyCrossRegionCopyConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type LifecyclePolicyCrossRegionCopyConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutput() LifecyclePolicyCrossRegionCopyConfigurationPtrOutput
+	ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutputWithContext(context.Context) LifecyclePolicyCrossRegionCopyConfigurationPtrOutput
+}
+
+type lifecyclePolicyCrossRegionCopyConfigurationPtrType LifecyclePolicyCrossRegionCopyConfigurationArgs
+
+func LifecyclePolicyCrossRegionCopyConfigurationPtr(v *LifecyclePolicyCrossRegionCopyConfigurationArgs) LifecyclePolicyCrossRegionCopyConfigurationPtrInput {
+	return (*lifecyclePolicyCrossRegionCopyConfigurationPtrType)(v)
+}
+
+func (*lifecyclePolicyCrossRegionCopyConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**LifecyclePolicyCrossRegionCopyConfiguration)(nil)).Elem()
+}
+
+func (i *lifecyclePolicyCrossRegionCopyConfigurationPtrType) ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutput() LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+	return i.ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *lifecyclePolicyCrossRegionCopyConfigurationPtrType) ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutputWithContext(ctx context.Context) LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(LifecyclePolicyCrossRegionCopyConfigurationPtrOutput)
+}
+
+// **[Multi-Availability Zone policies only]** Cross-Region copy configuration. Both `CopyInterval` and `Destinations` are required when set. Specify `{}` to disable cross-Region copying; omit to keep the current setting.
+type LifecyclePolicyCrossRegionCopyConfigurationOutput struct{ *pulumi.OutputState }
+
+func (LifecyclePolicyCrossRegionCopyConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LifecyclePolicyCrossRegionCopyConfiguration)(nil)).Elem()
+}
+
+func (o LifecyclePolicyCrossRegionCopyConfigurationOutput) ToLifecyclePolicyCrossRegionCopyConfigurationOutput() LifecyclePolicyCrossRegionCopyConfigurationOutput {
+	return o
+}
+
+func (o LifecyclePolicyCrossRegionCopyConfigurationOutput) ToLifecyclePolicyCrossRegionCopyConfigurationOutputWithContext(ctx context.Context) LifecyclePolicyCrossRegionCopyConfigurationOutput {
+	return o
+}
+
+func (o LifecyclePolicyCrossRegionCopyConfigurationOutput) ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutput() LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+	return o.ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o LifecyclePolicyCrossRegionCopyConfigurationOutput) ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutputWithContext(ctx context.Context) LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v LifecyclePolicyCrossRegionCopyConfiguration) *LifecyclePolicyCrossRegionCopyConfiguration {
+		return &v
+	}).(LifecyclePolicyCrossRegionCopyConfigurationPtrOutput)
+}
+
+func (o LifecyclePolicyCrossRegionCopyConfigurationOutput) CopyInterval() LifecyclePolicyCopyIntervalPtrOutput {
+	return o.ApplyT(func(v LifecyclePolicyCrossRegionCopyConfiguration) *LifecyclePolicyCopyInterval {
+		return v.CopyInterval
+	}).(LifecyclePolicyCopyIntervalPtrOutput)
+}
+
+// The destination Regions for the snapshot copies. You can specify up to 3 destination Regions. Each Region can be specified only once.
+func (o LifecyclePolicyCrossRegionCopyConfigurationOutput) Destinations() LifecyclePolicyCrossRegionCopyTargetArrayOutput {
+	return o.ApplyT(func(v LifecyclePolicyCrossRegionCopyConfiguration) []LifecyclePolicyCrossRegionCopyTarget {
+		return v.Destinations
+	}).(LifecyclePolicyCrossRegionCopyTargetArrayOutput)
+}
+
+type LifecyclePolicyCrossRegionCopyConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (LifecyclePolicyCrossRegionCopyConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**LifecyclePolicyCrossRegionCopyConfiguration)(nil)).Elem()
+}
+
+func (o LifecyclePolicyCrossRegionCopyConfigurationPtrOutput) ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutput() LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+	return o
+}
+
+func (o LifecyclePolicyCrossRegionCopyConfigurationPtrOutput) ToLifecyclePolicyCrossRegionCopyConfigurationPtrOutputWithContext(ctx context.Context) LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+	return o
+}
+
+func (o LifecyclePolicyCrossRegionCopyConfigurationPtrOutput) Elem() LifecyclePolicyCrossRegionCopyConfigurationOutput {
+	return o.ApplyT(func(v *LifecyclePolicyCrossRegionCopyConfiguration) LifecyclePolicyCrossRegionCopyConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret LifecyclePolicyCrossRegionCopyConfiguration
+		return ret
+	}).(LifecyclePolicyCrossRegionCopyConfigurationOutput)
+}
+
+func (o LifecyclePolicyCrossRegionCopyConfigurationPtrOutput) CopyInterval() LifecyclePolicyCopyIntervalPtrOutput {
+	return o.ApplyT(func(v *LifecyclePolicyCrossRegionCopyConfiguration) *LifecyclePolicyCopyInterval {
+		if v == nil {
+			return nil
+		}
+		return v.CopyInterval
+	}).(LifecyclePolicyCopyIntervalPtrOutput)
+}
+
+// The destination Regions for the snapshot copies. You can specify up to 3 destination Regions. Each Region can be specified only once.
+func (o LifecyclePolicyCrossRegionCopyConfigurationPtrOutput) Destinations() LifecyclePolicyCrossRegionCopyTargetArrayOutput {
+	return o.ApplyT(func(v *LifecyclePolicyCrossRegionCopyConfiguration) []LifecyclePolicyCrossRegionCopyTarget {
+		if v == nil {
+			return nil
+		}
+		return v.Destinations
+	}).(LifecyclePolicyCrossRegionCopyTargetArrayOutput)
 }
 
 // **[Custom AMI policies only]** The AMI deprecation rule for cross-Region AMI copies created by the rule.
@@ -2527,7 +2845,8 @@ type LifecyclePolicyPolicyDetails struct {
 	// **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If you do not specify a value, the default is 1.
 	//
 	// Default: 1
-	CreateInterval *int `pulumi:"createInterval"`
+	CreateInterval               *int                                         `pulumi:"createInterval"`
+	CrossRegionCopyConfiguration *LifecyclePolicyCrossRegionCopyConfiguration `pulumi:"crossRegionCopyConfiguration"`
 	// *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
 	CrossRegionCopyTargets []LifecyclePolicyCrossRegionCopyTarget `pulumi:"crossRegionCopyTargets"`
 	// *[Event-based policies only]* The event that activates the event-based policy.
@@ -2592,7 +2911,8 @@ type LifecyclePolicyPolicyDetailsArgs struct {
 	// **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If you do not specify a value, the default is 1.
 	//
 	// Default: 1
-	CreateInterval pulumi.IntPtrInput `pulumi:"createInterval"`
+	CreateInterval               pulumi.IntPtrInput                                  `pulumi:"createInterval"`
+	CrossRegionCopyConfiguration LifecyclePolicyCrossRegionCopyConfigurationPtrInput `pulumi:"crossRegionCopyConfiguration"`
 	// *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
 	CrossRegionCopyTargets LifecyclePolicyCrossRegionCopyTargetArrayInput `pulumi:"crossRegionCopyTargets"`
 	// *[Event-based policies only]* The event that activates the event-based policy.
@@ -2732,6 +3052,12 @@ func (o LifecyclePolicyPolicyDetailsOutput) CreateInterval() pulumi.IntPtrOutput
 	return o.ApplyT(func(v LifecyclePolicyPolicyDetails) *int { return v.CreateInterval }).(pulumi.IntPtrOutput)
 }
 
+func (o LifecyclePolicyPolicyDetailsOutput) CrossRegionCopyConfiguration() LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+	return o.ApplyT(func(v LifecyclePolicyPolicyDetails) *LifecyclePolicyCrossRegionCopyConfiguration {
+		return v.CrossRegionCopyConfiguration
+	}).(LifecyclePolicyCrossRegionCopyConfigurationPtrOutput)
+}
+
 // *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
 func (o LifecyclePolicyPolicyDetailsOutput) CrossRegionCopyTargets() LifecyclePolicyCrossRegionCopyTargetArrayOutput {
 	return o.ApplyT(func(v LifecyclePolicyPolicyDetails) []LifecyclePolicyCrossRegionCopyTarget {
@@ -2869,6 +3195,15 @@ func (o LifecyclePolicyPolicyDetailsPtrOutput) CreateInterval() pulumi.IntPtrOut
 		}
 		return v.CreateInterval
 	}).(pulumi.IntPtrOutput)
+}
+
+func (o LifecyclePolicyPolicyDetailsPtrOutput) CrossRegionCopyConfiguration() LifecyclePolicyCrossRegionCopyConfigurationPtrOutput {
+	return o.ApplyT(func(v *LifecyclePolicyPolicyDetails) *LifecyclePolicyCrossRegionCopyConfiguration {
+		if v == nil {
+			return nil
+		}
+		return v.CrossRegionCopyConfiguration
+	}).(LifecyclePolicyCrossRegionCopyConfigurationPtrOutput)
 }
 
 // *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
@@ -4021,10 +4356,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyArchiveRetainRulePtrInput)(nil)).Elem(), LifecyclePolicyArchiveRetainRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyArchiveRuleInput)(nil)).Elem(), LifecyclePolicyArchiveRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyArchiveRulePtrInput)(nil)).Elem(), LifecyclePolicyArchiveRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyCopyIntervalInput)(nil)).Elem(), LifecyclePolicyCopyIntervalArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyCopyIntervalPtrInput)(nil)).Elem(), LifecyclePolicyCopyIntervalArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyCreateRuleInput)(nil)).Elem(), LifecyclePolicyCreateRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyCreateRulePtrInput)(nil)).Elem(), LifecyclePolicyCreateRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyCrossRegionCopyActionInput)(nil)).Elem(), LifecyclePolicyCrossRegionCopyActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyCrossRegionCopyActionArrayInput)(nil)).Elem(), LifecyclePolicyCrossRegionCopyActionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyCrossRegionCopyConfigurationInput)(nil)).Elem(), LifecyclePolicyCrossRegionCopyConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyCrossRegionCopyConfigurationPtrInput)(nil)).Elem(), LifecyclePolicyCrossRegionCopyConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyCrossRegionCopyDeprecateRuleInput)(nil)).Elem(), LifecyclePolicyCrossRegionCopyDeprecateRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyCrossRegionCopyDeprecateRulePtrInput)(nil)).Elem(), LifecyclePolicyCrossRegionCopyDeprecateRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LifecyclePolicyCrossRegionCopyRetainRuleInput)(nil)).Elem(), LifecyclePolicyCrossRegionCopyRetainRuleArgs{})
@@ -4066,10 +4405,14 @@ func init() {
 	pulumi.RegisterOutputType(LifecyclePolicyArchiveRetainRulePtrOutput{})
 	pulumi.RegisterOutputType(LifecyclePolicyArchiveRuleOutput{})
 	pulumi.RegisterOutputType(LifecyclePolicyArchiveRulePtrOutput{})
+	pulumi.RegisterOutputType(LifecyclePolicyCopyIntervalOutput{})
+	pulumi.RegisterOutputType(LifecyclePolicyCopyIntervalPtrOutput{})
 	pulumi.RegisterOutputType(LifecyclePolicyCreateRuleOutput{})
 	pulumi.RegisterOutputType(LifecyclePolicyCreateRulePtrOutput{})
 	pulumi.RegisterOutputType(LifecyclePolicyCrossRegionCopyActionOutput{})
 	pulumi.RegisterOutputType(LifecyclePolicyCrossRegionCopyActionArrayOutput{})
+	pulumi.RegisterOutputType(LifecyclePolicyCrossRegionCopyConfigurationOutput{})
+	pulumi.RegisterOutputType(LifecyclePolicyCrossRegionCopyConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(LifecyclePolicyCrossRegionCopyDeprecateRuleOutput{})
 	pulumi.RegisterOutputType(LifecyclePolicyCrossRegionCopyDeprecateRulePtrOutput{})
 	pulumi.RegisterOutputType(LifecyclePolicyCrossRegionCopyRetainRuleOutput{})

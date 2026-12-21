@@ -57,7 +57,7 @@ export class IntermediateTable extends pulumi.CustomResource {
     declare public /*out*/ readonly membershipArn: pulumi.Output<string>;
     declare public readonly membershipIdentifier: pulumi.Output<string>;
     declare public readonly name: pulumi.Output<string>;
-    declare public readonly populationAnalysisConfiguration: pulumi.Output<outputs.cleanrooms.IntermediateTablePopulationAnalysisConfiguration>;
+    declare public readonly populationAnalysisConfiguration: pulumi.Output<outputs.cleanrooms.IntermediateTablePopulationAnalysisConfiguration0Properties | outputs.cleanrooms.IntermediateTablePopulationAnalysisConfiguration1Properties>;
     declare public /*out*/ readonly status: pulumi.Output<enums.cleanrooms.IntermediateTableStatus>;
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
 
@@ -122,6 +122,6 @@ export interface IntermediateTableArgs {
     kmsKeyArn?: pulumi.Input<string | undefined>;
     membershipIdentifier: pulumi.Input<string>;
     name?: pulumi.Input<string | undefined>;
-    populationAnalysisConfiguration: pulumi.Input<inputs.cleanrooms.IntermediateTablePopulationAnalysisConfigurationArgs>;
+    populationAnalysisConfiguration: pulumi.Input<inputs.cleanrooms.IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs | inputs.cleanrooms.IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs>;
     tags?: pulumi.Input<pulumi.Input<inputs.TagArgs>[] | undefined>;
 }

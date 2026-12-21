@@ -46,6 +46,12 @@ namespace Pulumi.AwsNative.Ram
         public Output<string> PermissionArn { get; private set; } = null!;
 
         /// <summary>
+        /// Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
+        /// </summary>
+        [Output("permissionTemplateParameters")]
+        public Output<ImmutableArray<Outputs.PermissionAssociationPermissionTemplateParameter>> PermissionTemplateParameters { get; private set; } = null!;
+
+        /// <summary>
         /// The version of the permission currently associated with the resource share.
         /// </summary>
         [Output("permissionVersion")]
@@ -124,6 +130,18 @@ namespace Pulumi.AwsNative.Ram
         /// </summary>
         [Input("permissionArn", required: true)]
         public Input<string> PermissionArn { get; set; } = null!;
+
+        [Input("permissionTemplateParameters")]
+        private InputList<Inputs.PermissionAssociationPermissionTemplateParameterArgs>? _permissionTemplateParameters;
+
+        /// <summary>
+        /// Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
+        /// </summary>
+        public InputList<Inputs.PermissionAssociationPermissionTemplateParameterArgs> PermissionTemplateParameters
+        {
+            get => _permissionTemplateParameters ?? (_permissionTemplateParameters = new InputList<Inputs.PermissionAssociationPermissionTemplateParameterArgs>());
+            set => _permissionTemplateParameters = value;
+        }
 
         /// <summary>
         /// Specifies whether to replace the existing permission on the resource share. Use `true` to replace the current permission. Use `false` to add the permission when no permission is currently associated. The default value is `false`. Updating an existing association also requires `true`, because AWS RAM applies the change by re-associating the permission.

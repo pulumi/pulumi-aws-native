@@ -17,10 +17,56 @@ from . import outputs
 from ._enums import *
 
 __all__ = [
+    'EnvironmentIdentityCenterConfiguration',
     'EnvironmentLoggingConfiguration',
     'EnvironmentModuleLoggingConfiguration',
     'EnvironmentNetworkConfiguration',
+    'EnvironmentTeamConfig',
 ]
+
+@pulumi.output_type
+class EnvironmentIdentityCenterConfiguration(dict):
+    """
+    The AWS IAM Identity Center (IdC) configuration for the environment.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "identityStoreId":
+            suggest = "identity_store_id"
+        elif key == "startUrl":
+            suggest = "start_url"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EnvironmentIdentityCenterConfiguration. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EnvironmentIdentityCenterConfiguration.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EnvironmentIdentityCenterConfiguration.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 identity_store_id: _builtins.str,
+                 start_url: _builtins.str):
+        """
+        The AWS IAM Identity Center (IdC) configuration for the environment.
+        """
+        pulumi.set(__self__, "identity_store_id", identity_store_id)
+        pulumi.set(__self__, "start_url", start_url)
+
+    @_builtins.property
+    @pulumi.getter(name="identityStoreId")
+    def identity_store_id(self) -> _builtins.str:
+        return pulumi.get(self, "identity_store_id")
+
+    @_builtins.property
+    @pulumi.getter(name="startUrl")
+    def start_url(self) -> _builtins.str:
+        return pulumi.get(self, "start_url")
+
 
 @pulumi.output_type
 class EnvironmentLoggingConfiguration(dict):
@@ -127,10 +173,10 @@ class EnvironmentModuleLoggingConfiguration(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "cloudWatchLogGroupArn":
-            suggest = "cloud_watch_log_group_arn"
-        elif key == "logLevel":
+        if key == "logLevel":
             suggest = "log_level"
+        elif key == "cloudWatchLogGroupArn":
+            suggest = "cloud_watch_log_group_arn"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in EnvironmentModuleLoggingConfiguration. Access the value via the '{suggest}' property getter instead.")
@@ -144,24 +190,38 @@ class EnvironmentModuleLoggingConfiguration(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 cloud_watch_log_group_arn: Optional[_builtins.str] = None,
-                 enabled: Optional[_builtins.bool] = None,
-                 log_level: Optional['EnvironmentLoggingLevel'] = None):
+                 enabled: _builtins.bool,
+                 log_level: 'EnvironmentLoggingLevel',
+                 cloud_watch_log_group_arn: Optional[_builtins.str] = None):
         """
         Logging configuration for a specific airflow component.
 
+        :param _builtins.bool enabled: Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
+        :param 'EnvironmentLoggingLevel' log_level: Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
         :param _builtins.str cloud_watch_log_group_arn: The ARN of the CloudWatch Logs log group for each type of Apache Airflow log type that you have enabled.
                
                > `CloudWatchLogGroupArn` is available only as a return value, accessible when specified as an attribute in the [`Fn:GetAtt`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#aws-resource-mwaa-environment-return-values) intrinsic function. Any value you provide for `CloudWatchLogGroupArn` is discarded by Amazon MWAA.
-        :param _builtins.bool enabled: Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
-        :param 'EnvironmentLoggingLevel' log_level: Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
         """
+        pulumi.set(__self__, "enabled", enabled)
+        pulumi.set(__self__, "log_level", log_level)
         if cloud_watch_log_group_arn is not None:
             pulumi.set(__self__, "cloud_watch_log_group_arn", cloud_watch_log_group_arn)
-        if enabled is not None:
-            pulumi.set(__self__, "enabled", enabled)
-        if log_level is not None:
-            pulumi.set(__self__, "log_level", log_level)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> _builtins.bool:
+        """
+        Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
+        """
+        return pulumi.get(self, "enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="logLevel")
+    def log_level(self) -> 'EnvironmentLoggingLevel':
+        """
+        Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
+        """
+        return pulumi.get(self, "log_level")
 
     @_builtins.property
     @pulumi.getter(name="cloudWatchLogGroupArn")
@@ -172,22 +232,6 @@ class EnvironmentModuleLoggingConfiguration(dict):
         > `CloudWatchLogGroupArn` is available only as a return value, accessible when specified as an attribute in the [`Fn:GetAtt`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#aws-resource-mwaa-environment-return-values) intrinsic function. Any value you provide for `CloudWatchLogGroupArn` is discarded by Amazon MWAA.
         """
         return pulumi.get(self, "cloud_watch_log_group_arn")
-
-    @_builtins.property
-    @pulumi.getter
-    def enabled(self) -> Optional[_builtins.bool]:
-        """
-        Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
-        """
-        return pulumi.get(self, "enabled")
-
-    @_builtins.property
-    @pulumi.getter(name="logLevel")
-    def log_level(self) -> Optional['EnvironmentLoggingLevel']:
-        """
-        Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
-        """
-        return pulumi.get(self, "log_level")
 
 
 @pulumi.output_type
@@ -243,5 +287,49 @@ class EnvironmentNetworkConfiguration(dict):
         A list of subnets to use for the environment. These must be private subnets, in the same VPC, in two different availability zones.
         """
         return pulumi.get(self, "subnet_ids")
+
+
+@pulumi.output_type
+class EnvironmentTeamConfig(dict):
+    """
+    The configuration of a single team in a multi-team environment.
+    """
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dagS3Path":
+            suggest = "dag_s3_path"
+        elif key == "sourceBucketArn":
+            suggest = "source_bucket_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in EnvironmentTeamConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        EnvironmentTeamConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        EnvironmentTeamConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dag_s3_path: _builtins.str,
+                 source_bucket_arn: _builtins.str):
+        """
+        The configuration of a single team in a multi-team environment.
+        """
+        pulumi.set(__self__, "dag_s3_path", dag_s3_path)
+        pulumi.set(__self__, "source_bucket_arn", source_bucket_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="dagS3Path")
+    def dag_s3_path(self) -> _builtins.str:
+        return pulumi.get(self, "dag_s3_path")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceBucketArn")
+    def source_bucket_arn(self) -> _builtins.str:
+        return pulumi.get(self, "source_bucket_arn")
 
 

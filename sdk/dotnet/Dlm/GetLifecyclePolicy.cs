@@ -75,6 +75,7 @@ namespace Pulumi.AwsNative.Dlm
         /// **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
         /// </summary>
         public readonly int? CreateInterval;
+        public readonly Outputs.LifecyclePolicyCrossRegionCopyConfiguration? CrossRegionCopyConfiguration;
         /// <summary>
         /// *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
         /// </summary>
@@ -130,6 +131,8 @@ namespace Pulumi.AwsNative.Dlm
 
             int? createInterval,
 
+            Outputs.LifecyclePolicyCrossRegionCopyConfiguration? crossRegionCopyConfiguration,
+
             ImmutableArray<Outputs.LifecyclePolicyCrossRegionCopyTarget> crossRegionCopyTargets,
 
             string? defaultPolicy,
@@ -155,6 +158,7 @@ namespace Pulumi.AwsNative.Dlm
             Arn = arn;
             CopyTags = copyTags;
             CreateInterval = createInterval;
+            CrossRegionCopyConfiguration = crossRegionCopyConfiguration;
             CrossRegionCopyTargets = crossRegionCopyTargets;
             DefaultPolicy = defaultPolicy;
             Description = description;

@@ -22,6 +22,7 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Outputs
         /// </summary>
         public readonly Outputs.OrganizationCentralizationRuleDestinationLogsConfiguration? DestinationLogsConfiguration;
         public readonly Outputs.OrganizationCentralizationRuleDestinationMetricsConfiguration? DestinationMetricsConfiguration;
+        public readonly Outputs.OrganizationCentralizationRuleDestinationProfilesConfiguration? DestinationProfilesConfiguration;
         /// <summary>
         /// The primary destination region to which telemetry data should be centralized.
         /// </summary>
@@ -35,11 +36,14 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Outputs
 
             Outputs.OrganizationCentralizationRuleDestinationMetricsConfiguration? destinationMetricsConfiguration,
 
+            Outputs.OrganizationCentralizationRuleDestinationProfilesConfiguration? destinationProfilesConfiguration,
+
             string region)
         {
             Account = account;
             DestinationLogsConfiguration = destinationLogsConfiguration;
             DestinationMetricsConfiguration = destinationMetricsConfiguration;
+            DestinationProfilesConfiguration = destinationProfilesConfiguration;
             Region = region;
         }
     }
