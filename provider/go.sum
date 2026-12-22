@@ -309,8 +309,8 @@ github.com/pulumi/providertest v0.9.0 h1:ssZJJHWA0vxPkWLs9umcgwvwqGMfWzz/Ev3FT7T
 github.com/pulumi/providertest v0.9.0/go.mod h1:jQptJqNGdkfopfc1l6P1uf/cWKw3pJ33wBk3Zml9VfY=
 github.com/pulumi/pulumi-cloud-sdk/go v1.20261218.0 h1:neZSvV433GImJLc4aakw5GzjOuOTfrqs81cRGkt/8JM=
 github.com/pulumi/pulumi-cloud-sdk/go v1.20261218.0/go.mod h1:aMwd3130zrFnJzpXi0X+Jd9DidPGT2I5zwGOhqqQ/GA=
-github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.0 h1:b/JFkBvSM9ztD6mzANrgLQm5KpdxPK2mdimd+dwf3qw=
-github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.0/go.mod h1:TDuEG8YWCCWhYJaiHW/ITqQeMYfLYHWr0EM85/JZTE4=
+github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.1 h1:fVdky/PsABtGyTL045+xb//0Xto5g0LpNiS+q3mcaqQ=
+github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.122.1/go.mod h1:d5+8jDj5HUEUFZbJeQKWQvOPVzVqk06a1U2+jkgZmK4=
 github.com/pulumi/pulumi-go-provider v0.26.0 h1:3ia10+irvv7qPph2NZ2YwUGI/KCf6li8Frlc1luv7D4=
 github.com/pulumi/pulumi-go-provider v0.26.0/go.mod h1:zJiGxY5xnodPzLulpRS+fsS960MzeCdlsdiVCZ5TMRA=
 github.com/pulumi/pulumi/pkg/v3 v3.282.0 h1:RgvnHCred+R0WlzsvmnUliAau832HhatjPKfvUlqKVg=
