@@ -688,6 +688,8 @@ func (o EncryptionDetailsPropertiesPtrOutput) KmsKeyArn() pulumi.StringPtrOutput
 type MultiRegionPropertiesProperties struct {
 	// The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Region.
 	Clusters []string `pulumi:"clusters"`
+	// Set to true to create a multi-Region cluster.
+	MultiRegionEnabled *bool `pulumi:"multiRegionEnabled"`
 	// The witness region in a multi-region cluster.
 	WitnessRegion *string `pulumi:"witnessRegion"`
 }
@@ -707,6 +709,8 @@ type MultiRegionPropertiesPropertiesInput interface {
 type MultiRegionPropertiesPropertiesArgs struct {
 	// The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Region.
 	Clusters pulumi.StringArrayInput `pulumi:"clusters"`
+	// Set to true to create a multi-Region cluster.
+	MultiRegionEnabled pulumi.BoolPtrInput `pulumi:"multiRegionEnabled"`
 	// The witness region in a multi-region cluster.
 	WitnessRegion pulumi.StringPtrInput `pulumi:"witnessRegion"`
 }
@@ -794,6 +798,11 @@ func (o MultiRegionPropertiesPropertiesOutput) Clusters() pulumi.StringArrayOutp
 	return o.ApplyT(func(v MultiRegionPropertiesProperties) []string { return v.Clusters }).(pulumi.StringArrayOutput)
 }
 
+// Set to true to create a multi-Region cluster.
+func (o MultiRegionPropertiesPropertiesOutput) MultiRegionEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v MultiRegionPropertiesProperties) *bool { return v.MultiRegionEnabled }).(pulumi.BoolPtrOutput)
+}
+
 // The witness region in a multi-region cluster.
 func (o MultiRegionPropertiesPropertiesOutput) WitnessRegion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v MultiRegionPropertiesProperties) *string { return v.WitnessRegion }).(pulumi.StringPtrOutput)
@@ -831,6 +840,16 @@ func (o MultiRegionPropertiesPropertiesPtrOutput) Clusters() pulumi.StringArrayO
 		}
 		return v.Clusters
 	}).(pulumi.StringArrayOutput)
+}
+
+// Set to true to create a multi-Region cluster.
+func (o MultiRegionPropertiesPropertiesPtrOutput) MultiRegionEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *MultiRegionPropertiesProperties) *bool {
+		if v == nil {
+			return nil
+		}
+		return v.MultiRegionEnabled
+	}).(pulumi.BoolPtrOutput)
 }
 
 // The witness region in a multi-region cluster.

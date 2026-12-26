@@ -33,7 +33,7 @@ class GatewayArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_engine_configuration: pulumi.Input[Optional['GatewayPolicyEngineConfigurationArgs']] = None,
                  protocol_configuration: pulumi.Input[Optional['GatewayProtocolConfigurationPropertiesArgs']] = None,
-                 protocol_type: Optional[Any] = None,
+                 protocol_type: pulumi.Input[Optional['GatewayProtocolType']] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  waf_configuration: pulumi.Input[Optional['GatewayWafConfigurationArgs']] = None,
                  workload_identity_template_arn: pulumi.Input[Optional[_builtins.str]] = None):
@@ -46,9 +46,7 @@ class GatewayArgs:
         :param pulumi.Input[_builtins.str] kms_key_arn: The KMS key ARN for the gateway.
         :param pulumi.Input[_builtins.str] name: The name for the gateway.
         :param pulumi.Input['GatewayProtocolConfigurationPropertiesArgs'] protocol_configuration: The protocol configuration for the gateway target.
-        :param Any protocol_type: The protocol type for the gateway target.
-               
-               Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::BedrockAgentCore::Gateway` for more information about the expected schema for this property.
+        :param pulumi.Input['GatewayProtocolType'] protocol_type: The protocol type for the gateway target.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags for the gateway.
         """
         pulumi.set(__self__, "authorizer_type", authorizer_type)
@@ -199,16 +197,14 @@ class GatewayArgs:
 
     @_builtins.property
     @pulumi.getter(name="protocolType")
-    def protocol_type(self) -> Optional[Any]:
+    def protocol_type(self) -> pulumi.Input[Optional['GatewayProtocolType']]:
         """
         The protocol type for the gateway target.
-
-        Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::BedrockAgentCore::Gateway` for more information about the expected schema for this property.
         """
         return pulumi.get(self, "protocol_type")
 
     @protocol_type.setter
-    def protocol_type(self, value: Optional[Any]):
+    def protocol_type(self, value: pulumi.Input[Optional['GatewayProtocolType']]):
         pulumi.set(self, "protocol_type", value)
 
     @_builtins.property
@@ -258,7 +254,7 @@ class Gateway(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_engine_configuration: pulumi.Input[Optional[Union['GatewayPolicyEngineConfigurationArgs', 'GatewayPolicyEngineConfigurationArgsDict', 'outputs.GatewayPolicyEngineConfiguration']]] = None,
                  protocol_configuration: pulumi.Input[Optional[Union['GatewayProtocolConfigurationPropertiesArgs', 'GatewayProtocolConfigurationPropertiesArgsDict', 'outputs.GatewayProtocolConfigurationProperties']]] = None,
-                 protocol_type: Optional[Any] = None,
+                 protocol_type: pulumi.Input[Optional['GatewayProtocolType']] = None,
                  role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  waf_configuration: pulumi.Input[Optional[Union['GatewayWafConfigurationArgs', 'GatewayWafConfigurationArgsDict', 'outputs.GatewayWafConfiguration']]] = None,
@@ -275,9 +271,7 @@ class Gateway(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] kms_key_arn: The KMS key ARN for the gateway.
         :param pulumi.Input[_builtins.str] name: The name for the gateway.
         :param pulumi.Input[Union['GatewayProtocolConfigurationPropertiesArgs', 'GatewayProtocolConfigurationPropertiesArgsDict', 'outputs.GatewayProtocolConfigurationProperties']] protocol_configuration: The protocol configuration for the gateway target.
-        :param Any protocol_type: The protocol type for the gateway target.
-               
-               Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::BedrockAgentCore::Gateway` for more information about the expected schema for this property.
+        :param pulumi.Input['GatewayProtocolType'] protocol_type: The protocol type for the gateway target.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags for the gateway.
         """
         ...
@@ -314,7 +308,7 @@ class Gateway(pulumi.CustomResource):
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_engine_configuration: pulumi.Input[Optional[Union['GatewayPolicyEngineConfigurationArgs', 'GatewayPolicyEngineConfigurationArgsDict', 'outputs.GatewayPolicyEngineConfiguration']]] = None,
                  protocol_configuration: pulumi.Input[Optional[Union['GatewayProtocolConfigurationPropertiesArgs', 'GatewayProtocolConfigurationPropertiesArgsDict', 'outputs.GatewayProtocolConfigurationProperties']]] = None,
-                 protocol_type: Optional[Any] = None,
+                 protocol_type: pulumi.Input[Optional['GatewayProtocolType']] = None,
                  role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  waf_configuration: pulumi.Input[Optional[Union['GatewayWafConfigurationArgs', 'GatewayWafConfigurationArgsDict', 'outputs.GatewayWafConfiguration']]] = None,
@@ -509,11 +503,9 @@ class Gateway(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="protocolType")
-    def protocol_type(self) -> pulumi.Output[Optional[Any]]:
+    def protocol_type(self) -> pulumi.Output[Optional['GatewayProtocolType']]:
         """
         The protocol type for the gateway target.
-
-        Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::BedrockAgentCore::Gateway` for more information about the expected schema for this property.
         """
         return pulumi.get(self, "protocol_type")
 

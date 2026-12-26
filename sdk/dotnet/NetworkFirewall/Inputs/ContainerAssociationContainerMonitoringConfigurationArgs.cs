@@ -11,15 +11,27 @@ namespace Pulumi.AwsNative.NetworkFirewall.Inputs
 {
 
     /// <summary>
-    /// Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and optional attribute filters to narrow which containers are tracked.
+    /// Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and either optional attribute filters or optional attribute filter groups to narrow which containers are tracked.
     /// </summary>
     public sealed class ContainerAssociationContainerMonitoringConfigurationArgs : global::Pulumi.ResourceArgs
     {
+        [Input("attributeFilterGroups")]
+        private InputList<Inputs.ContainerAssociationContainerAttributeFilterGroupArgs>? _attributeFilterGroups;
+
+        /// <summary>
+        /// Groups of key-value filters that select which containers are tracked. A container is tracked if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+        /// </summary>
+        public InputList<Inputs.ContainerAssociationContainerAttributeFilterGroupArgs> AttributeFilterGroups
+        {
+            get => _attributeFilterGroups ?? (_attributeFilterGroups = new InputList<Inputs.ContainerAssociationContainerAttributeFilterGroupArgs>());
+            set => _attributeFilterGroups = value;
+        }
+
         [Input("attributeFilters")]
         private InputList<Inputs.ContainerAssociationContainerAttributeArgs>? _attributeFilters;
 
         /// <summary>
-        /// Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+        /// Key-value pairs that filter which containers are tracked. A container is tracked only if it matches every filter in the list. You can specify either AttributeFilters or AttributeFilterGroups, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
         /// </summary>
         public InputList<Inputs.ContainerAssociationContainerAttributeArgs> AttributeFilters
         {

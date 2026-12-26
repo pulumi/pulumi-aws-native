@@ -30,6 +30,11 @@ export type Alert = import("./alert").Alert;
 export const Alert: typeof import("./alert").Alert = null as any;
 utilities.lazyLoad(exports, ["Alert"], () => require("./alert"));
 
+export { AnomalyDetectorArgs } from "./anomalyDetector";
+export type AnomalyDetector = import("./anomalyDetector").AnomalyDetector;
+export const AnomalyDetector: typeof import("./anomalyDetector").AnomalyDetector = null as any;
+utilities.lazyLoad(exports, ["AnomalyDetector"], () => require("./anomalyDetector"));
+
 export { CompositeAlarmArgs } from "./compositeAlarm";
 export type CompositeAlarm = import("./compositeAlarm").CompositeAlarm;
 export const CompositeAlarm: typeof import("./compositeAlarm").CompositeAlarm = null as any;
@@ -84,6 +89,11 @@ export { GetAlertArgs, GetAlertResult, GetAlertOutputArgs } from "./getAlert";
 export const getAlert: typeof import("./getAlert").getAlert = null as any;
 export const getAlertOutput: typeof import("./getAlert").getAlertOutput = null as any;
 utilities.lazyLoad(exports, ["getAlert","getAlertOutput"], () => require("./getAlert"));
+
+export { GetAnomalyDetectorArgs, GetAnomalyDetectorResult, GetAnomalyDetectorOutputArgs } from "./getAnomalyDetector";
+export const getAnomalyDetector: typeof import("./getAnomalyDetector").getAnomalyDetector = null as any;
+export const getAnomalyDetectorOutput: typeof import("./getAnomalyDetector").getAnomalyDetectorOutput = null as any;
+utilities.lazyLoad(exports, ["getAnomalyDetector","getAnomalyDetectorOutput"], () => require("./getAnomalyDetector"));
 
 export { GetCompositeAlarmArgs, GetCompositeAlarmResult, GetCompositeAlarmOutputArgs } from "./getCompositeAlarm";
 export const getCompositeAlarm: typeof import("./getCompositeAlarm").getCompositeAlarm = null as any;
@@ -233,6 +243,8 @@ const _module = {
                 return new AlarmMuteRule(name, <any>undefined, { urn })
             case "aws-native:cloudwatch:Alert":
                 return new Alert(name, <any>undefined, { urn })
+            case "aws-native:cloudwatch:AnomalyDetector":
+                return new AnomalyDetector(name, <any>undefined, { urn })
             case "aws-native:cloudwatch:CompositeAlarm":
                 return new CompositeAlarm(name, <any>undefined, { urn })
             case "aws-native:cloudwatch:Dashboard":

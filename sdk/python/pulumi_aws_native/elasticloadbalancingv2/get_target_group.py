@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetTargetGroupResult:
-    def __init__(__self__, health_check_enabled=None, health_check_interval_seconds=None, health_check_path=None, health_check_port=None, health_check_protocol=None, health_check_timeout_seconds=None, healthy_threshold_count=None, load_balancer_arns=None, matcher=None, tags=None, target_control_port=None, target_group_arn=None, target_group_attributes=None, target_group_full_name=None, target_group_name=None, targets=None, unhealthy_threshold_count=None):
+    def __init__(__self__, health_check_enabled=None, health_check_interval_seconds=None, health_check_path=None, health_check_port=None, health_check_protocol=None, health_check_timeout_seconds=None, healthy_threshold_count=None, load_balancer_arns=None, matcher=None, quic_cid_encryption=None, tags=None, target_control_port=None, target_group_arn=None, target_group_attributes=None, target_group_full_name=None, target_group_name=None, targets=None, unhealthy_threshold_count=None):
         if health_check_enabled and not isinstance(health_check_enabled, bool):
             raise TypeError("Expected argument 'health_check_enabled' to be a bool")
         pulumi.set(__self__, "health_check_enabled", health_check_enabled)
@@ -53,6 +53,9 @@ class GetTargetGroupResult:
         if matcher and not isinstance(matcher, dict):
             raise TypeError("Expected argument 'matcher' to be a dict")
         pulumi.set(__self__, "matcher", matcher)
+        if quic_cid_encryption and not isinstance(quic_cid_encryption, dict):
+            raise TypeError("Expected argument 'quic_cid_encryption' to be a dict")
+        pulumi.set(__self__, "quic_cid_encryption", quic_cid_encryption)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -151,6 +154,14 @@ class GetTargetGroupResult:
         return pulumi.get(self, "matcher")
 
     @_builtins.property
+    @pulumi.getter(name="quicCidEncryption")
+    def quic_cid_encryption(self) -> Optional['outputs.TargetGroupQuicCidEncryption']:
+        """
+        The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+        """
+        return pulumi.get(self, "quic_cid_encryption")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> Optional[Sequence['_root_outputs.Tag']]:
         """
@@ -230,6 +241,7 @@ class AwaitableGetTargetGroupResult(GetTargetGroupResult):
             healthy_threshold_count=self.healthy_threshold_count,
             load_balancer_arns=self.load_balancer_arns,
             matcher=self.matcher,
+            quic_cid_encryption=self.quic_cid_encryption,
             tags=self.tags,
             target_control_port=self.target_control_port,
             target_group_arn=self.target_group_arn,
@@ -262,6 +274,7 @@ def get_target_group(target_group_arn: Optional[_builtins.str] = None,
         healthy_threshold_count=pulumi.get(__ret__, 'healthy_threshold_count'),
         load_balancer_arns=pulumi.get(__ret__, 'load_balancer_arns'),
         matcher=pulumi.get(__ret__, 'matcher'),
+        quic_cid_encryption=pulumi.get(__ret__, 'quic_cid_encryption'),
         tags=pulumi.get(__ret__, 'tags'),
         target_control_port=pulumi.get(__ret__, 'target_control_port'),
         target_group_arn=pulumi.get(__ret__, 'target_group_arn'),
@@ -291,6 +304,7 @@ def get_target_group_output(target_group_arn: pulumi.Input[Optional[_builtins.st
         healthy_threshold_count=pulumi.get(__response__, 'healthy_threshold_count'),
         load_balancer_arns=pulumi.get(__response__, 'load_balancer_arns'),
         matcher=pulumi.get(__response__, 'matcher'),
+        quic_cid_encryption=pulumi.get(__response__, 'quic_cid_encryption'),
         tags=pulumi.get(__response__, 'tags'),
         target_control_port=pulumi.get(__response__, 'target_control_port'),
         target_group_arn=pulumi.get(__response__, 'target_group_arn'),

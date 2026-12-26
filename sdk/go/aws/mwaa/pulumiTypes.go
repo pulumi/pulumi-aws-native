@@ -13,6 +13,157 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// The AWS IAM Identity Center (IdC) configuration for the environment.
+type EnvironmentIdentityCenterConfiguration struct {
+	IdentityStoreId string `pulumi:"identityStoreId"`
+	StartUrl        string `pulumi:"startUrl"`
+}
+
+// EnvironmentIdentityCenterConfigurationInput is an input type that accepts EnvironmentIdentityCenterConfigurationArgs and EnvironmentIdentityCenterConfigurationOutput values.
+// You can construct a concrete instance of `EnvironmentIdentityCenterConfigurationInput` via:
+//
+//	EnvironmentIdentityCenterConfigurationArgs{...}
+type EnvironmentIdentityCenterConfigurationInput interface {
+	pulumi.Input
+
+	ToEnvironmentIdentityCenterConfigurationOutput() EnvironmentIdentityCenterConfigurationOutput
+	ToEnvironmentIdentityCenterConfigurationOutputWithContext(context.Context) EnvironmentIdentityCenterConfigurationOutput
+}
+
+// The AWS IAM Identity Center (IdC) configuration for the environment.
+type EnvironmentIdentityCenterConfigurationArgs struct {
+	IdentityStoreId pulumi.StringInput `pulumi:"identityStoreId"`
+	StartUrl        pulumi.StringInput `pulumi:"startUrl"`
+}
+
+func (EnvironmentIdentityCenterConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EnvironmentIdentityCenterConfiguration)(nil)).Elem()
+}
+
+func (i EnvironmentIdentityCenterConfigurationArgs) ToEnvironmentIdentityCenterConfigurationOutput() EnvironmentIdentityCenterConfigurationOutput {
+	return i.ToEnvironmentIdentityCenterConfigurationOutputWithContext(context.Background())
+}
+
+func (i EnvironmentIdentityCenterConfigurationArgs) ToEnvironmentIdentityCenterConfigurationOutputWithContext(ctx context.Context) EnvironmentIdentityCenterConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EnvironmentIdentityCenterConfigurationOutput)
+}
+
+func (i EnvironmentIdentityCenterConfigurationArgs) ToEnvironmentIdentityCenterConfigurationPtrOutput() EnvironmentIdentityCenterConfigurationPtrOutput {
+	return i.ToEnvironmentIdentityCenterConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i EnvironmentIdentityCenterConfigurationArgs) ToEnvironmentIdentityCenterConfigurationPtrOutputWithContext(ctx context.Context) EnvironmentIdentityCenterConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EnvironmentIdentityCenterConfigurationOutput).ToEnvironmentIdentityCenterConfigurationPtrOutputWithContext(ctx)
+}
+
+// EnvironmentIdentityCenterConfigurationPtrInput is an input type that accepts EnvironmentIdentityCenterConfigurationArgs, EnvironmentIdentityCenterConfigurationPtr and EnvironmentIdentityCenterConfigurationPtrOutput values.
+// You can construct a concrete instance of `EnvironmentIdentityCenterConfigurationPtrInput` via:
+//
+//	        EnvironmentIdentityCenterConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type EnvironmentIdentityCenterConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToEnvironmentIdentityCenterConfigurationPtrOutput() EnvironmentIdentityCenterConfigurationPtrOutput
+	ToEnvironmentIdentityCenterConfigurationPtrOutputWithContext(context.Context) EnvironmentIdentityCenterConfigurationPtrOutput
+}
+
+type environmentIdentityCenterConfigurationPtrType EnvironmentIdentityCenterConfigurationArgs
+
+func EnvironmentIdentityCenterConfigurationPtr(v *EnvironmentIdentityCenterConfigurationArgs) EnvironmentIdentityCenterConfigurationPtrInput {
+	return (*environmentIdentityCenterConfigurationPtrType)(v)
+}
+
+func (*environmentIdentityCenterConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**EnvironmentIdentityCenterConfiguration)(nil)).Elem()
+}
+
+func (i *environmentIdentityCenterConfigurationPtrType) ToEnvironmentIdentityCenterConfigurationPtrOutput() EnvironmentIdentityCenterConfigurationPtrOutput {
+	return i.ToEnvironmentIdentityCenterConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *environmentIdentityCenterConfigurationPtrType) ToEnvironmentIdentityCenterConfigurationPtrOutputWithContext(ctx context.Context) EnvironmentIdentityCenterConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EnvironmentIdentityCenterConfigurationPtrOutput)
+}
+
+// The AWS IAM Identity Center (IdC) configuration for the environment.
+type EnvironmentIdentityCenterConfigurationOutput struct{ *pulumi.OutputState }
+
+func (EnvironmentIdentityCenterConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EnvironmentIdentityCenterConfiguration)(nil)).Elem()
+}
+
+func (o EnvironmentIdentityCenterConfigurationOutput) ToEnvironmentIdentityCenterConfigurationOutput() EnvironmentIdentityCenterConfigurationOutput {
+	return o
+}
+
+func (o EnvironmentIdentityCenterConfigurationOutput) ToEnvironmentIdentityCenterConfigurationOutputWithContext(ctx context.Context) EnvironmentIdentityCenterConfigurationOutput {
+	return o
+}
+
+func (o EnvironmentIdentityCenterConfigurationOutput) ToEnvironmentIdentityCenterConfigurationPtrOutput() EnvironmentIdentityCenterConfigurationPtrOutput {
+	return o.ToEnvironmentIdentityCenterConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o EnvironmentIdentityCenterConfigurationOutput) ToEnvironmentIdentityCenterConfigurationPtrOutputWithContext(ctx context.Context) EnvironmentIdentityCenterConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EnvironmentIdentityCenterConfiguration) *EnvironmentIdentityCenterConfiguration {
+		return &v
+	}).(EnvironmentIdentityCenterConfigurationPtrOutput)
+}
+
+func (o EnvironmentIdentityCenterConfigurationOutput) IdentityStoreId() pulumi.StringOutput {
+	return o.ApplyT(func(v EnvironmentIdentityCenterConfiguration) string { return v.IdentityStoreId }).(pulumi.StringOutput)
+}
+
+func (o EnvironmentIdentityCenterConfigurationOutput) StartUrl() pulumi.StringOutput {
+	return o.ApplyT(func(v EnvironmentIdentityCenterConfiguration) string { return v.StartUrl }).(pulumi.StringOutput)
+}
+
+type EnvironmentIdentityCenterConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (EnvironmentIdentityCenterConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EnvironmentIdentityCenterConfiguration)(nil)).Elem()
+}
+
+func (o EnvironmentIdentityCenterConfigurationPtrOutput) ToEnvironmentIdentityCenterConfigurationPtrOutput() EnvironmentIdentityCenterConfigurationPtrOutput {
+	return o
+}
+
+func (o EnvironmentIdentityCenterConfigurationPtrOutput) ToEnvironmentIdentityCenterConfigurationPtrOutputWithContext(ctx context.Context) EnvironmentIdentityCenterConfigurationPtrOutput {
+	return o
+}
+
+func (o EnvironmentIdentityCenterConfigurationPtrOutput) Elem() EnvironmentIdentityCenterConfigurationOutput {
+	return o.ApplyT(func(v *EnvironmentIdentityCenterConfiguration) EnvironmentIdentityCenterConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret EnvironmentIdentityCenterConfiguration
+		return ret
+	}).(EnvironmentIdentityCenterConfigurationOutput)
+}
+
+func (o EnvironmentIdentityCenterConfigurationPtrOutput) IdentityStoreId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EnvironmentIdentityCenterConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.IdentityStoreId
+	}).(pulumi.StringPtrOutput)
+}
+
+func (o EnvironmentIdentityCenterConfigurationPtrOutput) StartUrl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *EnvironmentIdentityCenterConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.StartUrl
+	}).(pulumi.StringPtrOutput)
+}
+
 // Logging configuration for the environment.
 type EnvironmentLoggingConfiguration struct {
 	// Defines the processing logs sent to CloudWatch Logs and the logging level to send.
@@ -238,9 +389,9 @@ type EnvironmentModuleLoggingConfiguration struct {
 	// > `CloudWatchLogGroupArn` is available only as a return value, accessible when specified as an attribute in the [`Fn:GetAtt`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#aws-resource-mwaa-environment-return-values) intrinsic function. Any value you provide for `CloudWatchLogGroupArn` is discarded by Amazon MWAA.
 	CloudWatchLogGroupArn *string `pulumi:"cloudWatchLogGroupArn"`
 	// Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
-	Enabled *bool `pulumi:"enabled"`
+	Enabled bool `pulumi:"enabled"`
 	// Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
-	LogLevel *EnvironmentLoggingLevel `pulumi:"logLevel"`
+	LogLevel EnvironmentLoggingLevel `pulumi:"logLevel"`
 }
 
 // EnvironmentModuleLoggingConfigurationInput is an input type that accepts EnvironmentModuleLoggingConfigurationArgs and EnvironmentModuleLoggingConfigurationOutput values.
@@ -261,9 +412,9 @@ type EnvironmentModuleLoggingConfigurationArgs struct {
 	// > `CloudWatchLogGroupArn` is available only as a return value, accessible when specified as an attribute in the [`Fn:GetAtt`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-mwaa-environment.html#aws-resource-mwaa-environment-return-values) intrinsic function. Any value you provide for `CloudWatchLogGroupArn` is discarded by Amazon MWAA.
 	CloudWatchLogGroupArn pulumi.StringPtrInput `pulumi:"cloudWatchLogGroupArn"`
 	// Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
-	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
+	Enabled pulumi.BoolInput `pulumi:"enabled"`
 	// Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
-	LogLevel EnvironmentLoggingLevelPtrInput `pulumi:"logLevel"`
+	LogLevel EnvironmentLoggingLevelInput `pulumi:"logLevel"`
 }
 
 func (EnvironmentModuleLoggingConfigurationArgs) ElementType() reflect.Type {
@@ -352,13 +503,13 @@ func (o EnvironmentModuleLoggingConfigurationOutput) CloudWatchLogGroupArn() pul
 }
 
 // Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs` ) in CloudWatch Logs.
-func (o EnvironmentModuleLoggingConfigurationOutput) Enabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v EnvironmentModuleLoggingConfiguration) *bool { return v.Enabled }).(pulumi.BoolPtrOutput)
+func (o EnvironmentModuleLoggingConfigurationOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v EnvironmentModuleLoggingConfiguration) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
 // Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs` ) to CloudWatch Logs.
-func (o EnvironmentModuleLoggingConfigurationOutput) LogLevel() EnvironmentLoggingLevelPtrOutput {
-	return o.ApplyT(func(v EnvironmentModuleLoggingConfiguration) *EnvironmentLoggingLevel { return v.LogLevel }).(EnvironmentLoggingLevelPtrOutput)
+func (o EnvironmentModuleLoggingConfigurationOutput) LogLevel() EnvironmentLoggingLevelOutput {
+	return o.ApplyT(func(v EnvironmentModuleLoggingConfiguration) EnvironmentLoggingLevel { return v.LogLevel }).(EnvironmentLoggingLevelOutput)
 }
 
 type EnvironmentModuleLoggingConfigurationPtrOutput struct{ *pulumi.OutputState }
@@ -403,7 +554,7 @@ func (o EnvironmentModuleLoggingConfigurationPtrOutput) Enabled() pulumi.BoolPtr
 		if v == nil {
 			return nil
 		}
-		return v.Enabled
+		return &v.Enabled
 	}).(pulumi.BoolPtrOutput)
 }
 
@@ -413,7 +564,7 @@ func (o EnvironmentModuleLoggingConfigurationPtrOutput) LogLevel() EnvironmentLo
 		if v == nil {
 			return nil
 		}
-		return v.LogLevel
+		return &v.LogLevel
 	}).(EnvironmentLoggingLevelPtrOutput)
 }
 
@@ -456,47 +607,6 @@ func (i EnvironmentNetworkConfigurationArgs) ToEnvironmentNetworkConfigurationOu
 	return pulumi.ToOutputWithContext(ctx, i).(EnvironmentNetworkConfigurationOutput)
 }
 
-func (i EnvironmentNetworkConfigurationArgs) ToEnvironmentNetworkConfigurationPtrOutput() EnvironmentNetworkConfigurationPtrOutput {
-	return i.ToEnvironmentNetworkConfigurationPtrOutputWithContext(context.Background())
-}
-
-func (i EnvironmentNetworkConfigurationArgs) ToEnvironmentNetworkConfigurationPtrOutputWithContext(ctx context.Context) EnvironmentNetworkConfigurationPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(EnvironmentNetworkConfigurationOutput).ToEnvironmentNetworkConfigurationPtrOutputWithContext(ctx)
-}
-
-// EnvironmentNetworkConfigurationPtrInput is an input type that accepts EnvironmentNetworkConfigurationArgs, EnvironmentNetworkConfigurationPtr and EnvironmentNetworkConfigurationPtrOutput values.
-// You can construct a concrete instance of `EnvironmentNetworkConfigurationPtrInput` via:
-//
-//	        EnvironmentNetworkConfigurationArgs{...}
-//
-//	or:
-//
-//	        nil
-type EnvironmentNetworkConfigurationPtrInput interface {
-	pulumi.Input
-
-	ToEnvironmentNetworkConfigurationPtrOutput() EnvironmentNetworkConfigurationPtrOutput
-	ToEnvironmentNetworkConfigurationPtrOutputWithContext(context.Context) EnvironmentNetworkConfigurationPtrOutput
-}
-
-type environmentNetworkConfigurationPtrType EnvironmentNetworkConfigurationArgs
-
-func EnvironmentNetworkConfigurationPtr(v *EnvironmentNetworkConfigurationArgs) EnvironmentNetworkConfigurationPtrInput {
-	return (*environmentNetworkConfigurationPtrType)(v)
-}
-
-func (*environmentNetworkConfigurationPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**EnvironmentNetworkConfiguration)(nil)).Elem()
-}
-
-func (i *environmentNetworkConfigurationPtrType) ToEnvironmentNetworkConfigurationPtrOutput() EnvironmentNetworkConfigurationPtrOutput {
-	return i.ToEnvironmentNetworkConfigurationPtrOutputWithContext(context.Background())
-}
-
-func (i *environmentNetworkConfigurationPtrType) ToEnvironmentNetworkConfigurationPtrOutputWithContext(ctx context.Context) EnvironmentNetworkConfigurationPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(EnvironmentNetworkConfigurationPtrOutput)
-}
-
 // Configures the network resources of the environment.
 type EnvironmentNetworkConfigurationOutput struct{ *pulumi.OutputState }
 
@@ -510,16 +620,6 @@ func (o EnvironmentNetworkConfigurationOutput) ToEnvironmentNetworkConfiguration
 
 func (o EnvironmentNetworkConfigurationOutput) ToEnvironmentNetworkConfigurationOutputWithContext(ctx context.Context) EnvironmentNetworkConfigurationOutput {
 	return o
-}
-
-func (o EnvironmentNetworkConfigurationOutput) ToEnvironmentNetworkConfigurationPtrOutput() EnvironmentNetworkConfigurationPtrOutput {
-	return o.ToEnvironmentNetworkConfigurationPtrOutputWithContext(context.Background())
-}
-
-func (o EnvironmentNetworkConfigurationOutput) ToEnvironmentNetworkConfigurationPtrOutputWithContext(ctx context.Context) EnvironmentNetworkConfigurationPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v EnvironmentNetworkConfiguration) *EnvironmentNetworkConfiguration {
-		return &v
-	}).(EnvironmentNetworkConfigurationPtrOutput)
 }
 
 // A list of security groups to use for the environment.
@@ -576,17 +676,127 @@ func (o EnvironmentNetworkConfigurationPtrOutput) SubnetIds() pulumi.StringArray
 	}).(pulumi.StringArrayOutput)
 }
 
+// The configuration of a single team in a multi-team environment.
+type EnvironmentTeamConfig struct {
+	DagS3Path       string `pulumi:"dagS3Path"`
+	SourceBucketArn string `pulumi:"sourceBucketArn"`
+}
+
+// EnvironmentTeamConfigInput is an input type that accepts EnvironmentTeamConfigArgs and EnvironmentTeamConfigOutput values.
+// You can construct a concrete instance of `EnvironmentTeamConfigInput` via:
+//
+//	EnvironmentTeamConfigArgs{...}
+type EnvironmentTeamConfigInput interface {
+	pulumi.Input
+
+	ToEnvironmentTeamConfigOutput() EnvironmentTeamConfigOutput
+	ToEnvironmentTeamConfigOutputWithContext(context.Context) EnvironmentTeamConfigOutput
+}
+
+// The configuration of a single team in a multi-team environment.
+type EnvironmentTeamConfigArgs struct {
+	DagS3Path       pulumi.StringInput `pulumi:"dagS3Path"`
+	SourceBucketArn pulumi.StringInput `pulumi:"sourceBucketArn"`
+}
+
+func (EnvironmentTeamConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*EnvironmentTeamConfig)(nil)).Elem()
+}
+
+func (i EnvironmentTeamConfigArgs) ToEnvironmentTeamConfigOutput() EnvironmentTeamConfigOutput {
+	return i.ToEnvironmentTeamConfigOutputWithContext(context.Background())
+}
+
+func (i EnvironmentTeamConfigArgs) ToEnvironmentTeamConfigOutputWithContext(ctx context.Context) EnvironmentTeamConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EnvironmentTeamConfigOutput)
+}
+
+// EnvironmentTeamConfigMapInput is an input type that accepts EnvironmentTeamConfigMap and EnvironmentTeamConfigMapOutput values.
+// You can construct a concrete instance of `EnvironmentTeamConfigMapInput` via:
+//
+//	EnvironmentTeamConfigMap{ "key": EnvironmentTeamConfigArgs{...} }
+type EnvironmentTeamConfigMapInput interface {
+	pulumi.Input
+
+	ToEnvironmentTeamConfigMapOutput() EnvironmentTeamConfigMapOutput
+	ToEnvironmentTeamConfigMapOutputWithContext(context.Context) EnvironmentTeamConfigMapOutput
+}
+
+type EnvironmentTeamConfigMap map[string]EnvironmentTeamConfigInput
+
+func (EnvironmentTeamConfigMap) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]EnvironmentTeamConfig)(nil)).Elem()
+}
+
+func (i EnvironmentTeamConfigMap) ToEnvironmentTeamConfigMapOutput() EnvironmentTeamConfigMapOutput {
+	return i.ToEnvironmentTeamConfigMapOutputWithContext(context.Background())
+}
+
+func (i EnvironmentTeamConfigMap) ToEnvironmentTeamConfigMapOutputWithContext(ctx context.Context) EnvironmentTeamConfigMapOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(EnvironmentTeamConfigMapOutput)
+}
+
+// The configuration of a single team in a multi-team environment.
+type EnvironmentTeamConfigOutput struct{ *pulumi.OutputState }
+
+func (EnvironmentTeamConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EnvironmentTeamConfig)(nil)).Elem()
+}
+
+func (o EnvironmentTeamConfigOutput) ToEnvironmentTeamConfigOutput() EnvironmentTeamConfigOutput {
+	return o
+}
+
+func (o EnvironmentTeamConfigOutput) ToEnvironmentTeamConfigOutputWithContext(ctx context.Context) EnvironmentTeamConfigOutput {
+	return o
+}
+
+func (o EnvironmentTeamConfigOutput) DagS3Path() pulumi.StringOutput {
+	return o.ApplyT(func(v EnvironmentTeamConfig) string { return v.DagS3Path }).(pulumi.StringOutput)
+}
+
+func (o EnvironmentTeamConfigOutput) SourceBucketArn() pulumi.StringOutput {
+	return o.ApplyT(func(v EnvironmentTeamConfig) string { return v.SourceBucketArn }).(pulumi.StringOutput)
+}
+
+type EnvironmentTeamConfigMapOutput struct{ *pulumi.OutputState }
+
+func (EnvironmentTeamConfigMapOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*map[string]EnvironmentTeamConfig)(nil)).Elem()
+}
+
+func (o EnvironmentTeamConfigMapOutput) ToEnvironmentTeamConfigMapOutput() EnvironmentTeamConfigMapOutput {
+	return o
+}
+
+func (o EnvironmentTeamConfigMapOutput) ToEnvironmentTeamConfigMapOutputWithContext(ctx context.Context) EnvironmentTeamConfigMapOutput {
+	return o
+}
+
+func (o EnvironmentTeamConfigMapOutput) MapIndex(k pulumi.StringInput) EnvironmentTeamConfigOutput {
+	return pulumi.All(o, k).ApplyT(func(vs []interface{}) EnvironmentTeamConfig {
+		return vs[0].(map[string]EnvironmentTeamConfig)[vs[1].(string)]
+	}).(EnvironmentTeamConfigOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentIdentityCenterConfigurationInput)(nil)).Elem(), EnvironmentIdentityCenterConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentIdentityCenterConfigurationPtrInput)(nil)).Elem(), EnvironmentIdentityCenterConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentLoggingConfigurationInput)(nil)).Elem(), EnvironmentLoggingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentLoggingConfigurationPtrInput)(nil)).Elem(), EnvironmentLoggingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentModuleLoggingConfigurationInput)(nil)).Elem(), EnvironmentModuleLoggingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentModuleLoggingConfigurationPtrInput)(nil)).Elem(), EnvironmentModuleLoggingConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentNetworkConfigurationInput)(nil)).Elem(), EnvironmentNetworkConfigurationArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentNetworkConfigurationPtrInput)(nil)).Elem(), EnvironmentNetworkConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentTeamConfigInput)(nil)).Elem(), EnvironmentTeamConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*EnvironmentTeamConfigMapInput)(nil)).Elem(), EnvironmentTeamConfigMap{})
+	pulumi.RegisterOutputType(EnvironmentIdentityCenterConfigurationOutput{})
+	pulumi.RegisterOutputType(EnvironmentIdentityCenterConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(EnvironmentLoggingConfigurationOutput{})
 	pulumi.RegisterOutputType(EnvironmentLoggingConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(EnvironmentModuleLoggingConfigurationOutput{})
 	pulumi.RegisterOutputType(EnvironmentModuleLoggingConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(EnvironmentNetworkConfigurationOutput{})
 	pulumi.RegisterOutputType(EnvironmentNetworkConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(EnvironmentTeamConfigOutput{})
+	pulumi.RegisterOutputType(EnvironmentTeamConfigMapOutput{})
 }

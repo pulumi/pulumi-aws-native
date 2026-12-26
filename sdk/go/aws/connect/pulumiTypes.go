@@ -6887,6 +6887,7 @@ type EvaluationFormTag struct {
 
 // Configuration that specifies the target for an evaluation form.
 type EvaluationFormTargetConfiguration struct {
+	AutomatedParticipantRole *EvaluationFormTargetConfigurationAutomatedParticipantRole `pulumi:"automatedParticipantRole"`
 	// The contact interaction type for this evaluation form.
 	ContactInteractionType EvaluationFormTargetConfigurationContactInteractionType `pulumi:"contactInteractionType"`
 }
@@ -6904,6 +6905,7 @@ type EvaluationFormTargetConfigurationInput interface {
 
 // Configuration that specifies the target for an evaluation form.
 type EvaluationFormTargetConfigurationArgs struct {
+	AutomatedParticipantRole EvaluationFormTargetConfigurationAutomatedParticipantRolePtrInput `pulumi:"automatedParticipantRole"`
 	// The contact interaction type for this evaluation form.
 	ContactInteractionType EvaluationFormTargetConfigurationContactInteractionTypeInput `pulumi:"contactInteractionType"`
 }
@@ -6986,6 +6988,12 @@ func (o EvaluationFormTargetConfigurationOutput) ToEvaluationFormTargetConfigura
 	}).(EvaluationFormTargetConfigurationPtrOutput)
 }
 
+func (o EvaluationFormTargetConfigurationOutput) AutomatedParticipantRole() EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput {
+	return o.ApplyT(func(v EvaluationFormTargetConfiguration) *EvaluationFormTargetConfigurationAutomatedParticipantRole {
+		return v.AutomatedParticipantRole
+	}).(EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput)
+}
+
 // The contact interaction type for this evaluation form.
 func (o EvaluationFormTargetConfigurationOutput) ContactInteractionType() EvaluationFormTargetConfigurationContactInteractionTypeOutput {
 	return o.ApplyT(func(v EvaluationFormTargetConfiguration) EvaluationFormTargetConfigurationContactInteractionType {
@@ -7015,6 +7023,15 @@ func (o EvaluationFormTargetConfigurationPtrOutput) Elem() EvaluationFormTargetC
 		var ret EvaluationFormTargetConfiguration
 		return ret
 	}).(EvaluationFormTargetConfigurationOutput)
+}
+
+func (o EvaluationFormTargetConfigurationPtrOutput) AutomatedParticipantRole() EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput {
+	return o.ApplyT(func(v *EvaluationFormTargetConfiguration) *EvaluationFormTargetConfigurationAutomatedParticipantRole {
+		if v == nil {
+			return nil
+		}
+		return v.AutomatedParticipantRole
+	}).(EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput)
 }
 
 // The contact interaction type for this evaluation form.
@@ -13310,6 +13327,185 @@ func (o RuleAssignSlaActionCaseSlaConfigurationPropertiesOutput) Type() RuleAssi
 	}).(RuleAssignSlaActionCaseSlaConfigurationPropertiesTypeOutput)
 }
 
+type RuleAutoEvaluationParticipantSelection struct {
+	// The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+	ParticipantIdentifiers []string `pulumi:"participantIdentifiers"`
+	// The type of automated participant to evaluate.
+	ParticipantType RuleAutoEvaluationParticipantSelectionParticipantType `pulumi:"participantType"`
+	// Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+	SelectionMode RuleAutoEvaluationParticipantSelectionSelectionMode `pulumi:"selectionMode"`
+}
+
+// RuleAutoEvaluationParticipantSelectionInput is an input type that accepts RuleAutoEvaluationParticipantSelectionArgs and RuleAutoEvaluationParticipantSelectionOutput values.
+// You can construct a concrete instance of `RuleAutoEvaluationParticipantSelectionInput` via:
+//
+//	RuleAutoEvaluationParticipantSelectionArgs{...}
+type RuleAutoEvaluationParticipantSelectionInput interface {
+	pulumi.Input
+
+	ToRuleAutoEvaluationParticipantSelectionOutput() RuleAutoEvaluationParticipantSelectionOutput
+	ToRuleAutoEvaluationParticipantSelectionOutputWithContext(context.Context) RuleAutoEvaluationParticipantSelectionOutput
+}
+
+type RuleAutoEvaluationParticipantSelectionArgs struct {
+	// The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+	ParticipantIdentifiers pulumi.StringArrayInput `pulumi:"participantIdentifiers"`
+	// The type of automated participant to evaluate.
+	ParticipantType RuleAutoEvaluationParticipantSelectionParticipantTypeInput `pulumi:"participantType"`
+	// Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+	SelectionMode RuleAutoEvaluationParticipantSelectionSelectionModeInput `pulumi:"selectionMode"`
+}
+
+func (RuleAutoEvaluationParticipantSelectionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleAutoEvaluationParticipantSelection)(nil)).Elem()
+}
+
+func (i RuleAutoEvaluationParticipantSelectionArgs) ToRuleAutoEvaluationParticipantSelectionOutput() RuleAutoEvaluationParticipantSelectionOutput {
+	return i.ToRuleAutoEvaluationParticipantSelectionOutputWithContext(context.Background())
+}
+
+func (i RuleAutoEvaluationParticipantSelectionArgs) ToRuleAutoEvaluationParticipantSelectionOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleAutoEvaluationParticipantSelectionOutput)
+}
+
+func (i RuleAutoEvaluationParticipantSelectionArgs) ToRuleAutoEvaluationParticipantSelectionPtrOutput() RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return i.ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(context.Background())
+}
+
+func (i RuleAutoEvaluationParticipantSelectionArgs) ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleAutoEvaluationParticipantSelectionOutput).ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(ctx)
+}
+
+// RuleAutoEvaluationParticipantSelectionPtrInput is an input type that accepts RuleAutoEvaluationParticipantSelectionArgs, RuleAutoEvaluationParticipantSelectionPtr and RuleAutoEvaluationParticipantSelectionPtrOutput values.
+// You can construct a concrete instance of `RuleAutoEvaluationParticipantSelectionPtrInput` via:
+//
+//	        RuleAutoEvaluationParticipantSelectionArgs{...}
+//
+//	or:
+//
+//	        nil
+type RuleAutoEvaluationParticipantSelectionPtrInput interface {
+	pulumi.Input
+
+	ToRuleAutoEvaluationParticipantSelectionPtrOutput() RuleAutoEvaluationParticipantSelectionPtrOutput
+	ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(context.Context) RuleAutoEvaluationParticipantSelectionPtrOutput
+}
+
+type ruleAutoEvaluationParticipantSelectionPtrType RuleAutoEvaluationParticipantSelectionArgs
+
+func RuleAutoEvaluationParticipantSelectionPtr(v *RuleAutoEvaluationParticipantSelectionArgs) RuleAutoEvaluationParticipantSelectionPtrInput {
+	return (*ruleAutoEvaluationParticipantSelectionPtrType)(v)
+}
+
+func (*ruleAutoEvaluationParticipantSelectionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleAutoEvaluationParticipantSelection)(nil)).Elem()
+}
+
+func (i *ruleAutoEvaluationParticipantSelectionPtrType) ToRuleAutoEvaluationParticipantSelectionPtrOutput() RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return i.ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(context.Background())
+}
+
+func (i *ruleAutoEvaluationParticipantSelectionPtrType) ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleAutoEvaluationParticipantSelectionPtrOutput)
+}
+
+type RuleAutoEvaluationParticipantSelectionOutput struct{ *pulumi.OutputState }
+
+func (RuleAutoEvaluationParticipantSelectionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleAutoEvaluationParticipantSelection)(nil)).Elem()
+}
+
+func (o RuleAutoEvaluationParticipantSelectionOutput) ToRuleAutoEvaluationParticipantSelectionOutput() RuleAutoEvaluationParticipantSelectionOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionOutput) ToRuleAutoEvaluationParticipantSelectionOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionOutput) ToRuleAutoEvaluationParticipantSelectionPtrOutput() RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return o.ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(context.Background())
+}
+
+func (o RuleAutoEvaluationParticipantSelectionOutput) ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleAutoEvaluationParticipantSelection) *RuleAutoEvaluationParticipantSelection {
+		return &v
+	}).(RuleAutoEvaluationParticipantSelectionPtrOutput)
+}
+
+// The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+func (o RuleAutoEvaluationParticipantSelectionOutput) ParticipantIdentifiers() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v RuleAutoEvaluationParticipantSelection) []string { return v.ParticipantIdentifiers }).(pulumi.StringArrayOutput)
+}
+
+// The type of automated participant to evaluate.
+func (o RuleAutoEvaluationParticipantSelectionOutput) ParticipantType() RuleAutoEvaluationParticipantSelectionParticipantTypeOutput {
+	return o.ApplyT(func(v RuleAutoEvaluationParticipantSelection) RuleAutoEvaluationParticipantSelectionParticipantType {
+		return v.ParticipantType
+	}).(RuleAutoEvaluationParticipantSelectionParticipantTypeOutput)
+}
+
+// Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+func (o RuleAutoEvaluationParticipantSelectionOutput) SelectionMode() RuleAutoEvaluationParticipantSelectionSelectionModeOutput {
+	return o.ApplyT(func(v RuleAutoEvaluationParticipantSelection) RuleAutoEvaluationParticipantSelectionSelectionMode {
+		return v.SelectionMode
+	}).(RuleAutoEvaluationParticipantSelectionSelectionModeOutput)
+}
+
+type RuleAutoEvaluationParticipantSelectionPtrOutput struct{ *pulumi.OutputState }
+
+func (RuleAutoEvaluationParticipantSelectionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleAutoEvaluationParticipantSelection)(nil)).Elem()
+}
+
+func (o RuleAutoEvaluationParticipantSelectionPtrOutput) ToRuleAutoEvaluationParticipantSelectionPtrOutput() RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionPtrOutput) ToRuleAutoEvaluationParticipantSelectionPtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionPtrOutput) Elem() RuleAutoEvaluationParticipantSelectionOutput {
+	return o.ApplyT(func(v *RuleAutoEvaluationParticipantSelection) RuleAutoEvaluationParticipantSelection {
+		if v != nil {
+			return *v
+		}
+		var ret RuleAutoEvaluationParticipantSelection
+		return ret
+	}).(RuleAutoEvaluationParticipantSelectionOutput)
+}
+
+// The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+func (o RuleAutoEvaluationParticipantSelectionPtrOutput) ParticipantIdentifiers() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *RuleAutoEvaluationParticipantSelection) []string {
+		if v == nil {
+			return nil
+		}
+		return v.ParticipantIdentifiers
+	}).(pulumi.StringArrayOutput)
+}
+
+// The type of automated participant to evaluate.
+func (o RuleAutoEvaluationParticipantSelectionPtrOutput) ParticipantType() RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput {
+	return o.ApplyT(func(v *RuleAutoEvaluationParticipantSelection) *RuleAutoEvaluationParticipantSelectionParticipantType {
+		if v == nil {
+			return nil
+		}
+		return &v.ParticipantType
+	}).(RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput)
+}
+
+// Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+func (o RuleAutoEvaluationParticipantSelectionPtrOutput) SelectionMode() RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput {
+	return o.ApplyT(func(v *RuleAutoEvaluationParticipantSelection) *RuleAutoEvaluationParticipantSelectionSelectionMode {
+		if v == nil {
+			return nil
+		}
+		return &v.SelectionMode
+	}).(RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput)
+}
+
 type RuleCreateCaseAction struct {
 	Fields     []RuleField `pulumi:"fields"`
 	TemplateId string      `pulumi:"templateId"`
@@ -14942,7 +15138,8 @@ func (o RuleSlaTargetFieldValueArrayOutput) Index(i pulumi.IntInput) RuleSlaTarg
 }
 
 type RuleSubmitAutoEvaluationAction struct {
-	EvaluationFormArn string `pulumi:"evaluationFormArn"`
+	EvaluationFormArn    string                                  `pulumi:"evaluationFormArn"`
+	ParticipantSelection *RuleAutoEvaluationParticipantSelection `pulumi:"participantSelection"`
 }
 
 // RuleSubmitAutoEvaluationActionInput is an input type that accepts RuleSubmitAutoEvaluationActionArgs and RuleSubmitAutoEvaluationActionOutput values.
@@ -14957,7 +15154,8 @@ type RuleSubmitAutoEvaluationActionInput interface {
 }
 
 type RuleSubmitAutoEvaluationActionArgs struct {
-	EvaluationFormArn pulumi.StringInput `pulumi:"evaluationFormArn"`
+	EvaluationFormArn    pulumi.StringInput                             `pulumi:"evaluationFormArn"`
+	ParticipantSelection RuleAutoEvaluationParticipantSelectionPtrInput `pulumi:"participantSelection"`
 }
 
 func (RuleSubmitAutoEvaluationActionArgs) ElementType() reflect.Type {
@@ -15013,6 +15211,12 @@ func (o RuleSubmitAutoEvaluationActionOutput) ToRuleSubmitAutoEvaluationActionOu
 
 func (o RuleSubmitAutoEvaluationActionOutput) EvaluationFormArn() pulumi.StringOutput {
 	return o.ApplyT(func(v RuleSubmitAutoEvaluationAction) string { return v.EvaluationFormArn }).(pulumi.StringOutput)
+}
+
+func (o RuleSubmitAutoEvaluationActionOutput) ParticipantSelection() RuleAutoEvaluationParticipantSelectionPtrOutput {
+	return o.ApplyT(func(v RuleSubmitAutoEvaluationAction) *RuleAutoEvaluationParticipantSelection {
+		return v.ParticipantSelection
+	}).(RuleAutoEvaluationParticipantSelectionPtrOutput)
 }
 
 type RuleSubmitAutoEvaluationActionArrayOutput struct{ *pulumi.OutputState }
@@ -22011,6 +22215,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleAssignSlaActionInput)(nil)).Elem(), RuleAssignSlaActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleAssignSlaActionArrayInput)(nil)).Elem(), RuleAssignSlaActionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleAssignSlaActionCaseSlaConfigurationPropertiesInput)(nil)).Elem(), RuleAssignSlaActionCaseSlaConfigurationPropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleAutoEvaluationParticipantSelectionInput)(nil)).Elem(), RuleAutoEvaluationParticipantSelectionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleAutoEvaluationParticipantSelectionPtrInput)(nil)).Elem(), RuleAutoEvaluationParticipantSelectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleCreateCaseActionInput)(nil)).Elem(), RuleCreateCaseActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleCreateCaseActionArrayInput)(nil)).Elem(), RuleCreateCaseActionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleEndAssociatedTasksActionInput)(nil)).Elem(), RuleEndAssociatedTasksActionArgs{})
@@ -22304,6 +22510,8 @@ func init() {
 	pulumi.RegisterOutputType(RuleAssignSlaActionOutput{})
 	pulumi.RegisterOutputType(RuleAssignSlaActionArrayOutput{})
 	pulumi.RegisterOutputType(RuleAssignSlaActionCaseSlaConfigurationPropertiesOutput{})
+	pulumi.RegisterOutputType(RuleAutoEvaluationParticipantSelectionOutput{})
+	pulumi.RegisterOutputType(RuleAutoEvaluationParticipantSelectionPtrOutput{})
 	pulumi.RegisterOutputType(RuleCreateCaseActionOutput{})
 	pulumi.RegisterOutputType(RuleCreateCaseActionArrayOutput{})
 	pulumi.RegisterOutputType(RuleEndAssociatedTasksActionOutput{})

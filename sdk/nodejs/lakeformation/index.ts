@@ -20,6 +20,11 @@ export const getDataLakeSettings: typeof import("./getDataLakeSettings").getData
 export const getDataLakeSettingsOutput: typeof import("./getDataLakeSettings").getDataLakeSettingsOutput = null as any;
 utilities.lazyLoad(exports, ["getDataLakeSettings","getDataLakeSettingsOutput"], () => require("./getDataLakeSettings"));
 
+export { GetPermissionsArgs, GetPermissionsResult, GetPermissionsOutputArgs } from "./getPermissions";
+export const getPermissions: typeof import("./getPermissions").getPermissions = null as any;
+export const getPermissionsOutput: typeof import("./getPermissions").getPermissionsOutput = null as any;
+utilities.lazyLoad(exports, ["getPermissions","getPermissionsOutput"], () => require("./getPermissions"));
+
 export { GetPrincipalPermissionsArgs, GetPrincipalPermissionsResult, GetPrincipalPermissionsOutputArgs } from "./getPrincipalPermissions";
 export const getPrincipalPermissions: typeof import("./getPrincipalPermissions").getPrincipalPermissions = null as any;
 export const getPrincipalPermissionsOutput: typeof import("./getPrincipalPermissions").getPrincipalPermissionsOutput = null as any;
@@ -39,6 +44,11 @@ export { GetTagAssociationArgs, GetTagAssociationResult, GetTagAssociationOutput
 export const getTagAssociation: typeof import("./getTagAssociation").getTagAssociation = null as any;
 export const getTagAssociationOutput: typeof import("./getTagAssociation").getTagAssociationOutput = null as any;
 utilities.lazyLoad(exports, ["getTagAssociation","getTagAssociationOutput"], () => require("./getTagAssociation"));
+
+export { PermissionsArgs } from "./permissions";
+export type Permissions = import("./permissions").Permissions;
+export const Permissions: typeof import("./permissions").Permissions = null as any;
+utilities.lazyLoad(exports, ["Permissions"], () => require("./permissions"));
 
 export { PrincipalPermissionsArgs } from "./principalPermissions";
 export type PrincipalPermissions = import("./principalPermissions").PrincipalPermissions;
@@ -72,6 +82,8 @@ const _module = {
                 return new DataCellsFilter(name, <any>undefined, { urn })
             case "aws-native:lakeformation:DataLakeSettings":
                 return new DataLakeSettings(name, <any>undefined, { urn })
+            case "aws-native:lakeformation:Permissions":
+                return new Permissions(name, <any>undefined, { urn })
             case "aws-native:lakeformation:PrincipalPermissions":
                 return new PrincipalPermissions(name, <any>undefined, { urn })
             case "aws-native:lakeformation:Resource":

@@ -94,7 +94,7 @@ namespace Pulumi.AwsNative.DataZone
         public Output<string?> ProjectExecutionRole { get; private set; } = null!;
 
         /// <summary>
-        /// The project profile ID.
+        /// The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
         /// </summary>
         [Output("projectProfileId")]
         public Output<string?> ProjectProfileId { get; private set; } = null!;
@@ -152,7 +152,6 @@ namespace Pulumi.AwsNative.DataZone
                     "membershipAssignments[*]",
                     "projectCategory",
                     "projectExecutionRole",
-                    "projectProfileId",
                 },
             };
             var merged = CustomResourceOptions.Merge(defaultOptions, options);
@@ -237,7 +236,7 @@ namespace Pulumi.AwsNative.DataZone
         public Input<string>? ProjectExecutionRole { get; set; }
 
         /// <summary>
-        /// The project profile ID.
+        /// The project profile ID. Removing this property on update disassociates the project from its project profile. Adding it to, or changing it on, an existing project replaces the project.
         /// </summary>
         [Input("projectProfileId")]
         public Input<string>? ProjectProfileId { get; set; }

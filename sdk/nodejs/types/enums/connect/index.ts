@@ -93,6 +93,8 @@ export const EvaluationFormAiMetricsField = {
     AiSessionCompletenessScore: "AI_SESSION_COMPLETENESS_SCORE",
     AiSessionFaithfulnessScore: "AI_SESSION_FAITHFULNESS_SCORE",
     AiAgentMaxPromptLatency: "AI_AGENT_MAX_PROMPT_LATENCY",
+    AiAgentInvocationSuccess: "AI_AGENT_INVOCATION_SUCCESS",
+    AiAgentGoalSuccess: "AI_AGENT_GOAL_SUCCESS",
     AiToolMaxLatency: "AI_TOOL_MAX_LATENCY",
     AiToolSelectionAccuracy: "AI_TOOL_SELECTION_ACCURACY",
     AiToolParameterAccuracy: "AI_TOOL_PARAMETER_ACCURACY",
@@ -389,6 +391,9 @@ export const EvaluationFormNumericQuestionPropertyValueAutomationLabel = {
     AiToolSelectionAccuracy: "AI_TOOL_SELECTION_ACCURACY",
     AiToolParameterAccuracy: "AI_TOOL_PARAMETER_ACCURACY",
     AiToolUtilizationAccuracy: "AI_TOOL_UTILIZATION_ACCURACY",
+    AiAgentConversationTurns: "AI_AGENT_CONVERSATION_TURNS",
+    AiAgentContextFidelityScore: "AI_AGENT_CONTEXT_FIDELITY_SCORE",
+    LexBotIntentsSuccessRate: "LEX_BOT_INTENTS_SUCCESS_RATE",
 } as const;
 
 /**
@@ -399,6 +404,7 @@ export type EvaluationFormNumericQuestionPropertyValueAutomationLabel = (typeof 
 export const EvaluationFormQuestionAutomationAnswerSourceSourceType = {
     ContactLensData: "CONTACT_LENS_DATA",
     GenAi: "GEN_AI",
+    Condition: "CONDITION",
 } as const;
 
 /**
@@ -486,6 +492,14 @@ export const EvaluationFormStatus = {
  *  *Allowed values*: ``DRAFT`` | ``ACTIVE``
  */
 export type EvaluationFormStatus = (typeof EvaluationFormStatus)[keyof typeof EvaluationFormStatus];
+
+export const EvaluationFormTargetConfigurationAutomatedParticipantRole = {
+    LexBot: "LEX_BOT",
+    AiAgent: "AI_AGENT",
+    System: "SYSTEM",
+} as const;
+
+export type EvaluationFormTargetConfigurationAutomatedParticipantRole = (typeof EvaluationFormTargetConfigurationAutomatedParticipantRole)[keyof typeof EvaluationFormTargetConfigurationAutomatedParticipantRole];
 
 export const EvaluationFormTargetConfigurationContactInteractionType = {
     Agent: "AGENT",
@@ -817,6 +831,26 @@ export const RuleAssignSlaActionSlaAssignmentType = {
 
 export type RuleAssignSlaActionSlaAssignmentType = (typeof RuleAssignSlaActionSlaAssignmentType)[keyof typeof RuleAssignSlaActionSlaAssignmentType];
 
+export const RuleAutoEvaluationParticipantSelectionParticipantType = {
+    AiAgent: "AI_AGENT",
+    LexBot: "LEX_BOT",
+} as const;
+
+/**
+ * The type of automated participant to evaluate.
+ */
+export type RuleAutoEvaluationParticipantSelectionParticipantType = (typeof RuleAutoEvaluationParticipantSelectionParticipantType)[keyof typeof RuleAutoEvaluationParticipantSelectionParticipantType];
+
+export const RuleAutoEvaluationParticipantSelectionSelectionMode = {
+    All: "ALL",
+    Specific: "SPECIFIC",
+} as const;
+
+/**
+ * Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+ */
+export type RuleAutoEvaluationParticipantSelectionSelectionMode = (typeof RuleAutoEvaluationParticipantSelectionSelectionMode)[keyof typeof RuleAutoEvaluationParticipantSelectionSelectionMode];
+
 export const RuleCapabilityTiersItem = {
     GenerativeAi: "GenerativeAI",
 } as const;
@@ -923,6 +957,7 @@ export const RuleTriggerEventSourceEventSourceName = {
     OnSchedulePublish: "OnSchedulePublish",
     OnScheduleUpdate: "OnScheduleUpdate",
     OnScheduleTimeOffRequestActivity: "OnScheduleTimeOffRequestActivity",
+    OnAiAgentLogAvailable: "OnAIAgentLogAvailable",
 } as const;
 
 /**

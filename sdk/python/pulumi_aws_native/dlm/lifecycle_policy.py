@@ -25,12 +25,14 @@ class LifecyclePolicyArgs:
     def __init__(__self__, *,
                  copy_tags: pulumi.Input[Optional[_builtins.bool]] = None,
                  create_interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 cross_region_copy_configuration: pulumi.Input[Optional['LifecyclePolicyCrossRegionCopyConfigurationArgs']] = None,
                  cross_region_copy_targets: pulumi.Input[Optional[Sequence[pulumi.Input['LifecyclePolicyCrossRegionCopyTargetArgs']]]] = None,
                  default_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  exclusions: pulumi.Input[Optional['LifecyclePolicyExclusionsArgs']] = None,
                  execution_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  extend_deletion: pulumi.Input[Optional[_builtins.bool]] = None,
+                 policy_class: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_details: pulumi.Input[Optional['LifecyclePolicyPolicyDetailsArgs']] = None,
                  retain_interval: pulumi.Input[Optional[_builtins.int]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
@@ -46,6 +48,9 @@ class LifecyclePolicyArgs:
         :param pulumi.Input['LifecyclePolicyExclusionsArgs'] exclusions: *[Default policies only]* Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
         :param pulumi.Input[_builtins.str] execution_role_arn: The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by the lifecycle policy.
         :param pulumi.Input[_builtins.bool] extend_deletion: **[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.
+        :param pulumi.Input[_builtins.str] policy_class: The policy classification. Currently supported values:
+               
+               * `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
         :param pulumi.Input['LifecyclePolicyPolicyDetailsArgs'] policy_details: The configuration details of the lifecycle policy.
                
                > If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.
@@ -57,6 +62,8 @@ class LifecyclePolicyArgs:
             pulumi.set(__self__, "copy_tags", copy_tags)
         if create_interval is not None:
             pulumi.set(__self__, "create_interval", create_interval)
+        if cross_region_copy_configuration is not None:
+            pulumi.set(__self__, "cross_region_copy_configuration", cross_region_copy_configuration)
         if cross_region_copy_targets is not None:
             pulumi.set(__self__, "cross_region_copy_targets", cross_region_copy_targets)
         if default_policy is not None:
@@ -69,6 +76,8 @@ class LifecyclePolicyArgs:
             pulumi.set(__self__, "execution_role_arn", execution_role_arn)
         if extend_deletion is not None:
             pulumi.set(__self__, "extend_deletion", extend_deletion)
+        if policy_class is not None:
+            pulumi.set(__self__, "policy_class", policy_class)
         if policy_details is not None:
             pulumi.set(__self__, "policy_details", policy_details)
         if retain_interval is not None:
@@ -101,6 +110,15 @@ class LifecyclePolicyArgs:
     @create_interval.setter
     def create_interval(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "create_interval", value)
+
+    @_builtins.property
+    @pulumi.getter(name="crossRegionCopyConfiguration")
+    def cross_region_copy_configuration(self) -> pulumi.Input[Optional['LifecyclePolicyCrossRegionCopyConfigurationArgs']]:
+        return pulumi.get(self, "cross_region_copy_configuration")
+
+    @cross_region_copy_configuration.setter
+    def cross_region_copy_configuration(self, value: pulumi.Input[Optional['LifecyclePolicyCrossRegionCopyConfigurationArgs']]):
+        pulumi.set(self, "cross_region_copy_configuration", value)
 
     @_builtins.property
     @pulumi.getter(name="crossRegionCopyTargets")
@@ -175,6 +193,20 @@ class LifecyclePolicyArgs:
         pulumi.set(self, "extend_deletion", value)
 
     @_builtins.property
+    @pulumi.getter(name="policyClass")
+    def policy_class(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The policy classification. Currently supported values:
+
+        * `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
+        """
+        return pulumi.get(self, "policy_class")
+
+    @policy_class.setter
+    def policy_class(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "policy_class", value)
+
+    @_builtins.property
     @pulumi.getter(name="policyDetails")
     def policy_details(self) -> pulumi.Input[Optional['LifecyclePolicyPolicyDetailsArgs']]:
         """
@@ -233,12 +265,14 @@ class LifecyclePolicy(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  copy_tags: pulumi.Input[Optional[_builtins.bool]] = None,
                  create_interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 cross_region_copy_configuration: pulumi.Input[Optional[Union['LifecyclePolicyCrossRegionCopyConfigurationArgs', 'LifecyclePolicyCrossRegionCopyConfigurationArgsDict', 'outputs.LifecyclePolicyCrossRegionCopyConfiguration']]] = None,
                  cross_region_copy_targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LifecyclePolicyCrossRegionCopyTargetArgs', 'LifecyclePolicyCrossRegionCopyTargetArgsDict', 'outputs.LifecyclePolicyCrossRegionCopyTarget']]]]] = None,
                  default_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  exclusions: pulumi.Input[Optional[Union['LifecyclePolicyExclusionsArgs', 'LifecyclePolicyExclusionsArgsDict', 'outputs.LifecyclePolicyExclusions']]] = None,
                  execution_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  extend_deletion: pulumi.Input[Optional[_builtins.bool]] = None,
+                 policy_class: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_details: pulumi.Input[Optional[Union['LifecyclePolicyPolicyDetailsArgs', 'LifecyclePolicyPolicyDetailsArgsDict', 'outputs.LifecyclePolicyPolicyDetails']]] = None,
                  retain_interval: pulumi.Input[Optional[_builtins.int]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
@@ -338,6 +372,9 @@ class LifecyclePolicy(pulumi.CustomResource):
         :param pulumi.Input[Union['LifecyclePolicyExclusionsArgs', 'LifecyclePolicyExclusionsArgsDict', 'outputs.LifecyclePolicyExclusions']] exclusions: *[Default policies only]* Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
         :param pulumi.Input[_builtins.str] execution_role_arn: The Amazon Resource Name (ARN) of the IAM role used to run the operations specified by the lifecycle policy.
         :param pulumi.Input[_builtins.bool] extend_deletion: **[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.
+        :param pulumi.Input[_builtins.str] policy_class: The policy classification. Currently supported values:
+               
+               * `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
         :param pulumi.Input[Union['LifecyclePolicyPolicyDetailsArgs', 'LifecyclePolicyPolicyDetailsArgsDict', 'outputs.LifecyclePolicyPolicyDetails']] policy_details: The configuration details of the lifecycle policy.
                
                > If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.
@@ -452,12 +489,14 @@ class LifecyclePolicy(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  copy_tags: pulumi.Input[Optional[_builtins.bool]] = None,
                  create_interval: pulumi.Input[Optional[_builtins.int]] = None,
+                 cross_region_copy_configuration: pulumi.Input[Optional[Union['LifecyclePolicyCrossRegionCopyConfigurationArgs', 'LifecyclePolicyCrossRegionCopyConfigurationArgsDict', 'outputs.LifecyclePolicyCrossRegionCopyConfiguration']]] = None,
                  cross_region_copy_targets: pulumi.Input[Optional[Sequence[pulumi.Input[Union['LifecyclePolicyCrossRegionCopyTargetArgs', 'LifecyclePolicyCrossRegionCopyTargetArgsDict', 'outputs.LifecyclePolicyCrossRegionCopyTarget']]]]] = None,
                  default_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  exclusions: pulumi.Input[Optional[Union['LifecyclePolicyExclusionsArgs', 'LifecyclePolicyExclusionsArgsDict', 'outputs.LifecyclePolicyExclusions']]] = None,
                  execution_role_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  extend_deletion: pulumi.Input[Optional[_builtins.bool]] = None,
+                 policy_class: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_details: pulumi.Input[Optional[Union['LifecyclePolicyPolicyDetailsArgs', 'LifecyclePolicyPolicyDetailsArgsDict', 'outputs.LifecyclePolicyPolicyDetails']]] = None,
                  retain_interval: pulumi.Input[Optional[_builtins.int]] = None,
                  state: pulumi.Input[Optional[_builtins.str]] = None,
@@ -473,18 +512,22 @@ class LifecyclePolicy(pulumi.CustomResource):
 
             __props__.__dict__["copy_tags"] = copy_tags
             __props__.__dict__["create_interval"] = create_interval
+            __props__.__dict__["cross_region_copy_configuration"] = cross_region_copy_configuration
             __props__.__dict__["cross_region_copy_targets"] = cross_region_copy_targets
             __props__.__dict__["default_policy"] = default_policy
             __props__.__dict__["description"] = description
             __props__.__dict__["exclusions"] = exclusions
             __props__.__dict__["execution_role_arn"] = execution_role_arn
             __props__.__dict__["extend_deletion"] = extend_deletion
+            __props__.__dict__["policy_class"] = policy_class
             __props__.__dict__["policy_details"] = policy_details
             __props__.__dict__["retain_interval"] = retain_interval
             __props__.__dict__["state"] = state
             __props__.__dict__["tags"] = tags
             __props__.__dict__["arn"] = None
             __props__.__dict__["policy_id"] = None
+        replace_on_changes = pulumi.ResourceOptions(replace_on_changes=["policyClass"])
+        opts = pulumi.ResourceOptions.merge(opts, replace_on_changes)
         super(LifecyclePolicy, __self__).__init__(
             'aws-native:dlm:LifecyclePolicy',
             resource_name,
@@ -510,12 +553,14 @@ class LifecyclePolicy(pulumi.CustomResource):
         __props__.__dict__["arn"] = None
         __props__.__dict__["copy_tags"] = None
         __props__.__dict__["create_interval"] = None
+        __props__.__dict__["cross_region_copy_configuration"] = None
         __props__.__dict__["cross_region_copy_targets"] = None
         __props__.__dict__["default_policy"] = None
         __props__.__dict__["description"] = None
         __props__.__dict__["exclusions"] = None
         __props__.__dict__["execution_role_arn"] = None
         __props__.__dict__["extend_deletion"] = None
+        __props__.__dict__["policy_class"] = None
         __props__.__dict__["policy_details"] = None
         __props__.__dict__["policy_id"] = None
         __props__.__dict__["retain_interval"] = None
@@ -552,6 +597,11 @@ class LifecyclePolicy(pulumi.CustomResource):
         **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
         """
         return pulumi.get(self, "create_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="crossRegionCopyConfiguration")
+    def cross_region_copy_configuration(self) -> pulumi.Output[Optional['outputs.LifecyclePolicyCrossRegionCopyConfiguration']]:
+        return pulumi.get(self, "cross_region_copy_configuration")
 
     @_builtins.property
     @pulumi.getter(name="crossRegionCopyTargets")
@@ -600,6 +650,16 @@ class LifecyclePolicy(pulumi.CustomResource):
         **[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.
         """
         return pulumi.get(self, "extend_deletion")
+
+    @_builtins.property
+    @pulumi.getter(name="policyClass")
+    def policy_class(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The policy classification. Currently supported values:
+
+        * `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
+        """
+        return pulumi.get(self, "policy_class")
 
     @_builtins.property
     @pulumi.getter(name="policyDetails")

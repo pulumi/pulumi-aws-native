@@ -293,10 +293,6 @@
         "additionalProperties" : false
       } ]
     },
-    "GatewayProtocolType" : {
-      "type" : "string",
-      "enum" : [ "MCP" ]
-    },
     "GatewayStatus" : {
       "type" : "string",
       "enum" : [ "CREATING", "UPDATING", "UPDATE_UNSUCCESSFUL", "DELETING", "READY", "FAILED" ]
@@ -633,11 +629,9 @@
       "$ref" : "#/definitions/GatewayProtocolConfiguration"
     },
     "ProtocolType" : {
-      "allOf" : [ {
-        "$ref" : "#/definitions/GatewayProtocolType"
-      }, {
-        "default" : "MCP"
-      } ]
+      "type" : "string",
+      "enum" : [ "MCP" ],
+      "default" : "MCP"
     },
     "RoleArn" : {
       "type" : "string",

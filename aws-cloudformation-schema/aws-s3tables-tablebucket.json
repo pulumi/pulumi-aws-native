@@ -156,9 +156,26 @@
         "DestinationTableBucketARN" : {
           "type" : "string",
           "description" : "The ARN of the destination table bucket"
+        },
+        "Metrics" : {
+          "description" : "The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.",
+          "$ref" : "#/definitions/ReplicationMetrics"
         }
       },
       "required" : [ "DestinationTableBucketARN" ],
+      "additionalProperties" : false
+    },
+    "ReplicationMetrics" : {
+      "type" : "object",
+      "description" : "Specifies the replication metrics configuration for a destination.",
+      "properties" : {
+        "Status" : {
+          "type" : "string",
+          "description" : "The status of the replication metrics configuration.",
+          "enum" : [ "enabled", "disabled" ]
+        }
+      },
+      "required" : [ "Status" ],
       "additionalProperties" : false
     },
     "LoggingConfiguration" : {

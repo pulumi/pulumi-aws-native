@@ -54,6 +54,7 @@ import * as cloudwatch from "./cloudwatch";
 import * as codeartifact from "./codeartifact";
 import * as codebuild from "./codebuild";
 import * as codeconnections from "./codeconnections";
+import * as codedeploy from "./codedeploy";
 import * as codeguruprofiler from "./codeguruprofiler";
 import * as codegurureviewer from "./codegurureviewer";
 import * as codepipeline from "./codepipeline";
@@ -310,6 +311,7 @@ export {
     codeartifact,
     codebuild,
     codeconnections,
+    codedeploy,
     codeguruprofiler,
     codegurureviewer,
     codepipeline,

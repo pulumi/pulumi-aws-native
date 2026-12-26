@@ -33,7 +33,7 @@ namespace Pulumi.AwsNative.Cognito
         /// For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
         /// </summary>
         [Output("links")]
-        public Output<ImmutableDictionary<string, string>> Links { get; private set; } = null!;
+        public Output<Outputs.TermsLinksType> Links { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the terms documents.
@@ -121,19 +121,13 @@ namespace Pulumi.AwsNative.Cognito
         [Input("enforcement", required: true)]
         public Input<Pulumi.AwsNative.Cognito.TermsEnforcementType> Enforcement { get; set; } = null!;
 
-        [Input("links", required: true)]
-        private InputMap<string>? _links;
-
         /// <summary>
         /// A map of URLs to languages. For each localized language that will view the requested `TermsName` , assign a URL. A selection of `cognito:default` displays for all languages that don't have a language-specific URL.
         /// 
         /// For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
         /// </summary>
-        public InputMap<string> Links
-        {
-            get => _links ?? (_links = new InputMap<string>());
-            set => _links = value;
-        }
+        [Input("links", required: true)]
+        public Input<Inputs.TermsLinksTypeArgs> Links { get; set; } = null!;
 
         /// <summary>
         /// The type and friendly name of the terms documents.

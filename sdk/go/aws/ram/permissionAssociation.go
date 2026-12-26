@@ -26,6 +26,8 @@ type PermissionAssociation struct {
 	LastUpdatedTime pulumi.StringOutput `pulumi:"lastUpdatedTime"`
 	// Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share.
 	PermissionArn pulumi.StringOutput `pulumi:"permissionArn"`
+	// Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
+	PermissionTemplateParameters PermissionAssociationPermissionTemplateParameterArrayOutput `pulumi:"permissionTemplateParameters"`
 	// The version of the permission currently associated with the resource share.
 	PermissionVersion pulumi.StringOutput `pulumi:"permissionVersion"`
 	// Specifies whether to replace the existing permission on the resource share. Use `true` to replace the current permission. Use `false` to add the permission when no permission is currently associated. The default value is `false`. Updating an existing association also requires `true`, because AWS RAM applies the change by re-associating the permission.
@@ -95,6 +97,8 @@ func PermissionAssociationExists(ctx *pulumi.Context,
 type permissionAssociationArgs struct {
 	// Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share.
 	PermissionArn string `pulumi:"permissionArn"`
+	// Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
+	PermissionTemplateParameters []PermissionAssociationPermissionTemplateParameter `pulumi:"permissionTemplateParameters"`
 	// Specifies whether to replace the existing permission on the resource share. Use `true` to replace the current permission. Use `false` to add the permission when no permission is currently associated. The default value is `false`. Updating an existing association also requires `true`, because AWS RAM applies the change by re-associating the permission.
 	Replace *bool `pulumi:"replace"`
 	// Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the resource share.
@@ -105,6 +109,8 @@ type permissionAssociationArgs struct {
 type PermissionAssociationArgs struct {
 	// Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share.
 	PermissionArn pulumi.StringInput
+	// Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
+	PermissionTemplateParameters PermissionAssociationPermissionTemplateParameterArrayInput
 	// Specifies whether to replace the existing permission on the resource share. Use `true` to replace the current permission. Use `false` to add the permission when no permission is currently associated. The default value is `false`. Updating an existing association also requires `true`, because AWS RAM applies the change by re-associating the permission.
 	Replace pulumi.BoolPtrInput
 	// Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the resource share.
@@ -173,6 +179,13 @@ func (o PermissionAssociationOutput) LastUpdatedTime() pulumi.StringOutput {
 // Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share.
 func (o PermissionAssociationOutput) PermissionArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *PermissionAssociation) pulumi.StringOutput { return v.PermissionArn }).(pulumi.StringOutput)
+}
+
+// Specifies the template parameter name and value inputs for a managed permission associated with the resource share.
+func (o PermissionAssociationOutput) PermissionTemplateParameters() PermissionAssociationPermissionTemplateParameterArrayOutput {
+	return o.ApplyT(func(v *PermissionAssociation) PermissionAssociationPermissionTemplateParameterArrayOutput {
+		return v.PermissionTemplateParameters
+	}).(PermissionAssociationPermissionTemplateParameterArrayOutput)
 }
 
 // The version of the permission currently associated with the resource share.

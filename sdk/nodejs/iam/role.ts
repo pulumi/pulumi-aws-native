@@ -607,6 +607,7 @@ export class Role extends pulumi.CustomResource {
      *  Anyone who assumes the role from the CLI or API can use the ``DurationSeconds`` API parameter or the ``duration-seconds``CLI parameter to request a longer session. The ``MaxSessionDuration`` setting determines the maximum duration that can be requested using the ``DurationSeconds`` parameter. If users don't specify a value for the ``DurationSeconds`` parameter, their security credentials are valid for one hour by default. This applies when you use the ``AssumeRole*`` API operations or the ``assume-role*``CLI operations but does not apply when you use those operations to create a console URL. For more information, see [Using IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html) in the *IAM User Guide*.
      */
     declare public readonly maxSessionDuration: pulumi.Output<number | undefined>;
+    declare public readonly maxSigninSessionDuration: pulumi.Output<number | undefined>;
     /**
      * The path to the role. For more information about paths, see [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) in the *IAM User Guide*.
      *  This parameter is optional. If it is not included, it defaults to a slash (/).
@@ -671,6 +672,7 @@ export class Role extends pulumi.CustomResource {
             resourceInputs["description"] = args?.description;
             resourceInputs["managedPolicyArns"] = args?.managedPolicyArns;
             resourceInputs["maxSessionDuration"] = args?.maxSessionDuration;
+            resourceInputs["maxSigninSessionDuration"] = args?.maxSigninSessionDuration;
             resourceInputs["path"] = args?.path;
             resourceInputs["permissionsBoundary"] = args?.permissionsBoundary;
             resourceInputs["policies"] = args?.policies;
@@ -684,6 +686,7 @@ export class Role extends pulumi.CustomResource {
             resourceInputs["description"] = undefined /*out*/;
             resourceInputs["managedPolicyArns"] = undefined /*out*/;
             resourceInputs["maxSessionDuration"] = undefined /*out*/;
+            resourceInputs["maxSigninSessionDuration"] = undefined /*out*/;
             resourceInputs["path"] = undefined /*out*/;
             resourceInputs["permissionsBoundary"] = undefined /*out*/;
             resourceInputs["policies"] = undefined /*out*/;
@@ -722,6 +725,7 @@ export interface RoleArgs {
      *  Anyone who assumes the role from the CLI or API can use the ``DurationSeconds`` API parameter or the ``duration-seconds``CLI parameter to request a longer session. The ``MaxSessionDuration`` setting determines the maximum duration that can be requested using the ``DurationSeconds`` parameter. If users don't specify a value for the ``DurationSeconds`` parameter, their security credentials are valid for one hour by default. This applies when you use the ``AssumeRole*`` API operations or the ``assume-role*``CLI operations but does not apply when you use those operations to create a console URL. For more information, see [Using IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html) in the *IAM User Guide*.
      */
     maxSessionDuration?: pulumi.Input<number | undefined>;
+    maxSigninSessionDuration?: pulumi.Input<number | undefined>;
     /**
      * The path to the role. For more information about paths, see [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) in the *IAM User Guide*.
      *  This parameter is optional. If it is not included, it defaults to a slash (/).

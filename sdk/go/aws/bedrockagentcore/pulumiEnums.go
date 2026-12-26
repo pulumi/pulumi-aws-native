@@ -4586,6 +4586,170 @@ func (in *gatewayPolicyEngineModePtr) ToGatewayPolicyEngineModePtrOutputWithCont
 	return pulumi.ToOutputWithContext(ctx, in).(GatewayPolicyEngineModePtrOutput)
 }
 
+// The protocol type for the gateway target.
+type GatewayProtocolType string
+
+const (
+	GatewayProtocolTypeMcp = GatewayProtocolType("MCP")
+)
+
+func (GatewayProtocolType) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayProtocolType)(nil)).Elem()
+}
+
+func (e GatewayProtocolType) ToGatewayProtocolTypeOutput() GatewayProtocolTypeOutput {
+	return pulumi.ToOutput(e).(GatewayProtocolTypeOutput)
+}
+
+func (e GatewayProtocolType) ToGatewayProtocolTypeOutputWithContext(ctx context.Context) GatewayProtocolTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(GatewayProtocolTypeOutput)
+}
+
+func (e GatewayProtocolType) ToGatewayProtocolTypePtrOutput() GatewayProtocolTypePtrOutput {
+	return e.ToGatewayProtocolTypePtrOutputWithContext(context.Background())
+}
+
+func (e GatewayProtocolType) ToGatewayProtocolTypePtrOutputWithContext(ctx context.Context) GatewayProtocolTypePtrOutput {
+	return GatewayProtocolType(e).ToGatewayProtocolTypeOutputWithContext(ctx).ToGatewayProtocolTypePtrOutputWithContext(ctx)
+}
+
+func (e GatewayProtocolType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GatewayProtocolType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e GatewayProtocolType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e GatewayProtocolType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type GatewayProtocolTypeOutput struct{ *pulumi.OutputState }
+
+func (GatewayProtocolTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GatewayProtocolType)(nil)).Elem()
+}
+
+func (o GatewayProtocolTypeOutput) ToGatewayProtocolTypeOutput() GatewayProtocolTypeOutput {
+	return o
+}
+
+func (o GatewayProtocolTypeOutput) ToGatewayProtocolTypeOutputWithContext(ctx context.Context) GatewayProtocolTypeOutput {
+	return o
+}
+
+func (o GatewayProtocolTypeOutput) ToGatewayProtocolTypePtrOutput() GatewayProtocolTypePtrOutput {
+	return o.ToGatewayProtocolTypePtrOutputWithContext(context.Background())
+}
+
+func (o GatewayProtocolTypeOutput) ToGatewayProtocolTypePtrOutputWithContext(ctx context.Context) GatewayProtocolTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GatewayProtocolType) *GatewayProtocolType {
+		return &v
+	}).(GatewayProtocolTypePtrOutput)
+}
+
+func (o GatewayProtocolTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o GatewayProtocolTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GatewayProtocolType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o GatewayProtocolTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayProtocolTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e GatewayProtocolType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type GatewayProtocolTypePtrOutput struct{ *pulumi.OutputState }
+
+func (GatewayProtocolTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GatewayProtocolType)(nil)).Elem()
+}
+
+func (o GatewayProtocolTypePtrOutput) ToGatewayProtocolTypePtrOutput() GatewayProtocolTypePtrOutput {
+	return o
+}
+
+func (o GatewayProtocolTypePtrOutput) ToGatewayProtocolTypePtrOutputWithContext(ctx context.Context) GatewayProtocolTypePtrOutput {
+	return o
+}
+
+func (o GatewayProtocolTypePtrOutput) Elem() GatewayProtocolTypeOutput {
+	return o.ApplyT(func(v *GatewayProtocolType) GatewayProtocolType {
+		if v != nil {
+			return *v
+		}
+		var ret GatewayProtocolType
+		return ret
+	}).(GatewayProtocolTypeOutput)
+}
+
+func (o GatewayProtocolTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o GatewayProtocolTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *GatewayProtocolType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// GatewayProtocolTypeInput is an input type that accepts values of the GatewayProtocolType enum
+// A concrete instance of `GatewayProtocolTypeInput` can be one of the following:
+//
+//	GatewayProtocolTypeMcp
+type GatewayProtocolTypeInput interface {
+	pulumi.Input
+
+	ToGatewayProtocolTypeOutput() GatewayProtocolTypeOutput
+	ToGatewayProtocolTypeOutputWithContext(context.Context) GatewayProtocolTypeOutput
+}
+
+var gatewayProtocolTypePtrType = reflect.TypeOf((**GatewayProtocolType)(nil)).Elem()
+
+type GatewayProtocolTypePtrInput interface {
+	pulumi.Input
+
+	ToGatewayProtocolTypePtrOutput() GatewayProtocolTypePtrOutput
+	ToGatewayProtocolTypePtrOutputWithContext(context.Context) GatewayProtocolTypePtrOutput
+}
+
+type gatewayProtocolTypePtr string
+
+func GatewayProtocolTypePtr(v string) GatewayProtocolTypePtrInput {
+	return (*gatewayProtocolTypePtr)(&v)
+}
+
+func (*gatewayProtocolTypePtr) ElementType() reflect.Type {
+	return gatewayProtocolTypePtrType
+}
+
+func (in *gatewayProtocolTypePtr) ToGatewayProtocolTypePtrOutput() GatewayProtocolTypePtrOutput {
+	return pulumi.ToOutput(in).(GatewayProtocolTypePtrOutput)
+}
+
+func (in *gatewayProtocolTypePtr) ToGatewayProtocolTypePtrOutputWithContext(ctx context.Context) GatewayProtocolTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(GatewayProtocolTypePtrOutput)
+}
+
 // Time period for rate limiting
 type GatewayRateLimitPeriod string
 
@@ -19623,6 +19787,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayInterceptorPayloadExclusionPtrInput)(nil)).Elem(), GatewayInterceptorPayloadExclusion("RESPONSE_BODY"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayPolicyEngineModeInput)(nil)).Elem(), GatewayPolicyEngineMode("LOG_ONLY"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayPolicyEngineModePtrInput)(nil)).Elem(), GatewayPolicyEngineMode("LOG_ONLY"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayProtocolTypeInput)(nil)).Elem(), GatewayProtocolType("MCP"))
+	pulumi.RegisterInputType(reflect.TypeOf((*GatewayProtocolTypePtrInput)(nil)).Elem(), GatewayProtocolType("MCP"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayRateLimitPeriodInput)(nil)).Elem(), GatewayRateLimitPeriod("second"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayRateLimitPeriodPtrInput)(nil)).Elem(), GatewayRateLimitPeriod("second"))
 	pulumi.RegisterInputType(reflect.TypeOf((*GatewayResponseInterceptionModeInput)(nil)).Elem(), GatewayResponseInterceptionMode("BUFFERED"))
@@ -19846,6 +20012,8 @@ func init() {
 	pulumi.RegisterOutputType(GatewayInterceptorPayloadExclusionPtrOutput{})
 	pulumi.RegisterOutputType(GatewayPolicyEngineModeOutput{})
 	pulumi.RegisterOutputType(GatewayPolicyEngineModePtrOutput{})
+	pulumi.RegisterOutputType(GatewayProtocolTypeOutput{})
+	pulumi.RegisterOutputType(GatewayProtocolTypePtrOutput{})
 	pulumi.RegisterOutputType(GatewayRateLimitPeriodOutput{})
 	pulumi.RegisterOutputType(GatewayRateLimitPeriodPtrOutput{})
 	pulumi.RegisterOutputType(GatewayRateLimitStatusOutput{})

@@ -93,7 +93,9 @@ __all__ = [
     'IntermediateTableDifferentialPrivacy',
     'IntermediateTableDifferentialPrivacyColumn',
     'IntermediateTableOutputColumnThreshold',
-    'IntermediateTablePopulationAnalysisConfiguration',
+    'IntermediateTablePopulationAnalysisConfiguration0Properties',
+    'IntermediateTablePopulationAnalysisConfiguration1Properties',
+    'IntermediateTablePopulationAnalysisJobParameters',
     'IntermediateTablePopulationAnalysisSqlParameters',
     'MembershipJobComputePaymentConfig',
     'MembershipMlPaymentConfig',
@@ -2859,7 +2861,7 @@ class IntermediateTableOutputColumnThreshold(dict):
 
 
 @pulumi.output_type
-class IntermediateTablePopulationAnalysisConfiguration(dict):
+class IntermediateTablePopulationAnalysisConfiguration0Properties(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
@@ -2867,25 +2869,82 @@ class IntermediateTablePopulationAnalysisConfiguration(dict):
             suggest = "sql_parameters"
 
         if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in IntermediateTablePopulationAnalysisConfiguration. Access the value via the '{suggest}' property getter instead.")
+            pulumi.log.warn(f"Key '{key}' not found in IntermediateTablePopulationAnalysisConfiguration0Properties. Access the value via the '{suggest}' property getter instead.")
 
     def __getitem__(self, key: str) -> Any:
-        IntermediateTablePopulationAnalysisConfiguration.__key_warning(key)
+        IntermediateTablePopulationAnalysisConfiguration0Properties.__key_warning(key)
         return super().__getitem__(key)
 
     def get(self, key: str, default = None) -> Any:
-        IntermediateTablePopulationAnalysisConfiguration.__key_warning(key)
+        IntermediateTablePopulationAnalysisConfiguration0Properties.__key_warning(key)
         return super().get(key, default)
 
     def __init__(__self__, *,
-                 sql_parameters: Optional['outputs.IntermediateTablePopulationAnalysisSqlParameters'] = None):
-        if sql_parameters is not None:
-            pulumi.set(__self__, "sql_parameters", sql_parameters)
+                 sql_parameters: 'outputs.IntermediateTablePopulationAnalysisSqlParameters'):
+        pulumi.set(__self__, "sql_parameters", sql_parameters)
 
     @_builtins.property
     @pulumi.getter(name="sqlParameters")
-    def sql_parameters(self) -> Optional['outputs.IntermediateTablePopulationAnalysisSqlParameters']:
+    def sql_parameters(self) -> 'outputs.IntermediateTablePopulationAnalysisSqlParameters':
         return pulumi.get(self, "sql_parameters")
+
+
+@pulumi.output_type
+class IntermediateTablePopulationAnalysisConfiguration1Properties(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "jobParameters":
+            suggest = "job_parameters"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntermediateTablePopulationAnalysisConfiguration1Properties. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntermediateTablePopulationAnalysisConfiguration1Properties.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntermediateTablePopulationAnalysisConfiguration1Properties.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 job_parameters: 'outputs.IntermediateTablePopulationAnalysisJobParameters'):
+        pulumi.set(__self__, "job_parameters", job_parameters)
+
+    @_builtins.property
+    @pulumi.getter(name="jobParameters")
+    def job_parameters(self) -> 'outputs.IntermediateTablePopulationAnalysisJobParameters':
+        return pulumi.get(self, "job_parameters")
+
+
+@pulumi.output_type
+class IntermediateTablePopulationAnalysisJobParameters(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "analysisTemplateArn":
+            suggest = "analysis_template_arn"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in IntermediateTablePopulationAnalysisJobParameters. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        IntermediateTablePopulationAnalysisJobParameters.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        IntermediateTablePopulationAnalysisJobParameters.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 analysis_template_arn: _builtins.str):
+        pulumi.set(__self__, "analysis_template_arn", analysis_template_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="analysisTemplateArn")
+    def analysis_template_arn(self) -> _builtins.str:
+        return pulumi.get(self, "analysis_template_arn")
 
 
 @pulumi.output_type

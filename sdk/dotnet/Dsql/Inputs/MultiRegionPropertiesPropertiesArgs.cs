@@ -28,6 +28,12 @@ namespace Pulumi.AwsNative.Dsql.Inputs
         }
 
         /// <summary>
+        /// Set to true to create a multi-Region cluster.
+        /// </summary>
+        [Input("multiRegionEnabled")]
+        public Input<bool>? MultiRegionEnabled { get; set; }
+
+        /// <summary>
         /// The witness region in a multi-region cluster.
         /// </summary>
         [Input("witnessRegion")]

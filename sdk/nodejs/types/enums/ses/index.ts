@@ -2,6 +2,16 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 
+export const ConfigurationSetMessageThreadingStatus = {
+    Enabled: "ENABLED",
+    Disabled: "DISABLED",
+} as const;
+
+/**
+ * Specifies whether message threading is enabled for the configuration set.
+ */
+export type ConfigurationSetMessageThreadingStatus = (typeof ConfigurationSetMessageThreadingStatus)[keyof typeof ConfigurationSetMessageThreadingStatus];
+
 export const MailManagerArchiveArchiveState = {
     Active: "ACTIVE",
     PendingDeletion: "PENDING_DELETION",

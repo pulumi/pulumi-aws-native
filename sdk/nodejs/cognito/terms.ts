@@ -60,7 +60,7 @@ export class Terms extends pulumi.CustomResource {
      *
      * For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
      */
-    declare public readonly links: pulumi.Output<{[key: string]: string}>;
+    declare public readonly links: pulumi.Output<outputs.cognito.TermsLinksType>;
     /**
      * The ID of the terms documents.
      */
@@ -141,7 +141,7 @@ export interface TermsArgs {
      *
      * For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
      */
-    links: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+    links: pulumi.Input<inputs.cognito.TermsLinksTypeArgs>;
     /**
      * The type and friendly name of the terms documents.
      */

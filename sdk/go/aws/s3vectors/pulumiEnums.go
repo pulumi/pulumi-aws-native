@@ -853,6 +853,172 @@ func (in *vectorBucketEncryptionConfigurationSseTypePtr) ToVectorBucketEncryptio
 	return pulumi.ToOutputWithContext(ctx, in).(VectorBucketEncryptionConfigurationSseTypePtrOutput)
 }
 
+// The date to use for the log object key partitions. Valid values are EventTime, the time that the requests in the log were made, and DeliveryTime, the time that the log was delivered.
+type VectorBucketPartitionedPrefixPartitionDateSource string
+
+const (
+	VectorBucketPartitionedPrefixPartitionDateSourceEventTime    = VectorBucketPartitionedPrefixPartitionDateSource("EventTime")
+	VectorBucketPartitionedPrefixPartitionDateSourceDeliveryTime = VectorBucketPartitionedPrefixPartitionDateSource("DeliveryTime")
+)
+
+func (VectorBucketPartitionedPrefixPartitionDateSource) ElementType() reflect.Type {
+	return reflect.TypeOf((*VectorBucketPartitionedPrefixPartitionDateSource)(nil)).Elem()
+}
+
+func (e VectorBucketPartitionedPrefixPartitionDateSource) ToVectorBucketPartitionedPrefixPartitionDateSourceOutput() VectorBucketPartitionedPrefixPartitionDateSourceOutput {
+	return pulumi.ToOutput(e).(VectorBucketPartitionedPrefixPartitionDateSourceOutput)
+}
+
+func (e VectorBucketPartitionedPrefixPartitionDateSource) ToVectorBucketPartitionedPrefixPartitionDateSourceOutputWithContext(ctx context.Context) VectorBucketPartitionedPrefixPartitionDateSourceOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(VectorBucketPartitionedPrefixPartitionDateSourceOutput)
+}
+
+func (e VectorBucketPartitionedPrefixPartitionDateSource) ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutput() VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput {
+	return e.ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutputWithContext(context.Background())
+}
+
+func (e VectorBucketPartitionedPrefixPartitionDateSource) ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutputWithContext(ctx context.Context) VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput {
+	return VectorBucketPartitionedPrefixPartitionDateSource(e).ToVectorBucketPartitionedPrefixPartitionDateSourceOutputWithContext(ctx).ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutputWithContext(ctx)
+}
+
+func (e VectorBucketPartitionedPrefixPartitionDateSource) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VectorBucketPartitionedPrefixPartitionDateSource) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e VectorBucketPartitionedPrefixPartitionDateSource) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e VectorBucketPartitionedPrefixPartitionDateSource) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type VectorBucketPartitionedPrefixPartitionDateSourceOutput struct{ *pulumi.OutputState }
+
+func (VectorBucketPartitionedPrefixPartitionDateSourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VectorBucketPartitionedPrefixPartitionDateSource)(nil)).Elem()
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourceOutput) ToVectorBucketPartitionedPrefixPartitionDateSourceOutput() VectorBucketPartitionedPrefixPartitionDateSourceOutput {
+	return o
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourceOutput) ToVectorBucketPartitionedPrefixPartitionDateSourceOutputWithContext(ctx context.Context) VectorBucketPartitionedPrefixPartitionDateSourceOutput {
+	return o
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourceOutput) ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutput() VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput {
+	return o.ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutputWithContext(context.Background())
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourceOutput) ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutputWithContext(ctx context.Context) VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VectorBucketPartitionedPrefixPartitionDateSource) *VectorBucketPartitionedPrefixPartitionDateSource {
+		return &v
+	}).(VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput)
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourceOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourceOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VectorBucketPartitionedPrefixPartitionDateSource) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourceOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourceOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e VectorBucketPartitionedPrefixPartitionDateSource) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput struct{ *pulumi.OutputState }
+
+func (VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VectorBucketPartitionedPrefixPartitionDateSource)(nil)).Elem()
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput) ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutput() VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput {
+	return o
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput) ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutputWithContext(ctx context.Context) VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput {
+	return o
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput) Elem() VectorBucketPartitionedPrefixPartitionDateSourceOutput {
+	return o.ApplyT(func(v *VectorBucketPartitionedPrefixPartitionDateSource) VectorBucketPartitionedPrefixPartitionDateSource {
+		if v != nil {
+			return *v
+		}
+		var ret VectorBucketPartitionedPrefixPartitionDateSource
+		return ret
+	}).(VectorBucketPartitionedPrefixPartitionDateSourceOutput)
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *VectorBucketPartitionedPrefixPartitionDateSource) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// VectorBucketPartitionedPrefixPartitionDateSourceInput is an input type that accepts values of the VectorBucketPartitionedPrefixPartitionDateSource enum
+// A concrete instance of `VectorBucketPartitionedPrefixPartitionDateSourceInput` can be one of the following:
+//
+//	VectorBucketPartitionedPrefixPartitionDateSourceEventTime
+//	VectorBucketPartitionedPrefixPartitionDateSourceDeliveryTime
+type VectorBucketPartitionedPrefixPartitionDateSourceInput interface {
+	pulumi.Input
+
+	ToVectorBucketPartitionedPrefixPartitionDateSourceOutput() VectorBucketPartitionedPrefixPartitionDateSourceOutput
+	ToVectorBucketPartitionedPrefixPartitionDateSourceOutputWithContext(context.Context) VectorBucketPartitionedPrefixPartitionDateSourceOutput
+}
+
+var vectorBucketPartitionedPrefixPartitionDateSourcePtrType = reflect.TypeOf((**VectorBucketPartitionedPrefixPartitionDateSource)(nil)).Elem()
+
+type VectorBucketPartitionedPrefixPartitionDateSourcePtrInput interface {
+	pulumi.Input
+
+	ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutput() VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput
+	ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutputWithContext(context.Context) VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput
+}
+
+type vectorBucketPartitionedPrefixPartitionDateSourcePtr string
+
+func VectorBucketPartitionedPrefixPartitionDateSourcePtr(v string) VectorBucketPartitionedPrefixPartitionDateSourcePtrInput {
+	return (*vectorBucketPartitionedPrefixPartitionDateSourcePtr)(&v)
+}
+
+func (*vectorBucketPartitionedPrefixPartitionDateSourcePtr) ElementType() reflect.Type {
+	return vectorBucketPartitionedPrefixPartitionDateSourcePtrType
+}
+
+func (in *vectorBucketPartitionedPrefixPartitionDateSourcePtr) ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutput() VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput {
+	return pulumi.ToOutput(in).(VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput)
+}
+
+func (in *vectorBucketPartitionedPrefixPartitionDateSourcePtr) ToVectorBucketPartitionedPrefixPartitionDateSourcePtrOutputWithContext(ctx context.Context) VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput)
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IndexDataTypeInput)(nil)).Elem(), IndexDataType("float32"))
 	pulumi.RegisterInputType(reflect.TypeOf((*IndexDataTypePtrInput)(nil)).Elem(), IndexDataType("float32"))
@@ -864,6 +1030,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IndexTextSearchConfigurationLanguagePtrInput)(nil)).Elem(), IndexTextSearchConfigurationLanguage("en"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketEncryptionConfigurationSseTypeInput)(nil)).Elem(), VectorBucketEncryptionConfigurationSseType("AES256"))
 	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketEncryptionConfigurationSseTypePtrInput)(nil)).Elem(), VectorBucketEncryptionConfigurationSseType("AES256"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketPartitionedPrefixPartitionDateSourceInput)(nil)).Elem(), VectorBucketPartitionedPrefixPartitionDateSource("EventTime"))
+	pulumi.RegisterInputType(reflect.TypeOf((*VectorBucketPartitionedPrefixPartitionDateSourcePtrInput)(nil)).Elem(), VectorBucketPartitionedPrefixPartitionDateSource("EventTime"))
 	pulumi.RegisterOutputType(IndexDataTypeOutput{})
 	pulumi.RegisterOutputType(IndexDataTypePtrOutput{})
 	pulumi.RegisterOutputType(IndexDistanceMetricOutput{})
@@ -874,4 +1042,6 @@ func init() {
 	pulumi.RegisterOutputType(IndexTextSearchConfigurationLanguagePtrOutput{})
 	pulumi.RegisterOutputType(VectorBucketEncryptionConfigurationSseTypeOutput{})
 	pulumi.RegisterOutputType(VectorBucketEncryptionConfigurationSseTypePtrOutput{})
+	pulumi.RegisterOutputType(VectorBucketPartitionedPrefixPartitionDateSourceOutput{})
+	pulumi.RegisterOutputType(VectorBucketPartitionedPrefixPartitionDateSourcePtrOutput{})
 }

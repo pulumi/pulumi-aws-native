@@ -84,7 +84,7 @@ namespace Pulumi.AwsNative.Cognito
         /// 
         /// For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
         /// </summary>
-        public readonly ImmutableDictionary<string, string>? Links;
+        public readonly Outputs.TermsLinksType? Links;
         /// <summary>
         /// The ID of the terms documents.
         /// </summary>
@@ -102,7 +102,7 @@ namespace Pulumi.AwsNative.Cognito
         private GetTermsResult(
             Pulumi.AwsNative.Cognito.TermsEnforcementType? enforcement,
 
-            ImmutableDictionary<string, string>? links,
+            Outputs.TermsLinksType? links,
 
             string? termsId,
 

@@ -64,6 +64,12 @@ namespace Pulumi.AwsNative.CodeDeploy
         public Output<string?> DeploymentGroupName { get; private set; } = null!;
 
         /// <summary>
+        /// Information about deployment queuing for the deployment group.
+        /// </summary>
+        [Output("deploymentQueue")]
+        public Output<Outputs.DeploymentGroupDeploymentQueue?> DeploymentQueue { get; private set; } = null!;
+
+        /// <summary>
         /// Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.
         /// </summary>
         [Output("deploymentStyle")]
@@ -244,6 +250,12 @@ namespace Pulumi.AwsNative.CodeDeploy
         /// </summary>
         [Input("deploymentGroupName")]
         public Input<string>? DeploymentGroupName { get; set; }
+
+        /// <summary>
+        /// Information about deployment queuing for the deployment group.
+        /// </summary>
+        [Input("deploymentQueue")]
+        public Input<Inputs.DeploymentGroupDeploymentQueueArgs>? DeploymentQueue { get; set; }
 
         /// <summary>
         /// Attributes that determine the type of deployment to run and whether to route deployment traffic behind a load balancer. If you specify this property with a blue/green deployment type, don't specify the AutoScalingGroups, LoadBalancerInfo, or Deployment properties.

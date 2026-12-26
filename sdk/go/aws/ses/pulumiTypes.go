@@ -1526,6 +1526,203 @@ func (o ConfigurationSetGuardianOptionsPtrOutput) OptimizedSharedDelivery() pulu
 	}).(pulumi.StringPtrOutput)
 }
 
+// An object that defines the message threading options for emails that you send using the configuration set. When message threading is enabled, replies from your recipients go to the Mail Manager rule set that you specify.
+type ConfigurationSetMessageThreading struct {
+	// The ARN of the Mail Manager rule set that processes the replies. This value is required when Status is ENABLED.
+	ReplyRuleSetArn *string `pulumi:"replyRuleSetArn"`
+	// The display name of the Reply-To address.
+	ReplyToDisplayName *string `pulumi:"replyToDisplayName"`
+	// The prefix of the local part of the Reply-To address. It must start and end with a letter or digit.
+	ReplyToLocalPartPrefix *string `pulumi:"replyToLocalPartPrefix"`
+	// Specifies whether message threading is enabled for the configuration set.
+	Status ConfigurationSetMessageThreadingStatus `pulumi:"status"`
+}
+
+// ConfigurationSetMessageThreadingInput is an input type that accepts ConfigurationSetMessageThreadingArgs and ConfigurationSetMessageThreadingOutput values.
+// You can construct a concrete instance of `ConfigurationSetMessageThreadingInput` via:
+//
+//	ConfigurationSetMessageThreadingArgs{...}
+type ConfigurationSetMessageThreadingInput interface {
+	pulumi.Input
+
+	ToConfigurationSetMessageThreadingOutput() ConfigurationSetMessageThreadingOutput
+	ToConfigurationSetMessageThreadingOutputWithContext(context.Context) ConfigurationSetMessageThreadingOutput
+}
+
+// An object that defines the message threading options for emails that you send using the configuration set. When message threading is enabled, replies from your recipients go to the Mail Manager rule set that you specify.
+type ConfigurationSetMessageThreadingArgs struct {
+	// The ARN of the Mail Manager rule set that processes the replies. This value is required when Status is ENABLED.
+	ReplyRuleSetArn pulumi.StringPtrInput `pulumi:"replyRuleSetArn"`
+	// The display name of the Reply-To address.
+	ReplyToDisplayName pulumi.StringPtrInput `pulumi:"replyToDisplayName"`
+	// The prefix of the local part of the Reply-To address. It must start and end with a letter or digit.
+	ReplyToLocalPartPrefix pulumi.StringPtrInput `pulumi:"replyToLocalPartPrefix"`
+	// Specifies whether message threading is enabled for the configuration set.
+	Status ConfigurationSetMessageThreadingStatusInput `pulumi:"status"`
+}
+
+func (ConfigurationSetMessageThreadingArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConfigurationSetMessageThreading)(nil)).Elem()
+}
+
+func (i ConfigurationSetMessageThreadingArgs) ToConfigurationSetMessageThreadingOutput() ConfigurationSetMessageThreadingOutput {
+	return i.ToConfigurationSetMessageThreadingOutputWithContext(context.Background())
+}
+
+func (i ConfigurationSetMessageThreadingArgs) ToConfigurationSetMessageThreadingOutputWithContext(ctx context.Context) ConfigurationSetMessageThreadingOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConfigurationSetMessageThreadingOutput)
+}
+
+func (i ConfigurationSetMessageThreadingArgs) ToConfigurationSetMessageThreadingPtrOutput() ConfigurationSetMessageThreadingPtrOutput {
+	return i.ToConfigurationSetMessageThreadingPtrOutputWithContext(context.Background())
+}
+
+func (i ConfigurationSetMessageThreadingArgs) ToConfigurationSetMessageThreadingPtrOutputWithContext(ctx context.Context) ConfigurationSetMessageThreadingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConfigurationSetMessageThreadingOutput).ToConfigurationSetMessageThreadingPtrOutputWithContext(ctx)
+}
+
+// ConfigurationSetMessageThreadingPtrInput is an input type that accepts ConfigurationSetMessageThreadingArgs, ConfigurationSetMessageThreadingPtr and ConfigurationSetMessageThreadingPtrOutput values.
+// You can construct a concrete instance of `ConfigurationSetMessageThreadingPtrInput` via:
+//
+//	        ConfigurationSetMessageThreadingArgs{...}
+//
+//	or:
+//
+//	        nil
+type ConfigurationSetMessageThreadingPtrInput interface {
+	pulumi.Input
+
+	ToConfigurationSetMessageThreadingPtrOutput() ConfigurationSetMessageThreadingPtrOutput
+	ToConfigurationSetMessageThreadingPtrOutputWithContext(context.Context) ConfigurationSetMessageThreadingPtrOutput
+}
+
+type configurationSetMessageThreadingPtrType ConfigurationSetMessageThreadingArgs
+
+func ConfigurationSetMessageThreadingPtr(v *ConfigurationSetMessageThreadingArgs) ConfigurationSetMessageThreadingPtrInput {
+	return (*configurationSetMessageThreadingPtrType)(v)
+}
+
+func (*configurationSetMessageThreadingPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConfigurationSetMessageThreading)(nil)).Elem()
+}
+
+func (i *configurationSetMessageThreadingPtrType) ToConfigurationSetMessageThreadingPtrOutput() ConfigurationSetMessageThreadingPtrOutput {
+	return i.ToConfigurationSetMessageThreadingPtrOutputWithContext(context.Background())
+}
+
+func (i *configurationSetMessageThreadingPtrType) ToConfigurationSetMessageThreadingPtrOutputWithContext(ctx context.Context) ConfigurationSetMessageThreadingPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ConfigurationSetMessageThreadingPtrOutput)
+}
+
+// An object that defines the message threading options for emails that you send using the configuration set. When message threading is enabled, replies from your recipients go to the Mail Manager rule set that you specify.
+type ConfigurationSetMessageThreadingOutput struct{ *pulumi.OutputState }
+
+func (ConfigurationSetMessageThreadingOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConfigurationSetMessageThreading)(nil)).Elem()
+}
+
+func (o ConfigurationSetMessageThreadingOutput) ToConfigurationSetMessageThreadingOutput() ConfigurationSetMessageThreadingOutput {
+	return o
+}
+
+func (o ConfigurationSetMessageThreadingOutput) ToConfigurationSetMessageThreadingOutputWithContext(ctx context.Context) ConfigurationSetMessageThreadingOutput {
+	return o
+}
+
+func (o ConfigurationSetMessageThreadingOutput) ToConfigurationSetMessageThreadingPtrOutput() ConfigurationSetMessageThreadingPtrOutput {
+	return o.ToConfigurationSetMessageThreadingPtrOutputWithContext(context.Background())
+}
+
+func (o ConfigurationSetMessageThreadingOutput) ToConfigurationSetMessageThreadingPtrOutputWithContext(ctx context.Context) ConfigurationSetMessageThreadingPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConfigurationSetMessageThreading) *ConfigurationSetMessageThreading {
+		return &v
+	}).(ConfigurationSetMessageThreadingPtrOutput)
+}
+
+// The ARN of the Mail Manager rule set that processes the replies. This value is required when Status is ENABLED.
+func (o ConfigurationSetMessageThreadingOutput) ReplyRuleSetArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ConfigurationSetMessageThreading) *string { return v.ReplyRuleSetArn }).(pulumi.StringPtrOutput)
+}
+
+// The display name of the Reply-To address.
+func (o ConfigurationSetMessageThreadingOutput) ReplyToDisplayName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ConfigurationSetMessageThreading) *string { return v.ReplyToDisplayName }).(pulumi.StringPtrOutput)
+}
+
+// The prefix of the local part of the Reply-To address. It must start and end with a letter or digit.
+func (o ConfigurationSetMessageThreadingOutput) ReplyToLocalPartPrefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ConfigurationSetMessageThreading) *string { return v.ReplyToLocalPartPrefix }).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether message threading is enabled for the configuration set.
+func (o ConfigurationSetMessageThreadingOutput) Status() ConfigurationSetMessageThreadingStatusOutput {
+	return o.ApplyT(func(v ConfigurationSetMessageThreading) ConfigurationSetMessageThreadingStatus { return v.Status }).(ConfigurationSetMessageThreadingStatusOutput)
+}
+
+type ConfigurationSetMessageThreadingPtrOutput struct{ *pulumi.OutputState }
+
+func (ConfigurationSetMessageThreadingPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConfigurationSetMessageThreading)(nil)).Elem()
+}
+
+func (o ConfigurationSetMessageThreadingPtrOutput) ToConfigurationSetMessageThreadingPtrOutput() ConfigurationSetMessageThreadingPtrOutput {
+	return o
+}
+
+func (o ConfigurationSetMessageThreadingPtrOutput) ToConfigurationSetMessageThreadingPtrOutputWithContext(ctx context.Context) ConfigurationSetMessageThreadingPtrOutput {
+	return o
+}
+
+func (o ConfigurationSetMessageThreadingPtrOutput) Elem() ConfigurationSetMessageThreadingOutput {
+	return o.ApplyT(func(v *ConfigurationSetMessageThreading) ConfigurationSetMessageThreading {
+		if v != nil {
+			return *v
+		}
+		var ret ConfigurationSetMessageThreading
+		return ret
+	}).(ConfigurationSetMessageThreadingOutput)
+}
+
+// The ARN of the Mail Manager rule set that processes the replies. This value is required when Status is ENABLED.
+func (o ConfigurationSetMessageThreadingPtrOutput) ReplyRuleSetArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ConfigurationSetMessageThreading) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ReplyRuleSetArn
+	}).(pulumi.StringPtrOutput)
+}
+
+// The display name of the Reply-To address.
+func (o ConfigurationSetMessageThreadingPtrOutput) ReplyToDisplayName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ConfigurationSetMessageThreading) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ReplyToDisplayName
+	}).(pulumi.StringPtrOutput)
+}
+
+// The prefix of the local part of the Reply-To address. It must start and end with a letter or digit.
+func (o ConfigurationSetMessageThreadingPtrOutput) ReplyToLocalPartPrefix() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ConfigurationSetMessageThreading) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ReplyToLocalPartPrefix
+	}).(pulumi.StringPtrOutput)
+}
+
+// Specifies whether message threading is enabled for the configuration set.
+func (o ConfigurationSetMessageThreadingPtrOutput) Status() ConfigurationSetMessageThreadingStatusPtrOutput {
+	return o.ApplyT(func(v *ConfigurationSetMessageThreading) *ConfigurationSetMessageThreadingStatus {
+		if v == nil {
+			return nil
+		}
+		return &v.Status
+	}).(ConfigurationSetMessageThreadingStatusPtrOutput)
+}
+
 // An object that defines whether or not Amazon SES collects reputation metrics for the emails that you send that use the configuration set.
 type ConfigurationSetReputationOptions struct {
 	// If true , tracking of reputation metrics is enabled for the configuration set. If false , tracking of reputation metrics is disabled for the configuration set.
@@ -2426,7 +2623,8 @@ type ConfigurationSetTrackingOptions struct {
 	// The domain to use for tracking open and click events.
 	CustomRedirectDomain *string `pulumi:"customRedirectDomain"`
 	// The https policy to use for tracking open and click events.
-	HttpsPolicy *string `pulumi:"httpsPolicy"`
+	HttpsPolicy      *string                           `pulumi:"httpsPolicy"`
+	MessageThreading *ConfigurationSetMessageThreading `pulumi:"messageThreading"`
 }
 
 // ConfigurationSetTrackingOptionsInput is an input type that accepts ConfigurationSetTrackingOptionsArgs and ConfigurationSetTrackingOptionsOutput values.
@@ -2445,7 +2643,8 @@ type ConfigurationSetTrackingOptionsArgs struct {
 	// The domain to use for tracking open and click events.
 	CustomRedirectDomain pulumi.StringPtrInput `pulumi:"customRedirectDomain"`
 	// The https policy to use for tracking open and click events.
-	HttpsPolicy pulumi.StringPtrInput `pulumi:"httpsPolicy"`
+	HttpsPolicy      pulumi.StringPtrInput                    `pulumi:"httpsPolicy"`
+	MessageThreading ConfigurationSetMessageThreadingPtrInput `pulumi:"messageThreading"`
 }
 
 func (ConfigurationSetTrackingOptionsArgs) ElementType() reflect.Type {
@@ -2536,6 +2735,10 @@ func (o ConfigurationSetTrackingOptionsOutput) HttpsPolicy() pulumi.StringPtrOut
 	return o.ApplyT(func(v ConfigurationSetTrackingOptions) *string { return v.HttpsPolicy }).(pulumi.StringPtrOutput)
 }
 
+func (o ConfigurationSetTrackingOptionsOutput) MessageThreading() ConfigurationSetMessageThreadingPtrOutput {
+	return o.ApplyT(func(v ConfigurationSetTrackingOptions) *ConfigurationSetMessageThreading { return v.MessageThreading }).(ConfigurationSetMessageThreadingPtrOutput)
+}
+
 type ConfigurationSetTrackingOptionsPtrOutput struct{ *pulumi.OutputState }
 
 func (ConfigurationSetTrackingOptionsPtrOutput) ElementType() reflect.Type {
@@ -2578,6 +2781,15 @@ func (o ConfigurationSetTrackingOptionsPtrOutput) HttpsPolicy() pulumi.StringPtr
 		}
 		return v.HttpsPolicy
 	}).(pulumi.StringPtrOutput)
+}
+
+func (o ConfigurationSetTrackingOptionsPtrOutput) MessageThreading() ConfigurationSetMessageThreadingPtrOutput {
+	return o.ApplyT(func(v *ConfigurationSetTrackingOptions) *ConfigurationSetMessageThreading {
+		if v == nil {
+			return nil
+		}
+		return v.MessageThreading
+	}).(ConfigurationSetMessageThreadingPtrOutput)
 }
 
 // An object that contains Virtual Deliverability Manager (VDM) settings for this configuration set.
@@ -5353,6 +5565,116 @@ func (o MailManagerRuleSetAddHeaderActionOutput) HeaderValue() pulumi.StringOutp
 	return o.ApplyT(func(v MailManagerRuleSetAddHeaderAction) string { return v.HeaderValue }).(pulumi.StringOutput)
 }
 
+type MailManagerRuleSetAgentCoreHarnessReplyEngine struct {
+	AgentHarnessArn  string  `pulumi:"agentHarnessArn"`
+	HarnessQualifier *string `pulumi:"harnessQualifier"`
+}
+
+// MailManagerRuleSetAgentCoreHarnessReplyEngineInput is an input type that accepts MailManagerRuleSetAgentCoreHarnessReplyEngineArgs and MailManagerRuleSetAgentCoreHarnessReplyEngineOutput values.
+// You can construct a concrete instance of `MailManagerRuleSetAgentCoreHarnessReplyEngineInput` via:
+//
+//	MailManagerRuleSetAgentCoreHarnessReplyEngineArgs{...}
+type MailManagerRuleSetAgentCoreHarnessReplyEngineInput interface {
+	pulumi.Input
+
+	ToMailManagerRuleSetAgentCoreHarnessReplyEngineOutput() MailManagerRuleSetAgentCoreHarnessReplyEngineOutput
+	ToMailManagerRuleSetAgentCoreHarnessReplyEngineOutputWithContext(context.Context) MailManagerRuleSetAgentCoreHarnessReplyEngineOutput
+}
+
+type MailManagerRuleSetAgentCoreHarnessReplyEngineArgs struct {
+	AgentHarnessArn  pulumi.StringInput    `pulumi:"agentHarnessArn"`
+	HarnessQualifier pulumi.StringPtrInput `pulumi:"harnessQualifier"`
+}
+
+func (MailManagerRuleSetAgentCoreHarnessReplyEngineArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetAgentCoreHarnessReplyEngine)(nil)).Elem()
+}
+
+func (i MailManagerRuleSetAgentCoreHarnessReplyEngineArgs) ToMailManagerRuleSetAgentCoreHarnessReplyEngineOutput() MailManagerRuleSetAgentCoreHarnessReplyEngineOutput {
+	return i.ToMailManagerRuleSetAgentCoreHarnessReplyEngineOutputWithContext(context.Background())
+}
+
+func (i MailManagerRuleSetAgentCoreHarnessReplyEngineArgs) ToMailManagerRuleSetAgentCoreHarnessReplyEngineOutputWithContext(ctx context.Context) MailManagerRuleSetAgentCoreHarnessReplyEngineOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MailManagerRuleSetAgentCoreHarnessReplyEngineOutput)
+}
+
+type MailManagerRuleSetAgentCoreHarnessReplyEngineOutput struct{ *pulumi.OutputState }
+
+func (MailManagerRuleSetAgentCoreHarnessReplyEngineOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetAgentCoreHarnessReplyEngine)(nil)).Elem()
+}
+
+func (o MailManagerRuleSetAgentCoreHarnessReplyEngineOutput) ToMailManagerRuleSetAgentCoreHarnessReplyEngineOutput() MailManagerRuleSetAgentCoreHarnessReplyEngineOutput {
+	return o
+}
+
+func (o MailManagerRuleSetAgentCoreHarnessReplyEngineOutput) ToMailManagerRuleSetAgentCoreHarnessReplyEngineOutputWithContext(ctx context.Context) MailManagerRuleSetAgentCoreHarnessReplyEngineOutput {
+	return o
+}
+
+func (o MailManagerRuleSetAgentCoreHarnessReplyEngineOutput) AgentHarnessArn() pulumi.StringOutput {
+	return o.ApplyT(func(v MailManagerRuleSetAgentCoreHarnessReplyEngine) string { return v.AgentHarnessArn }).(pulumi.StringOutput)
+}
+
+func (o MailManagerRuleSetAgentCoreHarnessReplyEngineOutput) HarnessQualifier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MailManagerRuleSetAgentCoreHarnessReplyEngine) *string { return v.HarnessQualifier }).(pulumi.StringPtrOutput)
+}
+
+type MailManagerRuleSetAgentCoreRuntimeReplyEngine struct {
+	AgentRuntimeArn  string  `pulumi:"agentRuntimeArn"`
+	RuntimeQualifier *string `pulumi:"runtimeQualifier"`
+}
+
+// MailManagerRuleSetAgentCoreRuntimeReplyEngineInput is an input type that accepts MailManagerRuleSetAgentCoreRuntimeReplyEngineArgs and MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput values.
+// You can construct a concrete instance of `MailManagerRuleSetAgentCoreRuntimeReplyEngineInput` via:
+//
+//	MailManagerRuleSetAgentCoreRuntimeReplyEngineArgs{...}
+type MailManagerRuleSetAgentCoreRuntimeReplyEngineInput interface {
+	pulumi.Input
+
+	ToMailManagerRuleSetAgentCoreRuntimeReplyEngineOutput() MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput
+	ToMailManagerRuleSetAgentCoreRuntimeReplyEngineOutputWithContext(context.Context) MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput
+}
+
+type MailManagerRuleSetAgentCoreRuntimeReplyEngineArgs struct {
+	AgentRuntimeArn  pulumi.StringInput    `pulumi:"agentRuntimeArn"`
+	RuntimeQualifier pulumi.StringPtrInput `pulumi:"runtimeQualifier"`
+}
+
+func (MailManagerRuleSetAgentCoreRuntimeReplyEngineArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetAgentCoreRuntimeReplyEngine)(nil)).Elem()
+}
+
+func (i MailManagerRuleSetAgentCoreRuntimeReplyEngineArgs) ToMailManagerRuleSetAgentCoreRuntimeReplyEngineOutput() MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput {
+	return i.ToMailManagerRuleSetAgentCoreRuntimeReplyEngineOutputWithContext(context.Background())
+}
+
+func (i MailManagerRuleSetAgentCoreRuntimeReplyEngineArgs) ToMailManagerRuleSetAgentCoreRuntimeReplyEngineOutputWithContext(ctx context.Context) MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput)
+}
+
+type MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput struct{ *pulumi.OutputState }
+
+func (MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetAgentCoreRuntimeReplyEngine)(nil)).Elem()
+}
+
+func (o MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput) ToMailManagerRuleSetAgentCoreRuntimeReplyEngineOutput() MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput {
+	return o
+}
+
+func (o MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput) ToMailManagerRuleSetAgentCoreRuntimeReplyEngineOutputWithContext(ctx context.Context) MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput {
+	return o
+}
+
+func (o MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput) AgentRuntimeArn() pulumi.StringOutput {
+	return o.ApplyT(func(v MailManagerRuleSetAgentCoreRuntimeReplyEngine) string { return v.AgentRuntimeArn }).(pulumi.StringOutput)
+}
+
+func (o MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput) RuntimeQualifier() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MailManagerRuleSetAgentCoreRuntimeReplyEngine) *string { return v.RuntimeQualifier }).(pulumi.StringPtrOutput)
+}
+
 type MailManagerRuleSetAnalysis struct {
 	Analyzer    string `pulumi:"analyzer"`
 	ResultField string `pulumi:"resultField"`
@@ -5804,6 +6126,55 @@ func (o MailManagerRuleSetInvokeLambdaActionOutput) RoleArn() pulumi.StringOutpu
 	return o.ApplyT(func(v MailManagerRuleSetInvokeLambdaAction) string { return v.RoleArn }).(pulumi.StringOutput)
 }
 
+type MailManagerRuleSetLambdaReplyEngine struct {
+	FunctionArn string `pulumi:"functionArn"`
+}
+
+// MailManagerRuleSetLambdaReplyEngineInput is an input type that accepts MailManagerRuleSetLambdaReplyEngineArgs and MailManagerRuleSetLambdaReplyEngineOutput values.
+// You can construct a concrete instance of `MailManagerRuleSetLambdaReplyEngineInput` via:
+//
+//	MailManagerRuleSetLambdaReplyEngineArgs{...}
+type MailManagerRuleSetLambdaReplyEngineInput interface {
+	pulumi.Input
+
+	ToMailManagerRuleSetLambdaReplyEngineOutput() MailManagerRuleSetLambdaReplyEngineOutput
+	ToMailManagerRuleSetLambdaReplyEngineOutputWithContext(context.Context) MailManagerRuleSetLambdaReplyEngineOutput
+}
+
+type MailManagerRuleSetLambdaReplyEngineArgs struct {
+	FunctionArn pulumi.StringInput `pulumi:"functionArn"`
+}
+
+func (MailManagerRuleSetLambdaReplyEngineArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetLambdaReplyEngine)(nil)).Elem()
+}
+
+func (i MailManagerRuleSetLambdaReplyEngineArgs) ToMailManagerRuleSetLambdaReplyEngineOutput() MailManagerRuleSetLambdaReplyEngineOutput {
+	return i.ToMailManagerRuleSetLambdaReplyEngineOutputWithContext(context.Background())
+}
+
+func (i MailManagerRuleSetLambdaReplyEngineArgs) ToMailManagerRuleSetLambdaReplyEngineOutputWithContext(ctx context.Context) MailManagerRuleSetLambdaReplyEngineOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MailManagerRuleSetLambdaReplyEngineOutput)
+}
+
+type MailManagerRuleSetLambdaReplyEngineOutput struct{ *pulumi.OutputState }
+
+func (MailManagerRuleSetLambdaReplyEngineOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetLambdaReplyEngine)(nil)).Elem()
+}
+
+func (o MailManagerRuleSetLambdaReplyEngineOutput) ToMailManagerRuleSetLambdaReplyEngineOutput() MailManagerRuleSetLambdaReplyEngineOutput {
+	return o
+}
+
+func (o MailManagerRuleSetLambdaReplyEngineOutput) ToMailManagerRuleSetLambdaReplyEngineOutputWithContext(ctx context.Context) MailManagerRuleSetLambdaReplyEngineOutput {
+	return o
+}
+
+func (o MailManagerRuleSetLambdaReplyEngineOutput) FunctionArn() pulumi.StringOutput {
+	return o.ApplyT(func(v MailManagerRuleSetLambdaReplyEngine) string { return v.FunctionArn }).(pulumi.StringOutput)
+}
+
 type MailManagerRuleSetRelayAction struct {
 	ActionFailurePolicy *MailManagerRuleSetActionFailurePolicy `pulumi:"actionFailurePolicy"`
 	MailFrom            *MailManagerRuleSetMailFrom            `pulumi:"mailFrom"`
@@ -5914,6 +6285,238 @@ func (o MailManagerRuleSetReplaceRecipientActionOutput) ToMailManagerRuleSetRepl
 
 func (o MailManagerRuleSetReplaceRecipientActionOutput) ReplaceWith() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v MailManagerRuleSetReplaceRecipientAction) []string { return v.ReplaceWith }).(pulumi.StringArrayOutput)
+}
+
+type MailManagerRuleSetReplyAction struct {
+	ActionFailurePolicy  *MailManagerRuleSetActionFailurePolicy `pulumi:"actionFailurePolicy"`
+	ConfigurationSetName *string                                `pulumi:"configurationSetName"`
+	Engine               interface{}                            `pulumi:"engine"`
+	FromEmailAddress     string                                 `pulumi:"fromEmailAddress"`
+	RetryTimeMinutes     *int                                   `pulumi:"retryTimeMinutes"`
+	RoleArn              string                                 `pulumi:"roleArn"`
+}
+
+// MailManagerRuleSetReplyActionInput is an input type that accepts MailManagerRuleSetReplyActionArgs and MailManagerRuleSetReplyActionOutput values.
+// You can construct a concrete instance of `MailManagerRuleSetReplyActionInput` via:
+//
+//	MailManagerRuleSetReplyActionArgs{...}
+type MailManagerRuleSetReplyActionInput interface {
+	pulumi.Input
+
+	ToMailManagerRuleSetReplyActionOutput() MailManagerRuleSetReplyActionOutput
+	ToMailManagerRuleSetReplyActionOutputWithContext(context.Context) MailManagerRuleSetReplyActionOutput
+}
+
+type MailManagerRuleSetReplyActionArgs struct {
+	ActionFailurePolicy  MailManagerRuleSetActionFailurePolicyPtrInput `pulumi:"actionFailurePolicy"`
+	ConfigurationSetName pulumi.StringPtrInput                         `pulumi:"configurationSetName"`
+	Engine               pulumi.Input                                  `pulumi:"engine"`
+	FromEmailAddress     pulumi.StringInput                            `pulumi:"fromEmailAddress"`
+	RetryTimeMinutes     pulumi.IntPtrInput                            `pulumi:"retryTimeMinutes"`
+	RoleArn              pulumi.StringInput                            `pulumi:"roleArn"`
+}
+
+func (MailManagerRuleSetReplyActionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetReplyAction)(nil)).Elem()
+}
+
+func (i MailManagerRuleSetReplyActionArgs) ToMailManagerRuleSetReplyActionOutput() MailManagerRuleSetReplyActionOutput {
+	return i.ToMailManagerRuleSetReplyActionOutputWithContext(context.Background())
+}
+
+func (i MailManagerRuleSetReplyActionArgs) ToMailManagerRuleSetReplyActionOutputWithContext(ctx context.Context) MailManagerRuleSetReplyActionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MailManagerRuleSetReplyActionOutput)
+}
+
+type MailManagerRuleSetReplyActionOutput struct{ *pulumi.OutputState }
+
+func (MailManagerRuleSetReplyActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetReplyAction)(nil)).Elem()
+}
+
+func (o MailManagerRuleSetReplyActionOutput) ToMailManagerRuleSetReplyActionOutput() MailManagerRuleSetReplyActionOutput {
+	return o
+}
+
+func (o MailManagerRuleSetReplyActionOutput) ToMailManagerRuleSetReplyActionOutputWithContext(ctx context.Context) MailManagerRuleSetReplyActionOutput {
+	return o
+}
+
+func (o MailManagerRuleSetReplyActionOutput) ActionFailurePolicy() MailManagerRuleSetActionFailurePolicyPtrOutput {
+	return o.ApplyT(func(v MailManagerRuleSetReplyAction) *MailManagerRuleSetActionFailurePolicy {
+		return v.ActionFailurePolicy
+	}).(MailManagerRuleSetActionFailurePolicyPtrOutput)
+}
+
+func (o MailManagerRuleSetReplyActionOutput) ConfigurationSetName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v MailManagerRuleSetReplyAction) *string { return v.ConfigurationSetName }).(pulumi.StringPtrOutput)
+}
+
+func (o MailManagerRuleSetReplyActionOutput) Engine() pulumi.AnyOutput {
+	return o.ApplyT(func(v MailManagerRuleSetReplyAction) interface{} { return v.Engine }).(pulumi.AnyOutput)
+}
+
+func (o MailManagerRuleSetReplyActionOutput) FromEmailAddress() pulumi.StringOutput {
+	return o.ApplyT(func(v MailManagerRuleSetReplyAction) string { return v.FromEmailAddress }).(pulumi.StringOutput)
+}
+
+func (o MailManagerRuleSetReplyActionOutput) RetryTimeMinutes() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v MailManagerRuleSetReplyAction) *int { return v.RetryTimeMinutes }).(pulumi.IntPtrOutput)
+}
+
+func (o MailManagerRuleSetReplyActionOutput) RoleArn() pulumi.StringOutput {
+	return o.ApplyT(func(v MailManagerRuleSetReplyAction) string { return v.RoleArn }).(pulumi.StringOutput)
+}
+
+type MailManagerRuleSetReplyEngine0Properties struct {
+	Lambda MailManagerRuleSetLambdaReplyEngine `pulumi:"lambda"`
+}
+
+// MailManagerRuleSetReplyEngine0PropertiesInput is an input type that accepts MailManagerRuleSetReplyEngine0PropertiesArgs and MailManagerRuleSetReplyEngine0PropertiesOutput values.
+// You can construct a concrete instance of `MailManagerRuleSetReplyEngine0PropertiesInput` via:
+//
+//	MailManagerRuleSetReplyEngine0PropertiesArgs{...}
+type MailManagerRuleSetReplyEngine0PropertiesInput interface {
+	pulumi.Input
+
+	ToMailManagerRuleSetReplyEngine0PropertiesOutput() MailManagerRuleSetReplyEngine0PropertiesOutput
+	ToMailManagerRuleSetReplyEngine0PropertiesOutputWithContext(context.Context) MailManagerRuleSetReplyEngine0PropertiesOutput
+}
+
+type MailManagerRuleSetReplyEngine0PropertiesArgs struct {
+	Lambda MailManagerRuleSetLambdaReplyEngineInput `pulumi:"lambda"`
+}
+
+func (MailManagerRuleSetReplyEngine0PropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetReplyEngine0Properties)(nil)).Elem()
+}
+
+func (i MailManagerRuleSetReplyEngine0PropertiesArgs) ToMailManagerRuleSetReplyEngine0PropertiesOutput() MailManagerRuleSetReplyEngine0PropertiesOutput {
+	return i.ToMailManagerRuleSetReplyEngine0PropertiesOutputWithContext(context.Background())
+}
+
+func (i MailManagerRuleSetReplyEngine0PropertiesArgs) ToMailManagerRuleSetReplyEngine0PropertiesOutputWithContext(ctx context.Context) MailManagerRuleSetReplyEngine0PropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MailManagerRuleSetReplyEngine0PropertiesOutput)
+}
+
+type MailManagerRuleSetReplyEngine0PropertiesOutput struct{ *pulumi.OutputState }
+
+func (MailManagerRuleSetReplyEngine0PropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetReplyEngine0Properties)(nil)).Elem()
+}
+
+func (o MailManagerRuleSetReplyEngine0PropertiesOutput) ToMailManagerRuleSetReplyEngine0PropertiesOutput() MailManagerRuleSetReplyEngine0PropertiesOutput {
+	return o
+}
+
+func (o MailManagerRuleSetReplyEngine0PropertiesOutput) ToMailManagerRuleSetReplyEngine0PropertiesOutputWithContext(ctx context.Context) MailManagerRuleSetReplyEngine0PropertiesOutput {
+	return o
+}
+
+func (o MailManagerRuleSetReplyEngine0PropertiesOutput) Lambda() MailManagerRuleSetLambdaReplyEngineOutput {
+	return o.ApplyT(func(v MailManagerRuleSetReplyEngine0Properties) MailManagerRuleSetLambdaReplyEngine { return v.Lambda }).(MailManagerRuleSetLambdaReplyEngineOutput)
+}
+
+type MailManagerRuleSetReplyEngine1Properties struct {
+	AgentCoreRuntime MailManagerRuleSetAgentCoreRuntimeReplyEngine `pulumi:"agentCoreRuntime"`
+}
+
+// MailManagerRuleSetReplyEngine1PropertiesInput is an input type that accepts MailManagerRuleSetReplyEngine1PropertiesArgs and MailManagerRuleSetReplyEngine1PropertiesOutput values.
+// You can construct a concrete instance of `MailManagerRuleSetReplyEngine1PropertiesInput` via:
+//
+//	MailManagerRuleSetReplyEngine1PropertiesArgs{...}
+type MailManagerRuleSetReplyEngine1PropertiesInput interface {
+	pulumi.Input
+
+	ToMailManagerRuleSetReplyEngine1PropertiesOutput() MailManagerRuleSetReplyEngine1PropertiesOutput
+	ToMailManagerRuleSetReplyEngine1PropertiesOutputWithContext(context.Context) MailManagerRuleSetReplyEngine1PropertiesOutput
+}
+
+type MailManagerRuleSetReplyEngine1PropertiesArgs struct {
+	AgentCoreRuntime MailManagerRuleSetAgentCoreRuntimeReplyEngineInput `pulumi:"agentCoreRuntime"`
+}
+
+func (MailManagerRuleSetReplyEngine1PropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetReplyEngine1Properties)(nil)).Elem()
+}
+
+func (i MailManagerRuleSetReplyEngine1PropertiesArgs) ToMailManagerRuleSetReplyEngine1PropertiesOutput() MailManagerRuleSetReplyEngine1PropertiesOutput {
+	return i.ToMailManagerRuleSetReplyEngine1PropertiesOutputWithContext(context.Background())
+}
+
+func (i MailManagerRuleSetReplyEngine1PropertiesArgs) ToMailManagerRuleSetReplyEngine1PropertiesOutputWithContext(ctx context.Context) MailManagerRuleSetReplyEngine1PropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MailManagerRuleSetReplyEngine1PropertiesOutput)
+}
+
+type MailManagerRuleSetReplyEngine1PropertiesOutput struct{ *pulumi.OutputState }
+
+func (MailManagerRuleSetReplyEngine1PropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetReplyEngine1Properties)(nil)).Elem()
+}
+
+func (o MailManagerRuleSetReplyEngine1PropertiesOutput) ToMailManagerRuleSetReplyEngine1PropertiesOutput() MailManagerRuleSetReplyEngine1PropertiesOutput {
+	return o
+}
+
+func (o MailManagerRuleSetReplyEngine1PropertiesOutput) ToMailManagerRuleSetReplyEngine1PropertiesOutputWithContext(ctx context.Context) MailManagerRuleSetReplyEngine1PropertiesOutput {
+	return o
+}
+
+func (o MailManagerRuleSetReplyEngine1PropertiesOutput) AgentCoreRuntime() MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput {
+	return o.ApplyT(func(v MailManagerRuleSetReplyEngine1Properties) MailManagerRuleSetAgentCoreRuntimeReplyEngine {
+		return v.AgentCoreRuntime
+	}).(MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput)
+}
+
+type MailManagerRuleSetReplyEngine2Properties struct {
+	AgentCoreHarness MailManagerRuleSetAgentCoreHarnessReplyEngine `pulumi:"agentCoreHarness"`
+}
+
+// MailManagerRuleSetReplyEngine2PropertiesInput is an input type that accepts MailManagerRuleSetReplyEngine2PropertiesArgs and MailManagerRuleSetReplyEngine2PropertiesOutput values.
+// You can construct a concrete instance of `MailManagerRuleSetReplyEngine2PropertiesInput` via:
+//
+//	MailManagerRuleSetReplyEngine2PropertiesArgs{...}
+type MailManagerRuleSetReplyEngine2PropertiesInput interface {
+	pulumi.Input
+
+	ToMailManagerRuleSetReplyEngine2PropertiesOutput() MailManagerRuleSetReplyEngine2PropertiesOutput
+	ToMailManagerRuleSetReplyEngine2PropertiesOutputWithContext(context.Context) MailManagerRuleSetReplyEngine2PropertiesOutput
+}
+
+type MailManagerRuleSetReplyEngine2PropertiesArgs struct {
+	AgentCoreHarness MailManagerRuleSetAgentCoreHarnessReplyEngineInput `pulumi:"agentCoreHarness"`
+}
+
+func (MailManagerRuleSetReplyEngine2PropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetReplyEngine2Properties)(nil)).Elem()
+}
+
+func (i MailManagerRuleSetReplyEngine2PropertiesArgs) ToMailManagerRuleSetReplyEngine2PropertiesOutput() MailManagerRuleSetReplyEngine2PropertiesOutput {
+	return i.ToMailManagerRuleSetReplyEngine2PropertiesOutputWithContext(context.Background())
+}
+
+func (i MailManagerRuleSetReplyEngine2PropertiesArgs) ToMailManagerRuleSetReplyEngine2PropertiesOutputWithContext(ctx context.Context) MailManagerRuleSetReplyEngine2PropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MailManagerRuleSetReplyEngine2PropertiesOutput)
+}
+
+type MailManagerRuleSetReplyEngine2PropertiesOutput struct{ *pulumi.OutputState }
+
+func (MailManagerRuleSetReplyEngine2PropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetReplyEngine2Properties)(nil)).Elem()
+}
+
+func (o MailManagerRuleSetReplyEngine2PropertiesOutput) ToMailManagerRuleSetReplyEngine2PropertiesOutput() MailManagerRuleSetReplyEngine2PropertiesOutput {
+	return o
+}
+
+func (o MailManagerRuleSetReplyEngine2PropertiesOutput) ToMailManagerRuleSetReplyEngine2PropertiesOutputWithContext(ctx context.Context) MailManagerRuleSetReplyEngine2PropertiesOutput {
+	return o
+}
+
+func (o MailManagerRuleSetReplyEngine2PropertiesOutput) AgentCoreHarness() MailManagerRuleSetAgentCoreHarnessReplyEngineOutput {
+	return o.ApplyT(func(v MailManagerRuleSetReplyEngine2Properties) MailManagerRuleSetAgentCoreHarnessReplyEngine {
+		return v.AgentCoreHarness
+	}).(MailManagerRuleSetAgentCoreHarnessReplyEngineOutput)
 }
 
 type MailManagerRuleSetRule struct {
@@ -6187,6 +6790,55 @@ func (o MailManagerRuleSetRuleAction11PropertiesOutput) InvokeLambda() MailManag
 	return o.ApplyT(func(v MailManagerRuleSetRuleAction11Properties) MailManagerRuleSetInvokeLambdaAction {
 		return v.InvokeLambda
 	}).(MailManagerRuleSetInvokeLambdaActionOutput)
+}
+
+type MailManagerRuleSetRuleAction12Properties struct {
+	Reply MailManagerRuleSetReplyAction `pulumi:"reply"`
+}
+
+// MailManagerRuleSetRuleAction12PropertiesInput is an input type that accepts MailManagerRuleSetRuleAction12PropertiesArgs and MailManagerRuleSetRuleAction12PropertiesOutput values.
+// You can construct a concrete instance of `MailManagerRuleSetRuleAction12PropertiesInput` via:
+//
+//	MailManagerRuleSetRuleAction12PropertiesArgs{...}
+type MailManagerRuleSetRuleAction12PropertiesInput interface {
+	pulumi.Input
+
+	ToMailManagerRuleSetRuleAction12PropertiesOutput() MailManagerRuleSetRuleAction12PropertiesOutput
+	ToMailManagerRuleSetRuleAction12PropertiesOutputWithContext(context.Context) MailManagerRuleSetRuleAction12PropertiesOutput
+}
+
+type MailManagerRuleSetRuleAction12PropertiesArgs struct {
+	Reply MailManagerRuleSetReplyActionInput `pulumi:"reply"`
+}
+
+func (MailManagerRuleSetRuleAction12PropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetRuleAction12Properties)(nil)).Elem()
+}
+
+func (i MailManagerRuleSetRuleAction12PropertiesArgs) ToMailManagerRuleSetRuleAction12PropertiesOutput() MailManagerRuleSetRuleAction12PropertiesOutput {
+	return i.ToMailManagerRuleSetRuleAction12PropertiesOutputWithContext(context.Background())
+}
+
+func (i MailManagerRuleSetRuleAction12PropertiesArgs) ToMailManagerRuleSetRuleAction12PropertiesOutputWithContext(ctx context.Context) MailManagerRuleSetRuleAction12PropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MailManagerRuleSetRuleAction12PropertiesOutput)
+}
+
+type MailManagerRuleSetRuleAction12PropertiesOutput struct{ *pulumi.OutputState }
+
+func (MailManagerRuleSetRuleAction12PropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MailManagerRuleSetRuleAction12Properties)(nil)).Elem()
+}
+
+func (o MailManagerRuleSetRuleAction12PropertiesOutput) ToMailManagerRuleSetRuleAction12PropertiesOutput() MailManagerRuleSetRuleAction12PropertiesOutput {
+	return o
+}
+
+func (o MailManagerRuleSetRuleAction12PropertiesOutput) ToMailManagerRuleSetRuleAction12PropertiesOutputWithContext(ctx context.Context) MailManagerRuleSetRuleAction12PropertiesOutput {
+	return o
+}
+
+func (o MailManagerRuleSetRuleAction12PropertiesOutput) Reply() MailManagerRuleSetReplyActionOutput {
+	return o.ApplyT(func(v MailManagerRuleSetRuleAction12Properties) MailManagerRuleSetReplyAction { return v.Reply }).(MailManagerRuleSetReplyActionOutput)
 }
 
 type MailManagerRuleSetRuleAction1Properties struct {
@@ -12398,6 +13050,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ConfigurationSetEventDestinationSnsDestinationPtrInput)(nil)).Elem(), ConfigurationSetEventDestinationSnsDestinationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConfigurationSetGuardianOptionsInput)(nil)).Elem(), ConfigurationSetGuardianOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConfigurationSetGuardianOptionsPtrInput)(nil)).Elem(), ConfigurationSetGuardianOptionsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConfigurationSetMessageThreadingInput)(nil)).Elem(), ConfigurationSetMessageThreadingArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ConfigurationSetMessageThreadingPtrInput)(nil)).Elem(), ConfigurationSetMessageThreadingArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConfigurationSetReputationOptionsInput)(nil)).Elem(), ConfigurationSetReputationOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConfigurationSetReputationOptionsPtrInput)(nil)).Elem(), ConfigurationSetReputationOptionsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ConfigurationSetSendingOptionsInput)(nil)).Elem(), ConfigurationSetSendingOptionsArgs{})
@@ -12450,6 +13104,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRelayRelayAuthentication0PropertiesInput)(nil)).Elem(), MailManagerRelayRelayAuthentication0PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRelayRelayAuthentication1PropertiesInput)(nil)).Elem(), MailManagerRelayRelayAuthentication1PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetAddHeaderActionInput)(nil)).Elem(), MailManagerRuleSetAddHeaderActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetAgentCoreHarnessReplyEngineInput)(nil)).Elem(), MailManagerRuleSetAgentCoreHarnessReplyEngineArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetAgentCoreRuntimeReplyEngineInput)(nil)).Elem(), MailManagerRuleSetAgentCoreRuntimeReplyEngineArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetAnalysisInput)(nil)).Elem(), MailManagerRuleSetAnalysisArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetArchiveActionInput)(nil)).Elem(), MailManagerRuleSetArchiveActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetBounceActionInput)(nil)).Elem(), MailManagerRuleSetBounceActionArgs{})
@@ -12457,13 +13113,19 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetDeliverToQBusinessActionInput)(nil)).Elem(), MailManagerRuleSetDeliverToQBusinessActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetDropActionInput)(nil)).Elem(), MailManagerRuleSetDropActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetInvokeLambdaActionInput)(nil)).Elem(), MailManagerRuleSetInvokeLambdaActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetLambdaReplyEngineInput)(nil)).Elem(), MailManagerRuleSetLambdaReplyEngineArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetRelayActionInput)(nil)).Elem(), MailManagerRuleSetRelayActionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetReplaceRecipientActionInput)(nil)).Elem(), MailManagerRuleSetReplaceRecipientActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetReplyActionInput)(nil)).Elem(), MailManagerRuleSetReplyActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetReplyEngine0PropertiesInput)(nil)).Elem(), MailManagerRuleSetReplyEngine0PropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetReplyEngine1PropertiesInput)(nil)).Elem(), MailManagerRuleSetReplyEngine1PropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetReplyEngine2PropertiesInput)(nil)).Elem(), MailManagerRuleSetReplyEngine2PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetRuleInput)(nil)).Elem(), MailManagerRuleSetRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetRuleArrayInput)(nil)).Elem(), MailManagerRuleSetRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetRuleAction0PropertiesInput)(nil)).Elem(), MailManagerRuleSetRuleAction0PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetRuleAction10PropertiesInput)(nil)).Elem(), MailManagerRuleSetRuleAction10PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetRuleAction11PropertiesInput)(nil)).Elem(), MailManagerRuleSetRuleAction11PropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetRuleAction12PropertiesInput)(nil)).Elem(), MailManagerRuleSetRuleAction12PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetRuleAction1PropertiesInput)(nil)).Elem(), MailManagerRuleSetRuleAction1PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetRuleAction2PropertiesInput)(nil)).Elem(), MailManagerRuleSetRuleAction2PropertiesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerRuleSetRuleAction3PropertiesInput)(nil)).Elem(), MailManagerRuleSetRuleAction3PropertiesArgs{})
@@ -12579,6 +13241,8 @@ func init() {
 	pulumi.RegisterOutputType(ConfigurationSetEventDestinationSnsDestinationPtrOutput{})
 	pulumi.RegisterOutputType(ConfigurationSetGuardianOptionsOutput{})
 	pulumi.RegisterOutputType(ConfigurationSetGuardianOptionsPtrOutput{})
+	pulumi.RegisterOutputType(ConfigurationSetMessageThreadingOutput{})
+	pulumi.RegisterOutputType(ConfigurationSetMessageThreadingPtrOutput{})
 	pulumi.RegisterOutputType(ConfigurationSetReputationOptionsOutput{})
 	pulumi.RegisterOutputType(ConfigurationSetReputationOptionsPtrOutput{})
 	pulumi.RegisterOutputType(ConfigurationSetSendingOptionsOutput{})
@@ -12634,6 +13298,8 @@ func init() {
 	pulumi.RegisterOutputType(MailManagerRelayRelayAuthentication1PropertiesOutput{})
 	pulumi.RegisterOutputType(MailManagerRelayRelayAuthentication1PropertiesPtrOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetAddHeaderActionOutput{})
+	pulumi.RegisterOutputType(MailManagerRuleSetAgentCoreHarnessReplyEngineOutput{})
+	pulumi.RegisterOutputType(MailManagerRuleSetAgentCoreRuntimeReplyEngineOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetAnalysisOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetArchiveActionOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetBounceActionOutput{})
@@ -12641,13 +13307,19 @@ func init() {
 	pulumi.RegisterOutputType(MailManagerRuleSetDeliverToQBusinessActionOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetDropActionOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetInvokeLambdaActionOutput{})
+	pulumi.RegisterOutputType(MailManagerRuleSetLambdaReplyEngineOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetRelayActionOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetReplaceRecipientActionOutput{})
+	pulumi.RegisterOutputType(MailManagerRuleSetReplyActionOutput{})
+	pulumi.RegisterOutputType(MailManagerRuleSetReplyEngine0PropertiesOutput{})
+	pulumi.RegisterOutputType(MailManagerRuleSetReplyEngine1PropertiesOutput{})
+	pulumi.RegisterOutputType(MailManagerRuleSetReplyEngine2PropertiesOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetRuleOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetRuleArrayOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetRuleAction0PropertiesOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetRuleAction10PropertiesOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetRuleAction11PropertiesOutput{})
+	pulumi.RegisterOutputType(MailManagerRuleSetRuleAction12PropertiesOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetRuleAction1PropertiesOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetRuleAction2PropertiesOutput{})
 	pulumi.RegisterOutputType(MailManagerRuleSetRuleAction3PropertiesOutput{})

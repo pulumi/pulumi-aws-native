@@ -451,6 +451,15 @@ export const IntegrationZendeskConnectorOperator = {
 
 export type IntegrationZendeskConnectorOperator = (typeof IntegrationZendeskConnectorOperator)[keyof typeof IntegrationZendeskConnectorOperator];
 
+export const IntentDefinitionIntentDomain = {
+    Default: "DEFAULT",
+} as const;
+
+/**
+ * The intent domain the intent definition applies to.
+ */
+export type IntentDefinitionIntentDomain = (typeof IntentDefinitionIntentDomain)[keyof typeof IntentDefinitionIntentDomain];
+
 export const ObjectTypeFieldContentType = {
     String: "STRING",
     Number: "NUMBER",

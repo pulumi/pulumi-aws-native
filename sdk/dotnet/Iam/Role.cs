@@ -983,6 +983,9 @@ namespace Pulumi.AwsNative.Iam
         [Output("maxSessionDuration")]
         public Output<int?> MaxSessionDuration { get; private set; } = null!;
 
+        [Output("maxSigninSessionDuration")]
+        public Output<int?> MaxSigninSessionDuration { get; private set; } = null!;
+
         /// <summary>
         /// The path to the role. For more information about paths, see [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) in the *IAM User Guide*.
         ///  This parameter is optional. If it is not included, it defaults to a slash (/).
@@ -1123,6 +1126,9 @@ namespace Pulumi.AwsNative.Iam
         /// </summary>
         [Input("maxSessionDuration")]
         public Input<int>? MaxSessionDuration { get; set; }
+
+        [Input("maxSigninSessionDuration")]
+        public Input<int>? MaxSigninSessionDuration { get; set; }
 
         /// <summary>
         /// The path to the role. For more information about paths, see [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_Identifiers.html) in the *IAM User Guide*.

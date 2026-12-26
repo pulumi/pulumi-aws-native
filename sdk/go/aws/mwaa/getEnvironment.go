@@ -57,7 +57,8 @@ type LookupEnvironmentResult struct {
 	// The environment class type. Valid values: `mw1.micro` , `mw1.small` , `mw1.medium` , `mw1.large` , `mw1.1large` , and `mw1.2large` . To learn more, see [Amazon MWAA environment class](https://docs.aws.amazon.com/mwaa/latest/userguide/environment-class.html) .
 	EnvironmentClass *string `pulumi:"environmentClass"`
 	// The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role` . To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) .
-	ExecutionRoleArn *string `pulumi:"executionRoleArn"`
+	ExecutionRoleArn            *string                                 `pulumi:"executionRoleArn"`
+	IdentityCenterConfiguration *EnvironmentIdentityCenterConfiguration `pulumi:"identityCenterConfiguration"`
 	// The Apache Airflow logs being sent to CloudWatch Logs: `DagProcessingLogs` , `SchedulerLogs` , `TaskLogs` , `WebserverLogs` , `WorkerLogs` .
 	LoggingConfiguration *EnvironmentLoggingConfiguration `pulumi:"loggingConfiguration"`
 	// The maximum number of web servers that you want to run in your environment. Amazon MWAA scales the number of Apache Airflow web servers up to the number you specify for `MaxWebservers` when you interact with your Apache Airflow environment using Apache Airflow REST API, or the Apache Airflow CLI. For example, in scenarios where your workload requires network calls to the Apache Airflow REST API with a high transaction-per-second (TPS) rate, Amazon MWAA will increase the number of web servers up to the number set in `MaxWebserers` . As TPS rates decrease Amazon MWAA disposes of the additional web servers, and scales down to the number set in `MinxWebserers` .
@@ -105,6 +106,8 @@ type LookupEnvironmentResult struct {
 	//
 	// Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::MWAA::Environment` for more information about the expected schema for this property.
 	Tags interface{} `pulumi:"tags"`
+	// A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
+	Teams map[string]EnvironmentTeamConfig `pulumi:"teams"`
 	// The Apache Airflow *Web server* access mode. To learn more, see [Apache Airflow access modes](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-networking.html) . Valid values: `PRIVATE_ONLY` or `PUBLIC_ONLY` .
 	WebserverAccessMode *EnvironmentWebserverAccessMode `pulumi:"webserverAccessMode"`
 	// The URL of your Apache Airflow UI.
@@ -200,6 +203,12 @@ func (o LookupEnvironmentResultOutput) ExecutionRoleArn() pulumi.StringPtrOutput
 	return o.ApplyT(func(v LookupEnvironmentResult) *string { return v.ExecutionRoleArn }).(pulumi.StringPtrOutput)
 }
 
+func (o LookupEnvironmentResultOutput) IdentityCenterConfiguration() EnvironmentIdentityCenterConfigurationPtrOutput {
+	return o.ApplyT(func(v LookupEnvironmentResult) *EnvironmentIdentityCenterConfiguration {
+		return v.IdentityCenterConfiguration
+	}).(EnvironmentIdentityCenterConfigurationPtrOutput)
+}
+
 // The Apache Airflow logs being sent to CloudWatch Logs: `DagProcessingLogs` , `SchedulerLogs` , `TaskLogs` , `WebserverLogs` , `WorkerLogs` .
 func (o LookupEnvironmentResultOutput) LoggingConfiguration() EnvironmentLoggingConfigurationPtrOutput {
 	return o.ApplyT(func(v LookupEnvironmentResult) *EnvironmentLoggingConfiguration { return v.LoggingConfiguration }).(EnvironmentLoggingConfigurationPtrOutput)
@@ -290,6 +299,11 @@ func (o LookupEnvironmentResultOutput) StartupScriptS3Path() pulumi.StringPtrOut
 // Search the [CloudFormation User Guide](https://docs.aws.amazon.com/cloudformation/) for `AWS::MWAA::Environment` for more information about the expected schema for this property.
 func (o LookupEnvironmentResultOutput) Tags() pulumi.AnyOutput {
 	return o.ApplyT(func(v LookupEnvironmentResult) interface{} { return v.Tags }).(pulumi.AnyOutput)
+}
+
+// A map of team names to their configuration, for multi-team environments (1 to 20 teams). Team names must be 3 to 50 characters, alphanumeric with hyphens and underscores.
+func (o LookupEnvironmentResultOutput) Teams() EnvironmentTeamConfigMapOutput {
+	return o.ApplyT(func(v LookupEnvironmentResult) map[string]EnvironmentTeamConfig { return v.Teams }).(EnvironmentTeamConfigMapOutput)
 }
 
 // The Apache Airflow *Web server* access mode. To learn more, see [Apache Airflow access modes](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-networking.html) . Valid values: `PRIVATE_ONLY` or `PUBLIC_ONLY` .

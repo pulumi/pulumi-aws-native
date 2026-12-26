@@ -44,6 +44,8 @@ __all__ = [
     'TableBucketReplicationConfigurationArgsDict',
     'TableBucketReplicationDestinationArgs',
     'TableBucketReplicationDestinationArgsDict',
+    'TableBucketReplicationMetricsArgs',
+    'TableBucketReplicationMetricsArgsDict',
     'TableBucketReplicationRuleArgs',
     'TableBucketReplicationRuleArgsDict',
     'TableBucketStorageClassConfigurationArgs',
@@ -734,17 +736,25 @@ class TableBucketReplicationDestinationArgsDict(TypedDict):
     """
     The ARN of the destination table bucket
     """
+    metrics: NotRequired[pulumi.Input[Optional['TableBucketReplicationMetricsArgsDict']]]
+    """
+    The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.
+    """
 
 @pulumi.input_type
 class TableBucketReplicationDestinationArgs:
     def __init__(__self__, *,
-                 destination_table_bucket_arn: pulumi.Input[_builtins.str]):
+                 destination_table_bucket_arn: pulumi.Input[_builtins.str],
+                 metrics: pulumi.Input[Optional['TableBucketReplicationMetricsArgs']] = None):
         """
         A replication destination
 
         :param pulumi.Input[_builtins.str] destination_table_bucket_arn: The ARN of the destination table bucket
+        :param pulumi.Input['TableBucketReplicationMetricsArgs'] metrics: The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.
         """
         pulumi.set(__self__, "destination_table_bucket_arn", destination_table_bucket_arn)
+        if metrics is not None:
+            pulumi.set(__self__, "metrics", metrics)
 
     @_builtins.property
     @pulumi.getter(name="destinationTableBucketArn")
@@ -757,6 +767,51 @@ class TableBucketReplicationDestinationArgs:
     @destination_table_bucket_arn.setter
     def destination_table_bucket_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "destination_table_bucket_arn", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def metrics(self) -> pulumi.Input[Optional['TableBucketReplicationMetricsArgs']]:
+        """
+        The replication metrics configuration for the destination. If you don't specify Metrics, Amazon S3 Tables doesn't publish replication metrics for the destination.
+        """
+        return pulumi.get(self, "metrics")
+
+    @metrics.setter
+    def metrics(self, value: pulumi.Input[Optional['TableBucketReplicationMetricsArgs']]):
+        pulumi.set(self, "metrics", value)
+
+
+class TableBucketReplicationMetricsArgsDict(TypedDict):
+    """
+    Specifies the replication metrics configuration for a destination.
+    """
+    status: pulumi.Input['TableBucketReplicationMetricsStatus']
+    """
+    The status of the replication metrics configuration.
+    """
+
+@pulumi.input_type
+class TableBucketReplicationMetricsArgs:
+    def __init__(__self__, *,
+                 status: pulumi.Input['TableBucketReplicationMetricsStatus']):
+        """
+        Specifies the replication metrics configuration for a destination.
+
+        :param pulumi.Input['TableBucketReplicationMetricsStatus'] status: The status of the replication metrics configuration.
+        """
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> pulumi.Input['TableBucketReplicationMetricsStatus']:
+        """
+        The status of the replication metrics configuration.
+        """
+        return pulumi.get(self, "status")
+
+    @status.setter
+    def status(self, value: pulumi.Input['TableBucketReplicationMetricsStatus']):
+        pulumi.set(self, "status", value)
 
 
 class TableBucketReplicationRuleArgsDict(TypedDict):

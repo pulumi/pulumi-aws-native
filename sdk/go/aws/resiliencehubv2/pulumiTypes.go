@@ -2755,6 +2755,137 @@ type SystemTag struct {
 	Value string `pulumi:"value"`
 }
 
+type TestTemplateAction struct {
+	// The AWS FIS action ID, for example aws:ec2:stop-instances.
+	ActionId string `pulumi:"actionId"`
+	// A name for the action, unique within the template.
+	ActionName string `pulumi:"actionName"`
+	// The AWS FIS action parameters.
+	Parameters map[string]string `pulumi:"parameters"`
+	// The names of the actions that must finish before this action starts.
+	StartAfter []string `pulumi:"startAfter"`
+}
+
+// TestTemplateActionInput is an input type that accepts TestTemplateActionArgs and TestTemplateActionOutput values.
+// You can construct a concrete instance of `TestTemplateActionInput` via:
+//
+//	TestTemplateActionArgs{...}
+type TestTemplateActionInput interface {
+	pulumi.Input
+
+	ToTestTemplateActionOutput() TestTemplateActionOutput
+	ToTestTemplateActionOutputWithContext(context.Context) TestTemplateActionOutput
+}
+
+type TestTemplateActionArgs struct {
+	// The AWS FIS action ID, for example aws:ec2:stop-instances.
+	ActionId pulumi.StringInput `pulumi:"actionId"`
+	// A name for the action, unique within the template.
+	ActionName pulumi.StringInput `pulumi:"actionName"`
+	// The AWS FIS action parameters.
+	Parameters pulumi.StringMapInput `pulumi:"parameters"`
+	// The names of the actions that must finish before this action starts.
+	StartAfter pulumi.StringArrayInput `pulumi:"startAfter"`
+}
+
+func (TestTemplateActionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestTemplateAction)(nil)).Elem()
+}
+
+func (i TestTemplateActionArgs) ToTestTemplateActionOutput() TestTemplateActionOutput {
+	return i.ToTestTemplateActionOutputWithContext(context.Background())
+}
+
+func (i TestTemplateActionArgs) ToTestTemplateActionOutputWithContext(ctx context.Context) TestTemplateActionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestTemplateActionOutput)
+}
+
+// TestTemplateActionArrayInput is an input type that accepts TestTemplateActionArray and TestTemplateActionArrayOutput values.
+// You can construct a concrete instance of `TestTemplateActionArrayInput` via:
+//
+//	TestTemplateActionArray{ TestTemplateActionArgs{...} }
+type TestTemplateActionArrayInput interface {
+	pulumi.Input
+
+	ToTestTemplateActionArrayOutput() TestTemplateActionArrayOutput
+	ToTestTemplateActionArrayOutputWithContext(context.Context) TestTemplateActionArrayOutput
+}
+
+type TestTemplateActionArray []TestTemplateActionInput
+
+func (TestTemplateActionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TestTemplateAction)(nil)).Elem()
+}
+
+func (i TestTemplateActionArray) ToTestTemplateActionArrayOutput() TestTemplateActionArrayOutput {
+	return i.ToTestTemplateActionArrayOutputWithContext(context.Background())
+}
+
+func (i TestTemplateActionArray) ToTestTemplateActionArrayOutputWithContext(ctx context.Context) TestTemplateActionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(TestTemplateActionArrayOutput)
+}
+
+type TestTemplateActionOutput struct{ *pulumi.OutputState }
+
+func (TestTemplateActionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*TestTemplateAction)(nil)).Elem()
+}
+
+func (o TestTemplateActionOutput) ToTestTemplateActionOutput() TestTemplateActionOutput {
+	return o
+}
+
+func (o TestTemplateActionOutput) ToTestTemplateActionOutputWithContext(ctx context.Context) TestTemplateActionOutput {
+	return o
+}
+
+// The AWS FIS action ID, for example aws:ec2:stop-instances.
+func (o TestTemplateActionOutput) ActionId() pulumi.StringOutput {
+	return o.ApplyT(func(v TestTemplateAction) string { return v.ActionId }).(pulumi.StringOutput)
+}
+
+// A name for the action, unique within the template.
+func (o TestTemplateActionOutput) ActionName() pulumi.StringOutput {
+	return o.ApplyT(func(v TestTemplateAction) string { return v.ActionName }).(pulumi.StringOutput)
+}
+
+// The AWS FIS action parameters.
+func (o TestTemplateActionOutput) Parameters() pulumi.StringMapOutput {
+	return o.ApplyT(func(v TestTemplateAction) map[string]string { return v.Parameters }).(pulumi.StringMapOutput)
+}
+
+// The names of the actions that must finish before this action starts.
+func (o TestTemplateActionOutput) StartAfter() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v TestTemplateAction) []string { return v.StartAfter }).(pulumi.StringArrayOutput)
+}
+
+type TestTemplateActionArrayOutput struct{ *pulumi.OutputState }
+
+func (TestTemplateActionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]TestTemplateAction)(nil)).Elem()
+}
+
+func (o TestTemplateActionArrayOutput) ToTestTemplateActionArrayOutput() TestTemplateActionArrayOutput {
+	return o
+}
+
+func (o TestTemplateActionArrayOutput) ToTestTemplateActionArrayOutputWithContext(ctx context.Context) TestTemplateActionArrayOutput {
+	return o
+}
+
+func (o TestTemplateActionArrayOutput) Index(i pulumi.IntInput) TestTemplateActionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) TestTemplateAction {
+		return vs[0].([]TestTemplateAction)[vs[1].(int)]
+	}).(TestTemplateActionOutput)
+}
+
+type TestTemplateTag struct {
+	// The tag key.
+	Key string `pulumi:"key"`
+	// The tag value.
+	Value string `pulumi:"value"`
+}
+
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyAvailabilitySloInput)(nil)).Elem(), PolicyAvailabilitySloArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PolicyAvailabilitySloPtrInput)(nil)).Elem(), PolicyAvailabilitySloArgs{})
@@ -2791,6 +2922,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceResourceTagArrayInput)(nil)).Elem(), ServiceResourceTagArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceS3ReportOutputConfigurationInput)(nil)).Elem(), ServiceS3ReportOutputConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceS3ReportOutputConfigurationPtrInput)(nil)).Elem(), ServiceS3ReportOutputConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestTemplateActionInput)(nil)).Elem(), TestTemplateActionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*TestTemplateActionArrayInput)(nil)).Elem(), TestTemplateActionArray{})
 	pulumi.RegisterOutputType(PolicyAvailabilitySloOutput{})
 	pulumi.RegisterOutputType(PolicyAvailabilitySloPtrOutput{})
 	pulumi.RegisterOutputType(PolicyDataRecoveryTargetsOutput{})
@@ -2834,4 +2967,6 @@ func init() {
 	pulumi.RegisterOutputType(ServiceSloSourcePtrOutput{})
 	pulumi.RegisterOutputType(ServiceTargetSourceOutput{})
 	pulumi.RegisterOutputType(ServiceTargetSourcePtrOutput{})
+	pulumi.RegisterOutputType(TestTemplateActionOutput{})
+	pulumi.RegisterOutputType(TestTemplateActionArrayOutput{})
 }

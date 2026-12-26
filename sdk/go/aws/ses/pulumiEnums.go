@@ -10,6 +10,172 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// Specifies whether message threading is enabled for the configuration set.
+type ConfigurationSetMessageThreadingStatus string
+
+const (
+	ConfigurationSetMessageThreadingStatusEnabled  = ConfigurationSetMessageThreadingStatus("ENABLED")
+	ConfigurationSetMessageThreadingStatusDisabled = ConfigurationSetMessageThreadingStatus("DISABLED")
+)
+
+func (ConfigurationSetMessageThreadingStatus) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConfigurationSetMessageThreadingStatus)(nil)).Elem()
+}
+
+func (e ConfigurationSetMessageThreadingStatus) ToConfigurationSetMessageThreadingStatusOutput() ConfigurationSetMessageThreadingStatusOutput {
+	return pulumi.ToOutput(e).(ConfigurationSetMessageThreadingStatusOutput)
+}
+
+func (e ConfigurationSetMessageThreadingStatus) ToConfigurationSetMessageThreadingStatusOutputWithContext(ctx context.Context) ConfigurationSetMessageThreadingStatusOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ConfigurationSetMessageThreadingStatusOutput)
+}
+
+func (e ConfigurationSetMessageThreadingStatus) ToConfigurationSetMessageThreadingStatusPtrOutput() ConfigurationSetMessageThreadingStatusPtrOutput {
+	return e.ToConfigurationSetMessageThreadingStatusPtrOutputWithContext(context.Background())
+}
+
+func (e ConfigurationSetMessageThreadingStatus) ToConfigurationSetMessageThreadingStatusPtrOutputWithContext(ctx context.Context) ConfigurationSetMessageThreadingStatusPtrOutput {
+	return ConfigurationSetMessageThreadingStatus(e).ToConfigurationSetMessageThreadingStatusOutputWithContext(ctx).ToConfigurationSetMessageThreadingStatusPtrOutputWithContext(ctx)
+}
+
+func (e ConfigurationSetMessageThreadingStatus) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ConfigurationSetMessageThreadingStatus) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ConfigurationSetMessageThreadingStatus) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ConfigurationSetMessageThreadingStatus) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ConfigurationSetMessageThreadingStatusOutput struct{ *pulumi.OutputState }
+
+func (ConfigurationSetMessageThreadingStatusOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ConfigurationSetMessageThreadingStatus)(nil)).Elem()
+}
+
+func (o ConfigurationSetMessageThreadingStatusOutput) ToConfigurationSetMessageThreadingStatusOutput() ConfigurationSetMessageThreadingStatusOutput {
+	return o
+}
+
+func (o ConfigurationSetMessageThreadingStatusOutput) ToConfigurationSetMessageThreadingStatusOutputWithContext(ctx context.Context) ConfigurationSetMessageThreadingStatusOutput {
+	return o
+}
+
+func (o ConfigurationSetMessageThreadingStatusOutput) ToConfigurationSetMessageThreadingStatusPtrOutput() ConfigurationSetMessageThreadingStatusPtrOutput {
+	return o.ToConfigurationSetMessageThreadingStatusPtrOutputWithContext(context.Background())
+}
+
+func (o ConfigurationSetMessageThreadingStatusOutput) ToConfigurationSetMessageThreadingStatusPtrOutputWithContext(ctx context.Context) ConfigurationSetMessageThreadingStatusPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ConfigurationSetMessageThreadingStatus) *ConfigurationSetMessageThreadingStatus {
+		return &v
+	}).(ConfigurationSetMessageThreadingStatusPtrOutput)
+}
+
+func (o ConfigurationSetMessageThreadingStatusOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ConfigurationSetMessageThreadingStatusOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ConfigurationSetMessageThreadingStatus) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ConfigurationSetMessageThreadingStatusOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ConfigurationSetMessageThreadingStatusOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ConfigurationSetMessageThreadingStatus) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ConfigurationSetMessageThreadingStatusPtrOutput struct{ *pulumi.OutputState }
+
+func (ConfigurationSetMessageThreadingStatusPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ConfigurationSetMessageThreadingStatus)(nil)).Elem()
+}
+
+func (o ConfigurationSetMessageThreadingStatusPtrOutput) ToConfigurationSetMessageThreadingStatusPtrOutput() ConfigurationSetMessageThreadingStatusPtrOutput {
+	return o
+}
+
+func (o ConfigurationSetMessageThreadingStatusPtrOutput) ToConfigurationSetMessageThreadingStatusPtrOutputWithContext(ctx context.Context) ConfigurationSetMessageThreadingStatusPtrOutput {
+	return o
+}
+
+func (o ConfigurationSetMessageThreadingStatusPtrOutput) Elem() ConfigurationSetMessageThreadingStatusOutput {
+	return o.ApplyT(func(v *ConfigurationSetMessageThreadingStatus) ConfigurationSetMessageThreadingStatus {
+		if v != nil {
+			return *v
+		}
+		var ret ConfigurationSetMessageThreadingStatus
+		return ret
+	}).(ConfigurationSetMessageThreadingStatusOutput)
+}
+
+func (o ConfigurationSetMessageThreadingStatusPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ConfigurationSetMessageThreadingStatusPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ConfigurationSetMessageThreadingStatus) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ConfigurationSetMessageThreadingStatusInput is an input type that accepts values of the ConfigurationSetMessageThreadingStatus enum
+// A concrete instance of `ConfigurationSetMessageThreadingStatusInput` can be one of the following:
+//
+//	ConfigurationSetMessageThreadingStatusEnabled
+//	ConfigurationSetMessageThreadingStatusDisabled
+type ConfigurationSetMessageThreadingStatusInput interface {
+	pulumi.Input
+
+	ToConfigurationSetMessageThreadingStatusOutput() ConfigurationSetMessageThreadingStatusOutput
+	ToConfigurationSetMessageThreadingStatusOutputWithContext(context.Context) ConfigurationSetMessageThreadingStatusOutput
+}
+
+var configurationSetMessageThreadingStatusPtrType = reflect.TypeOf((**ConfigurationSetMessageThreadingStatus)(nil)).Elem()
+
+type ConfigurationSetMessageThreadingStatusPtrInput interface {
+	pulumi.Input
+
+	ToConfigurationSetMessageThreadingStatusPtrOutput() ConfigurationSetMessageThreadingStatusPtrOutput
+	ToConfigurationSetMessageThreadingStatusPtrOutputWithContext(context.Context) ConfigurationSetMessageThreadingStatusPtrOutput
+}
+
+type configurationSetMessageThreadingStatusPtr string
+
+func ConfigurationSetMessageThreadingStatusPtr(v string) ConfigurationSetMessageThreadingStatusPtrInput {
+	return (*configurationSetMessageThreadingStatusPtr)(&v)
+}
+
+func (*configurationSetMessageThreadingStatusPtr) ElementType() reflect.Type {
+	return configurationSetMessageThreadingStatusPtrType
+}
+
+func (in *configurationSetMessageThreadingStatusPtr) ToConfigurationSetMessageThreadingStatusPtrOutput() ConfigurationSetMessageThreadingStatusPtrOutput {
+	return pulumi.ToOutput(in).(ConfigurationSetMessageThreadingStatusPtrOutput)
+}
+
+func (in *configurationSetMessageThreadingStatusPtr) ToConfigurationSetMessageThreadingStatusPtrOutputWithContext(ctx context.Context) ConfigurationSetMessageThreadingStatusPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ConfigurationSetMessageThreadingStatusPtrOutput)
+}
+
 type MailManagerArchiveArchiveState string
 
 const (
@@ -6514,6 +6680,8 @@ func (in *tenantSuppressionAttributesSuppressionScopePtr) ToTenantSuppressionAtt
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*ConfigurationSetMessageThreadingStatusInput)(nil)).Elem(), ConfigurationSetMessageThreadingStatus("ENABLED"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ConfigurationSetMessageThreadingStatusPtrInput)(nil)).Elem(), ConfigurationSetMessageThreadingStatus("ENABLED"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerArchiveRetentionPeriodInput)(nil)).Elem(), MailManagerArchiveRetentionPeriod("THREE_MONTHS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerArchiveRetentionPeriodPtrInput)(nil)).Elem(), MailManagerArchiveRetentionPeriod("THREE_MONTHS"))
 	pulumi.RegisterInputType(reflect.TypeOf((*MailManagerIngressPointIngressPointStatusToUpdateInput)(nil)).Elem(), MailManagerIngressPointIngressPointStatusToUpdate("ACTIVE"))
@@ -6591,6 +6759,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TenantSuppressionAttributesSuppressedReasonsItemArrayInput)(nil)).Elem(), TenantSuppressionAttributesSuppressedReasonsItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*TenantSuppressionAttributesSuppressionScopeInput)(nil)).Elem(), TenantSuppressionAttributesSuppressionScope("ACCOUNT"))
 	pulumi.RegisterInputType(reflect.TypeOf((*TenantSuppressionAttributesSuppressionScopePtrInput)(nil)).Elem(), TenantSuppressionAttributesSuppressionScope("ACCOUNT"))
+	pulumi.RegisterOutputType(ConfigurationSetMessageThreadingStatusOutput{})
+	pulumi.RegisterOutputType(ConfigurationSetMessageThreadingStatusPtrOutput{})
 	pulumi.RegisterOutputType(MailManagerArchiveArchiveStateOutput{})
 	pulumi.RegisterOutputType(MailManagerArchiveArchiveStatePtrOutput{})
 	pulumi.RegisterOutputType(MailManagerArchiveRetentionPeriodOutput{})

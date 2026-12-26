@@ -4,7 +4,11 @@
 package docdb
 
 import (
+	"context"
+	"reflect"
+
 	"github.com/pulumi/pulumi-aws-native/sdk/go/aws/internal"
+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
 var _ = internal.GetEnvOrDefault
@@ -14,6 +18,169 @@ type DbClusterParameterGroupTag struct {
 	// The key name of the tag.
 	Key string `pulumi:"key"`
 	// The value for the tag.
+	Value string `pulumi:"value"`
+}
+
+type DbClusterServerlessV2ScalingConfiguration struct {
+	// The maximum number of Amazon DocumentDB capacity units (DCUs) for an instance in an Amazon DocumentDB Serverless cluster. You can specify DCU values in half-step increments, such as 32, 32.5, 33, and so on.
+	MaxCapacity float64 `pulumi:"maxCapacity"`
+	// The minimum number of Amazon DocumentDB capacity units (DCUs) for an instance in an Amazon DocumentDB Serverless cluster. You can specify DCU values in half-step increments, such as 8, 8.5, 9, and so on.
+	MinCapacity float64 `pulumi:"minCapacity"`
+}
+
+// DbClusterServerlessV2ScalingConfigurationInput is an input type that accepts DbClusterServerlessV2ScalingConfigurationArgs and DbClusterServerlessV2ScalingConfigurationOutput values.
+// You can construct a concrete instance of `DbClusterServerlessV2ScalingConfigurationInput` via:
+//
+//	DbClusterServerlessV2ScalingConfigurationArgs{...}
+type DbClusterServerlessV2ScalingConfigurationInput interface {
+	pulumi.Input
+
+	ToDbClusterServerlessV2ScalingConfigurationOutput() DbClusterServerlessV2ScalingConfigurationOutput
+	ToDbClusterServerlessV2ScalingConfigurationOutputWithContext(context.Context) DbClusterServerlessV2ScalingConfigurationOutput
+}
+
+type DbClusterServerlessV2ScalingConfigurationArgs struct {
+	// The maximum number of Amazon DocumentDB capacity units (DCUs) for an instance in an Amazon DocumentDB Serverless cluster. You can specify DCU values in half-step increments, such as 32, 32.5, 33, and so on.
+	MaxCapacity pulumi.Float64Input `pulumi:"maxCapacity"`
+	// The minimum number of Amazon DocumentDB capacity units (DCUs) for an instance in an Amazon DocumentDB Serverless cluster. You can specify DCU values in half-step increments, such as 8, 8.5, 9, and so on.
+	MinCapacity pulumi.Float64Input `pulumi:"minCapacity"`
+}
+
+func (DbClusterServerlessV2ScalingConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbClusterServerlessV2ScalingConfiguration)(nil)).Elem()
+}
+
+func (i DbClusterServerlessV2ScalingConfigurationArgs) ToDbClusterServerlessV2ScalingConfigurationOutput() DbClusterServerlessV2ScalingConfigurationOutput {
+	return i.ToDbClusterServerlessV2ScalingConfigurationOutputWithContext(context.Background())
+}
+
+func (i DbClusterServerlessV2ScalingConfigurationArgs) ToDbClusterServerlessV2ScalingConfigurationOutputWithContext(ctx context.Context) DbClusterServerlessV2ScalingConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbClusterServerlessV2ScalingConfigurationOutput)
+}
+
+func (i DbClusterServerlessV2ScalingConfigurationArgs) ToDbClusterServerlessV2ScalingConfigurationPtrOutput() DbClusterServerlessV2ScalingConfigurationPtrOutput {
+	return i.ToDbClusterServerlessV2ScalingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i DbClusterServerlessV2ScalingConfigurationArgs) ToDbClusterServerlessV2ScalingConfigurationPtrOutputWithContext(ctx context.Context) DbClusterServerlessV2ScalingConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbClusterServerlessV2ScalingConfigurationOutput).ToDbClusterServerlessV2ScalingConfigurationPtrOutputWithContext(ctx)
+}
+
+// DbClusterServerlessV2ScalingConfigurationPtrInput is an input type that accepts DbClusterServerlessV2ScalingConfigurationArgs, DbClusterServerlessV2ScalingConfigurationPtr and DbClusterServerlessV2ScalingConfigurationPtrOutput values.
+// You can construct a concrete instance of `DbClusterServerlessV2ScalingConfigurationPtrInput` via:
+//
+//	        DbClusterServerlessV2ScalingConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type DbClusterServerlessV2ScalingConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToDbClusterServerlessV2ScalingConfigurationPtrOutput() DbClusterServerlessV2ScalingConfigurationPtrOutput
+	ToDbClusterServerlessV2ScalingConfigurationPtrOutputWithContext(context.Context) DbClusterServerlessV2ScalingConfigurationPtrOutput
+}
+
+type dbClusterServerlessV2ScalingConfigurationPtrType DbClusterServerlessV2ScalingConfigurationArgs
+
+func DbClusterServerlessV2ScalingConfigurationPtr(v *DbClusterServerlessV2ScalingConfigurationArgs) DbClusterServerlessV2ScalingConfigurationPtrInput {
+	return (*dbClusterServerlessV2ScalingConfigurationPtrType)(v)
+}
+
+func (*dbClusterServerlessV2ScalingConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbClusterServerlessV2ScalingConfiguration)(nil)).Elem()
+}
+
+func (i *dbClusterServerlessV2ScalingConfigurationPtrType) ToDbClusterServerlessV2ScalingConfigurationPtrOutput() DbClusterServerlessV2ScalingConfigurationPtrOutput {
+	return i.ToDbClusterServerlessV2ScalingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *dbClusterServerlessV2ScalingConfigurationPtrType) ToDbClusterServerlessV2ScalingConfigurationPtrOutputWithContext(ctx context.Context) DbClusterServerlessV2ScalingConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DbClusterServerlessV2ScalingConfigurationPtrOutput)
+}
+
+type DbClusterServerlessV2ScalingConfigurationOutput struct{ *pulumi.OutputState }
+
+func (DbClusterServerlessV2ScalingConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DbClusterServerlessV2ScalingConfiguration)(nil)).Elem()
+}
+
+func (o DbClusterServerlessV2ScalingConfigurationOutput) ToDbClusterServerlessV2ScalingConfigurationOutput() DbClusterServerlessV2ScalingConfigurationOutput {
+	return o
+}
+
+func (o DbClusterServerlessV2ScalingConfigurationOutput) ToDbClusterServerlessV2ScalingConfigurationOutputWithContext(ctx context.Context) DbClusterServerlessV2ScalingConfigurationOutput {
+	return o
+}
+
+func (o DbClusterServerlessV2ScalingConfigurationOutput) ToDbClusterServerlessV2ScalingConfigurationPtrOutput() DbClusterServerlessV2ScalingConfigurationPtrOutput {
+	return o.ToDbClusterServerlessV2ScalingConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o DbClusterServerlessV2ScalingConfigurationOutput) ToDbClusterServerlessV2ScalingConfigurationPtrOutputWithContext(ctx context.Context) DbClusterServerlessV2ScalingConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DbClusterServerlessV2ScalingConfiguration) *DbClusterServerlessV2ScalingConfiguration {
+		return &v
+	}).(DbClusterServerlessV2ScalingConfigurationPtrOutput)
+}
+
+// The maximum number of Amazon DocumentDB capacity units (DCUs) for an instance in an Amazon DocumentDB Serverless cluster. You can specify DCU values in half-step increments, such as 32, 32.5, 33, and so on.
+func (o DbClusterServerlessV2ScalingConfigurationOutput) MaxCapacity() pulumi.Float64Output {
+	return o.ApplyT(func(v DbClusterServerlessV2ScalingConfiguration) float64 { return v.MaxCapacity }).(pulumi.Float64Output)
+}
+
+// The minimum number of Amazon DocumentDB capacity units (DCUs) for an instance in an Amazon DocumentDB Serverless cluster. You can specify DCU values in half-step increments, such as 8, 8.5, 9, and so on.
+func (o DbClusterServerlessV2ScalingConfigurationOutput) MinCapacity() pulumi.Float64Output {
+	return o.ApplyT(func(v DbClusterServerlessV2ScalingConfiguration) float64 { return v.MinCapacity }).(pulumi.Float64Output)
+}
+
+type DbClusterServerlessV2ScalingConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (DbClusterServerlessV2ScalingConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DbClusterServerlessV2ScalingConfiguration)(nil)).Elem()
+}
+
+func (o DbClusterServerlessV2ScalingConfigurationPtrOutput) ToDbClusterServerlessV2ScalingConfigurationPtrOutput() DbClusterServerlessV2ScalingConfigurationPtrOutput {
+	return o
+}
+
+func (o DbClusterServerlessV2ScalingConfigurationPtrOutput) ToDbClusterServerlessV2ScalingConfigurationPtrOutputWithContext(ctx context.Context) DbClusterServerlessV2ScalingConfigurationPtrOutput {
+	return o
+}
+
+func (o DbClusterServerlessV2ScalingConfigurationPtrOutput) Elem() DbClusterServerlessV2ScalingConfigurationOutput {
+	return o.ApplyT(func(v *DbClusterServerlessV2ScalingConfiguration) DbClusterServerlessV2ScalingConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret DbClusterServerlessV2ScalingConfiguration
+		return ret
+	}).(DbClusterServerlessV2ScalingConfigurationOutput)
+}
+
+// The maximum number of Amazon DocumentDB capacity units (DCUs) for an instance in an Amazon DocumentDB Serverless cluster. You can specify DCU values in half-step increments, such as 32, 32.5, 33, and so on.
+func (o DbClusterServerlessV2ScalingConfigurationPtrOutput) MaxCapacity() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *DbClusterServerlessV2ScalingConfiguration) *float64 {
+		if v == nil {
+			return nil
+		}
+		return &v.MaxCapacity
+	}).(pulumi.Float64PtrOutput)
+}
+
+// The minimum number of Amazon DocumentDB capacity units (DCUs) for an instance in an Amazon DocumentDB Serverless cluster. You can specify DCU values in half-step increments, such as 8, 8.5, 9, and so on.
+func (o DbClusterServerlessV2ScalingConfigurationPtrOutput) MinCapacity() pulumi.Float64PtrOutput {
+	return o.ApplyT(func(v *DbClusterServerlessV2ScalingConfiguration) *float64 {
+		if v == nil {
+			return nil
+		}
+		return &v.MinCapacity
+	}).(pulumi.Float64PtrOutput)
+}
+
+type DbClusterTag struct {
+	// The required name of the tag. The string value can be from 1 to 128 Unicode characters in length and can't be prefixed with " `aws:` " or " `rds:` ". The string can contain only the set of Unicode letters, digits, white space, '_', '.', '/', '=', '+', '-' (Java regex: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-]*)$").
+	Key string `pulumi:"key"`
+	// The optional value of the tag. The string value can be from 1 to 256 Unicode characters in length and can't be prefixed with " `aws:` " or " `rds:` ". The string can contain only the set of Unicode letters, digits, white space, '_', '.', '/', '=', '+', '-' (Java regex: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-]*)$").
 	Value string `pulumi:"value"`
 }
 
@@ -40,4 +207,8 @@ type GlobalClusterTag struct {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterServerlessV2ScalingConfigurationInput)(nil)).Elem(), DbClusterServerlessV2ScalingConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DbClusterServerlessV2ScalingConfigurationPtrInput)(nil)).Elem(), DbClusterServerlessV2ScalingConfigurationArgs{})
+	pulumi.RegisterOutputType(DbClusterServerlessV2ScalingConfigurationOutput{})
+	pulumi.RegisterOutputType(DbClusterServerlessV2ScalingConfigurationPtrOutput{})
 }

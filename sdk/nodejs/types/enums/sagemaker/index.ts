@@ -246,10 +246,11 @@ export type ArtifactSourceTypeSourceIdType = (typeof ArtifactSourceTypeSourceIdT
 export const ClusterAutoPatchConfigPatchingStrategy = {
     WhenIdle: "WhenIdle",
     WhenAllIdle: "WhenAllIdle",
+    DrainFirst: "DrainFirst",
 } as const;
 
 /**
- * The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+ * The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
  */
 export type ClusterAutoPatchConfigPatchingStrategy = (typeof ClusterAutoPatchConfigPatchingStrategy)[keyof typeof ClusterAutoPatchConfigPatchingStrategy];
 
@@ -282,6 +283,16 @@ export const ClusterDeepHealthCheckType = {
  * The type of deep health check(s) to be performed on the instances in the SageMaker HyperPod cluster instance group.
  */
 export type ClusterDeepHealthCheckType = (typeof ClusterDeepHealthCheckType)[keyof typeof ClusterDeepHealthCheckType];
+
+export const ClusterDrainPolicyOnDrainTimeout = {
+    Skip: "Skip",
+    Force: "Force",
+} as const;
+
+/**
+ * The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.
+ */
+export type ClusterDrainPolicyOnDrainTimeout = (typeof ClusterDrainPolicyOnDrainTimeout)[keyof typeof ClusterDrainPolicyOnDrainTimeout];
 
 export const ClusterKubernetesTaintEffect = {
     NoSchedule: "NoSchedule",
@@ -723,6 +734,12 @@ export const DomainAppInstanceType = {
     MlR6id32xlarge: "ml.r6id.32xlarge",
     MlP54xlarge: "ml.p5.4xlarge",
     MlP6b20048xlarge: "ml.p6-b200.48xlarge",
+    MlG72xlarge: "ml.g7.2xlarge",
+    MlG74xlarge: "ml.g7.4xlarge",
+    MlG78xlarge: "ml.g7.8xlarge",
+    MlG712xlarge: "ml.g7.12xlarge",
+    MlG724xlarge: "ml.g7.24xlarge",
+    MlG748xlarge: "ml.g7.48xlarge",
     MlG7e2xlarge: "ml.g7e.2xlarge",
     MlG7e4xlarge: "ml.g7e.4xlarge",
     MlG7e8xlarge: "ml.g7e.8xlarge",

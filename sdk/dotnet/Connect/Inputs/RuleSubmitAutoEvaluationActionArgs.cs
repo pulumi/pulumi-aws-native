@@ -15,6 +15,9 @@ namespace Pulumi.AwsNative.Connect.Inputs
         [Input("evaluationFormArn", required: true)]
         public Input<string> EvaluationFormArn { get; set; } = null!;
 
+        [Input("participantSelection")]
+        public Input<Inputs.RuleAutoEvaluationParticipantSelectionArgs>? ParticipantSelection { get; set; }
+
         public RuleSubmitAutoEvaluationActionArgs()
         {
         }

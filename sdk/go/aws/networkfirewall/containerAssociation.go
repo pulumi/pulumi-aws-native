@@ -21,7 +21,7 @@ type ContainerAssociation struct {
 	ContainerAssociationArn pulumi.StringOutput `pulumi:"containerAssociationArn"`
 	// The descriptive name of the container association. You can't change the name of a container association after you create it.
 	ContainerAssociationName pulumi.StringOutput `pulumi:"containerAssociationName"`
-	// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+	// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
 	ContainerMonitoringConfigurations ContainerAssociationContainerMonitoringConfigurationArrayOutput `pulumi:"containerMonitoringConfigurations"`
 	// A description of the container association.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -94,7 +94,7 @@ func ContainerAssociationExists(ctx *pulumi.Context,
 type containerAssociationArgs struct {
 	// The descriptive name of the container association. You can't change the name of a container association after you create it.
 	ContainerAssociationName *string `pulumi:"containerAssociationName"`
-	// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+	// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
 	ContainerMonitoringConfigurations []ContainerAssociationContainerMonitoringConfiguration `pulumi:"containerMonitoringConfigurations"`
 	// A description of the container association.
 	Description *string `pulumi:"description"`
@@ -108,7 +108,7 @@ type containerAssociationArgs struct {
 type ContainerAssociationArgs struct {
 	// The descriptive name of the container association. You can't change the name of a container association after you create it.
 	ContainerAssociationName pulumi.StringPtrInput
-	// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+	// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
 	ContainerMonitoringConfigurations ContainerAssociationContainerMonitoringConfigurationArrayInput
 	// A description of the container association.
 	Description pulumi.StringPtrInput
@@ -165,7 +165,7 @@ func (o ContainerAssociationOutput) ContainerAssociationName() pulumi.StringOutp
 	return o.ApplyT(func(v *ContainerAssociation) pulumi.StringOutput { return v.ContainerAssociationName }).(pulumi.StringOutput)
 }
 
-// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters to narrow which containers are tracked.
+// The monitoring configurations for the container association. Each configuration specifies an Amazon ECS or Amazon EKS cluster to monitor and optional attribute filters or attribute filter groups to narrow which containers are tracked.
 func (o ContainerAssociationOutput) ContainerMonitoringConfigurations() ContainerAssociationContainerMonitoringConfigurationArrayOutput {
 	return o.ApplyT(func(v *ContainerAssociation) ContainerAssociationContainerMonitoringConfigurationArrayOutput {
 		return v.ContainerMonitoringConfigurations

@@ -2140,7 +2140,7 @@ class CloudVmClusterTagArgsDict(TypedDict):
     """
     The key name of the tag. You can specify a value that's 1 to 128 Unicode characters in length and can't be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., :, /, =, +, @, -, and ".
     """
-    value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    value: pulumi.Input[_builtins.str]
     """
     The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
     """
@@ -2149,7 +2149,7 @@ class CloudVmClusterTagArgsDict(TypedDict):
 class CloudVmClusterTagArgs:
     def __init__(__self__, *,
                  key: pulumi.Input[_builtins.str],
-                 value: pulumi.Input[Optional[_builtins.str]] = None):
+                 value: pulumi.Input[_builtins.str]):
         """
         A key-value pair to associate with a resource.
 
@@ -2157,8 +2157,7 @@ class CloudVmClusterTagArgs:
         :param pulumi.Input[_builtins.str] value: The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
         """
         pulumi.set(__self__, "key", key)
-        if value is not None:
-            pulumi.set(__self__, "value", value)
+        pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
@@ -2174,14 +2173,14 @@ class CloudVmClusterTagArgs:
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+    def value(self) -> pulumi.Input[_builtins.str]:
         """
         The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
         """
         return pulumi.get(self, "value")
 
     @value.setter
-    def value(self, value: pulumi.Input[Optional[_builtins.str]]):
+    def value(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "value", value)
 
 

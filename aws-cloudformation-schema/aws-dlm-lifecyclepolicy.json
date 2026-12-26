@@ -30,6 +30,13 @@
       "description" : "**[Default policies only]** Specify the type of default policy to create.",
       "type" : "string"
     },
+    "PolicyClass" : {
+      "description" : "The policy classification. Currently supported values:\n\n* `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.",
+      "type" : "string"
+    },
+    "CrossRegionCopyConfiguration" : {
+      "$ref" : "#/definitions/CrossRegionCopyConfiguration"
+    },
     "State" : {
       "description" : "The activation state of the lifecycle policy.",
       "type" : "string"
@@ -260,6 +267,9 @@
         },
         "CrossRegionCopyTargets" : {
           "$ref" : "#/definitions/CrossRegionCopyTargets"
+        },
+        "CrossRegionCopyConfiguration" : {
+          "$ref" : "#/definitions/CrossRegionCopyConfiguration"
         },
         "TargetTags" : {
           "type" : "array",
@@ -510,6 +520,44 @@
       },
       "description" : "**[Default policies only]** Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter."
     },
+    "CrossRegionCopyConfiguration" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "CopyInterval" : {
+          "$ref" : "#/definitions/CopyInterval"
+        },
+        "Destinations" : {
+          "type" : "array",
+          "uniqueItems" : true,
+          "insertionOrder" : false,
+          "minItems" : 1,
+          "maxItems" : 3,
+          "items" : {
+            "$ref" : "#/definitions/CrossRegionCopyTarget"
+          },
+          "description" : "The destination Regions for the snapshot copies. You can specify up to 3 destination Regions. Each Region can be specified only once."
+        }
+      },
+      "description" : "**[Multi-Availability Zone policies only]** Cross-Region copy configuration. Both `CopyInterval` and `Destinations` are required when set. Specify `{}` to disable cross-Region copying; omit to keep the current setting."
+    },
+    "CopyInterval" : {
+      "type" : "object",
+      "additionalProperties" : false,
+      "properties" : {
+        "Interval" : {
+          "type" : "integer",
+          "minimum" : 1,
+          "description" : "The interval between cross-Region copies. The minimum is 1."
+        },
+        "IntervalUnit" : {
+          "type" : "string",
+          "description" : "The unit of time in which to measure the **Interval**. For example, to copy snapshots every 4 hours, specify `Interval=4` and `IntervalUnit=HOURS`."
+        }
+      },
+      "required" : [ "Interval", "IntervalUnit" ],
+      "description" : "**[Multi-Availability Zone policies only]** Specifies how often the policy copies snapshots to the destination Regions."
+    },
     "Schedule" : {
       "type" : "object",
       "additionalProperties" : false,
@@ -664,7 +712,8 @@
     }
   },
   "primaryIdentifier" : [ "/properties/PolicyId" ],
-  "readOnlyProperties" : [ "/properties/PolicyId", "/properties/Arn" ],
+  "readOnlyProperties" : [ "/properties/PolicyId", "/properties/Arn", "/properties/PolicyDetails/CrossRegionCopyConfiguration", "/properties/PolicyDetails/CrossRegionCopyConfiguration/CopyInterval", "/properties/PolicyDetails/CrossRegionCopyConfiguration/CopyInterval/Interval", "/properties/PolicyDetails/CrossRegionCopyConfiguration/CopyInterval/IntervalUnit", "/properties/PolicyDetails/CrossRegionCopyConfiguration/Destinations", "/properties/PolicyDetails/CrossRegionCopyConfiguration/Destinations/*/TargetRegion" ],
+  "createOnlyProperties" : [ "/properties/PolicyClass" ],
   "tagging" : {
     "taggable" : true,
     "tagOnCreate" : true,

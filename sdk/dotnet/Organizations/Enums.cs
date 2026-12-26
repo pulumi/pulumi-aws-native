@@ -136,7 +136,7 @@ namespace Pulumi.AwsNative.Organizations
     }
 
     /// <summary>
-    /// The type of policy to create. You can specify one of the following values: AISERVICES_OPT_OUT_POLICY, BACKUP_POLICY, BEDROCK_POLICY, CHATBOT_POLICY, DECLARATIVE_POLICY_EC2, GUARDDUTY_POLICY, INSPECTOR_POLICY, NETWORK_SECURITY_DIRECTOR_POLICY, RESOURCE_CONTROL_POLICY, S3_POLICY, SECURITYHUB_POLICY, SERVICE_CONTROL_POLICY, TAG_POLICY, UPGRADE_ROLLOUT_POLICY
+    /// The type of policy to create. You can specify one of the following values: AISERVICES_OPT_OUT_POLICY, BACKUP_POLICY, BEDROCK_POLICY, CHATBOT_POLICY, DECLARATIVE_POLICY_EC2, GUARDDUTY_POLICY, INSPECTOR_POLICY, NETWORK_SECURITY_DIRECTOR_POLICY, RESOURCE_CONTROL_POLICY, S3_POLICY, SECURITYHUB_CSPM_POLICY, SECURITYHUB_POLICY, SERVICE_CONTROL_POLICY, TAG_POLICY, UPGRADE_ROLLOUT_POLICY
     /// </summary>
     [EnumType]
     public readonly struct PolicyType : IEquatable<PolicyType>
@@ -158,6 +158,7 @@ namespace Pulumi.AwsNative.Organizations
         public static PolicyType NetworkSecurityDirectorPolicy { get; } = new PolicyType("NETWORK_SECURITY_DIRECTOR_POLICY");
         public static PolicyType ResourceControlPolicy { get; } = new PolicyType("RESOURCE_CONTROL_POLICY");
         public static PolicyType S3Policy { get; } = new PolicyType("S3_POLICY");
+        public static PolicyType SecurityhubCspmPolicy { get; } = new PolicyType("SECURITYHUB_CSPM_POLICY");
         public static PolicyType SecurityhubPolicy { get; } = new PolicyType("SECURITYHUB_POLICY");
         public static PolicyType ServiceControlPolicy { get; } = new PolicyType("SERVICE_CONTROL_POLICY");
         public static PolicyType TagPolicy { get; } = new PolicyType("TAG_POLICY");

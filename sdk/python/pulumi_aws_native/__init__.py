@@ -1537,7 +1537,8 @@ _utilities.register(
   "classes": {
    "aws-native:chime:MediaInsightsPipelineConfiguration": "MediaInsightsPipelineConfiguration",
    "aws-native:chime:MediaPipelineKinesisVideoStreamPool": "MediaPipelineKinesisVideoStreamPool",
-   "aws-native:chime:SipMediaApplication": "SipMediaApplication"
+   "aws-native:chime:SipMediaApplication": "SipMediaApplication",
+   "aws-native:chime:VoiceConnector": "VoiceConnector"
   }
  },
  {
@@ -1665,6 +1666,7 @@ _utilities.register(
    "aws-native:cloudwatch:Alarm": "Alarm",
    "aws-native:cloudwatch:AlarmMuteRule": "AlarmMuteRule",
    "aws-native:cloudwatch:Alert": "Alert",
+   "aws-native:cloudwatch:AnomalyDetector": "AnomalyDetector",
    "aws-native:cloudwatch:CompositeAlarm": "CompositeAlarm",
    "aws-native:cloudwatch:Dashboard": "Dashboard",
    "aws-native:cloudwatch:Domain": "Domain",
@@ -1935,6 +1937,7 @@ _utilities.register(
    "aws-native:customerprofiles:EventStream": "EventStream",
    "aws-native:customerprofiles:EventTrigger": "EventTrigger",
    "aws-native:customerprofiles:Integration": "Integration",
+   "aws-native:customerprofiles:IntentDefinition": "IntentDefinition",
    "aws-native:customerprofiles:ObjectType": "ObjectType",
    "aws-native:customerprofiles:Recommender": "Recommender",
    "aws-native:customerprofiles:RecommenderFilter": "RecommenderFilter",
@@ -2149,6 +2152,7 @@ _utilities.register(
   "mod": "docdb",
   "fqn": "pulumi_aws_native.docdb",
   "classes": {
+   "aws-native:docdb:DbCluster": "DbCluster",
    "aws-native:docdb:DbClusterParameterGroup": "DbClusterParameterGroup",
    "aws-native:docdb:DbInstance": "DbInstance",
    "aws-native:docdb:DbSubnetGroup": "DbSubnetGroup",
@@ -2797,7 +2801,9 @@ _utilities.register(
    "aws-native:iam:ServiceLinkedRole": "ServiceLinkedRole",
    "aws-native:iam:User": "User",
    "aws-native:iam:UserPolicy": "UserPolicy",
-   "aws-native:iam:VirtualMfaDevice": "VirtualMfaDevice"
+   "aws-native:iam:VirtualMfaDevice": "VirtualMfaDevice",
+   "aws-native:iam:WorkloadIdentityProvider": "WorkloadIdentityProvider",
+   "aws-native:iam:WorkloadIdentityTemplate": "WorkloadIdentityTemplate"
   }
  },
  {
@@ -3121,6 +3127,7 @@ _utilities.register(
   "classes": {
    "aws-native:lakeformation:DataCellsFilter": "DataCellsFilter",
    "aws-native:lakeformation:DataLakeSettings": "DataLakeSettings",
+   "aws-native:lakeformation:Permissions": "Permissions",
    "aws-native:lakeformation:PrincipalPermissions": "PrincipalPermissions",
    "aws-native:lakeformation:Resource": "Resource",
    "aws-native:lakeformation:Tag": "Tag",
@@ -3330,6 +3337,7 @@ _utilities.register(
   "mod": "medialive",
   "fqn": "pulumi_aws_native.medialive",
   "classes": {
+   "aws-native:medialive:Channel": "Channel",
    "aws-native:medialive:ChannelPlacementGroup": "ChannelPlacementGroup",
    "aws-native:medialive:CloudWatchAlarmTemplate": "CloudWatchAlarmTemplate",
    "aws-native:medialive:CloudWatchAlarmTemplateGroup": "CloudWatchAlarmTemplateGroup",
@@ -3970,6 +3978,7 @@ _utilities.register(
    "aws-native:resiliencehubv2:Service": "Service",
    "aws-native:resiliencehubv2:ServiceFunction": "ServiceFunction",
    "aws-native:resiliencehubv2:System": "System",
+   "aws-native:resiliencehubv2:TestTemplate": "TestTemplate",
    "aws-native:resiliencehubv2:UserJourney": "UserJourney"
   }
  },

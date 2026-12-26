@@ -13,11 +13,240 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+// Specifies a template parameter name and its associated values for a managed permission.
+type PermissionAssociationPermissionTemplateParameter struct {
+	// The name of the template parameter.
+	Name string `pulumi:"name"`
+	// The values for the template parameter.
+	Values []string `pulumi:"values"`
+}
+
+// PermissionAssociationPermissionTemplateParameterInput is an input type that accepts PermissionAssociationPermissionTemplateParameterArgs and PermissionAssociationPermissionTemplateParameterOutput values.
+// You can construct a concrete instance of `PermissionAssociationPermissionTemplateParameterInput` via:
+//
+//	PermissionAssociationPermissionTemplateParameterArgs{...}
+type PermissionAssociationPermissionTemplateParameterInput interface {
+	pulumi.Input
+
+	ToPermissionAssociationPermissionTemplateParameterOutput() PermissionAssociationPermissionTemplateParameterOutput
+	ToPermissionAssociationPermissionTemplateParameterOutputWithContext(context.Context) PermissionAssociationPermissionTemplateParameterOutput
+}
+
+// Specifies a template parameter name and its associated values for a managed permission.
+type PermissionAssociationPermissionTemplateParameterArgs struct {
+	// The name of the template parameter.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The values for the template parameter.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (PermissionAssociationPermissionTemplateParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PermissionAssociationPermissionTemplateParameter)(nil)).Elem()
+}
+
+func (i PermissionAssociationPermissionTemplateParameterArgs) ToPermissionAssociationPermissionTemplateParameterOutput() PermissionAssociationPermissionTemplateParameterOutput {
+	return i.ToPermissionAssociationPermissionTemplateParameterOutputWithContext(context.Background())
+}
+
+func (i PermissionAssociationPermissionTemplateParameterArgs) ToPermissionAssociationPermissionTemplateParameterOutputWithContext(ctx context.Context) PermissionAssociationPermissionTemplateParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PermissionAssociationPermissionTemplateParameterOutput)
+}
+
+// PermissionAssociationPermissionTemplateParameterArrayInput is an input type that accepts PermissionAssociationPermissionTemplateParameterArray and PermissionAssociationPermissionTemplateParameterArrayOutput values.
+// You can construct a concrete instance of `PermissionAssociationPermissionTemplateParameterArrayInput` via:
+//
+//	PermissionAssociationPermissionTemplateParameterArray{ PermissionAssociationPermissionTemplateParameterArgs{...} }
+type PermissionAssociationPermissionTemplateParameterArrayInput interface {
+	pulumi.Input
+
+	ToPermissionAssociationPermissionTemplateParameterArrayOutput() PermissionAssociationPermissionTemplateParameterArrayOutput
+	ToPermissionAssociationPermissionTemplateParameterArrayOutputWithContext(context.Context) PermissionAssociationPermissionTemplateParameterArrayOutput
+}
+
+type PermissionAssociationPermissionTemplateParameterArray []PermissionAssociationPermissionTemplateParameterInput
+
+func (PermissionAssociationPermissionTemplateParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PermissionAssociationPermissionTemplateParameter)(nil)).Elem()
+}
+
+func (i PermissionAssociationPermissionTemplateParameterArray) ToPermissionAssociationPermissionTemplateParameterArrayOutput() PermissionAssociationPermissionTemplateParameterArrayOutput {
+	return i.ToPermissionAssociationPermissionTemplateParameterArrayOutputWithContext(context.Background())
+}
+
+func (i PermissionAssociationPermissionTemplateParameterArray) ToPermissionAssociationPermissionTemplateParameterArrayOutputWithContext(ctx context.Context) PermissionAssociationPermissionTemplateParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PermissionAssociationPermissionTemplateParameterArrayOutput)
+}
+
+// Specifies a template parameter name and its associated values for a managed permission.
+type PermissionAssociationPermissionTemplateParameterOutput struct{ *pulumi.OutputState }
+
+func (PermissionAssociationPermissionTemplateParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PermissionAssociationPermissionTemplateParameter)(nil)).Elem()
+}
+
+func (o PermissionAssociationPermissionTemplateParameterOutput) ToPermissionAssociationPermissionTemplateParameterOutput() PermissionAssociationPermissionTemplateParameterOutput {
+	return o
+}
+
+func (o PermissionAssociationPermissionTemplateParameterOutput) ToPermissionAssociationPermissionTemplateParameterOutputWithContext(ctx context.Context) PermissionAssociationPermissionTemplateParameterOutput {
+	return o
+}
+
+// The name of the template parameter.
+func (o PermissionAssociationPermissionTemplateParameterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v PermissionAssociationPermissionTemplateParameter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The values for the template parameter.
+func (o PermissionAssociationPermissionTemplateParameterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v PermissionAssociationPermissionTemplateParameter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type PermissionAssociationPermissionTemplateParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (PermissionAssociationPermissionTemplateParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PermissionAssociationPermissionTemplateParameter)(nil)).Elem()
+}
+
+func (o PermissionAssociationPermissionTemplateParameterArrayOutput) ToPermissionAssociationPermissionTemplateParameterArrayOutput() PermissionAssociationPermissionTemplateParameterArrayOutput {
+	return o
+}
+
+func (o PermissionAssociationPermissionTemplateParameterArrayOutput) ToPermissionAssociationPermissionTemplateParameterArrayOutputWithContext(ctx context.Context) PermissionAssociationPermissionTemplateParameterArrayOutput {
+	return o
+}
+
+func (o PermissionAssociationPermissionTemplateParameterArrayOutput) Index(i pulumi.IntInput) PermissionAssociationPermissionTemplateParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PermissionAssociationPermissionTemplateParameter {
+		return vs[0].([]PermissionAssociationPermissionTemplateParameter)[vs[1].(int)]
+	}).(PermissionAssociationPermissionTemplateParameterOutput)
+}
+
 type PermissionTag struct {
 	// The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 	Key string `pulumi:"key"`
 	// The value for the tag. You can specify a value that is 0 to 256 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
 	Value string `pulumi:"value"`
+}
+
+// A template parameter declared by a customer managed permission's policy template. The name is used as the placeholder in the policy template using the syntax @{parameterName}.
+type PermissionTemplateParameterDeclaration struct {
+	// A description of the template parameter that helps consumers understand what value to provide.
+	Description string `pulumi:"description"`
+	// The name of the template parameter.
+	Name string `pulumi:"name"`
+	// The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+	Type PermissionTemplateParameterDeclarationType `pulumi:"type"`
+}
+
+// PermissionTemplateParameterDeclarationInput is an input type that accepts PermissionTemplateParameterDeclarationArgs and PermissionTemplateParameterDeclarationOutput values.
+// You can construct a concrete instance of `PermissionTemplateParameterDeclarationInput` via:
+//
+//	PermissionTemplateParameterDeclarationArgs{...}
+type PermissionTemplateParameterDeclarationInput interface {
+	pulumi.Input
+
+	ToPermissionTemplateParameterDeclarationOutput() PermissionTemplateParameterDeclarationOutput
+	ToPermissionTemplateParameterDeclarationOutputWithContext(context.Context) PermissionTemplateParameterDeclarationOutput
+}
+
+// A template parameter declared by a customer managed permission's policy template. The name is used as the placeholder in the policy template using the syntax @{parameterName}.
+type PermissionTemplateParameterDeclarationArgs struct {
+	// A description of the template parameter that helps consumers understand what value to provide.
+	Description pulumi.StringInput `pulumi:"description"`
+	// The name of the template parameter.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+	Type PermissionTemplateParameterDeclarationTypeInput `pulumi:"type"`
+}
+
+func (PermissionTemplateParameterDeclarationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PermissionTemplateParameterDeclaration)(nil)).Elem()
+}
+
+func (i PermissionTemplateParameterDeclarationArgs) ToPermissionTemplateParameterDeclarationOutput() PermissionTemplateParameterDeclarationOutput {
+	return i.ToPermissionTemplateParameterDeclarationOutputWithContext(context.Background())
+}
+
+func (i PermissionTemplateParameterDeclarationArgs) ToPermissionTemplateParameterDeclarationOutputWithContext(ctx context.Context) PermissionTemplateParameterDeclarationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PermissionTemplateParameterDeclarationOutput)
+}
+
+// PermissionTemplateParameterDeclarationArrayInput is an input type that accepts PermissionTemplateParameterDeclarationArray and PermissionTemplateParameterDeclarationArrayOutput values.
+// You can construct a concrete instance of `PermissionTemplateParameterDeclarationArrayInput` via:
+//
+//	PermissionTemplateParameterDeclarationArray{ PermissionTemplateParameterDeclarationArgs{...} }
+type PermissionTemplateParameterDeclarationArrayInput interface {
+	pulumi.Input
+
+	ToPermissionTemplateParameterDeclarationArrayOutput() PermissionTemplateParameterDeclarationArrayOutput
+	ToPermissionTemplateParameterDeclarationArrayOutputWithContext(context.Context) PermissionTemplateParameterDeclarationArrayOutput
+}
+
+type PermissionTemplateParameterDeclarationArray []PermissionTemplateParameterDeclarationInput
+
+func (PermissionTemplateParameterDeclarationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PermissionTemplateParameterDeclaration)(nil)).Elem()
+}
+
+func (i PermissionTemplateParameterDeclarationArray) ToPermissionTemplateParameterDeclarationArrayOutput() PermissionTemplateParameterDeclarationArrayOutput {
+	return i.ToPermissionTemplateParameterDeclarationArrayOutputWithContext(context.Background())
+}
+
+func (i PermissionTemplateParameterDeclarationArray) ToPermissionTemplateParameterDeclarationArrayOutputWithContext(ctx context.Context) PermissionTemplateParameterDeclarationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PermissionTemplateParameterDeclarationArrayOutput)
+}
+
+// A template parameter declared by a customer managed permission's policy template. The name is used as the placeholder in the policy template using the syntax @{parameterName}.
+type PermissionTemplateParameterDeclarationOutput struct{ *pulumi.OutputState }
+
+func (PermissionTemplateParameterDeclarationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PermissionTemplateParameterDeclaration)(nil)).Elem()
+}
+
+func (o PermissionTemplateParameterDeclarationOutput) ToPermissionTemplateParameterDeclarationOutput() PermissionTemplateParameterDeclarationOutput {
+	return o
+}
+
+func (o PermissionTemplateParameterDeclarationOutput) ToPermissionTemplateParameterDeclarationOutputWithContext(ctx context.Context) PermissionTemplateParameterDeclarationOutput {
+	return o
+}
+
+// A description of the template parameter that helps consumers understand what value to provide.
+func (o PermissionTemplateParameterDeclarationOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v PermissionTemplateParameterDeclaration) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// The name of the template parameter.
+func (o PermissionTemplateParameterDeclarationOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v PermissionTemplateParameterDeclaration) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+func (o PermissionTemplateParameterDeclarationOutput) Type() PermissionTemplateParameterDeclarationTypeOutput {
+	return o.ApplyT(func(v PermissionTemplateParameterDeclaration) PermissionTemplateParameterDeclarationType {
+		return v.Type
+	}).(PermissionTemplateParameterDeclarationTypeOutput)
+}
+
+type PermissionTemplateParameterDeclarationArrayOutput struct{ *pulumi.OutputState }
+
+func (PermissionTemplateParameterDeclarationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PermissionTemplateParameterDeclaration)(nil)).Elem()
+}
+
+func (o PermissionTemplateParameterDeclarationArrayOutput) ToPermissionTemplateParameterDeclarationArrayOutput() PermissionTemplateParameterDeclarationArrayOutput {
+	return o
+}
+
+func (o PermissionTemplateParameterDeclarationArrayOutput) ToPermissionTemplateParameterDeclarationArrayOutputWithContext(ctx context.Context) PermissionTemplateParameterDeclarationArrayOutput {
+	return o
+}
+
+func (o PermissionTemplateParameterDeclarationArrayOutput) Index(i pulumi.IntInput) PermissionTemplateParameterDeclarationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PermissionTemplateParameterDeclaration {
+		return vs[0].([]PermissionTemplateParameterDeclaration)[vs[1].(int)]
+	}).(PermissionTemplateParameterDeclarationOutput)
 }
 
 // The configuration for a resource share.
@@ -179,6 +408,226 @@ func (o ResourceShareConfigurationPtrOutput) RetainSharingOnAccountLeaveOrganiza
 	}).(pulumi.BoolPtrOutput)
 }
 
+// Specifies a permission ARN and its template parameters for a resource share.
+type ResourceSharePermissionArnTemplateParameters struct {
+	// The Amazon Resource Name (ARN) of the permission.
+	PermissionArn string `pulumi:"permissionArn"`
+	// The template parameters for the permission.
+	PermissionTemplateParameters []ResourceSharePermissionTemplateParameter `pulumi:"permissionTemplateParameters"`
+}
+
+// ResourceSharePermissionArnTemplateParametersInput is an input type that accepts ResourceSharePermissionArnTemplateParametersArgs and ResourceSharePermissionArnTemplateParametersOutput values.
+// You can construct a concrete instance of `ResourceSharePermissionArnTemplateParametersInput` via:
+//
+//	ResourceSharePermissionArnTemplateParametersArgs{...}
+type ResourceSharePermissionArnTemplateParametersInput interface {
+	pulumi.Input
+
+	ToResourceSharePermissionArnTemplateParametersOutput() ResourceSharePermissionArnTemplateParametersOutput
+	ToResourceSharePermissionArnTemplateParametersOutputWithContext(context.Context) ResourceSharePermissionArnTemplateParametersOutput
+}
+
+// Specifies a permission ARN and its template parameters for a resource share.
+type ResourceSharePermissionArnTemplateParametersArgs struct {
+	// The Amazon Resource Name (ARN) of the permission.
+	PermissionArn pulumi.StringInput `pulumi:"permissionArn"`
+	// The template parameters for the permission.
+	PermissionTemplateParameters ResourceSharePermissionTemplateParameterArrayInput `pulumi:"permissionTemplateParameters"`
+}
+
+func (ResourceSharePermissionArnTemplateParametersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceSharePermissionArnTemplateParameters)(nil)).Elem()
+}
+
+func (i ResourceSharePermissionArnTemplateParametersArgs) ToResourceSharePermissionArnTemplateParametersOutput() ResourceSharePermissionArnTemplateParametersOutput {
+	return i.ToResourceSharePermissionArnTemplateParametersOutputWithContext(context.Background())
+}
+
+func (i ResourceSharePermissionArnTemplateParametersArgs) ToResourceSharePermissionArnTemplateParametersOutputWithContext(ctx context.Context) ResourceSharePermissionArnTemplateParametersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceSharePermissionArnTemplateParametersOutput)
+}
+
+// ResourceSharePermissionArnTemplateParametersArrayInput is an input type that accepts ResourceSharePermissionArnTemplateParametersArray and ResourceSharePermissionArnTemplateParametersArrayOutput values.
+// You can construct a concrete instance of `ResourceSharePermissionArnTemplateParametersArrayInput` via:
+//
+//	ResourceSharePermissionArnTemplateParametersArray{ ResourceSharePermissionArnTemplateParametersArgs{...} }
+type ResourceSharePermissionArnTemplateParametersArrayInput interface {
+	pulumi.Input
+
+	ToResourceSharePermissionArnTemplateParametersArrayOutput() ResourceSharePermissionArnTemplateParametersArrayOutput
+	ToResourceSharePermissionArnTemplateParametersArrayOutputWithContext(context.Context) ResourceSharePermissionArnTemplateParametersArrayOutput
+}
+
+type ResourceSharePermissionArnTemplateParametersArray []ResourceSharePermissionArnTemplateParametersInput
+
+func (ResourceSharePermissionArnTemplateParametersArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResourceSharePermissionArnTemplateParameters)(nil)).Elem()
+}
+
+func (i ResourceSharePermissionArnTemplateParametersArray) ToResourceSharePermissionArnTemplateParametersArrayOutput() ResourceSharePermissionArnTemplateParametersArrayOutput {
+	return i.ToResourceSharePermissionArnTemplateParametersArrayOutputWithContext(context.Background())
+}
+
+func (i ResourceSharePermissionArnTemplateParametersArray) ToResourceSharePermissionArnTemplateParametersArrayOutputWithContext(ctx context.Context) ResourceSharePermissionArnTemplateParametersArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceSharePermissionArnTemplateParametersArrayOutput)
+}
+
+// Specifies a permission ARN and its template parameters for a resource share.
+type ResourceSharePermissionArnTemplateParametersOutput struct{ *pulumi.OutputState }
+
+func (ResourceSharePermissionArnTemplateParametersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceSharePermissionArnTemplateParameters)(nil)).Elem()
+}
+
+func (o ResourceSharePermissionArnTemplateParametersOutput) ToResourceSharePermissionArnTemplateParametersOutput() ResourceSharePermissionArnTemplateParametersOutput {
+	return o
+}
+
+func (o ResourceSharePermissionArnTemplateParametersOutput) ToResourceSharePermissionArnTemplateParametersOutputWithContext(ctx context.Context) ResourceSharePermissionArnTemplateParametersOutput {
+	return o
+}
+
+// The Amazon Resource Name (ARN) of the permission.
+func (o ResourceSharePermissionArnTemplateParametersOutput) PermissionArn() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceSharePermissionArnTemplateParameters) string { return v.PermissionArn }).(pulumi.StringOutput)
+}
+
+// The template parameters for the permission.
+func (o ResourceSharePermissionArnTemplateParametersOutput) PermissionTemplateParameters() ResourceSharePermissionTemplateParameterArrayOutput {
+	return o.ApplyT(func(v ResourceSharePermissionArnTemplateParameters) []ResourceSharePermissionTemplateParameter {
+		return v.PermissionTemplateParameters
+	}).(ResourceSharePermissionTemplateParameterArrayOutput)
+}
+
+type ResourceSharePermissionArnTemplateParametersArrayOutput struct{ *pulumi.OutputState }
+
+func (ResourceSharePermissionArnTemplateParametersArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResourceSharePermissionArnTemplateParameters)(nil)).Elem()
+}
+
+func (o ResourceSharePermissionArnTemplateParametersArrayOutput) ToResourceSharePermissionArnTemplateParametersArrayOutput() ResourceSharePermissionArnTemplateParametersArrayOutput {
+	return o
+}
+
+func (o ResourceSharePermissionArnTemplateParametersArrayOutput) ToResourceSharePermissionArnTemplateParametersArrayOutputWithContext(ctx context.Context) ResourceSharePermissionArnTemplateParametersArrayOutput {
+	return o
+}
+
+func (o ResourceSharePermissionArnTemplateParametersArrayOutput) Index(i pulumi.IntInput) ResourceSharePermissionArnTemplateParametersOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ResourceSharePermissionArnTemplateParameters {
+		return vs[0].([]ResourceSharePermissionArnTemplateParameters)[vs[1].(int)]
+	}).(ResourceSharePermissionArnTemplateParametersOutput)
+}
+
+// A single template parameter name and its values for a managed permission.
+type ResourceSharePermissionTemplateParameter struct {
+	// The name of the template parameter.
+	Name string `pulumi:"name"`
+	// The values for the template parameter.
+	Values []string `pulumi:"values"`
+}
+
+// ResourceSharePermissionTemplateParameterInput is an input type that accepts ResourceSharePermissionTemplateParameterArgs and ResourceSharePermissionTemplateParameterOutput values.
+// You can construct a concrete instance of `ResourceSharePermissionTemplateParameterInput` via:
+//
+//	ResourceSharePermissionTemplateParameterArgs{...}
+type ResourceSharePermissionTemplateParameterInput interface {
+	pulumi.Input
+
+	ToResourceSharePermissionTemplateParameterOutput() ResourceSharePermissionTemplateParameterOutput
+	ToResourceSharePermissionTemplateParameterOutputWithContext(context.Context) ResourceSharePermissionTemplateParameterOutput
+}
+
+// A single template parameter name and its values for a managed permission.
+type ResourceSharePermissionTemplateParameterArgs struct {
+	// The name of the template parameter.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The values for the template parameter.
+	Values pulumi.StringArrayInput `pulumi:"values"`
+}
+
+func (ResourceSharePermissionTemplateParameterArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceSharePermissionTemplateParameter)(nil)).Elem()
+}
+
+func (i ResourceSharePermissionTemplateParameterArgs) ToResourceSharePermissionTemplateParameterOutput() ResourceSharePermissionTemplateParameterOutput {
+	return i.ToResourceSharePermissionTemplateParameterOutputWithContext(context.Background())
+}
+
+func (i ResourceSharePermissionTemplateParameterArgs) ToResourceSharePermissionTemplateParameterOutputWithContext(ctx context.Context) ResourceSharePermissionTemplateParameterOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceSharePermissionTemplateParameterOutput)
+}
+
+// ResourceSharePermissionTemplateParameterArrayInput is an input type that accepts ResourceSharePermissionTemplateParameterArray and ResourceSharePermissionTemplateParameterArrayOutput values.
+// You can construct a concrete instance of `ResourceSharePermissionTemplateParameterArrayInput` via:
+//
+//	ResourceSharePermissionTemplateParameterArray{ ResourceSharePermissionTemplateParameterArgs{...} }
+type ResourceSharePermissionTemplateParameterArrayInput interface {
+	pulumi.Input
+
+	ToResourceSharePermissionTemplateParameterArrayOutput() ResourceSharePermissionTemplateParameterArrayOutput
+	ToResourceSharePermissionTemplateParameterArrayOutputWithContext(context.Context) ResourceSharePermissionTemplateParameterArrayOutput
+}
+
+type ResourceSharePermissionTemplateParameterArray []ResourceSharePermissionTemplateParameterInput
+
+func (ResourceSharePermissionTemplateParameterArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResourceSharePermissionTemplateParameter)(nil)).Elem()
+}
+
+func (i ResourceSharePermissionTemplateParameterArray) ToResourceSharePermissionTemplateParameterArrayOutput() ResourceSharePermissionTemplateParameterArrayOutput {
+	return i.ToResourceSharePermissionTemplateParameterArrayOutputWithContext(context.Background())
+}
+
+func (i ResourceSharePermissionTemplateParameterArray) ToResourceSharePermissionTemplateParameterArrayOutputWithContext(ctx context.Context) ResourceSharePermissionTemplateParameterArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResourceSharePermissionTemplateParameterArrayOutput)
+}
+
+// A single template parameter name and its values for a managed permission.
+type ResourceSharePermissionTemplateParameterOutput struct{ *pulumi.OutputState }
+
+func (ResourceSharePermissionTemplateParameterOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResourceSharePermissionTemplateParameter)(nil)).Elem()
+}
+
+func (o ResourceSharePermissionTemplateParameterOutput) ToResourceSharePermissionTemplateParameterOutput() ResourceSharePermissionTemplateParameterOutput {
+	return o
+}
+
+func (o ResourceSharePermissionTemplateParameterOutput) ToResourceSharePermissionTemplateParameterOutputWithContext(ctx context.Context) ResourceSharePermissionTemplateParameterOutput {
+	return o
+}
+
+// The name of the template parameter.
+func (o ResourceSharePermissionTemplateParameterOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v ResourceSharePermissionTemplateParameter) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The values for the template parameter.
+func (o ResourceSharePermissionTemplateParameterOutput) Values() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ResourceSharePermissionTemplateParameter) []string { return v.Values }).(pulumi.StringArrayOutput)
+}
+
+type ResourceSharePermissionTemplateParameterArrayOutput struct{ *pulumi.OutputState }
+
+func (ResourceSharePermissionTemplateParameterArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResourceSharePermissionTemplateParameter)(nil)).Elem()
+}
+
+func (o ResourceSharePermissionTemplateParameterArrayOutput) ToResourceSharePermissionTemplateParameterArrayOutput() ResourceSharePermissionTemplateParameterArrayOutput {
+	return o
+}
+
+func (o ResourceSharePermissionTemplateParameterArrayOutput) ToResourceSharePermissionTemplateParameterArrayOutputWithContext(ctx context.Context) ResourceSharePermissionTemplateParameterArrayOutput {
+	return o
+}
+
+func (o ResourceSharePermissionTemplateParameterArrayOutput) Index(i pulumi.IntInput) ResourceSharePermissionTemplateParameterOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ResourceSharePermissionTemplateParameter {
+		return vs[0].([]ResourceSharePermissionTemplateParameter)[vs[1].(int)]
+	}).(ResourceSharePermissionTemplateParameterOutput)
+}
+
 // A key-value pair to associate with a resource.
 type ResourceShareTag struct {
 	// The key name of the tag. You can specify a value that is 1 to 128 Unicode characters in length and cannot be prefixed with aws:. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
@@ -188,8 +637,24 @@ type ResourceShareTag struct {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*PermissionAssociationPermissionTemplateParameterInput)(nil)).Elem(), PermissionAssociationPermissionTemplateParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PermissionAssociationPermissionTemplateParameterArrayInput)(nil)).Elem(), PermissionAssociationPermissionTemplateParameterArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PermissionTemplateParameterDeclarationInput)(nil)).Elem(), PermissionTemplateParameterDeclarationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PermissionTemplateParameterDeclarationArrayInput)(nil)).Elem(), PermissionTemplateParameterDeclarationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ResourceShareConfigurationInput)(nil)).Elem(), ResourceShareConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ResourceShareConfigurationPtrInput)(nil)).Elem(), ResourceShareConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceSharePermissionArnTemplateParametersInput)(nil)).Elem(), ResourceSharePermissionArnTemplateParametersArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceSharePermissionArnTemplateParametersArrayInput)(nil)).Elem(), ResourceSharePermissionArnTemplateParametersArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceSharePermissionTemplateParameterInput)(nil)).Elem(), ResourceSharePermissionTemplateParameterArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResourceSharePermissionTemplateParameterArrayInput)(nil)).Elem(), ResourceSharePermissionTemplateParameterArray{})
+	pulumi.RegisterOutputType(PermissionAssociationPermissionTemplateParameterOutput{})
+	pulumi.RegisterOutputType(PermissionAssociationPermissionTemplateParameterArrayOutput{})
+	pulumi.RegisterOutputType(PermissionTemplateParameterDeclarationOutput{})
+	pulumi.RegisterOutputType(PermissionTemplateParameterDeclarationArrayOutput{})
 	pulumi.RegisterOutputType(ResourceShareConfigurationOutput{})
 	pulumi.RegisterOutputType(ResourceShareConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(ResourceSharePermissionArnTemplateParametersOutput{})
+	pulumi.RegisterOutputType(ResourceSharePermissionArnTemplateParametersArrayOutput{})
+	pulumi.RegisterOutputType(ResourceSharePermissionTemplateParameterOutput{})
+	pulumi.RegisterOutputType(ResourceSharePermissionTemplateParameterArrayOutput{})
 }

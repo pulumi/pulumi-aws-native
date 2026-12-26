@@ -77,6 +77,37 @@ namespace Pulumi.AwsNative.Ram
     }
 
     /// <summary>
+    /// The type of the template parameter. STRING substitutes a single string value directly into the template; STRING_LIST expands one or more string values to an array in the rendered policy.
+    /// </summary>
+    [EnumType]
+    public readonly struct PermissionTemplateParameterDeclarationType : IEquatable<PermissionTemplateParameterDeclarationType>
+    {
+        private readonly string _value;
+
+        private PermissionTemplateParameterDeclarationType(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static PermissionTemplateParameterDeclarationType String { get; } = new PermissionTemplateParameterDeclarationType("STRING");
+        public static PermissionTemplateParameterDeclarationType StringList { get; } = new PermissionTemplateParameterDeclarationType("STRING_LIST");
+
+        public static bool operator ==(PermissionTemplateParameterDeclarationType left, PermissionTemplateParameterDeclarationType right) => left.Equals(right);
+        public static bool operator !=(PermissionTemplateParameterDeclarationType left, PermissionTemplateParameterDeclarationType right) => !left.Equals(right);
+
+        public static explicit operator string(PermissionTemplateParameterDeclarationType value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is PermissionTemplateParameterDeclarationType other && Equals(other);
+        public bool Equals(PermissionTemplateParameterDeclarationType other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The current status of the association.
     /// </summary>
     [EnumType]

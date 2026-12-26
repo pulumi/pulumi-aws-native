@@ -22,6 +22,7 @@ type VectorBucket struct {
 	CreationTime pulumi.StringOutput `pulumi:"creationTime"`
 	// The encryption configuration for the vector bucket.
 	EncryptionConfiguration VectorBucketEncryptionConfigurationPtrOutput `pulumi:"encryptionConfiguration"`
+	LoggingConfiguration    VectorBucketLoggingConfigurationPtrOutput    `pulumi:"loggingConfiguration"`
 	// User tags (key-value pairs) to associate with the vector bucket.
 	Tags aws.TagArrayOutput `pulumi:"tags"`
 	// Returns the Amazon Resource Name (ARN) of the specified vector bucket.
@@ -89,6 +90,7 @@ func VectorBucketExists(ctx *pulumi.Context,
 type vectorBucketArgs struct {
 	// The encryption configuration for the vector bucket.
 	EncryptionConfiguration *VectorBucketEncryptionConfiguration `pulumi:"encryptionConfiguration"`
+	LoggingConfiguration    *VectorBucketLoggingConfiguration    `pulumi:"loggingConfiguration"`
 	// User tags (key-value pairs) to associate with the vector bucket.
 	Tags []aws.Tag `pulumi:"tags"`
 	// A name for the vector bucket. The bucket name must contain only lowercase letters, numbers, and hyphens (-). The bucket name must be unique in the same AWS account for each AWS Region. If you don't specify a name, AWS CloudFormation generates a unique ID and uses that ID for the bucket name.
@@ -103,6 +105,7 @@ type vectorBucketArgs struct {
 type VectorBucketArgs struct {
 	// The encryption configuration for the vector bucket.
 	EncryptionConfiguration VectorBucketEncryptionConfigurationPtrInput
+	LoggingConfiguration    VectorBucketLoggingConfigurationPtrInput
 	// User tags (key-value pairs) to associate with the vector bucket.
 	Tags aws.TagArrayInput
 	// A name for the vector bucket. The bucket name must contain only lowercase letters, numbers, and hyphens (-). The bucket name must be unique in the same AWS account for each AWS Region. If you don't specify a name, AWS CloudFormation generates a unique ID and uses that ID for the bucket name.
@@ -160,6 +163,10 @@ func (o VectorBucketOutput) CreationTime() pulumi.StringOutput {
 // The encryption configuration for the vector bucket.
 func (o VectorBucketOutput) EncryptionConfiguration() VectorBucketEncryptionConfigurationPtrOutput {
 	return o.ApplyT(func(v *VectorBucket) VectorBucketEncryptionConfigurationPtrOutput { return v.EncryptionConfiguration }).(VectorBucketEncryptionConfigurationPtrOutput)
+}
+
+func (o VectorBucketOutput) LoggingConfiguration() VectorBucketLoggingConfigurationPtrOutput {
+	return o.ApplyT(func(v *VectorBucket) VectorBucketLoggingConfigurationPtrOutput { return v.LoggingConfiguration }).(VectorBucketLoggingConfigurationPtrOutput)
 }
 
 // User tags (key-value pairs) to associate with the vector bucket.

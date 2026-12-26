@@ -128,6 +128,7 @@ __all__ = [
     'PolicyGrantUserPolicyGrantPrincipal1Properties',
     'ProjectEnvironmentConfigurationUserParameter',
     'ProjectEnvironmentParameter',
+    'ProjectEnvironmentResolvedAccount',
     'ProjectMember',
     'ProjectMembershipAssignment',
     'ProjectMembershipMember0Properties',
@@ -4344,12 +4345,16 @@ class ProjectEnvironmentConfigurationUserParameter(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "environmentConfigurationName":
+        if key == "environmentBlueprintId":
+            suggest = "environment_blueprint_id"
+        elif key == "environmentConfigurationName":
             suggest = "environment_configuration_name"
         elif key == "environmentId":
             suggest = "environment_id"
         elif key == "environmentParameters":
             suggest = "environment_parameters"
+        elif key == "environmentResolvedAccount":
+            suggest = "environment_resolved_account"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in ProjectEnvironmentConfigurationUserParameter. Access the value via the '{suggest}' property getter instead.")
@@ -4363,20 +4368,31 @@ class ProjectEnvironmentConfigurationUserParameter(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 environment_blueprint_id: Optional[_builtins.str] = None,
                  environment_configuration_name: Optional[_builtins.str] = None,
                  environment_id: Optional[_builtins.str] = None,
-                 environment_parameters: Optional[Sequence['outputs.ProjectEnvironmentParameter']] = None):
+                 environment_parameters: Optional[Sequence['outputs.ProjectEnvironmentParameter']] = None,
+                 environment_resolved_account: Optional['outputs.ProjectEnvironmentResolvedAccount'] = None):
         """
         :param _builtins.str environment_configuration_name: The environment configuration name.
         :param _builtins.str environment_id: The ID of the environment.
         :param Sequence['ProjectEnvironmentParameter'] environment_parameters: The environment parameters.
         """
+        if environment_blueprint_id is not None:
+            pulumi.set(__self__, "environment_blueprint_id", environment_blueprint_id)
         if environment_configuration_name is not None:
             pulumi.set(__self__, "environment_configuration_name", environment_configuration_name)
         if environment_id is not None:
             pulumi.set(__self__, "environment_id", environment_id)
         if environment_parameters is not None:
             pulumi.set(__self__, "environment_parameters", environment_parameters)
+        if environment_resolved_account is not None:
+            pulumi.set(__self__, "environment_resolved_account", environment_resolved_account)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentBlueprintId")
+    def environment_blueprint_id(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "environment_blueprint_id")
 
     @_builtins.property
     @pulumi.getter(name="environmentConfigurationName")
@@ -4401,6 +4417,11 @@ class ProjectEnvironmentConfigurationUserParameter(dict):
         The environment parameters.
         """
         return pulumi.get(self, "environment_parameters")
+
+    @_builtins.property
+    @pulumi.getter(name="environmentResolvedAccount")
+    def environment_resolved_account(self) -> Optional['outputs.ProjectEnvironmentResolvedAccount']:
+        return pulumi.get(self, "environment_resolved_account")
 
 
 @pulumi.output_type
@@ -4432,6 +4453,54 @@ class ProjectEnvironmentParameter(dict):
         The value of an environment profile parameter.
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class ProjectEnvironmentResolvedAccount(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "awsAccountId":
+            suggest = "aws_account_id"
+        elif key == "regionName":
+            suggest = "region_name"
+        elif key == "sourceAccountPoolId":
+            suggest = "source_account_pool_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ProjectEnvironmentResolvedAccount. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ProjectEnvironmentResolvedAccount.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ProjectEnvironmentResolvedAccount.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 aws_account_id: _builtins.str,
+                 region_name: _builtins.str,
+                 source_account_pool_id: Optional[_builtins.str] = None):
+        pulumi.set(__self__, "aws_account_id", aws_account_id)
+        pulumi.set(__self__, "region_name", region_name)
+        if source_account_pool_id is not None:
+            pulumi.set(__self__, "source_account_pool_id", source_account_pool_id)
+
+    @_builtins.property
+    @pulumi.getter(name="awsAccountId")
+    def aws_account_id(self) -> _builtins.str:
+        return pulumi.get(self, "aws_account_id")
+
+    @_builtins.property
+    @pulumi.getter(name="regionName")
+    def region_name(self) -> _builtins.str:
+        return pulumi.get(self, "region_name")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceAccountPoolId")
+    def source_account_pool_id(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "source_account_pool_id")
 
 
 @pulumi.output_type

@@ -1210,6 +1210,8 @@ const (
 	EvaluationFormAiMetricsFieldAiSessionCompletenessScore   = EvaluationFormAiMetricsField("AI_SESSION_COMPLETENESS_SCORE")
 	EvaluationFormAiMetricsFieldAiSessionFaithfulnessScore   = EvaluationFormAiMetricsField("AI_SESSION_FAITHFULNESS_SCORE")
 	EvaluationFormAiMetricsFieldAiAgentMaxPromptLatency      = EvaluationFormAiMetricsField("AI_AGENT_MAX_PROMPT_LATENCY")
+	EvaluationFormAiMetricsFieldAiAgentInvocationSuccess     = EvaluationFormAiMetricsField("AI_AGENT_INVOCATION_SUCCESS")
+	EvaluationFormAiMetricsFieldAiAgentGoalSuccess           = EvaluationFormAiMetricsField("AI_AGENT_GOAL_SUCCESS")
 	EvaluationFormAiMetricsFieldAiToolMaxLatency             = EvaluationFormAiMetricsField("AI_TOOL_MAX_LATENCY")
 	EvaluationFormAiMetricsFieldAiToolSelectionAccuracy      = EvaluationFormAiMetricsField("AI_TOOL_SELECTION_ACCURACY")
 	EvaluationFormAiMetricsFieldAiToolParameterAccuracy      = EvaluationFormAiMetricsField("AI_TOOL_PARAMETER_ACCURACY")
@@ -1344,6 +1346,8 @@ func (o EvaluationFormAiMetricsFieldPtrOutput) ToStringPtrOutputWithContext(ctx 
 //	EvaluationFormAiMetricsFieldAiSessionCompletenessScore
 //	EvaluationFormAiMetricsFieldAiSessionFaithfulnessScore
 //	EvaluationFormAiMetricsFieldAiAgentMaxPromptLatency
+//	EvaluationFormAiMetricsFieldAiAgentInvocationSuccess
+//	EvaluationFormAiMetricsFieldAiAgentGoalSuccess
 //	EvaluationFormAiMetricsFieldAiToolMaxLatency
 //	EvaluationFormAiMetricsFieldAiToolSelectionAccuracy
 //	EvaluationFormAiMetricsFieldAiToolParameterAccuracy
@@ -3830,6 +3834,9 @@ const (
 	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolSelectionAccuracy            = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_SELECTION_ACCURACY")
 	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolParameterAccuracy            = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_PARAMETER_ACCURACY")
 	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolUtilizationAccuracy          = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_TOOL_UTILIZATION_ACCURACY")
+	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiAgentConversationTurns           = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_AGENT_CONVERSATION_TURNS")
+	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiAgentContextFidelityScore        = EvaluationFormNumericQuestionPropertyValueAutomationLabel("AI_AGENT_CONTEXT_FIDELITY_SCORE")
+	EvaluationFormNumericQuestionPropertyValueAutomationLabelLexBotIntentsSuccessRate           = EvaluationFormNumericQuestionPropertyValueAutomationLabel("LEX_BOT_INTENTS_SUCCESS_RATE")
 )
 
 func (EvaluationFormNumericQuestionPropertyValueAutomationLabel) ElementType() reflect.Type {
@@ -3976,6 +3983,9 @@ func (o EvaluationFormNumericQuestionPropertyValueAutomationLabelPtrOutput) ToSt
 //	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolSelectionAccuracy
 //	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolParameterAccuracy
 //	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiToolUtilizationAccuracy
+//	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiAgentConversationTurns
+//	EvaluationFormNumericQuestionPropertyValueAutomationLabelAiAgentContextFidelityScore
+//	EvaluationFormNumericQuestionPropertyValueAutomationLabelLexBotIntentsSuccessRate
 type EvaluationFormNumericQuestionPropertyValueAutomationLabelInput interface {
 	pulumi.Input
 
@@ -4016,6 +4026,7 @@ type EvaluationFormQuestionAutomationAnswerSourceSourceType string
 const (
 	EvaluationFormQuestionAutomationAnswerSourceSourceTypeContactLensData = EvaluationFormQuestionAutomationAnswerSourceSourceType("CONTACT_LENS_DATA")
 	EvaluationFormQuestionAutomationAnswerSourceSourceTypeGenAi           = EvaluationFormQuestionAutomationAnswerSourceSourceType("GEN_AI")
+	EvaluationFormQuestionAutomationAnswerSourceSourceTypeCondition       = EvaluationFormQuestionAutomationAnswerSourceSourceType("CONDITION")
 )
 
 func (EvaluationFormQuestionAutomationAnswerSourceSourceType) ElementType() reflect.Type {
@@ -4142,6 +4153,7 @@ func (o EvaluationFormQuestionAutomationAnswerSourceSourceTypePtrOutput) ToStrin
 //
 //	EvaluationFormQuestionAutomationAnswerSourceSourceTypeContactLensData
 //	EvaluationFormQuestionAutomationAnswerSourceSourceTypeGenAi
+//	EvaluationFormQuestionAutomationAnswerSourceSourceTypeCondition
 type EvaluationFormQuestionAutomationAnswerSourceSourceTypeInput interface {
 	pulumi.Input
 
@@ -5357,6 +5369,173 @@ func (in *evaluationFormStatusPtr) ToEvaluationFormStatusPtrOutput() EvaluationF
 
 func (in *evaluationFormStatusPtr) ToEvaluationFormStatusPtrOutputWithContext(ctx context.Context) EvaluationFormStatusPtrOutput {
 	return pulumi.ToOutputWithContext(ctx, in).(EvaluationFormStatusPtrOutput)
+}
+
+type EvaluationFormTargetConfigurationAutomatedParticipantRole string
+
+const (
+	EvaluationFormTargetConfigurationAutomatedParticipantRoleLexBot  = EvaluationFormTargetConfigurationAutomatedParticipantRole("LEX_BOT")
+	EvaluationFormTargetConfigurationAutomatedParticipantRoleAiAgent = EvaluationFormTargetConfigurationAutomatedParticipantRole("AI_AGENT")
+	EvaluationFormTargetConfigurationAutomatedParticipantRoleSystem  = EvaluationFormTargetConfigurationAutomatedParticipantRole("SYSTEM")
+)
+
+func (EvaluationFormTargetConfigurationAutomatedParticipantRole) ElementType() reflect.Type {
+	return reflect.TypeOf((*EvaluationFormTargetConfigurationAutomatedParticipantRole)(nil)).Elem()
+}
+
+func (e EvaluationFormTargetConfigurationAutomatedParticipantRole) ToEvaluationFormTargetConfigurationAutomatedParticipantRoleOutput() EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput {
+	return pulumi.ToOutput(e).(EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput)
+}
+
+func (e EvaluationFormTargetConfigurationAutomatedParticipantRole) ToEvaluationFormTargetConfigurationAutomatedParticipantRoleOutputWithContext(ctx context.Context) EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput)
+}
+
+func (e EvaluationFormTargetConfigurationAutomatedParticipantRole) ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput() EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput {
+	return e.ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutputWithContext(context.Background())
+}
+
+func (e EvaluationFormTargetConfigurationAutomatedParticipantRole) ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutputWithContext(ctx context.Context) EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput {
+	return EvaluationFormTargetConfigurationAutomatedParticipantRole(e).ToEvaluationFormTargetConfigurationAutomatedParticipantRoleOutputWithContext(ctx).ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutputWithContext(ctx)
+}
+
+func (e EvaluationFormTargetConfigurationAutomatedParticipantRole) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e EvaluationFormTargetConfigurationAutomatedParticipantRole) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e EvaluationFormTargetConfigurationAutomatedParticipantRole) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e EvaluationFormTargetConfigurationAutomatedParticipantRole) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput struct{ *pulumi.OutputState }
+
+func (EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*EvaluationFormTargetConfigurationAutomatedParticipantRole)(nil)).Elem()
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput) ToEvaluationFormTargetConfigurationAutomatedParticipantRoleOutput() EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput {
+	return o
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput) ToEvaluationFormTargetConfigurationAutomatedParticipantRoleOutputWithContext(ctx context.Context) EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput {
+	return o
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput) ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput() EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput {
+	return o.ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput) ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutputWithContext(ctx context.Context) EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v EvaluationFormTargetConfigurationAutomatedParticipantRole) *EvaluationFormTargetConfigurationAutomatedParticipantRole {
+		return &v
+	}).(EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput)
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e EvaluationFormTargetConfigurationAutomatedParticipantRole) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e EvaluationFormTargetConfigurationAutomatedParticipantRole) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput struct{ *pulumi.OutputState }
+
+func (EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**EvaluationFormTargetConfigurationAutomatedParticipantRole)(nil)).Elem()
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput) ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput() EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput {
+	return o
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput) ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutputWithContext(ctx context.Context) EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput {
+	return o
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput) Elem() EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput {
+	return o.ApplyT(func(v *EvaluationFormTargetConfigurationAutomatedParticipantRole) EvaluationFormTargetConfigurationAutomatedParticipantRole {
+		if v != nil {
+			return *v
+		}
+		var ret EvaluationFormTargetConfigurationAutomatedParticipantRole
+		return ret
+	}).(EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput)
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *EvaluationFormTargetConfigurationAutomatedParticipantRole) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// EvaluationFormTargetConfigurationAutomatedParticipantRoleInput is an input type that accepts values of the EvaluationFormTargetConfigurationAutomatedParticipantRole enum
+// A concrete instance of `EvaluationFormTargetConfigurationAutomatedParticipantRoleInput` can be one of the following:
+//
+//	EvaluationFormTargetConfigurationAutomatedParticipantRoleLexBot
+//	EvaluationFormTargetConfigurationAutomatedParticipantRoleAiAgent
+//	EvaluationFormTargetConfigurationAutomatedParticipantRoleSystem
+type EvaluationFormTargetConfigurationAutomatedParticipantRoleInput interface {
+	pulumi.Input
+
+	ToEvaluationFormTargetConfigurationAutomatedParticipantRoleOutput() EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput
+	ToEvaluationFormTargetConfigurationAutomatedParticipantRoleOutputWithContext(context.Context) EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput
+}
+
+var evaluationFormTargetConfigurationAutomatedParticipantRolePtrType = reflect.TypeOf((**EvaluationFormTargetConfigurationAutomatedParticipantRole)(nil)).Elem()
+
+type EvaluationFormTargetConfigurationAutomatedParticipantRolePtrInput interface {
+	pulumi.Input
+
+	ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput() EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput
+	ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutputWithContext(context.Context) EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput
+}
+
+type evaluationFormTargetConfigurationAutomatedParticipantRolePtr string
+
+func EvaluationFormTargetConfigurationAutomatedParticipantRolePtr(v string) EvaluationFormTargetConfigurationAutomatedParticipantRolePtrInput {
+	return (*evaluationFormTargetConfigurationAutomatedParticipantRolePtr)(&v)
+}
+
+func (*evaluationFormTargetConfigurationAutomatedParticipantRolePtr) ElementType() reflect.Type {
+	return evaluationFormTargetConfigurationAutomatedParticipantRolePtrType
+}
+
+func (in *evaluationFormTargetConfigurationAutomatedParticipantRolePtr) ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput() EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput {
+	return pulumi.ToOutput(in).(EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput)
+}
+
+func (in *evaluationFormTargetConfigurationAutomatedParticipantRolePtr) ToEvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutputWithContext(ctx context.Context) EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput)
 }
 
 // The contact interaction type for this evaluation form.
@@ -10048,6 +10227,338 @@ func (in *ruleAssignSlaActionSlaAssignmentTypePtr) ToRuleAssignSlaActionSlaAssig
 	return pulumi.ToOutputWithContext(ctx, in).(RuleAssignSlaActionSlaAssignmentTypePtrOutput)
 }
 
+// The type of automated participant to evaluate.
+type RuleAutoEvaluationParticipantSelectionParticipantType string
+
+const (
+	RuleAutoEvaluationParticipantSelectionParticipantTypeAiAgent = RuleAutoEvaluationParticipantSelectionParticipantType("AI_AGENT")
+	RuleAutoEvaluationParticipantSelectionParticipantTypeLexBot  = RuleAutoEvaluationParticipantSelectionParticipantType("LEX_BOT")
+)
+
+func (RuleAutoEvaluationParticipantSelectionParticipantType) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleAutoEvaluationParticipantSelectionParticipantType)(nil)).Elem()
+}
+
+func (e RuleAutoEvaluationParticipantSelectionParticipantType) ToRuleAutoEvaluationParticipantSelectionParticipantTypeOutput() RuleAutoEvaluationParticipantSelectionParticipantTypeOutput {
+	return pulumi.ToOutput(e).(RuleAutoEvaluationParticipantSelectionParticipantTypeOutput)
+}
+
+func (e RuleAutoEvaluationParticipantSelectionParticipantType) ToRuleAutoEvaluationParticipantSelectionParticipantTypeOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionParticipantTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(RuleAutoEvaluationParticipantSelectionParticipantTypeOutput)
+}
+
+func (e RuleAutoEvaluationParticipantSelectionParticipantType) ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput() RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput {
+	return e.ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutputWithContext(context.Background())
+}
+
+func (e RuleAutoEvaluationParticipantSelectionParticipantType) ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput {
+	return RuleAutoEvaluationParticipantSelectionParticipantType(e).ToRuleAutoEvaluationParticipantSelectionParticipantTypeOutputWithContext(ctx).ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutputWithContext(ctx)
+}
+
+func (e RuleAutoEvaluationParticipantSelectionParticipantType) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RuleAutoEvaluationParticipantSelectionParticipantType) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RuleAutoEvaluationParticipantSelectionParticipantType) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e RuleAutoEvaluationParticipantSelectionParticipantType) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type RuleAutoEvaluationParticipantSelectionParticipantTypeOutput struct{ *pulumi.OutputState }
+
+func (RuleAutoEvaluationParticipantSelectionParticipantTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleAutoEvaluationParticipantSelectionParticipantType)(nil)).Elem()
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypeOutput) ToRuleAutoEvaluationParticipantSelectionParticipantTypeOutput() RuleAutoEvaluationParticipantSelectionParticipantTypeOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypeOutput) ToRuleAutoEvaluationParticipantSelectionParticipantTypeOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionParticipantTypeOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypeOutput) ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput() RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput {
+	return o.ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutputWithContext(context.Background())
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypeOutput) ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleAutoEvaluationParticipantSelectionParticipantType) *RuleAutoEvaluationParticipantSelectionParticipantType {
+		return &v
+	}).(RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput)
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RuleAutoEvaluationParticipantSelectionParticipantType) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RuleAutoEvaluationParticipantSelectionParticipantType) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput struct{ *pulumi.OutputState }
+
+func (RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleAutoEvaluationParticipantSelectionParticipantType)(nil)).Elem()
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput) ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput() RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput) ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput) Elem() RuleAutoEvaluationParticipantSelectionParticipantTypeOutput {
+	return o.ApplyT(func(v *RuleAutoEvaluationParticipantSelectionParticipantType) RuleAutoEvaluationParticipantSelectionParticipantType {
+		if v != nil {
+			return *v
+		}
+		var ret RuleAutoEvaluationParticipantSelectionParticipantType
+		return ret
+	}).(RuleAutoEvaluationParticipantSelectionParticipantTypeOutput)
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RuleAutoEvaluationParticipantSelectionParticipantType) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// RuleAutoEvaluationParticipantSelectionParticipantTypeInput is an input type that accepts values of the RuleAutoEvaluationParticipantSelectionParticipantType enum
+// A concrete instance of `RuleAutoEvaluationParticipantSelectionParticipantTypeInput` can be one of the following:
+//
+//	RuleAutoEvaluationParticipantSelectionParticipantTypeAiAgent
+//	RuleAutoEvaluationParticipantSelectionParticipantTypeLexBot
+type RuleAutoEvaluationParticipantSelectionParticipantTypeInput interface {
+	pulumi.Input
+
+	ToRuleAutoEvaluationParticipantSelectionParticipantTypeOutput() RuleAutoEvaluationParticipantSelectionParticipantTypeOutput
+	ToRuleAutoEvaluationParticipantSelectionParticipantTypeOutputWithContext(context.Context) RuleAutoEvaluationParticipantSelectionParticipantTypeOutput
+}
+
+var ruleAutoEvaluationParticipantSelectionParticipantTypePtrType = reflect.TypeOf((**RuleAutoEvaluationParticipantSelectionParticipantType)(nil)).Elem()
+
+type RuleAutoEvaluationParticipantSelectionParticipantTypePtrInput interface {
+	pulumi.Input
+
+	ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput() RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput
+	ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutputWithContext(context.Context) RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput
+}
+
+type ruleAutoEvaluationParticipantSelectionParticipantTypePtr string
+
+func RuleAutoEvaluationParticipantSelectionParticipantTypePtr(v string) RuleAutoEvaluationParticipantSelectionParticipantTypePtrInput {
+	return (*ruleAutoEvaluationParticipantSelectionParticipantTypePtr)(&v)
+}
+
+func (*ruleAutoEvaluationParticipantSelectionParticipantTypePtr) ElementType() reflect.Type {
+	return ruleAutoEvaluationParticipantSelectionParticipantTypePtrType
+}
+
+func (in *ruleAutoEvaluationParticipantSelectionParticipantTypePtr) ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput() RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput {
+	return pulumi.ToOutput(in).(RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput)
+}
+
+func (in *ruleAutoEvaluationParticipantSelectionParticipantTypePtr) ToRuleAutoEvaluationParticipantSelectionParticipantTypePtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput)
+}
+
+// Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+type RuleAutoEvaluationParticipantSelectionSelectionMode string
+
+const (
+	RuleAutoEvaluationParticipantSelectionSelectionModeAll      = RuleAutoEvaluationParticipantSelectionSelectionMode("ALL")
+	RuleAutoEvaluationParticipantSelectionSelectionModeSpecific = RuleAutoEvaluationParticipantSelectionSelectionMode("SPECIFIC")
+)
+
+func (RuleAutoEvaluationParticipantSelectionSelectionMode) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleAutoEvaluationParticipantSelectionSelectionMode)(nil)).Elem()
+}
+
+func (e RuleAutoEvaluationParticipantSelectionSelectionMode) ToRuleAutoEvaluationParticipantSelectionSelectionModeOutput() RuleAutoEvaluationParticipantSelectionSelectionModeOutput {
+	return pulumi.ToOutput(e).(RuleAutoEvaluationParticipantSelectionSelectionModeOutput)
+}
+
+func (e RuleAutoEvaluationParticipantSelectionSelectionMode) ToRuleAutoEvaluationParticipantSelectionSelectionModeOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionSelectionModeOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(RuleAutoEvaluationParticipantSelectionSelectionModeOutput)
+}
+
+func (e RuleAutoEvaluationParticipantSelectionSelectionMode) ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutput() RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput {
+	return e.ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutputWithContext(context.Background())
+}
+
+func (e RuleAutoEvaluationParticipantSelectionSelectionMode) ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput {
+	return RuleAutoEvaluationParticipantSelectionSelectionMode(e).ToRuleAutoEvaluationParticipantSelectionSelectionModeOutputWithContext(ctx).ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutputWithContext(ctx)
+}
+
+func (e RuleAutoEvaluationParticipantSelectionSelectionMode) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RuleAutoEvaluationParticipantSelectionSelectionMode) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e RuleAutoEvaluationParticipantSelectionSelectionMode) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e RuleAutoEvaluationParticipantSelectionSelectionMode) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type RuleAutoEvaluationParticipantSelectionSelectionModeOutput struct{ *pulumi.OutputState }
+
+func (RuleAutoEvaluationParticipantSelectionSelectionModeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*RuleAutoEvaluationParticipantSelectionSelectionMode)(nil)).Elem()
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModeOutput) ToRuleAutoEvaluationParticipantSelectionSelectionModeOutput() RuleAutoEvaluationParticipantSelectionSelectionModeOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModeOutput) ToRuleAutoEvaluationParticipantSelectionSelectionModeOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionSelectionModeOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModeOutput) ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutput() RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput {
+	return o.ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutputWithContext(context.Background())
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModeOutput) ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleAutoEvaluationParticipantSelectionSelectionMode) *RuleAutoEvaluationParticipantSelectionSelectionMode {
+		return &v
+	}).(RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput)
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModeOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModeOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RuleAutoEvaluationParticipantSelectionSelectionMode) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModeOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModeOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e RuleAutoEvaluationParticipantSelectionSelectionMode) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput struct{ *pulumi.OutputState }
+
+func (RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**RuleAutoEvaluationParticipantSelectionSelectionMode)(nil)).Elem()
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput) ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutput() RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput) ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput {
+	return o
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput) Elem() RuleAutoEvaluationParticipantSelectionSelectionModeOutput {
+	return o.ApplyT(func(v *RuleAutoEvaluationParticipantSelectionSelectionMode) RuleAutoEvaluationParticipantSelectionSelectionMode {
+		if v != nil {
+			return *v
+		}
+		var ret RuleAutoEvaluationParticipantSelectionSelectionMode
+		return ret
+	}).(RuleAutoEvaluationParticipantSelectionSelectionModeOutput)
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *RuleAutoEvaluationParticipantSelectionSelectionMode) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// RuleAutoEvaluationParticipantSelectionSelectionModeInput is an input type that accepts values of the RuleAutoEvaluationParticipantSelectionSelectionMode enum
+// A concrete instance of `RuleAutoEvaluationParticipantSelectionSelectionModeInput` can be one of the following:
+//
+//	RuleAutoEvaluationParticipantSelectionSelectionModeAll
+//	RuleAutoEvaluationParticipantSelectionSelectionModeSpecific
+type RuleAutoEvaluationParticipantSelectionSelectionModeInput interface {
+	pulumi.Input
+
+	ToRuleAutoEvaluationParticipantSelectionSelectionModeOutput() RuleAutoEvaluationParticipantSelectionSelectionModeOutput
+	ToRuleAutoEvaluationParticipantSelectionSelectionModeOutputWithContext(context.Context) RuleAutoEvaluationParticipantSelectionSelectionModeOutput
+}
+
+var ruleAutoEvaluationParticipantSelectionSelectionModePtrType = reflect.TypeOf((**RuleAutoEvaluationParticipantSelectionSelectionMode)(nil)).Elem()
+
+type RuleAutoEvaluationParticipantSelectionSelectionModePtrInput interface {
+	pulumi.Input
+
+	ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutput() RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput
+	ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutputWithContext(context.Context) RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput
+}
+
+type ruleAutoEvaluationParticipantSelectionSelectionModePtr string
+
+func RuleAutoEvaluationParticipantSelectionSelectionModePtr(v string) RuleAutoEvaluationParticipantSelectionSelectionModePtrInput {
+	return (*ruleAutoEvaluationParticipantSelectionSelectionModePtr)(&v)
+}
+
+func (*ruleAutoEvaluationParticipantSelectionSelectionModePtr) ElementType() reflect.Type {
+	return ruleAutoEvaluationParticipantSelectionSelectionModePtrType
+}
+
+func (in *ruleAutoEvaluationParticipantSelectionSelectionModePtr) ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutput() RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput {
+	return pulumi.ToOutput(in).(RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput)
+}
+
+func (in *ruleAutoEvaluationParticipantSelectionSelectionModePtr) ToRuleAutoEvaluationParticipantSelectionSelectionModePtrOutputWithContext(ctx context.Context) RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput)
+}
+
 type RuleCapabilityTiersItem string
 
 const (
@@ -11514,6 +12025,7 @@ const (
 	RuleTriggerEventSourceEventSourceNameOnSchedulePublish                = RuleTriggerEventSourceEventSourceName("OnSchedulePublish")
 	RuleTriggerEventSourceEventSourceNameOnScheduleUpdate                 = RuleTriggerEventSourceEventSourceName("OnScheduleUpdate")
 	RuleTriggerEventSourceEventSourceNameOnScheduleTimeOffRequestActivity = RuleTriggerEventSourceEventSourceName("OnScheduleTimeOffRequestActivity")
+	RuleTriggerEventSourceEventSourceNameOnAiAgentLogAvailable            = RuleTriggerEventSourceEventSourceName("OnAIAgentLogAvailable")
 )
 
 func (RuleTriggerEventSourceEventSourceName) ElementType() reflect.Type {
@@ -11654,6 +12166,7 @@ func (o RuleTriggerEventSourceEventSourceNamePtrOutput) ToStringPtrOutputWithCon
 //	RuleTriggerEventSourceEventSourceNameOnSchedulePublish
 //	RuleTriggerEventSourceEventSourceNameOnScheduleUpdate
 //	RuleTriggerEventSourceEventSourceNameOnScheduleTimeOffRequestActivity
+//	RuleTriggerEventSourceEventSourceNameOnAiAgentLogAvailable
 type RuleTriggerEventSourceEventSourceNameInput interface {
 	pulumi.Input
 
@@ -14534,6 +15047,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormSingleSelectQuestionRuleCategoryAutomationConditionPtrInput)(nil)).Elem(), EvaluationFormSingleSelectQuestionRuleCategoryAutomationCondition("PRESENT"))
 	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormStatusInput)(nil)).Elem(), EvaluationFormStatus("DRAFT"))
 	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormStatusPtrInput)(nil)).Elem(), EvaluationFormStatus("DRAFT"))
+	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormTargetConfigurationAutomatedParticipantRoleInput)(nil)).Elem(), EvaluationFormTargetConfigurationAutomatedParticipantRole("LEX_BOT"))
+	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormTargetConfigurationAutomatedParticipantRolePtrInput)(nil)).Elem(), EvaluationFormTargetConfigurationAutomatedParticipantRole("LEX_BOT"))
 	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormTargetConfigurationContactInteractionTypeInput)(nil)).Elem(), EvaluationFormTargetConfigurationContactInteractionType("AGENT"))
 	pulumi.RegisterInputType(reflect.TypeOf((*EvaluationFormTargetConfigurationContactInteractionTypePtrInput)(nil)).Elem(), EvaluationFormTargetConfigurationContactInteractionType("AGENT"))
 	pulumi.RegisterInputType(reflect.TypeOf((*HoursOfOperationConfigDayInput)(nil)).Elem(), HoursOfOperationConfigDay("SUNDAY"))
@@ -14584,6 +15099,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleAssignSlaActionCaseSlaConfigurationPropertiesTypePtrInput)(nil)).Elem(), RuleAssignSlaActionCaseSlaConfigurationPropertiesType("CaseField"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleAssignSlaActionSlaAssignmentTypeInput)(nil)).Elem(), RuleAssignSlaActionSlaAssignmentType("CASES"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleAssignSlaActionSlaAssignmentTypePtrInput)(nil)).Elem(), RuleAssignSlaActionSlaAssignmentType("CASES"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleAutoEvaluationParticipantSelectionParticipantTypeInput)(nil)).Elem(), RuleAutoEvaluationParticipantSelectionParticipantType("AI_AGENT"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleAutoEvaluationParticipantSelectionParticipantTypePtrInput)(nil)).Elem(), RuleAutoEvaluationParticipantSelectionParticipantType("AI_AGENT"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleAutoEvaluationParticipantSelectionSelectionModeInput)(nil)).Elem(), RuleAutoEvaluationParticipantSelectionSelectionMode("ALL"))
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleAutoEvaluationParticipantSelectionSelectionModePtrInput)(nil)).Elem(), RuleAutoEvaluationParticipantSelectionSelectionMode("ALL"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RulePreEvaluationFilterFilterTypeInput)(nil)).Elem(), RulePreEvaluationFilterFilterType("TAG"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RulePreEvaluationFilterFilterTypePtrInput)(nil)).Elem(), RulePreEvaluationFilterFilterType("TAG"))
 	pulumi.RegisterInputType(reflect.TypeOf((*RulePreEvaluationFilterOperatorInput)(nil)).Elem(), RulePreEvaluationFilterOperator("EQUALS"))
@@ -14692,6 +15211,8 @@ func init() {
 	pulumi.RegisterOutputType(EvaluationFormSingleSelectQuestionRuleCategoryAutomationConditionPtrOutput{})
 	pulumi.RegisterOutputType(EvaluationFormStatusOutput{})
 	pulumi.RegisterOutputType(EvaluationFormStatusPtrOutput{})
+	pulumi.RegisterOutputType(EvaluationFormTargetConfigurationAutomatedParticipantRoleOutput{})
+	pulumi.RegisterOutputType(EvaluationFormTargetConfigurationAutomatedParticipantRolePtrOutput{})
 	pulumi.RegisterOutputType(EvaluationFormTargetConfigurationContactInteractionTypeOutput{})
 	pulumi.RegisterOutputType(EvaluationFormTargetConfigurationContactInteractionTypePtrOutput{})
 	pulumi.RegisterOutputType(HoursOfOperationConfigDayOutput{})
@@ -14752,6 +15273,10 @@ func init() {
 	pulumi.RegisterOutputType(RuleAssignSlaActionCaseSlaConfigurationPropertiesTypePtrOutput{})
 	pulumi.RegisterOutputType(RuleAssignSlaActionSlaAssignmentTypeOutput{})
 	pulumi.RegisterOutputType(RuleAssignSlaActionSlaAssignmentTypePtrOutput{})
+	pulumi.RegisterOutputType(RuleAutoEvaluationParticipantSelectionParticipantTypeOutput{})
+	pulumi.RegisterOutputType(RuleAutoEvaluationParticipantSelectionParticipantTypePtrOutput{})
+	pulumi.RegisterOutputType(RuleAutoEvaluationParticipantSelectionSelectionModeOutput{})
+	pulumi.RegisterOutputType(RuleAutoEvaluationParticipantSelectionSelectionModePtrOutput{})
 	pulumi.RegisterOutputType(RuleCapabilityTiersItemOutput{})
 	pulumi.RegisterOutputType(RuleCapabilityTiersItemPtrOutput{})
 	pulumi.RegisterOutputType(RuleCapabilityTiersItemArrayOutput{})

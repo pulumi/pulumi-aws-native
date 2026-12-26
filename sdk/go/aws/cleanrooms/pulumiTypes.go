@@ -7890,55 +7890,155 @@ func (o IntermediateTableOutputColumnThresholdArrayOutput) Index(i pulumi.IntInp
 	}).(IntermediateTableOutputColumnThresholdOutput)
 }
 
-type IntermediateTablePopulationAnalysisConfiguration struct {
-	SqlParameters *IntermediateTablePopulationAnalysisSqlParameters `pulumi:"sqlParameters"`
+type IntermediateTablePopulationAnalysisConfiguration0Properties struct {
+	SqlParameters IntermediateTablePopulationAnalysisSqlParameters `pulumi:"sqlParameters"`
 }
 
-// IntermediateTablePopulationAnalysisConfigurationInput is an input type that accepts IntermediateTablePopulationAnalysisConfigurationArgs and IntermediateTablePopulationAnalysisConfigurationOutput values.
-// You can construct a concrete instance of `IntermediateTablePopulationAnalysisConfigurationInput` via:
+// IntermediateTablePopulationAnalysisConfiguration0PropertiesInput is an input type that accepts IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs and IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput values.
+// You can construct a concrete instance of `IntermediateTablePopulationAnalysisConfiguration0PropertiesInput` via:
 //
-//	IntermediateTablePopulationAnalysisConfigurationArgs{...}
-type IntermediateTablePopulationAnalysisConfigurationInput interface {
+//	IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs{...}
+type IntermediateTablePopulationAnalysisConfiguration0PropertiesInput interface {
 	pulumi.Input
 
-	ToIntermediateTablePopulationAnalysisConfigurationOutput() IntermediateTablePopulationAnalysisConfigurationOutput
-	ToIntermediateTablePopulationAnalysisConfigurationOutputWithContext(context.Context) IntermediateTablePopulationAnalysisConfigurationOutput
+	ToIntermediateTablePopulationAnalysisConfiguration0PropertiesOutput() IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput
+	ToIntermediateTablePopulationAnalysisConfiguration0PropertiesOutputWithContext(context.Context) IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput
 }
 
-type IntermediateTablePopulationAnalysisConfigurationArgs struct {
-	SqlParameters IntermediateTablePopulationAnalysisSqlParametersPtrInput `pulumi:"sqlParameters"`
+type IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs struct {
+	SqlParameters IntermediateTablePopulationAnalysisSqlParametersInput `pulumi:"sqlParameters"`
 }
 
-func (IntermediateTablePopulationAnalysisConfigurationArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*IntermediateTablePopulationAnalysisConfiguration)(nil)).Elem()
+func (IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntermediateTablePopulationAnalysisConfiguration0Properties)(nil)).Elem()
 }
 
-func (i IntermediateTablePopulationAnalysisConfigurationArgs) ToIntermediateTablePopulationAnalysisConfigurationOutput() IntermediateTablePopulationAnalysisConfigurationOutput {
-	return i.ToIntermediateTablePopulationAnalysisConfigurationOutputWithContext(context.Background())
+func (i IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs) ToIntermediateTablePopulationAnalysisConfiguration0PropertiesOutput() IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput {
+	return i.ToIntermediateTablePopulationAnalysisConfiguration0PropertiesOutputWithContext(context.Background())
 }
 
-func (i IntermediateTablePopulationAnalysisConfigurationArgs) ToIntermediateTablePopulationAnalysisConfigurationOutputWithContext(ctx context.Context) IntermediateTablePopulationAnalysisConfigurationOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(IntermediateTablePopulationAnalysisConfigurationOutput)
+func (i IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs) ToIntermediateTablePopulationAnalysisConfiguration0PropertiesOutputWithContext(ctx context.Context) IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput)
 }
 
-type IntermediateTablePopulationAnalysisConfigurationOutput struct{ *pulumi.OutputState }
+type IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput struct{ *pulumi.OutputState }
 
-func (IntermediateTablePopulationAnalysisConfigurationOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*IntermediateTablePopulationAnalysisConfiguration)(nil)).Elem()
+func (IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntermediateTablePopulationAnalysisConfiguration0Properties)(nil)).Elem()
 }
 
-func (o IntermediateTablePopulationAnalysisConfigurationOutput) ToIntermediateTablePopulationAnalysisConfigurationOutput() IntermediateTablePopulationAnalysisConfigurationOutput {
+func (o IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput) ToIntermediateTablePopulationAnalysisConfiguration0PropertiesOutput() IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput {
 	return o
 }
 
-func (o IntermediateTablePopulationAnalysisConfigurationOutput) ToIntermediateTablePopulationAnalysisConfigurationOutputWithContext(ctx context.Context) IntermediateTablePopulationAnalysisConfigurationOutput {
+func (o IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput) ToIntermediateTablePopulationAnalysisConfiguration0PropertiesOutputWithContext(ctx context.Context) IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput {
 	return o
 }
 
-func (o IntermediateTablePopulationAnalysisConfigurationOutput) SqlParameters() IntermediateTablePopulationAnalysisSqlParametersPtrOutput {
-	return o.ApplyT(func(v IntermediateTablePopulationAnalysisConfiguration) *IntermediateTablePopulationAnalysisSqlParameters {
+func (o IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput) SqlParameters() IntermediateTablePopulationAnalysisSqlParametersOutput {
+	return o.ApplyT(func(v IntermediateTablePopulationAnalysisConfiguration0Properties) IntermediateTablePopulationAnalysisSqlParameters {
 		return v.SqlParameters
-	}).(IntermediateTablePopulationAnalysisSqlParametersPtrOutput)
+	}).(IntermediateTablePopulationAnalysisSqlParametersOutput)
+}
+
+type IntermediateTablePopulationAnalysisConfiguration1Properties struct {
+	JobParameters IntermediateTablePopulationAnalysisJobParameters `pulumi:"jobParameters"`
+}
+
+// IntermediateTablePopulationAnalysisConfiguration1PropertiesInput is an input type that accepts IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs and IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput values.
+// You can construct a concrete instance of `IntermediateTablePopulationAnalysisConfiguration1PropertiesInput` via:
+//
+//	IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs{...}
+type IntermediateTablePopulationAnalysisConfiguration1PropertiesInput interface {
+	pulumi.Input
+
+	ToIntermediateTablePopulationAnalysisConfiguration1PropertiesOutput() IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput
+	ToIntermediateTablePopulationAnalysisConfiguration1PropertiesOutputWithContext(context.Context) IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput
+}
+
+type IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs struct {
+	JobParameters IntermediateTablePopulationAnalysisJobParametersInput `pulumi:"jobParameters"`
+}
+
+func (IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntermediateTablePopulationAnalysisConfiguration1Properties)(nil)).Elem()
+}
+
+func (i IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs) ToIntermediateTablePopulationAnalysisConfiguration1PropertiesOutput() IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput {
+	return i.ToIntermediateTablePopulationAnalysisConfiguration1PropertiesOutputWithContext(context.Background())
+}
+
+func (i IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs) ToIntermediateTablePopulationAnalysisConfiguration1PropertiesOutputWithContext(ctx context.Context) IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput)
+}
+
+type IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput struct{ *pulumi.OutputState }
+
+func (IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntermediateTablePopulationAnalysisConfiguration1Properties)(nil)).Elem()
+}
+
+func (o IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput) ToIntermediateTablePopulationAnalysisConfiguration1PropertiesOutput() IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput {
+	return o
+}
+
+func (o IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput) ToIntermediateTablePopulationAnalysisConfiguration1PropertiesOutputWithContext(ctx context.Context) IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput {
+	return o
+}
+
+func (o IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput) JobParameters() IntermediateTablePopulationAnalysisJobParametersOutput {
+	return o.ApplyT(func(v IntermediateTablePopulationAnalysisConfiguration1Properties) IntermediateTablePopulationAnalysisJobParameters {
+		return v.JobParameters
+	}).(IntermediateTablePopulationAnalysisJobParametersOutput)
+}
+
+type IntermediateTablePopulationAnalysisJobParameters struct {
+	AnalysisTemplateArn string `pulumi:"analysisTemplateArn"`
+}
+
+// IntermediateTablePopulationAnalysisJobParametersInput is an input type that accepts IntermediateTablePopulationAnalysisJobParametersArgs and IntermediateTablePopulationAnalysisJobParametersOutput values.
+// You can construct a concrete instance of `IntermediateTablePopulationAnalysisJobParametersInput` via:
+//
+//	IntermediateTablePopulationAnalysisJobParametersArgs{...}
+type IntermediateTablePopulationAnalysisJobParametersInput interface {
+	pulumi.Input
+
+	ToIntermediateTablePopulationAnalysisJobParametersOutput() IntermediateTablePopulationAnalysisJobParametersOutput
+	ToIntermediateTablePopulationAnalysisJobParametersOutputWithContext(context.Context) IntermediateTablePopulationAnalysisJobParametersOutput
+}
+
+type IntermediateTablePopulationAnalysisJobParametersArgs struct {
+	AnalysisTemplateArn pulumi.StringInput `pulumi:"analysisTemplateArn"`
+}
+
+func (IntermediateTablePopulationAnalysisJobParametersArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntermediateTablePopulationAnalysisJobParameters)(nil)).Elem()
+}
+
+func (i IntermediateTablePopulationAnalysisJobParametersArgs) ToIntermediateTablePopulationAnalysisJobParametersOutput() IntermediateTablePopulationAnalysisJobParametersOutput {
+	return i.ToIntermediateTablePopulationAnalysisJobParametersOutputWithContext(context.Background())
+}
+
+func (i IntermediateTablePopulationAnalysisJobParametersArgs) ToIntermediateTablePopulationAnalysisJobParametersOutputWithContext(ctx context.Context) IntermediateTablePopulationAnalysisJobParametersOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IntermediateTablePopulationAnalysisJobParametersOutput)
+}
+
+type IntermediateTablePopulationAnalysisJobParametersOutput struct{ *pulumi.OutputState }
+
+func (IntermediateTablePopulationAnalysisJobParametersOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IntermediateTablePopulationAnalysisJobParameters)(nil)).Elem()
+}
+
+func (o IntermediateTablePopulationAnalysisJobParametersOutput) ToIntermediateTablePopulationAnalysisJobParametersOutput() IntermediateTablePopulationAnalysisJobParametersOutput {
+	return o
+}
+
+func (o IntermediateTablePopulationAnalysisJobParametersOutput) ToIntermediateTablePopulationAnalysisJobParametersOutputWithContext(ctx context.Context) IntermediateTablePopulationAnalysisJobParametersOutput {
+	return o
+}
+
+func (o IntermediateTablePopulationAnalysisJobParametersOutput) AnalysisTemplateArn() pulumi.StringOutput {
+	return o.ApplyT(func(v IntermediateTablePopulationAnalysisJobParameters) string { return v.AnalysisTemplateArn }).(pulumi.StringOutput)
 }
 
 type IntermediateTablePopulationAnalysisSqlParameters struct {
@@ -7974,47 +8074,6 @@ func (i IntermediateTablePopulationAnalysisSqlParametersArgs) ToIntermediateTabl
 	return pulumi.ToOutputWithContext(ctx, i).(IntermediateTablePopulationAnalysisSqlParametersOutput)
 }
 
-func (i IntermediateTablePopulationAnalysisSqlParametersArgs) ToIntermediateTablePopulationAnalysisSqlParametersPtrOutput() IntermediateTablePopulationAnalysisSqlParametersPtrOutput {
-	return i.ToIntermediateTablePopulationAnalysisSqlParametersPtrOutputWithContext(context.Background())
-}
-
-func (i IntermediateTablePopulationAnalysisSqlParametersArgs) ToIntermediateTablePopulationAnalysisSqlParametersPtrOutputWithContext(ctx context.Context) IntermediateTablePopulationAnalysisSqlParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(IntermediateTablePopulationAnalysisSqlParametersOutput).ToIntermediateTablePopulationAnalysisSqlParametersPtrOutputWithContext(ctx)
-}
-
-// IntermediateTablePopulationAnalysisSqlParametersPtrInput is an input type that accepts IntermediateTablePopulationAnalysisSqlParametersArgs, IntermediateTablePopulationAnalysisSqlParametersPtr and IntermediateTablePopulationAnalysisSqlParametersPtrOutput values.
-// You can construct a concrete instance of `IntermediateTablePopulationAnalysisSqlParametersPtrInput` via:
-//
-//	        IntermediateTablePopulationAnalysisSqlParametersArgs{...}
-//
-//	or:
-//
-//	        nil
-type IntermediateTablePopulationAnalysisSqlParametersPtrInput interface {
-	pulumi.Input
-
-	ToIntermediateTablePopulationAnalysisSqlParametersPtrOutput() IntermediateTablePopulationAnalysisSqlParametersPtrOutput
-	ToIntermediateTablePopulationAnalysisSqlParametersPtrOutputWithContext(context.Context) IntermediateTablePopulationAnalysisSqlParametersPtrOutput
-}
-
-type intermediateTablePopulationAnalysisSqlParametersPtrType IntermediateTablePopulationAnalysisSqlParametersArgs
-
-func IntermediateTablePopulationAnalysisSqlParametersPtr(v *IntermediateTablePopulationAnalysisSqlParametersArgs) IntermediateTablePopulationAnalysisSqlParametersPtrInput {
-	return (*intermediateTablePopulationAnalysisSqlParametersPtrType)(v)
-}
-
-func (*intermediateTablePopulationAnalysisSqlParametersPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**IntermediateTablePopulationAnalysisSqlParameters)(nil)).Elem()
-}
-
-func (i *intermediateTablePopulationAnalysisSqlParametersPtrType) ToIntermediateTablePopulationAnalysisSqlParametersPtrOutput() IntermediateTablePopulationAnalysisSqlParametersPtrOutput {
-	return i.ToIntermediateTablePopulationAnalysisSqlParametersPtrOutputWithContext(context.Background())
-}
-
-func (i *intermediateTablePopulationAnalysisSqlParametersPtrType) ToIntermediateTablePopulationAnalysisSqlParametersPtrOutputWithContext(ctx context.Context) IntermediateTablePopulationAnalysisSqlParametersPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(IntermediateTablePopulationAnalysisSqlParametersPtrOutput)
-}
-
 type IntermediateTablePopulationAnalysisSqlParametersOutput struct{ *pulumi.OutputState }
 
 func (IntermediateTablePopulationAnalysisSqlParametersOutput) ElementType() reflect.Type {
@@ -8029,64 +8088,12 @@ func (o IntermediateTablePopulationAnalysisSqlParametersOutput) ToIntermediateTa
 	return o
 }
 
-func (o IntermediateTablePopulationAnalysisSqlParametersOutput) ToIntermediateTablePopulationAnalysisSqlParametersPtrOutput() IntermediateTablePopulationAnalysisSqlParametersPtrOutput {
-	return o.ToIntermediateTablePopulationAnalysisSqlParametersPtrOutputWithContext(context.Background())
-}
-
-func (o IntermediateTablePopulationAnalysisSqlParametersOutput) ToIntermediateTablePopulationAnalysisSqlParametersPtrOutputWithContext(ctx context.Context) IntermediateTablePopulationAnalysisSqlParametersPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v IntermediateTablePopulationAnalysisSqlParameters) *IntermediateTablePopulationAnalysisSqlParameters {
-		return &v
-	}).(IntermediateTablePopulationAnalysisSqlParametersPtrOutput)
-}
-
 func (o IntermediateTablePopulationAnalysisSqlParametersOutput) AnalysisTemplateArn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IntermediateTablePopulationAnalysisSqlParameters) *string { return v.AnalysisTemplateArn }).(pulumi.StringPtrOutput)
 }
 
 func (o IntermediateTablePopulationAnalysisSqlParametersOutput) QueryString() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v IntermediateTablePopulationAnalysisSqlParameters) *string { return v.QueryString }).(pulumi.StringPtrOutput)
-}
-
-type IntermediateTablePopulationAnalysisSqlParametersPtrOutput struct{ *pulumi.OutputState }
-
-func (IntermediateTablePopulationAnalysisSqlParametersPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**IntermediateTablePopulationAnalysisSqlParameters)(nil)).Elem()
-}
-
-func (o IntermediateTablePopulationAnalysisSqlParametersPtrOutput) ToIntermediateTablePopulationAnalysisSqlParametersPtrOutput() IntermediateTablePopulationAnalysisSqlParametersPtrOutput {
-	return o
-}
-
-func (o IntermediateTablePopulationAnalysisSqlParametersPtrOutput) ToIntermediateTablePopulationAnalysisSqlParametersPtrOutputWithContext(ctx context.Context) IntermediateTablePopulationAnalysisSqlParametersPtrOutput {
-	return o
-}
-
-func (o IntermediateTablePopulationAnalysisSqlParametersPtrOutput) Elem() IntermediateTablePopulationAnalysisSqlParametersOutput {
-	return o.ApplyT(func(v *IntermediateTablePopulationAnalysisSqlParameters) IntermediateTablePopulationAnalysisSqlParameters {
-		if v != nil {
-			return *v
-		}
-		var ret IntermediateTablePopulationAnalysisSqlParameters
-		return ret
-	}).(IntermediateTablePopulationAnalysisSqlParametersOutput)
-}
-
-func (o IntermediateTablePopulationAnalysisSqlParametersPtrOutput) AnalysisTemplateArn() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *IntermediateTablePopulationAnalysisSqlParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.AnalysisTemplateArn
-	}).(pulumi.StringPtrOutput)
-}
-
-func (o IntermediateTablePopulationAnalysisSqlParametersPtrOutput) QueryString() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *IntermediateTablePopulationAnalysisSqlParameters) *string {
-		if v == nil {
-			return nil
-		}
-		return v.QueryString
-	}).(pulumi.StringPtrOutput)
 }
 
 type IntermediateTableTag struct {
@@ -10589,9 +10596,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*IntermediateTableDifferentialPrivacyColumnArrayInput)(nil)).Elem(), IntermediateTableDifferentialPrivacyColumnArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntermediateTableOutputColumnThresholdInput)(nil)).Elem(), IntermediateTableOutputColumnThresholdArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntermediateTableOutputColumnThresholdArrayInput)(nil)).Elem(), IntermediateTableOutputColumnThresholdArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*IntermediateTablePopulationAnalysisConfigurationInput)(nil)).Elem(), IntermediateTablePopulationAnalysisConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntermediateTablePopulationAnalysisConfiguration0PropertiesInput)(nil)).Elem(), IntermediateTablePopulationAnalysisConfiguration0PropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntermediateTablePopulationAnalysisConfiguration1PropertiesInput)(nil)).Elem(), IntermediateTablePopulationAnalysisConfiguration1PropertiesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IntermediateTablePopulationAnalysisJobParametersInput)(nil)).Elem(), IntermediateTablePopulationAnalysisJobParametersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IntermediateTablePopulationAnalysisSqlParametersInput)(nil)).Elem(), IntermediateTablePopulationAnalysisSqlParametersArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*IntermediateTablePopulationAnalysisSqlParametersPtrInput)(nil)).Elem(), IntermediateTablePopulationAnalysisSqlParametersArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MembershipJobComputePaymentConfigInput)(nil)).Elem(), MembershipJobComputePaymentConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MembershipJobComputePaymentConfigPtrInput)(nil)).Elem(), MembershipJobComputePaymentConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MembershipMlPaymentConfigInput)(nil)).Elem(), MembershipMlPaymentConfigArgs{})
@@ -10751,9 +10759,10 @@ func init() {
 	pulumi.RegisterOutputType(IntermediateTableDifferentialPrivacyColumnArrayOutput{})
 	pulumi.RegisterOutputType(IntermediateTableOutputColumnThresholdOutput{})
 	pulumi.RegisterOutputType(IntermediateTableOutputColumnThresholdArrayOutput{})
-	pulumi.RegisterOutputType(IntermediateTablePopulationAnalysisConfigurationOutput{})
+	pulumi.RegisterOutputType(IntermediateTablePopulationAnalysisConfiguration0PropertiesOutput{})
+	pulumi.RegisterOutputType(IntermediateTablePopulationAnalysisConfiguration1PropertiesOutput{})
+	pulumi.RegisterOutputType(IntermediateTablePopulationAnalysisJobParametersOutput{})
 	pulumi.RegisterOutputType(IntermediateTablePopulationAnalysisSqlParametersOutput{})
-	pulumi.RegisterOutputType(IntermediateTablePopulationAnalysisSqlParametersPtrOutput{})
 	pulumi.RegisterOutputType(MembershipJobComputePaymentConfigOutput{})
 	pulumi.RegisterOutputType(MembershipJobComputePaymentConfigPtrOutput{})
 	pulumi.RegisterOutputType(MembershipMlPaymentConfigOutput{})

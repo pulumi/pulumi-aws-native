@@ -33,6 +33,7 @@ export interface GetVectorBucketResult {
      * Example: `2024-12-21T10:30:00Z`
      */
     readonly creationTime?: string;
+    readonly loggingConfiguration?: outputs.s3vectors.VectorBucketLoggingConfiguration;
     /**
      * User tags (key-value pairs) to associate with the vector bucket.
      */

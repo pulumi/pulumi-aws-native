@@ -21,6 +21,8 @@ __all__ = [
     'AlertQueryLanguage',
     'AlertTargetType',
     'AlertTriggerStateValuesItem',
+    'AnomalyDetectorMetricConfigurationAdaptationSpeed',
+    'AnomalyDetectorMetricConfigurationOutlierFilteringStrength',
     'DomainAccessGrantForOrganizationGrantType',
     'DomainAccessGrantForOrganizationOrganizationAccessGrantPrincipalPrincipalType',
     'DomainAccessGrantForOrganizationPermission',
@@ -174,6 +176,20 @@ class AlertTriggerStateValuesItem(_builtins.str, Enum):
     WARNING = "WARNING"
     CRITICAL = "CRITICAL"
     NODATA = "NODATA"
+
+
+@pulumi.type_token("aws-native:cloudwatch:AnomalyDetectorMetricConfigurationAdaptationSpeed")
+class AnomalyDetectorMetricConfigurationAdaptationSpeed(_builtins.str, Enum):
+    FAST = "FAST"
+    NORMAL = "NORMAL"
+    SLOW = "SLOW"
+
+
+@pulumi.type_token("aws-native:cloudwatch:AnomalyDetectorMetricConfigurationOutlierFilteringStrength")
+class AnomalyDetectorMetricConfigurationOutlierFilteringStrength(_builtins.str, Enum):
+    MINIMAL = "MINIMAL"
+    MODERATE = "MODERATE"
+    STRICT = "STRICT"
 
 
 @pulumi.type_token("aws-native:cloudwatch:DomainAccessGrantForOrganizationGrantType")

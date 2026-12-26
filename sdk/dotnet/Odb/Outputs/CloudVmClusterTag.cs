@@ -23,13 +23,13 @@ namespace Pulumi.AwsNative.Odb.Outputs
         /// <summary>
         /// The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
         /// </summary>
-        public readonly string? Value;
+        public readonly string Value;
 
         [OutputConstructor]
         private CloudVmClusterTag(
             string key,
 
-            string? value)
+            string value)
         {
             Key = key;
             Value = value;

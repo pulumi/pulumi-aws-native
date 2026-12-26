@@ -106,6 +106,12 @@
         "Password" : {
           "description" : "The user's password.",
           "type" : "string"
+        },
+        "MaxSigninSessionDuration" : {
+          "description" : "",
+          "type" : "integer",
+          "minimum" : 3600,
+          "maximum" : 7776000
         }
       },
       "required" : [ "Password" ]

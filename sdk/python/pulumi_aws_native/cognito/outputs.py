@@ -28,6 +28,7 @@ __all__ = [
     'LogDeliveryConfigurationLogConfiguration',
     'LogDeliveryConfigurationS3Configuration',
     'ManagedLoginBrandingAssetType',
+    'TermsLinksType',
     'UserPoolAccountRecoverySetting',
     'UserPoolAcrConfiguration',
     'UserPoolAcrLevelConfig',
@@ -610,6 +611,12 @@ class ManagedLoginBrandingAssetType(dict):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "resource_id")
+
+
+@pulumi.output_type
+class TermsLinksType(dict):
+    def __init__(__self__):
+        pass
 
 
 @pulumi.output_type

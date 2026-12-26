@@ -192,6 +192,8 @@ __all__ = [
     'RuleAssignSlaActionArgsDict',
     'RuleAssignSlaActionCaseSlaConfigurationPropertiesArgs',
     'RuleAssignSlaActionCaseSlaConfigurationPropertiesArgsDict',
+    'RuleAutoEvaluationParticipantSelectionArgs',
+    'RuleAutoEvaluationParticipantSelectionArgsDict',
     'RuleCreateCaseActionArgs',
     'RuleCreateCaseActionArgsDict',
     'RuleEndAssociatedTasksActionArgs',
@@ -3409,17 +3411,21 @@ class EvaluationFormTargetConfigurationArgsDict(TypedDict):
     """
     The contact interaction type for this evaluation form.
     """
+    automated_participant_role: NotRequired[pulumi.Input[Optional['EvaluationFormTargetConfigurationAutomatedParticipantRole']]]
 
 @pulumi.input_type
 class EvaluationFormTargetConfigurationArgs:
     def __init__(__self__, *,
-                 contact_interaction_type: pulumi.Input['EvaluationFormTargetConfigurationContactInteractionType']):
+                 contact_interaction_type: pulumi.Input['EvaluationFormTargetConfigurationContactInteractionType'],
+                 automated_participant_role: pulumi.Input[Optional['EvaluationFormTargetConfigurationAutomatedParticipantRole']] = None):
         """
         Configuration that specifies the target for an evaluation form.
 
         :param pulumi.Input['EvaluationFormTargetConfigurationContactInteractionType'] contact_interaction_type: The contact interaction type for this evaluation form.
         """
         pulumi.set(__self__, "contact_interaction_type", contact_interaction_type)
+        if automated_participant_role is not None:
+            pulumi.set(__self__, "automated_participant_role", automated_participant_role)
 
     @_builtins.property
     @pulumi.getter(name="contactInteractionType")
@@ -3432,6 +3438,15 @@ class EvaluationFormTargetConfigurationArgs:
     @contact_interaction_type.setter
     def contact_interaction_type(self, value: pulumi.Input['EvaluationFormTargetConfigurationContactInteractionType']):
         pulumi.set(self, "contact_interaction_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="automatedParticipantRole")
+    def automated_participant_role(self) -> pulumi.Input[Optional['EvaluationFormTargetConfigurationAutomatedParticipantRole']]:
+        return pulumi.get(self, "automated_participant_role")
+
+    @automated_participant_role.setter
+    def automated_participant_role(self, value: pulumi.Input[Optional['EvaluationFormTargetConfigurationAutomatedParticipantRole']]):
+        pulumi.set(self, "automated_participant_role", value)
 
 
 class EvaluationFormTextQuestionAutomationArgsDict(TypedDict):
@@ -6022,6 +6037,73 @@ class RuleAssignSlaActionCaseSlaConfigurationPropertiesArgs:
         pulumi.set(self, "target_field_values", value)
 
 
+class RuleAutoEvaluationParticipantSelectionArgsDict(TypedDict):
+    participant_type: pulumi.Input['RuleAutoEvaluationParticipantSelectionParticipantType']
+    """
+    The type of automated participant to evaluate.
+    """
+    selection_mode: pulumi.Input['RuleAutoEvaluationParticipantSelectionSelectionMode']
+    """
+    Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+    """
+    participant_identifiers: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+    """
+
+@pulumi.input_type
+class RuleAutoEvaluationParticipantSelectionArgs:
+    def __init__(__self__, *,
+                 participant_type: pulumi.Input['RuleAutoEvaluationParticipantSelectionParticipantType'],
+                 selection_mode: pulumi.Input['RuleAutoEvaluationParticipantSelectionSelectionMode'],
+                 participant_identifiers: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
+        """
+        :param pulumi.Input['RuleAutoEvaluationParticipantSelectionParticipantType'] participant_type: The type of automated participant to evaluate.
+        :param pulumi.Input['RuleAutoEvaluationParticipantSelectionSelectionMode'] selection_mode: Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] participant_identifiers: The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+        """
+        pulumi.set(__self__, "participant_type", participant_type)
+        pulumi.set(__self__, "selection_mode", selection_mode)
+        if participant_identifiers is not None:
+            pulumi.set(__self__, "participant_identifiers", participant_identifiers)
+
+    @_builtins.property
+    @pulumi.getter(name="participantType")
+    def participant_type(self) -> pulumi.Input['RuleAutoEvaluationParticipantSelectionParticipantType']:
+        """
+        The type of automated participant to evaluate.
+        """
+        return pulumi.get(self, "participant_type")
+
+    @participant_type.setter
+    def participant_type(self, value: pulumi.Input['RuleAutoEvaluationParticipantSelectionParticipantType']):
+        pulumi.set(self, "participant_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="selectionMode")
+    def selection_mode(self) -> pulumi.Input['RuleAutoEvaluationParticipantSelectionSelectionMode']:
+        """
+        Whether to evaluate all participants of the given type (ALL) or only the participants listed in ParticipantIdentifiers (SPECIFIC).
+        """
+        return pulumi.get(self, "selection_mode")
+
+    @selection_mode.setter
+    def selection_mode(self, value: pulumi.Input['RuleAutoEvaluationParticipantSelectionSelectionMode']):
+        pulumi.set(self, "selection_mode", value)
+
+    @_builtins.property
+    @pulumi.getter(name="participantIdentifiers")
+    def participant_identifiers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The identifiers of the participants to evaluate. Required for SPECIFIC and not allowed for ALL. Use the AI agent ID or the Lex bot alias ID, without a version qualifier.
+        """
+        return pulumi.get(self, "participant_identifiers")
+
+    @participant_identifiers.setter
+    def participant_identifiers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "participant_identifiers", value)
+
+
 class RuleCreateCaseActionArgsDict(TypedDict):
     fields: pulumi.Input[Sequence[pulumi.Input['RuleFieldArgsDict']]]
     template_id: pulumi.Input[_builtins.str]
@@ -6852,12 +6934,16 @@ class RuleSlaTargetFieldValueArgs:
 
 class RuleSubmitAutoEvaluationActionArgsDict(TypedDict):
     evaluation_form_arn: pulumi.Input[_builtins.str]
+    participant_selection: NotRequired[pulumi.Input[Optional['RuleAutoEvaluationParticipantSelectionArgsDict']]]
 
 @pulumi.input_type
 class RuleSubmitAutoEvaluationActionArgs:
     def __init__(__self__, *,
-                 evaluation_form_arn: pulumi.Input[_builtins.str]):
+                 evaluation_form_arn: pulumi.Input[_builtins.str],
+                 participant_selection: pulumi.Input[Optional['RuleAutoEvaluationParticipantSelectionArgs']] = None):
         pulumi.set(__self__, "evaluation_form_arn", evaluation_form_arn)
+        if participant_selection is not None:
+            pulumi.set(__self__, "participant_selection", participant_selection)
 
     @_builtins.property
     @pulumi.getter(name="evaluationFormArn")
@@ -6867,6 +6953,15 @@ class RuleSubmitAutoEvaluationActionArgs:
     @evaluation_form_arn.setter
     def evaluation_form_arn(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "evaluation_form_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="participantSelection")
+    def participant_selection(self) -> pulumi.Input[Optional['RuleAutoEvaluationParticipantSelectionArgs']]:
+        return pulumi.get(self, "participant_selection")
+
+    @participant_selection.setter
+    def participant_selection(self, value: pulumi.Input[Optional['RuleAutoEvaluationParticipantSelectionArgs']]):
+        pulumi.set(self, "participant_selection", value)
 
 
 class RuleTaskActionArgsDict(TypedDict):

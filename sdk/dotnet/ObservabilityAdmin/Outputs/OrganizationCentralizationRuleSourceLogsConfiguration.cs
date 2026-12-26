@@ -13,6 +13,10 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Outputs
     [OutputType]
     public sealed class OrganizationCentralizationRuleSourceLogsConfiguration
     {
+        /// <summary>
+        /// Specifies whether this centralization rule centralizes log events with data protection applied. When ENABLED, the rule centralizes the masked log events, and you can't unmask them in the destination account. When not specified or DISABLED, the rule centralizes the original log events. The setting applies only to log events centralized after you enable it.
+        /// </summary>
+        public readonly Pulumi.AwsNative.ObservabilityAdmin.OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection? CentralizeWithDataProtection;
         public readonly string? DataSourceSelectionCriteria;
         /// <summary>
         /// A strategy determining whether to centralize source log groups that are encrypted with customer managed KMS keys (CMK). ALLOW will consider CMK encrypted source log groups for centralization while SKIP will skip CMK encrypted source log groups from centralization.
@@ -25,12 +29,15 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Outputs
 
         [OutputConstructor]
         private OrganizationCentralizationRuleSourceLogsConfiguration(
+            Pulumi.AwsNative.ObservabilityAdmin.OrganizationCentralizationRuleSourceLogsConfigurationCentralizeWithDataProtection? centralizeWithDataProtection,
+
             string? dataSourceSelectionCriteria,
 
             Pulumi.AwsNative.ObservabilityAdmin.OrganizationCentralizationRuleSourceLogsConfigurationEncryptedLogGroupStrategy encryptedLogGroupStrategy,
 
             string? logGroupSelectionCriteria)
         {
+            CentralizeWithDataProtection = centralizeWithDataProtection;
             DataSourceSelectionCriteria = dataSourceSelectionCriteria;
             EncryptedLogGroupStrategy = encryptedLogGroupStrategy;
             LogGroupSelectionCriteria = logGroupSelectionCriteria;

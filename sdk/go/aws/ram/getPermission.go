@@ -38,6 +38,8 @@ type LookupPermissionResult struct {
 	// - *AWS_MANAGED_PERMISSION* – AWS created and manages this managed permission. You can associate it with your resource shares, but you can't modify it.
 	// - *CUSTOMER_MANAGED_PERMISSION* – You, or another principal in your account created this managed permission. You can associate it with your resource shares and create new versions that have different permissions.
 	PermissionType *string `pulumi:"permissionType"`
+	// The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+	Status *string `pulumi:"status"`
 	// Specifies a list of one or more tag key and value pairs to attach to the permission.
 	Tags []aws.Tag `pulumi:"tags"`
 	// Version of the permission.
@@ -88,6 +90,11 @@ func (o LookupPermissionResultOutput) IsResourceTypeDefault() pulumi.BoolPtrOutp
 // - *CUSTOMER_MANAGED_PERMISSION* – You, or another principal in your account created this managed permission. You can associate it with your resource shares and create new versions that have different permissions.
 func (o LookupPermissionResultOutput) PermissionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupPermissionResult) *string { return v.PermissionType }).(pulumi.StringPtrOutput)
+}
+
+// The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+func (o LookupPermissionResultOutput) Status() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupPermissionResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
 // Specifies a list of one or more tag key and value pairs to attach to the permission.

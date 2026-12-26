@@ -238,6 +238,8 @@ __all__ = [
     'ProjectEnvironmentConfigurationUserParameterArgsDict',
     'ProjectEnvironmentParameterArgs',
     'ProjectEnvironmentParameterArgsDict',
+    'ProjectEnvironmentResolvedAccountArgs',
+    'ProjectEnvironmentResolvedAccountArgsDict',
     'ProjectMemberArgs',
     'ProjectMemberArgsDict',
     'ProjectMembershipAssignmentArgs',
@@ -4130,6 +4132,7 @@ class PolicyGrantUserPolicyGrantPrincipal1PropertiesArgs:
 
 
 class ProjectEnvironmentConfigurationUserParameterArgsDict(TypedDict):
+    environment_blueprint_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     environment_configuration_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The environment configuration name.
@@ -4142,24 +4145,40 @@ class ProjectEnvironmentConfigurationUserParameterArgsDict(TypedDict):
     """
     The environment parameters.
     """
+    environment_resolved_account: NotRequired[pulumi.Input[Optional['ProjectEnvironmentResolvedAccountArgsDict']]]
 
 @pulumi.input_type
 class ProjectEnvironmentConfigurationUserParameterArgs:
     def __init__(__self__, *,
+                 environment_blueprint_id: pulumi.Input[Optional[_builtins.str]] = None,
                  environment_configuration_name: pulumi.Input[Optional[_builtins.str]] = None,
                  environment_id: pulumi.Input[Optional[_builtins.str]] = None,
-                 environment_parameters: pulumi.Input[Optional[Sequence[pulumi.Input['ProjectEnvironmentParameterArgs']]]] = None):
+                 environment_parameters: pulumi.Input[Optional[Sequence[pulumi.Input['ProjectEnvironmentParameterArgs']]]] = None,
+                 environment_resolved_account: pulumi.Input[Optional['ProjectEnvironmentResolvedAccountArgs']] = None):
         """
         :param pulumi.Input[_builtins.str] environment_configuration_name: The environment configuration name.
         :param pulumi.Input[_builtins.str] environment_id: The ID of the environment.
         :param pulumi.Input[Sequence[pulumi.Input['ProjectEnvironmentParameterArgs']]] environment_parameters: The environment parameters.
         """
+        if environment_blueprint_id is not None:
+            pulumi.set(__self__, "environment_blueprint_id", environment_blueprint_id)
         if environment_configuration_name is not None:
             pulumi.set(__self__, "environment_configuration_name", environment_configuration_name)
         if environment_id is not None:
             pulumi.set(__self__, "environment_id", environment_id)
         if environment_parameters is not None:
             pulumi.set(__self__, "environment_parameters", environment_parameters)
+        if environment_resolved_account is not None:
+            pulumi.set(__self__, "environment_resolved_account", environment_resolved_account)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentBlueprintId")
+    def environment_blueprint_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "environment_blueprint_id")
+
+    @environment_blueprint_id.setter
+    def environment_blueprint_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "environment_blueprint_id", value)
 
     @_builtins.property
     @pulumi.getter(name="environmentConfigurationName")
@@ -4196,6 +4215,15 @@ class ProjectEnvironmentConfigurationUserParameterArgs:
     @environment_parameters.setter
     def environment_parameters(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ProjectEnvironmentParameterArgs']]]]):
         pulumi.set(self, "environment_parameters", value)
+
+    @_builtins.property
+    @pulumi.getter(name="environmentResolvedAccount")
+    def environment_resolved_account(self) -> pulumi.Input[Optional['ProjectEnvironmentResolvedAccountArgs']]:
+        return pulumi.get(self, "environment_resolved_account")
+
+    @environment_resolved_account.setter
+    def environment_resolved_account(self, value: pulumi.Input[Optional['ProjectEnvironmentResolvedAccountArgs']]):
+        pulumi.set(self, "environment_resolved_account", value)
 
 
 class ProjectEnvironmentParameterArgsDict(TypedDict):
@@ -4245,6 +4273,50 @@ class ProjectEnvironmentParameterArgs:
     @value.setter
     def value(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "value", value)
+
+
+class ProjectEnvironmentResolvedAccountArgsDict(TypedDict):
+    aws_account_id: pulumi.Input[_builtins.str]
+    region_name: pulumi.Input[_builtins.str]
+    source_account_pool_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+
+@pulumi.input_type
+class ProjectEnvironmentResolvedAccountArgs:
+    def __init__(__self__, *,
+                 aws_account_id: pulumi.Input[_builtins.str],
+                 region_name: pulumi.Input[_builtins.str],
+                 source_account_pool_id: pulumi.Input[Optional[_builtins.str]] = None):
+        pulumi.set(__self__, "aws_account_id", aws_account_id)
+        pulumi.set(__self__, "region_name", region_name)
+        if source_account_pool_id is not None:
+            pulumi.set(__self__, "source_account_pool_id", source_account_pool_id)
+
+    @_builtins.property
+    @pulumi.getter(name="awsAccountId")
+    def aws_account_id(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "aws_account_id")
+
+    @aws_account_id.setter
+    def aws_account_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "aws_account_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="regionName")
+    def region_name(self) -> pulumi.Input[_builtins.str]:
+        return pulumi.get(self, "region_name")
+
+    @region_name.setter
+    def region_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "region_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sourceAccountPoolId")
+    def source_account_pool_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        return pulumi.get(self, "source_account_pool_id")
+
+    @source_account_pool_id.setter
+    def source_account_pool_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "source_account_pool_id", value)
 
 
 class ProjectMemberArgsDict(TypedDict):

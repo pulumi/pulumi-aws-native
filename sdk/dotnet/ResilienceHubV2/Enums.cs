@@ -201,4 +201,67 @@ namespace Pulumi.AwsNative.ResilienceHubV2
 
         public override string ToString() => _value;
     }
+
+    /// <summary>
+    /// How a test run created from the template is evaluated.
+    /// </summary>
+    [EnumType]
+    public readonly struct TestTemplateEvaluationCriteria : IEquatable<TestTemplateEvaluationCriteria>
+    {
+        private readonly string _value;
+
+        private TestTemplateEvaluationCriteria(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static TestTemplateEvaluationCriteria Rto { get; } = new TestTemplateEvaluationCriteria("RTO");
+        public static TestTemplateEvaluationCriteria SustainedHealth { get; } = new TestTemplateEvaluationCriteria("SUSTAINED_HEALTH");
+
+        public static bool operator ==(TestTemplateEvaluationCriteria left, TestTemplateEvaluationCriteria right) => left.Equals(right);
+        public static bool operator !=(TestTemplateEvaluationCriteria left, TestTemplateEvaluationCriteria right) => !left.Equals(right);
+
+        public static explicit operator string(TestTemplateEvaluationCriteria value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is TestTemplateEvaluationCriteria other && Equals(other);
+        public bool Equals(TestTemplateEvaluationCriteria other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
+    /// The boundary of the tests created from the template.
+    /// </summary>
+    [EnumType]
+    public readonly struct TestTemplateTestBoundary : IEquatable<TestTemplateTestBoundary>
+    {
+        private readonly string _value;
+
+        private TestTemplateTestBoundary(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static TestTemplateTestBoundary AvailabilityZone { get; } = new TestTemplateTestBoundary("AVAILABILITY_ZONE");
+        public static TestTemplateTestBoundary Region { get; } = new TestTemplateTestBoundary("REGION");
+        public static TestTemplateTestBoundary MultiRegion { get; } = new TestTemplateTestBoundary("MULTI_REGION");
+
+        public static bool operator ==(TestTemplateTestBoundary left, TestTemplateTestBoundary right) => left.Equals(right);
+        public static bool operator !=(TestTemplateTestBoundary left, TestTemplateTestBoundary right) => !left.Equals(right);
+
+        public static explicit operator string(TestTemplateTestBoundary value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is TestTemplateTestBoundary other && Equals(other);
+        public bool Equals(TestTemplateTestBoundary other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
 }

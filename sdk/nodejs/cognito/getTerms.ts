@@ -39,7 +39,7 @@ export interface GetTermsResult {
      *
      * For example, `"cognito:default": "https://terms.example.com", "cognito:spanish": "https://terms.example.com/es"` .
      */
-    readonly links?: {[key: string]: string};
+    readonly links?: outputs.cognito.TermsLinksType;
     /**
      * The ID of the terms documents.
      */

@@ -141,6 +141,7 @@ export class LifecyclePolicy extends pulumi.CustomResource {
      * **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
      */
     declare public readonly createInterval: pulumi.Output<number | undefined>;
+    declare public readonly crossRegionCopyConfiguration: pulumi.Output<outputs.dlm.LifecyclePolicyCrossRegionCopyConfiguration | undefined>;
     /**
      * *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
      */
@@ -165,6 +166,12 @@ export class LifecyclePolicy extends pulumi.CustomResource {
      * **[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.
      */
     declare public readonly extendDeletion: pulumi.Output<boolean | undefined>;
+    /**
+     * The policy classification. Currently supported values:
+     *
+     * * `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
+     */
+    declare public readonly policyClass: pulumi.Output<string | undefined>;
     /**
      * The configuration details of the lifecycle policy.
      *
@@ -201,12 +208,14 @@ export class LifecyclePolicy extends pulumi.CustomResource {
         if (!opts.id) {
             resourceInputs["copyTags"] = args?.copyTags;
             resourceInputs["createInterval"] = args?.createInterval;
+            resourceInputs["crossRegionCopyConfiguration"] = args?.crossRegionCopyConfiguration;
             resourceInputs["crossRegionCopyTargets"] = args?.crossRegionCopyTargets;
             resourceInputs["defaultPolicy"] = args?.defaultPolicy;
             resourceInputs["description"] = args?.description;
             resourceInputs["exclusions"] = args?.exclusions;
             resourceInputs["executionRoleArn"] = args?.executionRoleArn;
             resourceInputs["extendDeletion"] = args?.extendDeletion;
+            resourceInputs["policyClass"] = args?.policyClass;
             resourceInputs["policyDetails"] = args?.policyDetails;
             resourceInputs["retainInterval"] = args?.retainInterval;
             resourceInputs["state"] = args?.state;
@@ -217,12 +226,14 @@ export class LifecyclePolicy extends pulumi.CustomResource {
             resourceInputs["arn"] = undefined /*out*/;
             resourceInputs["copyTags"] = undefined /*out*/;
             resourceInputs["createInterval"] = undefined /*out*/;
+            resourceInputs["crossRegionCopyConfiguration"] = undefined /*out*/;
             resourceInputs["crossRegionCopyTargets"] = undefined /*out*/;
             resourceInputs["defaultPolicy"] = undefined /*out*/;
             resourceInputs["description"] = undefined /*out*/;
             resourceInputs["exclusions"] = undefined /*out*/;
             resourceInputs["executionRoleArn"] = undefined /*out*/;
             resourceInputs["extendDeletion"] = undefined /*out*/;
+            resourceInputs["policyClass"] = undefined /*out*/;
             resourceInputs["policyDetails"] = undefined /*out*/;
             resourceInputs["policyId"] = undefined /*out*/;
             resourceInputs["retainInterval"] = undefined /*out*/;
@@ -230,6 +241,8 @@ export class LifecyclePolicy extends pulumi.CustomResource {
             resourceInputs["tags"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
+        const replaceOnChanges = { replaceOnChanges: ["policyClass"] };
+        opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(LifecyclePolicy.__pulumiType, name, resourceInputs, opts);
     }
 }
@@ -246,6 +259,7 @@ export interface LifecyclePolicyArgs {
      * **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
      */
     createInterval?: pulumi.Input<number | undefined>;
+    crossRegionCopyConfiguration?: pulumi.Input<inputs.dlm.LifecyclePolicyCrossRegionCopyConfigurationArgs | undefined>;
     /**
      * *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
      */
@@ -270,6 +284,12 @@ export interface LifecyclePolicyArgs {
      * **[Default policies only]** Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.
      */
     extendDeletion?: pulumi.Input<boolean | undefined>;
+    /**
+     * The policy classification. Currently supported values:
+     *
+     * * `MULTI_AVAILABILITY_ZONE_POLICY` — Creates a Multi-Availability Zone (Multi-AZ) policy that takes a snapshot every 15 minutes of each eligible Multi-AZ volume in the Region and retains only the most recent snapshot. Only one Multi-AZ policy can exist per Region. Cannot be combined with `PolicyDetails` or `DefaultPolicy`.
+     */
+    policyClass?: pulumi.Input<string | undefined>;
     /**
      * The configuration details of the lifecycle policy.
      *

@@ -1129,6 +1129,36 @@ namespace Pulumi.AwsNative.CustomerProfiles
     }
 
     /// <summary>
+    /// The intent domain the intent definition applies to.
+    /// </summary>
+    [EnumType]
+    public readonly struct IntentDefinitionIntentDomain : IEquatable<IntentDefinitionIntentDomain>
+    {
+        private readonly string _value;
+
+        private IntentDefinitionIntentDomain(string value)
+        {
+            _value = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        public static IntentDefinitionIntentDomain Default { get; } = new IntentDefinitionIntentDomain("DEFAULT");
+
+        public static bool operator ==(IntentDefinitionIntentDomain left, IntentDefinitionIntentDomain right) => left.Equals(right);
+        public static bool operator !=(IntentDefinitionIntentDomain left, IntentDefinitionIntentDomain right) => !left.Equals(right);
+
+        public static explicit operator string(IntentDefinitionIntentDomain value) => value._value;
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override bool Equals(object? obj) => obj is IntentDefinitionIntentDomain other && Equals(other);
+        public bool Equals(IntentDefinitionIntentDomain other) => string.Equals(_value, other._value, StringComparison.Ordinal);
+
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public override int GetHashCode() => _value?.GetHashCode() ?? 0;
+
+        public override string ToString() => _value;
+    }
+
+    /// <summary>
     /// The content type of the field. Used for determining equality when searching.
     /// </summary>
     [EnumType]

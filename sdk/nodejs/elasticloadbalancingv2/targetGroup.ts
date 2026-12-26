@@ -104,6 +104,14 @@ export class TargetGroup extends pulumi.CustomResource {
      */
     declare public readonly protocolVersion: pulumi.Output<string | undefined>;
     /**
+     * The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+     */
+    declare public readonly quicCidEncryption: pulumi.Output<outputs.elasticloadbalancingv2.TargetGroupQuicCidEncryption | undefined>;
+    /**
+     * Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
+     */
+    declare public readonly quicCidEncryptionEnabled: pulumi.Output<boolean | undefined>;
+    /**
      * The tags.
      */
     declare public readonly tags: pulumi.Output<outputs.Tag[] | undefined>;
@@ -168,6 +176,8 @@ export class TargetGroup extends pulumi.CustomResource {
             resourceInputs["port"] = args?.port;
             resourceInputs["protocol"] = args?.protocol;
             resourceInputs["protocolVersion"] = args?.protocolVersion;
+            resourceInputs["quicCidEncryption"] = args?.quicCidEncryption;
+            resourceInputs["quicCidEncryptionEnabled"] = args?.quicCidEncryptionEnabled;
             resourceInputs["tags"] = args?.tags;
             resourceInputs["targetControlPort"] = args?.targetControlPort;
             resourceInputs["targetGroupAttributes"] = args?.targetGroupAttributes;
@@ -194,6 +204,8 @@ export class TargetGroup extends pulumi.CustomResource {
             resourceInputs["port"] = undefined /*out*/;
             resourceInputs["protocol"] = undefined /*out*/;
             resourceInputs["protocolVersion"] = undefined /*out*/;
+            resourceInputs["quicCidEncryption"] = undefined /*out*/;
+            resourceInputs["quicCidEncryptionEnabled"] = undefined /*out*/;
             resourceInputs["tags"] = undefined /*out*/;
             resourceInputs["targetControlPort"] = undefined /*out*/;
             resourceInputs["targetGroupArn"] = undefined /*out*/;
@@ -206,7 +218,7 @@ export class TargetGroup extends pulumi.CustomResource {
             resourceInputs["vpcId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const replaceOnChanges = { replaceOnChanges: ["ipAddressType", "name", "port", "protocol", "protocolVersion", "targetType", "vpcId"] };
+        const replaceOnChanges = { replaceOnChanges: ["ipAddressType", "name", "port", "protocol", "protocolVersion", "quicCidEncryptionEnabled", "targetType", "vpcId"] };
         opts = pulumi.mergeOptions(opts, replaceOnChanges);
         super(TargetGroup.__pulumiType, name, resourceInputs, opts);
     }
@@ -268,6 +280,14 @@ export interface TargetGroupArgs {
      * [HTTP/HTTPS protocol] The protocol version. The possible values are GRPC, HTTP1, and HTTP2.
      */
     protocolVersion?: pulumi.Input<string | undefined>;
+    /**
+     * The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+     */
+    quicCidEncryption?: pulumi.Input<inputs.elasticloadbalancingv2.TargetGroupQuicCidEncryptionArgs | undefined>;
+    /**
+     * Indicates whether QUIC CID encryption is enabled for the target group. Applies to QUIC and TCP_QUIC target groups only. Set at target group creation and can't be changed afterward.
+     */
+    quicCidEncryptionEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * The tags.
      */

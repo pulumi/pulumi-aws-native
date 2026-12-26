@@ -62,6 +62,10 @@ export interface GetTargetGroupResult {
      */
     readonly matcher?: outputs.elasticloadbalancingv2.TargetGroupMatcher;
     /**
+     * The QUIC CID encryption state for the target group. Present only when encryption is enabled.
+     */
+    readonly quicCidEncryption?: outputs.elasticloadbalancingv2.TargetGroupQuicCidEncryption;
+    /**
      * The tags.
      */
     readonly tags?: outputs.Tag[];

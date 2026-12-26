@@ -24,7 +24,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetPermissionResult:
-    def __init__(__self__, arn=None, is_resource_type_default=None, permission_type=None, tags=None, version=None):
+    def __init__(__self__, arn=None, is_resource_type_default=None, permission_type=None, status=None, tags=None, version=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -34,6 +34,9 @@ class GetPermissionResult:
         if permission_type and not isinstance(permission_type, str):
             raise TypeError("Expected argument 'permission_type' to be a str")
         pulumi.set(__self__, "permission_type", permission_type)
+        if status and not isinstance(status, str):
+            raise TypeError("Expected argument 'status' to be a str")
+        pulumi.set(__self__, "status", status)
         if tags and not isinstance(tags, list):
             raise TypeError("Expected argument 'tags' to be a list")
         pulumi.set(__self__, "tags", tags)
@@ -70,6 +73,14 @@ class GetPermissionResult:
 
     @_builtins.property
     @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        The status of the permission. Set DEPRECATED to stop the permission from being attached to new resource shares or receiving new versions; set ATTACHABLE to restore it. A permission is created ATTACHABLE, so Status can only be changed by a subsequent update.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
     def tags(self) -> Optional[Sequence['_root_outputs.Tag']]:
         """
         Specifies a list of one or more tag key and value pairs to attach to the permission.
@@ -94,6 +105,7 @@ class AwaitableGetPermissionResult(GetPermissionResult):
             arn=self.arn,
             is_resource_type_default=self.is_resource_type_default,
             permission_type=self.permission_type,
+            status=self.status,
             tags=self.tags,
             version=self.version)
 
@@ -114,6 +126,7 @@ def get_permission(arn: Optional[_builtins.str] = None,
         arn=pulumi.get(__ret__, 'arn'),
         is_resource_type_default=pulumi.get(__ret__, 'is_resource_type_default'),
         permission_type=pulumi.get(__ret__, 'permission_type'),
+        status=pulumi.get(__ret__, 'status'),
         tags=pulumi.get(__ret__, 'tags'),
         version=pulumi.get(__ret__, 'version'))
 def get_permission_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
@@ -131,5 +144,6 @@ def get_permission_output(arn: pulumi.Input[Optional[_builtins.str]] = None,
         arn=pulumi.get(__response__, 'arn'),
         is_resource_type_default=pulumi.get(__response__, 'is_resource_type_default'),
         permission_type=pulumi.get(__response__, 'permission_type'),
+        status=pulumi.get(__response__, 'status'),
         tags=pulumi.get(__response__, 'tags'),
         version=pulumi.get(__response__, 'version')))

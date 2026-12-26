@@ -2189,7 +2189,7 @@ class CloudVmClusterTag(dict):
     """
     def __init__(__self__, *,
                  key: _builtins.str,
-                 value: Optional[_builtins.str] = None):
+                 value: _builtins.str):
         """
         A key-value pair to associate with a resource.
 
@@ -2197,8 +2197,7 @@ class CloudVmClusterTag(dict):
         :param _builtins.str value: The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
         """
         pulumi.set(__self__, "key", key)
-        if value is not None:
-            pulumi.set(__self__, "value", value)
+        pulumi.set(__self__, "value", value)
 
     @_builtins.property
     @pulumi.getter
@@ -2210,7 +2209,7 @@ class CloudVmClusterTag(dict):
 
     @_builtins.property
     @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
+    def value(self) -> _builtins.str:
         """
         The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, _, ., /, =, +, and -.
         """

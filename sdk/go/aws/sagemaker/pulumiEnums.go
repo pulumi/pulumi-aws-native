@@ -1770,12 +1770,13 @@ func (in *artifactSourceTypeSourceIdTypePtr) ToArtifactSourceTypeSourceIdTypePtr
 	return pulumi.ToOutputWithContext(ctx, in).(ArtifactSourceTypeSourceIdTypePtrOutput)
 }
 
-// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle.
+// The patching strategy that determines when and how instances are patched. WhenIdle patches instances as they become idle. WhenAllIdle patches all instances when they are all idle. DrainFirst evicts the running pods and then patches instances in batches; it requires MaximumBatchSize in DeploymentConfig and is available only for clusters that use Amazon EKS as the orchestrator.
 type ClusterAutoPatchConfigPatchingStrategy string
 
 const (
 	ClusterAutoPatchConfigPatchingStrategyWhenIdle    = ClusterAutoPatchConfigPatchingStrategy("WhenIdle")
 	ClusterAutoPatchConfigPatchingStrategyWhenAllIdle = ClusterAutoPatchConfigPatchingStrategy("WhenAllIdle")
+	ClusterAutoPatchConfigPatchingStrategyDrainFirst  = ClusterAutoPatchConfigPatchingStrategy("DrainFirst")
 )
 
 func (ClusterAutoPatchConfigPatchingStrategy) ElementType() reflect.Type {
@@ -1902,6 +1903,7 @@ func (o ClusterAutoPatchConfigPatchingStrategyPtrOutput) ToStringPtrOutputWithCo
 //
 //	ClusterAutoPatchConfigPatchingStrategyWhenIdle
 //	ClusterAutoPatchConfigPatchingStrategyWhenAllIdle
+//	ClusterAutoPatchConfigPatchingStrategyDrainFirst
 type ClusterAutoPatchConfigPatchingStrategyInput interface {
 	pulumi.Input
 
@@ -2477,6 +2479,172 @@ func (o ClusterDeepHealthCheckTypeArrayOutput) Index(i pulumi.IntInput) ClusterD
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClusterDeepHealthCheckType {
 		return vs[0].([]ClusterDeepHealthCheckType)[vs[1].(int)]
 	}).(ClusterDeepHealthCheckTypeOutput)
+}
+
+// The action to take if the pods on an instance don't drain within DrainTimeoutInSeconds. Skip leaves the instance on the previous AMI version. Force deletes the remaining pods without respecting Pod Disruption Budgets, and then patches the instance. The default is Skip.
+type ClusterDrainPolicyOnDrainTimeout string
+
+const (
+	ClusterDrainPolicyOnDrainTimeoutSkip  = ClusterDrainPolicyOnDrainTimeout("Skip")
+	ClusterDrainPolicyOnDrainTimeoutForce = ClusterDrainPolicyOnDrainTimeout("Force")
+)
+
+func (ClusterDrainPolicyOnDrainTimeout) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterDrainPolicyOnDrainTimeout)(nil)).Elem()
+}
+
+func (e ClusterDrainPolicyOnDrainTimeout) ToClusterDrainPolicyOnDrainTimeoutOutput() ClusterDrainPolicyOnDrainTimeoutOutput {
+	return pulumi.ToOutput(e).(ClusterDrainPolicyOnDrainTimeoutOutput)
+}
+
+func (e ClusterDrainPolicyOnDrainTimeout) ToClusterDrainPolicyOnDrainTimeoutOutputWithContext(ctx context.Context) ClusterDrainPolicyOnDrainTimeoutOutput {
+	return pulumi.ToOutputWithContext(ctx, e).(ClusterDrainPolicyOnDrainTimeoutOutput)
+}
+
+func (e ClusterDrainPolicyOnDrainTimeout) ToClusterDrainPolicyOnDrainTimeoutPtrOutput() ClusterDrainPolicyOnDrainTimeoutPtrOutput {
+	return e.ToClusterDrainPolicyOnDrainTimeoutPtrOutputWithContext(context.Background())
+}
+
+func (e ClusterDrainPolicyOnDrainTimeout) ToClusterDrainPolicyOnDrainTimeoutPtrOutputWithContext(ctx context.Context) ClusterDrainPolicyOnDrainTimeoutPtrOutput {
+	return ClusterDrainPolicyOnDrainTimeout(e).ToClusterDrainPolicyOnDrainTimeoutOutputWithContext(ctx).ToClusterDrainPolicyOnDrainTimeoutPtrOutputWithContext(ctx)
+}
+
+func (e ClusterDrainPolicyOnDrainTimeout) ToStringOutput() pulumi.StringOutput {
+	return pulumi.ToOutput(pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ClusterDrainPolicyOnDrainTimeout) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return pulumi.ToOutputWithContext(ctx, pulumi.String(e)).(pulumi.StringOutput)
+}
+
+func (e ClusterDrainPolicyOnDrainTimeout) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringPtrOutputWithContext(context.Background())
+}
+
+func (e ClusterDrainPolicyOnDrainTimeout) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return pulumi.String(e).ToStringOutputWithContext(ctx).ToStringPtrOutputWithContext(ctx)
+}
+
+type ClusterDrainPolicyOnDrainTimeoutOutput struct{ *pulumi.OutputState }
+
+func (ClusterDrainPolicyOnDrainTimeoutOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterDrainPolicyOnDrainTimeout)(nil)).Elem()
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutOutput) ToClusterDrainPolicyOnDrainTimeoutOutput() ClusterDrainPolicyOnDrainTimeoutOutput {
+	return o
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutOutput) ToClusterDrainPolicyOnDrainTimeoutOutputWithContext(ctx context.Context) ClusterDrainPolicyOnDrainTimeoutOutput {
+	return o
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutOutput) ToClusterDrainPolicyOnDrainTimeoutPtrOutput() ClusterDrainPolicyOnDrainTimeoutPtrOutput {
+	return o.ToClusterDrainPolicyOnDrainTimeoutPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutOutput) ToClusterDrainPolicyOnDrainTimeoutPtrOutputWithContext(ctx context.Context) ClusterDrainPolicyOnDrainTimeoutPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterDrainPolicyOnDrainTimeout) *ClusterDrainPolicyOnDrainTimeout {
+		return &v
+	}).(ClusterDrainPolicyOnDrainTimeoutPtrOutput)
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutOutput) ToStringOutput() pulumi.StringOutput {
+	return o.ToStringOutputWithContext(context.Background())
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutOutput) ToStringOutputWithContext(ctx context.Context) pulumi.StringOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClusterDrainPolicyOnDrainTimeout) string {
+		return string(e)
+	}).(pulumi.StringOutput)
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e ClusterDrainPolicyOnDrainTimeout) *string {
+		v := string(e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+type ClusterDrainPolicyOnDrainTimeoutPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterDrainPolicyOnDrainTimeoutPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterDrainPolicyOnDrainTimeout)(nil)).Elem()
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutPtrOutput) ToClusterDrainPolicyOnDrainTimeoutPtrOutput() ClusterDrainPolicyOnDrainTimeoutPtrOutput {
+	return o
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutPtrOutput) ToClusterDrainPolicyOnDrainTimeoutPtrOutputWithContext(ctx context.Context) ClusterDrainPolicyOnDrainTimeoutPtrOutput {
+	return o
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutPtrOutput) Elem() ClusterDrainPolicyOnDrainTimeoutOutput {
+	return o.ApplyT(func(v *ClusterDrainPolicyOnDrainTimeout) ClusterDrainPolicyOnDrainTimeout {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterDrainPolicyOnDrainTimeout
+		return ret
+	}).(ClusterDrainPolicyOnDrainTimeoutOutput)
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutPtrOutput) ToStringPtrOutput() pulumi.StringPtrOutput {
+	return o.ToStringPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterDrainPolicyOnDrainTimeoutPtrOutput) ToStringPtrOutputWithContext(ctx context.Context) pulumi.StringPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, e *ClusterDrainPolicyOnDrainTimeout) *string {
+		if e == nil {
+			return nil
+		}
+		v := string(*e)
+		return &v
+	}).(pulumi.StringPtrOutput)
+}
+
+// ClusterDrainPolicyOnDrainTimeoutInput is an input type that accepts values of the ClusterDrainPolicyOnDrainTimeout enum
+// A concrete instance of `ClusterDrainPolicyOnDrainTimeoutInput` can be one of the following:
+//
+//	ClusterDrainPolicyOnDrainTimeoutSkip
+//	ClusterDrainPolicyOnDrainTimeoutForce
+type ClusterDrainPolicyOnDrainTimeoutInput interface {
+	pulumi.Input
+
+	ToClusterDrainPolicyOnDrainTimeoutOutput() ClusterDrainPolicyOnDrainTimeoutOutput
+	ToClusterDrainPolicyOnDrainTimeoutOutputWithContext(context.Context) ClusterDrainPolicyOnDrainTimeoutOutput
+}
+
+var clusterDrainPolicyOnDrainTimeoutPtrType = reflect.TypeOf((**ClusterDrainPolicyOnDrainTimeout)(nil)).Elem()
+
+type ClusterDrainPolicyOnDrainTimeoutPtrInput interface {
+	pulumi.Input
+
+	ToClusterDrainPolicyOnDrainTimeoutPtrOutput() ClusterDrainPolicyOnDrainTimeoutPtrOutput
+	ToClusterDrainPolicyOnDrainTimeoutPtrOutputWithContext(context.Context) ClusterDrainPolicyOnDrainTimeoutPtrOutput
+}
+
+type clusterDrainPolicyOnDrainTimeoutPtr string
+
+func ClusterDrainPolicyOnDrainTimeoutPtr(v string) ClusterDrainPolicyOnDrainTimeoutPtrInput {
+	return (*clusterDrainPolicyOnDrainTimeoutPtr)(&v)
+}
+
+func (*clusterDrainPolicyOnDrainTimeoutPtr) ElementType() reflect.Type {
+	return clusterDrainPolicyOnDrainTimeoutPtrType
+}
+
+func (in *clusterDrainPolicyOnDrainTimeoutPtr) ToClusterDrainPolicyOnDrainTimeoutPtrOutput() ClusterDrainPolicyOnDrainTimeoutPtrOutput {
+	return pulumi.ToOutput(in).(ClusterDrainPolicyOnDrainTimeoutPtrOutput)
+}
+
+func (in *clusterDrainPolicyOnDrainTimeoutPtr) ToClusterDrainPolicyOnDrainTimeoutPtrOutputWithContext(ctx context.Context) ClusterDrainPolicyOnDrainTimeoutPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, in).(ClusterDrainPolicyOnDrainTimeoutPtrOutput)
 }
 
 // The effect of the taint.
@@ -6158,6 +6326,12 @@ const (
 	DomainAppInstanceTypeMlR6id32xlarge          = DomainAppInstanceType("ml.r6id.32xlarge")
 	DomainAppInstanceTypeMlP54xlarge             = DomainAppInstanceType("ml.p5.4xlarge")
 	DomainAppInstanceTypeMlP6b20048xlarge        = DomainAppInstanceType("ml.p6-b200.48xlarge")
+	DomainAppInstanceTypeMlG72xlarge             = DomainAppInstanceType("ml.g7.2xlarge")
+	DomainAppInstanceTypeMlG74xlarge             = DomainAppInstanceType("ml.g7.4xlarge")
+	DomainAppInstanceTypeMlG78xlarge             = DomainAppInstanceType("ml.g7.8xlarge")
+	DomainAppInstanceTypeMlG712xlarge            = DomainAppInstanceType("ml.g7.12xlarge")
+	DomainAppInstanceTypeMlG724xlarge            = DomainAppInstanceType("ml.g7.24xlarge")
+	DomainAppInstanceTypeMlG748xlarge            = DomainAppInstanceType("ml.g7.48xlarge")
 	DomainAppInstanceTypeMlG7e2xlarge            = DomainAppInstanceType("ml.g7e.2xlarge")
 	DomainAppInstanceTypeMlG7e4xlarge            = DomainAppInstanceType("ml.g7e.4xlarge")
 	DomainAppInstanceTypeMlG7e8xlarge            = DomainAppInstanceType("ml.g7e.8xlarge")
@@ -6453,6 +6627,12 @@ func (o DomainAppInstanceTypePtrOutput) ToStringPtrOutputWithContext(ctx context
 //	DomainAppInstanceTypeMlR6id32xlarge
 //	DomainAppInstanceTypeMlP54xlarge
 //	DomainAppInstanceTypeMlP6b20048xlarge
+//	DomainAppInstanceTypeMlG72xlarge
+//	DomainAppInstanceTypeMlG74xlarge
+//	DomainAppInstanceTypeMlG78xlarge
+//	DomainAppInstanceTypeMlG712xlarge
+//	DomainAppInstanceTypeMlG724xlarge
+//	DomainAppInstanceTypeMlG748xlarge
 //	DomainAppInstanceTypeMlG7e2xlarge
 //	DomainAppInstanceTypeMlG7e4xlarge
 //	DomainAppInstanceTypeMlG7e8xlarge
@@ -28463,6 +28643,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterDeepHealthCheckTypeInput)(nil)).Elem(), ClusterDeepHealthCheckType("InstanceStress"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterDeepHealthCheckTypePtrInput)(nil)).Elem(), ClusterDeepHealthCheckType("InstanceStress"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterDeepHealthCheckTypeArrayInput)(nil)).Elem(), ClusterDeepHealthCheckTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterDrainPolicyOnDrainTimeoutInput)(nil)).Elem(), ClusterDrainPolicyOnDrainTimeout("Skip"))
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterDrainPolicyOnDrainTimeoutPtrInput)(nil)).Elem(), ClusterDrainPolicyOnDrainTimeout("Skip"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterKubernetesTaintEffectInput)(nil)).Elem(), ClusterKubernetesTaintEffect("NoSchedule"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterKubernetesTaintEffectPtrInput)(nil)).Elem(), ClusterKubernetesTaintEffect("NoSchedule"))
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterNetworkInterfaceInterfaceTypeInput)(nil)).Elem(), ClusterNetworkInterfaceInterfaceType("efa"))
@@ -28770,6 +28952,8 @@ func init() {
 	pulumi.RegisterOutputType(ClusterDeepHealthCheckTypeOutput{})
 	pulumi.RegisterOutputType(ClusterDeepHealthCheckTypePtrOutput{})
 	pulumi.RegisterOutputType(ClusterDeepHealthCheckTypeArrayOutput{})
+	pulumi.RegisterOutputType(ClusterDrainPolicyOnDrainTimeoutOutput{})
+	pulumi.RegisterOutputType(ClusterDrainPolicyOnDrainTimeoutPtrOutput{})
 	pulumi.RegisterOutputType(ClusterKubernetesTaintEffectOutput{})
 	pulumi.RegisterOutputType(ClusterKubernetesTaintEffectPtrOutput{})
 	pulumi.RegisterOutputType(ClusterNetworkInterfaceInterfaceTypeOutput{})

@@ -80,6 +80,12 @@
       "minimum" : 60,
       "maximum" : 600
     },
+    "MaxRequestDurationSeconds" : {
+      "description" : "The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. Applies to HTTP and HTTPS listeners. Removing this property doesn't reset the value.",
+      "type" : "integer",
+      "minimum" : 60,
+      "maximum" : 1800
+    },
     "CustomDomainName" : {
       "type" : "string",
       "maxLength" : 255,

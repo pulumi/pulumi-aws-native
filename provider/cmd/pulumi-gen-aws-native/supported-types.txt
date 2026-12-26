@@ -263,6 +263,7 @@ AWS::Chatbot::SlackChannelConfiguration
 AWS::Chime::MediaInsightsPipelineConfiguration
 AWS::Chime::MediaPipelineKinesisVideoStreamPool
 AWS::Chime::SipMediaApplication
+AWS::Chime::VoiceConnector
 AWS::CleanRooms::AnalysisTemplate
 AWS::CleanRooms::Collaboration
 AWS::CleanRooms::ConfiguredTable
@@ -326,6 +327,7 @@ AWS::CloudWatch::AccessProfile
 AWS::CloudWatch::Alarm
 AWS::CloudWatch::AlarmMuteRule
 AWS::CloudWatch::Alert
+AWS::CloudWatch::AnomalyDetector
 AWS::CloudWatch::CompositeAlarm
 AWS::CloudWatch::Dashboard
 AWS::CloudWatch::Domain
@@ -456,6 +458,7 @@ AWS::CustomerProfiles::DomainObjectType
 AWS::CustomerProfiles::EventStream
 AWS::CustomerProfiles::EventTrigger
 AWS::CustomerProfiles::Integration
+AWS::CustomerProfiles::IntentDefinition
 AWS::CustomerProfiles::ObjectType
 AWS::CustomerProfiles::Recommender
 AWS::CustomerProfiles::RecommenderFilter
@@ -564,6 +567,7 @@ AWS::DirectConnect::ResiliencyGroup
 AWS::DirectConnect::TransitVirtualInterface
 AWS::DirectoryService::MicrosoftAD
 AWS::DirectoryService::SimpleAD
+AWS::DocDB::DBCluster
 AWS::DocDB::DBClusterParameterGroup
 AWS::DocDB::DBInstance
 AWS::DocDB::DBSubnetGroup
@@ -908,6 +912,8 @@ AWS::IAM::ServiceLinkedRole
 AWS::IAM::User
 AWS::IAM::UserPolicy
 AWS::IAM::VirtualMFADevice
+AWS::IAM::WorkloadIdentityProvider
+AWS::IAM::WorkloadIdentityTemplate
 AWS::IVS::AdConfiguration
 AWS::IVS::Channel
 AWS::IVS::EncoderConfiguration
@@ -1034,6 +1040,7 @@ AWS::KinesisVideo::SignalingChannel
 AWS::KinesisVideo::Stream
 AWS::LakeFormation::DataCellsFilter
 AWS::LakeFormation::DataLakeSettings
+AWS::LakeFormation::Permissions
 AWS::LakeFormation::PrincipalPermissions
 AWS::LakeFormation::Resource
 AWS::LakeFormation::Tag
@@ -1157,6 +1164,7 @@ AWS::MediaConvert::CertificateAssociation
 AWS::MediaConvert::JobTemplate
 AWS::MediaConvert::Preset
 AWS::MediaConvert::Queue
+AWS::MediaLive::Channel
 AWS::MediaLive::ChannelPlacementGroup
 AWS::MediaLive::CloudWatchAlarmTemplate
 AWS::MediaLive::CloudWatchAlarmTemplateGroup
@@ -1423,6 +1431,7 @@ AWS::ResilienceHubV2::Policy
 AWS::ResilienceHubV2::Service
 AWS::ResilienceHubV2::ServiceFunction
 AWS::ResilienceHubV2::System
+AWS::ResilienceHubV2::TestTemplate
 AWS::ResilienceHubV2::UserJourney
 AWS::ResourceExplorer2::DefaultViewAssociation
 AWS::ResourceExplorer2::Index

@@ -7,6 +7,7 @@ import pulumi
 from enum import Enum
 
 __all__ = [
+    'ConfigurationSetMessageThreadingStatus',
     'MailManagerArchiveArchiveState',
     'MailManagerArchiveRetentionPeriod',
     'MailManagerIngressPointIngressPointStatus',
@@ -47,6 +48,15 @@ __all__ = [
     'TenantSuppressionAttributesSuppressedReasonsItem',
     'TenantSuppressionAttributesSuppressionScope',
 ]
+
+
+@pulumi.type_token("aws-native:ses:ConfigurationSetMessageThreadingStatus")
+class ConfigurationSetMessageThreadingStatus(_builtins.str, Enum):
+    """
+    Specifies whether message threading is enabled for the configuration set.
+    """
+    ENABLED = "ENABLED"
+    DISABLED = "DISABLED"
 
 
 @pulumi.type_token("aws-native:ses:MailManagerArchiveArchiveState")

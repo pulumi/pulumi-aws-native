@@ -93,6 +93,8 @@ __all__ = [
     'TargetGroupAttributeArgsDict',
     'TargetGroupMatcherArgs',
     'TargetGroupMatcherArgsDict',
+    'TargetGroupQuicCidEncryptionArgs',
+    'TargetGroupQuicCidEncryptionArgsDict',
     'TargetGroupTargetDescriptionArgs',
     'TargetGroupTargetDescriptionArgsDict',
     'TrustStoreRevocationRevocationContentArgs',
@@ -3780,6 +3782,55 @@ class TargetGroupMatcherArgs:
     @http_code.setter
     def http_code(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "http_code", value)
+
+
+class TargetGroupQuicCidEncryptionArgsDict(TypedDict):
+    secret_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key.
+    """
+    secret_status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The status of the ELB-managed secret. The possible values are active and impaired.
+    """
+
+@pulumi.input_type
+class TargetGroupQuicCidEncryptionArgs:
+    def __init__(__self__, *,
+                 secret_arn: pulumi.Input[Optional[_builtins.str]] = None,
+                 secret_status: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] secret_arn: The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key.
+        :param pulumi.Input[_builtins.str] secret_status: The status of the ELB-managed secret. The possible values are active and impaired.
+        """
+        if secret_arn is not None:
+            pulumi.set(__self__, "secret_arn", secret_arn)
+        if secret_status is not None:
+            pulumi.set(__self__, "secret_status", secret_status)
+
+    @_builtins.property
+    @pulumi.getter(name="secretArn")
+    def secret_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ARN of the ELB-managed Secrets Manager secret that holds the QUIC CID encryption key.
+        """
+        return pulumi.get(self, "secret_arn")
+
+    @secret_arn.setter
+    def secret_arn(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "secret_arn", value)
+
+    @_builtins.property
+    @pulumi.getter(name="secretStatus")
+    def secret_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The status of the ELB-managed secret. The possible values are active and impaired.
+        """
+        return pulumi.get(self, "secret_status")
+
+    @secret_status.setter
+    def secret_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "secret_status", value)
 
 
 class TargetGroupTargetDescriptionArgsDict(TypedDict):

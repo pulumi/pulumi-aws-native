@@ -30,10 +30,20 @@ __all__ = [
     'SamlProviderContextProviderKeyDefinitionArgsDict',
     'SamlProviderSamlPrivateKeyArgs',
     'SamlProviderSamlPrivateKeyArgsDict',
+    'TemplateDefinitionPropertiesArgs',
+    'TemplateDefinitionPropertiesArgsDict',
+    'TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs',
+    'TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgsDict',
     'UserLoginProfileArgs',
     'UserLoginProfileArgsDict',
     'UserPolicyArgs',
     'UserPolicyArgsDict',
+    'WorkloadIdentityProviderOutboundSignersArgs',
+    'WorkloadIdentityProviderOutboundSignersArgsDict',
+    'WorkloadIdentityProviderX509Args',
+    'WorkloadIdentityProviderX509ArgsDict',
+    'WorkloadIdentityProviderX509SignerArgs',
+    'WorkloadIdentityProviderX509SignerArgsDict',
 ]
 
 class GroupPolicyArgsDict(TypedDict):
@@ -492,6 +502,86 @@ class SamlProviderSamlPrivateKeyArgs:
         pulumi.set(self, "timestamp", value)
 
 
+class TemplateDefinitionPropertiesArgsDict(TypedDict):
+    """
+    Names a service-owned template definition and carries only the values that definition leaves open. Supplying it selects the template definition mode, in which IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. There is no Tags member here: Tags is the top-level Tags property in both modes, and ReplacementValues is never a channel for tags. Not accepted with Name, WorkloadIdentityProviderArn, PathPattern, PathPrefix, Description, ResourceScope, or AttestationPolicy.
+    """
+    replacement_values: pulumi.Input[Mapping[str, pulumi.Input['TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgsDict']]]
+    """
+    The values the definition leaves open, keyed by the name the definition gives each one.
+    """
+    template_definition_arn: pulumi.Input[_builtins.str]
+    """
+    The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from.
+    """
+
+@pulumi.input_type
+class TemplateDefinitionPropertiesArgs:
+    def __init__(__self__, *,
+                 replacement_values: pulumi.Input[Mapping[str, pulumi.Input['TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs']]],
+                 template_definition_arn: pulumi.Input[_builtins.str]):
+        """
+        Names a service-owned template definition and carries only the values that definition leaves open. Supplying it selects the template definition mode, in which IAM renders PathPattern and AttestationPolicy from the definition, so you author neither. There is no Tags member here: Tags is the top-level Tags property in both modes, and ReplacementValues is never a channel for tags. Not accepted with Name, WorkloadIdentityProviderArn, PathPattern, PathPrefix, Description, ResourceScope, or AttestationPolicy.
+
+        :param pulumi.Input[Mapping[str, pulumi.Input['TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs']]] replacement_values: The values the definition leaves open, keyed by the name the definition gives each one.
+        :param pulumi.Input[_builtins.str] template_definition_arn: The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from.
+        """
+        pulumi.set(__self__, "replacement_values", replacement_values)
+        pulumi.set(__self__, "template_definition_arn", template_definition_arn)
+
+    @_builtins.property
+    @pulumi.getter(name="replacementValues")
+    def replacement_values(self) -> pulumi.Input[Mapping[str, pulumi.Input['TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs']]]:
+        """
+        The values the definition leaves open, keyed by the name the definition gives each one.
+        """
+        return pulumi.get(self, "replacement_values")
+
+    @replacement_values.setter
+    def replacement_values(self, value: pulumi.Input[Mapping[str, pulumi.Input['TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs']]]):
+        pulumi.set(self, "replacement_values", value)
+
+    @_builtins.property
+    @pulumi.getter(name="templateDefinitionArn")
+    def template_definition_arn(self) -> pulumi.Input[_builtins.str]:
+        """
+        The Amazon Resource Name (ARN) of the service-owned workload identity template definition to render from.
+        """
+        return pulumi.get(self, "template_definition_arn")
+
+    @template_definition_arn.setter
+    def template_definition_arn(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "template_definition_arn", value)
+
+
+class TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgsDict(TypedDict):
+    values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
+    """
+    One to 20 values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values.
+    """
+
+@pulumi.input_type
+class TemplateDefinitionPropertiesReplacementValuesValuePropertiesArgs:
+    def __init__(__self__, *,
+                 values: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] values: One to 20 values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values.
+        """
+        pulumi.set(__self__, "values", values)
+
+    @_builtins.property
+    @pulumi.getter
+    def values(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
+        """
+        One to 20 values this entry supplies to the template definition. The value is a list rather than a single string because a policy condition routinely takes several values.
+        """
+        return pulumi.get(self, "values")
+
+    @values.setter
+    def values(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "values", value)
+
+
 class UserLoginProfileArgsDict(TypedDict):
     """
     Creates a password for the specified user, giving the user the ability to access AWS services through the console. For more information about managing passwords, see [Managing Passwords](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_ManagingLogins.html) in the *User Guide*.
@@ -500,6 +590,7 @@ class UserLoginProfileArgsDict(TypedDict):
     """
     The user's password.
     """
+    max_signin_session_duration: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     password_reset_required: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Specifies whether the user is required to set a new password on next sign-in.
@@ -509,6 +600,7 @@ class UserLoginProfileArgsDict(TypedDict):
 class UserLoginProfileArgs:
     def __init__(__self__, *,
                  password: pulumi.Input[_builtins.str],
+                 max_signin_session_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  password_reset_required: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         Creates a password for the specified user, giving the user the ability to access AWS services through the console. For more information about managing passwords, see [Managing Passwords](https://docs.aws.amazon.com/IAM/latest/UserGuide/Using_ManagingLogins.html) in the *User Guide*.
@@ -517,6 +609,8 @@ class UserLoginProfileArgs:
         :param pulumi.Input[_builtins.bool] password_reset_required: Specifies whether the user is required to set a new password on next sign-in.
         """
         pulumi.set(__self__, "password", password)
+        if max_signin_session_duration is not None:
+            pulumi.set(__self__, "max_signin_session_duration", max_signin_session_duration)
         if password_reset_required is not None:
             pulumi.set(__self__, "password_reset_required", password_reset_required)
 
@@ -531,6 +625,15 @@ class UserLoginProfileArgs:
     @password.setter
     def password(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxSigninSessionDuration")
+    def max_signin_session_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
+        return pulumi.get(self, "max_signin_session_duration")
+
+    @max_signin_session_duration.setter
+    def max_signin_session_duration(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "max_signin_session_duration", value)
 
     @_builtins.property
     @pulumi.getter(name="passwordResetRequired")
@@ -599,5 +702,176 @@ class UserPolicyArgs:
     @policy_name.setter
     def policy_name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "policy_name", value)
+
+
+class WorkloadIdentityProviderOutboundSignersArgsDict(TypedDict):
+    """
+    The outbound signer types that this resource manages. X509 configures one desired AWS Private CA per exact key-algorithm slot.
+    """
+    x509: NotRequired[pulumi.Input[Optional['WorkloadIdentityProviderX509ArgsDict']]]
+
+@pulumi.input_type
+class WorkloadIdentityProviderOutboundSignersArgs:
+    def __init__(__self__, *,
+                 x509: pulumi.Input[Optional['WorkloadIdentityProviderX509Args']] = None):
+        """
+        The outbound signer types that this resource manages. X509 configures one desired AWS Private CA per exact key-algorithm slot.
+        """
+        if x509 is not None:
+            pulumi.set(__self__, "x509", x509)
+
+    @_builtins.property
+    @pulumi.getter
+    def x509(self) -> pulumi.Input[Optional['WorkloadIdentityProviderX509Args']]:
+        return pulumi.get(self, "x509")
+
+    @x509.setter
+    def x509(self, value: pulumi.Input[Optional['WorkloadIdentityProviderX509Args']]):
+        pulumi.set(self, "x509", value)
+
+
+class WorkloadIdentityProviderX509ArgsDict(TypedDict):
+    """
+    The desired X.509 outbound signer set. Enabled applies to the complete X.509 signer type. Create accepts true or omission only; Update can disable or re-enable the complete set.
+    """
+    signers: pulumi.Input[Sequence[pulumi.Input['WorkloadIdentityProviderX509SignerArgsDict']]]
+    """
+    The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive.
+    """
+    enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled.
+    """
+
+@pulumi.input_type
+class WorkloadIdentityProviderX509Args:
+    def __init__(__self__, *,
+                 signers: pulumi.Input[Sequence[pulumi.Input['WorkloadIdentityProviderX509SignerArgs']]],
+                 enabled: pulumi.Input[Optional[_builtins.bool]] = None):
+        """
+        The desired X.509 outbound signer set. Enabled applies to the complete X.509 signer type. Create accepts true or omission only; Update can disable or re-enable the complete set.
+
+        :param pulumi.Input[Sequence[pulumi.Input['WorkloadIdentityProviderX509SignerArgs']]] signers: The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive.
+        :param pulumi.Input[_builtins.bool] enabled: Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled.
+        """
+        pulumi.set(__self__, "signers", signers)
+        if enabled is not None:
+            pulumi.set(__self__, "enabled", enabled)
+
+    @_builtins.property
+    @pulumi.getter
+    def signers(self) -> pulumi.Input[Sequence[pulumi.Input['WorkloadIdentityProviderX509SignerArgs']]]:
+        """
+        The desired X.509 signers. Each certificate authority must use a distinct exact key algorithm. The list is order-insensitive.
+        """
+        return pulumi.get(self, "signers")
+
+    @signers.setter
+    def signers(self, value: pulumi.Input[Sequence[pulumi.Input['WorkloadIdentityProviderX509SignerArgs']]]):
+        pulumi.set(self, "signers", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether the complete X.509 outbound signer type is enabled. Defaults to true. Create rejects false because a newly attached signer cannot usefully be created disabled.
+        """
+        return pulumi.get(self, "enabled")
+
+    @enabled.setter
+    def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enabled", value)
+
+
+class WorkloadIdentityProviderX509SignerArgsDict(TypedDict):
+    """
+    One desired AWS Private CA signer. CertificateAuthorityId and AccountId identify the authority. KeyAlgorithm is resolved and returned by the handler; customers cannot set it.
+    """
+    account_id: pulumi.Input[_builtins.str]
+    """
+    The 12-digit account ID that owns the certificate authority, including for a same-account authority.
+    """
+    certificate_authority_id: pulumi.Input[_builtins.str]
+    """
+    The certificate authority ID, which is the final segment of its ARN. The authority must exist in IAM's signing Region for the partition, such as us-east-1 for commercial AWS, and can be owned by another account.
+    """
+    key_algorithm: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The exact key algorithm reported by AWS Private CA, such as RSA_2048 or EC_prime256v1. Read-only and used as the signer slot key.
+    """
+    signing_delay_in_hours: NotRequired[pulumi.Input[Optional[_builtins.int]]]
+    """
+    The delay before this authority begins signing when it is attached or rotated. CloudFormation defaults this value to 1 hour and sends that value for Create and rotation; this intentionally differs from IAM Update's omitted-value default. Write-only.
+    """
+
+@pulumi.input_type
+class WorkloadIdentityProviderX509SignerArgs:
+    def __init__(__self__, *,
+                 account_id: pulumi.Input[_builtins.str],
+                 certificate_authority_id: pulumi.Input[_builtins.str],
+                 key_algorithm: pulumi.Input[Optional[_builtins.str]] = None,
+                 signing_delay_in_hours: pulumi.Input[Optional[_builtins.int]] = None):
+        """
+        One desired AWS Private CA signer. CertificateAuthorityId and AccountId identify the authority. KeyAlgorithm is resolved and returned by the handler; customers cannot set it.
+
+        :param pulumi.Input[_builtins.str] account_id: The 12-digit account ID that owns the certificate authority, including for a same-account authority.
+        :param pulumi.Input[_builtins.str] certificate_authority_id: The certificate authority ID, which is the final segment of its ARN. The authority must exist in IAM's signing Region for the partition, such as us-east-1 for commercial AWS, and can be owned by another account.
+        :param pulumi.Input[_builtins.str] key_algorithm: The exact key algorithm reported by AWS Private CA, such as RSA_2048 or EC_prime256v1. Read-only and used as the signer slot key.
+        :param pulumi.Input[_builtins.int] signing_delay_in_hours: The delay before this authority begins signing when it is attached or rotated. CloudFormation defaults this value to 1 hour and sends that value for Create and rotation; this intentionally differs from IAM Update's omitted-value default. Write-only.
+        """
+        pulumi.set(__self__, "account_id", account_id)
+        pulumi.set(__self__, "certificate_authority_id", certificate_authority_id)
+        if key_algorithm is not None:
+            pulumi.set(__self__, "key_algorithm", key_algorithm)
+        if signing_delay_in_hours is not None:
+            pulumi.set(__self__, "signing_delay_in_hours", signing_delay_in_hours)
+
+    @_builtins.property
+    @pulumi.getter(name="accountId")
+    def account_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The 12-digit account ID that owns the certificate authority, including for a same-account authority.
+        """
+        return pulumi.get(self, "account_id")
+
+    @account_id.setter
+    def account_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "account_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="certificateAuthorityId")
+    def certificate_authority_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        The certificate authority ID, which is the final segment of its ARN. The authority must exist in IAM's signing Region for the partition, such as us-east-1 for commercial AWS, and can be owned by another account.
+        """
+        return pulumi.get(self, "certificate_authority_id")
+
+    @certificate_authority_id.setter
+    def certificate_authority_id(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "certificate_authority_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="keyAlgorithm")
+    def key_algorithm(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The exact key algorithm reported by AWS Private CA, such as RSA_2048 or EC_prime256v1. Read-only and used as the signer slot key.
+        """
+        return pulumi.get(self, "key_algorithm")
+
+    @key_algorithm.setter
+    def key_algorithm(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "key_algorithm", value)
+
+    @_builtins.property
+    @pulumi.getter(name="signingDelayInHours")
+    def signing_delay_in_hours(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The delay before this authority begins signing when it is attached or rotated. CloudFormation defaults this value to 1 hour and sends that value for Create and rotation; this intentionally differs from IAM Update's omitted-value default. Write-only.
+        """
+        return pulumi.get(self, "signing_delay_in_hours")
+
+    @signing_delay_in_hours.setter
+    def signing_delay_in_hours(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "signing_delay_in_hours", value)
 
 

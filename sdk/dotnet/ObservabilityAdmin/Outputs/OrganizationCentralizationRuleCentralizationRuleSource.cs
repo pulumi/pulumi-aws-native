@@ -26,6 +26,7 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Outputs
         /// </summary>
         public readonly Outputs.OrganizationCentralizationRuleSourceLogsConfiguration? SourceLogsConfiguration;
         public readonly Outputs.OrganizationCentralizationRuleSourceMetricsConfiguration? SourceMetricsConfiguration;
+        public readonly Outputs.OrganizationCentralizationRuleSourceProfilesConfiguration? SourceProfilesConfiguration;
 
         [OutputConstructor]
         private OrganizationCentralizationRuleCentralizationRuleSource(
@@ -35,12 +36,15 @@ namespace Pulumi.AwsNative.ObservabilityAdmin.Outputs
 
             Outputs.OrganizationCentralizationRuleSourceLogsConfiguration? sourceLogsConfiguration,
 
-            Outputs.OrganizationCentralizationRuleSourceMetricsConfiguration? sourceMetricsConfiguration)
+            Outputs.OrganizationCentralizationRuleSourceMetricsConfiguration? sourceMetricsConfiguration,
+
+            Outputs.OrganizationCentralizationRuleSourceProfilesConfiguration? sourceProfilesConfiguration)
         {
             Regions = regions;
             Scope = scope;
             SourceLogsConfiguration = sourceLogsConfiguration;
             SourceMetricsConfiguration = sourceMetricsConfiguration;
+            SourceProfilesConfiguration = sourceProfilesConfiguration;
         }
     }
 }

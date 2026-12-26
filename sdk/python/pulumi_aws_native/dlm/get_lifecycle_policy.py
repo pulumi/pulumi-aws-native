@@ -25,7 +25,7 @@ __all__ = [
 
 @pulumi.output_type
 class GetLifecyclePolicyResult:
-    def __init__(__self__, arn=None, copy_tags=None, create_interval=None, cross_region_copy_targets=None, default_policy=None, description=None, exclusions=None, execution_role_arn=None, extend_deletion=None, policy_details=None, policy_id=None, retain_interval=None, state=None, tags=None):
+    def __init__(__self__, arn=None, copy_tags=None, create_interval=None, cross_region_copy_configuration=None, cross_region_copy_targets=None, default_policy=None, description=None, exclusions=None, execution_role_arn=None, extend_deletion=None, policy_details=None, policy_id=None, retain_interval=None, state=None, tags=None):
         if arn and not isinstance(arn, str):
             raise TypeError("Expected argument 'arn' to be a str")
         pulumi.set(__self__, "arn", arn)
@@ -35,6 +35,9 @@ class GetLifecyclePolicyResult:
         if create_interval and not isinstance(create_interval, int):
             raise TypeError("Expected argument 'create_interval' to be a int")
         pulumi.set(__self__, "create_interval", create_interval)
+        if cross_region_copy_configuration and not isinstance(cross_region_copy_configuration, dict):
+            raise TypeError("Expected argument 'cross_region_copy_configuration' to be a dict")
+        pulumi.set(__self__, "cross_region_copy_configuration", cross_region_copy_configuration)
         if cross_region_copy_targets and not isinstance(cross_region_copy_targets, list):
             raise TypeError("Expected argument 'cross_region_copy_targets' to be a list")
         pulumi.set(__self__, "cross_region_copy_targets", cross_region_copy_targets)
@@ -92,6 +95,11 @@ class GetLifecyclePolicyResult:
         **[Default policies only]** Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days.
         """
         return pulumi.get(self, "create_interval")
+
+    @_builtins.property
+    @pulumi.getter(name="crossRegionCopyConfiguration")
+    def cross_region_copy_configuration(self) -> Optional['outputs.LifecyclePolicyCrossRegionCopyConfiguration']:
+        return pulumi.get(self, "cross_region_copy_configuration")
 
     @_builtins.property
     @pulumi.getter(name="crossRegionCopyTargets")
@@ -193,6 +201,7 @@ class AwaitableGetLifecyclePolicyResult(GetLifecyclePolicyResult):
             arn=self.arn,
             copy_tags=self.copy_tags,
             create_interval=self.create_interval,
+            cross_region_copy_configuration=self.cross_region_copy_configuration,
             cross_region_copy_targets=self.cross_region_copy_targets,
             default_policy=self.default_policy,
             description=self.description,
@@ -222,6 +231,7 @@ def get_lifecycle_policy(policy_id: Optional[_builtins.str] = None,
         arn=pulumi.get(__ret__, 'arn'),
         copy_tags=pulumi.get(__ret__, 'copy_tags'),
         create_interval=pulumi.get(__ret__, 'create_interval'),
+        cross_region_copy_configuration=pulumi.get(__ret__, 'cross_region_copy_configuration'),
         cross_region_copy_targets=pulumi.get(__ret__, 'cross_region_copy_targets'),
         default_policy=pulumi.get(__ret__, 'default_policy'),
         description=pulumi.get(__ret__, 'description'),
@@ -248,6 +258,7 @@ def get_lifecycle_policy_output(policy_id: pulumi.Input[Optional[_builtins.str]]
         arn=pulumi.get(__response__, 'arn'),
         copy_tags=pulumi.get(__response__, 'copy_tags'),
         create_interval=pulumi.get(__response__, 'create_interval'),
+        cross_region_copy_configuration=pulumi.get(__response__, 'cross_region_copy_configuration'),
         cross_region_copy_targets=pulumi.get(__response__, 'cross_region_copy_targets'),
         default_policy=pulumi.get(__response__, 'default_policy'),
         description=pulumi.get(__response__, 'description'),

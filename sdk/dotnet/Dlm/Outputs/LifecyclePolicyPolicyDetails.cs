@@ -32,6 +32,7 @@ namespace Pulumi.AwsNative.Dlm.Outputs
         /// Default: 1
         /// </summary>
         public readonly int? CreateInterval;
+        public readonly Outputs.LifecyclePolicyCrossRegionCopyConfiguration? CrossRegionCopyConfiguration;
         /// <summary>
         /// *[Default policies only]* Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
         /// </summary>
@@ -107,6 +108,8 @@ namespace Pulumi.AwsNative.Dlm.Outputs
 
             int? createInterval,
 
+            Outputs.LifecyclePolicyCrossRegionCopyConfiguration? crossRegionCopyConfiguration,
+
             ImmutableArray<Outputs.LifecyclePolicyCrossRegionCopyTarget> crossRegionCopyTargets,
 
             Outputs.LifecyclePolicyEventSource? eventSource,
@@ -136,6 +139,7 @@ namespace Pulumi.AwsNative.Dlm.Outputs
             Actions = actions;
             CopyTags = copyTags;
             CreateInterval = createInterval;
+            CrossRegionCopyConfiguration = crossRegionCopyConfiguration;
             CrossRegionCopyTargets = crossRegionCopyTargets;
             EventSource = eventSource;
             Exclusions = exclusions;

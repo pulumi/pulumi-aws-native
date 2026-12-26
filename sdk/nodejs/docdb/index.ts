@@ -5,6 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { DbClusterArgs } from "./dbCluster";
+export type DbCluster = import("./dbCluster").DbCluster;
+export const DbCluster: typeof import("./dbCluster").DbCluster = null as any;
+utilities.lazyLoad(exports, ["DbCluster"], () => require("./dbCluster"));
+
 export { DbClusterParameterGroupArgs } from "./dbClusterParameterGroup";
 export type DbClusterParameterGroup = import("./dbClusterParameterGroup").DbClusterParameterGroup;
 export const DbClusterParameterGroup: typeof import("./dbClusterParameterGroup").DbClusterParameterGroup = null as any;
@@ -24,6 +29,11 @@ export { EventSubscriptionArgs } from "./eventSubscription";
 export type EventSubscription = import("./eventSubscription").EventSubscription;
 export const EventSubscription: typeof import("./eventSubscription").EventSubscription = null as any;
 utilities.lazyLoad(exports, ["EventSubscription"], () => require("./eventSubscription"));
+
+export { GetDbClusterArgs, GetDbClusterResult, GetDbClusterOutputArgs } from "./getDbCluster";
+export const getDbCluster: typeof import("./getDbCluster").getDbCluster = null as any;
+export const getDbClusterOutput: typeof import("./getDbCluster").getDbClusterOutput = null as any;
+utilities.lazyLoad(exports, ["getDbCluster","getDbClusterOutput"], () => require("./getDbCluster"));
 
 export { GetDbClusterParameterGroupArgs, GetDbClusterParameterGroupResult, GetDbClusterParameterGroupOutputArgs } from "./getDbClusterParameterGroup";
 export const getDbClusterParameterGroup: typeof import("./getDbClusterParameterGroup").getDbClusterParameterGroup = null as any;
@@ -63,6 +73,8 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "aws-native:docdb:DbCluster":
+                return new DbCluster(name, <any>undefined, { urn })
             case "aws-native:docdb:DbClusterParameterGroup":
                 return new DbClusterParameterGroup(name, <any>undefined, { urn })
             case "aws-native:docdb:DbInstance":

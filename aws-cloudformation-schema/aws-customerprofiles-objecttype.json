@@ -219,13 +219,13 @@
   "primaryIdentifier" : [ "/properties/DomainName", "/properties/ObjectTypeName" ],
   "handlers" : {
     "create" : {
-      "permissions" : [ "profile:GetProfileObjectType", "profile:PutProfileObjectType", "profile:TagResource", "kms:GenerateDataKey", "kms:Decrypt" ]
+      "permissions" : [ "profile:GetProfileObjectType", "profile:PutProfileObjectType", "profile:TagResource", "kms:GenerateDataKey", "kms:Decrypt", "kms:CreateGrant" ]
     },
     "read" : {
       "permissions" : [ "profile:GetProfileObjectType", "profile:ListTagsForResource", "kms:GenerateDataKey", "kms:Decrypt" ]
     },
     "update" : {
-      "permissions" : [ "profile:GetProfileObjectType", "profile:PutProfileObjectType", "profile:UntagResource", "profile:TagResource", "profile:ListTagsForResource", "kms:GenerateDataKey", "kms:Decrypt" ]
+      "permissions" : [ "profile:GetProfileObjectType", "profile:PutProfileObjectType", "profile:UntagResource", "profile:TagResource", "profile:ListTagsForResource", "kms:GenerateDataKey", "kms:Decrypt", "kms:CreateGrant" ]
     },
     "delete" : {
       "permissions" : [ "profile:DeleteProfileObjectType" ]

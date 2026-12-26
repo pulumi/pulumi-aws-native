@@ -20,7 +20,7 @@
           "maxLength" : 256
         }
       },
-      "required" : [ "Key" ]
+      "required" : [ "Key", "Value" ]
     },
     "DataCollectionOptions" : {
       "description" : "Information about the data collection options enabled for a VM cluster.",

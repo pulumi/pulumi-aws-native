@@ -247,6 +247,126 @@
       "required" : [ "FunctionArn", "InvocationType", "RoleArn" ],
       "additionalProperties" : false
     },
+    "LambdaReplyEngine" : {
+      "type" : "object",
+      "properties" : {
+        "FunctionArn" : {
+          "type" : "string",
+          "maxLength" : 2048,
+          "minLength" : 20,
+          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
+        }
+      },
+      "required" : [ "FunctionArn" ],
+      "additionalProperties" : false
+    },
+    "AgentCoreRuntimeReplyEngine" : {
+      "type" : "object",
+      "properties" : {
+        "AgentRuntimeArn" : {
+          "type" : "string",
+          "maxLength" : 2048,
+          "minLength" : 20,
+          "pattern" : "^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:runtime/[a-zA-Z0-9_-]+$"
+        },
+        "RuntimeQualifier" : {
+          "type" : "string",
+          "maxLength" : 100,
+          "minLength" : 1,
+          "pattern" : "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "required" : [ "AgentRuntimeArn" ],
+      "additionalProperties" : false
+    },
+    "AgentCoreHarnessReplyEngine" : {
+      "type" : "object",
+      "properties" : {
+        "AgentHarnessArn" : {
+          "type" : "string",
+          "maxLength" : 2048,
+          "minLength" : 20,
+          "pattern" : "^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:harness/[a-zA-Z][a-zA-Z0-9_]{0,39}-[a-zA-Z0-9]{10}$"
+        },
+        "HarnessQualifier" : {
+          "type" : "string",
+          "maxLength" : 48,
+          "minLength" : 1,
+          "pattern" : "^[a-zA-Z][a-zA-Z0-9_]{0,47}$"
+        }
+      },
+      "required" : [ "AgentHarnessArn" ],
+      "additionalProperties" : false
+    },
+    "ReplyEngine" : {
+      "oneOf" : [ {
+        "type" : "object",
+        "title" : "Lambda",
+        "properties" : {
+          "Lambda" : {
+            "$ref" : "#/definitions/LambdaReplyEngine"
+          }
+        },
+        "required" : [ "Lambda" ],
+        "additionalProperties" : false
+      }, {
+        "type" : "object",
+        "title" : "AgentCoreRuntime",
+        "properties" : {
+          "AgentCoreRuntime" : {
+            "$ref" : "#/definitions/AgentCoreRuntimeReplyEngine"
+          }
+        },
+        "required" : [ "AgentCoreRuntime" ],
+        "additionalProperties" : false
+      }, {
+        "type" : "object",
+        "title" : "AgentCoreHarness",
+        "properties" : {
+          "AgentCoreHarness" : {
+            "$ref" : "#/definitions/AgentCoreHarnessReplyEngine"
+          }
+        },
+        "required" : [ "AgentCoreHarness" ],
+        "additionalProperties" : false
+      } ]
+    },
+    "ReplyAction" : {
+      "type" : "object",
+      "properties" : {
+        "ActionFailurePolicy" : {
+          "$ref" : "#/definitions/ActionFailurePolicy"
+        },
+        "RoleArn" : {
+          "type" : "string",
+          "maxLength" : 2048,
+          "minLength" : 20,
+          "pattern" : "^[a-zA-Z0-9:_/+=,@.#-]+$"
+        },
+        "Engine" : {
+          "$ref" : "#/definitions/ReplyEngine"
+        },
+        "FromEmailAddress" : {
+          "type" : "string",
+          "maxLength" : 998,
+          "minLength" : 1,
+          "pattern" : "^[^\\r\\n]*$"
+        },
+        "RetryTimeMinutes" : {
+          "type" : "integer",
+          "minimum" : 0,
+          "maximum" : 2160
+        },
+        "ConfigurationSetName" : {
+          "type" : "string",
+          "maxLength" : 64,
+          "minLength" : 1,
+          "pattern" : "^[a-zA-Z0-9_-]+$"
+        }
+      },
+      "required" : [ "RoleArn", "Engine", "FromEmailAddress" ],
+      "additionalProperties" : false
+    },
     "MailFrom" : {
       "type" : "string",
       "enum" : [ "REPLACE", "PRESERVE" ]
@@ -445,6 +565,16 @@
           }
         },
         "required" : [ "InvokeLambda" ],
+        "additionalProperties" : false
+      }, {
+        "type" : "object",
+        "title" : "Reply",
+        "properties" : {
+          "Reply" : {
+            "$ref" : "#/definitions/ReplyAction"
+          }
+        },
+        "required" : [ "Reply" ],
         "additionalProperties" : false
       } ]
     },
